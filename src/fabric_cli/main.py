@@ -1,0 +1,339 @@
+import argparse, sys
+
+from prompt_toolkit import PromptSession
+from prompt_toolkit.history import InMemoryHistory
+from prompt_toolkit.styles import Style
+from prompt_toolkit.formatted_text import HTML
+
+from fabric_cli.jobs import fab_jobs_parser as jobs_parser
+from fabric_cli.tables import fab_tables_parser as tables_parser
+from fabric_cli.acls import fab_acls_parser as acls_parser
+from fabric_cli.labels import fab_labels_parser as labels_parser
+from fabric_cli.api import fab_api_parser as api_parser
+from fabric_cli.auth import fab_auth_parser as auth_parser
+
+from fabric_cli import fab_login as login
+from fabric_cli import __version__
+from fabric_cli import state_config
+from fabric_cli import constant
+from fabric_cli.fs import fab_fs_parser as parsers
+from fabric_cli.utils import fab_ui as ui
+from fabric_cli.utils import fab_error_parser as error_parser
+from fabric_cli.config import fab_config_parser as config_parser
+from fabric_cli.context import Context, HierarchyLevel
+
+
+commands = {
+    "Core Commands": {
+        "cd": "Change to the specified directory.",
+        ui.get_os_specific_command("cp"): "Copy an item or file to a destination.",
+        "export": "Export an item.",
+        "exists": "Check if a workspace, item, or file exists.",
+        "import": "Import an item (create/modify).",
+        ui.get_os_specific_command("ls"): "List workspaces, items, and files.",
+        ui.get_os_specific_command("ln"): "Create a shortcut.",
+        "mkdir": "Create a new workspace, item, or directory.",
+        ui.get_os_specific_command("mv"): "Move or rename an item or file.",
+        "open": "Open a workspace or item in browser.",
+        "pwd": "Print the current working directory.",
+        ui.get_os_specific_command(
+            "rm"
+        ): "Delete a workspace, item, or file. Use with caution.",
+        "set": "Set a workspace or item property.",
+        "get": "Get a workspace or item property.",
+    },
+    "Resource Commands": {
+        "acl": constant.COMMAND_ACLS_DESCRIPTION,
+        "job": constant.COMMAND_JOBS_DESCRIPTION,
+        "label": constant.COMMAND_LABELS_DESCRIPTION,
+        "table": constant.COMMAND_TABLES_DESCRIPTION,
+    },
+    "Util Commands": {
+        "api": constant.COMMAND_API_DESCRIPTION,
+        "auth": constant.COMMAND_LOGIN_DESCRIPTION,
+        "config": constant.COMMAND_CONFIG_DESCRIPTION,
+        "extension": constant.COMMAND_EXTENSIONS_DESCRIPTION,
+    },
+}
+
+
+class CustomArgumentParser(argparse.ArgumentParser):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        # Add custom help flags
+        self.add_argument("-help", action="help")
+        self.mode = constant.FAB_MODE_COMMANDLINE
+
+    def print_help(self, file=None):
+        command_name = self.prog.split()[-1]
+
+        help_functions = {
+            "acl": lambda: acls_parser.show_help(None),
+            "job": lambda: jobs_parser.show_help(None),
+            "label": lambda: labels_parser.show_help(None),
+            "table": lambda: tables_parser.show_help(None),
+            "api": lambda: api_parser.show_help(None),
+            "auth": lambda: auth_parser.show_help(None),
+            "config": lambda: config_parser.show_help(None),
+            "fab": lambda: ui.display_help(commands),
+            # Add more mappings as needed
+        }
+
+        if command_name in help_functions:
+            help_functions[command_name]()
+        else:
+            # TODO CustomHelpFormatter
+            # temp_parser = argparse.ArgumentParser(
+            #     prog=self.prog,
+            #     description=self.description,
+            #     formatter_class=CustomHelpFormatter,  # Use the custom formatter here
+            # )
+            # temp_parser.print_help(file)
+            super().print_help(file)
+
+    def set_mode(self, mode):
+        self.mode = mode
+
+    def error(self, message):
+        if self.mode == constant.FAB_MODE_COMMANDLINE and sys.argv[1] not in (
+            "-c",
+            "auth",
+        ):
+            error_parser.invalid_for_command_line_mode()
+        else:
+            if "invalid choice" in message:
+                error_parser.invalid_choice(self)
+            elif "unrecognized arguments" in message:
+                error_parser.unrecognized_arguments(message)
+            elif "the following arguments are required" in message:
+                error_parser.missing_required_arguments(message)
+            else:
+                # TODO add more custom error parsers here
+                ui.print_warning(message)
+
+        if self.mode == constant.FAB_MODE_COMMANDLINE:
+            sys.exit(2)
+
+
+class InteractiveCLI:
+    def __init__(self, parser, subparsers):
+        self.parser = parser
+        self.parser.set_mode(constant.FAB_MODE_INTERACTIVE)
+        self.subparsers = subparsers
+        self.history = InMemoryHistory()
+        self.session = PromptSession(history=self.history)
+        self.custom_style = Style(
+            [
+                ("prompt", "fg:#49C5B1"),  # Prompt color
+                ("context", "fg:#017864"),  # Context color
+                ("input", "fg:white"),  # Input color
+            ]
+        )
+
+    def handle_command(self, command):
+        """Process the user command."""
+        command_parts = command.strip().split()  # Split the command into parts
+
+        # Handle special commands first
+        if command in ["quit", "q"]:
+            ui.print("Exiting interactive mode. Goodbye!")
+            return True
+        elif command in ["help", "h", "fab"]:
+            ui.display_help(commands, "Usage: <command> <subcommand> [flags]")
+            return False  # Do not exit
+        elif command in ["version", "v"]:
+            _print_version()
+            return False
+
+        # Now check for subcommands
+        if command_parts:  # Only if there's something to process
+            subcommand_name = command_parts[0]
+            if subcommand_name in self.subparsers.choices:
+                subparser = self.subparsers.choices[subcommand_name]
+
+                try:
+                    subparser_args = subparser.parse_args(command_parts[1:])
+
+                    if not command_parts[1:]:
+                        subparser_args.func(subparser_args)
+                    elif hasattr(subparser_args, "func"):
+                        subparser_args.func(subparser_args)
+                    else:
+                        print(
+                            f"No function associated with the command: {command.strip()}"
+                        )
+                except SystemExit as e:
+                    # Catch SystemExit raised by ArgumentParser and prevent exiting
+                    # print(f"Error: {e}\n")  # Optionally show the error message
+                    # subparser.print_help()  # Print the help for the subparser
+                    return
+            else:
+                self.parser.error(f"invalid choice: '{command.strip()}'")
+
+        return False
+
+    def start_interactive(self):
+        """Start the interactive mode using prompt_toolkit for input."""
+        ui.print("\nWelcome to the Fabric CLI ⚡")
+        ui.print("Type 'help' for help. \n")
+
+        while True:
+            try:
+                current_level = Context().get_context_type()
+                pwd_context = "(#)"
+                if current_level == HierarchyLevel.WORKSPACE:
+                    workspace = Context().get_workspace()
+                    ws_name = workspace.get("name")
+                    pwd_context = f"(#{ws_name})"
+                elif current_level == HierarchyLevel.ITEM:
+                    ws_name = Context().get_item_parent_name()
+                    item = Context().get_item_name()
+                    pwd_context = f"(#{ws_name}/{item})"
+
+                prompt_text = HTML(
+                    f"<prompt>fab</prompt><context>{pwd_context}</context>> "
+                )
+
+                user_input = self.session.prompt(prompt_text, style=self.custom_style)
+                # TODO review history fab > help > quit > fab
+                # self.history.append_string(user_input)  # Explicitly add the command to history
+                should_exit = self.handle_command(user_input)
+                if should_exit:  # Check if the command was to exit
+                    break
+
+            except (EOFError, KeyboardInterrupt):
+                print("\nExiting interactive mode. Goodbye!")
+                break
+
+
+def main():
+    parser = CustomArgumentParser(description="Fabric CLI")
+
+    # Add the -c option for command line execution
+    parser.add_argument(
+        "-c",
+        "--command",
+        action="append",  # Allow multiple -c options
+        help="Run commands in non-interactive mode",
+    )
+
+    # -version and --version
+    parser.add_argument("-v", "--version", action="store_true")
+
+    subparsers = parser.add_subparsers(dest="command", required=False)
+
+    # Custom parsers
+    config_parser.register_parser(subparsers)
+
+    # Single parsers
+    parsers.register_ls_parser(subparsers)  # ls
+    parsers.register_mkdir_parser(subparsers)  # mkdir
+    parsers.register_cd_parser(subparsers)  # cd
+    parsers.register_rm_parser(subparsers)  # rm
+    parsers.register_mv_parser(subparsers)  # mv
+    parsers.register_cp_parser(subparsers)  # cp
+    parsers.register_exists_parser(subparsers)  # exists
+    parsers.register_pwd_parser(subparsers)  # pwd
+    parsers.register_open_parser(subparsers)  # open
+    parsers.register_export_parser(subparsers)  # export
+    parsers.register_import_parser(subparsers)  # import
+    parsers.register_set_parser(subparsers)  # set
+    parsers.register_get_parser(subparsers)  # get
+    parsers.register_clear_parser(subparsers)  # clear
+    parsers.register_ln_parser(subparsers)  # ln
+
+    jobs_parser.register_parser(subparsers)  # jobs
+    tables_parser.register_parser(subparsers)  # tables
+    acls_parser.register_parser(subparsers)  # acls
+    labels_parser.register_parser(subparsers)  # labels
+    api_parser.register_parser(subparsers)  # api
+    auth_parser.register_parser(subparsers)  # auth
+
+    # version
+    version_parser = subparsers.add_parser("version")
+    version_parser.set_defaults(func=_print_version)
+
+    args = parser.parse_args()
+
+    try:
+
+        if args.command == "auth" and args.auth_command == None:
+            auth_parser.show_help(args)
+            return
+
+        if args.command == "auth" and args.auth_command == "login":
+            if login.init(args):
+                if (
+                    state_config.get_config(constant.FAB_MODE)
+                    == constant.FAB_MODE_INTERACTIVE
+                ):
+                    # Initialize InteractiveCLI
+                    interactive_cli = InteractiveCLI(parser, subparsers)
+                    try:
+                        interactive_cli.start_interactive()
+                    except (KeyboardInterrupt, EOFError):
+                        print(
+                            "\nInteractive mode cancelled. Returning to previous menu."
+                        )
+
+        if args.command == "auth" and args.auth_command == "logout":
+            login.logout(args)
+            return
+
+        if args.command:
+            if args.command not in ["auth"]:
+
+                # Command line mode
+                parser.set_mode(constant.FAB_MODE_COMMANDLINE)
+
+                commands_execs = 0
+                for index, command in enumerate(args.command):
+
+                    command_parts = command.strip().split()
+
+                    if command_parts[0] in subparsers.choices:
+                        subparser = subparsers.choices[command_parts[0]]
+                        subparser_args = subparser.parse_args(command_parts[1:])
+
+                        if not command_parts[1:]:
+                            # Print help
+                            subparser_args.func(subparser_args)
+                        elif hasattr(subparser_args, "func"):
+                            # Call the associated function if it exists
+                            subparser_args.func(subparser_args)
+
+                        commands_execs = commands_execs + 1
+                        if not index == len(args.command) - 1:
+                            ui.print_grey("------------------------------")
+
+                    else:
+                        # ui.print_error(
+                        #     f"No function associated with the command, use 'fab -c'"
+                        # )
+                        parser.error(f"invalid choice: '{command.strip()}'")
+                        return
+
+                if commands_execs > 1:
+                    ui.print("\n")
+                    ui.print_done(f"{len(args.command)} commands executed.")
+        elif args.version:
+            _print_version()
+        else:
+            # Display help if "fab"
+            ui.display_help(commands)
+
+    except KeyboardInterrupt:
+        ui.print_error("Operation cancelled")
+        return
+    except Exception as e:
+        ui.print_error(f"Error: {e}")
+        return
+
+
+def _print_version():
+    ui.print(f"fab version {__version__} (2024)")
+    ui.print("https://github.com/microsoft/fabric-cli/releases/tag/v0.1.1")
+
+
+if __name__ == "__main__":
+    main()

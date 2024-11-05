@@ -1,0 +1,132 @@
+API_ENDPOINT_FABRIC = "api.fabric.microsoft.com"
+API_ENDPOINT_ONELAKE = "onelake.dfs.fabric.microsoft.com"
+API_USER_AGENT = "ms-fabric-cli"
+
+SCOPE_FABRIC_DEFAULT = ["https://analysis.windows.net/powerbi/api/.default"]
+SCOPE_ONELAKE_DEFAULT = ["https://storage.azure.com/.default"]
+
+# Auth
+AUTH_DEFAULT_AUTHORITY = "https://login.microsoftonline.com/common"
+# TODO create a 1st party app / onboarding https://learn.microsoft.com/en-us/troubleshoot/azure/entra/entra-id/governance/verify-first-party-apps-sign-in
+# Below is PowerShell, just for testing
+AUTH_DEFAULT_CLIENT_ID = "1950a258-227b-4e31-a9cf-717495945fc2"
+AUTH_TENANT_AUTHORITY = "https://login.microsoftonline.com/"
+
+WEB_URI = "https://app.powerbi.com/groups"
+
+# Env variables, always FAB_
+FAB_TOKEN = "fab_token"
+FAB_TOKEN_ONELAKE = "fab_token_onelake"
+FAB_REFRESH_TOKEN = "fab_refresh_token"
+FAB_SPN_CLIENT_ID = "fab_spn_client_id"
+FAB_SPN_CLIENT_SECRET = "fab_spn_client_secret"
+FAB_TENANT_ID = "fab_tenant_id"
+FAB_AUTHORITY = "fab_authority"
+FAB_AUTH_MODE = "fab_auth_mode"
+
+AUTH_KEYS = {
+    FAB_TOKEN: [],
+    FAB_TOKEN_ONELAKE: [],
+    FAB_REFRESH_TOKEN: [],
+    FAB_SPN_CLIENT_ID: [],
+    FAB_SPN_CLIENT_SECRET: [],
+    FAB_TENANT_ID: [],
+    FAB_AUTHORITY: [],
+    FAB_AUTH_MODE: ["user", "service_principal"],
+}
+
+FAB_MODE = "fab_mode"
+FAB_MODE_INTERACTIVE = "interactive"
+FAB_MODE_COMMANDLINE = "command_line"
+
+FAB_DEFAULT_CAPACITY = "fab_default_capacity"
+FAB_DEFAULT_CAPACITY_ID = "fab_default_capacity_id"
+
+FAB_OUTPUT = "fab_output"
+FAB_DEFAULT_EXPERIENCE = "data-engineering"
+
+# Settings that can be set with config set
+CONFIG_KEYS = {
+    FAB_MODE: ["interactive", "command_line"],
+    FAB_DEFAULT_CAPACITY: [],
+    FAB_OUTPUT: ["json", "markdown", "plain"],
+    FAB_TOKEN: [],
+    FAB_TOKEN_ONELAKE: [],
+    FAB_SPN_CLIENT_ID: [],
+    FAB_SPN_CLIENT_SECRET: [],
+    FAB_TENANT_ID: [],
+    # Add more keys and their respective allowed values as needed
+}
+
+# Command descriptions
+COMMAND_LOGIN_DESCRIPTION = "Authenticate fab with Fabric."
+COMMAND_FS_DESCRIPTION = "Workspace, item and file system operations."
+COMMAND_JOBS_DESCRIPTION = "Manage tasks and jobs."
+COMMAND_TABLES_DESCRIPTION = "Manage tables."
+COMMAND_SHORTCUTS_DESCRIPTION = "Manage shorcuts."
+COMMAND_ACLS_DESCRIPTION = "Manage permissions."
+COMMAND_CONFIG_DESCRIPTION = "Manage configuration settings."
+COMMAND_API_DESCRIPTION = "Make an authenticated API request."
+COMMAND_EXTENSIONS_DESCRIPTION = "Manage extensions."
+COMMAND_LABELS_DESCRIPTION = "Manage item labels."
+
+# Context
+CONTEXT_TYPE_TENANT = "tenant"
+CONTEXT_TYPE_WORKSPACE = "workspace"
+CONTEXT_TYPE_ITEM = "item"
+CONTEXT_TYPE_ONELAKE = "onelake"
+
+# Info
+INFO_EXISTS_TRUE = "true"
+INFO_EXISTS_FALSE = "false"
+INFO_CP_COMPLETED = "Copy completed"
+INFO_MV_COMPLETED = "Item moved or renamed"
+INFO_MKDIR_CREATING_WORKSPACE = "Creating a new workspace..."
+
+# Warnings
+WARNING_INVALID_WORKSPACE_NAME = "Invalid workspace name"
+WARNING_INVALID_ITEM_NAME = "Invalid item name"
+WARNING_INVALID_ITEM_TYPE = "Invalid item type"
+
+WARNING_OPERATION_CANCELLED = "Resource deletion cancelled"
+WARNING_NOT_SUPPORTED_ITEM = "Not supported in this item type"
+WARNING_DIFFERENT_ITEM_TYPES = "Different item types, review"
+WARNING_INVALID_PATHS = "Invalid, review from and to paths"
+WARNING_INVALID_SPECIAL_CHARACTERS = (
+    "Special caracters not supported for this item type"
+)
+
+WARNING_INVALID_LS_ONELAKE = "No more subdirectories supported for this item"
+WARNING_MKDIR_INVALID_ONELAKE = "Only supported within Lakehouse/Files/"
+WARNING_OPERATION_NO_RESULT = "Long Running Operation returned no result"
+
+
+# Error status
+ERROR_NOT_FOUND = "not_found"
+ERROR_UNAUTHORIZED = "unauthorized"
+ERROR_FORBIDDEN = "forbidden"
+ERROR_NOT_RUNNABLE = "not_runnable"
+ERROR_INVALID_PATH = "invalid_path"
+ERROR_OPERATION_FAILED = "long_running_operation_failed"
+ERROR_INVALID_JSON = "invalid_json"
+ERROR_AUTHENTICATION_FAILED = "authentication_failed"
+ERROR_INVALID_OPERATION = "invalid_operation"
+
+# Contextual commands
+OS_COMMANDS = {
+    "rm": {"windows": "del", "unix": "rm"},
+    "ls": {"windows": "dir", "unix": "ls"},
+    "mv": {"windows": "move", "unix": "mv"},
+    "cp": {"windows": "copy", "unix": "cp"},
+    "ln": {
+        "windows": "mklink",  # 'mklink' is used for symbolic links in Windows
+        "unix": "ln",
+    },
+    "clear": {
+        "windows": "cls",
+        "unix": "clear",
+    },
+}
+
+# DEBUG
+DEBUG = False

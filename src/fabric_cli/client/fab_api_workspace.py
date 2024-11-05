@@ -1,0 +1,118 @@
+import json
+
+from fabric_cli.client import fab_api_client as fabric_api
+from fabric_cli.client import fab_api_utils as api_utils
+
+
+def create_workspace(args, payload=None):
+    """https://learn.microsoft.com/en-us/rest/api/fabric/core/workspaces/create-workspace?tabs=HTTP"""
+
+    args.uri = "workspaces"
+    args.method = "post"
+
+    if payload is not None:
+        response = fabric_api.do_request(args, data=payload)
+    else:
+        response = fabric_api.do_request(args, Debug=False)
+
+    return response
+
+
+def list_workspaces(args):
+    """https://learn.microsoft.com/en-us/rest/api/fabric/core/workspaces/list-workspaces?tabs=HTTP"""
+
+    args.uri = "workspaces"
+    args.method = "get"
+
+    response = fabric_api.do_request(args)
+
+    return response
+
+
+def ls_workspace(args, workspace_id):
+    """https://learn.microsoft.com/en-us/rest/api/fabric/core/items/list-items?tabs=HTTP"""
+
+    args.uri = f"workspaces/{workspace_id}/items"
+    args.method = "get"
+
+    response = fabric_api.do_request(args)
+
+    return response
+
+
+def delete_workspace(args, bypass_confirmation=False):
+    """https://learn.microsoft.com/en-us/rest/api/fabric/core/workspaces/delete-workspace?tabs=HTTP"""
+
+    args.uri = f"workspaces/{args.ws_id}"
+    args.method = "delete"
+
+    return api_utils.delete_resource("workspace", args, bypass_confirmation)
+
+
+def get_workspace(args):
+    """https://learn.microsoft.com/en-us/rest/api/fabric/core/workspaces/get-workspace?tabs=HTTP"""
+
+    args.uri = f"workspaces/{args.ws_id}"
+    args.method = "get"
+
+    response = fabric_api.do_request(args)
+
+    return response
+
+
+def update_workspace(args, payload):
+    """https://learn.microsoft.com/en-us/rest/api/fabric/core/workspaces/update-workspace?tabs=HTTP"""
+
+    args.uri = f"workspaces/{args.ws_id}"
+    args.method = "patch"
+
+    response = fabric_api.do_request(args, data=payload)
+
+    return response
+
+
+# ACLS
+
+
+# There is another admin endpoint too https://learn.microsoft.com/en-us/rest/api/fabric/admin/workspaces/list-workspace-access-details?tabs=HTTP
+def acl_list_from_workspace(args):
+    """https://learn.microsoft.com/en-us/rest/api/fabric/core/workspaces/list-workspace-role-assignments?tabs=HTTP"""
+
+    args.uri = f"workspaces/{args.ws_id}/roleAssignments"
+    args.method = "get"
+
+    response = fabric_api.do_request(args)
+
+    return response
+
+
+def acl_delete_from_workspace(args):
+    """https://learn.microsoft.com/en-us/rest/api/fabric/core/workspaces/delete-workspace-role-assignment?tabs=HTTP"""
+
+    args.uri = f"workspaces/{args.ws_id}/roleAssignments/{args.id}"
+    args.method = "delete"
+
+    response = fabric_api.do_request(args)
+
+    return response
+
+def acl_get_from_workspace(args):
+    """https://learn.microsoft.com/en-us/rest/api/fabric/core/workspaces/delete-workspace-role-assignment?tabs=HTTP"""
+
+    args.uri = f"workspaces/{args.ws_id}/roleAssignments/{args.id}"
+    args.method = "delete"
+
+    response = fabric_api.do_request(args)
+
+    return response
+
+def acl_add_to_workspace(args, payload):
+    """https://learn.microsoft.com/en-us/rest/api/fabric/core/workspaces/add-workspace-role-assignment?tabs=HTTP"""
+
+    args.uri = f"workspaces/{args.ws_id}/roleAssignments"
+    args.method = "post"
+
+    response = fabric_api.do_request(args, data=payload)
+
+    return response
+

@@ -1,0 +1,230 @@
+# fab
+
+Work seamlessly with Microsoft Fabric from the command line.
+
+
+### Core commands
+
+- [fab cd](#fab-fs)
+- [fab cp (alias: copy)](#fab-fs)
+- [fab export](#fab-fs)
+- [fab exists](#fab-fs)
+- [fab import](#fab-fs)
+- [fab ls (alias: dir)](#fab-fs)
+- [fab ln (alias: mklink)](#fab-fs)
+- [fab mkdir](#fab-fs)
+- [fab mv (alias: move)](#fab-fs)
+- [fab open](#fab-fs)
+- [fab pwd](#fab-fs)
+- [fab rm (alias: del)](#fab-fs)
+- [fab set](#fab-fs)
+- [fab get](#fab-fs)
+
+
+### Resource commands
+- [fab acl](#fab-acl)
+- [fab job](#fab-job)
+- [fab label](#fab-label)
+- [fab table](#fab-table)
+
+
+### Additional commands
+
+- [fab api](#fab-api)
+- [fab auth](#fab-auth)
+- [fab config](#fab-config)
+- fab extension
+
+
+### fab fs
+Workspace, item and file system operations.
+
+```bash
+$ fab -c "[command] [args]"
+```
+
+| Subcommand | Description | Example |
+|---------|-------------|---------|
+| `cd` | Change to the specified directory | `cd /<path>` |
+| `cp` (copy) | Copy an item or file | `cp /<from_path> /<to_path> [-f]` |
+| `export` | Export an item | `export /<ws_name>.Workspace [-o] <local_path> [-f] ` |
+| `exists` | Check if a workspace, item, or file exists | `exists /<path>` |
+| `import` | Import an item (create/modify) | `import /<ws_name>.Workspace/<item>.Notebook [-i] <local_path> [-f]` |
+| `ln` (mklink) | Create a shortcut | `ln /<path> [--type <type>] [--target <target>] [--json <json>] [-f]` |
+| `ls` (dir) | List workspaces, items, and files | `ls /<path> [-l]` |
+| `mkdir` | Create a new workspace, item, or directory | `mkdir /<ws_name>.Workspace` |
+| `mv` (move) | Move or rename an item or file | `mv /<from_path> /<to_path> [-f]` |
+| `open` | Open a workspace or item in browser | `open /<ws_name>.Workspace` |
+| `pwd` | Print the current working directory | `pwd` |
+| `rm` (del) | Delete a workspace, item, or file | `rm /<ws_name>.Workspace [-f] [-r]` |
+| `set` | Set a workspace or item property | `set /<ws_name>.Workspace [-p] <json_path> [-i] <local_path or value> [-f]` |
+| `get` | Get a workspace or item property | `get /<ws_name>.Workspace [-p] <json_path> [-o] <local_path> [-f][-v]` |
+
+Flags:
+
+- `-f` : Force, no confirmation. Use with caution.
+- `-i` : Input, specify input file path.
+- `-l` : List details.
+- `-o` : Output, specify output file path.
+- `-p` : JSON path.
+- `-r` : Recursive, operate on all files and directories.
+- `-v` : Verbose output, all JSON properties.
+
+∟ [All commands](#fab)
+
+### fab acl
+ Manage permissions.
+
+```bash
+$ fab -c "acl [subcommand] [args]"
+```
+
+| Subcommand | Description | Example |
+|---------|-------------|---------|
+| `ls` (dir) | List ACLs for workspace, item or file | `acl ls /<path> [-l]` |
+| `rm` (del) | Remove an ACL from workspace or file| `acl rm /<path> [--identity <identity>] [-f]` |
+| `set` | Set access control on workspaces or files | `acl set /<path> [-i] <local_path> [-f]` |
+| `get` | Get ACL details for workspace or file| `acl get /<path> [-p] <json_path> [-o] <local_path>` |
+
+
+∟ [All commands](#fab)
+
+
+### fab job
+Manage tasks and jobs.
+
+```bash
+$ fab -c "job [subcommand] [args]"
+```
+
+| Subcommand | Description | Example |
+|---------|-------------|---------|
+| `start` | Start an item (async) | `job start /<path> [-t] <type> [--json <json>] [-w]` |
+| `run` | Run an item (sync) | `job run /<path> [-t] <type> [--json <json>]` |
+| `run-cancel` | Cancel an item or scheduled run | `job run-cancel /<path> [-t] <type> [--id <id>] [--schedule]` |
+| `run-list` | Retrieve the status of an item or sheduled job run | `job run-list /<path> [-t] <type> [--schedule]` |
+| `run-update` | Update a scheduled job | `job run-update /<path> [-t] <type> [--id <id>] [--json <json>] [--enabled or --disabled]` |
+| `run-sch` | Schedule a job for an item | `job run-update /<path> [-t] <type>  [--json <json>] [--enabled]` |
+| `run-status` | Get details of an item or sheduled job run |  `job run-status /<path> [-t] <type> [--id <id>] [--schedule]` |
+
+Flags:
+
+- `-t` : Job type (Auto, DefaultJob, RunNotebook, Pipeline, TableMaintenance, sparkjob). Default is Auto.
+- `--enabled` | `--disabled`: Enable or disable a scheduled job.
+- `--id` : Job instance or schedule ID.
+- `--json` : JSON payload for a job.
+- `--schedule` : Schedule a job.
+
+∟ [All commands](#fab)
+
+### fab label
+Manage item labels.
+
+```bash
+$ fab -c "label [subcommand] [args]"
+```
+
+| Subcommand | Description | Example |
+|---------|-------------|---------|
+| `set` | Set label to an item | `label set /<path> [--id <label_id>] [-f]` |
+| `rm` (del) | Remove label from an item | `label rm /<path>` |
+
+Flags:
+
+- `-f` : Force, no confirmation. Use with caution.
+- `--id` : Sensitivity label ID.
+
+∟ [All commands](#fab)
+
+### fab table
+Manage tables.
+
+```bash
+$ fab -c "table [subcommand] [args]"
+```
+
+| Subcommand | Description | Example |
+|---------|-------------|---------|
+| `load` | Load table | `table load /<path> [--file <file>] [--extension <ext>] [--mode <mode>] [--format <format>] [--json <json>] [-w]` |
+| `opt` | Optimize a table | `table opt /<path> [--json <json>] [-w]` |
+| `schema` | Show table schema | `table schema /<path>` |
+
+
+Flags:
+
+- `-w` : Wait. Default is `False`.
+- `--extension` : File extension to filter files.
+- `--file` : Path to the file or directory to load.
+- `--format` : `Csv` or `Parquet`.
+- `--json` : JSON payload for the table.
+- `--mode` : `Append` or `Overwrite`.
+
+∟ [All commands](#fab)
+
+### fab api
+Make an authenticated API request.
+
+
+```bash
+$ fab -c "api [subcommand] [args]"
+```
+
+| Subcommand | Description | Example |
+|---------|-------------|---------|
+| `get` | Perform GET request | `api get [--uri <uri>] [--param key=value] [--param key2=value2] [--header key=value] [--header key2=value2] [--show_headers]` |
+| `post` | Perform POST request | `api post [--uri <uri>] [--param key=value] [--param key2=value2] [--header key=value] [--header key2=value2] [--json <json>]  [--show_headers]` |
+| `put` | Perform PUT request | `api put [--uri <uri>] [--param key=value] [--param key2=value2] [--header key=value] [--header key2=value2] [--json <json>] [--show_headers]` |
+| `patch` | Perform PATCH request | `api patch [--uri <uri>] [--param key=value] [--param key2=value2] [--header key=value] [--header key2=value2] [--json <json>] [--show_headers]` |
+| `delete` | Perform DELETE request | `api delete [--uri <uri>] [--param key=value] [--param key2=value2] [--header key=value] [--header key2=value2] [--show_headers]` |
+
+Flags:
+
+- `--show_headers`: Include headers in the response.
+- `--json`: Request payload (inline JSON or file path).
+- `--uri`: API endpoint URI.
+- `--param`: Additional URI Query Parameter.
+- `--header`: Additional Request Header.
+
+∟ [All commands](#fab)
+
+### fab auth
+Authenticate fab with Microsoft Fabric.
+
+```bash
+$ fab -c "auth [subcommand] [args]"
+```
+
+| Subcommand | Description | Example |
+|---------|-------------|---------|
+| `login` | Log in to a Fabric account | `auth login` |
+| `logout` | Log out of a Fabric account | `auth logout` |
+
+The default authentication mode is a web-based browser flow (interactive). After completion, an authentication token will be stored in a plain text file in the package's installation directory. This token can be used for future requests, so it's crucial to set proper permissions on the file to prevent unauthorized access.
+
+Alternatively, fab can use the authentication token found in environment variables. This method is most suitable for "headless" use of fab such as in automation. Set `FAB_TOKEN`, `FAB_TOKEN_ONELAKE` and `FAB_TENANT_ID` environment variables.
+
+To authenticate using a service principal, select the service principal option or run:
+
+`fab auth login [--u <client_id>] [--p <client_secret>] [--tenant <tenant_id>]`
+
+Ensure the following tenant settings are enabled: *"Allow service principals to use Power BI APIs"* and *"Users can access data stored in OneLake with external apps"*. The service principal must also have access to at least one workspace with an assigned role.
+
+∟ [All commands](#fab)
+
+### fab config
+Display or change configuration settings for `fab`.
+
+```bash
+$ fab -c "config [subcommand] [args]"
+```
+
+| Subcommand | Description | Example |
+|---------|-------------|---------|
+| `clear-cache` | Clear the cli cache | `config clear-cache` |
+| `get` | Print the value of a given configuration key | `config get <key>` |
+| `ls` (dir) | Print a list of configuration keys and values | `config ls` |
+| `set` | Update configuration with a value for the given key | `config set <key> <value>` |
+
+See [environment variables and settings](./environment.md).
+
+∟ [All commands](#fab)

@@ -1,0 +1,52 @@
+name: fab:build
+
+on:
+  pull_request:
+    branches:
+      - ignite/sneak-py
+
+jobs:
+  build:
+    name: Build CLI
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v4
+        with:
+          python-version: "3.12"
+
+      # Install pip and setuptools with the versions from requirements.txt
+      - name: Install specific pip and setuptools versions
+        run: |
+          python3 -m pip install --upgrade 'pip>=9.0.1'
+          python3 -m pip install 'setuptools>=65.5.1'
+          python3 -m pip install 'tox>=4.23.2'
+
+      # Install build dependencies
+      - name: Install build tools
+        run: python3 -m pip install wheel
+
+      # Run tox to run linting and tests
+      - name: Run tox
+        run: tox
+
+      # Build the package (equivalent to: python3 setup.py sdist)
+      - name: Build package
+        run: python3 setup.py sdist
+
+      # Move the built package to the build folder
+      - name: Move built package to build folder
+        run: |
+          mkdir -p build
+          mv dist/fabric-cli-*.tar.gz build/
+
+      # Upload the built package as an artifact
+      - name: Upload built package
+        uses: actions/upload-artifact@v3
+        with:
+          name: fabric-cli-package
+          path: build/fabric-cli-*.tar.gz

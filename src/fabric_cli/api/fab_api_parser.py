@@ -1,0 +1,62 @@
+import sys
+
+from fabric_cli.utils import fab_ui as ui
+from fabric_cli import constant
+
+from fabric_cli.api import fab_api as api
+
+commands = {
+    "Commands": {
+        "get": "Perform a GET request.",
+        "post": "Perform a POST request.",
+        "put": "Perform a PUT request.",
+        "patch": "Perform a PATCH request.",
+        "delete": "Perform a DELETE request.",
+    },
+}
+
+
+def register_parser(subparsers):
+    parser = subparsers.add_parser("api", help="API operations")
+    parser.set_defaults(func=show_help)
+    subparsers_api = parser.add_subparsers(dest="api_command")
+
+    add_api_subparser(subparsers_api, "get", method="get")
+    add_api_subparser(subparsers_api, "post", method="post")
+    add_api_subparser(subparsers_api, "put", method="put")
+    add_api_subparser(subparsers_api, "patch", method="patch")
+    add_api_subparser(subparsers_api, "delete", method="delete")
+
+
+def add_api_subparser(subparsers, command, method="get"):
+    sp_api = subparsers.add_parser(
+        command, help=f"Invoke Fabric API with {method.upper()} method."
+    )
+    sp_api.add_argument("--uri", required=True, help="API endpoint URI")
+    sp_api.add_argument(
+        "--method",
+        required=False,
+        default=method,
+        choices=["get", "post", "delete", "put", "patch"],
+        help="HTTP method (default: get)",
+    )
+    sp_api.add_argument(
+        "--json", nargs="+", default=None, help="Request body (if applicable)"
+    )
+    sp_api.add_argument(
+        "--audience",
+        required=False,
+        default=None,
+        choices=["fabric", "storage"],
+        help="Audience for token",
+    )
+    sp_api.add_argument("--param", action="append", help="Query parameters")
+    sp_api.add_argument("--header", action="append", help="Additional headers")
+    sp_api.add_argument(
+        "--show_headers", action="store_true", help="Include headers in output"
+    )
+    sp_api.set_defaults(func=api.request_command)
+
+
+def show_help(args):
+    ui.display_help(commands, custom_header=constant.COMMAND_API_DESCRIPTION)
