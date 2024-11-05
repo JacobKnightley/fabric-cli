@@ -15,7 +15,7 @@ def exec_command(args):
 
     # Using the file paramter
     # 1. Check if the file is a single file or a directory
-    path_type, context = handle_context.get_command_context(args.file, raise_error=True)
+    path_type, context = handle_context.get_command_context(args.file, False)
 
     # Check if the path is a file or a folder
     # Get the item from onelake to check if it is a file or a folder

@@ -10,7 +10,7 @@ from fabric_cli.utils.fab_auth import FabAuth
 from collections import deque
 
 
-def get_command_context(local_path, raise_error=False):
+def get_command_context(local_path, raise_error=True):
     """Get the context of the command based on the path and the context.
     Args:
         local_path (str): The path provided in the command.
@@ -42,7 +42,7 @@ def get_command_context(local_path, raise_error=False):
     return path_type, local_context
 
 
-def process_path_part(path_parts, context: deque, raise_error=False):
+def process_path_part(path_parts, context: deque, raise_error=True):
     """Process the path parts and determine the context"""
 
     if not path_parts:
@@ -88,6 +88,11 @@ def process_path_part(path_parts, context: deque, raise_error=False):
                     return process_path_part(path_parts, context, raise_error)
                 case "workspace":
                     ws_id = cur_ctxt["workspace_id"]
+                    if ws_id is None:
+                        raise CustomError(
+                            f"Workspace not found: {cur_ctxt['workspace_name']}",
+                            constant.ERROR_NOT_FOUND,
+                        )
                     item_name = val_and_norm_item_name(path_part)
                     try:
                         item_id = mem_store.get_item_id(tenant_id, ws_id, item_name)
@@ -114,6 +119,11 @@ def process_path_part(path_parts, context: deque, raise_error=False):
                     # TODO: Validate item type
                     ws_id = cur_ctxt["workspace_id"]
                     item_id = cur_ctxt["item_id"]
+                    if item_id is None:
+                        raise CustomError(
+                            f"Item not found: {cur_ctxt['item_name']}",
+                            constant.ERROR_NOT_FOUND,
+                        )
                     result = {}
                     result["third_part"] = f"{path_part}/" + "/".join(path_parts)
                     return {
@@ -128,7 +138,7 @@ def process_path_part(path_parts, context: deque, raise_error=False):
                     }
 
 
-def process_absolute_path(path, raise_error=False):
+def process_absolute_path(path, raise_error=True):
     """Process absolute path and return the corresponding context (tenant, workspace, item)."""
     path_parts = deque(path.split("/"))
 

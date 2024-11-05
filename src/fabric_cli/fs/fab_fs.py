@@ -37,7 +37,7 @@ def cd_command(args):
 
 def mkdir_command(args):
     try:
-        path_type, context = handle_context.get_command_context(args.directory)
+        path_type, context = handle_context.get_command_context(args.directory, False)
         fs_mkdir.exec_command(args, path_type, context)
     except CustomError as e:
         logger.log_error(str(e), e.status_code)
@@ -73,7 +73,7 @@ def cp_command(args):
 
 def exists_command(args):
     try:
-        path_type, context = handle_context.get_command_context(args.directory)
+        path_type, context = handle_context.get_command_context(args.directory, False)
         fs_exists.exec_command(args, path_type, context)
     except CustomError as e:
         logger.log_error(str(e), e.status_code)
@@ -125,7 +125,7 @@ def set_command(args):
 
 def ln_command(args):
     try:
-        path_type, context = handle_context.get_command_context(args.directory)
+        path_type, context = handle_context.get_command_context(args.directory, False)
         fs_ln.exec_command(args, path_type, context)
     except CustomError as e:
         logger.log_error(str(e), e.status_code)
@@ -183,7 +183,7 @@ def extract_from_to_paths(args):
                 )
                 args.directory = combined_paths[i:]
                 to_path_type, to_context = handle_context.get_command_context(
-                    args.directory
+                    args.directory, raise_error=False
                 )
                 return from_path_type, from_context, to_path_type, to_context
             except CustomError:

@@ -118,7 +118,7 @@ def parse_config_args(args):
 
 def add_item_props_to_args(args):
 
-    path_type, context = handle_context.get_command_context(args.path, raise_error=True)
+    path_type, context = handle_context.get_command_context(args.path)
     if context["type"] != "item":
         raise CustomError(
             "Invalid path. Please provide a valid item path.",
