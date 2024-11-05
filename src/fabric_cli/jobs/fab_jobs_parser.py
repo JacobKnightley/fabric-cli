@@ -194,7 +194,7 @@ def register_parser(subparsers):
     run_update_parser.add_argument(
         "--json",
         nargs="+",
-        required=True,
+        required=False,
         help="Schedule configuration json string or file path",
     )
     run_update_parser.add_argument(

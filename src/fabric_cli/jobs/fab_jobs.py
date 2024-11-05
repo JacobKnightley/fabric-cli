@@ -85,6 +85,7 @@ def parse_instance_parameters(args):
 def parse_config_args(args):
     # Helper function to parse the execution data into a correct json format
     if getattr(args, "json", None) is None:
+        args.configuration = None
         return
 
     # Normalize the content array to a single string without quotes in case is an list
