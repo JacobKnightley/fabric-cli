@@ -332,7 +332,7 @@ def main():
 
 def _print_version():
     ui.print(f"fab version {__version__} (2024)")
-    ui.print("https://github.com/microsoft/fabric-cli/releases/tag/v0.1.1")
+    ui.print("https://github.com/microsoft/fabric-cli/releases/tag/v0.1.3")
 
 
 if __name__ == "__main__":
