@@ -1,8 +1,6 @@
-import sys
-
-from fabric_cli.utils import fab_ui as ui
 from fabric_cli import constant
-
+from fabric_cli.utils import fab_ui as ui
+from fabric_cli.utils import fab_error_parser as error_parser
 from fabric_cli.api import fab_api as api
 
 commands = {
@@ -32,13 +30,14 @@ def add_api_subparser(subparsers, command, method="get"):
     sp_api = subparsers.add_parser(
         command, help=f"Invoke Fabric API with {method.upper()} method."
     )
-    sp_api.add_argument("--uri", required=True, help="API endpoint URI")
+    sp_api.add_argument("--uri", metavar="", required=True, help="API endpoint URI")
     sp_api.add_argument(
         "--method",
         required=False,
         default=method,
-        choices=["get", "post", "delete", "put", "patch"],
-        help="HTTP method (default: get)",
+        metavar="",
+        #choices=["get", "post", "delete", "put", "patch"],
+        help="HTTP method (get, post, post, delete, put, patch). Default: get",
     )
     sp_api.add_argument(
         "--json", nargs="+", default=None, help="Request body (if applicable)"
@@ -47,14 +46,17 @@ def add_api_subparser(subparsers, command, method="get"):
         "--audience",
         required=False,
         default=None,
-        choices=["fabric", "storage"],
-        help="Audience for token",
+        metavar="",
+        #choices=["fabric", "storage"],
+        help="Audience for token (fabric, storage)",
     )
-    sp_api.add_argument("--param", action="append", help="Query parameters")
-    sp_api.add_argument("--header", action="append", help="Additional headers")
+    sp_api.add_argument("--param", metavar="", action="append", help="Query parameters")
+    sp_api.add_argument("--header", metavar="", action="append", help="Additional headers")
     sp_api.add_argument(
         "--show_headers", action="store_true", help="Include headers in output"
     )
+
+    sp_api.usage = f"{error_parser.get_usage_prog(sp_api)}"
     sp_api.set_defaults(func=api.request_command)
 
 

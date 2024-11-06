@@ -1,4 +1,5 @@
-import argparse, sys
+import argparse, sys, re
+import textwrap
 
 from prompt_toolkit import PromptSession
 from prompt_toolkit.history import InMemoryHistory
@@ -57,12 +58,59 @@ commands = {
 }
 
 
+class CustomHelpFormatter(argparse.HelpFormatter):
+    # def __init__(self, prog):
+    def __init__(self, prog, examples=None, *args, **kwargs):
+        super().__init__(prog, *args, **kwargs)
+        self.examples = examples or []
+
+    def _format_args(self, action, default_metavar):
+        # If `nargs` is '*' or '+', show only the metavar without '[...]'
+        if action.nargs in ("*", "+"):
+            if action.option_strings:
+                return ""
+            else:
+                return f"<{default_metavar}>"
+        return super()._format_args(action, default_metavar)
+
+    def format_help(self):
+        help_message = super().format_help()
+
+        # Perform the necessary replacements
+        help_message = help_message.replace("usage:", "Usage:")
+        help_message = help_message.replace("positional arguments:", "Arg(s):")
+        help_message = help_message.replace("options:", "Flags:")
+
+        # TODO Add more customization here
+        help_message = help_message.replace(
+            "  -h, --help       show this help message and exit\n", ""
+        )
+        help_message = help_message.replace("  -help\n", "")
+        help_message = help_message.replace("[-h] ", "")
+        help_message = help_message.replace("[-help] ", "")
+        help_message = help_message.replace("[-help]", "")
+        help_message = help_message.replace(
+            "show this help message and exit", "Show help for command"
+        )
+
+        if self.examples:
+            help_message += "\nExamples:\n"
+            for example in self.examples:
+                help_message += f"  {example}\n"
+
+        return help_message + "\n"
+
+
 class CustomArgumentParser(argparse.ArgumentParser):
-    def __init__(self, *args, **kwargs):
+    def __init__(self, *args, examples=None, **kwargs):
+        kwargs["formatter_class"] = lambda prog: CustomHelpFormatter(
+            prog, examples=examples
+        )
         super().__init__(*args, **kwargs)
         # Add custom help flags
         self.add_argument("-help", action="help")
         self.mode = constant.FAB_MODE_COMMANDLINE
+        self.examples = examples or []
 
     def print_help(self, file=None):
         command_name = self.prog.split()[-1]
@@ -82,13 +130,6 @@ class CustomArgumentParser(argparse.ArgumentParser):
         if command_name in help_functions:
             help_functions[command_name]()
         else:
-            # TODO CustomHelpFormatter
-            # temp_parser = argparse.ArgumentParser(
-            #     prog=self.prog,
-            #     description=self.description,
-            #     formatter_class=CustomHelpFormatter,  # Use the custom formatter here
-            # )
-            # temp_parser.print_help(file)
             super().print_help(file)
 
     def set_mode(self, mode):

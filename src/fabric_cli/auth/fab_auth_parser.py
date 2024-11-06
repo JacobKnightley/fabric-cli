@@ -1,5 +1,6 @@
 from fabric_cli import constant
 from fabric_cli.utils import fab_ui as ui
+from fabric_cli.utils import fab_error_parser as error_parser
 from fabric_cli.auth import fab_auth as auth
 
 
@@ -17,16 +18,30 @@ def register_parser(subparsers):
     auth_subparsers = parser.add_subparsers(dest="auth_command", required=False)
 
     # Subcommand for 'login'
-    login_parser = auth_subparsers.add_parser("login", help="Execute login command.")
-    login_parser.add_argument("--u", required=False)
-    login_parser.add_argument("--p", required=False)
-    login_parser.add_argument("--tenant", required=False)
+    login_examples = [
+        "# login (interactive mode)",
+        "$ auth login\n",
+        "# service principal auth (command line mode)",
+        "$ fab -c 'auth login --u <client_id> --p <client_secret> --tenant <tenant_id>'",
+    ]
+    login_parser = auth_subparsers.add_parser(
+        "login",
+        help="Execute login command.",
+        examples=login_examples,
+    )
+    login_parser.add_argument("--u", metavar="", required=False, help="Client ID")
+    login_parser.add_argument("--p", metavar="", required=False, help="Client secret")
+    login_parser.add_argument("--tenant", metavar="", required=False, help="Client ID")
 
-
+    login_parser.usage = f"{error_parser.get_usage_prog(login_parser)}"
     login_parser.set_defaults(func=auth.init)
 
     # Subcommand for 'logout'
-    logout_parser = auth_subparsers.add_parser("logout", help="Execute logout command.")
+    logout_parser = auth_subparsers.add_parser(
+        "logout", help="Execute logout command.", examples=[]
+    )
+
+    logout_parser.usage = f"{error_parser.get_usage_prog(logout_parser)}"
     logout_parser.set_defaults(func=auth.logout)
 
 

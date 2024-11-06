@@ -54,3 +54,22 @@ def invalid_for_command_line_mode():
         f"Usage:  fab -c '<command> <subcommand> [flags]' or enter interactive mode\n"
     )
     ui.print(custom_message)
+
+
+def get_usage_prog(parser):
+    # Removes 'fab' from %(prog)s
+    # Start with the command (like "acl ls" or "acl dir")
+    command_part = " ".join(parser.prog.split()[-2:])
+
+    # Collect positional arguments in `<...>`
+    pos_args = [f"<{arg.dest}>" for arg in parser._get_positional_actions()]
+
+    # Collect optional (flag) arguments in `[...]`
+    opt_args = [
+        f"[{arg.option_strings[0]}]"
+        for arg in parser._get_optional_actions()
+        if arg.option_strings
+    ]
+
+    # Combine parts for the final usage string
+    return f"{command_part} {' '.join(pos_args)} {' '.join(opt_args)}"
