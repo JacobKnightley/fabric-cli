@@ -27,7 +27,7 @@ def _check_if_workspace_exists(workspace_name, args):
         if workspace_id:
             ui.print_done(f"{COMMAND} {constant.INFO_EXISTS_TRUE}")
     except Exception as e:
-        logger.log_warning(f"{COMMAND} {constant.INFO_EXISTS_FALSE}")
+        ui.print_done(f"{COMMAND} {constant.INFO_EXISTS_FALSE}")
 
 
 def _check_if_item_exists(item_name, workspace_name, args):
@@ -43,11 +43,11 @@ def _check_if_item_exists(item_name, workspace_name, args):
                 ui.print_done(f"{COMMAND} {constant.INFO_EXISTS_TRUE}")
                 return
 
-            # If ws_items is empty or workspace_id is valid but not found
-            logger.log_warning(f"{COMMAND} {constant.INFO_EXISTS_FALSE}")
+        # If ws_items is empty or workspace_id is valid but not found
+        ui.print_done(f"{COMMAND} {constant.INFO_EXISTS_FALSE}")
 
     except Exception as e:
-        logger.log_warning(f"{COMMAND} {constant.INFO_EXISTS_FALSE}")
+        ui.print_done(f"{COMMAND} {constant.INFO_EXISTS_FALSE}")
 
 
 def _check_if_onelake_file_directory_exists(context, args):
@@ -65,8 +65,8 @@ def _check_if_onelake_file_directory_exists(context, args):
         response = onelake_api.list_tables_files_recursive(args)
 
         if response.status_code == 404:
-            logger.log_warning(f"{COMMAND} {constant.INFO_EXISTS_FALSE}")
+            ui.print_done(f"{COMMAND} {constant.INFO_EXISTS_FALSE}")
         else:
             ui.print_done(f"{COMMAND} {constant.INFO_EXISTS_TRUE}")
     except Exception as e:
-        logger.log_warning(f"{COMMAND} {constant.INFO_EXISTS_FALSE}")
+        ui.print_done(f"{COMMAND} {constant.INFO_EXISTS_FALSE}")

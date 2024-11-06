@@ -45,20 +45,20 @@ $ fab -c "[command] [args]"
 
 | Subcommand | Description | Example |
 |---------|-------------|---------|
-| `cd` | Change to the specified directory | `cd /<path>` |
-| `cp` (copy) | Copy an item or file | `cp /<from_path> /<to_path> [-f]` |
-| `export` | Export an item | `export /<ws_name>.Workspace [-o] <local_path> [-f] ` |
-| `exists` | Check if a workspace, item, or file exists | `exists /<path>` |
-| `import` | Import an item (create/modify) | `import /<ws_name>.Workspace/<item>.Notebook [-i] <local_path> [-f]` |
-| `ln` (mklink) | Create a shortcut | `ln /<path> [--type <type>] [--target <target>] [--json <json>] [-f]` |
-| `ls` (dir) | List workspaces, items, and files | `ls /<path> [-l]` |
-| `mkdir` | Create a new workspace, item, or directory | `mkdir /<ws_name>.Workspace` |
-| `mv` (move) | Move or rename an item or file | `mv /<from_path> /<to_path> [-f]` |
-| `open` | Open a workspace or item in browser | `open /<ws_name>.Workspace` |
+| `cd` | Change to the specified directory | `cd <path>` |
+| `cp` (copy) | Copy an item or file | `cp <from_path> <to_path> [-f]` |
+| `export` | Export an item | `export <ws_name>.workspace [-o] <local_path> [-f] ` |
+| `exists` | Check if a workspace, item, or file exists | `exists <path>` |
+| `import` | Import an item (create/modify) | `import <ws_name>.workspace/<item>.notebook [-i] <local_path> [-f]` |
+| `ln` (mklink) | Create a shortcut | `ln <path> [--type <type>] [--target <target>] [--json <json>] [-f]` |
+| `ls` (dir) | List workspaces, items, and files | `ls <path> [-l]` |
+| `mkdir` | Create a new workspace, item, or directory | `mkdir <ws_name>.workspace` |
+| `mv` (move) | Move or rename an item or file | `mv <from_path> <to_path> [-f]` |
+| `open` | Open a workspace or item in browser | `open <ws_name>.workspace` |
 | `pwd` | Print the current working directory | `pwd` |
-| `rm` (del) | Delete a workspace, item, or file | `rm /<ws_name>.Workspace [-f] [-r]` |
-| `set` | Set a workspace or item property | `set /<ws_name>.Workspace [-p] <json_path> [-i] <local_path or value> [-f]` |
-| `get` | Get a workspace or item property | `get /<ws_name>.Workspace [-p] <json_path> [-o] <local_path> [-f][-v]` |
+| `rm` (del) | Delete a workspace, item, or file | `rm <ws_name>.workspace [-f]` |
+| `set` | Set a workspace or item property | `set <ws_name>.workspace [-p] <json_path> [-i] <local_path or value> [-f]` |
+| `get` | Get a workspace or item property | `get <ws_name>.workspace [-p] <json_path> [-o] <local_path> [-f][-v]` |
 
 Flags:
 

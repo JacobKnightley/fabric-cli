@@ -59,7 +59,7 @@ def invalid_for_command_line_mode():
 def get_usage_prog(parser):
     # Removes 'fab' from %(prog)s
     # Start with the command (like "acl ls" or "acl dir")
-    command_part = " ".join(parser.prog.split()[-2:])
+    command_part = " ".join(parser.prog.split()[1:])
 
     # Collect positional arguments in `<...>`
     pos_args = [f"<{arg.dest}>" for arg in parser._get_positional_actions()]

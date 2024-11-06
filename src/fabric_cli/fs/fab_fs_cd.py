@@ -4,7 +4,7 @@ from fabric_cli.utils import fab_ui as ui
 from fabric_cli.utils import fab_mem_store as mem_store
 
 
-COMMAND = "cd (dir):"
+COMMAND = "cd:"
 
 
 def exec_command(args, path_type, context):

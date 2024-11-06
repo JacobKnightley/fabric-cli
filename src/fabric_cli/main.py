@@ -81,7 +81,7 @@ class CustomHelpFormatter(argparse.HelpFormatter):
         help_message = help_message.replace("positional arguments:", "Arg(s):")
         help_message = help_message.replace("options:", "Flags:")
 
-        # TODO Add more customization here
+        # Add more customization here
         help_message = help_message.replace(
             "  -h, --help       show this help message and exit\n", ""
         )

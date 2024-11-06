@@ -6,9 +6,15 @@ from fabric_cli.utils import fab_error_parser as error_parser
 
 # Command for 'ls' ('dir')
 def register_ls_parser(subparsers):
-    ls_parser = subparsers.add_parser("ls", aliases=["dir"])
+    ls_examples = [
+        "# list all workspaces with details",
+        "$ ls -l\n",
+        "# list lakehouse tables",
+        "$ ls w1.workspace/lh1.lakehouse/Tables",
+    ]
+    ls_parser = subparsers.add_parser("ls", aliases=["dir"], examples=ls_examples)
     ls_parser.add_argument(
-        "directory", nargs="*", type=str, default=None, help="Directory path"
+        "path", nargs="*", type=str, default=None, help="Directory path"
     )
     ls_parser.add_argument(
         "-l", required=False, action="store_true", help="Show detailed output"
@@ -20,8 +26,14 @@ def register_ls_parser(subparsers):
 
 # Command for 'mkdir'
 def register_mkdir_parser(subparsers):
-    mkdir_parser = subparsers.add_parser("mkdir")
-    mkdir_parser.add_argument("directory", nargs="+", type=str, help="Directory path")
+    mkdir_examples = [
+        "# create an empty notebook",
+        "$ mkdir ws1.workspace/nb1.notebook\n",
+        "# create a directory (Lakehouse only)",
+        "$ mkdir ws1.workspace/lh1.lakehouse/Files/mydir",
+    ]
+    mkdir_parser = subparsers.add_parser("mkdir", examples=mkdir_examples)
+    mkdir_parser.add_argument("path", nargs="+", type=str, help="Directory path")
 
     mkdir_parser.usage = f"{error_parser.get_usage_prog(mkdir_parser)}"
     mkdir_parser.set_defaults(func=fs.mkdir_command)
@@ -29,8 +41,14 @@ def register_mkdir_parser(subparsers):
 
 # Command for 'cd'
 def register_cd_parser(subparsers):
-    cd_parser = subparsers.add_parser("cd", help="Change directory")
-    cd_parser.add_argument("directory", nargs="+", type=str, help="Directory path")
+    cd_examples = [
+        "# using absolute path",
+        "$ cd /ws1.workspace/nb1.notebook\n",
+        "# using relative path",
+        "(#ws1.workspace)$ cd ../ws2.warehouse",
+    ]
+    cd_parser = subparsers.add_parser("cd", help="Change directory", examples=cd_examples)
+    cd_parser.add_argument("path", nargs="+", type=str, help="Directory path")
 
     cd_parser.usage = f"{error_parser.get_usage_prog(cd_parser)}"
     cd_parser.set_defaults(func=fs.cd_command)
@@ -38,10 +56,16 @@ def register_cd_parser(subparsers):
 
 # Command for 'rm' ('del')
 def register_rm_parser(subparsers):
-    rm_parser = subparsers.add_parser("rm", aliases=["del"])
-    rm_parser.add_argument("directory", nargs="+", type=str, help="Directory path")
+    rm_examples = [
+        "# remove selected items from a workspace (selective)",
+        "$ rm ws1.workspace\n",
+        "# remove a table",
+        "$ rm lh1.Lakehouse/Tables/fabtbl",
+    ]
+    rm_parser = subparsers.add_parser("rm", aliases=["del"], examples=rm_examples)
+    rm_parser.add_argument("path", nargs="+", type=str, help="Directory path")
+    #rm_parser.add_argument("-r", required=False, action="store_true", help="Recursive")
     rm_parser.add_argument("-f", required=False, action="store_true", help="Force")
-    rm_parser.add_argument("-r", required=False, action="store_true", help="Recursive")
 
     rm_parser.usage = f"{error_parser.get_usage_prog(rm_parser)}"
     rm_parser.set_defaults(func=fs.rm_command)
@@ -78,14 +102,14 @@ def register_cp_parser(subparsers):
 
 # Command for 'exists'
 def register_exists_parser(subparsers):
-    examples = [
-        "# add example",
-        "$ exists <>\n",
-        "# this is a comment",
-        "$ exists <second example>",
+    exists_examples = [
+        "# check if a workspace exists",
+        "$ exists ws1.workspace\n",
+        "# check if an item exists",
+        "$ exists ws1.workspace/lh1.lakehouse",
     ]
-    exists_parser = subparsers.add_parser("exists", examples=examples)
-    exists_parser.add_argument("directory", nargs="+", type=str, help="Directory path")
+    exists_parser = subparsers.add_parser("exists", examples=exists_examples)
+    exists_parser.add_argument("path", nargs="+", type=str, help="Directory path")
 
     exists_parser.usage = f"{error_parser.get_usage_prog(exists_parser)}"
     exists_parser.set_defaults(func=fs.exists_command)
@@ -101,8 +125,14 @@ def register_pwd_parser(subparsers):
 
 # Command for 'open'
 def register_open_parser(subparsers):
-    open_parser = subparsers.add_parser("open")
-    open_parser.add_argument("directory", nargs="+", type=str, help="Directory path")
+    open_examples = [
+        "# open a workspace in the browser",
+        "$ open ws1.workspace\n",
+        "# open a Power BI report in the browser",
+        "$ open ws1.workspace/rep1.report",
+    ]
+    open_parser = subparsers.add_parser("open", examples=open_examples)
+    open_parser.add_argument("path", nargs="+", type=str, help="Directory path")
 
     open_parser.usage = f"{error_parser.get_usage_prog(open_parser)}"
     open_parser.set_defaults(func=fs.open_command)
@@ -111,7 +141,7 @@ def register_open_parser(subparsers):
 # Command for 'export'
 def register_export_parser(subparsers):
     export_parser = subparsers.add_parser("export")
-    export_parser.add_argument("directory", nargs="+", type=str, help="Directory path")
+    export_parser.add_argument("path", nargs="+", type=str, help="Directory path")
     export_parser.add_argument(
         "-o", nargs="+", metavar="", required=True, help="Output path for export"
     )
@@ -124,7 +154,7 @@ def register_export_parser(subparsers):
 # Command for 'get'
 def register_get_parser(subparsers):
     get_parser = subparsers.add_parser("get")
-    get_parser.add_argument("directory", nargs="+", type=str, help="Directory path")
+    get_parser.add_argument("path", nargs="+", type=str, help="Directory path")
     get_parser.add_argument(
         "-p", metavar="", required=False, help="JSON path to filter"
     )
@@ -141,7 +171,7 @@ def register_get_parser(subparsers):
 # Command for 'import'
 def register_import_parser(subparsers):
     import_parser = subparsers.add_parser("import")
-    import_parser.add_argument("directory", nargs="+", type=str, help="Directory path")
+    import_parser.add_argument("path", nargs="+", type=str, help="Directory path")
     import_parser.add_argument(
         "-i", nargs="+", required=True, help="Input JSON path for import"
     )
@@ -154,7 +184,7 @@ def register_import_parser(subparsers):
 # Command for 'set'
 def register_set_parser(subparsers):
     set_parser = subparsers.add_parser("set")
-    set_parser.add_argument("directory", nargs="+", type=str, help="Directory path")
+    set_parser.add_argument("path", nargs="+", type=str, help="Directory path")
     set_parser.add_argument("-p", metavar="", help="JSON path to filter")
     set_parser.add_argument(
         "-i", nargs="+", required=True, help="Input path for replace"
@@ -175,7 +205,7 @@ def register_clear_parser(subparsers):
 # Command for 'ln' ('mklink')
 def register_ln_parser(subparsers):
     ln_parser = subparsers.add_parser("ln", aliases=["mklink"])
-    ln_parser.add_argument("directory", nargs="+", type=str, help="Directory path")
+    ln_parser.add_argument("path", nargs="+", type=str, help="Directory path")
     ln_parser.add_argument(
         "--type",
         required=True,

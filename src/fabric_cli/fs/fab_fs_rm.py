@@ -1,5 +1,4 @@
-import os
-import re
+import os, re
 
 from fabric_cli import constant, logger
 from fabric_cli.fs import fab_fs as fs
@@ -16,25 +15,23 @@ COMMAND = f"{ui.get_os_specific_command('rm')}:"
 
 
 def exec_command(args, path_type, context):
-    recursive = bool(args.r)
     force_delete = bool(args.f)
 
     if context["type"] == constant.CONTEXT_TYPE_WORKSPACE:
-        _rm_workspace(context["workspace_name"], args, recursive, force_delete)
+        _rm_workspace(context["workspace_name"], args, force_delete)
     elif context["type"] == constant.CONTEXT_TYPE_ITEM:
         _rm_item(
             context["item_name"],
             context["workspace_name"],
             args,
-            recursive,
             force_delete,
         )
     elif context["type"] == constant.CONTEXT_TYPE_ONELAKE:
-        _rm_onelake(context, args, recursive, force_delete)
+        _rm_onelake(context, args, force_delete)
 
 
-def _rm_workspace(workspace_name, args, recursive, force_delete):
-    """Remove the specified workspace, optionally deleting recursively and forcefully based on the provided flags."""
+def _rm_workspace(workspace_name, args, force_delete):
+    """Remove the specified workspace, optionally deleting forcefully based on the provided flags."""
     tenant_id = Context().get_tenant_id()
 
     try:
@@ -47,9 +44,9 @@ def _rm_workspace(workspace_name, args, recursive, force_delete):
         ws_items = mem_store.get_workspace_items(
             tenant_id=tenant_id, workspace_id=workspace_id
         )
-        if recursive:
+        if force_delete:
             logger.log_warning(
-                f"Executing recursive delete: Use with caution! This will delete {len(ws_items)} underlying items"
+                f"Executing force delete: Use with caution! This will delete {len(ws_items)} underlying items"
             )
 
             if workspace_api.delete_workspace(args, force_delete):
@@ -95,7 +92,7 @@ def _rm_workspace(workspace_name, args, recursive, force_delete):
                             if item_api.delete_item(
                                 args, bypass_confirmation=True, debug=False
                             ):
-                                ui.print_done(f"Deleted '{args.name}.{args.item_type}'")
+                                ui.print_done(f"'{args.name}.{args.item_type}' deleted")
 
                                 # Remove from mem_store
                                 mem_store.delete_item_from_cache(
@@ -105,37 +102,28 @@ def _rm_workspace(workspace_name, args, recursive, force_delete):
                                 )
 
                         ui.print("\n")
-                        ui.print(
-                            f"⚡ pew pew! {len(selected_items)} items deleted successfully"
+                        ui.print_done(
+                            f"pew pew! {len(selected_items)} items deleted successfully"
                         )
             else:
                 logger.log_warning(
-                    f"{COMMAND} Your workspace is empty. Use -r to remove it"
+                    f"{COMMAND} Your workspace is empty. Use -f to remove it"
                 )
     except Exception as e:
-        logger.log_error(f"{COMMAND} '{workspace_name}' {constant.ERROR_NOT_FOUND}")
+        logger.log_error(f"{COMMAND} {e}")
 
 
-def _rm_item(item, workspace_name, args, recursive, force_delete):
+def _rm_item(item, workspace_name, args, force_delete):
     """Remove the specified item from the workspace, optionally deleting forcefully."""
-    if recursive:
-        logger.log_warning(f"{COMMAND} Not supported, run without -r")
-        return
 
     try:
         item_name, itemtype = item.split(".", 1)
-        args.directory = workspace_name
+        # args.directory = workspace_name
         args.item_type = itemtype
-
         tenant_id = Context().get_tenant_id()
         workspace_id = mem_store.get_workspace_id(tenant_id, workspace_name)
         args.ws_id = workspace_id
 
-        # ws_items = mem_store.get_workspace_items(
-        #     tenant_id=tenant_id, workspace_id=workspace_id
-        # )
-
-        # if ws_items:
         item_id = mem_store.get_item_id(
             tenant_id=tenant_id,
             workspace_id=workspace_id,
@@ -157,11 +145,8 @@ def _rm_item(item, workspace_name, args, recursive, force_delete):
         logger.log_error(f"{COMMAND} {e}")
 
 
-def _rm_onelake(context, args, recursive, force_delete):
+def _rm_onelake(context, args, force_delete):
     """Remove the specified directory, file, shortcut or table from OneLake."""
-    if recursive:
-        logger.log_warning(f"{COMMAND} Not supported, run without -r")
-        return
 
     try:
         workspace_name = context["workspace_name"]
@@ -170,10 +155,10 @@ def _rm_onelake(context, args, recursive, force_delete):
         item_id = context["item_id"]
         third_part = context["result"]["third_part"]
 
-        if(_is_shortcut(context)):
+        if _is_shortcut(context):
             args.ws_id = workspace_id
             args.id = item_id
-            args.path, name = os.path.split(third_part.rstrip('/'))
+            args.path, name = os.path.split(third_part.rstrip("/"))
             args.name = fs.remove_dotshortcut_from_path_for_onelake(name)
 
             shortcut_api.delete_shortcut(args, force_delete)
@@ -192,9 +177,12 @@ def _rm_onelake(context, args, recursive, force_delete):
             onelake_api.delete_dir(args, force_delete)
 
     except Exception as e:
-        ui.print_error(f"{COMMAND} {e}")
+        logger.log_error(f"{COMMAND} {e}")
+
 
 def _is_shortcut(context):
-    return context["result"] is not None \
-            and context["result"]["third_part"] is not None \
-            and context["result"]["third_part"].endswith(".Shortcut")
+    return (
+        context["result"] is not None
+        and context["result"]["third_part"] is not None
+        and context["result"]["third_part"].endswith(".Shortcut")
+    )

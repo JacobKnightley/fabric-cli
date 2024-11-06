@@ -34,13 +34,12 @@ def _mkdir_workspace(workspace_name, args):
         )
         return
 
+    if fs.check_if_workspace_exists(workspace_name):
+        logger.log_warning(f"{COMMAND} A workspace with the same name exists")
+        return
+
     try:
         ui.print_grey(constant.INFO_MKDIR_CREATING_WORKSPACE)
-
-        # ws_name_without_dot_workspace = fs.remove_dotworkspace_from_path_for_onelake(
-        #     workspace_name
-        # )
-
         ws_name, ws_type = workspace_name.split(".", 1)
 
         payload = json.dumps(
@@ -77,10 +76,12 @@ def _mkdir_item(item, workspace_name, args):
         logger.log_warning(f"{COMMAND} {constant.WARNING_INVALID_SPECIAL_CHARACTERS}")
         return
 
-    try:
-        args.directory = workspace_name
-        tenant_id = Context().get_tenant_id()
+    if fs.check_if_item_exists(workspace_name, item):
+        logger.log_warning(f"{COMMAND} An item with the same name exists")
+        return
 
+    try:
+        tenant_id = Context().get_tenant_id()
         workspace_id = mem_store.get_workspace_id(
             tenant_id=tenant_id, name=workspace_name
         )
@@ -147,7 +148,7 @@ def _mkdir_onelake(context, args):
         response = onelake_api.create_dir(args)
 
         if response.status_code in (200, 201):
-            ui.print_done(f"Directory '{path_name}' created")
+            ui.print_done(f"'{path_name}' created")
     else:
         logger.log_warning(constant.WARNING_MKDIR_INVALID_ONELAKE)
 
@@ -160,7 +161,7 @@ def _is_supported_for_mkdir(item):
         types.FabricItemType.DASHBOARD,
         types.FabricItemType.PAGINATED_REPORT,
         types.FabricItemType.SQL_ENDPOINT,
-        types.FabricItemType.MIRRORED_WAREHOUSE,
+        types.FabricItemType.MIRRORED_WAREHOUSE, # required payload > import
         types.FabricItemType.DATAMART,
         types.FabricItemType.SEMANTIC_MODEL,  # requires payload > import
         types.FabricItemType.REPORT,  # requires payload > import

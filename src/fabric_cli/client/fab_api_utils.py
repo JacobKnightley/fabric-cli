@@ -22,7 +22,7 @@ def do_delete_resource(resource_name, args, debug=True):
 
     if response.status_code == 200:
         if debug:
-            ui.print_done(f"Deleted '{args.name}.{resource_name}'")
+            ui.print_done(f"'{args.name}.{resource_name}' deleted")
         return True
 
     return False

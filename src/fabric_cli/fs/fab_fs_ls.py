@@ -35,16 +35,12 @@ def _ls_workspaces(args):
                 workspace_id,
                 compound_name,
             ) in workspaces:
-                sorted_workspaces.append(
-                    {"compound_name": compound_name, "id": workspace_id}
-                )
+                sorted_workspaces.append({"name": compound_name, "id": workspace_id})
 
-            sorted_workspaces = sorted(
-                sorted_workspaces, key=lambda item: item["compound_name"]
-            )
-            columns = ["compound_name", "id"] if show_details else ["compound_name"]
+            sorted_workspaces = sorted(sorted_workspaces, key=lambda item: item["name"])
+            columns = ["name", "id"] if show_details else ["name"]
 
-            ui.print_entries_unix_style(sorted_workspaces, columns)
+            ui.print_entries_unix_style(sorted_workspaces, columns, header=show_details)
     except Exception as e:
         logger.log_error(f"{COMMAND} {e}")
 
@@ -64,14 +60,14 @@ def _ls_workspace_items(workspace_name, args):
                 item_id,
                 compound_name,
             ) in ws_items:
-                sorted_items.append({"compound_name": compound_name, "id": item_id})
+                sorted_items.append({"name": compound_name, "id": item_id})
 
-            sorted_items = sorted(sorted_items, key=lambda item: item["compound_name"])
-            columns = ["compound_name", "id"] if show_details else ["compound_name"]
+            sorted_items = sorted(sorted_items, key=lambda item: item["name"])
+            columns = ["name", "id"] if show_details else ["name"]
 
-            ui.print_entries_unix_style(sorted_items, columns)
+            ui.print_entries_unix_style(sorted_items, columns, header=show_details)
     except Exception as e:
-        logger.log_error(f"{COMMAND} '{workspace_name}' {constant.ERROR_NOT_FOUND}")
+        logger.log_error(f"{COMMAND} {e}")
 
 
 def _ls_item_folders(item_name, workspace_name, args):
@@ -84,14 +80,13 @@ def _ls_item_folders(item_name, workspace_name, args):
     show_details = bool(args.l)
     tenant_id = Context().get_tenant_id()
 
-    # Moved to GUIDs since there is a bug with friendly names (sent email)
+    # Moved to GUIDs since there is a bug with friendly names
     workspace_id = mem_store.get_workspace_id(tenant_id, workspace_name)
     item_id = mem_store.get_item_id(tenant_id, workspace_id, item_name)
 
     args.directory = f"{workspace_id}/{item_id}"
 
     try:
-
         response = onelake_api.list_tables_files(args)
 
         if response.status_code in (200, 201):
@@ -99,7 +94,7 @@ def _ls_item_folders(item_name, workspace_name, args):
             paths = response_data.get("paths", [])
 
             for entry in paths:
-                entry["simple_name"] = (
+                entry["name"] = (
                     entry["name"].split("/")[1]
                     if "/" in entry["name"]
                     else entry["name"]
@@ -107,21 +102,19 @@ def _ls_item_folders(item_name, workspace_name, args):
 
             # Select columns based on the 'show_details' flag
             columns = (
-                ["permissions", "lastModified", "simple_name"]
-                if show_details
-                else ["simple_name"]
+                ["permissions", "lastModified", "name"] if show_details else ["name"]
             )
-            ui.print_entries_unix_style(paths, columns)
+            ui.print_entries_unix_style(paths, columns, header=show_details)
 
     except Exception as e:
-        ui.print_error(f"{COMMAND} {e}")
+        logger.log_error(f"{COMMAND} {e}")
 
 
-# TODO implement -l with show_details below
 def _ls_onelake(result, context, args):
     """Lists files, folders, tables, shortcuts in OneLake."""
 
     item = context["item_name"]
+    show_details = bool(args.l)
 
     if not _is_supported_for_onelake(item):
         logger.log_warning(f"{COMMAND} {constant.WARNING_INVALID_LS_ONELAKE}")
@@ -130,37 +123,55 @@ def _ls_onelake(result, context, args):
     tenant_id = Context().get_tenant_id()
     workspace_name = context["workspace_name"]
     third_part = result["third_part"]
-    # show_details = bool(args.l)
 
     third_part = fs.remove_dotshortcut_from_path_for_onelake(third_part)
     workspace_id = mem_store.get_workspace_id(tenant_id, workspace_name)
     item_id = mem_store.get_item_id(tenant_id, workspace_id, item)
 
+    # TODO consider adding -r
     args.directory = f"{workspace_id}/?recursive=false&resource=filesystem&directory={item_id}/{third_part}&getShortcutMetadata=true"
 
     try:
         response = onelake_api.list_tables_files_recursive(args)
 
         if response.status_code in {200, 201}:
+            if response.text:
+                response_data = json.loads(response.text)
+                paths = response_data.get("paths", [])
 
-            for path in response.json().get("paths", []):
-                part = path["name"].split(f"/{third_part}")[-1]
+                if paths:
+                    for entry in paths:
+                        original_name = entry["name"].split(f"/{third_part}")[-1]
 
-                # if third_part.startswith(("Tables", "Shortcut")):
-                #     # Only print if it's a shortcut or table-related path
-                #     if path.get("isShortcut") and "_delta_log" not in path["name"]:
-                #         ui.print_grey(f"{part}.Shortcut")
-                #     elif path.get("isDirectory") and "_delta_log" not in path["name"]:
-                #         ui.print_grey(part)
-                # else:
-                if path.get("isShortcut"):
-                    ui.print_grey(f"{part}.Shortcut")
-                elif path.get("isDirectory"):
-                    ui.print_grey(part)
+                        # Check for conditions and modify accordingly
+                        if entry.get("isShortcut"):
+                            entry["name"] = (
+                                f"{original_name}.Shortcut"  # Append ".Shortcut" to the name
+                            )
+                            entry["type"] = "Shortcut"
+                        elif "Tables" in entry["name"]:
+                            entry["name"] = original_name
+                            entry["type"] = "Table"
+                        elif entry.get("isDirectory"):
+                            entry["name"] = original_name
+                            entry["type"] = "Directory"
+                        else:
+                            entry["name"] = original_name
+                            entry["type"] = "File"
+
+                    # Select columns based on the 'show_details' flag
+                    columns = (
+                        ["permissions", "lastModified", "name", "type"]
+                        if show_details
+                        else ["name"]
+                    )
+                    ui.print_entries_unix_style(paths, columns, header=show_details)
                 else:
-                    ui.print(part)
+                    # TODO discuss with J
+                    ui.print_grey("It's empty")
+
     except Exception as e:
-        ui.print_error(f"{COMMAND} {constant.ERROR_INVALID_PATH}")
+        ui.print_error(f"{COMMAND} {e}")
 
 
 # Utils

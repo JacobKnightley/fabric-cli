@@ -67,7 +67,7 @@ class Context:
         # self.save_context()
 
     def print_context(self):
-        ui.print_grey(json.dumps(self.context, indent=4))
+        ui.print_grey(json.dumps(self.context, indent=4).lower())
 
     def get_context_type(self):
         if HierarchyLevel.ITEM.name in self.context:
