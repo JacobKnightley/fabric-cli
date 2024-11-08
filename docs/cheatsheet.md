@@ -198,6 +198,7 @@ $ fab -c "auth [subcommand] [args]"
 |---------|-------------|---------|
 | `login` | Log in to a Fabric account | `auth login` |
 | `logout` | Log out of a Fabric account | `auth logout` |
+| `status` | Display active account and authentication state. | `auth status` |
 
 The default authentication mode is a web-based browser flow (interactive). After completion, an authentication token will be stored in a plain text file in the package's installation directory. This token can be used for future requests, so it's crucial to set proper permissions on the file to prevent unauthorized access.
 
@@ -212,7 +213,7 @@ Ensure the following tenant settings are enabled: *"Allow service principals to 
 ∟ [All commands](#fab)
 
 ### fab config
-Display or change configuration settings for `fab`.
+Manage configuration settings.
 
 ```bash
 $ fab -c "config [subcommand] [args]"

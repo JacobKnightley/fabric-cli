@@ -1,7 +1,6 @@
 import json
 
-from fabric_cli import constant, logger
-from fabric_cli import state_config
+from fabric_cli import constant, logger, state_config
 from fabric_cli.utils import fab_ui as ui
 from fabric_cli.utils import fab_mem_store as mem_store
 from fabric_cli.client import fab_api_capacity as capacity_api
@@ -14,11 +13,11 @@ def set_config(args):
     key = args.key.lower()
     value = args.value
 
+    ui.print_grey(f"Updating '{key}' value...")
     if key not in constant.CONFIG_KEYS:
         logger.log_warning(f"{COMMAND} '{key}' is not a known configuration key")
         return
 
-    # Check if the key can contain any value and validate if the value is valid
     if _can_key_contain_value(key, value):
         if key == constant.FAB_DEFAULT_CAPACITY:
             _set_capacity(args, value)
@@ -35,14 +34,20 @@ def get_config(args):
     if key not in constant.CONFIG_KEYS:
         logger.log_warning(f"{COMMAND} '{key}' is not a known configuration key")
     else:
-        ui.print_grey(state_config.get_config(key))
+        value = state_config.get_config(key)
+        if value:
+            ui.print_grey(value)
 
 
 def list_configs(args):
     configs = state_config.list_configs()
-    for key, value in configs.items():
-        if key in constant.CONFIG_KEYS:
-            ui.print_grey(f"{key}: {value}")
+    matching_items = [
+        {"setting": key, "value": value}
+        for key, value in configs.items()
+        if key in constant.CONFIG_KEYS
+    ]
+    columns = ["setting", "value"]
+    ui.print_entries_unix_style(matching_items, columns, header=True)
 
 
 def clear_cache(args):
@@ -67,16 +72,13 @@ def _set_config(key, value, debug=True):
 
 
 def _set_capacity(args, value):
-    # Check is it's a valid Fabric capacity
     try:
         response = capacity_api.list_capacities(args)
         if response.status_code in (200, 201):
             data = json.loads(response.text)
             for item in data.get("value", []):
                 if item.get("displayName", "").lower() == value.lower():
-                    # Set capacity name
                     _set_config(constant.FAB_DEFAULT_CAPACITY, value)
-                    # Set capacity ID
                     _set_config(constant.FAB_DEFAULT_CAPACITY_ID, item.get("id"), False)
                     return
             logger.log_warning(f"{COMMAND} '{value}' not a valid capacity")

@@ -10,7 +10,7 @@ def register_ls_parser(subparsers):
         "# list all workspaces with details",
         "$ ls -l\n",
         "# list lakehouse tables",
-        "$ ls w1.workspace/lh1.lakehouse/Tables",
+        "$ ls ws1.workspace/lh1.lakehouse/Tables",
     ]
     ls_parser = subparsers.add_parser("ls", aliases=["dir"], examples=ls_examples)
     ls_parser.add_argument(

@@ -8,6 +8,7 @@ commands = {
     "Commands": {
         "login": "Log in to a Fabric account.",
         "logout": "Log out of a Fabric account.",
+        "status": "Display active account and authentication state.",
     },
 }
 
@@ -19,19 +20,25 @@ def register_parser(subparsers):
 
     # Subcommand for 'login'
     login_examples = [
-        "# login (interactive mode)",
-        "$ auth login\n",
+        "# login",
+        "$ fab auth login\n",
         "# service principal auth (command line mode)",
-        "$ fab -c 'auth login --u <client_id> --p <client_secret> --tenant <tenant_id>'",
+        "$ fab -c 'auth login -u <client_id> -p <client_secret> --tenant <tenant_id>'",
     ]
     login_parser = auth_subparsers.add_parser(
         "login",
         help="Execute login command.",
         examples=login_examples,
     )
-    login_parser.add_argument("--u", metavar="", required=False, help="Client ID")
-    login_parser.add_argument("--p", metavar="", required=False, help="Client secret")
-    login_parser.add_argument("--tenant", metavar="", required=False, help="Client ID")
+    login_parser.add_argument(
+        "-u", "--username", metavar="", required=False, help="Service principal ID"
+    )
+    login_parser.add_argument(
+        "-p", "--password", metavar="", required=False, help="Service principal secret"
+    )
+    login_parser.add_argument(
+        "-t", "--tenant", metavar="", required=False, help="Tenant ID"
+    )
 
     login_parser.usage = f"{error_parser.get_usage_prog(login_parser)}"
     login_parser.set_defaults(func=auth.init)
@@ -43,6 +50,12 @@ def register_parser(subparsers):
 
     logout_parser.usage = f"{error_parser.get_usage_prog(logout_parser)}"
     logout_parser.set_defaults(func=auth.logout)
+
+    # Subcommand for 'status'
+    status_parser = auth_subparsers.add_parser("status", examples=[])
+
+    status_parser.usage = f"{error_parser.get_usage_prog(status_parser)}"
+    status_parser.set_defaults(func=auth.status)
 
 
 def show_help(args):

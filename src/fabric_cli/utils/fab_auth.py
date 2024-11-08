@@ -51,38 +51,41 @@ class FabAuth:
 
     def _load_env(self):
         # Check if the environment variables are set
-        if "FABRIC_TOKEN" in os.environ and "FABRIC_TOKEN_ONELAKE" in os.environ:
+        if "FAB_TOKEN" in os.environ and "FAB_TOKEN_ONELAKE" in os.environ:
             self._set_auth_properties(
                 {
-                    con.FAB_TOKEN: os.environ["FABRIC_TOKEN"],
-                    con.FAB_TOKEN_ONELAKE: os.environ["FABRIC_TOKEN_ONELAKE"],
+                    con.FAB_TOKEN: os.environ["FAB_TOKEN"],
+                    con.FAB_TOKEN_ONELAKE: os.environ["FAB_TOKEN_ONELAKE"],
                 }
             )
-        elif "FABRIC_TOKEN" in os.environ or "FABRIC_TOKEN_ONELAKE" in os.environ:
+        elif "FAB_TOKEN" in os.environ or "FAB_TOKEN_ONELAKE" in os.environ:
             raise CustomError(
-                "Both FABRIC_TOKEN and FABRIC_TOKEN_ONELAKE should be set.",
+                "Both FAB_TOKEN and FAB_TOKEN_ONELAKE should be set.",
                 status_code=con.ERROR_AUTHENTICATION_FAILED,
             )
 
-        if "FABRIC_TENANT_ID" in os.environ:
-            self.set_tenant(os.environ["FABRIC_TENANT_ID"])
+        if "FAB_TENANT_ID" in os.environ:
+            self.set_tenant(os.environ["FAB_TENANT_ID"])
 
-        if "FABRIC_CLIENT_ID" in os.environ and "FABRIC_CLIENT_SECRET" in os.environ:
+        if "FAB_SPN_CLIENT_ID" in os.environ and "FAB_SPN_CLIENT_SECRET" in os.environ:
             self.set_spn(
-                os.environ["FABRIC_CLIENT_ID"],
-                os.environ["FABRIC_CLIENT_SECRET"],
+                os.environ["FAB_SPN_CLIENT_ID"],
+                os.environ["FAB_SPN_CLIENT_SECRET"],
             )
-        elif "FABRIC_CLIENT_ID" in os.environ or "FABRIC_CLIENT_SECRET" in os.environ:
+        elif "FAB_SPN_CLIENT_ID" in os.environ or "FAB_SPN_CLIENT_SECRET" in os.environ:
             raise CustomError(
-                "Both FABRIC_CLIENT_ID and FABRIC_CLIENT_SECRET should be set.",
+                "Both FAB_SPN_CLIENT_ID and FAB_SPN_CLIENT_SECRET should be set.",
                 status_code=con.ERROR_AUTHENTICATION_FAILED,
             )
-        
+
     def _get_auth_property(self, key):
         return self._auth_info.get(key, None)
 
     def _get_auth_info(self):
         return self._auth_info
+
+    def _get_auth_file(self):
+        return self.auth_file
 
     def _set_auth_property(self, key, value):
         self._auth_info[key] = value
@@ -124,10 +127,10 @@ class FabAuth:
 
     def get_tenant_id(self):
         return self._get_auth_property(con.FAB_TENANT_ID)
-    
+
     def get_auth_mode(self):
         return self._get_auth_property(con.FAB_AUTH_MODE)
-    
+
     def set_access_mode(self, mode):
         if mode not in con.AUTH_KEYS[con.FAB_AUTH_MODE]:
             raise CustomError(
@@ -137,14 +140,14 @@ class FabAuth:
         if mode != self.get_auth_mode():
             self.logout()
         self._set_auth_property(con.FAB_AUTH_MODE, mode)
-    
+
     def set_tenant(self, tenant_id):
         if tenant_id is not None:
             current_tenant_id = self.get_tenant_id()
             if current_tenant_id is not None and current_tenant_id != tenant_id:
                 logger.log_warning(
-                    f"Tenant ID already set to {current_tenant_id}." +
-                    f" Logout done and Tenant ID set to {tenant_id}."
+                    f"Tenant ID already set to {current_tenant_id}."
+                    + f" Logout done and Tenant ID set to {tenant_id}."
                 )
                 self.logout()
 
@@ -218,7 +221,8 @@ class FabAuth:
 
     def acquire_token_interactive(self, scope):
         _request = self._get_app().acquire_token_interactive(
-            scopes=scope, prompt='select_account')
+            scopes=scope, prompt="select_account"
+        )
         self._process_token_request(scope, _request)
 
     def refresh_token(self, scope):
@@ -242,9 +246,7 @@ class FabAuth:
                 status_code=con.ERROR_AUTHENTICATION_FAILED,
             )
         if "refresh_token" in _request:
-            self._set_auth_property(
-                con.FAB_REFRESH_TOKEN, _request["refresh_token"]
-            )
+            self._set_auth_property(con.FAB_REFRESH_TOKEN, _request["refresh_token"])
         _expires_at = time.time() + _request["expires_in"]
         match scope:
             case con.SCOPE_FABRIC_DEFAULT:
@@ -284,7 +286,9 @@ class FabAuth:
         # If the expiry time is not set, assume it hasn't expired
         if _key not in self._get_auth_info():
             return False
-        return time.time() > self._get_auth_info().get(_key, )
+        return time.time() > self._get_auth_info().get(
+            _key,
+        )
 
     def logout(self):
         self._auth_info = {

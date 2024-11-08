@@ -56,7 +56,7 @@ class Context:
                 self.context = {}
                 self.set_tenant(FabAuth().get_tenant_id())
             else:
-                raise CustomError("Tenant not found. Please login.")
+                raise CustomError("Tenant not found. Please login")
 
     def save_context(self):
         with open(self.config_file.name, "w") as file:

@@ -12,8 +12,8 @@ from fabric_cli.acls import fab_acls_parser as acls_parser
 from fabric_cli.labels import fab_labels_parser as labels_parser
 from fabric_cli.api import fab_api_parser as api_parser
 from fabric_cli.auth import fab_auth_parser as auth_parser
+from fabric_cli.auth import fab_auth as login
 
-from fabric_cli import fab_login as login
 from fabric_cli import __version__
 from fabric_cli import state_config
 from fabric_cli import constant
