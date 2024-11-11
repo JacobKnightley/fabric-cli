@@ -1,4 +1,4 @@
-import json
+import json, re
 
 from fabric_cli import logger, constant
 from fabric_cli.fs import fab_fs as fs
@@ -9,6 +9,7 @@ from fabric_cli.context import Context
 from fabric_cli.client import fab_api_onelake as onelake_api
 from fabric_cli.client import fab_api_capacity as capacity_api
 from fabric_cli.client import fab_api_workspace as workspace_api
+from fabric_cli.client import fab_api_tables as tables_api
 
 
 COMMAND = f"{ui.get_os_specific_command('ls')}:"
@@ -135,6 +136,15 @@ def _ls_onelake(result, context, args):
         args.directory = f"{workspace_id}/?recursive=false&resource=filesystem&directory={item_id}/{third_part}&getShortcutMetadata=true"
         response = onelake_api.list_tables_files_recursive(args)
 
+        # TODO for Lakehouse call the list Tables and double check and add "format e.g. Delta + table_type Managed or External"
+        # item_name, item_type = item.split(".", 1)
+        # if types.FabricItemType.LAKEHOUSE == types.FabricItemType(
+        #     item_type
+        # ) and re.search(r"Tables/?$", third_part):
+        #     args.ws_id = workspace_id
+        #     args.lakehouse_id = item_id
+        #     response_tables = tables_api.list_tables(args)
+
         if response.status_code in {200, 201}:
             if response.text:
                 response_data = json.loads(response.text)
@@ -158,7 +168,7 @@ def _ls_onelake(result, context, args):
 
 
 # Utils
-# TODO move to Hierarchy refactor
+# TODO [J] move to Hierarchy refactor
 def _is_supported_for_onelake(item):
     item_name, item_type = item.split(".", 1)
 

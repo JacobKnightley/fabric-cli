@@ -43,7 +43,7 @@ $ fab auth login (command line mode) or auth login (interactive mode)
 To use service principal authentication, run:
 
 ```bash
-fab auth login [--u <client_id>] [--p <client_secret>]  [--tenant <tenant_id>]
+fab auth login [-u <client_id>] [-p <client_secret>]  [--tenant <tenant_id>]
 ```
 
 ## Support

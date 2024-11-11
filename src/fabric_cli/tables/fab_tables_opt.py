@@ -16,7 +16,10 @@ def exec_command(args):
         _config = json.loads(args.configuration)
         _config["tableName"] = args.table_name
 
-        with tempfile.NamedTemporaryFile(delete_on_close=False) as temp_file:
+        if args.schema:
+            _config["schemaName"] = args.schema
+
+        with tempfile.NamedTemporaryFile(delete=False) as temp_file:
             with open(temp_file.name, "w") as fp:
                 json.dump(_config, fp)
             args.configuration = None

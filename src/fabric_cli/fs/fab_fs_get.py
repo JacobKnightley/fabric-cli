@@ -16,30 +16,6 @@ from fabric_cli.fs import fab_fs_export as fs_export
 COMMAND = "get:"
 
 
-format_mapping = {
-    types.FabricItemType.DASHBOARD: "dashboards",
-    types.FabricItemType.DATA_PIPELINE: "dataPipelines",
-    types.FabricItemType.DATAMART: "datamarts",
-    types.FabricItemType.ENVIRONMENT: "environments",
-    types.FabricItemType.EVENTHOUSE: "eventhouses",
-    types.FabricItemType.EVENTSTREAM: "eventstreams",
-    types.FabricItemType.KQL_DASHBOARD: "kqlDashboards",
-    types.FabricItemType.KQL_DATABASE: "kqlDatabases",
-    types.FabricItemType.KQL_QUERYSET: "kqlQuerysets",
-    types.FabricItemType.LAKEHOUSE: "lakehouses",
-    types.FabricItemType.ML_EXPERIMENT: "mlExperiments",
-    types.FabricItemType.ML_MODEL: "mlModels",
-    types.FabricItemType.MIRRORED_WAREHOUSE: "mirroredWarehouses",
-    types.FabricItemType.NOTEBOOK: "notebooks",
-    types.FabricItemType.PAGINATED_REPORT: "paginatedReports",
-    types.FabricItemType.REPORT: "reports",
-    types.FabricItemType.SQL_ENDPOINT: "sqlEndpoints",
-    types.FabricItemType.SEMANTIC_MODEL: "semanticModels",
-    types.FabricItemType.SPARK_JOB_DEFINITION: "sparkJobDefinitions",
-    types.FabricItemType.WAREHOUSE: "warehouses",
-}
-
-
 def exec_command(args, path_type, context):
 
     # If output then ask confirmation
@@ -163,7 +139,7 @@ def _get_item_with_metadata(item, workspace_name, args, decode=True):
         # TODO implement Environment, Lakehouse
 
         # Obtain item
-        args.item_uri = format_mapping.get(types.FabricItemType(item_type), "items")
+        args.item_uri = types.format_mapping.get(types.FabricItemType(item_type), "items")
 
         response = item_api.get_item(args, item_uri=True)
         item_def = json.loads(response.text)

@@ -34,6 +34,8 @@ def register_mkdir_parser(subparsers):
     ]
     mkdir_parser = subparsers.add_parser("mkdir", examples=mkdir_examples)
     mkdir_parser.add_argument("path", nargs="+", type=str, help="Directory path")
+    mkdir_parser.add_argument("--ws_capacity", metavar="", required=False, help="Capacity name. Conditional, Workspace only")
+    mkdir_parser.add_argument("--lh_schema",  action="store_true", help="Enable schema. Conditional, Lakehouse only")
 
     mkdir_parser.usage = f"{error_parser.get_usage_prog(mkdir_parser)}"
     mkdir_parser.set_defaults(func=fs.mkdir_command)

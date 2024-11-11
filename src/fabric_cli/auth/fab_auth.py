@@ -80,7 +80,7 @@ def status(args):
     oid = _get_token_info_from_bearer_token(
         FabAuth()._get_token(constant.SCOPE_FABRIC_DEFAULT)
     ).get("oid")
-    auth_file_path = FabAuth()._get_auth_file()
+    #auth_file_path = FabAuth()._get_auth_file()
     tenant_id = FabAuth().get_tenant_id()
     fabric_secret = (
         FabAuth()._get_token(constant.SCOPE_FABRIC_DEFAULT)[:4]
@@ -94,7 +94,6 @@ def status(args):
     ui.print_grey(
         f"""✓ Logged in to app.fabric.microsoft.com
   - Account: {upn if upn is not None else 'N/A'} ({oid})
-  - Auth file path: {auth_file_path}
   - Tenant ID: {tenant_id}
   - Token (fabric): {fabric_secret}
   - Token (storage): {storage_secret} """

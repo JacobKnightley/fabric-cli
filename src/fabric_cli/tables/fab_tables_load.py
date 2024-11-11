@@ -1,6 +1,6 @@
 import json
 
-from fabric_cli import logger, constant
+from fabric_cli import constant
 from fabric_cli.utils.fab_custom_exception import CustomError
 from fabric_cli.utils import fab_ui as ui
 from fabric_cli.client import fab_api_tables as tables_api
@@ -40,13 +40,13 @@ def exec_command(args):
     _payload = {
         "pathType": _path_type,  # Values are: "File", "Folder"
         "relativePath": context["result"]["third_part"],  # Path inside the lakehouse
-        "mode": args.mode,
+        "mode": args.mode.capitalize(),
     }
 
     # Set the formatOptions based on the format
     _payload["formatOptions"] = json.loads(args.configuration)
     args.configuration = None
-    _payload["formatOptions"]["format"] = args.format
+    _payload["formatOptions"]["format"] = args.format.capitalize()
 
     # Add the file extension if it is defined
     if args.extension:
@@ -59,4 +59,4 @@ def exec_command(args):
     if response.status_code == 202:
         ui.print_done(f"Load table operation started")
     elif response.status_code in [200, 201]:
-        ui.print_done(f"Table loaded successfully")
+        ui.print_done(f"Table '{args.table_name}' loaded successfully")

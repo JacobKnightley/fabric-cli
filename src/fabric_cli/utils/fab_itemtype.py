@@ -64,3 +64,26 @@ class KQLDatabaseFolders(Enum):
 class MirroredWarehouseFolders(Enum):
     FILES = "Files"
     TABLES = "Tables"
+
+format_mapping = {
+    FabricItemType.DASHBOARD: "dashboards",
+    FabricItemType.DATA_PIPELINE: "dataPipelines",
+    FabricItemType.DATAMART: "datamarts",
+    FabricItemType.ENVIRONMENT: "environments",
+    FabricItemType.EVENTHOUSE: "eventhouses",
+    FabricItemType.EVENTSTREAM: "eventstreams",
+    FabricItemType.KQL_DASHBOARD: "kqlDashboards",
+    FabricItemType.KQL_DATABASE: "kqlDatabases",
+    FabricItemType.KQL_QUERYSET: "kqlQuerysets",
+    FabricItemType.LAKEHOUSE: "lakehouses",
+    FabricItemType.ML_EXPERIMENT: "mlExperiments",
+    FabricItemType.ML_MODEL: "mlModels",
+    FabricItemType.MIRRORED_WAREHOUSE: "mirroredWarehouses",
+    FabricItemType.NOTEBOOK: "notebooks",
+    FabricItemType.PAGINATED_REPORT: "paginatedReports",
+    FabricItemType.REPORT: "reports",
+    FabricItemType.SQL_ENDPOINT: "sqlEndpoints",
+    FabricItemType.SEMANTIC_MODEL: "semanticModels",
+    FabricItemType.SPARK_JOB_DEFINITION: "sparkJobDefinitions",
+    FabricItemType.WAREHOUSE: "warehouses",
+}

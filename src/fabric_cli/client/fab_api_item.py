@@ -4,12 +4,14 @@ from fabric_cli.client import fab_api_client as fabric_api
 from fabric_cli.client import fab_api_utils as api_utils
 
 
-def create_item(args, payload=None):
+def create_item(args, payload=None, item_uri=False):
     """https://learn.microsoft.com/en-us/rest/api/fabric/core/items/create-item?tabs=HTTP"""
 
-    # item_type = args.item_type.lower()
+    if item_uri:
+        args.uri = f"workspaces/{args.ws_id}/{args.item_uri}"
+    else:
+        args.uri = f"workspaces/{args.ws_id}/items"
 
-    args.uri = f"workspaces/{args.ws_id}/items"
     args.method = "post"
     args.wait = True  # Wait for the item to be created in order to get the details
 

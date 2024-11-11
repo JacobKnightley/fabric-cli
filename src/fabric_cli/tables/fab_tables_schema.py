@@ -13,7 +13,6 @@ COMMAND = "table schema:"
 def exec_command(args):
 
     try:
-        ui.print_grey("Getting table schema...")
         schema = _extract_schema_from_commit_logs(args)
         if schema:
             ui.print_done("Schema extracted successfully")
@@ -40,11 +39,9 @@ def _get_commit_logs(args):
     workspace_id = context["workspace_id"]
     item_id = context["item_id"]
     third_part = context["result"]["third_part"]
-    # Remove .Shortcut for shorcuts
-    third_part = fs.remove_dotshortcut_from_path_for_onelake(third_part)
-    #args.directory = f"{workspace_id}/{item_id}/{third_part}"
-    args.directory = f"{workspace_id}/?recursive=false&resource=filesystem&directory={item_id}/{third_part}&getShortcutMetadata=true"
 
+    third_part = fs.remove_dotshortcut_from_path_for_onelake(third_part)
+    args.directory = f"{workspace_id}/?recursive=false&resource=filesystem&directory={item_id}/{third_part}&getShortcutMetadata=true"
     response = onelake_api.list_tables_files_recursive(args)
 
     if response.status_code in {200, 201}:

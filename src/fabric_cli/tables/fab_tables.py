@@ -4,6 +4,7 @@ from fabric_cli import logger, constant
 from fabric_cli.tables import fab_tables_schema as tables_schema
 from fabric_cli.tables import fab_tables_load as tables_load
 from fabric_cli.tables import fab_tables_opt as tables_opt
+from fabric_cli.utils import fab_ui as ui
 from fabric_cli.utils import fab_itemtype as types
 from fabric_cli.utils import fab_handle_context as handle_context
 from fabric_cli.utils.fab_custom_exception import CustomError
@@ -11,7 +12,8 @@ from fabric_cli.utils.fab_custom_exception import CustomError
 
 def schema_command(args):
     try:
-        add_table_props_to_args(args, "schema")
+        _add_table_props_to_args(args, "schema")
+        ui.print_grey(f"Getting schema for '{args.table_name}' table...")
         tables_schema.exec_command(args)
     except CustomError as e:
         logger.log_error(str(e), e.status_code)
@@ -19,27 +21,53 @@ def schema_command(args):
 
 def load_command(args):
     try:
-        add_table_props_to_args(args, "load")
-        parse_config_args(args)
+        args.wait = True
+        _add_table_props_to_args(args, "load")
+        _parse_config_args(args)
+        ui.print_grey(f"Loading the '{args.table_name}' table...")
         tables_load.exec_command(args)
     except CustomError as e:
         logger.log_error(str(e), e.status_code)
 
 
-def opt_command(args):
+def vacuum_command(args):
     try:
-        add_table_props_to_args(args, "opt")
-        parse_config_args(args)
+        args.wait = True
+        _add_table_props_to_args(args, "vacuum")
+        retention_period = _convert_hours_to_dhhmmss(args.retain_n_hours)
+        vacuum_config = {
+            "vacuumSettings": {"retentionPeriod": retention_period},
+        }
+        args.configuration = json.dumps(vacuum_config)
+        ui.print_grey(f"Vacuuming the '{args.table_name}' table...")
         tables_opt.exec_command(args)
     except CustomError as e:
         logger.log_error(str(e), e.status_code)
 
 
-# Utility functions for the table commands
+def optimize_command(args):
+    try:
+        args.wait = True
+        _add_table_props_to_args(args, "optimize")
+        optimize_config = {"optimizeSettings": {}}
+
+        if args.vorder:
+            optimize_config["optimizeSettings"]["vOrder"] = args.vorder
+
+        if args.zorder:
+            zorder_list = [item.strip() for item in args.zorder.split(",")]
+            optimize_config["optimizeSettings"]["zOrderBy"] = zorder_list
+
+        args.configuration = json.dumps(optimize_config)
+        ui.print_grey(f"Optimizing the '{args.table_name}' table...")
+        tables_opt.exec_command(args)
+    except CustomError as e:
+        logger.log_error(str(e), e.status_code)
 
 
-def parse_config_args(args):
-    # Helper function to parse the execution data into a correct json format
+# Utils
+def _parse_config_args(args):
+
     if not args.json:
         return
 
@@ -64,7 +92,7 @@ def parse_config_args(args):
     args.json = None
 
 
-def add_table_props_to_args(args, command):
+def _add_table_props_to_args(args, command):
 
     path_type, context = handle_context.get_command_context(args.path)
     if context["type"] != "onelake":
@@ -88,28 +116,38 @@ def add_table_props_to_args(args, command):
     args.lakehouse_path = context["item_path"]
 
     table_path = context["result"]["third_part"].split("/")
-    # if len(table_path) != 2 or table_path[0] != "Tables":
     # Check if the path starts with "Tables" and has exactly 2 (Tables/table) or 3 components (Tables/schema/table)
     if len(table_path) < 2 or table_path[0] != "Tables":
         raise CustomError(
             f"Invalid path. Please provide a valid table path.",
             constant.ERROR_INVALID_PATH,
         )
-    # args.table_name = table_path[1]
     args.table_name = table_path[-1]
+    args.schema = table_path[-2] if len(table_path) == 3 else None
 
 
+def _convert_hours_to_dhhmmss(hours):
+    hours = int(hours)
+
+    days = hours // 24
+    hours_left = hours % 24
+    minutes = 0
+    seconds = 0
+    return f"{days}:{hours_left:02}:{minutes:02}:{seconds:02}"
+
+
+# TODO [J] move to Hierarchy refactor
 def _is_supported_for_schema(item):
     item_name, item_type = item.split(".", 1)
-
     return types.FabricItemType(item_type) in _get_supported_schema_types()
 
 
+# TODO [J] move to Hierarchy refactor
 def _get_supported_schema_types():
     return [
         types.FabricItemType.SEMANTIC_MODEL,
         types.FabricItemType.LAKEHOUSE,
         types.FabricItemType.WAREHOUSE,
-        # types.FabricItemType.MIRRORED_WAREHOUSE, > tested with Snowflake and Azure SQL mirroring, not working
+        types.FabricItemType.MIRRORED_WAREHOUSE,
         types.FabricItemType.KQL_DATABASE,
     ]

@@ -142,7 +142,9 @@ class CustomArgumentParser(argparse.ArgumentParser):
         ):
             error_parser.invalid_for_command_line_mode()
         else:
-            if "invalid choice" in message:
+            if "choose from" in message:
+                ui.print_warning(message)
+            elif "invalid choice" in message:
                 error_parser.invalid_choice(self)
             elif "unrecognized arguments" in message:
                 error_parser.unrecognized_arguments(message)

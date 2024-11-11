@@ -81,10 +81,10 @@ $ fab -c "acl [subcommand] [args]"
 
 | Subcommand | Description | Example |
 |---------|-------------|---------|
-| `ls` (dir) | List ACLs for workspace, item or file | `acl ls /<path> [-l]` |
-| `rm` (del) | Remove an ACL from workspace or file| `acl rm /<path> [--identity <identity>] [-f]` |
-| `set` | Set access control on workspaces or files | `acl set /<path> [-i] <local_path> [-f]` |
-| `get` | Get ACL details for workspace or file| `acl get /<path> [-p] <json_path> [-o] <local_path>` |
+| `ls` (dir) | List ACLs for workspace, item or file | `acl ls <path> [-l]` |
+| `rm` (del) | Remove an ACL from workspace or file| `acl rm <path> [--identity <identity>] [-f]` |
+| `set` | Set access control on workspaces or files | `acl set <path> [-i] <local_path> [-f]` |
+| `get` | Get ACL details for workspace or file| `acl get <path> [-p] <json_path> [-o] <local_path>` |
 
 
 ∟ [All commands](#fab)
@@ -99,13 +99,13 @@ $ fab -c "job [subcommand] [args]"
 
 | Subcommand | Description | Example |
 |---------|-------------|---------|
-| `start` | Start an item (async) | `job start /<path> [-t] <type> [--json <json>] [-w]` |
-| `run` | Run an item (sync) | `job run /<path> [-t] <type> [--json <json>]` |
-| `run-cancel` | Cancel an item or scheduled run | `job run-cancel /<path> [-t] <type> [--id <id>] [--schedule]` |
-| `run-list` | Retrieve the status of an item or sheduled job run | `job run-list /<path> [-t] <type> [--schedule]` |
-| `run-update` | Update a scheduled job | `job run-update /<path> [-t] <type> [--id <id>] [--json <json>] [--enabled or --disabled]` |
-| `run-sch` | Schedule a job for an item | `job run-update /<path> [-t] <type>  [--json <json>] [--enabled]` |
-| `run-status` | Get details of an item or sheduled job run |  `job run-status /<path> [-t] <type> [--id <id>] [--schedule]` |
+| `start` | Start an item (async) | `job start <path> [-t] <type> [--json <json>] [-w]` |
+| `run` | Run an item (sync) | `job run <path> [-t] <type> [--json <json>]` |
+| `run-cancel` | Cancel an item or scheduled run | `job run-cancel <path> [-t] <type> [--id <id>] [--schedule]` |
+| `run-list` | Retrieve the status of an item or sheduled job run | `job run-list <path> [-t] <type> [--schedule]` |
+| `run-update` | Update a scheduled job | `job run-update <path> [-t] <type> [--id <id>] [--json <json>] [--enabled or --disabled]` |
+| `run-sch` | Schedule a job for an item | `job run-update <path> [-t] <type>  [--json <json>] [--enabled]` |
+| `run-status` | Get details of an item or sheduled job run |  `job run-status <path> [-t] <type> [--id <id>] [--schedule]` |
 
 Flags:
 
@@ -126,8 +126,8 @@ $ fab -c "label [subcommand] [args]"
 
 | Subcommand | Description | Example |
 |---------|-------------|---------|
-| `set` | Set label to an item | `label set /<path> [--id <label_id>] [-f]` |
-| `rm` (del) | Remove label from an item | `label rm /<path>` |
+| `set` | Set label to an item | `label set <path> [--id <label_id>] [-f]` |
+| `rm` (del) | Remove label from an item | `label rm <path>` |
 
 Flags:
 
@@ -145,19 +145,22 @@ $ fab -c "table [subcommand] [args]"
 
 | Subcommand | Description | Example |
 |---------|-------------|---------|
-| `load` | Load table | `table load /<path> [--file <file>] [--extension <ext>] [--mode <mode>] [--format <format>] [--json <json>] [-w]` |
-| `opt` | Optimize a table | `table opt /<path> [--json <json>] [-w]` |
-| `schema` | Show table schema | `table schema /<path>` |
+| `load` | Load data into a table in the lakehouse | `table load <path> [--file <file>] [--extension <ext>] [--mode <mode>] [--format <format>] [--json <json>]` |
+| `optimize` | Optimize a Delta table | `table optimize <path> [--vorder] [--zorder <columns>]` |
+| `schema` | Display the schema of a Delta table | `table schema <path>` |
+| `vacuum` | Vacuum a Delta table | `table vacuum <path> [--retain_n_hours <hours>]` |
 
 
 Flags:
 
-- `-w` : Wait. Default is `False`.
-- `--extension` : File extension to filter files.
+- `--extension` : [Optional] File extension to filter files.
 - `--file` : Path to the file or directory to load.
-- `--format` : `Csv` or `Parquet`.
-- `--json` : JSON payload for the table.
-- `--mode` : `Append` or `Overwrite`.
+- `--format` : File format (csv, parquet).
+- `--json` : [Optional] JSON path for additional format properties.
+- `--mode` : Mode to load the data (append, overwrite).
+- `--retain_n_hours` : [Optional] Retention period in hours. Optional, default: 168 (7 days).
+- `--vorder` :  [Optional] Enable V-Order.
+- `--zorder` : [Optional] List of columns to Z-Order by, separated by commas.
 
 ∟ [All commands](#fab)
 
@@ -206,7 +209,7 @@ Alternatively, fab can use the authentication token found in environment variabl
 
 To authenticate using a service principal, select the service principal option or run:
 
-`fab auth login [--u <client_id>] [--p <client_secret>] [--tenant <tenant_id>]`
+`fab auth login [-u <client_id>] [-p <client_secret>] [--tenant <tenant_id>]`
 
 Ensure the following tenant settings are enabled: *"Allow service principals to use Power BI APIs"* and *"Users can access data stored in OneLake with external apps"*. The service principal must also have access to at least one workspace with an assigned role.
 

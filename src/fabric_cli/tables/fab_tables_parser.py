@@ -5,9 +5,10 @@ from fabric_cli.tables import fab_tables as tables
 
 commands = {
     "Commands": {
-        "load": "Load data into a new or existing table.",
-        "opt": "Launch a job to optimize a table.",
-        "schema": "Show the schema of a table.",
+        "load": "Load data into a table in the lakehouse.",
+        "optimize": "Optimize a Delta table.",
+        "schema": "Display the schema of a Delta table.",
+        "vacuum": "Vacuum a Delta table.",
     },
 }
 
@@ -18,65 +19,124 @@ def register_parser(subparsers):
     tables_subparsers = parser.add_subparsers(dest="tables_command")
 
     # Subcommand for 'schema'
+    schema_examples = [
+        "# show Delta Lake table schema in lakehouse",
+        "$ table schema lh1.lakehouse/Tables/tdelta\n",
+        "# show Delta Lakehouse table schema in warehouse",
+        "$ table schema wh1.warehouse/Tables/dbo/tdelta",
+    ]
     schema_parser = tables_subparsers.add_parser(
-        "schema", help="Shows the schema of a table"
+        "schema",
+        help="Shows the schema of a Delta Lake table",
+        examples=schema_examples,
     )
-    schema_parser.add_argument("path", nargs="+", help="Path to the table")
+    schema_parser.add_argument("path", nargs="+", help="Path to the Delta Lake table")
 
     schema_parser.usage = f"{error_parser.get_usage_prog(schema_parser)}"
     schema_parser.set_defaults(func=tables.schema_command)
 
     # Subcommand for 'load'
+    load_examples = [
+        "# load table recursively",
+        "$ table load Tables/tdeltacsv --file Files/dir1 --format csv --mode overwrite\n",
+        "# load parquet, append mode",
+        "$ table load Tables/tdeltaparquet --file Files/parquet --format parquet --mode append\n",
+    ]
     load_parser = tables_subparsers.add_parser(
-        "load", help="Load data into a new or existing table"
-    )
-    load_parser.add_argument("path", nargs="+", help="Path to the table (Lakehouse only)")
-    load_parser.add_argument(
-        "--file", nargs="+", help="Path to the file or directory to load"
+        "load", help="Load data into a new or existing table", examples=load_examples
     )
     load_parser.add_argument(
-        "--extension", metavar="", help="File extension to filter files"
+        "path", nargs="+", help="Path to the Delta Lake table (Lakehouse only)"
+    )
+    load_parser.add_argument(
+        "--file", nargs="+", required=True, help="Path to the file or directory to load"
+    )
+    load_parser.add_argument(
+        "--extension", metavar="", help="File extension to filter files. Optional"
     )
     load_parser.add_argument(
         "--mode",
         metavar="",
-        # choices=["Append", "Overwrite"],
-        default="Overwrite",
-        help="Mode to load the data (Append, Overwrite)",
+        choices=["append", "overwrite"],
+        required=True,
+        help="Mode to load the data (append, overwrite)",
     )
     load_parser.add_argument(
         "--format",
         metavar="",
-        help="File format (Csv, Parquet)",  # , choices=["Csv", "Parquet"]
+        required=True,
+        help="File format (csv, parquet)",
+        choices=["csv", "parquet"],
     )
     load_parser.add_argument(
         "--json",
         metavar="",
         nargs="+",
         default=["{}"],
-        help="JSON path for additional format properties",
+        help="JSON path for additional format properties. Optional",
     )
-    load_parser.add_argument(
-        "-w", "--wait", action="store_true", help="Wait for the job to finish"
-    )
+    # load_parser.add_argument(
+    #     "-w", "--wait", action="store_true", help="Wait for the job to finish. Optional"
+    # )
 
     load_parser.usage = f"{error_parser.get_usage_prog(load_parser)}"
     load_parser.set_defaults(func=tables.load_command)
 
-    # Subcommand for 'opt'
-    opt_parser = tables_subparsers.add_parser(
-        "opt", help="Launch a job to optimize a table"
+    # Subcommand for 'vacuum'
+    vacuum_examples = [
+        "# vacuum a table (defaul 7 days)",
+        "$ table vacuum Tables/tdelta\n",
+        "# vacuum a table, custom retention period in hours",
+        "$ table vacuum Tables/tdelta --retain_n_hours 182\n",
+    ]
+    vacuum_parser = tables_subparsers.add_parser(
+        "vacuum", help="Vacuum a Delta Lake table", examples=vacuum_examples
     )
-    opt_parser.add_argument("path", nargs="+", help="Path to the table (Lakehouse only)")
-    opt_parser.add_argument(
-        "--json", metavar="", nargs="+", help="JSON path for optimize settings"
+    vacuum_parser.add_argument(
+        "path", nargs="+", help="Path to the Delta Lake table (Lakehouse only)"
     )
-    opt_parser.add_argument(
-        "-w", "--wait", help="Wait for the job to finish", action="store_true"
+    vacuum_parser.add_argument(
+        "--retain_n_hours",
+        metavar="",
+        default="168",
+        help="Retention period in hours. Optional, default: 168 (7 days)",
     )
+    # vacuum_parser.add_argument(
+    #     "-w", "--wait", help="Wait for the job to finish. Optional", action="store_true"
+    # )
 
-    opt_parser.usage = f"{error_parser.get_usage_prog(opt_parser)}"
-    opt_parser.set_defaults(func=tables.opt_command)
+    vacuum_parser.usage = f"{error_parser.get_usage_prog(vacuum_parser)}"
+    vacuum_parser.set_defaults(func=tables.vacuum_command)
+
+    # Subcommand for 'optimize'
+    optimize_examples = [
+        "# run table optimize compaction",
+        "$ table optimize Tables/tdelta\n",
+        "# run table optimize with vorder and zorder",
+        "$ table optimize Tables/tdelta --vorder --zorder col1,col2\n",
+    ]
+    optimize_parser = tables_subparsers.add_parser(
+        "optimize", help="Optimize a Delta Lake table", examples=optimize_examples
+    )
+    optimize_parser.add_argument(
+        "path", nargs="+", help="Path to the Delta Lake table (Lakehouse only)"
+    )
+    optimize_parser.add_argument(
+        "--vorder",
+        action="store_true",
+        help="Enable V-Order. Optional",
+    )
+    optimize_parser.add_argument(
+        "--zorder",
+        metavar="",
+        help="List of columns to Z-Order by, separated by commas. Optional",
+    )
+    # optimize_parser.add_argument(
+    #     "-w", "--wait", help="Wait for the job to finish. Optional", action="store_true"
+    # )
+
+    optimize_parser.usage = f"{error_parser.get_usage_prog(optimize_parser)}"
+    optimize_parser.set_defaults(func=tables.optimize_command)
 
 
 def show_help(args):
