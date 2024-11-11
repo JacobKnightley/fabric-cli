@@ -16,6 +16,7 @@ from fabric_cli.jobs import fab_jobs_run_update as jobs_run_update
 from fabric_cli.utils import fab_handle_context as handle_context
 
 from fabric_cli.utils.fab_custom_exception import CustomError
+from fabric_cli.commands import Command
 
 
 def run_command(args):
@@ -24,8 +25,9 @@ def run_command(args):
         validate_item_type(args)
         parse_config_args(args)
         jobs_run.exec_command(args)
-    except CustomError as e:
-        logger.log_error(str(e), e.status_code)
+    except Exception as e:
+        # Both job run and job start commands are using the same function, hence, using jobs_command to log the correct command
+        _log_exception(e, "job " + args.jobs_command)
 
 
 def run_list_command(args):
@@ -33,8 +35,8 @@ def run_list_command(args):
         add_item_props_to_args(args)
         validate_item_type(args)
         jobs_run_list.exec_command(args)
-    except CustomError as e:
-        logger.log_error(str(e), e.status_code)
+    except Exception as e:
+        _log_exception(e, Command.JOB_LIST.value)
 
 
 def run_cancel_command(args):
@@ -42,8 +44,8 @@ def run_cancel_command(args):
         add_item_props_to_args(args)
         validate_item_type(args)
         jobs_run_cancel.exec_command(args)
-    except CustomError as e:
-        logger.log_error(str(e), e.status_code)
+    except Exception as e:
+        _log_exception(e, Command.JOB_RUN_CANCEL.value)
 
 
 def run_sch_command(args):
@@ -52,8 +54,8 @@ def run_sch_command(args):
         validate_item_type(args)
         parse_config_args(args)
         jobs_run_sch.exec_command(args)
-    except CustomError as e:
-        logger.log_error(str(e), e.status_code)
+    except Exception as e:
+        _log_exception(e, Command.JOB_RUN_SCH.value)
 
 
 def run_status_command(args):
@@ -61,8 +63,8 @@ def run_status_command(args):
         add_item_props_to_args(args)
         validate_item_type(args)
         jobs_run_status.exec_command(args)
-    except CustomError as e:
-        logger.log_error(str(e), e.status_code)
+    except Exception as e:
+        _log_exception(e, Command.JOB_RUN_STATUS.value)
 
 
 def run_update_command(args):
@@ -71,8 +73,8 @@ def run_update_command(args):
         validate_item_type(args)
         parse_config_args(args)
         jobs_run_update.exec_command(args)
-    except CustomError as e:
-        logger.log_error(str(e), e.status_code)
+    except Exception as e:
+        _log_exception(e, Command.JOB_RUN_UPDATE.value)
 
 
 # Utility functions for the run commands
@@ -168,3 +170,9 @@ def validate_item_type(args):
         return
     if args.jobType == "Auto":
         args.jobType = get_job_type(item_type)
+
+def _log_exception(e, command):
+    if isinstance(e, CustomError):
+        logger.log_error(str(e), command)
+    else:
+        raise

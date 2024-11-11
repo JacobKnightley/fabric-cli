@@ -11,7 +11,7 @@ from fabric_cli.client import fab_api_onelake as onelake_api
 from fabric_cli.client import fab_api_shortcuts as shortcut_api
 
 
-COMMAND = f"{ui.get_os_specific_command('rm')}:"
+COMMAND = f"{ui.get_os_specific_command('rm')}"
 
 
 def exec_command(args, path_type, context):
@@ -34,150 +34,141 @@ def _rm_workspace(workspace_name, args, force_delete):
     """Remove the specified workspace, optionally deleting forcefully based on the provided flags."""
     tenant_id = Context().get_tenant_id()
 
-    try:
-        workspace_id = mem_store.get_workspace_id(
-            tenant_id=tenant_id, name=workspace_name
-        )
-        args.ws_id = workspace_id
-        args.name = workspace_name
+    workspace_id = mem_store.get_workspace_id(
+        tenant_id=tenant_id, name=workspace_name
+    )
+    args.ws_id = workspace_id
+    args.name = workspace_name
 
-        ws_items = mem_store.get_workspace_items(
-            tenant_id=tenant_id, workspace_id=workspace_id
+    ws_items = mem_store.get_workspace_items(
+        tenant_id=tenant_id, workspace_id=workspace_id
+    )
+    if force_delete:
+        logger.log_warning(
+            f"Executing force delete: Use with caution! This will delete {len(ws_items)} underlying items"
         )
-        if force_delete:
-            logger.log_warning(
-                f"Executing force delete: Use with caution! This will delete {len(ws_items)} underlying items"
+
+        if workspace_api.delete_workspace(args, force_delete):
+            # Remove from mem_store
+            mem_store.delete_workspace_from_cache(
+                tenant_id=tenant_id, workspace_id=workspace_id
+            )
+    else:
+        if ws_items:
+            sorted_items = []
+            for (
+                item_id,
+                compound_name,
+            ) in ws_items:
+                sorted_items.append({"compound_name": compound_name, "id": item_id})
+
+            sorted_items = sorted(
+                sorted_items, key=lambda item: item["compound_name"]
             )
 
-            if workspace_api.delete_workspace(args, force_delete):
-                # Remove from mem_store
-                mem_store.delete_workspace_from_cache(
-                    tenant_id=tenant_id, workspace_id=workspace_id
-                )
+            names = [item["compound_name"] for item in sorted_items]
+            selected_items = ui.prompt_select_items(
+                "Select items you want to delete:", names
+            )
+            if selected_items:
+                for item in selected_items:
+                    ui.print_grey(item)
+                ui.print_grey("------------------------------")
+                filtered_items = [
+                    item
+                    for item in sorted_items
+                    if item["compound_name"] in selected_items
+                ]
+                if ui.prompt_confirm():
+                    for item in filtered_items:
+                        item_id = item["id"]
+                        args.id = item_id
+                        item_name, item_type = item["compound_name"].split(".", 1)
+
+                        args.name = item_name
+                        args.item_type = item_type
+
+                        if item_api.delete_item(
+                            args, bypass_confirmation=True, debug=False
+                        ):
+                            ui.print_done(f"'{args.name}.{args.item_type}' deleted")
+
+                            # Remove from mem_store
+                            mem_store.delete_item_from_cache(
+                                tenant_id=tenant_id,
+                                workspace_id=workspace_id,
+                                item_id=item_id,
+                            )
+
+                    ui.print("\n")
+                    ui.print_done(
+                        f"pew pew! {len(selected_items)} items deleted successfully"
+                    )
         else:
-            if ws_items:
-                sorted_items = []
-                for (
-                    item_id,
-                    compound_name,
-                ) in ws_items:
-                    sorted_items.append({"compound_name": compound_name, "id": item_id})
-
-                sorted_items = sorted(
-                    sorted_items, key=lambda item: item["compound_name"]
-                )
-
-                names = [item["compound_name"] for item in sorted_items]
-                selected_items = ui.prompt_select_items(
-                    "Select items you want to delete:", names
-                )
-                if selected_items:
-                    for item in selected_items:
-                        ui.print_grey(item)
-                    ui.print_grey("------------------------------")
-                    filtered_items = [
-                        item
-                        for item in sorted_items
-                        if item["compound_name"] in selected_items
-                    ]
-                    if ui.prompt_confirm():
-                        for item in filtered_items:
-                            item_id = item["id"]
-                            args.id = item_id
-                            item_name, item_type = item["compound_name"].split(".", 1)
-
-                            args.name = item_name
-                            args.item_type = item_type
-
-                            if item_api.delete_item(
-                                args, bypass_confirmation=True, debug=False
-                            ):
-                                ui.print_done(f"'{args.name}.{args.item_type}' deleted")
-
-                                # Remove from mem_store
-                                mem_store.delete_item_from_cache(
-                                    tenant_id=tenant_id,
-                                    workspace_id=workspace_id,
-                                    item_id=item_id,
-                                )
-
-                        ui.print("\n")
-                        ui.print_done(
-                            f"pew pew! {len(selected_items)} items deleted successfully"
-                        )
-            else:
-                logger.log_warning(
-                    f"{COMMAND} Your workspace is empty. Use -f to remove it"
-                )
-    except Exception as e:
-        logger.log_error(f"{COMMAND} {e}")
+            logger.log_warning(
+                "Your workspace is empty. Use -f to remove it"
+                , COMMAND
+            )
 
 
 def _rm_item(item, workspace_name, args, force_delete):
     """Remove the specified item from the workspace, optionally deleting forcefully."""
 
-    try:
-        item_name, itemtype = item.split(".", 1)
-        # args.directory = workspace_name
-        args.item_type = itemtype
-        tenant_id = Context().get_tenant_id()
-        workspace_id = mem_store.get_workspace_id(tenant_id, workspace_name)
-        args.ws_id = workspace_id
+    item_name, itemtype = item.split(".", 1)
+    # args.directory = workspace_name
+    args.item_type = itemtype
+    tenant_id = Context().get_tenant_id()
+    workspace_id = mem_store.get_workspace_id(tenant_id, workspace_name)
+    args.ws_id = workspace_id
 
-        item_id = mem_store.get_item_id(
-            tenant_id=tenant_id,
-            workspace_id=workspace_id,
-            item_name=item,
-        )
+    item_id = mem_store.get_item_id(
+        tenant_id=tenant_id,
+        workspace_id=workspace_id,
+        item_name=item,
+    )
 
-        if item_id:
-            args.id = item_id
-            args.name = item_name
+    if item_id:
+        args.id = item_id
+        args.name = item_name
 
-            if item_api.delete_item(args, force_delete):
-                # Remove from mem_store
-                mem_store.delete_item_from_cache(
-                    tenant_id=tenant_id,
-                    workspace_id=workspace_id,
-                    item_id=item_id,
-                )
-    except Exception as e:
-        logger.log_error(f"{COMMAND} {e}")
+        if item_api.delete_item(args, force_delete):
+            # Remove from mem_store
+            mem_store.delete_item_from_cache(
+                tenant_id=tenant_id,
+                workspace_id=workspace_id,
+                item_id=item_id,
+            )
 
 
 def _rm_onelake(context, args, force_delete):
     """Remove the specified directory, file, shortcut or table from OneLake."""
 
-    try:
-        workspace_name = context["workspace_name"]
-        workspace_id = context["workspace_id"]
-        item_name = context["item_name"]
-        item_id = context["item_id"]
-        third_part = context["result"]["third_part"]
+    workspace_name = context["workspace_name"]
+    workspace_id = context["workspace_id"]
+    item_name = context["item_name"]
+    item_id = context["item_id"]
+    third_part = context["result"]["third_part"]
 
-        if _is_shortcut(context):
-            args.ws_id = workspace_id
-            args.id = item_id
-            args.path, name = os.path.split(third_part.rstrip("/"))
-            args.name = fs.remove_dotshortcut_from_path_for_onelake(name)
+    if _is_shortcut(context):
+        args.ws_id = workspace_id
+        args.id = item_id
+        args.path, name = os.path.split(third_part.rstrip("/"))
+        args.name = fs.remove_dotshortcut_from_path_for_onelake(name)
 
-            shortcut_api.delete_shortcut(args, force_delete)
-            return
+        shortcut_api.delete_shortcut(args, force_delete)
+        return
 
-        path_name = f"{workspace_name}/{item_name}/{third_part}"
-        path_id = f"{workspace_id}/{item_id}/{third_part}"
+    path_name = f"{workspace_name}/{item_name}/{third_part}"
+    path_id = f"{workspace_id}/{item_id}/{third_part}"
 
-        # TODO double check with table and shorcut deletion on itemTypes supported
-        pattern = r"/?(Files|Tables|Shortcut|Libs|Main|Snapshots)/[^/]+|"
+    # TODO double check with table and shorcut deletion on itemTypes supported
+    pattern = r"/?(Files|Tables|Shortcut|Libs|Main|Snapshots)/[^/]+|"
 
-        if bool(re.search(pattern, path_id)):
-            args.directory = path_id
-            args.name = path_name
+    if bool(re.search(pattern, path_id)):
+        args.directory = path_id
+        args.name = path_name
 
-            onelake_api.delete_dir(args, force_delete)
-
-    except Exception as e:
-        logger.log_error(f"{COMMAND} {e}")
+        onelake_api.delete_dir(args, force_delete)
 
 
 def _is_shortcut(context):

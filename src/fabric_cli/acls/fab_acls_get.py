@@ -11,7 +11,7 @@ from fabric_cli.client import fab_api_item as api_items
 from fabric_cli.client import fab_api_onelake as api_onelake
 
 
-COMMAND = "acl get:"
+COMMAND = "acl get"
 
 
 def exec_command(args, path_type, context):
@@ -24,95 +24,83 @@ def exec_command(args, path_type, context):
     elif context["type"] == constant.CONTEXT_TYPE_ONELAKE:
         _get_acls_onelake(context, args)
     else:
-        logger.log_warning(f"{COMMAND} Not supported")
+        logger.log_warning("Not supported", COMMAND)
 
 
 def _get_acls_workspace(workspace_name, args):
-    try:
-        args.ws_id = mem_store.get_workspace_id(
-            Context().get_tenant_id(), workspace_name
-        )
-        response = api_workspaces.acl_list_from_workspace(args)
+    args.ws_id = mem_store.get_workspace_id(
+        Context().get_tenant_id(), workspace_name
+    )
+    response = api_workspaces.acl_list_from_workspace(args)
 
-        if response.status_code == 200:
-            data = json.loads(response.text)
-            workspace_def = _transform_json_workspace(data)
+    if response.status_code == 200:
+        data = json.loads(response.text)
+        workspace_def = _transform_json_workspace(data)
 
-        json_path_response = _get_json_response(workspace_def, args.p)
+    json_path_response = _get_json_response(workspace_def, args.p)
 
-        export_path = args.o
-        if export_path:
-            fs_get._get_output_local(workspace_name, json_path_response, args)
-        else:
-            if json_path_response:
-                ui.print_grey(json_path_response)
-
-    except Exception as e:
-        logger.log_error(f"{COMMAND} {e}")
+    export_path = args.o
+    if export_path:
+        fs_get._get_output_local(workspace_name, json_path_response, args)
+    else:
+        if json_path_response:
+            ui.print_grey(json_path_response)
 
 
 def _get_acls_item(item, workspace_name, args):
-    try:
-        tenant_id = Context().get_tenant_id()
+    tenant_id = Context().get_tenant_id()
 
-        workspace_id = mem_store.get_workspace_id(tenant_id, workspace_name)
-        item_id = mem_store.get_item_id(tenant_id, workspace_id, item)
+    workspace_id = mem_store.get_workspace_id(tenant_id, workspace_name)
+    item_id = mem_store.get_item_id(tenant_id, workspace_id, item)
 
-        args.ws_id = workspace_id
-        args.id = item_id
-        response = api_items.acl_list_from_item(args)
+    args.ws_id = workspace_id
+    args.id = item_id
+    response = api_items.acl_list_from_item(args)
 
-        if response.status_code == 200:
-            data = json.loads(response.text)
-            item_def = _transform_json_item(data)
+    if response.status_code == 200:
+        data = json.loads(response.text)
+        item_def = _transform_json_item(data)
 
-        json_path_response = _get_json_response(item_def, args.p)
+    json_path_response = _get_json_response(item_def, args.p)
 
-        export_path = args.o
-        if export_path:
-            fs_get._get_output_local(item, json_path_response, args)
-        else:
-            if json_path_response:
-                ui.print_grey(json_path_response)
-
-    except Exception as e:
-        logger.log_error(f"{COMMAND} {e}")
+    export_path = args.o
+    if export_path:
+        fs_get._get_output_local(item, json_path_response, args)
+    else:
+        if json_path_response:
+            ui.print_grey(json_path_response)
 
 
 def _get_acls_onelake(context, args):
-    try:
-        item = context["item_name"]
-        item_name, item_type = item.split(".", 1)
+    item = context["item_name"]
+    item_name, item_type = item.split(".", 1)
 
-        if types.FabricItemType(item_type) != types.FabricItemType.LAKEHOUSE:
-            logger.log_warning(f"{COMMAND} Only supported within Lakehouse")
-            return
+    if types.FabricItemType(item_type) != types.FabricItemType.LAKEHOUSE:
+        logger.log_warning("Only supported within Lakehouse", COMMAND)
+        return
 
-        ui.print_warning("Data access roles must be enabled in the lakehouse")
+    ui.print_warning("Data access roles must be enabled in the lakehouse")
 
-        workspace_id = context["workspace_id"]
-        item_id = context["item_id"]
-        item_name = context["item_name"]
+    workspace_id = context["workspace_id"]
+    item_id = context["item_id"]
+    item_name = context["item_name"]
 
-        args.ws_id = workspace_id
-        args.id = item_id
-        response = api_onelake.acl_list_data_access_roles(args)
+    args.ws_id = workspace_id
+    args.id = item_id
+    response = api_onelake.acl_list_data_access_roles(args)
 
-        if response.status_code == 200:
-            data = json.loads(response.text)
-            onelake_def = _transform_json_onelake(data)
+    if response.status_code == 200:
+        data = json.loads(response.text)
+        onelake_def = _transform_json_onelake(data)
 
-        json_path_response = _get_json_response(onelake_def, args.p)
+    json_path_response = _get_json_response(onelake_def, args.p)
 
-        export_path = args.o
-        if export_path:
-            fs_get._get_output_local(item_name, json_path_response, args)
-        else:
-            if json_path_response:
-                ui.print_grey(json_path_response)
-
-    except Exception as e:
-        logger.log_error(f"{COMMAND} {e}")
+    export_path = args.o
+    if export_path:
+        fs_get._get_output_local(item_name, json_path_response, args)
+    else:
+        if json_path_response:
+            ui.print_grey(json_path_response)
 
 
 # Utils

@@ -5,22 +5,20 @@ from fabric_cli.fs import fab_fs as fs
 from fabric_cli.utils import fab_ui as ui
 from fabric_cli.utils import fab_handle_context as handle_context
 from fabric_cli.client import fab_api_onelake as onelake_api
+from fabric_cli.utils.fab_custom_exception import CustomError
 
 
 COMMAND = "table schema:"
 
 
 def exec_command(args):
-
-    try:
-        schema = _extract_schema_from_commit_logs(args)
-        if schema:
-            ui.print_done("Schema extracted successfully")
-            _pretty_print_schema(schema)
-        else:
-            logger.log_error(f"{COMMAND} Failed to extract schema")
-    except Exception as e:
-        logger.log_error(f"{COMMAND} {e}")
+    ui.print_grey("Getting table schema...")
+    schema = _extract_schema_from_commit_logs(args)
+    if schema:
+        ui.print_done("Schema extracted successfully")
+        _pretty_print_schema(schema)
+    else:
+        raise CustomError("Failed to extract schema")
 
 
 def _pretty_print_schema(schema):

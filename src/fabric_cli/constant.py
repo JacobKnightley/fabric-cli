@@ -102,15 +102,15 @@ WARNING_OPERATION_NO_RESULT = "Long Running Operation returned no result"
 
 
 # Error status
-ERROR_NOT_FOUND = "not_found"
-ERROR_UNAUTHORIZED = "unauthorized"
-ERROR_FORBIDDEN = "forbidden"
-ERROR_NOT_RUNNABLE = "not_runnable"
-ERROR_INVALID_PATH = "invalid_path"
-ERROR_OPERATION_FAILED = "long_running_operation_failed"
-ERROR_INVALID_JSON = "invalid_json"
-ERROR_AUTHENTICATION_FAILED = "authentication_failed"
-ERROR_INVALID_OPERATION = "invalid_operation"
+ERROR_NOT_FOUND = "NotFound"
+ERROR_UNAUTHORIZED = "Unauthorized"
+ERROR_FORBIDDEN = "Forbidden"
+ERROR_NOT_RUNNABLE = "NotRunnable"
+ERROR_INVALID_PATH = "InvalidPath"
+ERROR_OPERATION_FAILED = "LongRunningOperationFailed"
+ERROR_INVALID_JSON = "InvalidJson"
+ERROR_AUTHENTICATION_FAILED = "AuthenticationFailed"
+ERROR_INVALID_OPERATION = "InvalidOperation"
 
 # Contextual commands
 OS_COMMANDS = {

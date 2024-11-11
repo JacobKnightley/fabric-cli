@@ -70,19 +70,23 @@ def print_done(text):
     print_formatted_text(HTML(f"<ansigreen>*</ansigreen> {escaped_text}"))
 
 
-def print_warning(text):
+def print_warning(text, command=None):
     # Escape the text to avoid HTML injection and parsing issues
     escaped_text = html.escape(text)
-    print_formatted_text(HTML(f"<ansiyellow>!</ansiyellow> {escaped_text}"))
+    print_formatted_text(HTML(f"<ansiyellow>!</ansiyellow> {command}: <ansiyellow>Warning</ansiyellow> {escaped_text}")
+                        if command
+                        else HTML(f"<ansiyellow>! Warning</ansiyellow> {escaped_text}"))
 
 
-def print_error(text):
+def print_error(text, command=None):
     # Escape the text to avoid HTML injection and parsing issues
     escaped_text = html.escape(text)
-    print_formatted_text(HTML(f"<ansired>!</ansired> {escaped_text}"))
+    print_formatted_text(HTML(f"<ansired>!</ansired> {command}: <ansired>Error</ansired> {escaped_text}")
+                         if command
+                         else HTML(f"<ansired>! Error</ansired> {escaped_text}"))
 
 
-def print_info(text):
+def print_info(text, command):
     # Escape the text to avoid HTML injection and parsing issues
     escaped_text = html.escape(text)
     # print_formatted_text(HTML(f"<ansiblue>*</ansiblue> {escaped_text}"))
@@ -119,10 +123,6 @@ def print_api_response(response, headers=False):
     pretty_json = json.dumps(data, indent=2)
     print_grey("Response:")
     print_grey(pretty_json)
-
-
-def handle_error(response):
-    print_error(f"{response.status_code}: {response.reason or 'Unknown error'}")
 
 
 def format_unix_style_field(fields, widths):

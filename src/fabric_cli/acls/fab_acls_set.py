@@ -9,13 +9,13 @@ from fabric_cli.client import fab_api_workspace as api_workspaces
 from fabric_cli.client import fab_api_onelake as api_onelake
 
 
-COMMAND = "acl set:"
+COMMAND = "acl set"
 
 
 def exec_command(args, path_type, context):
 
     if not (args.f or ui.prompt_confirm()):
-        logger.log_warning(f"{COMMAND} {constant.WARNING_OPERATION_CANCELLED}")
+        logger.log_warning(constant.WARNING_OPERATION_CANCELLED, COMMAND)
         return
 
     if context["type"] == constant.CONTEXT_TYPE_WORKSPACE:
@@ -25,7 +25,7 @@ def exec_command(args, path_type, context):
     # elif context["type"] == constant.CONTEXT_TYPE_ONELAKE:
     #     _set_acls_onelake(context, args)
     else:
-        logger.log_warning(f"{COMMAND} Not supported (only workspaces)")
+        logger.log_warning("Not supported (only workspaces)", COMMAND)
 
 
 def _set_acls_workspace(workspace_name, args):
@@ -55,36 +55,33 @@ def _set_acls_workspace(workspace_name, args):
             e
         ) or "PrincipalAlreadyHasWorkspaceRolePermissions" in str(e):
             # TODO impl update
-            logger.log_warning("Update TODO")
+            logger.log_warning("Update TODO", COMMAND)
         else:
-            logger.log_error(f"{COMMAND} {e}")
+            logger.log_error(str(e), COMMAND)
 
 
 def _set_acls_onelake(context, args):
-    try:
-        item = context["item_name"]
-        item_name, item_type = item.split(".", 1)
+    item = context["item_name"]
+    item_name, item_type = item.split(".", 1)
 
-        if types.FabricItemType(item_type) != types.FabricItemType.LAKEHOUSE:
-            logger.log_warning(f"{COMMAND} Only supported within Lakehouse")
-            return
+    if types.FabricItemType(item_type) != types.FabricItemType.LAKEHOUSE:
+        logger.log_warning("Only supported within Lakehouse", COMMAND)
+        return
 
-        workspace_id = context["workspace_id"]
-        item_id = context["item_id"]
-        item_name = context["item_name"]
+    workspace_id = context["workspace_id"]
+    item_id = context["item_id"]
+    item_name = context["item_name"]
 
-        payload = _read_json_from_file(args.i)
-        payload = json.dumps(payload)
-        args.ws_id = workspace_id
-        args.id = item_id
+    payload = _read_json_from_file(args.i)
+    payload = json.dumps(payload)
+    args.ws_id = workspace_id
+    args.id = item_id
 
-        ui.print_grey(f"Adding ACL to '{item_name}'...")
-        response = api_onelake.acl_add_data_access_role(args, payload)
+    ui.print_grey(f"Adding ACL to '{item_name}'...")
+    response = api_onelake.acl_add_data_access_role(args, payload)
 
-        if response.status_code in (200, 201):
-            ui.print_done("Completed")
-    except Exception as e:
-        logger.log_error(f"{COMMAND} {e}")
+    if response.status_code in (200, 201):
+        ui.print_done("Completed")
 
 
 # Utils

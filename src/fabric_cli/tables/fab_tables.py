@@ -8,6 +8,7 @@ from fabric_cli.utils import fab_ui as ui
 from fabric_cli.utils import fab_itemtype as types
 from fabric_cli.utils import fab_handle_context as handle_context
 from fabric_cli.utils.fab_custom_exception import CustomError
+from fabric_cli.commands import Command
 
 
 def schema_command(args):
@@ -15,8 +16,8 @@ def schema_command(args):
         _add_table_props_to_args(args, "schema")
         ui.print_grey(f"Getting schema for '{args.table_name}' table...")
         tables_schema.exec_command(args)
-    except CustomError as e:
-        logger.log_error(str(e), e.status_code)
+    except Exception as e:
+        _log_exception(e, Command.TABLE_SCHEMA.value)
 
 
 def load_command(args):
@@ -26,8 +27,8 @@ def load_command(args):
         _parse_config_args(args)
         ui.print_grey(f"Loading the '{args.table_name}' table...")
         tables_load.exec_command(args)
-    except CustomError as e:
-        logger.log_error(str(e), e.status_code)
+    except Exception as e:
+        _log_exception(e, Command.TABLE_LOAD.value)
 
 
 def vacuum_command(args):
@@ -41,9 +42,8 @@ def vacuum_command(args):
         args.configuration = json.dumps(vacuum_config)
         ui.print_grey(f"Vacuuming the '{args.table_name}' table...")
         tables_opt.exec_command(args)
-    except CustomError as e:
-        logger.log_error(str(e), e.status_code)
-
+    except Exception as e:
+        _log_exception(e, Command.TABLE_OPT.value)
 
 def optimize_command(args):
     try:
@@ -151,3 +151,9 @@ def _get_supported_schema_types():
         types.FabricItemType.MIRRORED_WAREHOUSE,
         types.FabricItemType.KQL_DATABASE,
     ]
+
+def _log_exception(e, command):
+    if isinstance(e, CustomError):
+        logger.log_error(str(e), command)
+    else:
+        raise

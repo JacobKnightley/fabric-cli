@@ -8,7 +8,7 @@ from fabric_cli.utils import fab_itemtype as types
 from fabric_cli.utils import fab_mem_store as mem_store
 
 
-COMMAND = "export:"
+COMMAND = "export"
 
 format_mapping = {
     types.FabricItemType.SPARK_JOB_DEFINITION: "?format=SparkJobDefinitionV1",
@@ -22,121 +22,113 @@ def exec_command(args, path_type, context):
     elif context["type"] == constant.CONTEXT_TYPE_ITEM:
         _export_item(context["item_name"], context["workspace_name"], args)
     elif context["type"] == constant.CONTEXT_TYPE_ONELAKE:
-        logger.log_warning(f"{COMMAND} Not supported")
+        logger.log_warning("Not supported", COMMAND)
 
 
 def _export_workspace(workspace_name, args):
     """Exports the specified workspace's items (only those supporting item definition)."""
-    try:
-        tenant_id = Context().get_tenant_id()
-        workspace_id = mem_store.get_workspace_id(tenant_id, workspace_name)
-        ws_items = mem_store.get_workspace_items(tenant_id, workspace_id)
+    tenant_id = Context().get_tenant_id()
+    workspace_id = mem_store.get_workspace_id(tenant_id, workspace_name)
+    ws_items = mem_store.get_workspace_items(tenant_id, workspace_id)
 
-        if not ws_items:
-            logger.log_warning(f"{COMMAND} Your workspace is empty")
-            return
+    if not ws_items:
+        logger.log_warning("Your workspace is empty", COMMAND)
+        return
 
-        # Only filter those items supporting definition
-        supported_items = sorted(
-            [
-                {"compound_name": c_name, "id": item_id}
-                for item_id, c_name in ws_items
-                if _is_supported_for_import_export(c_name)
-            ],
-            key=lambda item: item["compound_name"],
+    # Only filter those items supporting definition
+    supported_items = sorted(
+        [
+            {"compound_name": c_name, "id": item_id}
+            for item_id, c_name in ws_items
+            if _is_supported_for_import_export(c_name)
+        ],
+        key=lambda item: item["compound_name"],
+    )
+
+    if not supported_items:
+        logger.log_warning(
+            "Export not possible. Workspace items don't support definition",
+            COMMAND,
         )
+        return
 
-        if not supported_items:
-            logger.log_warning(
-                f"{COMMAND} Export not possible. Workspace items don't support definition"
-            )
-            return
+    selected_items = ui.prompt_select_items(
+        "Select items you want to export:",
+        [item["compound_name"] for item in supported_items],
+    )
 
-        selected_items = ui.prompt_select_items(
-            "Select items you want to export:",
-            [item["compound_name"] for item in supported_items],
-        )
+    if selected_items:
+        ui.print_grey("\n".join(selected_items))
+        ui.print_grey("------------------------------")
+        filtered_items = [
+            item
+            for item in supported_items
+            if item["compound_name"] in selected_items
+        ]
 
-        if selected_items:
-            ui.print_grey("\n".join(selected_items))
-            ui.print_grey("------------------------------")
-            filtered_items = [
-                item
-                for item in supported_items
-                if item["compound_name"] in selected_items
-            ]
+        if ui.prompt_confirm():
 
-            if ui.prompt_confirm():
+            successful_exports = 0
 
-                successful_exports = 0
+            for item in filtered_items:
+                item = item["compound_name"]
+                args.f = True
 
-                for item in filtered_items:
-                    item = item["compound_name"]
-                    args.f = True
+                if _export_item(
+                    item,
+                    workspace_name,
+                    args,
+                ):
+                    successful_exports = successful_exports + 1
 
-                    if _export_item(
-                        item,
-                        workspace_name,
-                        args,
-                    ):
-                        successful_exports = successful_exports + 1
-
-                ui.print(f"\n⚡ done! {successful_exports} items exported")
-
-    except Exception as e:
-        logger.log_error(f"{COMMAND} {e}")
+            ui.print(f"\n⚡ done! {successful_exports} items exported")
 
 
 def _export_item(item, workspace_name, args, do_export=True, decode=True):
     """Exports the specified item from the workspace, with options to decode and control export behavior."""
-    try:
+    if not _is_supported_for_import_export(item):
+        logger.log_warning(f"'{item}' Not supported", COMMAND)
+        return
 
-        if not _is_supported_for_import_export(item):
-            logger.log_warning(f"{COMMAND} '{item}' Not supported")
-            return
+    if not (args.f or ui.prompt_confirm()):
+        logger.log_warning(constant.WARNING_OPERATION_CANCELLED, COMMAND)
+        return
 
-        if not (args.f or ui.prompt_confirm()):
-            logger.log_warning(f"{COMMAND} {constant.WARNING_OPERATION_CANCELLED}")
-            return
+    # Check if the path is an array, and if true join it using whitespace
+    export_path = args.o
+    if isinstance(export_path, list):
+        export_path = " ".join(export_path).strip("\"'")
 
-        # Check if the path is an array, and if true join it using whitespace
-        export_path = args.o
-        if isinstance(export_path, list):
-            export_path = " ".join(export_path).strip("\"'")
+    args.from_path = f"{workspace_name}/{item}"
+    item_name, item_type = item.split(".", 1)
+    tenant_id = Context().get_tenant_id
+    workspace_id = mem_store.get_workspace_id(tenant_id, workspace_name)
+    item_id = mem_store.get_item_id(tenant_id, workspace_id, item)
+    args.ws_id, args.id, args.item_type = workspace_id, item_id, item_type
+    args.format = format_mapping.get(types.FabricItemType(item_type), "")
 
-        args.from_path = f"{workspace_name}/{item}"
-        item_name, item_type = item.split(".", 1)
-        tenant_id = Context().get_tenant_id
-        workspace_id = mem_store.get_workspace_id(tenant_id, workspace_name)
-        item_id = mem_store.get_item_id(tenant_id, workspace_id, item)
-        args.ws_id, args.id, args.item_type = workspace_id, item_id, item_type
-        args.format = format_mapping.get(types.FabricItemType(item_type), "")
+    item_def = item_api.get_item_withdefinition(args)
 
-        item_def = item_api.get_item_withdefinition(args)
+    if decode:
+        item_def = _decode_payload(item_def)
 
-        if decode:
-            item_def = _decode_payload(item_def)
+    if do_export:
+        # TODO export  lakehouse + environment
+        export_path = f"{export_path}/{item}"
+        os.makedirs(export_path, exist_ok=True)
+        ui.print_grey(f"Exporting '{args.from_path}' → '{export_path}'...")
 
-        if do_export:
-            # TODO export  lakehouse + environment
-            export_path = f"{export_path}/{item}"
-            os.makedirs(export_path, exist_ok=True)
-            ui.print_grey(f"Exporting '{args.from_path}' → '{export_path}'...")
+        # Clean notebook cells for notebook
+        # if types.FabricItemType(item_type) == types.FabricItemType.NOTEBOOK:
+        #     notebook_json = item_def["definition"]["parts"][0]["payload"]
+        #     if def_payload:
+        #         tags_to_clean = ["outputs"]
+        #         item_def = _clean_notebook_cells(notebook_json, tags_to_clean)
 
-            # Clean notebook cells for notebook
-            # if types.FabricItemType(item_type) == types.FabricItemType.NOTEBOOK:
-            #     notebook_json = item_def["definition"]["parts"][0]["payload"]
-            #     if def_payload:
-            #         tags_to_clean = ["outputs"]
-            #         item_def = _clean_notebook_cells(notebook_json, tags_to_clean)
+        _export_json_parts(item_def["definition"], export_path)
+        ui.print_done(f"{COMMAND}: '{item}' exported")
 
-            _export_json_parts(item_def["definition"], export_path)
-            ui.print_done(f"{COMMAND} '{item}' exported")
-
-        return item_def
-
-    except Exception as e:
-        logger.log_error(f"{COMMAND} {e}")
+    return item_def
 
 
 # Utils

@@ -3,18 +3,16 @@ import logging
 from fabric_cli.utils import fab_ui as ui
 
 
-def log_error(message, status_code=None):
+def log_error(message, command=None):
     """Print an error message."""
-    formatted_message = f"[error] {message}" if status_code else message
     # logging.error(formatted_message)
-    ui.print_error(formatted_message)
+    ui.print_error(message, command)
 
 
-def log_warning(message):
+def log_warning(message, command=None):
     """Print a warning message."""
-    formatted_message = f"[warning] {message}"
     # logging.warning(formatted_message)
-    ui.print_warning(formatted_message)
+    ui.print_warning(message, command)
 
 
 def log_debug(message):

@@ -13,7 +13,7 @@ from fabric_cli.utils import fab_mem_store as mem_store
 from fabric_cli.fs import fab_fs_export as fs_export
 
 
-COMMAND = "get:"
+COMMAND = "get"
 
 
 def exec_command(args, path_type, context):
@@ -21,7 +21,7 @@ def exec_command(args, path_type, context):
     # If output then ask confirmation
     if args.o:
         if not (args.f or ui.prompt_confirm()):
-            logger.log_warning(f"{COMMAND} {constant.WARNING_OPERATION_CANCELLED}")
+            logger.log_warning(constant.WARNING_OPERATION_CANCELLED, COMMAND)
             return
 
     if context["type"] == constant.CONTEXT_TYPE_WORKSPACE:
@@ -34,7 +34,7 @@ def exec_command(args, path_type, context):
             and context["result"]["third_part"].endswith(".Shortcut"):
             _get_shortcut(context["workspace_name"], context["item_name"], context["result"]["third_part"], args)
         else:
-            logger.log_warning(f"{COMMAND} Not supported")
+            logger.log_warning("Not supported", COMMAND)
 
 
 
@@ -91,18 +91,9 @@ def _get_shortcut(workspace_name, item, shortcut_full_path, args, debug=True):
     # Get rid of the .Shortcut extension
     args.name, _ = name.split(".", 1)
     
-    response = None
-    try:
-        # Obtain shortcut metadata
-        response = shortcut_api.get_shortcut(args)
-    except Exception as e:
-        logger.log_error(f"{COMMAND} {e}")
-
-    if response and response.status_code == 200:
-        shortcut_def = json.loads(response.text)
-    else:
-        logger.log_warning(f"{COMMAND} Failed to get shortcut metadata")
-        return
+    # Obtain shortcut metadata
+    response = shortcut_api.get_shortcut(args)
+    shortcut_def = json.loads(response.text)
 
     json_path_response = _get_json_response(shortcut_def, args.p, args.v)
 
@@ -221,12 +212,12 @@ def _get_value_by_json_path(json_obj, json_path):
         return value
 
     except Exception as e:
-        logger.log_warning(f"{COMMAND} {e}")
+        logger.log_warning(str(e), COMMAND)
 
 
 def _get_output_local(resource, json_path_response, args):
     if not _is_valid_json(json_path_response):
-        logger.log_warning(f"{COMMAND} Not a valid json to export")
+        logger.log_warning("Not a valid json to export", COMMAND)
         return
 
     export_path = args.o
@@ -247,7 +238,7 @@ def _get_output_local(resource, json_path_response, args):
     with open(file_path, "w") as f:
         json.dump(json_path_response, f, indent=4)
 
-    ui.print_done(f"{COMMAND} '{resource}' exported")
+    ui.print_done(f"{COMMAND}: '{resource}' exported")
 
 
 def _clean_and_format_json(json_obj):

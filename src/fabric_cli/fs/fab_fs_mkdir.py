@@ -6,13 +6,14 @@ from fabric_cli.context import Context
 from fabric_cli.utils import fab_ui as ui
 from fabric_cli.utils import fab_itemtype as types
 from fabric_cli.utils import fab_mem_store as mem_store
+from fabric_cli.utils.fab_custom_exception import CustomError
 from fabric_cli.client import fab_api_workspace as workspace_api
 from fabric_cli.client import fab_api_item as item_api
 from fabric_cli.client import fab_api_onelake as onelake_api
 from fabric_cli.client import fab_api_capacity as capacity_api
 
 
-COMMAND = "mkdir:"
+COMMAND = "mkdir"
 
 
 def exec_command(args, path_type, context):
@@ -38,107 +39,98 @@ def _mkdir_workspace(workspace_name, args):
     capacity_id = state_config.get_config(constant.FAB_DEFAULT_CAPACITY_ID)
 
     if capacity_id is None and args.ws_capacity is None:
-        logger.log_error(
-            f"{COMMAND} '{constant.FAB_DEFAULT_CAPACITY}' {constant.ERROR_NOT_FOUND}. Use 'config set'"
-        )
-        return
+        raise CustomError(f"'{constant.FAB_DEFAULT_CAPACITY}' is not set. Use 'config set'")
 
     if fs.check_if_workspace_exists(workspace_name):
-        logger.log_warning(f"{COMMAND} A workspace with the same name exists")
+        logger.log_warning("A workspace with the same name exists", COMMAND)
         return
 
-    try:
-        ui.print_grey(constant.INFO_MKDIR_CREATING_WORKSPACE)
-        ws_name, ws_type = workspace_name.split(".", 1)
+    ui.print_grey(constant.INFO_MKDIR_CREATING_WORKSPACE)
+    ws_name, ws_type = workspace_name.split(".", 1)
 
-        payload = json.dumps(
-            {
-                "description": "Created by fab",
-                "displayName": ws_name,
-                "capacityId": capacity_id,
-            }
-        )
+    payload = json.dumps(
+        {
+            "description": "Created by fab",
+            "displayName": ws_name,
+            "capacityId": capacity_id,
+        }
+    )
 
-        if args.ws_capacity:
-            exists, payload = _add_capacity_to_payload(args, payload)
-            if not exists:
-                logger.log_warning(
-                    f"{COMMAND} '{args.ws_capacity}' not a valid capacity"
-                )
-                return
-
-        response = workspace_api.create_workspace(args, payload)
-        if response.status_code in (200, 201):
-            ui.print_done(f"'{workspace_name}' created")
-            data = json.loads(response.text)
-            workspace_id = data["id"]
-            tenant_id = Context().get_tenant_id()
-
-            # Add to mem_store
-            mem_store.upsert_workspace_to_cache(
-                tenant_id=tenant_id,
-                workspace_name=workspace_name,
-                workspace_id=workspace_id,
+    if args.ws_capacity:
+        exists, payload = _add_capacity_to_payload(args, payload)
+        if not exists:
+            logger.log_warning(
+                f"{COMMAND} '{args.ws_capacity}' not a valid capacity"
             )
-    except Exception as e:
-        logger.log_error(f"{COMMAND} {e}")
+            return
+
+    response = workspace_api.create_workspace(args, payload)
+    if response.status_code in (200, 201):
+        ui.print_done(f"'{workspace_name}' created")
+        data = json.loads(response.text)
+        workspace_id = data["id"]
+        tenant_id = Context().get_tenant_id()
+
+        # Add to mem_store
+        mem_store.upsert_workspace_to_cache(
+            tenant_id=tenant_id,
+            workspace_name=workspace_name,
+            workspace_id=workspace_id,
+        )
 
 
 def _mkdir_item(item, workspace_name, args):
     """Create a new item in the specified workspace using item.itemtype."""
     if not _is_supported_for_mkdir(item):
-        logger.log_warning(f"{COMMAND} {constant.WARNING_NOT_SUPPORTED_ITEM}")
+        logger.log_warning(constant.WARNING_NOT_SUPPORTED_ITEM, COMMAND)
         return
 
     if not _is_supported_with_special_characters(item):
-        logger.log_warning(f"{COMMAND} {constant.WARNING_INVALID_SPECIAL_CHARACTERS}")
+        logger.log_warning(constant.WARNING_INVALID_SPECIAL_CHARACTERS, COMMAND)
         return
 
     if fs.check_if_item_exists(workspace_name, item):
-        logger.log_warning(f"{COMMAND} An item with the same name exists")
+        logger.log_warning("An item with the same name exists", COMMAND)
         return
 
-    try:
-        tenant_id = Context().get_tenant_id()
-        workspace_id = mem_store.get_workspace_id(
-            tenant_id=tenant_id, name=workspace_name
+    tenant_id = Context().get_tenant_id()
+    workspace_id = mem_store.get_workspace_id(
+        tenant_id=tenant_id, name=workspace_name
+    )
+
+    args.ws_id = workspace_id
+    item_name, item_type = item.split(".", 1)
+
+    ui.print_grey(f"Creating a new {item_type}...")
+    args.item_type = item_type.lower()
+
+    if args.ws_id is not None:
+        payload = json.dumps(
+            {
+                "description": "Created by fab",
+                "displayName": item_name,
+                "type": item_type,
+            }
+        )
+        payload = _add_type_specific_payload(item, args, payload)
+        args.item_uri = types.format_mapping.get(
+            types.FabricItemType(item_type), "items"
         )
 
-        args.ws_id = workspace_id
-        item_name, item_type = item.split(".", 1)
+        response = item_api.create_item(args, payload, item_uri=True)
+        if response.status_code in (200, 201):
+            ui.print_done(f"'{item}' created")
+            data = json.loads(response.text)
+            item_id = data["id"]
 
-        ui.print_grey(f"Creating a new {item_type}...")
-        args.item_type = item_type.lower()
-
-        if args.ws_id is not None:
-            payload = json.dumps(
-                {
-                    "description": "Created by fab",
-                    "displayName": item_name,
-                    "type": item_type,
-                }
-            )
-            payload = _add_type_specific_payload(item, args, payload)
-            args.item_uri = types.format_mapping.get(
-                types.FabricItemType(item_type), "items"
+            # Add to mem_store
+            mem_store.upsert_item_to_cache(
+                tenant_id=tenant_id,
+                workspace_id=workspace_id,
+                item_name=item,
+                item_id=item_id,
             )
 
-            response = item_api.create_item(args, payload, item_uri=True)
-            if response.status_code in (200, 201):
-                ui.print_done(f"'{item}' created")
-                data = json.loads(response.text)
-                item_id = data["id"]
-
-                # Add to mem_store
-                mem_store.upsert_item_to_cache(
-                    tenant_id=tenant_id,
-                    workspace_id=workspace_id,
-                    item_name=item,
-                    item_id=item_id,
-                )
-
-    except Exception as e:
-        logger.log_error(f"{COMMAND} {e}")
 
 
 def _mkdir_onelake_directory(context, args):
@@ -148,7 +140,7 @@ def _mkdir_onelake_directory(context, args):
     item_name, item_type = item.split(".", 1)
 
     if types.FabricItemType(item_type) != types.FabricItemType.LAKEHOUSE:
-        logger.log_warning(f"{COMMAND} {constant.WARNING_MKDIR_INVALID_ONELAKE}")
+        logger.log_warning(constant.WARNING_MKDIR_INVALID_ONELAKE, COMMAND)
         return
 
     workspace_name = context["workspace_name"]

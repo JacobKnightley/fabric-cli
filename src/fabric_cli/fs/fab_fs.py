@@ -1,8 +1,9 @@
 from fabric_cli import logger
 from fabric_cli import constant
+from fabric_cli.commands import Command
 from fabric_cli.context import Context
 from fabric_cli.utils import fab_handle_context as handle_context
-from fabric_cli.utils.fab_custom_exception import CustomError
+from fabric_cli.utils.fab_custom_exception import CustomError, CustomWarning
 from fabric_cli.utils import fab_mem_store as mem_store
 
 
@@ -25,32 +26,32 @@ def ls_command(args):
     try:
         path_type, context = handle_context.get_command_context(args.path)
         fs_ls.exec_command(args, path_type, context)
-    except CustomError as e:
-        logger.log_error(str(e), e.status_code)
+    except Exception as e:
+        _log_exception(e, Command.LS.value)
 
 
 def cd_command(args):
     try:
         path_type, context = handle_context.get_command_context(args.path)
         fs_cd.exec_command(args, path_type, context)
-    except CustomError as e:
-        logger.log_error(str(e), e.status_code)
+    except Exception as e:
+        _log_exception(e, Command.CD.value)
 
 
 def mkdir_command(args):
     try:
         path_type, context = handle_context.get_command_context(args.path, False)
         fs_mkdir.exec_command(args, path_type, context)
-    except CustomError as e:
-        logger.log_error(str(e), e.status_code)
+    except Exception as e:
+        _log_exception(e, Command.MKDIR.value)
 
 
 def rm_command(args):
     try:
         path_type, context = handle_context.get_command_context(args.path)
         fs_rm.exec_command(args, path_type, context)
-    except CustomError as e:
-        logger.log_error(str(e), e.status_code)
+    except Exception as e:
+        _log_exception(e, Command.RM.value)
 
 
 def mv_command(args):
@@ -59,8 +60,8 @@ def mv_command(args):
             args
         )
         fs_mv.exec_command(args, from_path_type, from_context, to_path_type, to_context)
-    except CustomError as e:
-        logger.log_error(str(e), e.status_code)
+    except Exception as e:
+        _log_exception(e, Command.MV.value)
 
 
 def cp_command(args):
@@ -69,24 +70,24 @@ def cp_command(args):
             args
         )
         fs_cp.exec_command(args, from_path_type, from_context, to_path_type, to_context)
-    except CustomError as e:
-        logger.log_error(str(e), e.status_code)
+    except Exception as e:
+        _log_exception(e, Command.CP.value)
 
 
 def exists_command(args):
     try:
         path_type, context = handle_context.get_command_context(args.path, False)
         fs_exists.exec_command(args, path_type, context)
-    except CustomError as e:
-        logger.log_error(str(e), e.status_code)
+    except Exception as e:
+        _log_exception(e, Command.EXISTS.value)
 
 
 def open_command(args):
     try:
         path_type, context = handle_context.get_command_context(args.path)
         fs_open.exec_command(args, path_type, context)
-    except CustomError as e:
-        logger.log_error(str(e), e.status_code)
+    except Exception as e:
+        _log_exception(e, Command.OPEN.value)
 
 
 def pwd_command(args):
@@ -97,40 +98,40 @@ def export_command(args):
     try:
         path_type, context = handle_context.get_command_context(args.path)
         fs_export.exec_command(args, path_type, context)
-    except CustomError as e:
-        logger.log_error(str(e), e.status_code)
+    except Exception as e:
+        _log_exception(e, Command.EXPORT.value)
 
 
 def get_command(args):
     try:
         path_type, context = handle_context.get_command_context(args.path)
         fs_get.exec_command(args, path_type, context)
-    except CustomError as e:
-        logger.log_error(str(e), e.status_code)
+    except Exception as e:
+        _log_exception(e, Command.GET.value)
 
 
 def import_command(args):
     try:
         path_type, context = handle_context.get_command_context(args.path)
         fs_import.exec_command(args, path_type, context)
-    except CustomError as e:
-        logger.log_error(str(e), e.status_code)
+    except Exception as e:
+        _log_exception(e, Command.IMPORT.value)
 
 
 def set_command(args):
     try:
         path_type, context = handle_context.get_command_context(args.path)
         fs_set.exec_command(args, path_type, context)
-    except CustomError as e:
-        logger.log_error(str(e), e.status_code)
+    except Exception as e:
+        _log_exception(e, Command.SET.value)
 
 
 def ln_command(args):
     try:
         path_type, context = handle_context.get_command_context(args.path, False)
         fs_ln.exec_command(args, path_type, context)
-    except CustomError as e:
-        logger.log_error(str(e), e.status_code)
+    except Exception as e:
+        _log_exception(e, Command.LN.value)
 
 
 # Utils
@@ -208,3 +209,10 @@ def check_if_item_exists(workspace_name, item):
     ws_items = mem_store.get_workspace_items(tenant_id, workspace_id)
     exists = any(compound_name == item for _, compound_name in ws_items)
     return exists
+
+
+def _log_exception(e, command):
+    if isinstance(e, CustomError):
+        logger.log_error(str(e), command)
+    else:
+        raise

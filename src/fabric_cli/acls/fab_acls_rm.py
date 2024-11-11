@@ -7,19 +7,19 @@ from fabric_cli.utils import fab_mem_store as mem_store
 from fabric_cli.client import fab_api_workspace as api_workspaces
 
 
-COMMAND = f"acl {ui.get_os_specific_command('rm')}:"
+COMMAND = f"acl {ui.get_os_specific_command('rm')}"
 
 
 def exec_command(args, path_type, context):
 
     if not (args.f or ui.prompt_confirm()):
-        logger.log_warning(f"{COMMAND} {constant.WARNING_OPERATION_CANCELLED}")
+        logger.log_warning(constant.WARNING_OPERATION_CANCELLED, COMMAND)
         return
 
     if context["type"] == constant.CONTEXT_TYPE_WORKSPACE:
         _rm_acls_workspace(context["workspace_name"], args)
     else:
-        logger.log_warning(f"{COMMAND} Not supported (only workspaces)")
+        logger.log_warning("Not supported (only workspaces)", COMMAND)
 
 
 def _rm_acls_workspace(workspace_name, args):
@@ -41,10 +41,10 @@ def _rm_acls_workspace(workspace_name, args):
             if response.status_code == 200:
                 ui.print_done(f"Completed")
         else:
-            logger.log_warning(f"{COMMAND} '{identity}' not found")
+            logger.log_warning(f"'{identity}' not found", COMMAND)
 
     #except Exception as e:
-    #    logger.log_error(f"{COMMAND} {e}")
+    #    logger.log_error(str(e), COMMAND)
 
 
 # Utils

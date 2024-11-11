@@ -6,14 +6,15 @@ from fabric_cli import logger, constant
 from fabric_cli.utils import fab_ui as ui
 from fabric_cli.client import fab_api_shortcuts as shortcut_api
 from fabric_cli.utils import fab_handle_context as handle_context
+from fabric_cli.utils.fab_custom_exception import CustomError
 
-COMMAND = f"{ui.get_os_specific_command('ln')}:"
+COMMAND = f"{ui.get_os_specific_command('ln')}"
 
 
 def exec_command(args, path_type, context):
 
     if not (args.f or ui.prompt_confirm()):
-        logger.log_warning(f"{COMMAND} {constant.WARNING_OPERATION_CANCELLED}")
+        logger.log_warning(constant.WARNING_OPERATION_CANCELLED, COMMAND)
         return
 
     args.directory = context["path"]
@@ -22,35 +23,26 @@ def exec_command(args, path_type, context):
     args.shortcutConflictPolicy = "GenerateUniqueName" if args.f else "Abort"
 
     if context["type"] != constant.CONTEXT_TYPE_ONELAKE:
-        logger.log_warning(f"{COMMAND} Not supported")
+        logger.log_warning("Not supported", COMMAND)
         return
 
     if not context["result"]["third_part"].endswith(".Shortcut"):
-        logger.log_error(f"{COMMAND} Invalid path. The path must end with '.Shortcut'")
-        return
+        raise CustomError("Invalid path. The path must end with '.Shortcut'", constant.ERROR_INVALID_PATH)
+
     context["result"]["third_part"] = context["result"]["third_part"].replace(
         ".Shortcut", ""
     )
 
-    if (args.target is not None and args.json is not None) or (
-        args.target is None and args.json is None
-    ):
-        logger.log_error(
-            f"{COMMAND} Invalid arguments. Exactly one of --target or --json is required"
-        )
-        return
+    if (args.target is not None and args.json is not None) or ( args.target is None and args.json is None):
+        raise CustomError("Invalid arguments. Exactly one of --target or --json is required")
 
     if args.type != "oneLake" and args.target is not None:
-        logger.log_error(
-            f"{COMMAND} Invalid arguments. --target is only supported for oneLake"
-        )
-        return
+        raise CustomError("Invalid arguments. --target is only supported for oneLake")
 
     full_path = context["result"]["third_part"]
     args.path, args.name = os.path.split(full_path.rstrip("/"))
 
-    if not _is_valid_shortcut_name(args.name):
-        return
+    _validate_shortcut_name(args.name)
 
     if args.target is not None:
         _create_shortcut_from_target(args)
@@ -59,8 +51,7 @@ def exec_command(args, path_type, context):
             parse_json(args)
             target_json = json.loads(args.target_json)
         except json.JSONDecodeError:
-            logger.log_error(f"{COMMAND} Invalid JSON format")
-            return
+            raise CustomError("Invalid JSON format", constant.ERROR_INVALID_JSON)
         _create_shortcut_from_json(args, target_json)
 
 
@@ -68,8 +59,7 @@ def _create_shortcut_from_target(args):
     _, target_context = handle_context.get_command_context(args.target)
 
     if target_context["type"] != constant.CONTEXT_TYPE_ONELAKE:
-        logger.log_error(f"{COMMAND} Invalid target path")
-        return
+        raise CustomError("Invalid target path", constant.ERROR_INVALID_PATH)
 
     workspace_id = target_context["workspace_id"]
     item_id = target_context["item_id"]
@@ -81,16 +71,13 @@ def _create_shortcut_from_target(args):
 
 
 def _create_shortcut_from_json(args, target_json):
-    try:
-        payload = {
-            "path": args.path,
-            "name": args.name,
-            "target": {args.type: target_json},
-        }
-        response = shortcut_api.create_shortcut(args, payload)
-        ui.print_done(f"{COMMAND} shortcut created \n{response.text}")
-    except Exception as e:
-        logger.log_error(f"{COMMAND} {e}")
+    payload = {
+        "path": args.path,
+        "name": args.name,
+        "target": {args.type: target_json},
+    }
+    response = shortcut_api.create_shortcut(args, payload)
+    ui.print_done(f"{COMMAND}: shortcut created \n{response.text}")
 
 
 def parse_json(args):
@@ -109,11 +96,9 @@ def parse_json(args):
         args.json = None
 
 
-def _is_valid_shortcut_name(name):
+def _validate_shortcut_name(name):
     invalid_chars = r"[\"\\:|<>*?.%+]"
     if re.search(invalid_chars, name):
-        logger.log_warning(
-            f"{COMMAND} Invalid shortcut name. The name should not include any of the following characters: {escape(invalid_chars)}"
+        raise CustomError(
+            f"Invalid shortcut name. The name should not include any of the following characters: {escape(invalid_chars)}"
         )
-        return False
-    return True

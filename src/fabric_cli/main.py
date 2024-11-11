@@ -369,7 +369,7 @@ def main():
         ui.print_error("Operation cancelled")
         return
     except Exception as e:
-        ui.print_error(f"Error: {e}")
+        ui.print_error(str(e))
         return
 
 

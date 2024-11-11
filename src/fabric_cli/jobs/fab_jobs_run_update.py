@@ -5,20 +5,19 @@ from fabric_cli.client import fab_api_jobs as jobs_api
 from fabric_cli.context import ItemType
 from fabric_cli.jobs import fab_jobs as jobs
 from fabric_cli.utils import fab_ui as ui
+from fabric_cli.utils.fab_custom_exception import CustomError
 
 
 def exec_command(args):
 
     if args.enabled and not (args.disabled):
-        logger.log_error("You must specify one of --enabled --disabled.")
-        return
+        raise CustomError("You must specify one of --enabled --disabled.")
 
     # If the configuration is not provided get the existing configuration
     if not args.configuration:
         # If no configuration is provided, either enabled or disabled should be provided
         if args.enabled != args.disabled:
-            logger.log_error("You must specify one of --enabled --disabled.")
-            return
+            raise CustomError("You must specify one of --enabled --disabled.")
 
         response = jobs_api.get_item_schedule(args)
         if response.status_code == 200:

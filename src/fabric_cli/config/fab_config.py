@@ -4,56 +4,68 @@ from fabric_cli import constant, logger, state_config
 from fabric_cli.utils import fab_ui as ui
 from fabric_cli.utils import fab_mem_store as mem_store
 from fabric_cli.client import fab_api_capacity as capacity_api
+from fabric_cli.commands import Command
+from fabric_cli.utils.fab_custom_exception import CustomError
 
 
-COMMAND = "config:"
+COMMAND = "config"
 
 
 def set_config(args):
-    key = args.key.lower()
-    value = args.value
+    try:
+        key = args.key.lower()
+        value = args.value
 
-    ui.print_grey(f"Updating '{key}' value...")
-    if key not in constant.CONFIG_KEYS:
-        logger.log_warning(f"{COMMAND} '{key}' is not a known configuration key")
-        return
+        ui.print_grey(f"Updating '{key}' value...")
+        if key not in constant.CONFIG_KEYS:
+            logger.log_warning(f"{key}' is not a known configuration key", COMMAND)
+            return
 
-    if _can_key_contain_value(key, value):
-        if key == constant.FAB_DEFAULT_CAPACITY:
-            _set_capacity(args, value)
+        if _can_key_contain_value(key, value):
+            if key == constant.FAB_DEFAULT_CAPACITY:
+                _set_capacity(args, value)
+            else:
+                _set_config(key, value)
         else:
-            _set_config(key, value)
-    else:
-        logger.log_warning(
-            f"{COMMAND} '{value}' is not a valid value for '{key}'. Allowed values are: {constant.CONFIG_KEYS[key]}"
-        )
+            logger.log_warning(
+                f"'{value}' is not a valid value for '{key}'. Allowed values are: {constant.CONFIG_KEYS[key]}", COMMAND
+            )
+    except Exception as e:
+        _log_exception(e, Command.CONFIG_SET.value)
 
 
 def get_config(args):
-    key = args.key.lower()
-    if key not in constant.CONFIG_KEYS:
-        logger.log_warning(f"{COMMAND} '{key}' is not a known configuration key")
-    else:
-        value = state_config.get_config(key)
-        if value:
-            ui.print_grey(value)
+    try:
+        key = args.key.lower()
+        if key not in constant.CONFIG_KEYS:
+            logger.log_warning(f"'{key}' is not a known configuration key", COMMAND)
+        else:
+            value = state_config.get_config(key)
+            if value:
+                ui.print_grey(value)
+    except Exception as e:
+        _log_exception(e, Command.CONFIG_GET.value)
 
 
 def list_configs(args):
-    configs = state_config.list_configs()
-    matching_items = [
-        {"setting": key, "value": value}
-        for key, value in configs.items()
-        if key in constant.CONFIG_KEYS
-    ]
-    columns = ["setting", "value"]
-    ui.print_entries_unix_style(matching_items, columns, header=True)
-
+    try:
+        configs = state_config.list_configs()
+        matching_items = [
+            {"setting": key, "value": value}
+            for key, value in configs.items()
+            if key in constant.CONFIG_KEYS
+        ]
+        columns = ["setting", "value"]
+        ui.print_entries_unix_style(matching_items, columns, header=True)
+    except Exception as e:
+        _log_exception(e, Command.CONFIG_LS.value)
 
 def clear_cache(args):
-    mem_store.clear_caches()
-    ui.print_done("Cleared the cache")
-
+    try:
+        mem_store.clear_caches()
+        ui.print_done("Cleared the cache")
+    except Exception as e:
+        _log_exception(e, Command.CONFIG_CLEAR_CACHE.value)
 
 # Utils
 def _can_key_contain_value(key, value):
@@ -68,21 +80,23 @@ def _can_key_contain_value(key, value):
 def _set_config(key, value, debug=True):
     state_config.set_config(key, value)
     if debug:
-        ui.print_done(f"{COMMAND} Configuration '{key}' set to '{value}'")
+        ui.print_done(f"Configuration '{key}' set to '{value}'", COMMAND)
 
 
 def _set_capacity(args, value):
-    try:
-        response = capacity_api.list_capacities(args)
-        if response.status_code in (200, 201):
-            data = json.loads(response.text)
-            for item in data.get("value", []):
-                if item.get("displayName", "").lower() == value.lower():
-                    _set_config(constant.FAB_DEFAULT_CAPACITY, value)
-                    _set_config(constant.FAB_DEFAULT_CAPACITY_ID, item.get("id"), False)
-                    return
-            logger.log_warning(f"{COMMAND} '{value}' not a valid capacity")
-            return
-    except Exception as e:
-        logger.log_error(f"{COMMAND} {e}")
+    response = capacity_api.list_capacities(args)
+    if response.status_code in (200, 201):
+        data = json.loads(response.text)
+        for item in data.get("value", []):
+            if item.get("displayName", "").lower() == value.lower():
+                _set_config(constant.FAB_DEFAULT_CAPACITY, value)
+                _set_config(constant.FAB_DEFAULT_CAPACITY_ID, item.get("id"), False)
+                return
+        logger.log_warning(f"'{value}' not a valid capacity", COMMAND)
         return
+
+def _log_exception(e, command):
+    if isinstance(e, CustomError):
+        logger.log_error(str(e), command)
+    else:
+        raise

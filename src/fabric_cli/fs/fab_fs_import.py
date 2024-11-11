@@ -9,90 +9,86 @@ from fabric_cli.utils import fab_mem_store as mem_store
 from fabric_cli.fs import fab_fs_export as fs_export
 
 
-COMMAND = "import:"
+COMMAND = "import"
 
 
 def exec_command(args, path_type, context):
     if bool(args.f):
-        logger.log_warning(f"{COMMAND} Executing with -f force. Use with caution!")
+        logger.log_warning("Executing with -f force. Use with caution!", COMMAND)
 
     if context["type"] == constant.CONTEXT_TYPE_WORKSPACE:
         # TODO import -r > read a directory and import all the underlying items to a workspace.
-        logger.log_warning(f"{COMMAND} Not supported")
+        logger.log_warning("Not supported", COMMAND)
     elif context["type"] == constant.CONTEXT_TYPE_ITEM:
         _import_item(context["item_name"], context["workspace_name"], args)
     elif context["type"] == constant.CONTEXT_TYPE_ONELAKE:
-        logger.log_warning(f"{COMMAND} Not supported")
+        logger.log_warning("Not supported", COMMAND)
 
 
 def _import_item(item, workspace_name, args):
     """Imports the specified item into the workspace (only those supported by export)."""
-    try:
-        if not fs_export._is_supported_for_import_export(item):
-            logger.log_warning(f"{COMMAND} '{item}' Not supported")
-            return
+    if not fs_export._is_supported_for_import_export(item):
+        logger.log_warning(f"'{item}' Not supported", COMMAND)
+        return
 
-        # Check if the path is an array, and if true join it using whitespace
-        path = args.i
-        if isinstance(path, list):
-            path = " ".join(path).strip("\"'")
+    # Check if the path is an array, and if true join it using whitespace
+    path = args.i
+    if isinstance(path, list):
+        path = " ".join(path).strip("\"'")
 
-        item_name, item_type = item.split(".", 1)
-        tenant_id = Context().get_tenant_id()
+    item_name, item_type = item.split(".", 1)
+    tenant_id = Context().get_tenant_id()
 
-        workspace_id = mem_store.get_workspace_id(
-            tenant_id=tenant_id, name=workspace_name
-        )
-        args.ws_id = workspace_id
+    workspace_id = mem_store.get_workspace_id(
+        tenant_id=tenant_id, name=workspace_name
+    )
+    args.ws_id = workspace_id
 
-        if os.path.exists(path):
+    if os.path.exists(path):
 
-            if args.f or ui.prompt_confirm():
+        if args.f or ui.prompt_confirm():
 
-                # Check first if an item exists with same name
-                ws_items = mem_store.get_workspace_items(tenant_id, workspace_id)
-                item_exists = any(
-                    compound_name == item for _, compound_name in ws_items
-                )
+            # Check first if an item exists with same name
+            ws_items = mem_store.get_workspace_items(tenant_id, workspace_id)
+            item_exists = any(
+                compound_name == item for _, compound_name in ws_items
+            )
 
-                # Get the payload
-                payload = _get_payload_for_item_type(path, item_name, item_type)
+            # Get the payload
+            payload = _get_payload_for_item_type(path, item_name, item_type)
 
-                if item_exists:
-                    logger.log_warning(f"{COMMAND} An item with the same name exists")
+            if item_exists:
+                logger.log_warning("An item with the same name exists", COMMAND)
 
-                    # Update
-                    if ui.prompt_confirm("Do you want to update it?"):
-                        item_id = mem_store.get_item_id(tenant_id, workspace_id, item)
-                        args.id = item_id
-                        ui.print_grey(
-                            f"Importing (update) '{path}' → '{workspace_name}/{item}'..."
-                        )
+                # Update
+                if ui.prompt_confirm("Do you want to update it?"):
+                    item_id = mem_store.get_item_id(tenant_id, workspace_id, item)
+                    args.id = item_id
+                    ui.print_grey(
+                        f"Importing (update) '{path}' → '{workspace_name}/{item}'..."
+                    )
 
-                        response = item_api.update_item_definition(
-                            args, payload=payload
-                        )
-                        ui.print_done(f"{COMMAND} '{item}' imported")
-                else:
-                    # Create
-                    ui.print_grey(f"Importing '{path}' → '{workspace_name}/{item}'...")
-                    response = item_api.create_item(args, payload=payload)
+                    response = item_api.update_item_definition(
+                        args, payload=payload
+                    )
+                    ui.print_done(f"'{item}' imported", COMMAND)
+            else:
+                # Create
+                ui.print_grey(f"Importing '{path}' → '{workspace_name}/{item}'...")
+                response = item_api.create_item(args, payload=payload)
 
-                    if response.status_code in (200, 201):
-                        ui.print_done(f"{COMMAND} '{item}' imported")
-                        data = json.loads(response.text)
-                        item_id = data["id"]
+                if response.status_code in (200, 201):
+                    ui.print_done(f"{COMMAND}: '{item}' imported")
+                    data = json.loads(response.text)
+                    item_id = data["id"]
 
-                # Add to mem_store
-                mem_store.upsert_item_to_cache(
-                    tenant_id=tenant_id,
-                    workspace_id=workspace_id,
-                    item_name=item,
-                    item_id=item_id,
-                )
-
-    except Exception as e:
-        logger.log_error(f"{COMMAND} {e}")
+            # Add to mem_store
+            mem_store.upsert_item_to_cache(
+                tenant_id=tenant_id,
+                workspace_id=workspace_id,
+                item_name=item,
+                item_id=item_id,
+            )
 
 
 # Utils
