@@ -47,5 +47,6 @@ class Command(Enum):
 
     #TABLE commands
     TABLE_LOAD = "table load"
-    TABLE_OPT = "table opt"
+    TABLE_OPTIMIZE = "table optimize"
     TABLE_SCHEMA = "table schema"
+    TABLE_VACUUM = "table vacuum"

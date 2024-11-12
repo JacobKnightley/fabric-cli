@@ -28,7 +28,8 @@ def set_config(args):
                 _set_config(key, value)
         else:
             logger.log_warning(
-                f"'{value}' is not a valid value for '{key}'. Allowed values are: {constant.CONFIG_KEYS[key]}", COMMAND
+                f"'{value}' is not a valid value for '{key}'. Allowed values are: {constant.CONFIG_KEYS[key]}",
+                COMMAND,
             )
     except Exception as e:
         _log_exception(e, Command.CONFIG_SET.value)
@@ -60,12 +61,14 @@ def list_configs(args):
     except Exception as e:
         _log_exception(e, Command.CONFIG_LS.value)
 
+
 def clear_cache(args):
     try:
         mem_store.clear_caches()
         ui.print_done("Cleared the cache")
     except Exception as e:
         _log_exception(e, Command.CONFIG_CLEAR_CACHE.value)
+
 
 # Utils
 def _can_key_contain_value(key, value):
@@ -94,6 +97,7 @@ def _set_capacity(args, value):
                 return
         logger.log_warning(f"'{value}' not a valid capacity", COMMAND)
         return
+
 
 def _log_exception(e, command):
     if isinstance(e, CustomError):

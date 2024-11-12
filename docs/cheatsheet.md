@@ -9,7 +9,9 @@ Work seamlessly with Microsoft Fabric from the command line.
 - [fab cp (alias: copy)](#fab-fs)
 - [fab export](#fab-fs)
 - [fab exists](#fab-fs)
+- [fab get](#fab-fs)
 - [fab import](#fab-fs)
+- [fab job](#fab-job)
 - [fab ls (alias: dir)](#fab-fs)
 - [fab ln (alias: mklink)](#fab-fs)
 - [fab mkdir](#fab-fs)
@@ -18,14 +20,12 @@ Work seamlessly with Microsoft Fabric from the command line.
 - [fab pwd](#fab-fs)
 - [fab rm (alias: del)](#fab-fs)
 - [fab set](#fab-fs)
-- [fab get](#fab-fs)
-
-
-### Resource commands
-- [fab acl](#fab-acl)
-- [fab job](#fab-job)
-- [fab label](#fab-label)
 - [fab table](#fab-table)
+
+
+### Admin commands
+- [fab acl](#fab-acl)
+- [fab label](#fab-label)
 
 
 ### Additional commands
@@ -126,13 +126,13 @@ $ fab -c "label [subcommand] [args]"
 
 | Subcommand | Description | Example |
 |---------|-------------|---------|
-| `set` | Set label to an item | `label set <path> [--id <label_id>] [-f]` |
+| `set` | Set label to an item | `label set <path> [--name <label_name>] [-f]` |
 | `rm` (del) | Remove label from an item | `label rm <path>` |
 
 Flags:
 
-- `-f` : Force, no confirmation. Use with caution.
-- `--id` : Sensitivity label ID.
+- `-f, --force` : [Optional] Force, no confirmation. Use with caution.
+- `--name` : Sensitivity label name.
 
 ∟ [All commands](#fab)
 

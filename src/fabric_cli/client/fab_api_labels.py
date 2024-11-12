@@ -7,7 +7,7 @@ def set_sensi_labels(args, payload):
     args.uri = f"admin/items/bulkSetLabels"
     args.method = "post"
 
-    response = fabric_api.do_request(args, file=payload, Debug=False)
+    response = fabric_api.do_request(args, data=payload)
 
     return response
 
@@ -18,6 +18,6 @@ def remove_sensi_labels(args, payload):
     args.uri = f"admin/items/bulkRemoveLabels"
     args.method = "post"
 
-    response = fabric_api.do_request(args, file=payload, Debug=False)
+    response = fabric_api.do_request(args, data=payload)
 
     return response

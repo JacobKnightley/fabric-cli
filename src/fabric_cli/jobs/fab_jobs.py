@@ -77,9 +77,7 @@ def run_update_command(args):
         _log_exception(e, Command.JOB_RUN_UPDATE.value)
 
 
-# Utility functions for the run commands
-
-
+# Utils
 def parse_instance_parameters(args):
     return None
 
@@ -170,6 +168,7 @@ def validate_item_type(args):
         return
     if args.jobType == "Auto":
         args.jobType = get_job_type(item_type)
+
 
 def _log_exception(e, command):
     if isinstance(e, CustomError):

@@ -43,7 +43,8 @@ def vacuum_command(args):
         ui.print_grey(f"Vacuuming the '{args.table_name}' table...")
         tables_opt.exec_command(args)
     except Exception as e:
-        _log_exception(e, Command.TABLE_OPT.value)
+        _log_exception(e, Command.TABLE_VACUUM.value)
+
 
 def optimize_command(args):
     try:
@@ -62,7 +63,7 @@ def optimize_command(args):
         ui.print_grey(f"Optimizing the '{args.table_name}' table...")
         tables_opt.exec_command(args)
     except CustomError as e:
-        logger.log_error(str(e), e.status_code)
+        _log_exception(e, Command.TABLE_OPTIMIZE.value)
 
 
 # Utils
@@ -151,6 +152,7 @@ def _get_supported_schema_types():
         types.FabricItemType.MIRRORED_WAREHOUSE,
         types.FabricItemType.KQL_DATABASE,
     ]
+
 
 def _log_exception(e, command):
     if isinstance(e, CustomError):

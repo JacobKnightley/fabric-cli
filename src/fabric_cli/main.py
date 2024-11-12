@@ -30,7 +30,9 @@ commands = {
         ui.get_os_specific_command("cp"): "Copy an item or file to a destination.",
         "export": "Export an item.",
         "exists": "Check if a workspace, item, or file exists.",
+        "get": "Get a workspace or item property.",
         "import": "Import an item (create/modify).",
+        "job": constant.COMMAND_JOBS_DESCRIPTION,
         ui.get_os_specific_command("ls"): "List workspaces, items, and files.",
         ui.get_os_specific_command("ln"): "Create a shortcut.",
         "mkdir": "Create a new workspace, item, or directory.",
@@ -41,13 +43,11 @@ commands = {
             "rm"
         ): "Delete a workspace, item, or file. Use with caution.",
         "set": "Set a workspace or item property.",
-        "get": "Get a workspace or item property.",
-    },
-    "Resource Commands": {
-        "acl": constant.COMMAND_ACLS_DESCRIPTION,
-        "job": constant.COMMAND_JOBS_DESCRIPTION,
-        "label": constant.COMMAND_LABELS_DESCRIPTION,
         "table": constant.COMMAND_TABLES_DESCRIPTION,
+    },
+    "Admin Commands": {
+        "acl": constant.COMMAND_ACLS_DESCRIPTION,
+        "label": constant.COMMAND_LABELS_DESCRIPTION,
     },
     "Util Commands": {
         "api": constant.COMMAND_API_DESCRIPTION,

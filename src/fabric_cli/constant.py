@@ -42,6 +42,8 @@ FAB_MODE_COMMANDLINE = "command_line"
 FAB_DEFAULT_CAPACITY = "fab_default_capacity"
 FAB_DEFAULT_CAPACITY_ID = "fab_default_capacity_id"
 
+FAB_DEFINITION_LABELS = "fab_definition_labels"
+
 FAB_OUTPUT = "fab_output"
 FAB_DEFAULT_EXPERIENCE = "data-engineering"
 
@@ -50,6 +52,7 @@ CONFIG_KEYS = {
     FAB_MODE: ["interactive", "command_line"],
     FAB_DEFAULT_CAPACITY: [],
     FAB_OUTPUT: ["json", "markdown", "plain"],
+    FAB_DEFINITION_LABELS: [],
     FAB_TOKEN: [],
     FAB_TOKEN_ONELAKE: [],
     FAB_SPN_CLIENT_ID: [],

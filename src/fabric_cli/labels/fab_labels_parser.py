@@ -19,25 +19,29 @@ def register_parser(subparsers):
 
     # Subcommand for 'set'
     set_examples = [
-        "# TODO",
+        "# configure label definitions for CLI (required)",
+        "$ config set fab_definition_labels <json_path>\n",
+        "# set label to an item",
+        "$ label set nb1.notebook --name Confidential",
     ]
     set_parser = labels_subparsers.add_parser("set", examples=set_examples)
-    set_parser.add_argument("directory", nargs="+", type=str, help="Directory path")
-    set_parser.add_argument("--id", metavar="", required=True, help="Label ID")
-    set_parser.add_argument("-f", required=False, action="store_true", help="Force")
+    set_parser.add_argument("path", nargs="+", type=str, help="Directory path")
+    set_parser.add_argument("--name", metavar="", required=True, help="Label name")
+    set_parser.add_argument("-f", "--force", action="store_true", help="Force. Optional")
 
     set_parser.usage = f"{error_parser.get_usage_prog(set_parser)}"
     set_parser.set_defaults(func=labels.set_command)
 
     # Subcommand for 'rm'
     rm_examples = [
-        "# TODO",
+        "# remove label to an item",
+        "$ label rm nb1.notebook",
     ]
     rm_parser = labels_subparsers.add_parser(
         "rm", aliases=["del"], examples=rm_examples
     )
-    rm_parser.add_argument("directory", nargs="+", type=str, help="Directory path")
-    rm_parser.add_argument("-f", required=False, action="store_true", help="Force")
+    rm_parser.add_argument("path", nargs="+", type=str, help="Directory path")
+    rm_parser.add_argument("-f", "--force", action="store_true", help="Force. Optional")
 
     rm_parser.usage = f"{error_parser.get_usage_prog(rm_parser)}"
     rm_parser.set_defaults(func=labels.rm_command)

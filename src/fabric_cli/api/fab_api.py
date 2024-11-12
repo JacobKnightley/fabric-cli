@@ -9,18 +9,16 @@ from fabric_cli.utils.fab_custom_exception import CustomError, CustomWarning
 
 def request_command(args):
     try:
-        parse_config_args(args)
-        build_query_parameters(args)
-        build_headers(args)
+        _parse_config_args(args)
+        _build_query_parameters(args)
+        _build_headers(args)
         api_request.exec_command(args)
     except Exception as e:
         _log_exception(e, Command.API.value)
 
 
-# Utility functions
-
-
-def build_query_parameters(args):
+# Utils
+def _build_query_parameters(args):
     # Helper function to build the query parameters
     query_parameters = {}
     if args.param:
@@ -31,7 +29,7 @@ def build_query_parameters(args):
     args.request_params = query_parameters
 
 
-def build_headers(args):
+def _build_headers(args):
     # Helper function to build the headers
     headers = {}
     if args.header:
@@ -42,7 +40,7 @@ def build_headers(args):
     args.request_headers = headers
 
 
-def parse_config_args(args):
+def _parse_config_args(args):
     # Helper function to parse the execution data into a correct json format
     if not args.json:
         return

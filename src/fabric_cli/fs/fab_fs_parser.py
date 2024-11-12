@@ -32,7 +32,7 @@ def register_mkdir_parser(subparsers):
         "# create a directory (Lakehouse only)",
         "$ mkdir ws1.workspace/lh1.lakehouse/Files/mydir",
     ]
-    mkdir_parser = subparsers.add_parser("mkdir", examples=mkdir_examples)
+    mkdir_parser = subparsers.add_parser("mkdir", aliases=["create"], examples=mkdir_examples)
     mkdir_parser.add_argument("path", nargs="+", type=str, help="Directory path")
     mkdir_parser.add_argument("--ws_capacity", metavar="", required=False, help="Capacity name. Conditional, Workspace only")
     mkdir_parser.add_argument("--lh_schema",  action="store_true", help="Enable schema. Conditional, Lakehouse only")
