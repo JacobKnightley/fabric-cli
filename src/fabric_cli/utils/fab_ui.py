@@ -4,6 +4,8 @@ from fabric_cli import constant
 from questionary import Style
 from prompt_toolkit import print_formatted_text, HTML
 
+from fabric_cli.utils.fab_custom_exception import CustomError
+
 custom_style = Style(
     [
         ("qmark", "fg:#49C5B1"),
@@ -78,9 +80,14 @@ def print_warning(text, command=None):
                         else HTML(f"<ansiyellow>! Warning</ansiyellow> {escaped_text}"))
 
 
-def print_error(text, command=None):
-    # Escape the text to avoid HTML injection and parsing issues
-    escaped_text = html.escape(text)
+def print_error(text_or_exception, command=None):
+    escaped_text = ""
+    if isinstance(text_or_exception, CustomError):
+        escaped_text = text_or_exception.formatted_message()
+    else:
+        # Escape the text to avoid HTML injection and parsing issues
+        escaped_text = html.escape(text_or_exception)
+
     print_formatted_text(HTML(f"<ansired>!</ansired> {command}: <ansired>Error</ansired> {escaped_text}")
                          if command
                          else HTML(f"<ansired>! Error</ansired> {escaped_text}"))

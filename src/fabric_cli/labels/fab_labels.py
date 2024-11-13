@@ -7,28 +7,25 @@ from fabric_cli.utils.fab_custom_exception import CustomError
 from fabric_cli.labels import fab_labels_set as labels_set
 from fabric_cli.labels import fab_labels_rm as labels_rm
 from fabric_cli.commands import Command
+from fabric_cli.utils.fab_error_parser import handle_custom_exceptions
 
 
+@handle_custom_exceptions(Command.LABEL_SET.value)
 def set_command(args):
-    try:
-        path_type, context = handle_context.get_command_context(args.path)
-        exists = _read_labels_definition(args)
-        if exists:
-            ui.print_warning("Requires Fabric admin role")
-            labels_set.exec_command(args, path_type, context)
-    except CustomError as e:
-        _log_exception(e, Command.LABEL_SET.value)
+    path_type, context = handle_context.get_command_context(args.path)
+    exists = _read_labels_definition(args)
+    if exists:
+        ui.print_warning("Requires Fabric admin role")
+        labels_set.exec_command(args, path_type, context)
 
 
+@handle_custom_exceptions(Command.LABEL_RM.value)
 def rm_command(args):
-    try:
-        path_type, context = handle_context.get_command_context(args.path)
-        exists = _read_labels_definition(args)
-        if exists:
-            ui.print_warning("Requires Fabric admin role")
-            labels_rm.exec_command(args, path_type, context)
-    except CustomError as e:
-        _log_exception(e, Command.LABEL_RM.value)
+    path_type, context = handle_context.get_command_context(args.path)
+    exists = _read_labels_definition(args)
+    if exists:
+        ui.print_warning("Requires Fabric admin role")
+        labels_rm.exec_command(args, path_type, context)
 
 
 # Utils
@@ -57,10 +54,3 @@ def _read_labels_definition(args):
         ui.print_grey("Run '$config set fab_definition_labels <json_path>'")
         return False
     return True
-
-
-def _log_exception(e, command):
-    if isinstance(e, CustomError):
-        logger.log_error(str(e), command)
-    else:
-        raise

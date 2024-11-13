@@ -17,6 +17,7 @@ from fabric_cli.utils import fab_handle_context as handle_context
 
 from fabric_cli.utils.fab_custom_exception import CustomError
 from fabric_cli.commands import Command
+from fabric_cli.utils.fab_error_parser import handle_custom_exceptions
 
 
 def run_command(args):
@@ -25,56 +26,46 @@ def run_command(args):
         validate_item_type(args)
         parse_config_args(args)
         jobs_run.exec_command(args)
-    except Exception as e:
+    except CustomError as e:
         # Both job run and job start commands are using the same function, hence, using jobs_command to log the correct command
-        _log_exception(e, "job " + args.jobs_command)
+        logger.log_error(e, "job " + args.jobs_command)
 
 
+@handle_custom_exceptions(Command.JOB_RUN_LIST.value)
 def run_list_command(args):
-    try:
-        add_item_props_to_args(args)
-        validate_item_type(args)
-        jobs_run_list.exec_command(args)
-    except Exception as e:
-        _log_exception(e, Command.JOB_LIST.value)
+    add_item_props_to_args(args)
+    validate_item_type(args)
+    jobs_run_list.exec_command(args)
 
 
+@handle_custom_exceptions(Command.JOB_RUN_CANCEL.value)
 def run_cancel_command(args):
-    try:
-        add_item_props_to_args(args)
-        validate_item_type(args)
-        jobs_run_cancel.exec_command(args)
-    except Exception as e:
-        _log_exception(e, Command.JOB_RUN_CANCEL.value)
+    add_item_props_to_args(args)
+    validate_item_type(args)
+    jobs_run_cancel.exec_command(args)
 
 
+@handle_custom_exceptions(Command.JOB_RUN_SCH.value)
 def run_sch_command(args):
-    try:
-        add_item_props_to_args(args)
-        validate_item_type(args)
-        parse_config_args(args)
-        jobs_run_sch.exec_command(args)
-    except Exception as e:
-        _log_exception(e, Command.JOB_RUN_SCH.value)
+    add_item_props_to_args(args)
+    validate_item_type(args)
+    parse_config_args(args)
+    jobs_run_sch.exec_command(args)
 
 
+@handle_custom_exceptions(Command.JOB_RUN_STATUS.value)
 def run_status_command(args):
-    try:
-        add_item_props_to_args(args)
-        validate_item_type(args)
-        jobs_run_status.exec_command(args)
-    except Exception as e:
-        _log_exception(e, Command.JOB_RUN_STATUS.value)
+    add_item_props_to_args(args)
+    validate_item_type(args)
+    jobs_run_status.exec_command(args)
 
 
+@handle_custom_exceptions(Command.JOB_RUN_UPDATE.value)
 def run_update_command(args):
-    try:
-        add_item_props_to_args(args)
-        validate_item_type(args)
-        parse_config_args(args)
-        jobs_run_update.exec_command(args)
-    except Exception as e:
-        _log_exception(e, Command.JOB_RUN_UPDATE.value)
+    add_item_props_to_args(args)
+    validate_item_type(args)
+    parse_config_args(args)
+    jobs_run_update.exec_command(args)
 
 
 # Utils
@@ -168,10 +159,3 @@ def validate_item_type(args):
         return
     if args.jobType == "Auto":
         args.jobType = get_job_type(item_type)
-
-
-def _log_exception(e, command):
-    if isinstance(e, CustomError):
-        logger.log_error(str(e), command)
-    else:
-        raise

@@ -4,17 +4,14 @@ from fabric_cli import logger, constant
 from fabric_cli.commands import Command
 from fabric_cli.api import fab_api_request as api_request
 
-from fabric_cli.utils.fab_custom_exception import CustomError, CustomWarning
+from fabric_cli.utils.fab_error_parser import handle_custom_exceptions
 
-
+@handle_custom_exceptions(Command.API.value)
 def request_command(args):
-    try:
-        _parse_config_args(args)
-        _build_query_parameters(args)
-        _build_headers(args)
-        api_request.exec_command(args)
-    except Exception as e:
-        _log_exception(e, Command.API.value)
+    _parse_config_args(args)
+    _build_query_parameters(args)
+    _build_headers(args)
+    api_request.exec_command(args)
 
 
 # Utils
@@ -61,10 +58,3 @@ def _parse_config_args(args):
                 constant.ERROR_INVALID_JSON,
             )
     args.json = configuration
-
-
-def _log_exception(e, command):
-    if isinstance(e, CustomError):
-        logger.log_error(str(e), command)
-    else:
-        raise

@@ -1,8 +1,9 @@
-from fabric_cli import constant, state_config, logger
+from datetime import datetime
+from fabric_cli import constant, logger
 from fabric_cli.utils.fab_auth import FabAuth
 
 from fabric_cli.utils import fab_files as files_utils
-from fabric_cli.utils.fab_custom_exception import CustomError
+from fabric_cli.utils.fab_custom_exception import CustomError, FabricAPIError
 from fabric_cli.utils import fab_ui as ui
 
 import requests, time, json
@@ -119,7 +120,7 @@ def do_request(
             request_params["data"] = data
 
         for attempt in range(retries_count + 1):
-
+            
             response = session.request(method=method, url=url, **request_params)
 
             if raw_response:
@@ -163,6 +164,8 @@ def do_request(
                     )
                     return handle_successful_response(args, api_response)
                 case _:
+                    if constant.API_ENDPOINT_FABRIC in url:
+                        raise FabricAPIError(response_text=response.text)
                     raise CustomError(
                         f"Unexpected error: {response.status_code} - {response.text}",
                         response.status_code,

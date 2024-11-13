@@ -9,61 +9,54 @@ from fabric_cli.utils import fab_itemtype as types
 from fabric_cli.utils import fab_handle_context as handle_context
 from fabric_cli.utils.fab_custom_exception import CustomError
 from fabric_cli.commands import Command
+from fabric_cli.utils.fab_error_parser import handle_custom_exceptions
 
 
+@handle_custom_exceptions(Command.TABLE_SCHEMA.value)
 def schema_command(args):
-    try:
-        _add_table_props_to_args(args, "schema")
-        ui.print_grey(f"Getting schema for '{args.table_name}' table...")
-        tables_schema.exec_command(args)
-    except Exception as e:
-        _log_exception(e, Command.TABLE_SCHEMA.value)
+    _add_table_props_to_args(args, "schema")
+    ui.print_grey(f"Getting schema for '{args.table_name}' table...")
+    tables_schema.exec_command(args)
 
 
+@handle_custom_exceptions(Command.TABLE_LOAD.value)
 def load_command(args):
-    try:
-        args.wait = True
-        _add_table_props_to_args(args, "load")
-        _parse_config_args(args)
-        ui.print_grey(f"Loading the '{args.table_name}' table...")
-        tables_load.exec_command(args)
-    except Exception as e:
-        _log_exception(e, Command.TABLE_LOAD.value)
+    args.wait = True
+    _add_table_props_to_args(args, "load")
+    _parse_config_args(args)
+    ui.print_grey(f"Loading the '{args.table_name}' table...")
+    tables_load.exec_command(args)
 
 
+@handle_custom_exceptions(Command.TABLE_VACUUM.value)
 def vacuum_command(args):
-    try:
-        args.wait = True
-        _add_table_props_to_args(args, "vacuum")
-        retention_period = _convert_hours_to_dhhmmss(args.retain_n_hours)
-        vacuum_config = {
-            "vacuumSettings": {"retentionPeriod": retention_period},
-        }
-        args.configuration = json.dumps(vacuum_config)
-        ui.print_grey(f"Vacuuming the '{args.table_name}' table...")
-        tables_opt.exec_command(args)
-    except Exception as e:
-        _log_exception(e, Command.TABLE_VACUUM.value)
+    args.wait = True
+    _add_table_props_to_args(args, "vacuum")
+    retention_period = _convert_hours_to_dhhmmss(args.retain_n_hours)
+    vacuum_config = {
+        "vacuumSettings": {"retentionPeriod": retention_period},
+    }
+    args.configuration = json.dumps(vacuum_config)
+    ui.print_grey(f"Vacuuming the '{args.table_name}' table...")
+    tables_opt.exec_command(args)
 
 
+@handle_custom_exceptions(Command.TABLE_OPTIMIZE.value)
 def optimize_command(args):
-    try:
-        args.wait = True
-        _add_table_props_to_args(args, "optimize")
-        optimize_config = {"optimizeSettings": {}}
+    args.wait = True
+    _add_table_props_to_args(args, "optimize")
+    optimize_config = {"optimizeSettings": {}}
 
-        if args.vorder:
-            optimize_config["optimizeSettings"]["vOrder"] = args.vorder
+    if args.vorder:
+        optimize_config["optimizeSettings"]["vOrder"] = args.vorder
 
-        if args.zorder:
-            zorder_list = [item.strip() for item in args.zorder.split(",")]
-            optimize_config["optimizeSettings"]["zOrderBy"] = zorder_list
+    if args.zorder:
+        zorder_list = [item.strip() for item in args.zorder.split(",")]
+        optimize_config["optimizeSettings"]["zOrderBy"] = zorder_list
 
-        args.configuration = json.dumps(optimize_config)
-        ui.print_grey(f"Optimizing the '{args.table_name}' table...")
-        tables_opt.exec_command(args)
-    except CustomError as e:
-        _log_exception(e, Command.TABLE_OPTIMIZE.value)
+    args.configuration = json.dumps(optimize_config)
+    ui.print_grey(f"Optimizing the '{args.table_name}' table...")
+    tables_opt.exec_command(args)
 
 
 # Utils
@@ -152,10 +145,3 @@ def _get_supported_schema_types():
         types.FabricItemType.MIRRORED_WAREHOUSE,
         types.FabricItemType.KQL_DATABASE,
     ]
-
-
-def _log_exception(e, command):
-    if isinstance(e, CustomError):
-        logger.log_error(str(e), command)
-    else:
-        raise
