@@ -74,10 +74,13 @@ def print_done(text):
 
 def print_warning(text, command=None):
     # Escape the text to avoid HTML injection and parsing issues
+    text = text.rstrip(".")
     escaped_text = html.escape(text)
-    print_formatted_text(HTML(f"<ansiyellow>!</ansiyellow> {command}: <ansiyellow>Warning</ansiyellow> {escaped_text}")
-                        if command
-                        else HTML(f"<ansiyellow>! Warning</ansiyellow> {escaped_text}"))
+    print_formatted_text(
+        HTML(f"<ansiyellow>!</ansiyellow> {command}: {escaped_text}")
+        if command
+        else HTML(f"<ansiyellow>!</ansiyellow> {escaped_text}")
+    )
 
 
 def print_error(text_or_exception, command=None):
@@ -86,14 +89,17 @@ def print_error(text_or_exception, command=None):
         escaped_text = text_or_exception.formatted_message()
     else:
         # Escape the text to avoid HTML injection and parsing issues
+        text_or_exception = text_or_exception.rstrip(".")
         escaped_text = html.escape(text_or_exception)
 
-    print_formatted_text(HTML(f"<ansired>!</ansired> {command}: <ansired>Error</ansired> {escaped_text}")
-                         if command
-                         else HTML(f"<ansired>! Error</ansired> {escaped_text}"))
+    print_formatted_text(
+        HTML(f"<ansired>x</ansired> {command}: {escaped_text}")
+        if command
+        else HTML(f"<ansired>x</ansired> {escaped_text}")
+    )
 
 
-def print_info(text, command):
+def print_info(text, command=None):
     # Escape the text to avoid HTML injection and parsing issues
     escaped_text = html.escape(text)
     # print_formatted_text(HTML(f"<ansiblue>*</ansiblue> {escaped_text}"))

@@ -7,44 +7,38 @@ from fabric_cli.utils import fab_mem_store as mem_store
 from fabric_cli.client import fab_api_workspace as api_workspaces
 
 
-COMMAND = f"acl {ui.get_os_specific_command('rm')}"
-
-
 def exec_command(args, path_type, context):
-
-    if not (args.f or ui.prompt_confirm()):
-        logger.log_warning(constant.WARNING_OPERATION_CANCELLED, COMMAND)
-        return
 
     if context["type"] == constant.CONTEXT_TYPE_WORKSPACE:
         _rm_acls_workspace(context["workspace_name"], args)
     else:
-        logger.log_warning("Not supported (only workspaces)", COMMAND)
+        logger.log_warning("Only supported for Workspace", f"acl {args.acls_command}")
 
 
 def _rm_acls_workspace(workspace_name, args):
-    #try:
-        identity = args.identity
-        args.ws_id = mem_store.get_workspace_id(
-            Context().get_tenant_id(), workspace_name
+
+    if not (args.force or ui.prompt_confirm()):
+        logger.log_warning(
+            constant.WARNING_OPERATION_CANCELLED, f"acl {args.acls_command}"
         )
-        response = api_workspaces.acl_list_from_workspace(args)
-        
-        data = json.loads(response.text)
-        is_valid, matching_id = _validate_identity(identity, data)
+        return
 
-        if is_valid:
-            ui.print_grey(f"Deleting '{identity}' identity from workspace...")
-            args.id = matching_id
-            response = api_workspaces.acl_delete_from_workspace(args)
+    identity = args.identity
+    args.ws_id = mem_store.get_workspace_id(Context().get_tenant_id(), workspace_name)
+    response = api_workspaces.acl_list_from_workspace(args)
 
-            if response.status_code == 200:
-                ui.print_done(f"Completed")
-        else:
-            logger.log_warning(f"'{identity}' not found", COMMAND)
+    data = json.loads(response.text)
+    is_valid, matching_id = _validate_identity(identity, data)
 
-    #except Exception as e:
-    #    logger.log_error(str(e), COMMAND)
+    if is_valid:
+        ui.print_grey(f"Deleting '{identity}' identity from workspace...")
+        args.id = matching_id
+        response = api_workspaces.acl_delete_from_workspace(args)
+
+        if response.status_code == 200:
+            ui.print_done(f"ACL removed")
+    else:
+        logger.log_warning(f"'{identity}' not found", f"acl {args.acls_command}")
 
 
 # Utils

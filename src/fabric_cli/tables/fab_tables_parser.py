@@ -8,7 +8,7 @@ commands = {
         "load": "Load data into a table in the lakehouse.",
         "optimize": "Optimize a Delta table.",
         "schema": "Display the schema of a Delta table.",
-        "vacuum": "Vacuum a Delta table.",
+        "vacuum": "Vacuum a Delta table by removing old files.",
     },
 }
 

@@ -6,7 +6,7 @@ from fabric_cli.labels import fab_labels as labels
 
 commands = {
     "Commands": {
-        "set": "Set a sensitivity label to an item.",
+        "set": "Set a sensitivity label on an item.",
         ui.get_os_specific_command("rm"): "Remove a sensitivity label from an item.",
     },
 }

@@ -12,12 +12,13 @@ from fabric_cli.utils.fab_custom_exception import CustomError
 
 
 _logger_instance = None  # Singleton instance
-log_file_path = None     # Path to the current log file
+log_file_path = None  # Path to the current log file
 
 
 def log_error(message_or_exception, command=None):
     """Print an error message."""
     ui.print_error(message_or_exception, command)
+
 
 def log_warning(message, command=None):
     """Print a warning message."""
@@ -34,29 +35,34 @@ def log_info(message):
     formatted_message = f"[info] {message}"
     ui.print_info(formatted_message)
 
-def log_debug_http_request(method, url, headers, timeout_sec, attempt=1, json=None, data=None, files=None):
+
+def log_debug_http_request(
+    method, url, headers, timeout_sec, attempt=1, json=None, data=None, files=None
+):
     """Logs a http request debug message if FAB_DEBUG is enabled."""
-    if state_config.get_config(constant.FAB_DEBUG) != '1':
+    if state_config.get_config(constant.FAB_DEBUG) != "1":
         return
-    
+
     logger = get_logger()
 
     # Format the request time
-    request_time = datetime.now().astimezone().strftime("%Y-%m-%d %H:%M:%S.%f %Z%z")[:-3]
-    
+    request_time = (
+        datetime.now().astimezone().strftime("%Y-%m-%d %H:%M:%S.%f %Z%z")[:-3]
+    )
+
     # Log the request details
     logger.debug(f"> * Request at {request_time}")
     logger.debug(f"> Attempt: {attempt}")
     logger.debug(f"> Request URL: {url}")
     logger.debug(f"> Request method: {method.upper()}")
-    
+
     # Headers
     logger.debug("> Request headers:")
     for key, value in headers.items():
         if key.lower() == "authorization":
             value = "*****"  # Mask authorization token
         logger.debug(f"    '{key}': '{value}'")
-    
+
     # Body
     logger.debug("> Request body:")
     if json:
@@ -69,23 +75,30 @@ def log_debug_http_request(method, url, headers, timeout_sec, attempt=1, json=No
             logger.debug(f"        '{file_key}': '{file_value}'")
     else:
         logger.debug("    None")
-    
+
     # Timeout
     logger.debug(f"> Timeout: {timeout_sec} seconds")
     logger.debug("")
 
+
 def log_debug_http_response(status_code, headers, response_text):
     """Logs a http response debug message if FAB_DEBUG is enabled."""
-    if state_config.get_config(constant.FAB_DEBUG) != '1':
+    if state_config.get_config(constant.FAB_DEBUG) != "1":
         return
 
-    logger = get_logger()    
-    
+    logger = get_logger()
+
     # Get the status code text
-    status_text = http.HTTPStatus(status_code).phrase if status_code in http.HTTPStatus._value2member_map_ else "Unknown Status"
+    status_text = (
+        http.HTTPStatus(status_code).phrase
+        if status_code in http.HTTPStatus._value2member_map_
+        else "Unknown Status"
+    )
 
     # Get the current time with local timezone automatically
-    response_time = datetime.now().astimezone().strftime("%Y-%m-%d %H:%M:%S.%f %Z%z")[:-3]
+    response_time = (
+        datetime.now().astimezone().strftime("%Y-%m-%d %H:%M:%S.%f %Z%z")[:-3]
+    )
 
     # Log the response details
     logger.debug(f"< * Response received at {response_time}")
@@ -111,13 +124,14 @@ def log_debug_http_response(status_code, headers, response_text):
 
     logger.debug("")
 
+
 def log_debug_http_request_exception(e):
     """
     Logs a debug message for an HTTP request exception if FAB_DEBUG is enabled.
-    This function is intended to be used when an HTTP request fails and raises a 
+    This function is intended to be used when an HTTP request fails and raises a
     RequestException. It logs the exception details to help with debugging.
     """
-    if state_config.get_config(constant.FAB_DEBUG) != '1':
+    if state_config.get_config(constant.FAB_DEBUG) != "1":
         return
 
     logger = get_logger()
@@ -135,6 +149,7 @@ def _get_log_file_path():
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
     return os.path.join(log_dir, f"session_{timestamp}_PID{os.getpid()}.log")
 
+
 def get_logger():
     """Singleton logger instance with a single file handler."""
     global _logger_instance, log_file_path
@@ -146,18 +161,20 @@ def get_logger():
         # Set up the file handler
         log_file_path = _get_log_file_path()  # Set the global log file path
         file_handler = logging.FileHandler(log_file_path)
-        formatter = logging.Formatter('%(asctime)s - %(levelname)s - %(message)s')
+        formatter = logging.Formatter("%(asctime)s - %(levelname)s - %(message)s")
         file_handler.setFormatter(formatter)
 
         # Attach the file handler to the logger
         _logger_instance.addHandler(file_handler)
-        
+
     return _logger_instance
+
 
 def get_log_file_path():
     """Return the current log file path."""
     global log_file_path
     return log_file_path
+
 
 def user_log_dir(app_name):
     if platform.system() == "Windows":

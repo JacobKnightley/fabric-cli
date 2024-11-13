@@ -5,52 +5,59 @@ from fabric_cli.utils import fab_ui as ui
 from fabric_cli.utils.fab_custom_exception import CustomError
 
 
-def invalid_choice(self):
-    # Get the current subparser command from the context
-    command_name = self.prog.split()[-1]
+def invalid_choice(self, message=None):
+    try:
+        # Get the current subparser command from the context
+        command_name = self.prog.split()[-1]
 
-    # Retrieve all available commands from the subparsers
-    available_commands = set()
-    seen_subparsers = set()
+        # Retrieve all available commands from the subparsers
+        available_commands = set()
+        seen_subparsers = set()
 
-    for action in self._subparsers._group_actions:
-        if isinstance(action, argparse._SubParsersAction):
-            for command, subparser in action.choices.items():
-                if subparser not in seen_subparsers:
-                    if command not in {"clear", "version"}:
-                        available_commands.add(command)
-                        seen_subparsers.add(subparser)  # Mark this subparser as seen
+        for action in self._subparsers._group_actions:
+            if isinstance(action, argparse._SubParsersAction):
+                for command, subparser in action.choices.items():
+                    if subparser not in seen_subparsers:
+                        if command not in {"clear", "version"}:
+                            available_commands.add(command)
+                            seen_subparsers.add(
+                                subparser
+                            )  # Mark this subparser as seen
 
-    # Format the list of available commands
-    command_list = "\n  ".join(sorted(available_commands))
+        # Format the list of available commands
+        command_list = "\n  ".join(sorted(available_commands))
 
-    # Create a custom error message
-    # TODO for interactive mode don't print "fab"
-    usage_format = (
-        f"{self.prog} <subcommand> [flags]"
-        if command_name != "fab" and self.mode == constant.FAB_MODE_COMMANDLINE
-        else f"{self.prog} <command> <subcommand> [flags]"
-    )
+        # Create a custom error message
+        # TODO for interactive mode don't print "fab"
+        usage_format = (
+            f"{self.prog} <subcommand> [flags]"
+            if command_name != "fab" and self.mode == constant.FAB_MODE_COMMANDLINE
+            else f"{self.prog} <command> <subcommand> [flags]"
+        )
 
-    ui.print_warning(f'unknown command for "{command_name}"\n')
-    custom_message = (
-        f"Usage:  {usage_format}\n\n" f"Available commands:\n  {command_list}\n"
-    )
-    ui.print(custom_message)
+        logger.log_warning(f'unknown command for "{command_name}"\n')
+        custom_message = (
+            f"Usage:  {usage_format}\n\n" f"Available commands:\n  {command_list}\n"
+        )
+        ui.print(custom_message)
+
+    except Exception as e:
+        if message:
+            logger.log_warning(message)
 
 
 def unrecognized_arguments(message):
     _, unrecognized_args = message.split(":", 1)
-    ui.print_warning(f"unknown shorthand flag: {unrecognized_args}")
+    logger.log_warning(f"unknown shorthand flag: {unrecognized_args}")
 
 
 def missing_required_arguments(message):
     _, required_args = message.split(":", 1)
-    ui.print_warning(f"missing arg(s): {required_args}")
+    logger.log_warning(f"missing arg(s): {required_args}")
 
 
 def invalid_for_command_line_mode():
-    ui.print_warning("invalid command usage")
+    logger.log_warning("invalid command usage")
     custom_message = (
         f"Usage:  fab -c '<command> <subcommand> [flags]' or enter interactive mode\n"
     )

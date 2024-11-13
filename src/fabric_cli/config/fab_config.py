@@ -83,7 +83,7 @@ def _can_key_contain_value(key, value):
 def _set_config(key, value, debug=True):
     state_config.set_config(key, value)
     if debug:
-        ui.print_done(f"Configuration '{key}' set to '{value}'", COMMAND)
+        ui.print_done(f"Configuration '{key}' set to '{value}'")
 
 
 def _set_capacity(args, value):

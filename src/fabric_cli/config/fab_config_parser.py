@@ -6,12 +6,12 @@ from fabric_cli.config import fab_config as config
 
 commands = {
     "Commands": {
-        "clear-cache": "Clear the cli cache.",
+        "clear-cache": "Clear the CLI cache.",
         "get": "Print the value of a given configuration key.",
         ui.get_os_specific_command(
             "ls"
-        ): "Print a list of configuration keys and values.",
-        "set": "Update configuration with a value for the given key.",
+        ): "List all configuration keys and their values.",
+        "set": "Set a configuration key to a specified value.",
     }
 }
 

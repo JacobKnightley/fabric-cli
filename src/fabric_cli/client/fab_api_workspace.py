@@ -96,6 +96,7 @@ def acl_delete_from_workspace(args):
 
     return response
 
+
 def acl_get_from_workspace(args):
     """https://learn.microsoft.com/en-us/rest/api/fabric/core/workspaces/delete-workspace-role-assignment?tabs=HTTP"""
 
@@ -105,6 +106,7 @@ def acl_get_from_workspace(args):
     response = fabric_api.do_request(args)
 
     return response
+
 
 def acl_add_to_workspace(args, payload):
     """https://learn.microsoft.com/en-us/rest/api/fabric/core/workspaces/add-workspace-role-assignment?tabs=HTTP"""
@@ -116,3 +118,13 @@ def acl_add_to_workspace(args, payload):
 
     return response
 
+
+def acl_update_to_workspace(args, payload):
+    """https://learn.microsoft.com/en-us/rest/api/fabric/core/workspaces/update-workspace-role-assignment?tabs=HTTP"""
+
+    args.uri = f"workspaces/{args.ws_id}/roleAssignments/{args.id}"
+    args.method = "patch"
+
+    response = fabric_api.do_request(args, data=payload)
+
+    return response

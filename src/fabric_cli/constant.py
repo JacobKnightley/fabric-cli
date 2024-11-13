@@ -106,6 +106,8 @@ WARNING_INVALID_LS_ONELAKE = "No more subdirectories supported for this item"
 WARNING_MKDIR_INVALID_ONELAKE = "Only supported within Lakehouse/Files/"
 WARNING_OPERATION_NO_RESULT = "Long Running Operation returned no result"
 
+WARNING_FABRIC_ADMIN_ROLE = "Requires Fabric admin role"
+
 
 # Error status
 ERROR_NOT_FOUND = "NotFound"

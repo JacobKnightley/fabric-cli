@@ -8,30 +8,32 @@ from fabric_cli.utils import fab_mem_store as mem_store
 from fabric_cli.client import fab_api_workspace as api_workspaces
 from fabric_cli.client import fab_api_item as api_items
 from fabric_cli.client import fab_api_onelake as api_onelake
-
-
-COMMAND = f"acl {ui.get_os_specific_command('ls')}"
+from fabric_cli.utils.fab_custom_exception import CustomError
 
 
 def exec_command(args, path_type, context):
-    if context["type"] == constant.CONTEXT_TYPE_WORKSPACE:
-        ui.print_warning("Requires Fabric admin role to view")
-        _ls_acls_workspace(context["workspace_name"], args)
-    elif context["type"] == constant.CONTEXT_TYPE_ITEM:
-        ui.print_warning("Requires Fabric admin role to view")
-        _ls_acls_item(context["item_name"], context["workspace_name"], args)
-    elif context["type"] == constant.CONTEXT_TYPE_ONELAKE:
-        _ls_acls_onelake(context, args)
+
+    context_type_functions = {
+        constant.CONTEXT_TYPE_WORKSPACE: lambda: _ls_acls_workspace(
+            context["workspace_name"], args
+        ),
+        constant.CONTEXT_TYPE_ITEM: lambda: _ls_acls_item(
+            context["item_name"], context["workspace_name"], args
+        ),
+        constant.CONTEXT_TYPE_ONELAKE: lambda: _ls_acls_onelake(context, args),
+    }
+
+    context_function = context_type_functions.get(context["type"])
+    if context_function:
+        context_function()
     else:
-        logger.log_warning("Not supported", COMMAND)
+        logger.log_warning("Not supported at root level", f"acl {args.acls_command}")
 
 
 def _ls_acls_workspace(workspace_name, args):
-    """Display workspace access control lists."""
+
     show_details = bool(args.l)
-    workspace_id = mem_store.get_workspace_id(
-        Context().get_tenant_id(), workspace_name
-    )
+    workspace_id = mem_store.get_workspace_id(Context().get_tenant_id(), workspace_name)
 
     args.ws_id = workspace_id
     response = api_workspaces.acl_list_from_workspace(args)
@@ -43,31 +45,39 @@ def _ls_acls_workspace(workspace_name, args):
         sorted_acls = []
 
         for acl in ws_acls:
-            principal = acl["principal"]
+            principal = acl.get("principal", {})
+            user_details = principal.get("userDetails")
+            service_principal_details = principal.get("servicePrincipalDetails")
+            group_details = principal.get("groupDetails")
+
+            identity = None
+            if user_details:
+                identity = user_details.get("userPrincipalName")
+            elif service_principal_details:
+                identity = service_principal_details.get("aadAppId")
+            elif group_details:
+                identity = group_details.get("groupType")
+
             sorted_acls.append(
                 {
-                    "name": principal["displayName"],
-                    "type": principal["type"],
-                    "identity": principal.get("userDetails")["userPrincipalName"]
-                    or principal.get("servicePrincipalDetails")["aadAppId"]
-                    or principal.get("groupDetails")["groupType"],
-                    "id": acl["id"],
-                    "acl": acl["role"],
+                    "name": principal.get("displayName", "Unknown"),
+                    "type": principal.get("type", "Unknown"),
+                    "identity": identity,
+                    "objectId": acl.get("id", "Unknown"),
+                    "acl": acl.get("role", "Unknown"),
                 }
             )
-
         sorted_acls = sorted(sorted_acls, key=lambda acl: acl["acl"])
         columns = (
-            ["acl", "identity", "type", "id", "name"]
+            ["acl", "identity", "type", "objectId", "name"]
             if show_details
             else ["acl", "identity", "type"]
         )
-
         ui.print_entries_unix_style(sorted_acls, columns, header=True)
 
 
 def _ls_acls_item(item, workspace_name, args):
-    """Display item access control lists."""
+
     show_details = bool(args.l)
     tenant_id = Context().get_tenant_id()
 
@@ -99,66 +109,99 @@ def _ls_acls_item(item, workspace_name, args):
                 }
             )
 
-        # Sort by acl
         sorted_acls = sorted(sorted_acls, key=lambda acl: acl["acl"])
         columns = (
             ["acl", "identity", "type", "id", "name"]
             if show_details
             else ["acl", "identity", "type"]
         )
-
         ui.print_entries_unix_style(sorted_acls, columns, header=True)
 
 
 def _ls_acls_onelake(context, args):
-    """Display OneLake access control lists for Lakehouse."""
+
     item = context["item_name"]
     item_name, item_type = item.split(".", 1)
 
     if types.FabricItemType(item_type) != types.FabricItemType.LAKEHOUSE:
-        logger.log_warning("Only supported within Lakehouse", COMMAND)
+        logger.log_warning("Only supported for Lakehouse", f"acl {args.acls_command}")
         return
 
-    ui.print_warning("Data access roles must be enabled in the lakehouse")
+    logger.log_warning("Requires data access roles enabled", f"acl {args.acls_command}")
 
     show_details = bool(args.l)
+    workspace_name = context["workspace_name"]
     workspace_id = context["workspace_id"]
     item_id = context["item_id"]
 
     args.ws_id = workspace_id
     args.id = item_id
-    response = api_onelake.acl_list_data_access_roles(args)
 
-    data = json.loads(response.text)
-    access_details = data["value"]
+    try:
+        response = api_onelake.acl_list_data_access_roles(args)
 
-    if access_details:
-        sorted_acls = []
+        data = json.loads(response.text)
 
-    for rbac in access_details:
-        name = rbac["name"]
-        decisionRules = rbac["decisionRules"]
-        microsoft_en_a_members = [
-            member["objectId"]
-            for member in rbac["members"]["microsoftEntraMembers"]
-        ]
-        fabric_item_members = [
-            member["sourcePath"] for member in rbac["members"]["fabricItemMembers"]
-        ]
+        if response.status_code == 200:
+            access_details = data["value"]
 
-        for objectId in microsoft_en_a_members:
-            sorted_acls.append(
-                {
-                    "identity": objectId,
-                    "details": decisionRules,
-                    "acl": name,
-                }
+            if access_details:
+                sorted_acls = []
+
+            for rbac in access_details:
+                name = rbac["name"]
+                decisionRules = rbac["decisionRules"]
+
+                # Safely access "microsoftEntraMembers" and "fabricItemMembers"
+                microsoft_en_a_members = [
+                    {"identity": member["objectId"], "type": "microsoftEntraMember"}
+                    for member in rbac["members"].get("microsoftEntraMembers", [])
+                ]
+                fabric_item_members = [
+                    {"identity": member["sourcePath"], "type": "fabricItemMember"}
+                    for member in rbac["members"].get("fabricItemMembers", [])
+                ]
+
+                # Append the members to sorted_acls
+                for member in microsoft_en_a_members:
+                    sorted_acls.append(
+                        {
+                            "identity": member["identity"],
+                            "details": decisionRules,
+                            "acl": name,
+                            "type": member[
+                                "type"
+                            ],  # Add the type for microsoftEntraMember
+                        }
+                    )
+
+                for member in fabric_item_members:
+                    sorted_acls.append(
+                        {
+                            "identity": member["identity"],
+                            "details": decisionRules,
+                            "acl": name,
+                            "type": member["type"],  # Add the type for fabricItemMember
+                        }
+                    )
+
+            sorted_acls = sorted(sorted_acls, key=lambda acl: acl["acl"])
+            columns = (
+                ["acl", "identity", "type", "details"]
+                if show_details
+                else ["acl", "identity", "type"]
             )
+            ui.print_entries_unix_style(sorted_acls, columns, header=True)
 
-    # Sort by acl
-    sorted_acls = sorted(sorted_acls, key=lambda acl: acl["acl"])
-    columns = (
-        ["acl", "identity", "details"] if show_details else ["acl", "identity"]
-    )
-
-    ui.print_entries_unix_style(sorted_acls, columns, header=True)
+    except CustomError as e:
+        if (
+            e.status_code == 400
+            and "UniversalSecurityFeatureDisabledForWorkspace" in str(e)
+        ):
+            logger.log_error(
+                f"Universal security disabled in '{item}'",
+                f"acl {args.acls_command}",
+            )
+            ui.print_grey(f"→ '$open /{workspace_name}/{item}' and enable it")
+        else:
+            raise

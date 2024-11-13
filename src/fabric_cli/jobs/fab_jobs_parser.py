@@ -8,10 +8,10 @@ commands = {
         "start": "Start an item (async).",
         "run": "Run an item (sync).",
         "run-cancel": "Cancel an item or scheduled run.",
-        "run-list": "Retrieve the status of an item or sheduled job run.",
+        "run-list": "Retrieve the status of an item or scheduled job run.",
         "run-update": "Update a scheduled job.",
-        "run-sch": "Schedule a job for an item (pipelines, notebooks and spark job definitions).",
-        "run-status": "Get details of an item or sheduled job run.",
+        "run-sch": "Schedule a job for an item (pipelines, notebooks, and Spark job definitions).",
+        "run-status": "Get details of an item or scheduled job run.",
     },
 }
 

@@ -5,20 +5,18 @@ setup(
     name="fabric-cli",
     version=__version__,
     description="Command-line tool for Microsoft Fabric",
-    author="@murggu",
-    author_email="aimurg@microsoft.com",
+    author="Microsoft Corporation",
     license="MIT",
     url="https://github.com/microsoft/fabric-cli",
     packages=find_packages(where="src"),
     package_dir={"": "src"},
     include_package_data=True,
-    # package_data={'': ['config.json']},
     install_requires=[
         "msal",
         "questionary",
         "prompt_toolkit>=3.0.41",
         "cachetools>=5.5.0",
-        # other dependencies
+        "jmespath",
     ],
     python_requires=">=3.10",
     entry_points={

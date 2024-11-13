@@ -15,8 +15,7 @@ from fabric_cli.auth import fab_auth_parser as auth_parser
 from fabric_cli.auth import fab_auth as login
 
 from fabric_cli import __version__
-from fabric_cli import state_config
-from fabric_cli import constant
+from fabric_cli import constant, logger, state_config
 from fabric_cli.fs import fab_fs_parser as parsers
 from fabric_cli.utils import fab_ui as ui
 from fabric_cli.utils import fab_error_parser as error_parser
@@ -31,13 +30,13 @@ commands = {
         "export": "Export an item.",
         "exists": "Check if a workspace, item, or file exists.",
         "get": "Get a workspace or item property.",
-        "import": "Import an item (create/modify).",
+        "import": "Import an item to create or modify it.",
         "job": constant.COMMAND_JOBS_DESCRIPTION,
         ui.get_os_specific_command("ls"): "List workspaces, items, and files.",
         ui.get_os_specific_command("ln"): "Create a shortcut.",
         "mkdir": "Create a new workspace, item, or directory.",
         ui.get_os_specific_command("mv"): "Move or rename an item or file.",
-        "open": "Open a workspace or item in browser.",
+        "open": "Open a workspace or item in the browser.",
         "pwd": "Print the current working directory.",
         ui.get_os_specific_command(
             "rm"
@@ -142,17 +141,17 @@ class CustomArgumentParser(argparse.ArgumentParser):
         ):
             error_parser.invalid_for_command_line_mode()
         else:
-            if "choose from" in message:
-                ui.print_warning(message)
-            elif "invalid choice" in message:
-                error_parser.invalid_choice(self)
+            # if "choose from" in message:
+            #     ui.print_warning(message)
+            if "invalid choice" in message:
+                error_parser.invalid_choice(self, message)
             elif "unrecognized arguments" in message:
                 error_parser.unrecognized_arguments(message)
             elif "the following arguments are required" in message:
                 error_parser.missing_required_arguments(message)
             else:
                 # TODO add more custom error parsers here
-                ui.print_warning(message)
+                logger.log_warning(message)
 
         if self.mode == constant.FAB_MODE_COMMANDLINE:
             sys.exit(2)

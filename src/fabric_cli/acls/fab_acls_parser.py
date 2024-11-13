@@ -1,5 +1,3 @@
-import sys
-
 from fabric_cli import constant
 from fabric_cli.utils import fab_ui as ui
 from fabric_cli.utils import fab_error_parser as error_parser
@@ -8,10 +6,12 @@ from fabric_cli.acls import fab_acls as acls
 
 commands = {
     "Commands": {
-        ui.get_os_specific_command("ls"): "List ACLs for workspace or file.",
-        ui.get_os_specific_command("rm"): "Remove an ACL from workspace or file.",
-        "set": "Set access control on workspaces or files.",
-        "get": "Get ACL details for workspace or file.",
+        ui.get_os_specific_command(
+            "ls"
+        ): "List ACLs for a workspace, item, or OneLake.",
+        ui.get_os_specific_command("rm"): "Remove an ACL from a workspace.",
+        "set": "Set access controls on a workspace.",
+        "get": "Get ACL details for a workspace or OneLake.",
     },
 }
 
@@ -24,14 +24,14 @@ def register_parser(subparsers):
     # Subcommand for 'ls'
     ls_examples = [
         "# list acl entries for a workspace",
-        "$ acl ls w1.workspace\n",
+        f"$ acl ls ws1.workspace\n",
         "# list acl entries for an item",
-        "$ acl ls w1.workspace/lh1.lakehouse",
+        "$ acl ls ws1.workspace/lh1.lakehouse",
     ]
     ls_parser = acls_subparsers.add_parser("ls", aliases=["dir"], examples=ls_examples)
-    ls_parser.add_argument("directory", nargs="+", type=str, help="Directory path")
+    ls_parser.add_argument("path", nargs="+", type=str, help="Directory path")
     ls_parser.add_argument(
-        "-l", required=False, action="store_true", help="Show detailed output"
+        "-l", required=False, action="store_true", help="Show detailed output. Optional"
     )
 
     ls_parser.usage = f"{error_parser.get_usage_prog(ls_parser)}"
@@ -40,9 +40,7 @@ def register_parser(subparsers):
     # Subcommand for 'rm'
     rm_examples = [
         "# remove permissions for an identity in a workspace",
-        "$ acl rm w1.workspace --identity fab@microsoft.com\n",
-        "# remove permissions from an item",
-        "$ acl rm w1.workspace/lh1.lakehouse --identity fab@microsoft.com",
+        "$ acl rm ws1.workspace --identity fab@microsoft.com\n",
     ]
 
     rm_parser = acls_subparsers.add_parser(
@@ -50,29 +48,36 @@ def register_parser(subparsers):
         aliases=["del"],
         examples=rm_examples,
     )
-    rm_parser.add_argument("directory", nargs="+", type=str, help="Directory path")
+    rm_parser.add_argument("path", nargs="+", type=str, help="Directory path")
     rm_parser.add_argument(
         "--identity",
         metavar="",
         required=True,
-        help="Entra identity name or objectId for SPN",
+        help="Entra identity for user (name) or service principal (clientId)",
     )
-    rm_parser.add_argument("-f", required=False, action="store_true", help="Force")
+    rm_parser.add_argument("-f", "--force", action="store_true", help="Force. Optional")
 
     rm_parser.usage = f"{error_parser.get_usage_prog(rm_parser)}"
     rm_parser.set_defaults(func=acls.rm_command)
 
     # Subcommand for 'get'
     get_examples = [
-        "# needs refactor. TODO",
+        "# get workspace acl details",
+        f"$ acl get ws1.workspace\n",
+        "# run JMESPath query",
+        "$ acl get ws1.workspace --query [*].principal",
     ]
     get_parser = acls_subparsers.add_parser("get", examples=get_examples)
-    get_parser.add_argument("directory", nargs="+", type=str, help="Directory path")
+    get_parser.add_argument("path", nargs="+", type=str, help="Directory path")
     get_parser.add_argument(
-        "-p", metavar="", required=False, help="JSON path to filter"
+        "-q", "--query", metavar="", nargs="+", required=False, help="JMESPath query to filter. Optional"
     )
     get_parser.add_argument(
-        "-o", metavar="", required=False, help="Output path for export"
+        "-o",
+        "--output",
+        metavar="",
+        required=False,
+        help="Output path for export. Optional",
     )
 
     get_parser.usage = f"{error_parser.get_usage_prog(get_parser)}"
@@ -80,13 +85,34 @@ def register_parser(subparsers):
 
     # Subcommand for 'set'
     set_examples = [
-        "# needs refactor. TODO",
+        "# add or update a workspace role assignment",
+        "$ acl set ws1.workspace --identity <objectId> --role member\n",
     ]
-    # TODO refactor
     set_parser = acls_subparsers.add_parser("set", examples=set_examples)
-    set_parser.add_argument("directory", nargs="+", type=str, help="Directory path")
-    set_parser.add_argument("-i", metavar="", required=True, help="Input JSON path")
-    set_parser.add_argument("-f", required=False, action="store_true", help="Force")
+    set_parser.add_argument("path", nargs="+", type=str, help="Directory path")
+    set_parser.add_argument(
+        "--identity",
+        metavar="",
+        required=True,
+        help="Entra identity for user (objectId) or service principal (objectId)",
+    )
+    set_parser.add_argument(
+        "--role",
+        metavar="",
+        required=True,
+        help="Role (admin, member, contributor, viewer)",
+        choices=["admin", "member", "contributor", "viewer"],
+    )
+    # set_parser.add_argument(
+    #     "--type",
+    #     metavar="",
+    #     default="user",
+    #     choices=["user", "serviceprincipal"],
+    #     help="Type of the princial (user, serviceprincipal). Optional, default: user",
+    # )
+    set_parser.add_argument(
+        "-f", "--force", action="store_true", help="Force. Optional"
+    )
 
     set_parser.usage = f"{error_parser.get_usage_prog(set_parser)}"
     set_parser.set_defaults(func=acls.set_command)
