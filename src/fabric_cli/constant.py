@@ -47,6 +47,8 @@ FAB_DEFINITION_LABELS = "fab_definition_labels"
 FAB_OUTPUT = "fab_output"
 FAB_DEFAULT_EXPERIENCE = "data-engineering"
 
+FAB_DEBUG = "fab_debug"
+
 # Settings that can be set with config set
 CONFIG_KEYS = {
     FAB_MODE: ["interactive", "command_line"],
@@ -58,6 +60,7 @@ CONFIG_KEYS = {
     FAB_SPN_CLIENT_ID: [],
     FAB_SPN_CLIENT_SECRET: [],
     FAB_TENANT_ID: [],
+    FAB_DEBUG : ["0", "1"]
     # Add more keys and their respective allowed values as needed
 }
 

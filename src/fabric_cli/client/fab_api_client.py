@@ -120,8 +120,10 @@ def do_request(
             request_params["data"] = data
 
         for attempt in range(retries_count + 1):
-            
+
+            logger.log_debug_http_request(method, url, headers, timeout_sec, attempt, json, data, files)
             response = session.request(method=method, url=url, **request_params)
+            logger.log_debug_http_response(response.status_code, response.headers, response.text)
 
             if raw_response:
                 return response
@@ -172,6 +174,7 @@ def do_request(
                     )
 
     except requests.RequestException as ex:
+        logger.log_debug_http_request_exception(ex)
         raise CustomError(f"Unexpected error: {ex}")
 
 

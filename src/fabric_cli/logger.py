@@ -1,7 +1,18 @@
 import logging
+import os
+import http
+import json
+import platform
 
+from datetime import datetime
+
+from fabric_cli import constant, state_config
 from fabric_cli.utils import fab_ui as ui
 from fabric_cli.utils.fab_custom_exception import CustomError
+
+
+_logger_instance = None  # Singleton instance
+log_file_path = None     # Path to the current log file
 
 
 def log_error(message_or_exception, command=None):
@@ -22,3 +33,153 @@ def log_info(message):
     """Print an info message."""
     formatted_message = f"[info] {message}"
     ui.print_info(formatted_message)
+
+def log_debug_http_request(method, url, headers, timeout_sec, attempt=1, json=None, data=None, files=None):
+    """Logs a http request debug message if FAB_DEBUG is enabled."""
+    if state_config.get_config(constant.FAB_DEBUG) != '1':
+        return
+    
+    logger = get_logger()
+
+    # Format the request time
+    request_time = datetime.now().astimezone().strftime("%Y-%m-%d %H:%M:%S.%f %Z%z")[:-3]
+    
+    # Log the request details
+    logger.debug(f"> * Request at {request_time}")
+    logger.debug(f"> Attempt: {attempt}")
+    logger.debug(f"> Request URL: {url}")
+    logger.debug(f"> Request method: {method.upper()}")
+    
+    # Headers
+    logger.debug("> Request headers:")
+    for key, value in headers.items():
+        if key.lower() == "authorization":
+            value = "*****"  # Mask authorization token
+        logger.debug(f"    '{key}': '{value}'")
+    
+    # Body
+    logger.debug("> Request body:")
+    if json:
+        logger.debug("    " + str(json))
+    elif data:
+        logger.debug("    " + str(data))
+    elif files:
+        logger.debug("    Files:")
+        for file_key, file_value in files.items():
+            logger.debug(f"        '{file_key}': '{file_value}'")
+    else:
+        logger.debug("    None")
+    
+    # Timeout
+    logger.debug(f"> Timeout: {timeout_sec} seconds")
+    logger.debug("")
+
+def log_debug_http_response(status_code, headers, response_text):
+    """Logs a http response debug message if FAB_DEBUG is enabled."""
+    if state_config.get_config(constant.FAB_DEBUG) != '1':
+        return
+
+    logger = get_logger()    
+    
+    # Get the status code text
+    status_text = http.HTTPStatus(status_code).phrase if status_code in http.HTTPStatus._value2member_map_ else "Unknown Status"
+
+    # Get the current time with local timezone automatically
+    response_time = datetime.now().astimezone().strftime("%Y-%m-%d %H:%M:%S.%f %Z%z")[:-3]
+
+    # Log the response details
+    logger.debug(f"< * Response received at {response_time}")
+    logger.debug(f"< Status: {status_code} {status_text}")
+
+    # Headers
+    logger.debug("< Response headers:")
+    for key, value in headers.items():
+        logger.debug(f"    '{key}': '{value}'")
+
+    # Body
+    # Check if the response is JSON based on Content-Type header
+    logger.debug("< Response body:")
+    if response_text is None or response_text == "":
+        logger.debug("    None")
+    else:
+        content_type = headers.get("Content-Type", "")
+        if "application/json" in content_type:
+            logger.debug("    " + _parse_json_into_single_line(response_text))
+        else:
+            # If not JSON, log as plain text
+            logger.debug("    " + response_text)
+
+    logger.debug("")
+
+def log_debug_http_request_exception(e):
+    """
+    Logs a debug message for an HTTP request exception if FAB_DEBUG is enabled.
+    This function is intended to be used when an HTTP request fails and raises a 
+    RequestException. It logs the exception details to help with debugging.
+    """
+    if state_config.get_config(constant.FAB_DEBUG) != '1':
+        return
+
+    logger = get_logger()
+
+    # Log the exception details
+    logger.debug(f"< * Exception occurred")
+    logger.debug(f"< Exception: {e}")
+    logger.debug("")
+
+
+def _get_log_file_path():
+    """Create a unique log file path based on the timestamp for the session."""
+    log_dir = user_log_dir("fabric-cli")
+    os.makedirs(log_dir, exist_ok=True)
+    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+    return os.path.join(log_dir, f"session_{timestamp}_PID{os.getpid()}.log")
+
+def get_logger():
+    """Singleton logger instance with a single file handler."""
+    global _logger_instance, log_file_path
+    if _logger_instance is None:
+        # Initialize the singleton logger
+        _logger_instance = logging.getLogger("FabricCLI")
+        _logger_instance.setLevel(logging.DEBUG)
+
+        # Set up the file handler
+        log_file_path = _get_log_file_path()  # Set the global log file path
+        file_handler = logging.FileHandler(log_file_path)
+        formatter = logging.Formatter('%(asctime)s - %(levelname)s - %(message)s')
+        file_handler.setFormatter(formatter)
+
+        # Attach the file handler to the logger
+        _logger_instance.addHandler(file_handler)
+        
+    return _logger_instance
+
+def get_log_file_path():
+    """Return the current log file path."""
+    global log_file_path
+    return log_file_path
+
+def user_log_dir(app_name):
+    if platform.system() == "Windows":
+        # On Windows, use the AppData/Local/<AppName>/Logs folder
+        base_dir = os.getenv("LOCALAPPDATA", os.path.expanduser("~\\AppData\\Local"))
+        log_dir = os.path.join(base_dir, app_name, "Logs")
+    elif platform.system() == "Darwin":
+        # On macOS, use the Library/Logs/<AppName> folder
+        base_dir = os.path.expanduser("~/Library/Logs")
+        log_dir = os.path.join(base_dir, app_name)
+    else:
+        # On Linux, use the ~/.local/state/<AppName>/log folder
+        base_dir = os.getenv("XDG_STATE_HOME", os.path.expanduser("~/.local/state"))
+        log_dir = os.path.join(base_dir, app_name, "log")
+
+    return log_dir
+
+
+def _parse_json_into_single_line(json_text):
+    try:
+        parsed_json = json.loads(json_text)
+        compact_json = json.dumps(parsed_json, separators=(",", ":"))
+        return compact_json
+    except json.JSONDecodeError:
+        return "Failed to parse JSON response"
