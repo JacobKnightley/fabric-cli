@@ -4,23 +4,21 @@ from fabric_cli import logger, constant
 from fabric_cli.context import Context
 from fabric_cli.utils import fab_ui as ui
 from fabric_cli.utils import fab_mem_store as mem_store
-from fabric_cli.labels import fab_labels as labels
 from fabric_cli.client import fab_api_labels as api_labels
-
-
-COMMAND = f"label {ui.get_os_specific_command('rm')}"
 
 
 def exec_command(args, path_type, context):
     if context["type"] == constant.CONTEXT_TYPE_ITEM:
         _rm_label_item(context["item_name"], context["workspace_name"], args)
     else:
-        logger.log_warning(f"{COMMAND} Supported only for items")
+        logger.log_warning("Only supported for Item", f"label {args.labels_command}")
 
 
 def _rm_label_item(item, workspace_name, args):
     if not (args.force or ui.prompt_confirm()):
-        logger.log_warning(f"{COMMAND} {constant.WARNING_OPERATION_CANCELLED}")
+        logger.log_warning(
+            constant.WARNING_OPERATION_CANCELLED, f"label {args.labels_command}"
+        )
         return
 
     tenant_id = Context().get_tenant_id()
@@ -32,4 +30,11 @@ def _rm_label_item(item, workspace_name, args):
 
     ui.print_grey("Removing label...")
     response = api_labels.remove_sensi_labels(args, payload)
-    labels._handle_response(response, "Label removed")
+
+    if response.status_code == 403:
+        logger.log_warning(
+            f"Not sufficient permissions to perform this operation",
+            f"label {args.labels_command}",
+        )
+    elif response.status_code == 200:
+        ui.print_done("Label removed")

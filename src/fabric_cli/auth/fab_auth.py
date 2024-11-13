@@ -18,7 +18,9 @@ def init(args):
 
     if any([args.username, args.password]):
         if not all([args.username, args.tenant, args.password]):
-            logger.log_warning("-u, -p and --tenant all must be provided")
+            logger.log_warning(
+                "-u/--username, -p/--password and -t/--tenant all must be provided", f"auth {args.auth_command}"
+            )
             return
         else:
             FabAuth().set_access_mode("service_principal")
@@ -41,7 +43,10 @@ def init(args):
                 )
                 FabAuth().get_access_token(scope=constant.SCOPE_ONELAKE_DEFAULT)
             elif selected_auth == "Service principal authentication":
-                logger.log_warning("Ensure tenant setting is enabled for SPN auth")
+                logger.log_warning(
+                    "Ensure tenant setting is enabled for Service Principal auth",
+                    f"auth {args.auth_command}",
+                )
 
                 client_id = ui.prompt_ask("Enter client ID:")
                 if not client_id:
@@ -67,7 +72,6 @@ def init(args):
 
 
 def logout(args):
-    """Logout and clear the token"""
     FabAuth().logout()
     mem_store.clear_caches()
     ui.print_done("Logged out of Fabric account")
@@ -80,7 +84,7 @@ def status(args):
     oid = _get_token_info_from_bearer_token(
         FabAuth()._get_token(constant.SCOPE_FABRIC_DEFAULT)
     ).get("oid")
-    #auth_file_path = FabAuth()._get_auth_file()
+    # auth_file_path = FabAuth()._get_auth_file()
     tenant_id = FabAuth().get_tenant_id()
     fabric_secret = (
         FabAuth()._get_token(constant.SCOPE_FABRIC_DEFAULT)[:4]

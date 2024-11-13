@@ -8,9 +8,6 @@ from fabric_cli.client import fab_api_onelake as onelake_api
 from fabric_cli.utils import fab_handle_context as handle_context
 
 
-COMMAND = "table load:"
-
-
 def exec_command(args):
 
     # Using the file paramter

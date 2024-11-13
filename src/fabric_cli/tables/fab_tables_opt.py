@@ -4,8 +4,6 @@ import tempfile
 from fabric_cli import logger
 from fabric_cli.jobs import fab_jobs as jobs
 
-COMMAND = "table opt:"
-
 
 def exec_command(args):
     # Adequate parameters to job run command
@@ -13,7 +11,6 @@ def exec_command(args):
     args.path = args.lakehouse_path
     _config = json.loads(args.configuration)
     _config["tableName"] = args.table_name
-
 
     # Adequate parameters to job run command
     args.jobType = "TableMaintenance"

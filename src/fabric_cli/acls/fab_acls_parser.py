@@ -40,7 +40,7 @@ def register_parser(subparsers):
     # Subcommand for 'rm'
     rm_examples = [
         "# remove permissions for an identity in a workspace",
-        "$ acl rm ws1.workspace --identity fab@microsoft.com\n",
+        "$ acl rm ws1.workspace --identity <upn | clientId>\n",
     ]
 
     rm_parser = acls_subparsers.add_parser(

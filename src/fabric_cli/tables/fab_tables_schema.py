@@ -8,9 +8,6 @@ from fabric_cli.client import fab_api_onelake as onelake_api
 from fabric_cli.utils.fab_custom_exception import CustomError
 
 
-COMMAND = "table schema:"
-
-
 def exec_command(args):
     ui.print_grey("Getting table schema...")
     schema = _extract_schema_from_commit_logs(args)

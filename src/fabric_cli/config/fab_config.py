@@ -8,9 +8,6 @@ from fabric_cli.commands import Command
 from fabric_cli.utils.fab_custom_exception import CustomError
 
 
-COMMAND = "config"
-
-
 def set_config(args):
     try:
         key = args.key.lower()
@@ -18,7 +15,10 @@ def set_config(args):
 
         ui.print_grey(f"Updating '{key}' value...")
         if key not in constant.CONFIG_KEYS:
-            logger.log_warning(f"{key}' is not a known configuration key", COMMAND)
+            logger.log_warning(
+                f"{key}' is not a known configuration key",
+                f"config {args.config_subcommand}",
+            )
             return
 
         if _can_key_contain_value(key, value):
@@ -29,7 +29,7 @@ def set_config(args):
         else:
             logger.log_warning(
                 f"'{value}' is not a valid value for '{key}'. Allowed values are: {constant.CONFIG_KEYS[key]}",
-                COMMAND,
+                f"config {args.config_subcommand}",
             )
     except Exception as e:
         _log_exception(e, Command.CONFIG_SET.value)
@@ -39,7 +39,10 @@ def get_config(args):
     try:
         key = args.key.lower()
         if key not in constant.CONFIG_KEYS:
-            logger.log_warning(f"'{key}' is not a known configuration key", COMMAND)
+            logger.log_warning(
+                f"'{key}' is not a known configuration key",
+                f"config {args.config_subcommand}",
+            )
         else:
             value = state_config.get_config(key)
             if value:
@@ -95,7 +98,9 @@ def _set_capacity(args, value):
                 _set_config(constant.FAB_DEFAULT_CAPACITY, value)
                 _set_config(constant.FAB_DEFAULT_CAPACITY_ID, item.get("id"), False)
                 return
-        logger.log_warning(f"'{value}' not a valid capacity", COMMAND)
+        logger.log_warning(
+            f"'{value}' not a valid capacity", f"config {args.config_subcommand}"
+        )
         return
 
 

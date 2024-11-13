@@ -31,7 +31,7 @@ def _rm_acls_workspace(workspace_name, args):
     is_valid, matching_id = _validate_identity(identity, data)
 
     if is_valid:
-        ui.print_grey(f"Deleting '{identity}' identity from workspace...")
+        ui.print_grey(f"Deleting ACL from '{workspace_name}'...")
         args.id = matching_id
         response = api_workspaces.acl_delete_from_workspace(args)
 
