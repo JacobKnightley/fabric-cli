@@ -3,12 +3,9 @@ import webbrowser
 from fabric_cli import logger, constant
 from fabric_cli.context import Context
 from fabric_cli.utils import fab_ui as ui
+from fabric_cli.utils.fab_auth import FabAuth
 from fabric_cli.utils import fab_mem_store as mem_store
 from fabric_cli.utils import fab_itemtype as types
-
-
-COMMAND = "open"
-
 
 uri_mapping = {
     types.FabricItemType.DASHBOARD: "dashboards",
@@ -33,14 +30,21 @@ uri_mapping = {
     types.FabricItemType.WAREHOUSE: "datawarehouses",
 }
 
+COMMAND = "open"
+
 
 def exec_command(args, path_type, context):
+
+    if FabAuth()._get_auth_property(constant.FAB_AUTH_MODE) != "user":
+        logger.log_error("Only supported with user authentication", COMMAND)
+        return
+
     if context["type"] == constant.CONTEXT_TYPE_WORKSPACE:
         _open_workspace(context["workspace_name"], args)
     elif context["type"] == constant.CONTEXT_TYPE_ITEM:
-        _open_item(context["item_name"], context["workspace_name"], args)
+        _open_item(context["item_name"], context["workspace_name"])
     else:
-        logger.log_warning("Not supported (only workspaces/items)", COMMAND)
+        logger.log_warning("Only supported for Workspace and Item)", COMMAND)
 
 
 def _open_workspace(workspace_name, args):
