@@ -24,5 +24,5 @@ def exec_command(args):
         with open(temp_file.name, "w") as fp:
             json.dump(_config, fp)
         args.configuration = None
-        args.json = temp_file.name
+        args.input = temp_file.name
         jobs.run_command(args)

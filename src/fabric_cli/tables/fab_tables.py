@@ -25,9 +25,9 @@ def load_command(args):
     args.wait = True
     _add_table_props_to_args(args, "load")
     # TODO
-    configuration = json_storage.read_from_storage(args.json)
+    configuration = json_storage.read_from_storage(args.input)
     args.configuration = json.dumps(configuration)
-    args.json = None
+    args.input = None
     ui.print_grey(f"Loading the '{args.table_name}' table. It may take some time...")
     tables_load.exec_command(args)
 

@@ -39,11 +39,11 @@ def _build_headers(args):
 
 def _parse_config_args(args):
     # Helper function to parse the execution data into a correct json format
-    if not args.json:
+    if not args.input:
         return
 
     # Normalize the content array to a single string without quotes
-    normalized_content = " ".join(args.json).strip("\"'")
+    normalized_content = " ".join(args.input).strip("\"'")
 
     if normalized_content.startswith("{") and normalized_content.endswith("}"):
         configuration = json.loads(normalized_content)
@@ -57,4 +57,4 @@ def _parse_config_args(args):
                 f"Invalid JSON content: {normalized_content}. Error: {str(e)}",
                 constant.ERROR_INVALID_JSON,
             )
-    args.json = configuration
+    args.input = configuration

@@ -28,8 +28,8 @@ def rm_command(args):
 
 # Utils
 def _read_labels_definition(args):
-    args.json = state_config.get_config(constant.FAB_DEFINITION_LABELS)
-    if not args.json:
+    args.input = state_config.get_config(constant.FAB_DEFINITION_LABELS)
+    if not args.input:
         logger.log_warning("Label definitions for CLI not set", f"label {args.labels_command}")
         ui.print_grey("Run '$config set fab_definition_labels <json_path>'")
         return False

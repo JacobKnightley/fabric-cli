@@ -112,7 +112,7 @@ def _set_item(item, workspace_name, args):
     ui.print_grey(f"{COMMAND}: Setting the property for '{item}'...")
     item_api.update_item(args, json_item)
 
-    # Only update definition for those supported TODO with --json check
+    # Only update definition for those supported TODO with --input check
     # if fs_export._is_supported_for_import_export(item):
     #    if json_payload: # check if it's not empty
     #        item_api.update_item_definition(args, json_payload)

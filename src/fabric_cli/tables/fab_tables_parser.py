@@ -69,7 +69,7 @@ def register_parser(subparsers):
         choices=["csv", "parquet"],
     )
     load_parser.add_argument(
-        "--json",
+        "--input",
         metavar="",
         nargs="+",
         default=["{}"],

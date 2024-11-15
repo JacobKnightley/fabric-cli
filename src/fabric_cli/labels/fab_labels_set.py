@@ -59,7 +59,7 @@ def _set_label_item(item, workspace_name, args):
 
 # Utils
 def _get_id_by_name(args):
-    with open(args.json, "r") as file:
+    with open(args.input, "r") as file:
         data = json.load(file)
 
     for label in data.get("labels", []):

@@ -229,7 +229,7 @@ def register_ln_parser(subparsers):
         type=str,
         help="OneLake target. Ignore if not OneLake shortcut",
     )
-    ln_parser.add_argument("--json", nargs="+", required=False, help="JSON path")
+    ln_parser.add_argument("--input", nargs="+", required=False, help="JSON path")
     ln_parser.add_argument("-f", required=False, action="store_true", help="Force")
 
     ln_parser.usage = f"{error_parser.get_usage_prog(ln_parser)}"
