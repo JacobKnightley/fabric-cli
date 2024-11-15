@@ -11,7 +11,6 @@ Work seamlessly with Microsoft Fabric from the command line.
 - [fab exists](#fab-fs)
 - [fab get](#fab-fs)
 - [fab import](#fab-fs)
-- [fab job](#fab-job)
 - [fab ls (alias: dir)](#fab-fs)
 - [fab ln (alias: mklink)](#fab-fs)
 - [fab mkdir](#fab-fs)
@@ -20,12 +19,13 @@ Work seamlessly with Microsoft Fabric from the command line.
 - [fab pwd](#fab-fs)
 - [fab rm (alias: del)](#fab-fs)
 - [fab set](#fab-fs)
+
+
+### Resource commands
+- [fab acl [admin]](#fab-acl) 
+- [fab label [admin]](#fab-label) 
+- [fab job](#fab-job)
 - [fab table](#fab-table)
-
-
-### Admin commands
-- [fab acl](#fab-acl)
-- [fab label](#fab-label)
 
 
 ### Additional commands

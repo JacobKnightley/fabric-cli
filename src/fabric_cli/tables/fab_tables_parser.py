@@ -69,6 +69,7 @@ def register_parser(subparsers):
         choices=["csv", "parquet"],
     )
     load_parser.add_argument(
+        "-i",
         "--input",
         metavar="",
         nargs="+",

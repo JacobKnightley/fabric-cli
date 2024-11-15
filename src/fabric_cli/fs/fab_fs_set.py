@@ -16,11 +16,11 @@ COMMAND = "set"
 
 def exec_command(args, path_type, context):
 
-    if not (args.f or ui.prompt_confirm()):
+    if not (args.force or ui.prompt_confirm()):
         logger.log_warning(constant.WARNING_OPERATION_CANCELLED, COMMAND)
         return
 
-    if bool(args.f):
+    if bool(args.force):
         logger.log_warning("Executing with -f force. Use with caution!", COMMAND)
 
     if context["type"] == constant.CONTEXT_TYPE_WORKSPACE:
@@ -37,16 +37,15 @@ def exec_command(args, path_type, context):
 def _set_workspace(workspace_name, args):
     """Set workspace property"""
 
-    if not _is_json_path_valid(args.p):
+    if not _is_json_path_valid(args.query):
         logger.log_warning(
-            "property not supported (set displayName, description)"
-            , COMMAND
+            "property not supported (set displayName, description)", COMMAND
         )
         return
 
     # Get workspace, verbose and no output
-    args.v = True
-    args.o = None
+    args.verbose = True
+    args.output = None
     workspace_def, workspace_id = fs_get._get_workspace(
         workspace_name, args, debug=False
     )
@@ -79,12 +78,11 @@ def _set_workspace(workspace_name, args):
 def _set_item(item, workspace_name, args):
     """Set item property"""
 
-    args.o = None
+    args.output = None
 
-    if not _is_json_path_valid(args.p):
+    if not _is_json_path_valid(args.query):
         logger.log_warning(
-            "property not supported (set displayName, description, definition)"
-            , COMMAND
+            "property not supported (set displayName, description, definition)", COMMAND
         )
         return
 
@@ -128,6 +126,7 @@ def _set_item(item, workspace_name, args):
 
     ui.print_done("Completed")
 
+
 def _set_shortcut(context, args):
     """Set shortcut property"""
 
@@ -136,22 +135,19 @@ def _set_shortcut(context, args):
     shortcut_full_path = context["result"]["third_part"]
 
     # Check if the provided JSON path is valid.
-    if not _is_json_path_valid_shortcut(args.p):
-        logger.log_warning(
-            "property not supported (set name)"
-            , COMMAND
-        )
+    if not _is_json_path_valid_shortcut(args.query):
+        logger.log_warning("property not supported (set name)", COMMAND)
         return
 
     # Get shortcut
-    args.o = None
-    args.v = True
+    args.output = None
+    args.verbose = True
     shortcut_def = shortcut_api._get_shortcut(
         workspace_name, item, shortcut_full_path, args, debug=False
     )
     current_name = shortcut_def.get("name", "")
 
-    # Read new values from the user and retireve updated shortcut definition with the new values. 
+    # Read new values from the user and retireve updated shortcut definition with the new values.
     _, updated_def = _confirm_and_update_resource(
         shortcut_def, args, decode_encode=False
     )
@@ -159,7 +155,9 @@ def _set_shortcut(context, args):
     # Check if the new name matches the existing name
     new_name = updated_def.get("name", "")
     if new_name == current_name:
-        logger.log_warning("The new name matches the existing name. No changes will be made.", COMMAND)
+        logger.log_warning(
+            "The new name matches the existing name. No changes will be made.", COMMAND
+        )
         return
 
     # Remove the key-value pair where the key is "target.type"
@@ -173,7 +171,7 @@ def _set_shortcut(context, args):
     ui.print_done("new shortcut created. \n{create_response.text}", COMMAND)
 
     # Delete the old shortcut
-    fs_rm._rm_onelake(context, args, recursive=False, force_delete=bool(args.f))
+    fs_rm._rm_onelake(context, args, recursive=False, force_delete=bool(args.force))
 
 
 def _replace_value(json_obj, json_path, replacement):
@@ -253,8 +251,8 @@ def _replace_value(json_obj, json_path, replacement):
 
 
 def _confirm_and_update_resource(resource_def, args, decode_encode=False):
-    json_path = args.p
-    replacement = args.i
+    json_path = args.query
+    replacement = args.input
 
     if isinstance(replacement, list):
         replacement = " ".join(replacement).strip("\"'")
@@ -274,8 +272,7 @@ def _confirm_and_update_resource(resource_def, args, decode_encode=False):
         json_payload = json.dumps(updated_def)
 
     logger.log_warning(
-        "Modifying properties may lead to unintended consequences"
-        , COMMAND
+        "Modifying properties may lead to unintended consequences", COMMAND
     )
 
     return json_payload, updated_def
@@ -364,18 +361,23 @@ def _extract_json_schema(schema, definition=True):
 
     return definition_properties, item_properties
 
+
 def _is_json_path_valid(json_path):
     json_path_lower = json_path.lower()
-    return (
-        json_path_lower in ("displayname", "description")
-        or json_path_lower.startswith("definition")
-    )
+    return json_path_lower in (
+        "displayname",
+        "description",
+    ) or json_path_lower.startswith("definition")
+
 
 def _is_json_path_valid_shortcut(json_path):
     json_path_lower = json_path.lower()
     return json_path_lower == "name"
 
+
 def _is_shortcut(context):
-    return context["result"] is not None \
-            and context["result"]["third_part"] is not None \
-            and context["result"]["third_part"].endswith(".Shortcut")
+    return (
+        context["result"] is not None
+        and context["result"]["third_part"] is not None
+        and context["result"]["third_part"].endswith(".Shortcut")
+    )

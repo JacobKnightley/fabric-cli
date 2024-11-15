@@ -7,14 +7,14 @@ from fabric_cli.utils.fab_custom_exception import CustomError
 
 def exec_command(args):
 
-    if args.enabled and not (args.disabled):
-        raise CustomError("You must specify one of --enabled --disabled.")
+    if args.enable and not (args.disable):
+        raise CustomError("You must specify one of --enable --disable")
 
     # If the configuration is not provided get the existing configuration
     if not args.configuration:
         # If no configuration is provided, either enabled or disabled should be provided
-        if args.enabled != args.disabled:
-            raise CustomError("You must specify one of --enabled --disabled.")
+        if args.enable != args.disable:
+            raise CustomError("You must specify one of --enable --disable")
 
         response = jobs_api.get_item_schedule(args)
         if response.status_code == 200:
@@ -23,11 +23,11 @@ def exec_command(args):
 
     else:
         # If not enabled or disabled is provided, get the existing configuration
-        if not args.enabled and args.disabled:
+        if not args.enable and args.disable:
             response = jobs_api.get_item_schedule(args)
             if response.status_code == 200:
                 content = json.loads(response.text)
-                args.enabled = content["enabled"]
+                args.enable = content["enabled"]
 
     # Build the payload
     _configuration = json.loads(args.configuration)
@@ -36,7 +36,7 @@ def exec_command(args):
         payload = args.configuration
     else:
         # If the configuration only provides the schedule, add the enabled key
-        payload = json.dumps({"configuration": _configuration, "enabled": args.enabled})
+        payload = json.dumps({"configuration": _configuration, "enabled": args.enable})
 
     # Update the job schedule
     response = jobs_api.update_item_schedule(args, payload)

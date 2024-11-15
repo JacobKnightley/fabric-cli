@@ -36,7 +36,7 @@ def exec_command(args, path_type, context):
 
 
 def _ls_workspaces(args):
-    show_details = bool(args.l)
+    show_details = bool(args.long)
     workspaces = mem_store.get_workspaces(Context().get_tenant_id())
 
     if workspaces:
@@ -57,7 +57,7 @@ def _ls_workspaces(args):
 
 
 def _ls_workspace_items(workspace_name, args):
-    show_details = bool(args.l)
+    show_details = bool(args.long)
     tenant_id = Context().get_tenant_id()
 
     workspace_id = mem_store.get_workspace_id(tenant_id, workspace_name)
@@ -79,7 +79,7 @@ def _ls_item_folders(item_name, workspace_name, args):
         logger.log_warning(constant.WARNING_INVALID_LS_ONELAKE, COMMAND)
         return
 
-    show_details = bool(args.l)
+    show_details = bool(args.long)
     tenant_id = Context().get_tenant_id()
 
     workspace_id = mem_store.get_workspace_id(tenant_id, workspace_name)
@@ -112,7 +112,7 @@ def _ls_onelake(result, context, args):
         logger.log_warning(constant.WARNING_INVALID_LS_ONELAKE, COMMAND)
         return
 
-    show_details = bool(args.l)
+    show_details = bool(args.long)
     tenant_id = Context().get_tenant_id()
     workspace_name = context["workspace_name"]
     third_part = result["third_part"]

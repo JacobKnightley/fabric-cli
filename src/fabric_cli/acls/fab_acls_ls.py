@@ -32,7 +32,7 @@ def exec_command(args, path_type, context):
 
 def _ls_acls_workspace(workspace_name, args):
 
-    show_details = bool(args.l)
+    show_details = bool(args.long)
     workspace_id = mem_store.get_workspace_id(Context().get_tenant_id(), workspace_name)
 
     args.ws_id = workspace_id
@@ -78,7 +78,7 @@ def _ls_acls_workspace(workspace_name, args):
 
 def _ls_acls_item(item, workspace_name, args):
 
-    show_details = bool(args.l)
+    show_details = bool(args.long)
     tenant_id = Context().get_tenant_id()
 
     workspace_id = mem_store.get_workspace_id(tenant_id, workspace_name)
@@ -129,7 +129,7 @@ def _ls_acls_onelake(context, args):
 
     logger.log_warning("Requires data access roles enabled", f"acl {args.acls_command}")
 
-    show_details = bool(args.l)
+    show_details = bool(args.long)
     workspace_name = context["workspace_name"]
     workspace_id = context["workspace_id"]
     item_id = context["item_id"]

@@ -54,7 +54,7 @@ def create_item_schedule(args, payload):
     args.method = "post"
 
     args.payload = {
-        "enabled": args.enabled,
+        "enabled": args.enable,
         "configuration": args.configuration,
     }
 

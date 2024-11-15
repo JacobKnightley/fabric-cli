@@ -33,19 +33,16 @@ def _change_to_workspace(workspace_name):
     )
 
     Context().clear_item()
-    Context().set_workspace(
-        workspace_id=workspace_id, workspace_name=workspace_name
-    )
+    Context().set_workspace(workspace_id=workspace_id, workspace_name=workspace_name)
 
     ui.print_done(f"Switched to: '{workspace_name}'")
+
 
 def _change_to_item(item, workspace_name):
     """Change to item."""
     tenant_id = Context().get_tenant_id()
 
-    workspace_id = mem_store.get_workspace_id(
-        tenant_id=tenant_id, name=workspace_name
-    )
+    workspace_id = mem_store.get_workspace_id(tenant_id=tenant_id, name=workspace_name)
 
     item_id = mem_store.get_item_id(
         tenant_id=tenant_id, workspace_id=workspace_id, item_name=item

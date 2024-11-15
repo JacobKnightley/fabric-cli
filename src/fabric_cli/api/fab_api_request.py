@@ -10,8 +10,9 @@ COMMAND = "api:"
 
 def exec_command(args):
     args.raw_response = True
-    if args.json is not None:
-        response = fabric_api.do_request(args, json=args.json)
+    args.uri = args.endpoint
+    if args.input is not None:
+        response = fabric_api.do_request(args, json=args.input)
     else:
         response = fabric_api.do_request(args)
     ui.print_api_response(response, headers=args.show_headers)

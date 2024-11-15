@@ -26,12 +26,16 @@ def register_parser(subparsers):
         "# list acl entries for a workspace",
         f"$ acl ls ws1.workspace\n",
         "# list acl entries for an item",
-        "$ acl ls ws1.workspace/lh1.lakehouse",
+        "$ acl ls ws1.workspace/lh1.lakehouse -l",
     ]
     ls_parser = acls_subparsers.add_parser("ls", aliases=["dir"], examples=ls_examples)
     ls_parser.add_argument("path", nargs="+", type=str, help="Directory path")
     ls_parser.add_argument(
-        "-l", required=False, action="store_true", help="Show detailed output. Optional"
+        "-l",
+        "--long",
+        required=False,
+        action="store_true",
+        help="Show detailed output. Optional",
     )
 
     ls_parser.usage = f"{error_parser.get_usage_prog(ls_parser)}"
@@ -40,7 +44,7 @@ def register_parser(subparsers):
     # Subcommand for 'rm'
     rm_examples = [
         "# remove permissions for an identity in a workspace",
-        "$ acl rm ws1.workspace --identity <upn | clientId>\n",
+        "$ acl rm ws1.workspace -I <upn | clientId>\n",
     ]
 
     rm_parser = acls_subparsers.add_parser(
@@ -50,6 +54,7 @@ def register_parser(subparsers):
     )
     rm_parser.add_argument("path", nargs="+", type=str, help="Directory path")
     rm_parser.add_argument(
+        "-I",
         "--identity",
         metavar="",
         required=True,
@@ -70,7 +75,12 @@ def register_parser(subparsers):
     get_parser = acls_subparsers.add_parser("get", examples=get_examples)
     get_parser.add_argument("path", nargs="+", type=str, help="Directory path")
     get_parser.add_argument(
-        "-q", "--query", metavar="", nargs="+", required=False, help="JMESPath query to filter. Optional"
+        "-q",
+        "--query",
+        metavar="",
+        nargs="+",
+        required=False,
+        help="JMESPath query to filter. Optional",
     )
     get_parser.add_argument(
         "-o",
@@ -86,17 +96,19 @@ def register_parser(subparsers):
     # Subcommand for 'set'
     set_examples = [
         "# add or update a workspace role assignment",
-        "$ acl set ws1.workspace --identity <objectId> --role member\n",
+        "$ acl set ws1.workspace -I <objectId> -R member\n",
     ]
     set_parser = acls_subparsers.add_parser("set", examples=set_examples)
     set_parser.add_argument("path", nargs="+", type=str, help="Directory path")
     set_parser.add_argument(
+        "-I",
         "--identity",
         metavar="",
         required=True,
         help="Entra identity for user (objectId) or service principal (objectId)",
     )
     set_parser.add_argument(
+        "-R",
         "--role",
         metavar="",
         required=True,

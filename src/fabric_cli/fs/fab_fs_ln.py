@@ -13,14 +13,14 @@ COMMAND = f"{ui.get_os_specific_command('ln')}"
 
 def exec_command(args, path_type, context):
 
-    if not (args.f or ui.prompt_confirm()):
+    if not (args.force or ui.prompt_confirm()):
         logger.log_warning(constant.WARNING_OPERATION_CANCELLED, COMMAND)
         return
 
     args.directory = context["path"]
     args.ws_id = context["workspace_id"]
     args.id = context["item_id"]
-    args.shortcutConflictPolicy = "GenerateUniqueName" if args.f else "Abort"
+    args.shortcutConflictPolicy = "GenerateUniqueName" if args.force else "Abort"
 
     if context["type"] != constant.CONTEXT_TYPE_ONELAKE:
         logger.log_warning("Not supported", COMMAND)

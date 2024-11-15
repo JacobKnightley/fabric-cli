@@ -15,7 +15,7 @@ def exec_command(args, from_path_type, from_context, to_path_type, to_context):
         logger.log_warning(constant.WARNING_INVALID_PATHS, COMMAND)
         return
 
-    if args.f:
+    if args.force:
         logger.log_warning("Executing with -f force. Use with caution!", COMMAND)
 
     context_type = from_context["type"]

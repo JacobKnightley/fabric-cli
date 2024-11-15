@@ -72,7 +72,7 @@ def _export_workspace(workspace_name, args):
 
             for item in filtered_items:
                 item = item["compound_name"]
-                args.f = True
+                args.force = True
 
                 if _export_item(
                     item,
@@ -90,12 +90,12 @@ def _export_item(item, workspace_name, args, do_export=True, decode=True):
         logger.log_warning(f"'{item}' Not supported", COMMAND)
         return
 
-    if not (args.f or ui.prompt_confirm()):
+    if not (args.force or ui.prompt_confirm()):
         logger.log_warning(constant.WARNING_OPERATION_CANCELLED, COMMAND)
         return
 
     # Check if the path is an array, and if true join it using whitespace
-    export_path = args.o
+    export_path = args.output
     if isinstance(export_path, list):
         export_path = " ".join(export_path).strip("\"'")
 

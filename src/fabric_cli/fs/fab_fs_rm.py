@@ -15,7 +15,7 @@ COMMAND = f"{ui.get_os_specific_command('rm')}"
 
 
 def exec_command(args, path_type, context):
-    force_delete = bool(args.f)
+    force_delete = bool(args.force)
 
     if context["type"] == constant.CONTEXT_TYPE_WORKSPACE:
         _rm_workspace(context["workspace_name"], args, force_delete)

@@ -27,7 +27,7 @@ def exec_command(args):
         payload = args.configuration
     else:
         # If the configuration only provides the schedule, add the enabled key
-        payload = json.dumps({"configuration": _configuration, "enabled": args.enabled})
+        payload = json.dumps({"configuration": _configuration, "enabled": args.enable})
 
     response = jobs_api.create_item_schedule(args, payload)
 

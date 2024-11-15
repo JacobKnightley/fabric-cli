@@ -70,11 +70,11 @@ COMMAND_FS_DESCRIPTION = "Workspace, item and file system operations."
 COMMAND_JOBS_DESCRIPTION = "Manage tasks and jobs."
 COMMAND_TABLES_DESCRIPTION = "Manage tables."
 COMMAND_SHORTCUTS_DESCRIPTION = "Manage shorcuts."
-COMMAND_ACLS_DESCRIPTION = "Manage permissions."
+COMMAND_ACLS_DESCRIPTION = "Manage permissions [admin]."
 COMMAND_CONFIG_DESCRIPTION = "Manage configuration settings."
 COMMAND_API_DESCRIPTION = "Make an authenticated API request."
 COMMAND_EXTENSIONS_DESCRIPTION = "Manage extensions."
-COMMAND_LABELS_DESCRIPTION = "Manage sensitivity labels."
+COMMAND_LABELS_DESCRIPTION = "Manage sensitivity labels [admin]."
 
 # Context
 CONTEXT_TYPE_TENANT = "tenant"

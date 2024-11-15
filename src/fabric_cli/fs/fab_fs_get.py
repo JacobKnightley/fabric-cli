@@ -19,8 +19,8 @@ COMMAND = "get"
 def exec_command(args, path_type, context):
 
     # If output then ask confirmation
-    if args.o:
-        if not (args.f or ui.prompt_confirm()):
+    if args.output:
+        if not (args.force or ui.prompt_confirm()):
             logger.log_warning(constant.WARNING_OPERATION_CANCELLED, COMMAND)
             return
 
@@ -51,10 +51,10 @@ def _get_workspace(workspace_name, args, debug=True):
     if response.status_code == 200:
         workspace_def = json.loads(response.text)
 
-    json_path_response = _get_json_response(workspace_def, args.p, args.v)
+    json_path_response = _get_json_response(workspace_def, args.query, args.verbose)
 
     # Export in case of -o
-    export_path = args.o
+    export_path = args.output
     if export_path:
         _get_output_local(workspace_name, json_path_response, args)
     else:
@@ -70,10 +70,10 @@ def _get_item(item, workspace_name, args):
         item, workspace_name, args
     )
 
-    json_path_response = _get_json_response(item_def, args.p, args.v)
+    json_path_response = _get_json_response(item_def, args.query, args.verbose)
 
     # Export in case of -o
-    export_path = args.o
+    export_path = args.output
     if export_path:
         _get_output_local(item, json_path_response, args)
     else:
@@ -95,12 +95,12 @@ def _get_shortcut(workspace_name, item, shortcut_full_path, args, debug=True):
     response = shortcut_api.get_shortcut(args)
     shortcut_def = json.loads(response.text)
 
-    json_path_response = _get_json_response(shortcut_def, args.p, args.v)
+    json_path_response = _get_json_response(shortcut_def, args.query, args.verbose)
 
     # Export in case of -o
-    export_path = args.o
+    export_path = args.output
     if export_path:
-        _get_output_local(args.name, args.p)
+        _get_output_local(args.name, args.query)
     else:
         if json_path_response and debug:
             ui.print_grey(json_path_response)
@@ -110,7 +110,7 @@ def _get_shortcut(workspace_name, item, shortcut_full_path, args, debug=True):
 # Utils
 def _get_item_with_metadata(item, workspace_name, args, decode=True):
     """Get item metadata, including properties and value with jsonPath"""
-    args.f = True
+    args.force = True
     item_name, item_type = item.split(".", 1)
     tenant_id = Context().get_tenant_id()
 
@@ -220,7 +220,7 @@ def _get_output_local(resource, json_path_response, args):
         logger.log_warning("Not a valid json to export", COMMAND)
         return
 
-    export_path = args.o
+    export_path = args.output
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
     file_name = f"get_{timestamp}.json"
 

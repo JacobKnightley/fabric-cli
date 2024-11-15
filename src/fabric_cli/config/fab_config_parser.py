@@ -26,15 +26,15 @@ def register_parser(subparsers):
         "# switch to command line mode",
         "$ config set fab_mode command_line\n",
         "# set default capacity",
-        "$ config set fab_default_capacity Trial-20240216T095351Z-a7dhjdf6\n"
+        "$ config set fab_default_capacity Trial-20240216T095351Z-a7dhjdf6\n",
     ]
     parser_set = config_subparsers.add_parser(
         "set",
         help="Set a configuration value",
         examples=set_examples,
     )
-    parser_set.add_argument("key", help="Configuration key")
-    parser_set.add_argument("value", help="Configuration value")
+    parser_set.add_argument("key", metavar="<key>", help="Configuration key")
+    parser_set.add_argument("value", metavar="<value>", help="Configuration value")
 
     parser_set.usage = f"{error_parser.get_usage_prog(parser_set)}"
     parser_set.set_defaults(func=config.set_config)
@@ -44,14 +44,14 @@ def register_parser(subparsers):
         "# get current CLI mode",
         "$ config get fab_mode\n",
         "# get default capacity",
-        "$ config get fab_default_capacity\n"
+        "$ config get fab_default_capacity\n",
     ]
     parser_get = config_subparsers.add_parser(
         "get",
         help="Get a configuration value",
         examples=get_examples,
     )
-    parser_get.add_argument("key", help="Configuration key")
+    parser_get.add_argument("key", metavar="<key>", help="Configuration key")
 
     parser_get.usage = f"{error_parser.get_usage_prog(parser_get)}"
     parser_get.set_defaults(func=config.get_config)

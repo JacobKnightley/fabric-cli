@@ -13,7 +13,7 @@ COMMAND = "import"
 
 
 def exec_command(args, path_type, context):
-    if bool(args.f):
+    if bool(args.force):
         logger.log_warning("Executing with -f force. Use with caution!", COMMAND)
 
     if context["type"] == constant.CONTEXT_TYPE_WORKSPACE:
@@ -32,7 +32,7 @@ def _import_item(item, workspace_name, args):
         return
 
     # Check if the path is an array, and if true join it using whitespace
-    path = args.i
+    path = args.input
     if isinstance(path, list):
         path = " ".join(path).strip("\"'")
 
@@ -46,7 +46,7 @@ def _import_item(item, workspace_name, args):
 
     if os.path.exists(path):
 
-        if args.f or ui.prompt_confirm():
+        if args.force or ui.prompt_confirm():
 
             # Check first if an item exists with same name
             ws_items = mem_store.get_workspace_items(tenant_id, workspace_id)

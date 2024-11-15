@@ -25,7 +25,7 @@ def exec_command(args, from_path_type, from_context, to_path_type, to_context):
 
     if context_type == to_context["type"]:
 
-        if bool(args.f):
+        if bool(args.force):
             logger.log_warning("Executing with -f force. Use with caution!", COMMAND)
 
         if context_type == constant.CONTEXT_TYPE_WORKSPACE:
@@ -106,7 +106,7 @@ def _move_workspace(from_context, to_context, args, delete_from_item=True):
                 item = item["compound_name"]
                 from_context["item_name"] = to_context["item_name"] = item
 
-                args.f = True
+                args.force = True
                 args.from_path = f"{from_path}/{item}"
                 args.to_path = f"{to_path}/{item}"
 
@@ -167,14 +167,14 @@ def _move_item(
 
     # Obtain the source workspace id
     if fs_export._is_supported_for_import_export(from_item):
-        if _confirm_move(args.f):
+        if _confirm_move(args.force):
             ui.print_grey(f"Moving '{args.from_path}' → '{args.to_path}'...")
             # Move including definition, cross ws
             _move_item_with_definition(args, to_item, delete_from_item)
     elif rename_supported:
         # Rename only within the same workspace
         if from_workspace_id == to_workspace_id:
-            if _confirm_move(args.f):
+            if _confirm_move(args.force):
                 ui.print_grey(f"Renaming '{args.from_path}' → '{args.to_path}'...")
                 _move_item_with_definition(
                     args, to_item, delete_from_item, definition=False
@@ -272,7 +272,7 @@ def _move_onelake(from_context, to_context, args):
         to_prefix = to_match.group(1)
 
         if from_prefix == to_prefix:
-            if _confirm_move(args.f):
+            if _confirm_move(args.force):
                 ui.print_grey(f"Moving '{from_path_name}' → '{to_path_name}'...")
                 response = onelake_api.move_rename(args)
 

@@ -33,7 +33,7 @@ def register_parser(subparsers):
     )
     start_parser.add_argument("path", nargs="+", help="Path to the item")
     start_parser.add_argument(
-        "--input", nargs="+", help="JSON payload, inline or path. Optional"
+        "-i", "--input", nargs="+", help="JSON payload, inline or path. Optional"
     )
 
     start_parser.usage = f"{error_parser.get_usage_prog(start_parser)}"
@@ -51,7 +51,7 @@ def register_parser(subparsers):
     )
     run_parser.add_argument("path", nargs="+", help="Path to the item")
     run_parser.add_argument(
-        "--input", nargs="+", help="JSON payload, inline or path. Optional"
+        "-i", "--input", nargs="+", help="JSON payload, inline or path. Optional"
     )
 
     run_parser.usage = f"{error_parser.get_usage_prog(run_parser)}"
@@ -116,14 +116,13 @@ def register_parser(subparsers):
     )
     run_sch_parser.add_argument("path", nargs="+", help="Path to the item")
     run_sch_parser.add_argument(
+        "-i",
         "--input",
         nargs="+",
         required=True,
         help="JSON payload, inline or path",
     )
-    run_sch_parser.add_argument(
-        "--enabled", action="store_true", help="Enable schedule"
-    )
+    run_sch_parser.add_argument("--enable", action="store_true", help="Enable schedule")
 
     run_sch_parser.usage = f"{error_parser.get_usage_prog(run_sch_parser)}"
     run_sch_parser.set_defaults(func=jobs.run_sch_command)
@@ -149,16 +148,17 @@ def register_parser(subparsers):
         help="Job Schedule ID",
     )
     run_update_parser.add_argument(
+        "-i",
         "--input",
         nargs="+",
         required=False,
         help="JSON payload, inline or path. Optional",
     )
     run_update_parser.add_argument(
-        "--enabled", action="store_true", help="Enable schedule"
+        "--enable", action="store_true", help="Enable schedule"
     )
     run_update_parser.add_argument(
-        "--disabled", action="store_false", help="Disable schedule"
+        "--disable", action="store_false", help="Disable schedule"
     )
     run_update_parser.set_defaults(func=jobs.run_update_command)
 
