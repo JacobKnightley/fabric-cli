@@ -33,8 +33,8 @@ def exec_command(args, path_type, context):
         ".Shortcut", ""
     )
 
-    if (args.target is not None and args.json is not None) or ( args.target is None and args.json is None):
-        raise CustomError("Invalid arguments. Exactly one of --target or --json is required")
+    if (args.target is not None and args.input is not None) or ( args.target is None and args.input is None):
+        raise CustomError("Invalid arguments. Exactly one of --target or --input is required")
 
     if args.type != "oneLake" and args.target is not None:
         raise CustomError("Invalid arguments. --target is only supported for oneLake")
@@ -81,19 +81,19 @@ def _create_shortcut_from_json(args, target_json):
 
 
 def parse_json(args):
-    # Helper function to parse the --json argument into a correct json format
-    if not args.json:
+    # Helper function to parse the --input argument into a correct json format
+    if not args.input:
         return
 
     # Normalize the content array to a single string without quotes
-    normalized_content = " ".join(args.json).strip("\"'")
+    normalized_content = " ".join(args.input).strip("\"'")
 
     if normalized_content.startswith("{") and normalized_content.endswith("}"):
         # Override ' for " to make it a valid JSON
         target_json = json.loads(normalized_content.replace("'", '"'))
 
         args.target_json = json.dumps(target_json)
-        args.json = None
+        args.input = None
 
 
 def _validate_shortcut_name(name):

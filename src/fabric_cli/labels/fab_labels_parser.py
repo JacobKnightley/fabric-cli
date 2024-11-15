@@ -26,8 +26,12 @@ def register_parser(subparsers):
     ]
     set_parser = labels_subparsers.add_parser("set", examples=set_examples)
     set_parser.add_argument("path", nargs="+", type=str, help="Directory path")
-    set_parser.add_argument("--name", metavar="", required=True, help="Label name")
-    set_parser.add_argument("-f", "--force", action="store_true", help="Force. Optional")
+    set_parser.add_argument(
+        "-n", "--name", metavar="", required=True, help="Label name"
+    )
+    set_parser.add_argument(
+        "-f", "--force", action="store_true", help="Force. Optional"
+    )
 
     set_parser.usage = f"{error_parser.get_usage_prog(set_parser)}"
     set_parser.set_defaults(func=labels.set_command)
