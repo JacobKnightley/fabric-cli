@@ -14,7 +14,7 @@ commands = {
 
 
 def register_parser(subparsers):
-    parser = subparsers.add_parser("auth")
+    parser = subparsers.add_parser("auth", help=constant.COMMAND_AUTH_DESCRIPTION)
     parser.set_defaults(func=show_help)
     auth_subparsers = parser.add_subparsers(dest="auth_command", required=False)
 
@@ -59,4 +59,4 @@ def register_parser(subparsers):
 
 
 def show_help(args):
-    ui.display_help(commands, custom_header=constant.COMMAND_LOGIN_DESCRIPTION)
+    ui.display_help(commands, custom_header=constant.COMMAND_AUTH_DESCRIPTION)

@@ -81,10 +81,19 @@ $ fab -c "acl [subcommand] [args]"
 
 | Subcommand | Description | Example |
 |---------|-------------|---------|
-| `ls` (dir) | List ACLs for workspace, item or file | `acl ls <path> [-l]` |
-| `rm` (del) | Remove an ACL from workspace or file| `acl rm <path> [--identity <identity>] [-f]` |
-| `set` | Set access control on workspaces or files | `acl set <path> [-i] <local_path> [-f]` |
-| `get` | Get ACL details for workspace or file| `acl get <path> [-p] <json_path> [-o] <local_path>` |
+| `ls` (dir) | List ACLs for a workspace, item, or OneLake. | `acl ls <path> [-l]` |
+| `rm` (del) | Remove an ACL from a workspace | `acl rm <path> [--identity <identity>] [-f]` |
+| `set` | Set access controls on a workspace | `acl set <path> [--identity <identity>] [--role <role>] [-f]` |
+| `get` | Get ACL details for workspace, item or file | `acl get <path> [-q <query>] [-o <output_path>]` |
+
+Flags:
+
+- `-f , --force` : [Optional] Force, no confirmation. Use with caution.
+- `--identity` : Entra identity.
+- `-l` : [Optional] Show detailed output.
+- `--role` : ACL role (admin, member, contributor, viewer).
+- `-o , --output` : [Optional] Output path for export.
+- `-q , --query` : [Optional] JMESPath query to filter.
 
 
 ∟ [All commands](#fab)
@@ -118,7 +127,7 @@ Flags:
 ∟ [All commands](#fab)
 
 ### fab label
-Manage item labels.
+Manage sensitivity labels.
 
 ```bash
 $ fab -c "label [subcommand] [args]"
@@ -126,8 +135,8 @@ $ fab -c "label [subcommand] [args]"
 
 | Subcommand | Description | Example |
 |---------|-------------|---------|
-| `set` | Set label to an item | `label set <path> [--name <label_name>] [-f]` |
-| `rm` (del) | Remove label from an item | `label rm <path>` |
+| `set` |  Set a sensitivity label | `label set <path> [--name <label_name>] [-f]` |
+| `rm` (del) | Remove a sensitivity label | `label rm <path>` |
 
 Flags:
 
@@ -148,8 +157,7 @@ $ fab -c "table [subcommand] [args]"
 | `load` | Load data into a table in the lakehouse | `table load <path> [--file <file>] [--extension <ext>] [--mode <mode>] [--format <format>] [--json <json>]` |
 | `optimize` | Optimize a Delta table | `table optimize <path> [--vorder] [--zorder <columns>]` |
 | `schema` | Display the schema of a Delta table | `table schema <path>` |
-| `vacuum` | Vacuum a Delta table | `table vacuum <path> [--retain_n_hours <hours>]` |
-
+| `vacuum` | Vacuum a Delta table by removing old files | `table vacuum <path> [--retain_n_hours <hours>]` |
 
 Flags:
 

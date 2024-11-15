@@ -17,42 +17,23 @@ commands = {
 
 
 def register_parser(subparsers):
-    parser = subparsers.add_parser("job", help="Job Executions operations")
+    parser = subparsers.add_parser("job", help=constant.COMMAND_JOBS_DESCRIPTION)
     parser.set_defaults(func=show_help)
     jobs_subparsers = parser.add_subparsers(dest="jobs_command")
 
     # Subcommand for 'start'
     start_examples = [
-        "# TODO",
+        "# run a pipeline async",
+        f"$ job start pip1.datapipeline\n",
+        "# run a notebook async",
+        "$ job start nb1.notebook --input <json_path>",
     ]
     start_parser = jobs_subparsers.add_parser(
         "start", help="Start an item", examples=start_examples
     )
     start_parser.add_argument("path", nargs="+", help="Path to the item")
     start_parser.add_argument(
-        "-t",
-        "--jobType",
-        metavar="",
-        # choices=[
-        #     "Auto",
-        #     "DefaultJob",
-        #     "RunNotebook",
-        #     "Pipeline",
-        #     "TableMaintenance",
-        #     "sparkjob",
-        # ],
-        default="Auto",
-        help="Type of job to run (Auto, DefaultJob, RunNotebook, Pipeline, TableMaintenance, sparkjob)",
-    )
-    start_parser.add_argument(
-        "--json", nargs="+", help="Payload for run on-demand job request"
-    )
-    start_parser.add_argument(
-        "-w",
-        "--wait",
-        action="store_true",
-        default=False,
-        help="Async. Wait for the job to finish, disabled by default",
+        "--input", nargs="+", help="JSON payload, inline or path. Optional"
     )
 
     start_parser.usage = f"{error_parser.get_usage_prog(start_parser)}"
@@ -60,36 +41,17 @@ def register_parser(subparsers):
 
     # Subcommand for 'run'
     run_examples = [
-        "# TODO",
+        "# run a pipeline sync",
+        f"$ job run pip1.datapipeline\n",
+        "# run a notebook async",
+        "$ job run nb1.notebook --input <json_path>",
     ]
     run_parser = jobs_subparsers.add_parser(
         "run", help="Run an item", examples=run_examples
     )
     run_parser.add_argument("path", nargs="+", help="Path to the item")
     run_parser.add_argument(
-        "-t",
-        "--jobType",
-        metavar="",
-        # choices=[
-        #     "Auto",
-        #     "DefaultJob",
-        #     "RunNotebook",
-        #     "Pipeline",
-        #     "TableMaintenance",
-        #     "sparkjob",
-        # ],
-        default="Auto",
-        help="Type of job to run (Auto, DefaultJob, RunNotebook, Pipeline, TableMaintenance, sparkjob)",
-    )
-    run_parser.add_argument(
-        "--json", nargs="+", help="Payload for run on-demand job request"
-    )
-    run_parser.add_argument(
-        "-w",
-        "--wait",
-        action="store_true",
-        default=True,
-        help="Sync. Wait for the job to finish, enabled by default",
+        "--input", nargs="+", help="JSON payload, inline or path. Optional"
     )
 
     run_parser.usage = f"{error_parser.get_usage_prog(run_parser)}"
@@ -97,7 +59,10 @@ def register_parser(subparsers):
 
     # Subcommand for 'run_list'
     list_examples = [
-        "# TODO",
+        "# list pipeline runs",
+        f"$ job run-list pip1.datapipeline\n",
+        "# list pipeline schedule runs",
+        "$ job run-list pip1.datapipeline --schedule",
     ]
     run_list_parser = jobs_subparsers.add_parser(
         "run-list", help="List job runs", examples=list_examples
@@ -108,22 +73,7 @@ def register_parser(subparsers):
         help="Path to the item",
     )
     run_list_parser.add_argument(
-        "-t",
-        "--jobType",
-        metavar="",
-        # choices=[
-        #     "Auto",
-        #     "DefaultJob",
-        #     "RunNotebook",
-        #     "Pipeline",
-        #     "TableMaintenance",
-        #     "sparkjob",
-        # ],
-        default="Auto",
-        help="Type of job to run (Auto, DefaultJob, RunNotebook, Pipeline, TableMaintenance, sparkjob)",
-    )
-    run_list_parser.add_argument(
-        "--schedule", help="Get the schedule runs", action="store_true"
+        "--schedule", help="Schedule runs", action="store_true"
     )
 
     run_list_parser.usage = f"{error_parser.get_usage_prog(run_list_parser)}"
@@ -131,36 +81,24 @@ def register_parser(subparsers):
 
     # Subcommand for 'run_cancel'
     cancel_examples = [
-        "# TODO",
+        "# cancel pipeline run",
+        f"$ job run-cancel pip1.datapipeline --id <instance_id>\n",
+        "# cancel (disable) pipeline schedule",
+        "$ job run-cancel pip1.datapipeline --id <instance_id> --schedule",
     ]
     run_cancel_parser = jobs_subparsers.add_parser(
         "run-cancel", help="Cancel an item or scheduled run", examples=cancel_examples
     )
     run_cancel_parser.add_argument("path", nargs="+", help="Path to the item")
     run_cancel_parser.add_argument(
-        "-t",
-        "--jobType",
-        metavar="",
-        # choices=[
-        #     "Auto",
-        #     "DefaultJob",
-        #     "RunNotebook",
-        #     "Pipeline",
-        #     "TableMaintenance",
-        #     "sparkjob",
-        # ],
-        default="Auto",
-        help="Type of job to run (Auto, DefaultJob, RunNotebook, Pipeline, TableMaintenance, sparkjob)",
-    )
-    run_cancel_parser.add_argument(
         "--id",
         required=True,
         metavar="",
         dest="id",
-        help="Id of Job Schedule or Execution instance",
+        help="Job Schedule or Execution ID",
     )
     run_cancel_parser.add_argument(
-        "--schedule", action="store_true", help="Get the schedule runs"
+        "--schedule", action="store_true", help="Schedule runs"
     )
 
     run_cancel_parser.usage = f"{error_parser.get_usage_prog(run_cancel_parser)}"
@@ -168,35 +106,23 @@ def register_parser(subparsers):
 
     # Subcommand for 'run_sch'
     sch_examples = [
-        "# TODO",
+        "# set up pipeline schedule",
+        f"$ job run-sch pip1.datapipeline --input <json_input>\n",
+        "# set up pipeline schedule and enable it",
+        "$ job run-sch pip1.datapipeline --input <json_input> --enabled",
     ]
     run_sch_parser = jobs_subparsers.add_parser(
         "run-sch", help="Schedule a job for an item.", examples=sch_examples
     )
     run_sch_parser.add_argument("path", nargs="+", help="Path to the item")
     run_sch_parser.add_argument(
-        "-t",
-        "--jobType",
-        metavar="",
-        # choices=[
-        #     "Auto",
-        #     "DefaultJob",
-        #     "RunNotebook",
-        #     "Pipeline",
-        #     "TableMaintenance",
-        #     "sparkjob",
-        # ],
-        default="Auto",
-        help="Type of job to run (Auto, DefaultJob, RunNotebook, Pipeline, TableMaintenance, sparkjob)",
-    )
-    run_sch_parser.add_argument(
-        "--json",
+        "--input",
         nargs="+",
         required=True,
-        help="Schedule configuration json string or file path",
+        help="JSON payload, inline or path",
     )
     run_sch_parser.add_argument(
-        "--enabled", action="store_true", help="Whether this schedule is enabled"
+        "--enabled", action="store_true", help="Enable schedule"
     )
 
     run_sch_parser.usage = f"{error_parser.get_usage_prog(run_sch_parser)}"
@@ -204,7 +130,10 @@ def register_parser(subparsers):
 
     # Subcommand for 'run_update'
     update_examples = [
-        "# TODO",
+        "# disable pipeline schedule",
+        f"$ job run-update pip1.datapipeline --id <schedule_id> --disabled \n",
+        "# update pipeline schedule and enable it",
+        "$ job run-update pip1.datapipeline --id <schedule_id> --input <json_input> --enabled",
     ]
     run_update_parser = jobs_subparsers.add_parser(
         "run-update",
@@ -213,38 +142,23 @@ def register_parser(subparsers):
     )
     run_update_parser.add_argument("path", nargs="+", help="Path to the item")
     run_update_parser.add_argument(
-        "-t",
-        "--jobType",
-        metavar="",
-        # choices=[
-        #     "Auto",
-        #     "DefaultJob",
-        #     "RunNotebook",
-        #     "Pipeline",
-        #     "TableMaintenance",
-        #     "sparkjob",
-        # ],
-        default="Auto",
-        help="Type of job to run (Auto, DefaultJob, RunNotebook, Pipeline, TableMaintenance, sparkjob)",
-    )
-    run_update_parser.add_argument(
         "--id",
         required=True,
         metavar="",
         dest="schedule_id",
-        help="Schedule identifier for update. Can be included in the configuration",
+        help="Job Schedule ID",
     )
     run_update_parser.add_argument(
-        "--json",
+        "--input",
         nargs="+",
         required=False,
-        help="Schedule configuration json string or file path",
+        help="JSON payload, inline or path. Optional",
     )
     run_update_parser.add_argument(
-        "--enabled", action="store_true", help="Enable this schedule"
+        "--enabled", action="store_true", help="Enable schedule"
     )
     run_update_parser.add_argument(
-        "--disabled", action="store_false", help="Disable this schedule"
+        "--disabled", action="store_false", help="Disable schedule"
     )
     run_update_parser.set_defaults(func=jobs.run_update_command)
 
@@ -257,29 +171,14 @@ def register_parser(subparsers):
     )
     run_status_parser.add_argument("path", nargs="+", help="Path to the item")
     run_status_parser.add_argument(
-        "-t",
-        "--jobType",
-        metavar="",
-        # choices=[
-        #     "Auto",
-        #     "DefaultJob",
-        #     "RunNotebook",
-        #     "Pipeline",
-        #     "TableMaintenance",
-        #     "sparkjob",
-        # ],
-        default="Auto",
-        help="Type of job to run (Auto, DefaultJob, RunNotebook, Pipeline, TableMaintenance, sparkjob)",
-    )
-    run_status_parser.add_argument(
         "--id",
         required=True,
         metavar="",
         dest="id",
-        help="Id of Job Schedule or Execution instance",
+        help="Job Schedule or Execution ID",
     )
     run_status_parser.add_argument(
-        "--schedule", action="store_true", help="Get the schedule runs"
+        "--schedule", action="store_true", help="Schedule runs"
     )
     run_status_parser.usage = f"{error_parser.get_usage_prog(run_status_parser)}"
     run_status_parser.set_defaults(func=jobs.run_status_command)

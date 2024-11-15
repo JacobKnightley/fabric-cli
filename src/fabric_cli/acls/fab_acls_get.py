@@ -6,7 +6,7 @@ from fabric_cli.utils import fab_ui as ui
 from fabric_cli.utils import fab_itemtype as types
 from fabric_cli.utils import fab_mem_store as mem_store
 from fabric_cli.utils import fab_json_query as json_query
-from fabric_cli.fs import fab_fs_get as fs_get
+from fabric_cli.utils import fab_json_storage as json_storage
 from fabric_cli.client import fab_api_workspace as api_workspaces
 from fabric_cli.client import fab_api_item as api_items
 from fabric_cli.client import fab_api_onelake as api_onelake
@@ -44,7 +44,8 @@ def _get_acls_workspace(workspace_name, args):
 
     export_path = args.output
     if export_path:
-        fs_get._get_output_local(workspace_name, json_path_response, args)
+        # TODO
+        json_storage.write_to_storage(workspace_name, json_path_response, args)
     else:
         if json_path_response:
             ui.print_grey(json_path_response)
@@ -66,7 +67,8 @@ def _get_acls_item(item, workspace_name, args):
 
     export_path = args.output
     if export_path:
-        fs_get._get_output_local(item, json_path_response, args)
+        # TODO
+        json_storage.write_to_storage(item, json_path_response, args)
     else:
         if json_path_response:
             ui.print_grey(json_path_response)
@@ -94,7 +96,8 @@ def _get_acls_onelake(context, args):
 
     export_path = args.output
     if export_path:
-        fs_get._get_output_local(item_name, json_path_response, args)
+        # TODO
+        json_storage.write_to_storage(item_name, json_path_response, args)
     else:
         if json_path_response:
             ui.print_grey(json_path_response)

@@ -9,7 +9,6 @@ from fabric_cli.utils.fab_custom_exception import CustomError
 
 
 def exec_command(args):
-    ui.print_grey("Getting table schema...")
     schema = _extract_schema_from_commit_logs(args)
     if schema:
         ui.print_done("Schema extracted successfully")

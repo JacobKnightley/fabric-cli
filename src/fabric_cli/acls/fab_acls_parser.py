@@ -11,13 +11,13 @@ commands = {
         ): "List ACLs for a workspace, item, or OneLake.",
         ui.get_os_specific_command("rm"): "Remove an ACL from a workspace.",
         "set": "Set access controls on a workspace.",
-        "get": "Get ACL details for a workspace or OneLake.",
+        "get": "Get ACL details for a workspace, item or OneLake.",
     },
 }
 
 
 def register_parser(subparsers):
-    parser = subparsers.add_parser("acl")
+    parser = subparsers.add_parser("acl", help=constant.COMMAND_ACLS_DESCRIPTION)
     parser.set_defaults(func=show_help)
     acls_subparsers = parser.add_subparsers(dest="acls_command")
 

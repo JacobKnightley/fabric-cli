@@ -6,14 +6,14 @@ from fabric_cli.labels import fab_labels as labels
 
 commands = {
     "Commands": {
-        "set": "Set a sensitivity label on an item.",
-        ui.get_os_specific_command("rm"): "Remove a sensitivity label from an item.",
+        "set": "Set a sensitivity label.",
+        ui.get_os_specific_command("rm"): "Remove a sensitivity label.",
     },
 }
 
 
 def register_parser(subparsers):
-    parser = subparsers.add_parser("label")
+    parser = subparsers.add_parser("label", help=constant.COMMAND_LABELS_DESCRIPTION)
     parser.set_defaults(func=show_help)
     labels_subparsers = parser.add_subparsers(dest="labels_command")
 

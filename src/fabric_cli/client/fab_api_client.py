@@ -121,9 +121,13 @@ def do_request(
 
         for attempt in range(retries_count + 1):
 
-            logger.log_debug_http_request(method, url, headers, timeout_sec, attempt, json, data, files)
+            logger.log_debug_http_request(
+                method, url, headers, timeout_sec, attempt, json, data, files
+            )
             response = session.request(method=method, url=url, **request_params)
-            logger.log_debug_http_response(response.status_code, response.headers, response.text)
+            logger.log_debug_http_response(
+                response.status_code, response.headers, response.text
+            )
 
             if raw_response:
                 return response
@@ -230,7 +234,7 @@ def handle_long_running_op(args, response, max_attempts=10):
     # Poll for the result of a long running operation
     # https://learn.microsoft.com/en-us/rest/api/fabric/articles/long-running-operation
     uri = f"operations/{response.headers['x-ms-operation-id']}"
-    #interval = int(response.headers.get("Retry-After", "15"))
+    # interval = int(response.headers.get("Retry-After", "15"))
 
     attempts = 0
     while attempts < max_attempts:

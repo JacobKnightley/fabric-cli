@@ -56,7 +56,7 @@ def _open_workspace(workspace_name, args):
         _open_in_browser(url, workspace_name)
 
 
-def _open_item(item, workspace_name, args):
+def _open_item(item, workspace_name):
     """Open the specified item in the browser."""
     tenant_id = Context().get_tenant_id()
     item_name, item_type = item.split(".", 1)

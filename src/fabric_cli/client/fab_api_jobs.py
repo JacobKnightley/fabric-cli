@@ -1,8 +1,4 @@
-import json
-import time
-
 from fabric_cli.client import fab_api_client as fabric_api
-from fabric_cli.client import fab_api_utils as api_utils
 
 
 def run_on_demand_item_job(args, payload=None):

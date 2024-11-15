@@ -1,7 +1,6 @@
 import json
 import tempfile
 
-from fabric_cli import logger
 from fabric_cli.jobs import fab_jobs as jobs
 
 

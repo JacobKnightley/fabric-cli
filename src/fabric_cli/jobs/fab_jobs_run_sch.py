@@ -1,9 +1,6 @@
 import json
 
-from fabric_cli import logger, constant
 from fabric_cli.client import fab_api_jobs as jobs_api
-from fabric_cli.context import ItemType
-from fabric_cli.jobs import fab_jobs as jobs
 from fabric_cli.utils import fab_ui as ui
 
 """
@@ -19,8 +16,9 @@ Examples of configuration:
 }
 """
 
-
 def exec_command(args):
+
+    ui.print_grey(f"Creating job schedule for '{args.item}'...")
 
     # Build the payload
     _configuration = json.loads(args.configuration)
@@ -37,4 +35,4 @@ def exec_command(args):
         content = json.loads(response.text)
         instance_id = content["id"]
 
-        ui.print_done(f"Job schedule {instance_id} created")
+        ui.print_done(f"Job schedule '{instance_id}' created")

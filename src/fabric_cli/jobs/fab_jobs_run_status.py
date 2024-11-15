@@ -1,6 +1,5 @@
 import json
 
-from fabric_cli.jobs import fab_jobs as jobs
 from fabric_cli.utils import fab_ui as ui
 from fabric_cli.client import fab_api_jobs as jobs_api
 
@@ -16,6 +15,6 @@ def exec_command(args):
 
     if response.status_code == 200:
         content = json.loads(response.text)
-        instance_id = content["id"]
-        ui.print_done(f"Job instance {instance_id} status:")
+        # instance_id = content["id"]
+        # ui.print_done(f"Job instance {instance_id} status:")
         ui.print_entries_unix_style(content, content.keys(), header=True)

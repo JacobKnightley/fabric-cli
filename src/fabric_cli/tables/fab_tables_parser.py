@@ -14,15 +14,15 @@ commands = {
 
 
 def register_parser(subparsers):
-    parser = subparsers.add_parser("table", help="Table operations")
+    parser = subparsers.add_parser("table", help=constant.COMMAND_TABLES_DESCRIPTION)
     parser.set_defaults(func=show_help)
     tables_subparsers = parser.add_subparsers(dest="tables_command")
 
     # Subcommand for 'schema'
     schema_examples = [
-        "# show Delta Lake table schema in lakehouse",
+        "# show Delta Lake table schema in a lakehouse",
         "$ table schema lh1.lakehouse/Tables/tdelta\n",
-        "# show Delta Lakehouse table schema in warehouse",
+        "# show Delta Lakehouse table schema in a warehouse",
         "$ table schema wh1.warehouse/Tables/dbo/tdelta",
     ]
     schema_parser = tables_subparsers.add_parser(

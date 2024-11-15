@@ -1,9 +1,6 @@
 import json
 
-from fabric_cli import logger, constant
 from fabric_cli.client import fab_api_jobs as jobs_api
-from fabric_cli.context import ItemType
-from fabric_cli.jobs import fab_jobs as jobs
 from fabric_cli.utils import fab_ui as ui
 from fabric_cli.utils.fab_custom_exception import CustomError
 

@@ -5,6 +5,7 @@ from prompt_toolkit import PromptSession
 from prompt_toolkit.history import InMemoryHistory
 from prompt_toolkit.styles import Style
 from prompt_toolkit.formatted_text import HTML
+from prompt_toolkit.cursor_shapes import CursorShape
 
 from fabric_cli.jobs import fab_jobs_parser as jobs_parser
 from fabric_cli.tables import fab_tables_parser as tables_parser
@@ -50,7 +51,7 @@ commands = {
     },
     "Util Commands": {
         "api": constant.COMMAND_API_DESCRIPTION,
-        "auth": constant.COMMAND_LOGIN_DESCRIPTION,
+        "auth": constant.COMMAND_AUTH_DESCRIPTION,
         "config": constant.COMMAND_CONFIG_DESCRIPTION,
         "extension": constant.COMMAND_EXTENSIONS_DESCRIPTION,
     },
@@ -75,27 +76,28 @@ class CustomHelpFormatter(argparse.HelpFormatter):
     def format_help(self):
         help_message = super().format_help()
 
-        # Perform the necessary replacements
+        # Custom output
         help_message = help_message.replace("usage:", "Usage:")
         help_message = help_message.replace("positional arguments:", "Arg(s):")
         help_message = help_message.replace("options:", "Flags:")
 
-        # Add more customization here
-        help_message = help_message.replace(
-            "  -h, --help       show this help message and exit\n", ""
+        help_message = re.sub(
+            r"\s*-h, --help\s*(Show help for command|show this help message and exit)?",
+            "",
+            help_message,
         )
         help_message = help_message.replace("  -help\n", "")
         help_message = help_message.replace("[-h] ", "")
         help_message = help_message.replace("[-help] ", "")
         help_message = help_message.replace("[-help]", "")
-        help_message = help_message.replace(
-            "show this help message and exit", "Show help for command"
-        )
 
         if self.examples:
             help_message += "\nExamples:\n"
             for example in self.examples:
-                help_message += f"  {example}\n"
+                if "#" in example:
+                    help_message += f"  \033[38;5;243m{example}\033[0m\n"  # Grey color
+                else:
+                    help_message += f"  {example}\n"
 
         return help_message + "\n"
 
@@ -141,8 +143,6 @@ class CustomArgumentParser(argparse.ArgumentParser):
         ):
             error_parser.invalid_for_command_line_mode()
         else:
-            # if "choose from" in message:
-            #     ui.print_warning(message)
             if "invalid choice" in message:
                 error_parser.invalid_choice(self, message)
             elif "unrecognized arguments" in message:
@@ -236,7 +236,12 @@ class InteractiveCLI:
                     f"<prompt>fab</prompt><context>{pwd_context}</context>> "
                 )
 
-                user_input = self.session.prompt(prompt_text, style=self.custom_style)
+                user_input = self.session.prompt(
+                    prompt_text,
+                    style=self.custom_style,
+                    cursor=CursorShape.BLINKING_BEAM,
+                    enable_history_search=True,
+                )
                 # TODO review history fab > help > quit > fab
                 # self.history.append_string(user_input)  # Explicitly add the command to history
                 should_exit = self.handle_command(user_input)

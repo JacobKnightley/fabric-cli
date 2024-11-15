@@ -15,7 +15,7 @@ commands = {
 
 
 def register_parser(subparsers):
-    parser = subparsers.add_parser("api", help="API operations")
+    parser = subparsers.add_parser("api", help=constant.COMMAND_API_DESCRIPTION)
     parser.set_defaults(func=show_help)
     subparsers_api = parser.add_subparsers(dest="api_command")
 
