@@ -26,7 +26,7 @@ def exec_command(args, path_type, context):
 
 
 def _import_item(item, workspace_name, args):
-    """Imports the specified item into the workspace (only those supported by export)."""
+
     if not fs_export._is_supported_for_import_export(item):
         logger.log_warning(f"'{item}' Not supported", COMMAND)
         return
@@ -39,9 +39,7 @@ def _import_item(item, workspace_name, args):
     item_name, item_type = item.split(".", 1)
     tenant_id = Context().get_tenant_id()
 
-    workspace_id = mem_store.get_workspace_id(
-        tenant_id=tenant_id, name=workspace_name
-    )
+    workspace_id = mem_store.get_workspace_id(tenant_id=tenant_id, name=workspace_name)
     args.ws_id = workspace_id
 
     if os.path.exists(path):
@@ -50,9 +48,7 @@ def _import_item(item, workspace_name, args):
 
             # Check first if an item exists with same name
             ws_items = mem_store.get_workspace_items(tenant_id, workspace_id)
-            item_exists = any(
-                compound_name == item for _, compound_name in ws_items
-            )
+            item_exists = any(compound_name == item for _, compound_name in ws_items)
 
             # Get the payload
             payload = _get_payload_for_item_type(path, item_name, item_type)
@@ -68,10 +64,8 @@ def _import_item(item, workspace_name, args):
                         f"Importing (update) '{path}' → '{workspace_name}/{item}'..."
                     )
 
-                    response = item_api.update_item_definition(
-                        args, payload=payload
-                    )
-                    ui.print_done(f"'{item}' imported", COMMAND)
+                    response = item_api.update_item_definition(args, payload=payload)
+                    ui.print_done(f"'{item}' imported")
             else:
                 # Create
                 ui.print_grey(f"Importing '{path}' → '{workspace_name}/{item}'...")
@@ -93,7 +87,6 @@ def _import_item(item, workspace_name, args):
 
 # Utils
 def _encode_file_to_base64(file_path):
-    """Reads a file and returns its base64 encoded content."""
     with open(file_path, "rb") as file:
         return base64.b64encode(file.read()).decode("utf-8")
 

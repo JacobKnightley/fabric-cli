@@ -119,11 +119,11 @@ def process_path_part(path_parts, context: deque, raise_error=True):
                     # TODO: Validate item type
                     ws_id = cur_ctxt["workspace_id"]
                     item_id = cur_ctxt["item_id"]
-                    if item_id is None:
-                        raise CustomError(
-                            f"Item not found: {cur_ctxt['item_name']}",
-                            constant.ERROR_NOT_FOUND,
-                        )
+                    # if item_id is None:
+                    #     raise CustomError(
+                    #         f"Item not found: {cur_ctxt['item_name']}",
+                    #         constant.ERROR_NOT_FOUND,
+                    #     )
                     result = {}
                     result["third_part"] = f"{path_part}/" + "/".join(path_parts)
                     return {

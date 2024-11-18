@@ -171,7 +171,7 @@ def get_item_id(tenant_id, workspace_id, item_name):
     if item_id:
         return item_id
 
-    raise CustomError("Item not found: %s" % item_name, constant.ERROR_NOT_FOUND)
+    #raise CustomError("Item not found: %s" % item_name, constant.ERROR_NOT_FOUND)
 
 
 def upsert_item_to_cache(tenant_id, workspace_id, item_name, item_id):

@@ -17,16 +17,25 @@ format_mapping = {
 
 
 def exec_command(args, path_type, context):
-    if context["type"] == constant.CONTEXT_TYPE_WORKSPACE:
-        _export_workspace(context["workspace_name"], args)
-    elif context["type"] == constant.CONTEXT_TYPE_ITEM:
-        _export_item(context["item_name"], context["workspace_name"], args)
-    elif context["type"] == constant.CONTEXT_TYPE_ONELAKE:
+
+    context_type_functions = {
+        constant.CONTEXT_TYPE_WORKSPACE: lambda: _export_workspace(
+            context["workspace_name"], args
+        ),
+        constant.CONTEXT_TYPE_ITEM: lambda: _export_item(
+            context["item_name"], context["workspace_name"], args
+        ),
+    }
+
+    context_function = context_type_functions.get(context["type"])
+    if context_function:
+        context_function()
+    else:
         logger.log_warning("Not supported", COMMAND)
 
 
 def _export_workspace(workspace_name, args):
-    """Exports the specified workspace's items (only those supporting item definition)."""
+
     tenant_id = Context().get_tenant_id()
     workspace_id = mem_store.get_workspace_id(tenant_id, workspace_name)
     ws_items = mem_store.get_workspace_items(tenant_id, workspace_id)
@@ -61,9 +70,7 @@ def _export_workspace(workspace_name, args):
         ui.print_grey("\n".join(selected_items))
         ui.print_grey("------------------------------")
         filtered_items = [
-            item
-            for item in supported_items
-            if item["compound_name"] in selected_items
+            item for item in supported_items if item["compound_name"] in selected_items
         ]
 
         if ui.prompt_confirm():
@@ -73,21 +80,19 @@ def _export_workspace(workspace_name, args):
             for item in filtered_items:
                 item = item["compound_name"]
                 args.force = True
-
                 if _export_item(
                     item,
                     workspace_name,
                     args,
                 ):
                     successful_exports = successful_exports + 1
-
-            ui.print(f"\n⚡ done! {successful_exports} items exported")
+            ui.print_done(f"\n{successful_exports} items exported")
 
 
 def _export_item(item, workspace_name, args, do_export=True, decode=True):
-    """Exports the specified item from the workspace, with options to decode and control export behavior."""
+
     if not _is_supported_for_import_export(item):
-        logger.log_warning(f"'{item}' Not supported", COMMAND)
+        logger.log_warning(f"'{item}' not supported for import/export", COMMAND)
         return
 
     if not (args.force or ui.prompt_confirm()):
@@ -99,11 +104,12 @@ def _export_item(item, workspace_name, args, do_export=True, decode=True):
     if isinstance(export_path, list):
         export_path = " ".join(export_path).strip("\"'")
 
-    args.from_path = f"{workspace_name}/{item}"
     item_name, item_type = item.split(".", 1)
     tenant_id = Context().get_tenant_id
     workspace_id = mem_store.get_workspace_id(tenant_id, workspace_name)
     item_id = mem_store.get_item_id(tenant_id, workspace_id, item)
+
+    args.from_path = f"{workspace_name}/{item}"
     args.ws_id, args.id, args.item_type = workspace_id, item_id, item_type
     args.format = format_mapping.get(types.FabricItemType(item_type), "")
 
@@ -132,6 +138,7 @@ def _export_item(item, workspace_name, args, do_export=True, decode=True):
 
 
 # Utils
+# TODO [J] move to Hierarchy refactor
 def _is_supported_for_import_export(item):
     item_name, item_type = item.split(".", 1)
 

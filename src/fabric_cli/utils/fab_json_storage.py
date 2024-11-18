@@ -1,6 +1,7 @@
 import json, os
 
 from fabric_cli import logger, constant
+from fabric_cli.utils import fab_ui as ui
 
 
 # Read
@@ -45,20 +46,21 @@ def _read_from_lakehouse(path):
 
 
 # Write
-def write_to_storage(data, destination_type, destination_path):
-    if destination_type == "local":
-        write_to_local(data, destination_path)
-    elif destination_type == "lakehouse":
-        write_to_lakehouse(data, destination_path)
-    else:
-        raise ValueError("Invalid destination type specified.")
+def write_to_storage(file_path, data):
+    write_to_local(file_path, data)
 
 
-def write_to_local(data, path):
-    with open(path, "w") as file:
-        json.dump(data, file)
-    print(f"Data written to local path: {path}")
+def write_to_local(file_path, data):
+    file_dir = os.path.dirname(file_path)
+    if not os.path.exists(file_dir):
+        os.makedirs(file_dir)
+
+    # data = json.loads(data)
+    with open(file_path, "w") as f:
+        json.dump(data, f, indent=4)
+
+    ui.print_done(f"Export completed")
 
 
-def write_to_lakehouse(data, path):
+def write_to_lakehouse(path, data):
     print(f"Data written to Lakehouse at path: {path}")

@@ -8,6 +8,8 @@ from fabric_cli import logger, constant
 from fabric_cli.client import fab_api_shortcuts as shortcut_api
 from fabric_cli.client import fab_api_workspace as workspace_api
 from fabric_cli.client import fab_api_item as item_api
+from fabric_cli.utils import fab_json_query as json_query
+from fabric_cli.utils import fab_json_storage as json_storage
 from fabric_cli.utils import fab_itemtype as types
 from fabric_cli.utils import fab_mem_store as mem_store
 from fabric_cli.fs import fab_fs_export as fs_export
@@ -18,51 +20,69 @@ COMMAND = "get"
 
 def exec_command(args, path_type, context):
 
-    # If output then ask confirmation
-    if args.output:
-        if not (args.force or ui.prompt_confirm()):
-            logger.log_warning(constant.WARNING_OPERATION_CANCELLED, COMMAND)
-            return
+    # if context["type"] == constant.CONTEXT_TYPE_WORKSPACE:
+    #     _get_workspace(context["workspace_name"], args)
+    # elif context["type"] == constant.CONTEXT_TYPE_ITEM:
+    #     _get_item(context["item_name"], context["workspace_name"], args)
+    # elif context["type"] == constant.CONTEXT_TYPE_ONELAKE:
+    #     if context["result"] is not None \
+    #         and context["result"]["third_part"] is not None \
+    #         and context["result"]["third_part"].endswith(".Shortcut"):
+    #         _get_shortcut(context["workspace_name"], context["item_name"], context["result"]["third_part"], args)
+    #     else:
+    #         logger.log_warning("Not supported", COMMAND)
 
-    if context["type"] == constant.CONTEXT_TYPE_WORKSPACE:
-        _get_workspace(context["workspace_name"], args)
-    elif context["type"] == constant.CONTEXT_TYPE_ITEM:
-        _get_item(context["item_name"], context["workspace_name"], args)
-    elif context["type"] == constant.CONTEXT_TYPE_ONELAKE:
-        if context["result"] is not None \
-            and context["result"]["third_part"] is not None \
-            and context["result"]["third_part"].endswith(".Shortcut"):
-            _get_shortcut(context["workspace_name"], context["item_name"], context["result"]["third_part"], args)
-        else:
-            logger.log_warning("Not supported", COMMAND)
+    output = args.output
+    if isinstance(output, list):
+        args.output = " ".join(output).strip("\"'")
 
+    context_type_functions = {
+        constant.CONTEXT_TYPE_WORKSPACE: lambda: _get_workspace(
+            context["workspace_name"], args
+        ),
+        constant.CONTEXT_TYPE_ITEM: lambda: _get_item(
+            context["item_name"], context["workspace_name"], args
+        ),
+        constant.CONTEXT_TYPE_ONELAKE: lambda: _get_shortcut(
+            context["workspace_name"],
+            context["item_name"],
+            context["result"]["third_part"],
+            args,
+        ),
+    }
+
+    context_function = context_type_functions.get(context["type"])
+    if context_function:
+        context_function()
+    else:
+        logger.log_warning("Not supported", COMMAND)
 
 
 def _get_workspace(workspace_name, args, debug=True):
-    """Get workspace metadata, including properties and value with jsonPath"""
+
     tenant_id = Context().get_tenant_id()
     workspace_id = mem_store.get_workspace_id(tenant_id, workspace_name)
     args.ws_id = workspace_id
 
-    # Obtain workspace metadata
-    # TODO obtain more metadata
     response = workspace_api.get_workspace(args)
 
     if response.status_code == 200:
         workspace_def = json.loads(response.text)
+        json_path_response = json_query.search(workspace_def, args.query)
 
-    json_path_response = _get_json_response(workspace_def, args.query, args.verbose)
+        export_path = args.output
+        if export_path:
+            # export_path = f"{export_path}/{workspace_name}"
+            # file_path = _create_get_export_file_name(export_path)
+            # ui.print_grey(f"Exporting result to '{file_path}'...")
+            # json_storage.write_to_storage(file_path, json_path_response)
+            _get_output_local(workspace_name, json_path_response, args)
+        else:
+            if json_path_response:
+                if debug:
+                    ui.print_grey(json_path_response)
 
-    # Export in case of -o
-    export_path = args.output
-    if export_path:
-        _get_output_local(workspace_name, json_path_response, args)
-    else:
-        if json_path_response:
-            if debug:
-                ui.print_grey(json_path_response)
-
-    return workspace_def, workspace_id
+        return workspace_def, workspace_id
 
 
 def _get_item(item, workspace_name, args):
@@ -70,9 +90,8 @@ def _get_item(item, workspace_name, args):
         item, workspace_name, args
     )
 
-    json_path_response = _get_json_response(item_def, args.query, args.verbose)
+    json_path_response = json_query.search(item_def, args.query, args.verbose)
 
-    # Export in case of -o
     export_path = args.output
     if export_path:
         _get_output_local(item, json_path_response, args)
@@ -86,11 +105,11 @@ def _get_shortcut(workspace_name, item, shortcut_full_path, args, debug=True):
 
     args.ws_id = mem_store.get_workspace_id(tenant_id, workspace_name)
     args.id = mem_store.get_item_id(tenant_id, args.ws_id, item)
-    args.path, name = os.path.split(shortcut_full_path.rstrip('/'))
-    
+    args.path, name = os.path.split(shortcut_full_path.rstrip("/"))
+
     # Get rid of the .Shortcut extension
     args.name, _ = name.split(".", 1)
-    
+
     # Obtain shortcut metadata
     response = shortcut_api.get_shortcut(args)
     shortcut_def = json.loads(response.text)
@@ -107,9 +126,10 @@ def _get_shortcut(workspace_name, item, shortcut_full_path, args, debug=True):
 
     return shortcut_def
 
+
 # Utils
 def _get_item_with_metadata(item, workspace_name, args, decode=True):
-    """Get item metadata, including properties and value with jsonPath"""
+
     args.force = True
     item_name, item_type = item.split(".", 1)
     tenant_id = Context().get_tenant_id()
@@ -130,7 +150,9 @@ def _get_item_with_metadata(item, workspace_name, args, decode=True):
         # TODO implement Environment, Lakehouse
 
         # Obtain item
-        args.item_uri = types.format_mapping.get(types.FabricItemType(item_type), "items")
+        args.item_uri = types.format_mapping.get(
+            types.FabricItemType(item_type), "items"
+        )
 
         response = item_api.get_item(args, item_uri=True)
         item_def = json.loads(response.text)
@@ -276,3 +298,9 @@ def _is_valid_json(json_string):
         return True
     except ValueError:
         return False
+
+
+def _create_get_export_file_name(path):
+    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+    file_name = f"get_{timestamp}.json"
+    return os.path.join(path, file_name)

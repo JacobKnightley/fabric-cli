@@ -183,16 +183,13 @@ def register_get_parser(subparsers):
     get_parser = subparsers.add_parser("get")
     get_parser.add_argument("path", nargs="+", type=str, help="Directory path")
     get_parser.add_argument(
-        "-q", "--query", metavar="", required=False, help="JSON path to filter"
+        "-q", "--query", metavar="", required=False, help="JSON path to filter. Optional"
     )
     get_parser.add_argument(
-        "-o", "--output", metavar="", required=False, help="Output path for export"
+        "-o", "--output", metavar="", nargs="+", required=False, help="Output path for export. Optional"
     )
     get_parser.add_argument(
-        "-f", "--force", required=False, action="store_true", help="Force"
-    )
-    get_parser.add_argument(
-        "-v", "--verbose", required=False, action="store_true", help="Verbose"
+        "-v", "--verbose", required=False, action="store_true", help="Verbose. Optional"
     )
 
     get_parser.usage = f"{error_parser.get_usage_prog(get_parser)}"
