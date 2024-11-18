@@ -17,36 +17,39 @@ COMMAND = f"{ui.get_os_specific_command('rm')}"
 def exec_command(args, path_type, context):
     force_delete = bool(args.force)
 
-    if context["type"] == constant.CONTEXT_TYPE_WORKSPACE:
-        _rm_workspace(context["workspace_name"], args, force_delete)
-    elif context["type"] == constant.CONTEXT_TYPE_ITEM:
-        _rm_item(
+    context_type_functions = {
+        constant.CONTEXT_TYPE_WORKSPACE: lambda: _rm_workspace(
+            context["workspace_name"], args, force_delete
+        ),
+        constant.CONTEXT_TYPE_ITEM: lambda: _rm_item(
             context["item_name"],
             context["workspace_name"],
             args,
             force_delete,
-        )
-    elif context["type"] == constant.CONTEXT_TYPE_ONELAKE:
-        _rm_onelake(context, args, force_delete)
+        ),
+        constant.CONTEXT_TYPE_ONELAKE: lambda: _rm_onelake(context, args, force_delete),
+    }
+
+    context_function = context_type_functions.get(context["type"])
+    if context_function:
+        context_function()
+    else:
+        logger.log_warning("Not supported", COMMAND)
 
 
 def _rm_workspace(workspace_name, args, force_delete):
-    """Remove the specified workspace, optionally deleting forcefully based on the provided flags."""
+
     tenant_id = Context().get_tenant_id()
-
-    workspace_id = mem_store.get_workspace_id(
-        tenant_id=tenant_id, name=workspace_name
-    )
-    args.ws_id = workspace_id
-    args.name = workspace_name
-
+    workspace_id = mem_store.get_workspace_id(tenant_id=tenant_id, name=workspace_name)
     ws_items = mem_store.get_workspace_items(
         tenant_id=tenant_id, workspace_id=workspace_id
     )
+
+    args.ws_id = workspace_id
+    args.name = workspace_name
+
     if force_delete:
-        logger.log_warning(
-            f"Executing force delete: Use with caution! This will delete {len(ws_items)} underlying items"
-        )
+        ui.print_grey(f"This will delete {len(ws_items)} underlying items")
 
         if workspace_api.delete_workspace(args, force_delete):
             # Remove from mem_store
@@ -62,9 +65,7 @@ def _rm_workspace(workspace_name, args, force_delete):
             ) in ws_items:
                 sorted_items.append({"compound_name": compound_name, "id": item_id})
 
-            sorted_items = sorted(
-                sorted_items, key=lambda item: item["compound_name"]
-            )
+            sorted_items = sorted(sorted_items, key=lambda item: item["compound_name"])
 
             names = [item["compound_name"] for item in sorted_items]
             selected_items = ui.prompt_select_items(
@@ -81,10 +82,10 @@ def _rm_workspace(workspace_name, args, force_delete):
                 ]
                 if ui.prompt_confirm():
                     for item in filtered_items:
-                        item_id = item["id"]
-                        args.id = item_id
                         item_name, item_type = item["compound_name"].split(".", 1)
+                        item_id = item["id"]
 
+                        args.id = item_id
                         args.name = item_name
                         args.item_type = item_type
 
@@ -105,17 +106,12 @@ def _rm_workspace(workspace_name, args, force_delete):
                         f"pew pew! {len(selected_items)} items deleted successfully"
                     )
         else:
-            logger.log_warning(
-                "Your workspace is empty. Use -f to remove it"
-                , COMMAND
-            )
+            logger.log_warning("Empty workspace. Use -f to remove it", COMMAND)
 
 
 def _rm_item(item, workspace_name, args, force_delete):
-    """Remove the specified item from the workspace, optionally deleting forcefully."""
 
     item_name, itemtype = item.split(".", 1)
-    # args.directory = workspace_name
     args.item_type = itemtype
     tenant_id = Context().get_tenant_id()
     workspace_id = mem_store.get_workspace_id(tenant_id, workspace_name)
@@ -141,7 +137,6 @@ def _rm_item(item, workspace_name, args, force_delete):
 
 
 def _rm_onelake(context, args, force_delete):
-    """Remove the specified directory, file, shortcut or table from OneLake."""
 
     workspace_name = context["workspace_name"]
     workspace_id = context["workspace_id"]
@@ -171,6 +166,7 @@ def _rm_onelake(context, args, force_delete):
         onelake_api.delete_dir(args, force_delete)
 
 
+# Utils
 def _is_shortcut(context):
     return (
         context["result"] is not None

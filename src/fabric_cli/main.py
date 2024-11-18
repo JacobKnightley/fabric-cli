@@ -59,30 +59,10 @@ commands = {
 
 
 class CustomHelpFormatter(argparse.HelpFormatter):
-    # def __init__(self, prog):
+
     def __init__(self, prog, examples=None, *args, **kwargs):
         super().__init__(prog, *args, **kwargs)
         self.examples = examples or []
-
-    # def _format_args(self, action, default_metavar):
-    #     # If `nargs` is '*' or '+', show only the metavar without '[...]'
-    #     if action.nargs in ("*", "+"):
-    #         if action.option_strings:
-    #             return ""
-    #         else:
-    #             return f"<{default_metavar}>"
-    #     return super()._format_args(action, default_metavar)
-    
-    # def _format_action_invocation(self, action):
-    #     if not action.metavar and action.nargs in (None, '?'):
-    #         # For no metavar and simple arguments
-    #         return ', '.join(action.option_strings)
-    #     elif action.nargs in ('*', '+'):
-    #         # For nargs='*' or '+', ensure metavar or default formatting
-    #         metavar = self._format_args(action, action.dest.upper())
-    #         return ', '.join(action.option_strings) + ' ' + metavar
-    #     else:
-    #         return super()._format_action_invocation(action)
 
     def _format_args(self, action, default_metavar):
         # For nargs='*' or '+', show only the metavar without '[...]'
@@ -95,13 +75,13 @@ class CustomHelpFormatter(argparse.HelpFormatter):
         return super()._format_args(action, default_metavar)
 
     def _format_action_invocation(self, action):
-        if not action.metavar and action.nargs in (None, '?'):
+        if not action.metavar and action.nargs in (None, "?"):
             # For no metavar and simple arguments
-            return ', '.join(action.option_strings)
-        elif action.nargs in ('*', '+'):
+            return ", ".join(action.option_strings)
+        elif action.nargs in ("*", "+"):
             # For nargs='*' or '+', ensure metavar or default formatting
             metavar = self._format_args(action, action.dest)
-            return ', '.join(action.option_strings) + ' ' + metavar
+            return ", ".join(action.option_strings) + " " + metavar
         else:
             return super()._format_action_invocation(action)
 
@@ -123,6 +103,13 @@ class CustomHelpFormatter(argparse.HelpFormatter):
         help_message = help_message.replace("[-help] ", "")
         help_message = help_message.replace("[-help]", "")
 
+        # Check if there are any flags (options) and omit if none
+        if "Flags:" in help_message:
+            flags_section = help_message.split("Flags:")[1].strip()
+            if not flags_section:  # If no flags follow the "Flags:" line, remove it
+                help_message = help_message.replace("\nFlags:\n", "")
+
+        # Add examples
         if self.examples:
             help_message += "\nExamples:\n"
             for example in self.examples:
@@ -153,7 +140,7 @@ class CustomArgumentParser(argparse.ArgumentParser):
             "job": lambda: jobs_parser.show_help(None),
             "label": lambda: labels_parser.show_help(None),
             "table": lambda: tables_parser.show_help(None),
-            #"api": lambda: api_parser.show_help(None),
+            # "api": lambda: api_parser.show_help(None),
             "auth": lambda: auth_parser.show_help(None),
             "config": lambda: config_parser.show_help(None),
             "fab": lambda: ui.display_help(commands),

@@ -214,7 +214,7 @@ def val_and_norm_item_name(item_name):
 def get_personal_workspace_name():
     """Get the personal workspace name."""
     # Personal workspace name is only available in interactive mode
-    if FabAuth().get_auth_mode() == 'user':
+    if FabAuth().get_auth_mode() == "user":
         # Personal workspace is the only workspace that is not in the format <name>.Workspace but <name>.Personal
         _workspaces = mem_store.get_workspaces(Context().get_tenant_id())
         for _id, _name in _workspaces:

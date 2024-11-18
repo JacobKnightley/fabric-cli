@@ -91,5 +91,7 @@ def handle_custom_exceptions(command_name):
             except CustomError as e:
                 # You can log the command name along with the error here
                 logger.log_error(e, command_name)
+
         return wrapper
+
     return decorator

@@ -30,7 +30,7 @@ def register_mkdir_parser(subparsers):
         "# create an empty notebook",
         "$ mkdir ws1.workspace/nb1.notebook\n",
         "# create a directory (Lakehouse only)",
-        "$ mkdir ws1.workspace/lh1.lakehouse/Files/mydir",
+        "$ mkdir ws1.workspace/lh1.lakehouse/Files/fabdir",
     ]
     mkdir_parser = subparsers.add_parser(
         "mkdir", aliases=["create"], examples=mkdir_examples
@@ -58,7 +58,7 @@ def register_cd_parser(subparsers):
         "# using absolute path",
         "$ cd /ws1.workspace/nb1.notebook\n",
         "# using relative path",
-        "$ cd ../ws2.warehouse",
+        "$ cd ../../ws2.workspace",
     ]
     cd_parser = subparsers.add_parser(
         "cd", help="Change directory", examples=cd_examples
@@ -75,7 +75,7 @@ def register_rm_parser(subparsers):
         "# remove selected items from a workspace (selective)",
         "$ rm ws1.workspace\n",
         "# remove a table",
-        "$ rm lh1.Lakehouse/Tables/fabtbl",
+        "$ rm lh1.lakehouse/Tables/fabtbl",
     ]
     rm_parser = subparsers.add_parser("rm", aliases=["del"], examples=rm_examples)
     rm_parser.add_argument("path", nargs="+", type=str, help="Directory path")
@@ -124,9 +124,9 @@ def register_cp_parser(subparsers):
 def register_exists_parser(subparsers):
     exists_examples = [
         "# check if a workspace exists",
-        "$ exists ws1.workspace\n",
+        "$ exists /ws1.workspace\n",
         "# check if an item exists",
-        "$ exists ws1.workspace/lh1.lakehouse",
+        "$ exists /ws1.workspace/lh1.lakehouse",
     ]
     exists_parser = subparsers.add_parser("exists", examples=exists_examples)
     exists_parser.add_argument("path", nargs="+", type=str, help="Directory path")
@@ -245,14 +245,14 @@ def register_ln_parser(subparsers):
         "--type",
         required=True,
         metavar="",
-        # choices=[
-        #     "adlsGen2",
-        #     "amazonS3",
-        #     "dataverse",
-        #     "googleCloudStorage",
-        #     "oneLake",
-        #     "s3Compatible",
-        # ],
+        choices=[
+            "adlsGen2",
+            "amazonS3",
+            "dataverse",
+            "googleCloudStorage",
+            "oneLake",
+            "s3Compatible",
+        ],
         help="Shortcut type (adlsGen2, amazonS3, dataverse, googleCloudStorage, oneLake, s3Compatible)",
     )
     ln_parser.add_argument(

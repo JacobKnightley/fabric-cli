@@ -7,6 +7,7 @@ from fabric_cli.utils.fab_auth import FabAuth
 from fabric_cli.utils import fab_mem_store as mem_store
 from fabric_cli.utils import fab_itemtype as types
 
+# TODO [J] move to Hierarchy refactor
 uri_mapping = {
     types.FabricItemType.DASHBOARD: "dashboards",
     types.FabricItemType.DATAMART: "datamarts",
@@ -44,11 +45,10 @@ def exec_command(args, path_type, context):
     elif context["type"] == constant.CONTEXT_TYPE_ITEM:
         _open_item(context["item_name"], context["workspace_name"])
     else:
-        logger.log_warning("Only supported for Workspace and Item)", COMMAND)
+        logger.log_warning("Supported for Workspace and Item", COMMAND)
 
 
 def _open_workspace(workspace_name, args):
-    """Open the specified workspace in the browser."""
     workspace_id = _get_workspace_id(workspace_name)
 
     if workspace_id:
@@ -57,7 +57,6 @@ def _open_workspace(workspace_name, args):
 
 
 def _open_item(item, workspace_name):
-    """Open the specified item in the browser."""
     tenant_id = Context().get_tenant_id()
     item_name, item_type = item.split(".", 1)
 

@@ -1,4 +1,3 @@
-from fabric_cli import logger
 from fabric_cli import constant
 from fabric_cli.commands import Command
 from fabric_cli.context import Context
@@ -106,16 +105,12 @@ def ln_command(args):
 
 # Utils
 
-# def remove_dotworkspace_from_path_for_onelake(path):
-#     return path.replace(".Workspace", "")
-
 
 def remove_dotshortcut_from_path_for_onelake(path):
     return path.replace(".Shortcut", "")
 
 
 def extract_paths(context):
-    """Helper function to extract workspace and item paths from context."""
     workspace_id = context["workspace_id"]
     workspace_name = context["workspace_name"]
     item_id = context["item_id"]
@@ -129,7 +124,6 @@ def extract_paths(context):
 
 
 def obtain_id_names_for_onelake(from_context, to_context):
-    """Obtain path IDs and names for both 'from' and 'to' contexts."""
     from_path_id, from_path_name = extract_paths(from_context)
     to_path_id, to_path_name = extract_paths(to_context)
 
@@ -175,7 +169,6 @@ def check_if_item_exists(workspace_name, item):
     tenant_id = Context().get_tenant_id()
     workspace_id = mem_store.get_workspace_id(tenant_id=tenant_id, name=workspace_name)
 
-    # Check first if an item exists with same name
     ws_items = mem_store.get_workspace_items(tenant_id, workspace_id)
     exists = any(compound_name == item for _, compound_name in ws_items)
     return exists

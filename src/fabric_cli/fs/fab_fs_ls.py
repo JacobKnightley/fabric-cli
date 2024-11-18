@@ -1,4 +1,4 @@
-import json, re
+import json
 
 from fabric_cli import logger, constant
 from fabric_cli.fs import fab_fs as fs
@@ -94,14 +94,10 @@ def _ls_item_folders(item_name, workspace_name, args):
 
         for entry in paths:
             entry["name"] = (
-                entry["name"].split("/")[1]
-                if "/" in entry["name"]
-                else entry["name"]
+                entry["name"].split("/")[1] if "/" in entry["name"] else entry["name"]
             )
 
-        columns = (
-            ["permissions", "lastModified", "name"] if show_details else ["name"]
-        )
+        columns = ["permissions", "lastModified", "name"] if show_details else ["name"]
         ui.print_entries_unix_style(paths, columns, header=show_details)
 
 
@@ -150,7 +146,6 @@ def _ls_onelake(result, context, args):
                 ui.print_entries_unix_style(paths, columns, header=show_details)
             else:
                 ui.print_grey("[]")
-
 
 
 # Utils

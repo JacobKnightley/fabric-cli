@@ -31,15 +31,19 @@ def exec_command(args, path_type, context):
     context_function = context_type_functions.get(context["type"])
     if context_function:
         context_function()
+    else:
+        logger.log_warning("Not supported", COMMAND)
 
 
 def _mkdir_workspace(workspace_name, args):
-    """Create a new workspace with the specified name. Default capacity needed in the config."""
 
-    capacity_id = state_config.get_config(constant.FAB_DEFAULT_CAPACITY_ID)
+    default_capacity_id = state_config.get_config(constant.FAB_DEFAULT_CAPACITY_ID)
+    user_provided_capacity_name = args.ws_capacity
 
-    if capacity_id is None and args.ws_capacity is None:
-        raise CustomError(f"'{constant.FAB_DEFAULT_CAPACITY}' is not set. Use 'config set'")
+    if default_capacity_id is None and user_provided_capacity_name is None:
+        raise CustomError(
+            f"'{constant.FAB_DEFAULT_CAPACITY}' is not set. Use 'config set'"
+        )
 
     if fs.check_if_workspace_exists(workspace_name):
         logger.log_warning("A workspace with the same name exists", COMMAND)
@@ -52,15 +56,15 @@ def _mkdir_workspace(workspace_name, args):
         {
             "description": "Created by fab",
             "displayName": ws_name,
-            "capacityId": capacity_id,
+            "capacityId": default_capacity_id,
         }
     )
 
-    if args.ws_capacity:
+    if user_provided_capacity_name:
         exists, payload = _add_capacity_to_payload(args, payload)
         if not exists:
             logger.log_warning(
-                f"{COMMAND} '{args.ws_capacity}' not a valid capacity"
+                f"{COMMAND} '{user_provided_capacity_name}' not a valid capacity"
             )
             return
 
@@ -80,7 +84,7 @@ def _mkdir_workspace(workspace_name, args):
 
 
 def _mkdir_item(item, workspace_name, args):
-    """Create a new item in the specified workspace using item.itemtype."""
+
     if not _is_supported_for_mkdir(item):
         logger.log_warning(constant.WARNING_NOT_SUPPORTED_ITEM, COMMAND)
         return
@@ -94,17 +98,13 @@ def _mkdir_item(item, workspace_name, args):
         return
 
     tenant_id = Context().get_tenant_id()
-    workspace_id = mem_store.get_workspace_id(
-        tenant_id=tenant_id, name=workspace_name
-    )
+    workspace_id = mem_store.get_workspace_id(tenant_id=tenant_id, name=workspace_name)
 
-    args.ws_id = workspace_id
-    item_name, item_type = item.split(".", 1)
+    if workspace_id is not None:
 
-    ui.print_grey(f"Creating a new {item_type}...")
-    args.item_type = item_type.lower()
+        item_name, item_type = item.split(".", 1)
+        ui.print_grey(f"Creating a new {item_type}...")
 
-    if args.ws_id is not None:
         payload = json.dumps(
             {
                 "description": "Created by fab",
@@ -113,6 +113,9 @@ def _mkdir_item(item, workspace_name, args):
             }
         )
         payload = _add_type_specific_payload(item, args, payload)
+
+        args.ws_id = workspace_id
+        args.item_type = item_type.lower()
         args.item_uri = types.format_mapping.get(
             types.FabricItemType(item_type), "items"
         )
@@ -132,9 +135,7 @@ def _mkdir_item(item, workspace_name, args):
             )
 
 
-
 def _mkdir_onelake_directory(context, args):
-    """Create a new directory in Onelake. Only supported in Lakehouse/Files for now."""
 
     item = context["item_name"]
     item_name, item_type = item.split(".", 1)
@@ -169,6 +170,7 @@ def _mkdir_onelake_directory(context, args):
 
 
 # Utils
+# TODO [J] move to Hierarchy refactor
 def _is_supported_for_mkdir(item):
     item_name, item_type = item.split(".", 1)
 
@@ -186,6 +188,7 @@ def _is_supported_for_mkdir(item):
     return types.FabricItemType(item_type) not in unsupported_types
 
 
+# TODO [J] move to Hierarchy refactor
 def _is_supported_with_special_characters(item):
     item_name, item_type = item.split(".", 1)
 

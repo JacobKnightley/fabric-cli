@@ -60,7 +60,7 @@ CONFIG_KEYS = {
     FAB_SPN_CLIENT_ID: [],
     FAB_SPN_CLIENT_SECRET: [],
     FAB_TENANT_ID: [],
-    FAB_DEBUG : ["0", "1"]
+    FAB_DEBUG: ["0", "1"],
     # Add more keys and their respective allowed values as needed
 }
 

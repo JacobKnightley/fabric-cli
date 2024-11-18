@@ -27,14 +27,21 @@ def exec_command(args, path_type, context):
         return
 
     if not context["result"]["third_part"].endswith(".Shortcut"):
-        raise CustomError("Invalid path. The path must end with '.Shortcut'", constant.ERROR_INVALID_PATH)
+        raise CustomError(
+            "Invalid path. The path must end with '.Shortcut'",
+            constant.ERROR_INVALID_PATH,
+        )
 
     context["result"]["third_part"] = context["result"]["third_part"].replace(
         ".Shortcut", ""
     )
 
-    if (args.target is not None and args.input is not None) or ( args.target is None and args.input is None):
-        raise CustomError("Invalid arguments. Exactly one of --target or --input is required")
+    if (args.target is not None and args.input is not None) or (
+        args.target is None and args.input is None
+    ):
+        raise CustomError(
+            "Invalid arguments. Exactly one of --target or --input is required"
+        )
 
     if args.type != "oneLake" and args.target is not None:
         raise CustomError("Invalid arguments. --target is only supported for oneLake")
@@ -48,7 +55,7 @@ def exec_command(args, path_type, context):
         _create_shortcut_from_target(args)
     else:
         try:
-            parse_json(args)
+            _parse_json(args)
             target_json = json.loads(args.target_json)
         except json.JSONDecodeError:
             raise CustomError("Invalid JSON format", constant.ERROR_INVALID_JSON)
@@ -80,7 +87,8 @@ def _create_shortcut_from_json(args, target_json):
     ui.print_done(f"{COMMAND}: shortcut created \n{response.text}")
 
 
-def parse_json(args):
+# Utils
+def _parse_json(args):
     # Helper function to parse the --input argument into a correct json format
     if not args.input:
         return

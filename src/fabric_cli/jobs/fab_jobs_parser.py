@@ -84,7 +84,7 @@ def register_parser(subparsers):
         "# cancel pipeline run",
         f"$ job run-cancel pip1.datapipeline --id <instance_id>\n",
         "# cancel (disable) pipeline schedule",
-        "$ job run-cancel pip1.datapipeline --id <instance_id> --schedule",
+        "$ job run-cancel pip1.datapipeline --id <schedule_id> --schedule",
     ]
     run_cancel_parser = jobs_subparsers.add_parser(
         "run-cancel", help="Cancel an item or scheduled run", examples=cancel_examples

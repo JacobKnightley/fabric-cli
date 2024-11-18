@@ -8,18 +8,25 @@ COMMAND = "cd"
 
 
 def exec_command(args, path_type, context):
-    if context["type"] == constant.CONTEXT_TYPE_TENANT:
-        _change_to_tenant()
-    elif context["type"] == constant.CONTEXT_TYPE_WORKSPACE:
-        _change_to_workspace(context["workspace_name"])
-    elif context["type"] == constant.CONTEXT_TYPE_ITEM:
-        _change_to_item(context["item_name"], context["workspace_name"])
-    elif context["type"] == constant.CONTEXT_TYPE_ONELAKE:
+
+    context_type_functions = {
+        constant.CONTEXT_TYPE_TENANT: lambda: _change_to_tenant(),
+        constant.CONTEXT_TYPE_WORKSPACE: lambda: _change_to_workspace(
+            context["workspace_name"]
+        ),
+        constant.CONTEXT_TYPE_ITEM: lambda: _change_to_item(
+            context["item_name"], context["workspace_name"]
+        ),
+    }
+
+    context_function = context_type_functions.get(context["type"])
+    if context_function:
+        context_function()
+    else:
         logger.log_warning("Not supported", COMMAND)
 
 
 def _change_to_tenant():
-    """Change to tenant or root."""
     Context().clear_workspace()
     Context().clear_item()
 
@@ -27,7 +34,6 @@ def _change_to_tenant():
 
 
 def _change_to_workspace(workspace_name):
-    """Change to workspace."""
     workspace_id = mem_store.get_workspace_id(
         tenant_id=Context().get_tenant_id(), name=workspace_name
     )
@@ -39,9 +45,7 @@ def _change_to_workspace(workspace_name):
 
 
 def _change_to_item(item, workspace_name):
-    """Change to item."""
     tenant_id = Context().get_tenant_id()
-
     workspace_id = mem_store.get_workspace_id(tenant_id=tenant_id, name=workspace_name)
 
     item_id = mem_store.get_item_id(
