@@ -1,5 +1,7 @@
 # environment variables and settings
 
+NOTE: THIS IS WORK IN PROGRESS. DON'T USE IT.
+
 ### Environment variables
 
 `FAB_TOKEN`, `FAB_TOKEN_ONELAKE`, `FAB_TENANT_ID` (in order of precedence): authentication tokens and tenant ID for Fabric API requests. Setting this avoids being prompted to authenticate and takes precedence over previously stored credentials.

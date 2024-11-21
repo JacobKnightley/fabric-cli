@@ -1,5 +1,7 @@
 # usage examples
 
+NOTE: THIS IS WORK IN PROGRESS. DON'T USE IT.
+
 In this section you can find out examples on the different Core and Resource commands. 
 
 ## Example on Jobs

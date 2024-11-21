@@ -17,7 +17,7 @@ def register_ls_parser(subparsers):
         "path", nargs="*", type=str, default=None, help="Directory path"
     )
     ls_parser.add_argument(
-        "-l", "--long", required=False, action="store_true", help="Show detailed output"
+        "-l", "--long", required=False, action="store_true", help="Show detailed output. Optional"
     )
 
     ls_parser.usage = f"{error_parser.get_usage_prog(ls_parser)}"
@@ -40,12 +40,12 @@ def register_mkdir_parser(subparsers):
         "--ws_capacity",
         metavar="",
         required=False,
-        help="Capacity name. Conditional, Workspace only",
+        help="Capacity name. Optional, Workspace only",
     )
     mkdir_parser.add_argument(
         "--lh_schema",
         action="store_true",
-        help="Enable schema. Conditional, Lakehouse only",
+        help="Enable schema. Optional, Lakehouse only",
     )
 
     mkdir_parser.usage = f"{error_parser.get_usage_prog(mkdir_parser)}"
@@ -80,7 +80,7 @@ def register_rm_parser(subparsers):
     rm_parser = subparsers.add_parser("rm", aliases=["del"], examples=rm_examples)
     rm_parser.add_argument("path", nargs="+", type=str, help="Directory path")
     rm_parser.add_argument(
-        "-f", "--force", required=False, action="store_true", help="Force"
+        "-f", "--force", required=False, action="store_true", help="Force. Optional"
     )
 
     rm_parser.usage = f"{error_parser.get_usage_prog(rm_parser)}"
@@ -93,7 +93,7 @@ def register_mv_parser(subparsers):
     mv_parser.add_argument("from_path", nargs="+", type=str, help="Source path")
     mv_parser.add_argument("to_path", nargs="+", type=str, help="Target path")
     mv_parser.add_argument(
-        "-f", "--force", required=False, action="store_true", help="Force"
+        "-f", "--force", required=False, action="store_true", help="Force. Optional"
     )
 
     mv_parser.usage = f"{error_parser.get_usage_prog(mv_parser)}"
@@ -113,7 +113,7 @@ def register_cp_parser(subparsers):
     cp_parser.add_argument("from_path", nargs="+", type=str, help="Source path")
     cp_parser.add_argument("to_path", nargs="+", type=str, help="Target path")
     cp_parser.add_argument(
-        "-f", "--force", required=False, action="store_true", help="Force"
+        "-f", "--force", required=False, action="store_true", help="Force. Optional"
     )
 
     cp_parser.usage = f"{error_parser.get_usage_prog(cp_parser)}"
@@ -177,7 +177,7 @@ def register_export_parser(subparsers):
         help="Output path for export",
     )
     export_parser.add_argument(
-        "-f", "--force", required=False, action="store_true", help="Force"
+        "-f", "--force", required=False, action="store_true", help="Force. Optional"
     )
 
     export_parser.usage = f"{error_parser.get_usage_prog(export_parser)}"
@@ -200,7 +200,7 @@ def register_get_parser(subparsers):
         metavar="",
         nargs="+",
         required=False,
-        help="JSON path to filter. Optional",
+        help="JMESPath query to filter. Optional",
     )
     get_parser.add_argument(
         "-o",
@@ -226,7 +226,7 @@ def register_import_parser(subparsers):
         "-i", "--input", nargs="+", required=True, help="Input JSON path for import"
     )
     import_parser.add_argument(
-        "-f", "--force", required=False, action="store_true", help="Force"
+        "-f", "--force", required=False, action="store_true", help="Force. Optional"
     )
 
     import_parser.usage = f"{error_parser.get_usage_prog(import_parser)}"
@@ -237,12 +237,12 @@ def register_import_parser(subparsers):
 def register_set_parser(subparsers):
     set_parser = subparsers.add_parser("set")
     set_parser.add_argument("path", nargs="+", type=str, help="Directory path")
-    set_parser.add_argument("-q", "--query", nargs="+", metavar="", help="JSON path to filter")
+    set_parser.add_argument("-q", "--query", nargs="+", metavar="", required=True, help="JSON path to filter")
     set_parser.add_argument(
         "-i", "--input", nargs="+", required=True, help="Input path for replace"
     )
     set_parser.add_argument(
-        "-f", "--force", required=False, action="store_true", help="Force"
+        "-f", "--force", required=False, action="store_true", help="Force. Optional"
     )
 
     set_parser.usage = f"{error_parser.get_usage_prog(set_parser)}"
@@ -279,11 +279,11 @@ def register_ln_parser(subparsers):
         required=False,
         metavar="",
         type=str,
-        help="OneLake target. Ignore if not OneLake shortcut",
+        help="OneLake target. Optinal for internal (OneLake) shortcut",
     )
-    ln_parser.add_argument("-i", "--input", nargs="+", required=False, help="JSON path")
+    ln_parser.add_argument("-i", "--input", nargs="+", required=False, help="JSON path. Optional")
     ln_parser.add_argument(
-        "-f", "--force", required=False, action="store_true", help="Force"
+        "-f", "--force", required=False, action="store_true", help="Force. Optional"
     )
 
     ln_parser.usage = f"{error_parser.get_usage_prog(ln_parser)}"

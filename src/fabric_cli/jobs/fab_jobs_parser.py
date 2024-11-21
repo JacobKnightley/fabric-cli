@@ -73,7 +73,7 @@ def register_parser(subparsers):
         help="Path to the item",
     )
     run_list_parser.add_argument(
-        "--schedule", help="Schedule runs", action="store_true"
+        "--schedule", help="Schedule runs. Optional", action="store_true"
     )
 
     run_list_parser.usage = f"{error_parser.get_usage_prog(run_list_parser)}"
@@ -98,7 +98,7 @@ def register_parser(subparsers):
         help="Job Schedule or Execution ID",
     )
     run_cancel_parser.add_argument(
-        "--schedule", action="store_true", help="Schedule runs"
+        "--schedule", action="store_true", help="Schedule runs. Optional"
     )
 
     run_cancel_parser.usage = f"{error_parser.get_usage_prog(run_cancel_parser)}"
@@ -122,7 +122,7 @@ def register_parser(subparsers):
         required=True,
         help="JSON payload, inline or path",
     )
-    run_sch_parser.add_argument("--enable", action="store_true", help="Enable schedule")
+    run_sch_parser.add_argument("--enable", action="store_true", help="Enable schedule. Optional")
 
     run_sch_parser.usage = f"{error_parser.get_usage_prog(run_sch_parser)}"
     run_sch_parser.set_defaults(func=jobs.run_sch_command)
@@ -155,10 +155,10 @@ def register_parser(subparsers):
         help="JSON payload, inline or path. Optional",
     )
     run_update_parser.add_argument(
-        "--enable", action="store_true", help="Enable schedule"
+        "--enable", action="store_true", help="Enable schedule. Optional"
     )
     run_update_parser.add_argument(
-        "--disable", action="store_false", help="Disable schedule"
+        "--disable", action="store_false", help="Disable schedule. Optional"
     )
     run_update_parser.set_defaults(func=jobs.run_update_command)
 
@@ -178,7 +178,7 @@ def register_parser(subparsers):
         help="Job Schedule or Execution ID",
     )
     run_status_parser.add_argument(
-        "--schedule", action="store_true", help="Schedule runs"
+        "--schedule", action="store_true", help="Schedule runs. Optional"
     )
     run_status_parser.usage = f"{error_parser.get_usage_prog(run_status_parser)}"
     run_status_parser.set_defaults(func=jobs.run_status_command)

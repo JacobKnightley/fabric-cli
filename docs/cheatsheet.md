@@ -13,7 +13,7 @@ Work seamlessly with Microsoft Fabric from the command line.
 - [fab import](#fab-fs)
 - [fab ls (alias: dir)](#fab-fs)
 - [fab ln (alias: mklink)](#fab-fs)
-- [fab mkdir](#fab-fs)
+- [fab mkdir (alias: create)](#fab-fs)
 - [fab mv (alias: move)](#fab-fs)
 - [fab open](#fab-fs)
 - [fab pwd](#fab-fs)
@@ -40,35 +40,38 @@ Work seamlessly with Microsoft Fabric from the command line.
 Workspace, item and file system operations.
 
 ```bash
-$ fab -c "[command] [args]"
+$ fab -c "[command] <args> [flags]"
 ```
 
 | Subcommand | Description | Example |
 |---------|-------------|---------|
 | `cd` | Change to the specified directory | `cd <path>` |
 | `cp` (copy) | Copy an item or file | `cp <from_path> <to_path> [-f]` |
-| `export` | Export an item | `export <ws_name>.workspace [-o] <local_path> [-f] ` |
+| `export` | Export an item | `export <path> [-o <output_path>*] [-f] ` |
 | `exists` | Check if a workspace, item, or file exists | `exists <path>` |
-| `import` | Import an item (create/modify) | `import <ws_name>.workspace/<item>.notebook [-i] <local_path> [-f]` |
-| `ln` (mklink) | Create a shortcut | `ln <path> [--type <type>] [--target <target>] [--json <json>] [-f]` |
+| `import` | Import an item (create/modify) | `import <path> [-i <input_path>*] [-f]` |
+| `ln` (mklink) | Create a shortcut | `ln <path> [--type <type>] [--target <target>] [-i <input>] [-f]` |
 | `ls` (dir) | List workspaces, items, and files | `ls <path> [-l]` |
-| `mkdir` | Create a new workspace, item, or directory | `mkdir <ws_name>.workspace` |
+| `mkdir` | Create a new workspace, item, or directory | `mkdir <ws_name>.workspace [--ws_capacity]`|
 | `mv` (move) | Move or rename an item or file | `mv <from_path> <to_path> [-f]` |
-| `open` | Open a workspace or item in browser | `open <ws_name>.workspace` |
+| `open` | Open a workspace or item in browser | `open <path>` |
 | `pwd` | Print the current working directory | `pwd` |
-| `rm` (del) | Delete a workspace, item, or file | `rm <ws_name>.workspace [-f]` |
-| `set` | Set a workspace or item property | `set <ws_name>.workspace [-p] <json_path> [-i] <local_path or value> [-f]` |
-| `get` | Get a workspace or item property | `get <ws_name>.workspace [-p] <json_path> [-o] <local_path> [-f][-v]` |
+| `rm` (del) | Delete a workspace, item, or file | `rm <path> [-f]` |
+| `set` | Set a workspace or item property | `set <path> [-q <jmespath_query>*] [-i <input_to_replace>*] [-f]` |
+| `get` | Get a workspace or item property | `get <path> [-q <jmespath_query>] [-o <output_path>] [-v]` |
 
 Flags:
 
-- `-f` : Force, no confirmation. Use with caution.
-- `-i` : Input, specify input file path.
-- `-l` : List details.
-- `-o` : Output, specify output file path.
-- `-p` : JSON path.
-- `-r` : Recursive, operate on all files and directories.
-- `-v` : Verbose output, all JSON properties.
+- `-f, --force` : [Optional] Force, no confirmation. Use with caution.
+- `-i, --input` : [Optional] Input, specify input file path. *Required for `import` and `set`.
+- `-l, --long` : [Optional] List details.
+- `-o, --ouput` : [Optional] Output, specify output file path. *Required for `export`.
+- `-q, --query` : [Optional] JMESPath query to filter. *Required for `set`.
+- `-v, --verbose` : Verbose output, all JSON properties.
+- `--lh_schema` : [Optional] Enable schema. Applies to Lakehouse only.
+- `--type`: Shortcut type (adlsGen2, amazonS3, dataverse, googleCloudStorage, oneLake, s3Compatible).
+- `--target`: [Optional] Required for external shortcuts.
+- `--ws_capacity` : [Optional] Capacity name. Applies to Workspace only.
 
 ∟ [All commands](#fab)
 
@@ -76,53 +79,25 @@ Flags:
  Manage permissions.
 
 ```bash
-$ fab -c "acl [subcommand] [args]"
+$ fab -c "acl [subcommand] <path> [args]"
 ```
 
 | Subcommand | Description | Example |
 |---------|-------------|---------|
 | `ls` (dir) | List ACLs for a workspace, item, or OneLake. | `acl ls <path> [-l]` |
-| `rm` (del) | Remove an ACL from a workspace | `acl rm <path> [--identity <identity>] [-f]` |
-| `set` | Set access controls on a workspace | `acl set <path> [--identity <identity>] [--role <role>] [-f]` |
+| `rm` (del) | Remove an ACL from a workspace | `acl rm <path> [-I <identity>] [-f]` |
+| `set` | Set access controls on a workspace | `acl set <path> [-I <identity>] [-R <role>] [-f]` |
 | `get` | Get ACL details for workspace, item or file | `acl get <path> [-q <query>] [-o <output_path>]` |
 
 Flags:
 
-- `-f , --force` : [Optional] Force, no confirmation. Use with caution.
-- `--identity` : Entra identity.
-- `-l` : [Optional] Show detailed output.
-- `--role` : ACL role (admin, member, contributor, viewer).
-- `-o , --output` : [Optional] Output path for export.
-- `-q , --query` : [Optional] JMESPath query to filter.
+- `-f, --force` : [Optional] Force, no confirmation. Use with caution.
+- `-I, --identity` : Entra identity.
+- `-l, --long` : [Optional] Show detailed output.
+- `-R, --role` : ACL role (admin, member, contributor, viewer).
+- `-o, --output` : [Optional] Output path for export.
+- `-q, --query` : [Optional] JMESPath query to filter.
 
-
-∟ [All commands](#fab)
-
-
-### fab job
-Manage tasks and jobs.
-
-```bash
-$ fab -c "job [subcommand] [args]"
-```
-
-| Subcommand | Description | Example |
-|---------|-------------|---------|
-| `start` | Start an item (async) | `job start <path> [-t] <type> [--json <json>] [-w]` |
-| `run` | Run an item (sync) | `job run <path> [-t] <type> [--json <json>]` |
-| `run-cancel` | Cancel an item or scheduled run | `job run-cancel <path> [-t] <type> [--id <id>] [--schedule]` |
-| `run-list` | Retrieve the status of an item or sheduled job run | `job run-list <path> [-t] <type> [--schedule]` |
-| `run-update` | Update a scheduled job | `job run-update <path> [-t] <type> [--id <id>] [--json <json>] [--enabled or --disabled]` |
-| `run-sch` | Schedule a job for an item | `job run-update <path> [-t] <type>  [--json <json>] [--enabled]` |
-| `run-status` | Get details of an item or sheduled job run |  `job run-status <path> [-t] <type> [--id <id>] [--schedule]` |
-
-Flags:
-
-- `-t` : Job type (Auto, DefaultJob, RunNotebook, Pipeline, TableMaintenance, sparkjob). Default is Auto.
-- `--enabled` | `--disabled`: Enable or disable a scheduled job.
-- `--id` : Job instance or schedule ID.
-- `--json` : JSON payload for a job.
-- `--schedule` : Schedule a job.
 
 ∟ [All commands](#fab)
 
@@ -130,18 +105,66 @@ Flags:
 Manage sensitivity labels.
 
 ```bash
-$ fab -c "label [subcommand] [args]"
+$ fab -c "label [subcommand] <path> [flags]"
 ```
 
 | Subcommand | Description | Example |
 |---------|-------------|---------|
-| `set` |  Set a sensitivity label | `label set <path> [--name <label_name>] [-f]` |
-| `rm` (del) | Remove a sensitivity label | `label rm <path>` |
+| `set` |  Set a sensitivity label | `label set <path> [-n <label_name>] [-f]` |
+| `rm` (del) | Remove a sensitivity label | `label rm <path> [-f]` |
 
 Flags:
 
 - `-f, --force` : [Optional] Force, no confirmation. Use with caution.
-- `--name` : Sensitivity label name.
+- `-n, --name` : Sensitivity label name.
+
+**Note**: To use labels seamlessly, the CLI requires a local JSON file mapping label IDs to names. Set its path with: `config set fab_definition_labels <json_path>`
+
+```json
+{
+    "labels": [
+        {
+            "name": "Non-Business",
+            "id": "9a03958b-0a8f-0000-0000-a005f622ae0b"
+        },
+        {
+            "name": "Confidential",
+            "id": "04ca0624-03b4-0000-8600-9ba7dca60862"
+        },
+        {
+            "name": "Highly Confidential/Everyone",
+            "id": "04ca0600-03b4-46c5-86fd-9ba7dca60862"
+        }
+    ]
+}
+
+```
+
+∟ [All commands](#fab)
+
+### fab job
+Manage tasks and jobs.
+
+```bash
+$ fab -c "job [subcommand] <path> [flags]"
+```
+
+| Subcommand | Description | Example |
+|---------|-------------|---------|
+| `start` | Start an item (async) | `job start <path> [-i <json_path>]` |
+| `run` | Run an item (sync) | `job run <path> [-i <json_path>]` |
+| `run-cancel` | Cancel an item or scheduled run | `job run-cancel <path> [--id <id>] [--schedule]` |
+| `run-list` | Retrieve the status of an item or sheduled job run | `job run-list <path> [--schedule]` |
+| `run-update` | Update a scheduled job | `job run-update <path> [--id <id>] [-i <json_path>] [--enable] [--disable]` |
+| `run-sch` | Schedule a job for an item | `job run-sch <path> [-i <json_path>*] [--enable]` |
+| `run-status` | Get details of an item or sheduled job run |  `job run-status <path> [--id <id>] [--schedule]` |
+
+Flags:
+
+- `--enable` | `--disable`: Enable or disable a schedule. Optional
+- `--id` : Job Schedule or Execution ID.
+- `-i, --input` : [Optional] JSON payload, inline or path. *Required for `run-sch`.
+- `--schedule` : [Optional] Schedule runs.
 
 ∟ [All commands](#fab)
 
@@ -149,12 +172,12 @@ Flags:
 Manage tables.
 
 ```bash
-$ fab -c "table [subcommand] [args]"
+$ fab -c "table [subcommand] <path> [flags]"
 ```
 
 | Subcommand | Description | Example |
 |---------|-------------|---------|
-| `load` | Load data into a table in the lakehouse | `table load <path> [--file <file>] [--extension <ext>] [--mode <mode>] [--format <format>] [--json <json>]` |
+| `load` | Load data into a table in the lakehouse | `table load <path> [--file <file>] [--extension <ext>] [--mode <mode>] [--format <format>] [-i <json_path>]` |
 | `optimize` | Optimize a Delta table | `table optimize <path> [--vorder] [--zorder <columns>]` |
 | `schema` | Display the schema of a Delta table | `table schema <path>` |
 | `vacuum` | Vacuum a Delta table by removing old files | `table vacuum <path> [--retain_n_hours <hours>]` |
@@ -164,7 +187,7 @@ Flags:
 - `--extension` : [Optional] File extension to filter files.
 - `--file` : Path to the file or directory to load.
 - `--format` : File format (csv, parquet).
-- `--json` : [Optional] JSON path for additional format properties.
+- `-i, --input` : [Optional] JSON path for additional format properties.
 - `--mode` : Mode to load the data (append, overwrite).
 - `--retain_n_hours` : [Optional] Retention period in hours. Optional, default: 168 (7 days).
 - `--vorder` :  [Optional] Enable V-Order.
@@ -177,24 +200,23 @@ Make an authenticated API request.
 
 
 ```bash
-$ fab -c "api [subcommand] [args]"
+$ fab -c "api <endpoint> [flags]"
 ```
-
-| Subcommand | Description | Example |
-|---------|-------------|---------|
-| `get` | Perform GET request | `api get [--uri <uri>] [--param key=value] [--param key2=value2] [--header key=value] [--header key2=value2] [--show_headers]` |
-| `post` | Perform POST request | `api post [--uri <uri>] [--param key=value] [--param key2=value2] [--header key=value] [--header key2=value2] [--json <json>]  [--show_headers]` |
-| `put` | Perform PUT request | `api put [--uri <uri>] [--param key=value] [--param key2=value2] [--header key=value] [--header key2=value2] [--json <json>] [--show_headers]` |
-| `patch` | Perform PATCH request | `api patch [--uri <uri>] [--param key=value] [--param key2=value2] [--header key=value] [--header key2=value2] [--json <json>] [--show_headers]` |
-| `delete` | Perform DELETE request | `api delete [--uri <uri>] [--param key=value] [--param key2=value2] [--header key=value] [--header key2=value2] [--show_headers]` |
 
 Flags:
 
-- `--show_headers`: Include headers in the response.
-- `--json`: Request payload (inline JSON or file path).
-- `--uri`: API endpoint URI.
-- `--param`: Additional URI Query Parameter.
-- `--header`: Additional Request Header.
+- `--audience`: [Optional] Audience for token (fabric, storage). Default: fabric.
+- `-H, --header`: [Optional] Additional Request Header.
+- `-i, --input`: [Optional] Request body (if applicable).
+- `--param`: [Optional] Query Parameters.
+- `--show_headers`: [Optional] Include headers in the response.
+- `-X, --method`: [Optional] HTTP method (get, post, delete, put, patch). Default: get.
+
+Examples:
+
+```
+$ api -X get workspaces --show_headers
+```
 
 ∟ [All commands](#fab)
 
@@ -202,14 +224,14 @@ Flags:
 Authenticate fab with Microsoft Fabric.
 
 ```bash
-$ fab -c "auth [subcommand] [args]"
+$ fab -c "auth [subcommand] [flags]"
 ```
 
 | Subcommand | Description | Example |
 |---------|-------------|---------|
 | `login` | Log in to a Fabric account | `auth login` |
 | `logout` | Log out of a Fabric account | `auth logout` |
-| `status` | Display active account and authentication state. | `auth status` |
+| `status` | Display active account and authentication state | `auth status` |
 
 The default authentication mode is a web-based browser flow (interactive). After completion, an authentication token will be stored in a plain text file in the package's installation directory. This token can be used for future requests, so it's crucial to set proper permissions on the file to prevent unauthorized access.
 
