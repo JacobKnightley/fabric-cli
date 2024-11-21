@@ -55,13 +55,17 @@ def get_item_withdefinition(args):
             return item
 
 
-def get_item(args, item_uri=False):
+def get_item(args, item_uri=False, ext_uri=False):
     """https://learn.microsoft.com/en-us/rest/api/fabric/core/items/get-item?tabs=HTTP"""
 
     if item_uri:
         args.uri = f"workspaces/{args.ws_id}/{args.item_uri}/{args.id}"
     else:
         args.uri = f"workspaces/{args.ws_id}/items/{args.id}"
+
+    if ext_uri:
+        args.uri = args.uri + args.ext_uri
+
     args.method = "get"
 
     response = fabric_api.do_request(args)

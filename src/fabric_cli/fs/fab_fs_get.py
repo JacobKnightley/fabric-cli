@@ -15,6 +15,7 @@ from fabric_cli.utils import fab_json_query as json_query
 from fabric_cli.utils import fab_json_storage as json_storage
 from fabric_cli.utils import fab_mem_store as mem_store
 from fabric_cli.utils import fab_items_util as item_utils
+from fabric_cli.utils import fab_itemtype as types
 from fabric_cli.utils import fab_util as utils
 
 
@@ -103,6 +104,14 @@ def _get_item(item, workspace_name, args):
         if schedules.status_code == 200:
             schedules_def = json.loads(schedules.text)
             item_def["schedules"] = schedules_def["value"]
+
+    # Environment
+    if types.FabricItemType.ENVIRONMENT == types.FabricItemType(item_type):
+        item_def = _get_environment_metadata(item_def, args)
+
+    # Mirrored Database
+    if types.FabricItemType.MIRRORED_DATABASE == types.FabricItemType(item_type):
+        item_def = _get_mirroreddb_metadata(item_def, args)
 
     _query_and_export(item_def, args, item)
 
@@ -212,3 +221,76 @@ def _get_job_type(item_type):
             item_type = ItemType.DATA_PIPELINE
 
     return _get_job_type_mapping(item_type)
+
+
+def _get_environment_metadata(item_def, args):
+    # Fetch libraries for published
+    args.ext_uri = "/libraries"
+    try:
+        env_libraries = item_api.get_item(args, item_uri=True, ext_uri=True)
+        if env_libraries.status_code == 200:
+            env_libraries_def = json.loads(env_libraries.text)
+            item_def.setdefault("published", {})["libraries"] = env_libraries_def
+    except Exception as e:
+        item_def.setdefault("published", {})["libraries"] = []
+
+    # Fetch libraries for staging
+    args.ext_uri = "/staging/libraries"
+    try:
+        env_libraries_staging = item_api.get_item(args, item_uri=True, ext_uri=True)
+        if env_libraries_staging.status_code == 200:
+            env_libraries_staging_def = json.loads(env_libraries_staging.text)
+            item_def.setdefault("staging", {})["libraries"] = env_libraries_staging_def
+    except Exception as e:
+        item_def.setdefault("staging", {})["libraries"] = []
+
+    # Fetch sparkComputeSettings for published
+    args.ext_uri = "/sparkcompute"
+    try:
+        env_spark_compute = item_api.get_item(args, item_uri=True, ext_uri=True)
+        if env_spark_compute.status_code == 200:
+            env_spark_compute_def = json.loads(env_spark_compute.text)
+            item_def.setdefault("published", {})[
+                "sparkComputeSettings"
+            ] = env_spark_compute_def
+    except Exception as e:
+        item_def.setdefault("published", {})["sparkComputeSettings"] = []
+
+    # Fetch sparkComputeSettings for staging
+    args.ext_uri = "/staging/sparkcompute"
+    try:
+        env_spark_compute_staging = item_api.get_item(args, item_uri=True, ext_uri=True)
+        if env_spark_compute_staging.status_code == 200:
+            env_spark_compute_staging_def = json.loads(env_spark_compute_staging.text)
+            item_def.setdefault("staging", {})[
+                "sparkComputeSettings"
+            ] = env_spark_compute_staging_def
+    except Exception as e:
+        item_def.setdefault("staging", {})["sparkComputeSettings"] = []
+
+    return item_def
+
+
+def _get_mirroreddb_metadata(item_def, args):
+
+    # Fetch status
+    args.ext_uri = "/getMirroringStatus"
+    try:
+        status = item_api.get_item(args, item_uri=True, ext_uri=True)
+        if status.status_code == 200:
+            status_def = json.loads(status.text)
+            item_def["status"] = status_def
+    except Exception as e:
+        item_def["status"] = []
+
+    # Fetch tablesStatus
+    args.ext_uri = "/getTablesMirroringStatus"
+    try:
+        tables_status = item_api.get_item(args, item_uri=True, ext_uri=True)
+        if tables_status.status_code == 200:
+            tables_status_def = json.loads(tables_status.text)
+            item_def["tablesStatus"] = tables_status_def
+    except Exception as e:
+        item_def["tablesStatus"] = []
+
+    return item_def

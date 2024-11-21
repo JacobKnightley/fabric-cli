@@ -196,7 +196,7 @@ class InteractiveCLI:
         command_parts = command.strip().split()  # Split the command into parts
 
         # Handle special commands first
-        if command in ["quit", "q", "exit"]:
+        if command in ["quit", "q"]:
             ui.print("Exiting interactive mode. Goodbye!")
             return True
         elif command in ["help", "h", "fab"]:

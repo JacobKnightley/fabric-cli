@@ -26,9 +26,6 @@ def get_item_with_metadata(item, workspace_name, args, decode=True):
             item, workspace_name, args, do_export=False, decode=decode
         )
     else:
-        # Reduce API complexity for some items, custom template
-        # TODO implement Environment, Lakehouse
-
         # Obtain item
         args.item_uri = types.format_mapping.get(
             types.FabricItemType(item_type), "items"
