@@ -3,11 +3,16 @@ import json
 from fabric_cli import logger, constant
 from fabric_cli.commands import Command
 from fabric_cli.api import fab_api_request as api_request
-
 from fabric_cli.utils.fab_error_parser import handle_custom_exceptions
+from fabric_cli.utils import fab_util as utils
+
 
 @handle_custom_exceptions(Command.API.value)
 def request_command(args):
+    args.headers = utils.process_nargs(args.headers)
+    args.params = utils.process_nargs(args.params)
+    args.endpoint = utils.process_nargs(args.endpoint)
+
     _parse_config_args(args)
     _build_query_parameters(args)
     _build_headers(args)
@@ -18,10 +23,13 @@ def request_command(args):
 def _build_query_parameters(args):
     # Helper function to build the query parameters
     query_parameters = {}
-    if args.param:
-        for param in args.param:
-            key, value = param.split("=")
-            query_parameters[key] = value
+    if args.params:
+        param_pairs = args.params.split(",")
+        for param in param_pairs:
+            key, value = param.split(
+                "=", 1
+            )  # Use 1 to avoid splitting on "=" in values
+            query_parameters[key] = value.strip()
 
     args.request_params = query_parameters
 
@@ -29,12 +37,13 @@ def _build_query_parameters(args):
 def _build_headers(args):
     # Helper function to build the headers
     headers = {}
-    if args.header:
-        for header in args.header:
-            key, value = header.split("=")
-            headers[key] = value
+    if args.headers:
+        header_pairs = args.headers.split(",")
+        for header in header_pairs:
+            key, value = header.split("=", 1) 
+            headers[key.strip()] = value.strip()  # Trim extra spaces
 
-    args.request_headers = headers
+    args.headers = headers  # Assign the resulting dictionary back to args
 
 
 def _parse_config_args(args):

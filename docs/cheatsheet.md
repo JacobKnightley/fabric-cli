@@ -52,7 +52,7 @@ $ fab -c "[command] <args> [flags]"
 | `import` | Import an item (create/modify) | `import <path> [-i <input_path>*] [-f]` |
 | `ln` (mklink) | Create a shortcut | `ln <path> [--type <type>] [--target <target>] [-i <input>] [-f]` |
 | `ls` (dir) | List workspaces, items, and files | `ls <path> [-l]` |
-| `mkdir` | Create a new workspace, item, or directory | `mkdir <ws_name>.workspace [--ws_capacity]`|
+| `mkdir` (create) | Create a new workspace, item, or directory | `mkdir <ws_name>.workspace [--ws_capacity]`|
 | `mv` (move) | Move or rename an item or file | `mv <from_path> <to_path> [-f]` |
 | `open` | Open a workspace or item in browser | `open <path>` |
 | `pwd` | Print the current working directory | `pwd` |
@@ -205,12 +205,12 @@ $ fab -c "api <endpoint> [flags]"
 
 Flags:
 
-- `--audience`: [Optional] Audience for token (fabric, storage). Default: fabric.
-- `-H, --header`: [Optional] Additional Request Header.
+- `-A, --audience`: [Optional] Audience for token (fabric, storage). Default: fabric.
+- `-H, --headers`: [Optional] Additional request headers in key=value format, separated by commas.
 - `-i, --input`: [Optional] Request body (if applicable).
-- `--param`: [Optional] Query Parameters.
-- `--show_headers`: [Optional] Include headers in the response.
+- `-P, --params`: [Optional] Query parameters in key=value format, separated by commas.
 - `-X, --method`: [Optional] HTTP method (get, post, delete, put, patch). Default: get.
+- `--show_headers`: [Optional] Include headers in the response.
 
 Examples:
 

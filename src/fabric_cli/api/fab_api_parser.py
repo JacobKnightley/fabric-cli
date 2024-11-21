@@ -14,7 +14,9 @@ def register_parser(subparsers):
     api_parser = subparsers.add_parser(
         "api", help=constant.COMMAND_API_DESCRIPTION, examples=api_examples
     )
-    api_parser.add_argument("endpoint", metavar="<endpoint>", help="API endpoint URI")
+    api_parser.add_argument(
+        "endpoint", nargs="+", metavar="<endpoint>", help="API endpoint URI"
+    )
     api_parser.add_argument(
         "-X",
         "--method",
@@ -28,6 +30,7 @@ def register_parser(subparsers):
         "-i", "--input", nargs="+", default=None, help="Request body (if applicable)"
     )
     api_parser.add_argument(
+        "-A",
         "--audience",
         required=False,
         default=None,
@@ -36,14 +39,15 @@ def register_parser(subparsers):
         help="Audience for token (fabric, storage). Optional, default: fabric",
     )
     api_parser.add_argument(
-        "--param", metavar="", action="append", help="Query parameters. Optional"
+        "-P", "--params", metavar="", nargs="+", help="Query parameters in key=value format, separated by commas. Optional"
     )
     api_parser.add_argument(
         "-H",
-        "--header",
+        "--headers",
         metavar="",
-        action="append",
-        help="Additional headers. Optional",
+        nargs="+",
+        # action="append",
+        help="Additional headers in key=value format, separated by commas. Optional",
     )
     api_parser.add_argument(
         "--show_headers",
