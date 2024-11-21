@@ -120,6 +120,6 @@ def _get_supported_schema_types():
         types.FabricItemType.SEMANTIC_MODEL,
         types.FabricItemType.LAKEHOUSE,
         types.FabricItemType.WAREHOUSE,
-        types.FabricItemType.MIRRORED_WAREHOUSE,
+        types.FabricItemType.MIRRORED_DATABASE,
         types.FabricItemType.KQL_DATABASE,
     ]

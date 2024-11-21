@@ -9,8 +9,9 @@ def search(definition, json_path, verbose=False):
     if not json_path:
         max_depth = float("inf") if verbose else 4
         paths = _get_json_paths(definition, max_depth=max_depth)
-        for path in paths:
-            ui.print_grey(path)
+        # for path in paths:
+        #     ui.print_grey(path)
+        return "\n".join(paths)
     else:
         try:
             result = jmespath.search(json_path, definition)

@@ -23,7 +23,6 @@ def _set_acls_workspace(workspace_name, args):
         return
 
     args.ws_id = mem_store.get_workspace_id(Context().get_tenant_id(), workspace_name)
-
     response = api_workspaces.acl_list_from_workspace(args)
 
     if response.status_code in (200, 201):

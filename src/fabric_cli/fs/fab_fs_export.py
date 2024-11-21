@@ -6,10 +6,12 @@ from fabric_cli.utils import fab_ui as ui
 from fabric_cli.client import fab_api_item as item_api
 from fabric_cli.utils import fab_itemtype as types
 from fabric_cli.utils import fab_mem_store as mem_store
+from fabric_cli.utils import fab_util as utils
 
 
 COMMAND = "export"
 
+# TODO [J] move to Hierarchy refactor
 format_mapping = {
     types.FabricItemType.SPARK_JOB_DEFINITION: "?format=SparkJobDefinitionV1",
     types.FabricItemType.NOTEBOOK: "?format=ipynb",
@@ -17,6 +19,8 @@ format_mapping = {
 
 
 def exec_command(args, path_type, context):
+
+    args.output = utils.process_nargs(args.output)
 
     context_type_functions = {
         constant.CONTEXT_TYPE_WORKSPACE: lambda: _export_workspace(
@@ -56,7 +60,7 @@ def _export_workspace(workspace_name, args):
 
     if not supported_items:
         logger.log_warning(
-            "Export not possible. Workspace items don't support definition",
+            "Export not possible. Existing items don't support definition",
             COMMAND,
         )
         return
@@ -73,20 +77,24 @@ def _export_workspace(workspace_name, args):
             item for item in supported_items if item["compound_name"] in selected_items
         ]
 
-        if ui.prompt_confirm():
+        if not (args.force or ui.prompt_confirm()):
+            logger.log_warning(constant.WARNING_OPERATION_CANCELLED, COMMAND)
+            return
 
-            successful_exports = 0
+        successful_exports = 0
 
-            for item in filtered_items:
-                item = item["compound_name"]
-                args.force = True
-                if _export_item(
-                    item,
-                    workspace_name,
-                    args,
-                ):
-                    successful_exports = successful_exports + 1
-            ui.print_done(f"\n{successful_exports} items exported")
+        for item in filtered_items:
+            item = item["compound_name"]
+            args.force = True
+            if _export_item(
+                item,
+                workspace_name,
+                args,
+            ):
+                successful_exports = successful_exports + 1
+
+        print("")
+        ui.print_done(f"{successful_exports} item(s) exported")
 
 
 def _export_item(item, workspace_name, args, do_export=True, decode=True):
@@ -119,20 +127,12 @@ def _export_item(item, workspace_name, args, do_export=True, decode=True):
         item_def = _decode_payload(item_def)
 
     if do_export:
-        # TODO export  lakehouse + environment
         export_path = f"{export_path}/{item}"
         os.makedirs(export_path, exist_ok=True)
         ui.print_grey(f"Exporting '{args.from_path}' → '{export_path}'...")
 
-        # Clean notebook cells for notebook
-        # if types.FabricItemType(item_type) == types.FabricItemType.NOTEBOOK:
-        #     notebook_json = item_def["definition"]["parts"][0]["payload"]
-        #     if def_payload:
-        #         tags_to_clean = ["outputs"]
-        #         item_def = _clean_notebook_cells(notebook_json, tags_to_clean)
-
         _export_json_parts(item_def["definition"], export_path)
-        ui.print_done(f"{COMMAND}: '{item}' exported")
+        ui.print_done(f"'{item}' exported")
 
     return item_def
 
@@ -150,13 +150,16 @@ def _is_supported_for_import_export(item):
         types.FabricItemType.KQL_DASHBOARD,
         types.FabricItemType.DATA_PIPELINE,
         types.FabricItemType.KQL_QUERYSET,
-        # types.FabricItemType.ENVIRONMENT #TODO ask Shu for an example
+        types.FabricItemType.EVENTHOUSE,
+        types.FabricItemType.KQL_DATABASE,
+        types.FabricItemType.MIRRORED_DATABASE,
     }
 
     return types.FabricItemType(item_type) in supported_types
 
 
 def _decode_payload(item_def):
+
     # Check if item_def has the required structure
     if "definition" in item_def and "parts" in item_def["definition"]:
         for part in item_def["definition"]["parts"]:
@@ -186,22 +189,14 @@ def _decode_payload(item_def):
     return item_def
 
 
-def _clean_notebook_cells(ntbk_json, tags_to_clean):
-    for cell in ntbk_json["cells"]:
-        for tag in tags_to_clean:
-            if tag in cell:
-                cell[tag] = []
-
-    return ntbk_json
-
-
 def _export_json_parts(definition, export_dir):
     """
     Export each 'payload' in the 'parts' array to a file named based on 'path' in 'parts'.
     The 'payload' content will be saved as the file's content.
     """
+
     if not os.path.exists(export_dir):
-        os.makedirs(export_dir)  # Ensure directory exists
+        os.makedirs(export_dir)
 
     parts = definition.get("parts", [])
 
@@ -211,19 +206,15 @@ def _export_json_parts(definition, export_dir):
         )  # Strip leading slashes to make a valid file name
         payload = part.get("payload", {})
 
-        # Create the full file path using the given export_dir and path from the part
         file_path = os.path.join(export_dir, path)
 
-        # Create the directory for the file if it doesn't exist
         file_dir = os.path.dirname(file_path)
         if not os.path.exists(file_dir):
             os.makedirs(file_dir)
 
-        # Write the payload content to the file
+        # TODO move to storage_utils
         with open(file_path, "w") as f:
             if isinstance(payload, dict):
-                # If the payload is a dictionary, treat it as JSON
                 json.dump(payload, f, indent=4)
             else:
-                # Otherwise, write the payload as plain text (TDML or other formats)
                 f.write(payload)

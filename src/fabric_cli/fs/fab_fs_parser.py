@@ -160,7 +160,13 @@ def register_open_parser(subparsers):
 
 # Command for 'export'
 def register_export_parser(subparsers):
-    export_parser = subparsers.add_parser("export")
+    export_examples = [
+        "# export multiple items from a workspace",
+        "$ export ws1.workspace -o <export_path>\n",
+        "# export a single item",
+        "$ export ws1.workspace/rep1.report -o <export_path> -f",
+    ]
+    export_parser = subparsers.add_parser("export", examples=export_examples)
     export_parser.add_argument("path", nargs="+", type=str, help="Directory path")
     export_parser.add_argument(
         "-o",
@@ -180,16 +186,32 @@ def register_export_parser(subparsers):
 
 # Command for 'get'
 def register_get_parser(subparsers):
-    get_parser = subparsers.add_parser("get")
+    get_examples = [
+        "# get workspace properties",
+        "$ get ws1.workspace -q .\n",
+        "# get report properties and output",
+        "$ get ws1.workspace/rep1.report -q <jmespath> -o <export_path>",
+    ]
+    get_parser = subparsers.add_parser("get", examples=get_examples)
     get_parser.add_argument("path", nargs="+", type=str, help="Directory path")
     get_parser.add_argument(
-        "-q", "--query", metavar="", required=False, help="JSON path to filter. Optional"
+        "-q",
+        "--query",
+        metavar="",
+        nargs="+",
+        required=False,
+        help="JSON path to filter. Optional",
     )
     get_parser.add_argument(
-        "-o", "--output", metavar="", nargs="+", required=False, help="Output path for export. Optional"
+        "-o",
+        "--output",
+        metavar="",
+        nargs="+",
+        required=False,
+        help="Output path for export. Optional",
     )
     get_parser.add_argument(
-        "-v", "--verbose", required=False, action="store_true", help="Verbose. Optional"
+        "-v", "--verbose", required=False, action="store_true", help="Verbose, show all JSON properties. Optional"
     )
 
     get_parser.usage = f"{error_parser.get_usage_prog(get_parser)}"
@@ -215,7 +237,7 @@ def register_import_parser(subparsers):
 def register_set_parser(subparsers):
     set_parser = subparsers.add_parser("set")
     set_parser.add_argument("path", nargs="+", type=str, help="Directory path")
-    set_parser.add_argument("-q", "--query", metavar="", help="JSON path to filter")
+    set_parser.add_argument("-q", "--query", nargs="+", metavar="", help="JSON path to filter")
     set_parser.add_argument(
         "-i", "--input", nargs="+", required=True, help="Input path for replace"
     )

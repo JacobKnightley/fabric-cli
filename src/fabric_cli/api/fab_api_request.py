@@ -5,7 +5,7 @@ from fabric_cli.utils import fab_ui as ui
 from fabric_cli.client import fab_api_client as fabric_api
 
 
-COMMAND = "api:"
+COMMAND = "api"
 
 
 def exec_command(args):

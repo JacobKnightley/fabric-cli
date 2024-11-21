@@ -3,16 +3,19 @@ from datetime import datetime
 
 from fabric_cli import logger, constant
 from fabric_cli.context import Context
+from fabric_cli.context import ItemType
 from fabric_cli.utils import fab_ui as ui
 from fabric_cli import logger, constant
 from fabric_cli.client import fab_api_shortcuts as shortcut_api
 from fabric_cli.client import fab_api_workspace as workspace_api
 from fabric_cli.client import fab_api_item as item_api
+from fabric_cli.client import fab_api_onelake as onelake_api
+from fabric_cli.client import fab_api_jobs as jobs_api
 from fabric_cli.utils import fab_json_query as json_query
 from fabric_cli.utils import fab_json_storage as json_storage
-from fabric_cli.utils import fab_itemtype as types
 from fabric_cli.utils import fab_mem_store as mem_store
-from fabric_cli.fs import fab_fs_export as fs_export
+from fabric_cli.utils import fab_items_util as item_utils
+from fabric_cli.utils import fab_util as utils
 
 
 COMMAND = "get"
@@ -20,21 +23,8 @@ COMMAND = "get"
 
 def exec_command(args, path_type, context):
 
-    # if context["type"] == constant.CONTEXT_TYPE_WORKSPACE:
-    #     _get_workspace(context["workspace_name"], args)
-    # elif context["type"] == constant.CONTEXT_TYPE_ITEM:
-    #     _get_item(context["item_name"], context["workspace_name"], args)
-    # elif context["type"] == constant.CONTEXT_TYPE_ONELAKE:
-    #     if context["result"] is not None \
-    #         and context["result"]["third_part"] is not None \
-    #         and context["result"]["third_part"].endswith(".Shortcut"):
-    #         _get_shortcut(context["workspace_name"], context["item_name"], context["result"]["third_part"], args)
-    #     else:
-    #         logger.log_warning("Not supported", COMMAND)
-
-    output = args.output
-    if isinstance(output, list):
-        args.output = " ".join(output).strip("\"'")
+    args.output = utils.process_nargs(args.output)
+    args.query = utils.process_nargs(args.query)
 
     context_type_functions = {
         constant.CONTEXT_TYPE_WORKSPACE: lambda: _get_workspace(
@@ -43,12 +33,7 @@ def exec_command(args, path_type, context):
         constant.CONTEXT_TYPE_ITEM: lambda: _get_item(
             context["item_name"], context["workspace_name"], args
         ),
-        constant.CONTEXT_TYPE_ONELAKE: lambda: _get_shortcut(
-            context["workspace_name"],
-            context["item_name"],
-            context["result"]["third_part"],
-            args,
-        ),
+        constant.CONTEXT_TYPE_ONELAKE: lambda: _get_onelake(context, args),
     }
 
     context_function = context_type_functions.get(context["type"])
@@ -68,39 +53,101 @@ def _get_workspace(workspace_name, args, debug=True):
 
     if response.status_code == 200:
         workspace_def = json.loads(response.text)
-        json_path_response = json_query.search(workspace_def, args.query)
 
-        export_path = args.output
-        if export_path:
-            # export_path = f"{export_path}/{workspace_name}"
-            # file_path = _create_get_export_file_name(export_path)
-            # ui.print_grey(f"Exporting result to '{file_path}'...")
-            # json_storage.write_to_storage(file_path, json_path_response)
-            _get_output_local(workspace_name, json_path_response, args)
-        else:
-            if json_path_response:
-                if debug:
-                    ui.print_grey(json_path_response)
+        # Add managed private endpoints
+        managed_private_endpoints = workspace_api.get_managed_private_endpoints(args)
+        if managed_private_endpoints.status_code == 200:
+            managed_private_endpoints_def = json.loads(managed_private_endpoints.text)
+            workspace_def["managedPrivateEndpoints"] = managed_private_endpoints_def[
+                "value"
+            ]
+
+        # Add Spark settings
+        spark_settings = workspace_api.get_workspace_spark_settings(args)
+        if spark_settings.status_code == 200:
+            spark_settings_def = json.loads(spark_settings.text)
+            workspace_def["sparkSettings"] = spark_settings_def
+
+        # Add role assignments
+        acls = workspace_api.acl_list_from_workspace(args)
+        if acls.status_code == 200:
+            acls_def = json.loads(acls.text)
+            workspace_def["roleAssignments"] = acls_def["value"]
+
+        _query_and_export(workspace_def, args, workspace_name, debug)
 
         return workspace_def, workspace_id
 
 
 def _get_item(item, workspace_name, args):
-    item_def, item_id, workspace_id = _get_item_with_metadata(
+
+    item_def, item_id, workspace_id = item_utils.get_item_with_metadata(
         item, workspace_name, args
     )
+    item_name, item_type = item.split(".", 1)
 
-    json_path_response = json_query.search(item_def, args.query, args.verbose)
+    # Add connections
+    args.ws_id = workspace_id
+    args.id = item_id
 
-    export_path = args.output
-    if export_path:
-        _get_output_local(item, json_path_response, args)
+    connections = item_api.get_item_connections(args)
+    connections_def = json.loads(connections.text)
+    item_def["connections"] = connections_def["value"]
+
+    # Add schedules
+    args.item_id = item_id
+    args.jobType = _get_job_type(item_type)
+
+    if args.jobType is not None:
+        schedules = jobs_api.list_item_schedules(args)
+        if schedules.status_code == 200:
+            schedules_def = json.loads(schedules.text)
+            item_def["schedules"] = schedules_def["value"]
+
+    _query_and_export(item_def, args, item)
+
+    return item_def
+
+
+def _get_onelake(context, args):
+
+    if (
+        context["result"] is not None
+        and context["result"]["third_part"] is not None
+        and context["result"]["third_part"].endswith(".Shortcut")
+    ):
+        _get_shortcut(
+            context["workspace_name"],
+            context["item_name"],
+            context["result"]["third_part"],
+            args,
+        )
     else:
-        if json_path_response:
-            ui.print_grey(json_path_response)
+        _get_onelake_resource(
+            context["workspace_name"],
+            context["item_name"],
+            context["result"]["third_part"],
+            args,
+        )
+
+
+def _get_onelake_resource(workspace_name, item, third_part, args, debug=True):
+
+    tenant_id = Context().get_tenant_id()
+    workspace_id = mem_store.get_workspace_id(tenant_id, workspace_name)
+    item_id = mem_store.get_item_id(tenant_id, workspace_id, item)
+
+    args.directory = f"{workspace_id}/?recursive=false&resource=filesystem&directory={item_id}/{third_part}&getShortcutMetadata=true"
+    response = onelake_api.list_tables_files_recursive(args)
+
+    onelake_def = json.loads(response.text)
+    _query_and_export(onelake_def, args, third_part)
+
+    return onelake_def
 
 
 def _get_shortcut(workspace_name, item, shortcut_full_path, args, debug=True):
+
     tenant_id = Context().get_tenant_id()
 
     args.ws_id = mem_store.get_workspace_id(tenant_id, workspace_name)
@@ -112,195 +159,56 @@ def _get_shortcut(workspace_name, item, shortcut_full_path, args, debug=True):
 
     # Obtain shortcut metadata
     response = shortcut_api.get_shortcut(args)
+
     shortcut_def = json.loads(response.text)
-
-    json_path_response = _get_json_response(shortcut_def, args.query, args.verbose)
-
-    # Export in case of -o
-    export_path = args.output
-    if export_path:
-        _get_output_local(args.name, args.query)
-    else:
-        if json_path_response and debug:
-            ui.print_grey(json_path_response)
+    _query_and_export(shortcut_def, args, args.name)
 
     return shortcut_def
 
 
 # Utils
-def _get_item_with_metadata(item, workspace_name, args, decode=True):
-
-    args.force = True
-    item_name, item_type = item.split(".", 1)
-    tenant_id = Context().get_tenant_id()
-
-    workspace_id = mem_store.get_workspace_id(tenant_id, workspace_name)
-    item_id = mem_store.get_item_id(tenant_id, workspace_id, item)
-
-    args.ws_id = workspace_id
-    args.id = item_id
-
-    if fs_export._is_supported_for_import_export(item):
-        # Obtain item + definition
-        item_def = fs_export._export_item(
-            item, workspace_name, args, do_export=False, decode=decode
-        )
-    else:
-        # Reduce API complexity for some items, custom template
-        # TODO implement Environment, Lakehouse
-
-        # Obtain item
-        args.item_uri = types.format_mapping.get(
-            types.FabricItemType(item_type), "items"
-        )
-
-        response = item_api.get_item(args, item_uri=True)
-        item_def = json.loads(response.text)
-
-    return item_def, item_id, workspace_id
-
-
-def _get_json_response(definition, json_path, verbose):
-    if not json_path:
-        max_depth = float("inf") if verbose else 4
-        paths = _get_json_paths(definition, max_depth=max_depth)
-        for path in paths:
-            ui.print_grey(path)
-    else:
-        return _get_value_by_json_path(definition, json_path)
-    return None
-
-
-def _get_json_paths(json_obj, current_path="", depth=0, max_depth=4):
-    paths = []
-
-    if isinstance(json_obj, dict):
-        # If the current object is a dictionary, traverse its keys
-        for key, value in json_obj.items():
-            new_path = f"{current_path}.{key}" if current_path else key
-            if depth < max_depth:
-                paths.extend(_get_json_paths(value, new_path, depth + 1, max_depth))
-            else:
-                # If we've reached max depth, only add the path
-                paths.append(new_path)
-
-    elif isinstance(json_obj, list):
-        # If the current object is a list, traverse its items
-        for idx, value in enumerate(json_obj):
-            new_path = f"{current_path}[{idx}]"
-            if depth < max_depth:
-                paths.extend(_get_json_paths(value, new_path, depth + 1, max_depth))
-            else:
-                # If we've reached max depth, only add the path
-                paths.append(new_path)
-
-    else:
-        # If it's neither a dictionary nor a list, it's a leaf node (a scalar value)
-        paths.append(current_path)
-
-    return paths
-
-
-def _get_value_by_json_path(json_obj, json_path):
-    try:
-        # Check if the path is just "."
-        if json_path == ".":
-            return json.dumps(json_obj, indent=2)  # Return the whole JSON object
-
-        # Split the json_path into components
-        keys = json_path.split(".")
-
-        # Traverse the JSON structure following the json_path
-        value = json_obj
-        for key in keys:
-            # Handle array indices (e.g., items[0])
-            if "[" in key and "]" in key:
-                key_name = key[: key.index("[")]
-                index = int(key[key.index("[") + 1 : key.index("]")])
-                value = value[key_name][index]
-            else:
-                # Perform case-insensitive lookup
-                key_lower = key.lower()
-                value = next(
-                    (v for k, v in value.items() if k.lower() == key_lower), None
-                )
-                if value is None:
-                    raise KeyError(f"Key '{key}' not found in JSON object.")
-
-        # Ensure that we convert the output to a JSON string if it's not a string already
-        if isinstance(value, dict) or isinstance(value, list):
-            value = json.dumps(value, indent=2)  # Pretty-print JSON
-
-        return value
-
-    except Exception as e:
-        logger.log_warning(str(e), COMMAND)
-
-
-def _get_output_local(resource, json_path_response, args):
-    if not _is_valid_json(json_path_response):
-        logger.log_warning("Not a valid json to export", COMMAND)
-        return
-
-    export_path = args.output
-    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-    file_name = f"get_{timestamp}.json"
-
-    export_path = f"{export_path}/{resource}"
-    ui.print_grey(f"Exporting result to {export_path}/{file_name}...")
-
-    file_path = os.path.join(export_path, file_name)
-
-    # Create the directory for the file if it doesn't exist
-    file_dir = os.path.dirname(file_path)
-    if not os.path.exists(file_dir):
-        os.makedirs(file_dir)
-
-    json_path_response = json.loads(json_path_response)
-    with open(file_path, "w") as f:
-        json.dump(json_path_response, f, indent=4)
-
-    ui.print_done(f"{COMMAND}: '{resource}' exported")
-
-
-def _clean_and_format_json(json_obj):
-    """
-    Cleans a JSON object by converting JSON strings within it into proper JSON objects,
-    and then formats the result as a well-indented JSON string.
-    """
-
-    # Use a recursive function to convert all JSON-like strings to proper JSON objects
-    def recursively_clean(value):
-        if isinstance(value, str):
-            try:
-                # Try to load the string as JSON if it is a valid JSON string
-                return json.loads(value)
-            except (json.JSONDecodeError, TypeError):
-                # If it's not valid JSON, return the original string
-                return value
-        elif isinstance(value, dict):
-            return {k: recursively_clean(v) for k, v in value.items()}
-        elif isinstance(value, list):
-            return [recursively_clean(v) for v in value]
-        else:
-            return value
-
-    # Clean the JSON object
-    cleaned_json = recursively_clean(json_obj)
-
-    # Return the final formatted JSON string using json.dumps with indentation
-    return json.dumps(cleaned_json, indent=2)
-
-
-def _is_valid_json(json_string):
-    try:
-        json.loads(json_string)
-        return True
-    except ValueError:
-        return False
-
-
 def _create_get_export_file_name(path):
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-    file_name = f"get_{timestamp}.json"
+    file_name = f"get_{timestamp}"
     return os.path.join(path, file_name)
+
+
+def _query_and_export(data, args, file_name, debug=True):
+    json_path_response = json_query.search(data, args.query, args.verbose)
+
+    export_path = args.output
+    if export_path:
+        export_path = f"{export_path}/{file_name}"
+        file_path = _create_get_export_file_name(export_path)
+        ui.print_grey(f"Exporting result to '{file_path}'...")
+        json_storage.write_to_storage(file_path, json_path_response)
+    else:
+        if json_path_response and debug:
+            ui.print_grey(json_path_response)
+
+
+job_type_mapping = {
+    ItemType.SPARK_JOB_DEFINITION: "sparkjob",  #  {"commandLineArguments": "--param1 TEST --param2 1234"}
+    ItemType.NOTEBOOK: "RunNotebook",  # { "parameters": {"param1": {"value": "FullPipeline", "type": "string"}, "param2": { "value": 2, "type": "int" } }}
+    ItemType.DATA_PIPELINE: "Pipeline",  # {"parameters": { "param1": "FullPipeline", "param2": 2 }}
+    # ItemType.LAKEHOUSE: "TableMaintenance",  # {"tableName": "orders", "optimizeSettings": {"vOrder": true, "zOrderBy": ["account_id"]}, "vacuumSettings": {"retentionPeriod": "7.01:00:00"}}
+}
+
+
+def _get_job_type_mapping(item_type):
+    if item_type in job_type_mapping:
+        return job_type_mapping[item_type]
+    else:
+        return None
+
+
+def _get_job_type(item_type):
+    match item_type.lower():
+        case "notebook":
+            item_type = ItemType.NOTEBOOK
+        case "sparkjobdefinition":
+            item_type = ItemType.SPARK_JOB_DEFINITION
+        case "datapipeline":
+            item_type = ItemType.DATA_PIPELINE
+
+    return _get_job_type_mapping(item_type)

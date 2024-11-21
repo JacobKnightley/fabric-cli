@@ -158,7 +158,7 @@ def _is_supported_for_onelake(item):
         types.FabricItemType.SPARK_JOB_DEFINITION,
         types.FabricItemType.WAREHOUSE,
         types.FabricItemType.KQL_DATABASE,
-        types.FabricItemType.MIRRORED_WAREHOUSE,
+        types.FabricItemType.MIRRORED_DATABASE,
         types.FabricItemType.SEMANTIC_MODEL,
     }
 

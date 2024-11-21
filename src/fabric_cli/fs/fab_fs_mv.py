@@ -299,7 +299,7 @@ def _is_supported_for_move(item):
         types.FabricItemType.DASHBOARD,
         types.FabricItemType.PAGINATED_REPORT,
         types.FabricItemType.SQL_ENDPOINT,
-        types.FabricItemType.MIRRORED_WAREHOUSE,
+        types.FabricItemType.MIRRORED_DATABASE,
         types.FabricItemType.DATAMART,
         # types.FabricItemType.SEMANTIC_MODEL, # Commented since you can create with defintion
         # types.FabricItemType.REPORT, # Commented since you can create with definition

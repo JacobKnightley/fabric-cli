@@ -106,3 +106,18 @@ def acl_list_from_item(args):
     response = fabric_api.do_request(args)
 
     return response
+
+
+# Connections
+
+
+def get_item_connections(args):
+    """https://learn.microsoft.com/en-us/rest/api/fabric/core/items/list-item-connections?tabs=HTTP"""
+
+    args.uri = f"workspaces/{args.ws_id}/items/{args.id}/connections"
+    args.method = "get"
+
+    response = fabric_api.do_request(args)
+
+    if response.status_code == 200:
+        return response

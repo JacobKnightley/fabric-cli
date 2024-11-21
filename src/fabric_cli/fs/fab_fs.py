@@ -45,8 +45,9 @@ def rm_command(args):
     fs_rm.exec_command(args, path_type, context)
 
 
-#@handle_custom_exceptions(Command.MV.value)
+@handle_custom_exceptions(Command.MV.value)
 def mv_command(args):
+    print(args.command)
     from_path_type, from_context, to_path_type, to_context = extract_from_to_paths(args)
     fs_mv.exec_command(args, from_path_type, from_context, to_path_type, to_context)
 

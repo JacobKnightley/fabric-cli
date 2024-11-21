@@ -178,7 +178,7 @@ def _is_supported_for_mkdir(item):
         types.FabricItemType.DASHBOARD,
         types.FabricItemType.PAGINATED_REPORT,
         types.FabricItemType.SQL_ENDPOINT,
-        types.FabricItemType.MIRRORED_WAREHOUSE,  # required payload > import
+        types.FabricItemType.MIRRORED_DATABASE,  # required payload > import
         types.FabricItemType.DATAMART,
         types.FabricItemType.SEMANTIC_MODEL,  # requires payload > import
         types.FabricItemType.REPORT,  # requires payload > import

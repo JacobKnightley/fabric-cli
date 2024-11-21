@@ -55,11 +55,21 @@ def write_to_local(file_path, data):
     if not os.path.exists(file_dir):
         os.makedirs(file_dir)
 
-    # data = json.loads(data)
-    with open(file_path, "w") as f:
-        json.dump(data, f, indent=4)
+    try:
+        if isinstance(data, str):
+            data = json.loads(data)
+            file_path = file_path + ".json"
+        elif not isinstance(data, (dict, list)):
+            raise ValueError("Data is not JSON-compatible.")
 
-    ui.print_done(f"Export completed")
+        with open(file_path, "w") as f:
+            json.dump(data, f, indent=4)
+        ui.print_done(f"Export completed (json)")
+
+    except (json.JSONDecodeError, ValueError):
+        with open(file_path, "w") as f:
+            f.write(data if isinstance(data, str) else str(data))
+        ui.print_done(f"Export completed (file)")
 
 
 def write_to_lakehouse(path, data):

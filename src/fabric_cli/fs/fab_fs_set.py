@@ -9,6 +9,7 @@ from fabric_cli.client import fab_api_item as item_api
 from fabric_cli.client import fab_api_shortcuts as shortcut_api
 from fabric_cli.utils import fab_mem_store as mem_store
 from fabric_cli.utils import fab_ui as ui
+from fabric_cli.utils import fab_util as utils
 
 
 COMMAND = "set"
@@ -16,26 +17,27 @@ COMMAND = "set"
 
 def exec_command(args, path_type, context):
 
-    if not (args.force or ui.prompt_confirm()):
-        logger.log_warning(constant.WARNING_OPERATION_CANCELLED, COMMAND)
-        return
+    args.input = utils.process_nargs(args.output)
+    args.query = utils.process_nargs(args.query)
 
-    if bool(args.force):
-        logger.log_warning("Executing with -f force. Use with caution!", COMMAND)
+    context_type_functions = {
+        constant.CONTEXT_TYPE_WORKSPACE: lambda: _set_workspace(
+            context["workspace_name"], args
+        ),
+        constant.CONTEXT_TYPE_ITEM: lambda: _set_item(
+            context["item_name"], context["workspace_name"], args
+        ),
+        constant.CONTEXT_TYPE_ONELAKE: lambda: _set_onelake(context, args),
+    }
 
-    if context["type"] == constant.CONTEXT_TYPE_WORKSPACE:
-        _set_workspace(context["workspace_name"], args)
-    elif context["type"] == constant.CONTEXT_TYPE_ITEM:
-        _set_item(context["item_name"], context["workspace_name"], args)
-    elif context["type"] == constant.CONTEXT_TYPE_ONELAKE:
-        if _is_shortcut(context):
-            _set_shortcut(context, args)
-        else:
-            logger.log_warning("Not supported", COMMAND)
+    context_function = context_type_functions.get(context["type"])
+    if context_function:
+        context_function()
+    else:
+        logger.log_warning("Not supported", COMMAND)
 
 
 def _set_workspace(workspace_name, args):
-    """Set workspace property"""
 
     if not _is_json_path_valid(args.query):
         logger.log_warning(
@@ -62,7 +64,7 @@ def _set_workspace(workspace_name, args):
     args.ws_id = workspace_id
     json_workspace = json.dumps(item_properties_to_update)
 
-    ui.print_grey(f"{COMMAND}: Setting the property for '{workspace_name}'...")
+    ui.print_grey(f"Setting the property for '{workspace_name}'...")
     response = workspace_api.update_workspace(args, json_workspace)
 
     if response.status_code == 200:
@@ -76,7 +78,6 @@ def _set_workspace(workspace_name, args):
 
 
 def _set_item(item, workspace_name, args):
-    """Set item property"""
 
     args.output = None
 
@@ -127,8 +128,14 @@ def _set_item(item, workspace_name, args):
     ui.print_done("Completed")
 
 
+def _set_onelake(context, args):
+    if _is_shortcut(context):
+        _set_shortcut(context, args)
+    else:
+        logger.log_warning("Not supported", COMMAND)
+
+
 def _set_shortcut(context, args):
-    """Set shortcut property"""
 
     workspace_name = context["workspace_name"]
     item = context["item_name"]
@@ -252,23 +259,20 @@ def _replace_value(json_obj, json_path, replacement):
 
 def _confirm_and_update_resource(resource_def, args, decode_encode=False):
     json_path = args.query
-    replacement = args.input
-
-    if isinstance(replacement, list):
-        replacement = " ".join(replacement).strip("\"'")
+    input = args.input
 
     # Read the local file
-    if replacement.endswith(".json"):
-        replacement = _read_json_from_file(replacement)
+    if input.endswith(".json"):
+        input = _read_json_from_file(input)
 
     # Decode > replace > encode
     if decode_encode:
         decoded_item_def = _decode_payload(resource_def)
-        updated_item_def = _replace_value(decoded_item_def, json_path, replacement)
+        updated_item_def = _replace_value(decoded_item_def, json_path, input)
         updated_def = _encode_payload(updated_item_def)
         json_payload = json.dumps(updated_def)
     else:
-        updated_def = _replace_value(resource_def, json_path, replacement)
+        updated_def = _replace_value(resource_def, json_path, input)
         json_payload = json.dumps(updated_def)
 
     logger.log_warning(

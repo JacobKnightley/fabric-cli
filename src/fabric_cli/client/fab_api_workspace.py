@@ -128,3 +128,31 @@ def acl_update_to_workspace(args, payload):
     response = fabric_api.do_request(args, data=payload)
 
     return response
+
+
+# Spark settings
+
+
+def get_workspace_spark_settings(args):
+    """https://learn.microsoft.com/en-us/rest/api/fabric/spark/workspace-settings/get-spark-settings?tabs=HTTP"""
+
+    args.uri = f"workspaces/{args.ws_id}/spark/settings"
+    args.method = "get"
+
+    response = fabric_api.do_request(args)
+
+    return response
+
+
+# Managed Private Endpoints
+
+
+def get_managed_private_endpoints(args):
+    """https://learn.microsoft.com/en-us/rest/api/fabric/core/managed-private-endpoints/list-workspace-managed-private-endpoints?tabs=HTTP"""
+
+    args.uri = f"workspaces/{args.ws_id}/managedPrivateEndpoints"
+    args.method = "get"
+
+    response = fabric_api.do_request(args)
+
+    return response

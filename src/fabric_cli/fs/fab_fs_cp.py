@@ -10,12 +10,12 @@ COMMAND = f"{ui.get_os_specific_command('cp')}"
 
 def exec_command(args, from_path_type, from_context, to_path_type, to_context):
 
-    args.from_path, args.to_path = from_context["path"], to_context["path"]
-
     # Source and target paths must be the same type, i.e. Notebook = Notebook
     if from_context["type"] != to_context["type"]:
         logger.log_warning(constant.WARNING_INVALID_PATHS, COMMAND)
         return
+
+    args.from_path, args.to_path = from_context["path"], to_context["path"]
 
     context_type_functions = {
         constant.CONTEXT_TYPE_WORKSPACE: lambda: fs_mv._move_workspace_if_types_match(
@@ -48,7 +48,6 @@ def _copy_onelake(from_context, to_context, args):
     args.from_path, args.to_path = from_path_id, to_path_id
 
     ui.print_grey(f"Copying '{from_path_name}' → '{to_path_name}'...")
-
     response_get = onelake_api.get(args)
     if response_get.status_code not in (200, 201):
         logger.log_error("Source file not found", COMMAND)
@@ -56,7 +55,7 @@ def _copy_onelake(from_context, to_context, args):
 
     content = response_get.content
     if not content:
-        logger.log_warning("Invalid copy, source is empty", COMMAND)
+        logger.log_error("Invalid copy, source is empty", COMMAND)
         return
 
     response = onelake_api.touch_file(args)

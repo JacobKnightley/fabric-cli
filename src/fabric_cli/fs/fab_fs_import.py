@@ -6,6 +6,7 @@ from fabric_cli.utils import fab_ui as ui
 from fabric_cli.client import fab_api_item as item_api
 from fabric_cli.utils import fab_itemtype as types
 from fabric_cli.utils import fab_mem_store as mem_store
+from fabric_cli.utils import fab_util as utils
 from fabric_cli.fs import fab_fs_export as fs_export
 
 
@@ -13,15 +14,19 @@ COMMAND = "import"
 
 
 def exec_command(args, path_type, context):
-    if bool(args.force):
-        logger.log_warning("Executing with -f force. Use with caution!", COMMAND)
 
-    if context["type"] == constant.CONTEXT_TYPE_WORKSPACE:
-        # TODO import -r > read a directory and import all the underlying items to a workspace.
-        logger.log_warning("Not supported", COMMAND)
-    elif context["type"] == constant.CONTEXT_TYPE_ITEM:
-        _import_item(context["item_name"], context["workspace_name"], args)
-    elif context["type"] == constant.CONTEXT_TYPE_ONELAKE:
+    args.input = utils.process_nargs(args.input)
+
+    context_type_functions = {
+        constant.CONTEXT_TYPE_ITEM: lambda: _import_item(
+            context["item_name"], context["workspace_name"], args
+        ),
+    }
+
+    context_function = context_type_functions.get(context["type"])
+    if context_function:
+        context_function()
+    else:
         logger.log_warning("Not supported", COMMAND)
 
 
@@ -31,10 +36,7 @@ def _import_item(item, workspace_name, args):
         logger.log_warning(f"'{item}' Not supported", COMMAND)
         return
 
-    # Check if the path is an array, and if true join it using whitespace
     path = args.input
-    if isinstance(path, list):
-        path = " ".join(path).strip("\"'")
 
     item_name, item_type = item.split(".", 1)
     tenant_id = Context().get_tenant_id()
@@ -72,7 +74,7 @@ def _import_item(item, workspace_name, args):
                 response = item_api.create_item(args, payload=payload)
 
                 if response.status_code in (200, 201):
-                    ui.print_done(f"{COMMAND}: '{item}' imported")
+                    ui.print_done(f"'{item}' imported")
                     data = json.loads(response.text)
                     item_id = data["id"]
 
@@ -147,6 +149,7 @@ def _build_sjd_payload(
     )
 
 
+# TODO [J] move to Hierarchy refactor
 item_type_to_payload_func = {
     types.FabricItemType.REPORT: _build_common_payload,
     types.FabricItemType.SPARK_JOB_DEFINITION: _build_sjd_payload,
@@ -155,12 +158,16 @@ item_type_to_payload_func = {
     types.FabricItemType.KQL_DASHBOARD: _build_common_payload,
     types.FabricItemType.DATA_PIPELINE: _build_common_payload,
     types.FabricItemType.KQL_QUERYSET: _build_common_payload,
+    types.FabricItemType.EVENTHOUSE: _build_common_payload,
+    types.FabricItemType.KQL_DATABASE: _build_common_payload,
+    types.FabricItemType.MIRRORED_DATABASE: _build_common_payload,
     # Add more types as needed
 }
 
 
 def _build_payload(directory):
     """Recursively traverses the directory and builds the payload structure."""
+
     parts = []
     for root, dirs, files in os.walk(directory):
         for file in files:

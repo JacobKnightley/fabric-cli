@@ -17,7 +17,7 @@ from fabric_cli.auth import fab_auth as login
 
 from fabric_cli import __version__
 from fabric_cli import constant, logger, state_config
-from fabric_cli.fs import fab_fs_parser as parsers
+from fabric_cli.fs import fab_fs_parser as fs_parser
 from fabric_cli.utils import fab_ui as ui
 from fabric_cli.utils import fab_error_parser as error_parser
 from fabric_cli.config import fab_config_parser as config_parser
@@ -292,21 +292,21 @@ def main():
     config_parser.register_parser(subparsers)
 
     # Single parsers
-    parsers.register_ls_parser(subparsers)  # ls
-    parsers.register_mkdir_parser(subparsers)  # mkdir
-    parsers.register_cd_parser(subparsers)  # cd
-    parsers.register_rm_parser(subparsers)  # rm
-    parsers.register_mv_parser(subparsers)  # mv
-    parsers.register_cp_parser(subparsers)  # cp
-    parsers.register_exists_parser(subparsers)  # exists
-    parsers.register_pwd_parser(subparsers)  # pwd
-    parsers.register_open_parser(subparsers)  # open
-    parsers.register_export_parser(subparsers)  # export
-    parsers.register_import_parser(subparsers)  # import
-    parsers.register_set_parser(subparsers)  # set
-    parsers.register_get_parser(subparsers)  # get
-    parsers.register_clear_parser(subparsers)  # clear
-    parsers.register_ln_parser(subparsers)  # ln
+    fs_parser.register_ls_parser(subparsers)  # ls
+    fs_parser.register_mkdir_parser(subparsers)  # mkdir
+    fs_parser.register_cd_parser(subparsers)  # cd
+    fs_parser.register_rm_parser(subparsers)  # rm
+    fs_parser.register_mv_parser(subparsers)  # mv
+    fs_parser.register_cp_parser(subparsers)  # cp
+    fs_parser.register_exists_parser(subparsers)  # exists
+    fs_parser.register_pwd_parser(subparsers)  # pwd
+    fs_parser.register_open_parser(subparsers)  # open
+    fs_parser.register_export_parser(subparsers)  # export
+    fs_parser.register_import_parser(subparsers)  # import
+    fs_parser.register_set_parser(subparsers)  # set
+    fs_parser.register_get_parser(subparsers)  # get
+    fs_parser.register_clear_parser(subparsers)  # clear
+    fs_parser.register_ln_parser(subparsers)  # ln
 
     jobs_parser.register_parser(subparsers)  # jobs
     tables_parser.register_parser(subparsers)  # tables

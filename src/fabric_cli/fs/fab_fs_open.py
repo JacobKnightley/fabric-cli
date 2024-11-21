@@ -19,7 +19,7 @@ uri_mapping = {
     types.FabricItemType.KQL_DATABASE: "databases",
     types.FabricItemType.KQL_QUERYSET: "queryworkbenches",
     types.FabricItemType.LAKEHOUSE: "lakehouses",
-    types.FabricItemType.MIRRORED_WAREHOUSE: "mirroreddatabases",
+    types.FabricItemType.MIRRORED_DATABASE: "mirroreddatabases",
     types.FabricItemType.ML_EXPERIMENT: "mlexperiments",
     types.FabricItemType.ML_MODEL: "mlmodels",
     types.FabricItemType.NOTEBOOK: "synapsenotebooks",

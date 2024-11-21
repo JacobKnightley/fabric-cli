@@ -71,8 +71,8 @@ def _check_if_onelake_file_directory_exists(context, args):
         )
 
         args.directory = f"{workspace_id}/?recursive=false&resource=filesystem&directory={item_id}/{third_part}&getShortcutMetadata=true"
-
         response = onelake_api.list_tables_files_recursive(args)
+
         if response.status_code == 404:
             ui.print_done(EXISTS_FALSE)
         else:

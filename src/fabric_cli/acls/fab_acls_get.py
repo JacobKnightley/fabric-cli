@@ -44,7 +44,6 @@ def _get_acls_workspace(workspace_name, args):
 
     export_path = args.output
     if export_path:
-        # TODO
         json_storage.write_to_storage(workspace_name, json_path_response, args)
     else:
         if json_path_response:
@@ -67,7 +66,6 @@ def _get_acls_item(item, workspace_name, args):
 
     export_path = args.output
     if export_path:
-        # TODO
         json_storage.write_to_storage(item, json_path_response, args)
     else:
         if json_path_response:
@@ -96,7 +94,6 @@ def _get_acls_onelake(context, args):
 
     export_path = args.output
     if export_path:
-        # TODO
         json_storage.write_to_storage(item_name, json_path_response, args)
     else:
         if json_path_response:

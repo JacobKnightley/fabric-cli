@@ -12,7 +12,7 @@ class FabricItemType(Enum):
     KQL_DATABASE = "KQLDatabase"
     KQL_QUERYSET = "KQLQueryset"
     LAKEHOUSE = "Lakehouse"
-    MIRRORED_WAREHOUSE = (
+    MIRRORED_DATABASE = (
         "MirroredDatabase"  # MirroredWarehouse > seems a bug in the API docs
     )
     ML_EXPERIMENT = "MLExperiment"
@@ -78,7 +78,7 @@ format_mapping = {
     FabricItemType.LAKEHOUSE: "lakehouses",
     FabricItemType.ML_EXPERIMENT: "mlExperiments",
     FabricItemType.ML_MODEL: "mlModels",
-    FabricItemType.MIRRORED_WAREHOUSE: "mirroredWarehouses",
+    FabricItemType.MIRRORED_DATABASE: "mirroredDatabases",
     FabricItemType.NOTEBOOK: "notebooks",
     FabricItemType.PAGINATED_REPORT: "paginatedReports",
     FabricItemType.REPORT: "reports",
