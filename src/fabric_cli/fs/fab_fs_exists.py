@@ -1,15 +1,12 @@
 from fabric_cli import constant, logger
+from fabric_cli.commands import Command
 from fabric_cli.fs import fab_fs as fs
 from fabric_cli.context import Context
 from fabric_cli.utils import fab_ui as ui
 from fabric_cli.utils import fab_mem_store as mem_store
 from fabric_cli.client import fab_api_onelake as onelake_api
+from fabric_cli.utils.fab_custom_exception import CustomError
 
-
-COMMAND = "exists"
-
-EXISTS_TRUE = "true"
-EXISTS_FALSE = "false"
 
 
 def exec_command(args, path_type, context):
@@ -30,7 +27,7 @@ def exec_command(args, path_type, context):
     if context_function:
         context_function()
     else:
-        logger.log_warning("Not supported", COMMAND)
+        raise CustomError("Not supported")
 
 
 def _check_if_workspace_exists(workspace_name):
@@ -39,9 +36,9 @@ def _check_if_workspace_exists(workspace_name):
             Context().get_tenant_id(), workspace_name
         )
         if workspace_id:
-            ui.print_done(EXISTS_TRUE)
+            ui.print_done(f"{constant.INFO_EXISTS_TRUE}")
     except Exception as e:
-        ui.print_done(EXISTS_FALSE)
+        ui.print_done(f"{constant.INFO_EXISTS_FALSE}")
 
 
 def _check_if_item_exists(item_name, workspace_name):
@@ -53,13 +50,14 @@ def _check_if_item_exists(item_name, workspace_name):
             item_id = mem_store.get_item_id(tenant_id, workspace_id, item_name)
 
             if item_id:
-                ui.print_done(EXISTS_TRUE)
+                ui.print_done(f"{constant.INFO_EXISTS_TRUE}")
                 return
 
         # If ws_items is empty or workspace_id is valid but not found
-        ui.print_done(EXISTS_FALSE)
+        ui.print_done(f"{constant.INFO_EXISTS_FALSE}")
+
     except Exception as e:
-        ui.print_done(EXISTS_FALSE)
+        ui.print_done(f"{constant.INFO_EXISTS_FALSE}")
 
 
 def _check_if_onelake_file_directory_exists(context, args):
@@ -74,8 +72,8 @@ def _check_if_onelake_file_directory_exists(context, args):
         response = onelake_api.list_tables_files_recursive(args)
 
         if response.status_code == 404:
-            ui.print_done(EXISTS_FALSE)
+            ui.print_done(f"{constant.INFO_EXISTS_FALSE}")
         else:
-            ui.print_done(EXISTS_TRUE)
+            ui.print_done(f"{constant.INFO_EXISTS_TRUE}")
     except Exception as e:
-        ui.print_done(EXISTS_FALSE)
+        ui.print_done(f"{constant.INFO_EXISTS_FALSE}")

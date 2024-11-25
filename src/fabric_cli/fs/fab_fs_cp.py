@@ -1,19 +1,18 @@
 from fabric_cli import logger, constant
+from fabric_cli.commands import Command
 from fabric_cli.fs import fab_fs as fs
 from fabric_cli.fs import fab_fs_mv as fs_mv
 from fabric_cli.utils import fab_ui as ui
 from fabric_cli.client import fab_api_onelake as onelake_api
+from fabric_cli.utils.fab_custom_exception import CustomError
 
-
-COMMAND = f"{ui.get_os_specific_command('cp')}"
 
 
 def exec_command(args, from_path_type, from_context, to_path_type, to_context):
 
     # Source and target paths must be the same type, i.e. Notebook = Notebook
     if from_context["type"] != to_context["type"]:
-        logger.log_warning(constant.WARNING_INVALID_PATHS, COMMAND)
-        return
+        raise CustomError(constant.WARNING_INVALID_PATHS, constant.ERROR_INVALID_INPUT)
 
     args.from_path, args.to_path = from_context["path"], to_context["path"]
 
@@ -37,7 +36,7 @@ def exec_command(args, from_path_type, from_context, to_path_type, to_context):
     if context_function:
         context_function()
     else:
-        logger.log_warning("Not supported", COMMAND)
+        raise CustomError(constant.WARNING_INVALID_PATHS)
 
 
 def _copy_onelake(from_context, to_context, args):
@@ -50,13 +49,11 @@ def _copy_onelake(from_context, to_context, args):
     ui.print_grey(f"Copying '{from_path_name}' → '{to_path_name}'...")
     response_get = onelake_api.get(args)
     if response_get.status_code not in (200, 201):
-        logger.log_error("Source file not found", COMMAND)
-        return
+        raise CustomError("source file not found", constant.ERROR_NOT_FOUND)
 
     content = response_get.content
     if not content:
-        logger.log_error("Invalid copy, source is empty", COMMAND)
-        return
+        raise CustomError("Invalid copy, source is empty", constant.ERROR_INVALID_INPUT)
 
     response = onelake_api.touch_file(args)
     if response.status_code == 201:

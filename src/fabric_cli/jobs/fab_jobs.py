@@ -32,21 +32,21 @@ def run_command(args):
         logger.log_error(e, "job " + args.jobs_command)
 
 
-@handle_custom_exceptions(Command.JOB_RUN_LIST.value)
+@handle_custom_exceptions()
 def run_list_command(args):
     _add_item_props_to_args(args)
     _validate_item_type(args)
     jobs_run_list.exec_command(args)
 
 
-@handle_custom_exceptions(Command.JOB_RUN_CANCEL.value)
+@handle_custom_exceptions()
 def run_cancel_command(args):
     _add_item_props_to_args(args)
     _validate_item_type(args)
     jobs_run_cancel.exec_command(args)
 
 
-@handle_custom_exceptions(Command.JOB_RUN_SCH.value)
+@handle_custom_exceptions()
 def run_sch_command(args):
     _add_item_props_to_args(args)
     _validate_item_type(args)
@@ -54,14 +54,14 @@ def run_sch_command(args):
     jobs_run_sch.exec_command(args)
 
 
-@handle_custom_exceptions(Command.JOB_RUN_STATUS.value)
+@handle_custom_exceptions()
 def run_status_command(args):
     _add_item_props_to_args(args)
     _validate_item_type(args)
     jobs_run_status.exec_command(args)
 
 
-@handle_custom_exceptions(Command.JOB_RUN_UPDATE.value)
+@handle_custom_exceptions()
 def run_update_command(args):
     _add_item_props_to_args(args)
     _validate_item_type(args)

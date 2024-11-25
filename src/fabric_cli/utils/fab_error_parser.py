@@ -1,6 +1,7 @@
 import argparse
 
 from fabric_cli import constant, logger
+from fabric_cli.commands import Command
 from fabric_cli.utils import fab_ui as ui
 from fabric_cli.utils.fab_custom_exception import CustomError
 
@@ -83,15 +84,13 @@ def get_usage_prog(parser):
     return f"{command_part} {' '.join(pos_args)} {' '.join(opt_args)}"
 
 
-def handle_custom_exceptions(command_name):
+def handle_custom_exceptions():
     def decorator(func):
         def wrapper(*args, **kwargs):
             try:
                 return func(*args, **kwargs)
             except CustomError as e:
-                # You can log the command name along with the error here
-                logger.log_error(e, command_name)
-
+                logger.log_error(e, args[0].command_path)
         return wrapper
 
     return decorator

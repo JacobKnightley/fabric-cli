@@ -7,6 +7,7 @@ from prompt_toolkit.styles import Style
 from prompt_toolkit.formatted_text import HTML
 from prompt_toolkit.cursor_shapes import CursorShape
 
+from fabric_cli.commands import Command
 from fabric_cli.jobs import fab_jobs_parser as jobs_parser
 from fabric_cli.tables import fab_tables_parser as tables_parser
 from fabric_cli.acls import fab_acls_parser as acls_parser
@@ -213,7 +214,9 @@ class InteractiveCLI:
                 subparser = self.subparsers.choices[subcommand_name]
 
                 try:
-                    subparser_args = subparser.parse_args(command_parts[1:])
+                    subparser_args = subparser.parse_args(command_parts[1:])   
+                    subparser_args.command = subcommand_name               
+                    subparser_args.command_path = Command.get_command_path(subparser_args)
 
                     if not command_parts[1:]:
                         subparser_args.func(subparser_args)
@@ -360,6 +363,8 @@ def main():
                     if command_parts[0] in subparsers.choices:
                         subparser = subparsers.choices[command_parts[0]]
                         subparser_args = subparser.parse_args(command_parts[1:])
+                        subparser_args.command = command_parts[0]                 
+                        subparser_args.command_path = Command.get_command_path(subparser_args)
 
                         if not command_parts[1:]:
                             # Print help

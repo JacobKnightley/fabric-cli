@@ -7,7 +7,7 @@ from fabric_cli.utils.fab_error_parser import handle_custom_exceptions
 from fabric_cli.utils import fab_util as utils
 
 
-@handle_custom_exceptions(Command.API.value)
+@handle_custom_exceptions()
 def request_command(args):
     args.headers = utils.process_nargs(args.headers)
     args.params = utils.process_nargs(args.params)

@@ -1,6 +1,7 @@
 import json, re
 
 from fabric_cli import logger, constant
+from fabric_cli.commands import Command
 from fabric_cli.fs import fab_fs as fs
 from fabric_cli.context import Context
 from fabric_cli.utils import fab_ui as ui
@@ -14,7 +15,6 @@ from fabric_cli.fs import fab_fs_mkdir as fs_mkdir
 from fabric_cli.fs import fab_fs as fs
 
 
-COMMAND = f"{ui.get_os_specific_command('mv')}"
 
 
 def exec_command(args, from_path_type, from_context, to_path_type, to_context):
@@ -26,7 +26,7 @@ def exec_command(args, from_path_type, from_context, to_path_type, to_context):
     if context_type == to_context["type"]:
 
         if bool(args.force):
-            logger.log_warning("Executing with -f force. Use with caution!", COMMAND)
+            logger.log_warning("Executing with -f force. Use with caution!", args.command_path)
 
         if context_type == constant.CONTEXT_TYPE_WORKSPACE:
             _move_workspace_if_types_match(from_context, to_context, args)
@@ -35,9 +35,9 @@ def exec_command(args, from_path_type, from_context, to_path_type, to_context):
         elif context_type == constant.CONTEXT_TYPE_ONELAKE:
             _move_onelake(from_context, to_context, args)
         else:
-            logger.log_warning(constant.WARNING_INVALID_PATHS, COMMAND)
+            raise CustomError(constant.WARNING_INVALID_PATHS)
     else:
-        logger.log_warning(constant.WARNING_INVALID_PATHS, COMMAND)
+        raise CustomError(constant.WARNING_INVALID_PATHS)
 
 
 def _move_workspace_if_types_match(
@@ -51,7 +51,7 @@ def _move_workspace_if_types_match(
             from_context, to_context, args, delete_from_item=delete_from_item
         )
     else:
-        logger.log_warning(constant.WARNING_DIFFERENT_ITEM_TYPES, COMMAND)
+        raise CustomError(constant.WARNING_DIFFERENT_ITEM_TYPES, constant.ERROR_INVALID_INPUT)
 
 
 def _move_workspace(from_context, to_context, args, delete_from_item=True):
@@ -62,7 +62,7 @@ def _move_workspace(from_context, to_context, args, delete_from_item=True):
     ws_items = mem_store.get_workspace_items(tenant_id, from_workspace_id)
 
     if not ws_items:
-        logger.log_warning("Your workspace is empty", COMMAND)
+        logger.log_warning("Your workspace is empty", args.command_path)
         return
 
     # Only filter those items supporting definition
@@ -77,9 +77,9 @@ def _move_workspace(from_context, to_context, args, delete_from_item=True):
     )
 
     if not supported_items:
-        logger.log_warning(
+        raise CustomError(
             "Move not possible. Your workspace items don't support definition"
-            ,COMMAND
+            , constant.ERROR_NOT_SUPPORTED
         )
         return
 
@@ -136,7 +136,7 @@ def _move_item_if_types_match(
             rename_supported=rename_supported,
         )
     else:
-        logger.log_warning(constant.WARNING_DIFFERENT_ITEM_TYPES, COMMAND)
+        raise CustomError(constant.WARNING_DIFFERENT_ITEM_TYPES, constant.ERROR_INVALID_INPUT)
 
 
 def _move_item(
@@ -147,12 +147,10 @@ def _move_item(
 
     # Check if the source item is support to move (supports mkdir, except lakehouse)
     if not _is_supported_for_move(from_item):
-        logger.log_warning(constant.WARNING_NOT_SUPPORTED_ITEM, COMMAND)
-        return
+        raise CustomError(constant.WARNING_NOT_SUPPORTED_ITEM, constant.ERROR_NOT_SUPPORTED)
 
     if not fs_mkdir._is_supported_with_special_characters(to_item):
-        logger.log_warning(constant.WARNING_INVALID_SPECIAL_CHARACTERS, COMMAND)
-        return
+        raise CustomError(constant.WARNING_INVALID_SPECIAL_CHARACTERS, constant.ERROR_INVALID_INPUT)
 
     from_workspace_id = mem_store.get_workspace_id(tenant_id, from_context["workspace_name"])
     to_workspace_id = mem_store.get_workspace_id(tenant_id, to_context["workspace_name"])
@@ -180,9 +178,9 @@ def _move_item(
                     args, to_item, delete_from_item, definition=False
                 )
         else:
-            logger.log_warning(
-                "rename not supported across workspaces. Use the same workspace"
-                , COMMAND
+            raise CustomError(
+                "Rename not supported across workspaces. Use the same workspace"
+                , constant.ERROR_NOT_SUPPORTED
             )
 
 
@@ -279,14 +277,14 @@ def _move_onelake(from_context, to_context, args):
                 if response.status_code in (200, 201):
                     ui.print_done(constant.INFO_MV_COMPLETED)
         else:
-            logger.log_warning(
-                "Both paths start with the same category but different prefixes.",
-                COMMAND
+            raise CustomError(
+                "Both paths start with the same category but different prefixes."
+                , constant.ERROR_INVALID_INPUT
             )
     else:
-        logger.log_warning(
+        raise CustomError(
             "Both paths must start with 'Files', 'Tables', 'Shortcut', 'Libs', 'Main', or 'Snapshots'."
-            ,COMMAND
+            , constant.ERROR_INVALID_INPUT
         )
 
 

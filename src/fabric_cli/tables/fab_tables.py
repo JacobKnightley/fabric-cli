@@ -13,14 +13,14 @@ from fabric_cli.commands import Command
 from fabric_cli.utils.fab_error_parser import handle_custom_exceptions
 
 
-@handle_custom_exceptions(Command.TABLE_SCHEMA.value)
+@handle_custom_exceptions()
 def schema_command(args):
     _add_table_props_to_args(args, "schema")
     ui.print_grey(f"Getting schema for '{args.table_name}' table...")
     tables_schema.exec_command(args)
 
 
-@handle_custom_exceptions(Command.TABLE_LOAD.value)
+@handle_custom_exceptions()
 def load_command(args):
     args.wait = True
     _add_table_props_to_args(args, "load")
@@ -32,7 +32,7 @@ def load_command(args):
     tables_load.exec_command(args)
 
 
-@handle_custom_exceptions(Command.TABLE_VACUUM.value)
+@handle_custom_exceptions()
 def vacuum_command(args):
     args.wait = True
     _add_table_props_to_args(args, "vacuum")
@@ -45,7 +45,7 @@ def vacuum_command(args):
     tables_opt.exec_command(args)
 
 
-@handle_custom_exceptions(Command.TABLE_OPTIMIZE.value)
+@handle_custom_exceptions()
 def optimize_command(args):
     args.wait = True
     _add_table_props_to_args(args, "optimize")

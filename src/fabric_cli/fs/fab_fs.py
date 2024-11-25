@@ -20,51 +20,52 @@ from fabric_cli.fs import fab_fs_ln as fs_ln
 from fabric_cli.fs import fab_fs_cd as fs_cd
 from fabric_cli.utils.fab_error_parser import handle_custom_exceptions
 
+COMMAND_GROUP = "fs"
 
-@handle_custom_exceptions(Command.LS.value)
+@handle_custom_exceptions()
 def ls_command(args):
     path_type, context = handle_context.get_command_context(args.path)
     fs_ls.exec_command(args, path_type, context)
 
 
-@handle_custom_exceptions(Command.CD.value)
+@handle_custom_exceptions()
 def cd_command(args):
     path_type, context = handle_context.get_command_context(args.path)
     fs_cd.exec_command(args, path_type, context)
 
 
-@handle_custom_exceptions(Command.MKDIR.value)
+@handle_custom_exceptions()
 def mkdir_command(args):
     path_type, context = handle_context.get_command_context(args.path, False)
     fs_mkdir.exec_command(args, path_type, context)
 
 
-@handle_custom_exceptions(Command.RM.value)
+@handle_custom_exceptions()
 def rm_command(args):
     path_type, context = handle_context.get_command_context(args.path)
     fs_rm.exec_command(args, path_type, context)
 
 
-@handle_custom_exceptions(Command.MV.value)
+@handle_custom_exceptions()
 def mv_command(args):
     print(args.command)
     from_path_type, from_context, to_path_type, to_context = extract_from_to_paths(args)
     fs_mv.exec_command(args, from_path_type, from_context, to_path_type, to_context)
 
 
-@handle_custom_exceptions(Command.CP.value)
+@handle_custom_exceptions()
 def cp_command(args):
     from_path_type, from_context, to_path_type, to_context = extract_from_to_paths(args)
     fs_cp.exec_command(args, from_path_type, from_context, to_path_type, to_context)
 
 
-@handle_custom_exceptions(Command.EXISTS.value)
+@handle_custom_exceptions()
 def exists_command(args):
     path_type, context = handle_context.get_command_context(args.path, False)
     fs_exists.exec_command(args, path_type, context)
 
 
-@handle_custom_exceptions(Command.OPEN.value)
+@handle_custom_exceptions()
 def open_command(args):
     path_type, context = handle_context.get_command_context(args.path)
     fs_open.exec_command(args, path_type, context)
@@ -74,31 +75,31 @@ def pwd_command(args):
     handle_context.print_context()
 
 
-@handle_custom_exceptions(Command.EXPORT.value)
+@handle_custom_exceptions()
 def export_command(args):
     path_type, context = handle_context.get_command_context(args.path)
     fs_export.exec_command(args, path_type, context)
 
 
-@handle_custom_exceptions(Command.GET.value)
+@handle_custom_exceptions()
 def get_command(args):
     path_type, context = handle_context.get_command_context(args.path)
     fs_get.exec_command(args, path_type, context)
 
 
-@handle_custom_exceptions(Command.IMPORT.value)
+@handle_custom_exceptions()
 def import_command(args):
     path_type, context = handle_context.get_command_context(args.path)
     fs_import.exec_command(args, path_type, context)
 
 
-@handle_custom_exceptions(Command.SET.value)
+@handle_custom_exceptions()
 def set_command(args):
     path_type, context = handle_context.get_command_context(args.path)
     fs_set.exec_command(args, path_type, context)
 
 
-@handle_custom_exceptions(Command.LN.value)
+@handle_custom_exceptions()
 def ln_command(args):
     path_type, context = handle_context.get_command_context(args.path, False)
     fs_ln.exec_command(args, path_type, context)

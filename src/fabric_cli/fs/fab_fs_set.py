@@ -1,5 +1,6 @@
 import json, os, base64
 
+from fabric_cli.commands import Command
 from fabric_cli.context import Context
 from fabric_cli import logger, constant
 from fabric_cli.fs import fab_fs_get as fs_get
@@ -9,10 +10,10 @@ from fabric_cli.client import fab_api_item as item_api
 from fabric_cli.client import fab_api_shortcuts as shortcut_api
 from fabric_cli.utils import fab_mem_store as mem_store
 from fabric_cli.utils import fab_ui as ui
+from fabric_cli.utils.fab_custom_exception import CustomError
 from fabric_cli.utils import fab_util as utils
 
 
-COMMAND = "set"
 
 
 def exec_command(args, path_type, context):
@@ -34,16 +35,16 @@ def exec_command(args, path_type, context):
     if context_function:
         context_function()
     else:
-        logger.log_warning("Not supported", COMMAND)
+        raise CustomError("Not supported")
 
 
 def _set_workspace(workspace_name, args):
 
     if not _is_json_path_valid(args.query):
-        logger.log_warning(
-            "property not supported (set displayName, description)", COMMAND
+        raise CustomError(
+            "Property not supported. Supported properties are 'displayName' and 'description'"
+            , constant.ERROR_NOT_SUPPORTED
         )
-        return
 
     # Get workspace, verbose and no output
     args.verbose = True
@@ -81,11 +82,11 @@ def _set_item(item, workspace_name, args):
 
     args.output = None
 
-    if not _is_json_path_valid(args.query):
-        logger.log_warning(
-            "property not supported (set displayName, description, definition)", COMMAND
+    if not _is_json_path_valid(args.p):
+        raise CustomError(
+            "Property not supported. Supported properties are 'displayName', 'description' and 'definition'"
+            , constant.ERROR_NOT_SUPPORTED
         )
-        return
 
     # Get item
     item_def, item_id, workspace_id = fs_get._get_item_with_metadata(
@@ -108,7 +109,7 @@ def _set_item(item, workspace_name, args):
     json_item = json.dumps(item_properties_to_update)
     item_name, item_type = item.split(".", 1)
 
-    ui.print_grey(f"{COMMAND}: Setting the property for '{item}'...")
+    ui.print_grey(f"{args.command_path}: Setting the property for '{item}'...")
     item_api.update_item(args, json_item)
 
     # Only update definition for those supported TODO with --input check
@@ -132,7 +133,7 @@ def _set_onelake(context, args):
     if _is_shortcut(context):
         _set_shortcut(context, args)
     else:
-        logger.log_warning("Not supported", COMMAND)
+        raise CustomError("Not supported")
 
 
 def _set_shortcut(context, args):
@@ -142,9 +143,11 @@ def _set_shortcut(context, args):
     shortcut_full_path = context["result"]["third_part"]
 
     # Check if the provided JSON path is valid.
-    if not _is_json_path_valid_shortcut(args.query):
-        logger.log_warning("property not supported (set name)", COMMAND)
-        return
+    if not _is_json_path_valid_shortcut(args.p):
+        raise CustomError(
+            "Property not supported. Supported properties are 'name'"
+            , constant.ERROR_NOT_SUPPORTED
+        )
 
     # Get shortcut
     args.output = None
@@ -163,7 +166,7 @@ def _set_shortcut(context, args):
     new_name = updated_def.get("name", "")
     if new_name == current_name:
         logger.log_warning(
-            "The new name matches the existing name. No changes will be made.", COMMAND
+            "The new name matches the existing name. No changes will be made.", args.command_path
         )
         return
 
@@ -175,7 +178,7 @@ def _set_shortcut(context, args):
     # Create a new shortcut with the updated values
     args.shortcutConflictPolicy = "Abort"
     create_response = shortcut_api.create_shortcut(args, json_payload)
-    ui.print_done("new shortcut created. \n{create_response.text}", COMMAND)
+    ui.print_done("new shortcut created. \n{create_response.text}", args.command_path)
 
     # Delete the old shortcut
     fs_rm._rm_onelake(context, args, recursive=False, force_delete=bool(args.force))
@@ -276,7 +279,7 @@ def _confirm_and_update_resource(resource_def, args, decode_encode=False):
         json_payload = json.dumps(updated_def)
 
     logger.log_warning(
-        "Modifying properties may lead to unintended consequences", COMMAND
+        "Modifying properties may lead to unintended consequences", args.command_path
     )
 
     return json_payload, updated_def

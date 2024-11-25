@@ -1,10 +1,15 @@
 import json
 
 from fabric_cli import logger, constant
+from fabric_cli.commands import Command
 from fabric_cli.context import Context
 from fabric_cli.utils import fab_ui as ui
 from fabric_cli.utils import fab_mem_store as mem_store
 from fabric_cli.client import fab_api_workspace as api_workspaces
+from fabric_cli.client import fab_api_onelake as api_onelake
+from fabric_cli.utils.fab_custom_exception import CustomError
+
+
 
 
 def exec_command(args, path_type, context):
@@ -12,13 +17,13 @@ def exec_command(args, path_type, context):
     if context["type"] == constant.CONTEXT_TYPE_WORKSPACE:
         _set_acls_workspace(context["workspace_name"], args)
     else:
-        logger.log_warning("Only supported for Workspace", f"acl {args.acls_command}")
+        raise CustomError("Only supported for workspaces", constant.ERROR_NOT_SUPPORTED)
 
 
 def _set_acls_workspace(workspace_name, args):
     if not (args.force or ui.prompt_confirm()):
         logger.log_warning(
-            constant.WARNING_OPERATION_CANCELLED, f"acl {args.acls_command}"
+            constant.WARNING_OPERATION_CANCELLED, args.command_path
         )
         return
 
@@ -31,7 +36,7 @@ def _set_acls_workspace(workspace_name, args):
             if args.identity in ws_acls:
                 logger.log_warning(
                     "The provided principal already has a role assigned in the workspace",
-                    f"acl {args.acls_command}",
+                    args.command_path
                 )
                 if args.force or ui.prompt_confirm("Do you want to update it?"):
                     args.id = args.identity

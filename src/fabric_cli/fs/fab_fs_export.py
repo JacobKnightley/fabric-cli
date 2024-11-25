@@ -1,15 +1,16 @@
 import json, base64, os
 
 from fabric_cli import logger, constant
+from fabric_cli.commands import Command
 from fabric_cli.context import Context
 from fabric_cli.utils import fab_ui as ui
 from fabric_cli.client import fab_api_item as item_api
 from fabric_cli.utils import fab_itemtype as types
 from fabric_cli.utils import fab_mem_store as mem_store
 from fabric_cli.utils import fab_util as utils
+from fabric_cli.utils.fab_custom_exception import CustomError
 
 
-COMMAND = "export"
 
 # TODO [J] move to Hierarchy refactor
 format_mapping = {
@@ -35,7 +36,7 @@ def exec_command(args, path_type, context):
     if context_function:
         context_function()
     else:
-        logger.log_warning("Not supported", COMMAND)
+        raise CustomError("Not supported")
 
 
 def _export_workspace(workspace_name, args):
@@ -45,7 +46,7 @@ def _export_workspace(workspace_name, args):
     ws_items = mem_store.get_workspace_items(tenant_id, workspace_id)
 
     if not ws_items:
-        logger.log_warning("Your workspace is empty", COMMAND)
+        logger.log_warning("Your workspace is empty", args.command_path)
         return
 
     # Only filter those items supporting definition
@@ -59,11 +60,7 @@ def _export_workspace(workspace_name, args):
     )
 
     if not supported_items:
-        logger.log_warning(
-            "Export not possible. Existing items don't support definition",
-            COMMAND,
-        )
-        return
+        raise CustomError("Export not possible. Existing items don't support definition", constant.ERROR_NOT_SUPPORTED)
 
     selected_items = ui.prompt_select_items(
         "Select items you want to export:",
@@ -78,7 +75,7 @@ def _export_workspace(workspace_name, args):
         ]
 
         if not (args.force or ui.prompt_confirm()):
-            logger.log_warning(constant.WARNING_OPERATION_CANCELLED, COMMAND)
+            logger.log_warning(constant.WARNING_OPERATION_CANCELLED, args.command_path)
             return
 
         successful_exports = 0
@@ -100,11 +97,10 @@ def _export_workspace(workspace_name, args):
 def _export_item(item, workspace_name, args, do_export=True, decode=True):
 
     if not _is_supported_for_import_export(item):
-        logger.log_warning(f"'{item}' not supported for import/export", COMMAND)
-        return
+        raise CustomError("'{item}' not supported for import/export", constant.ERROR_NOT_SUPPORTED)
 
     if not (args.force or ui.prompt_confirm()):
-        logger.log_warning(constant.WARNING_OPERATION_CANCELLED, COMMAND)
+        logger.log_warning(constant.WARNING_OPERATION_CANCELLED, args.command_path)
         return
 
     # Check if the path is an array, and if true join it using whitespace

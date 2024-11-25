@@ -1,6 +1,7 @@
 import json
 
 from fabric_cli import logger, constant
+from fabric_cli.commands import Command
 from fabric_cli.fs import fab_fs as fs
 from fabric_cli.utils import fab_ui as ui
 from fabric_cli.utils import fab_itemtype as types
@@ -10,9 +11,9 @@ from fabric_cli.client import fab_api_onelake as onelake_api
 from fabric_cli.client import fab_api_capacity as capacity_api
 from fabric_cli.client import fab_api_workspace as workspace_api
 from fabric_cli.client import fab_api_tables as tables_api
+from fabric_cli.utils.fab_custom_exception import CustomError
 
 
-COMMAND = f"{ui.get_os_specific_command('ls')}"
 
 
 def exec_command(args, path_type, context):
@@ -76,8 +77,7 @@ def _ls_workspace_items(workspace_name, args):
 def _ls_item_folders(item_name, workspace_name, args):
 
     if not _is_supported_for_onelake(item_name):
-        logger.log_warning(constant.WARNING_INVALID_LS_ONELAKE, COMMAND)
-        return
+        raise CustomError(constant.WARNING_INVALID_LS_ONELAKE, constant.ERROR_NOT_SUPPORTED)
 
     show_details = bool(args.long)
     tenant_id = Context().get_tenant_id()
@@ -105,8 +105,7 @@ def _ls_onelake(result, context, args):
 
     item = context["item_name"]
     if not _is_supported_for_onelake(item):
-        logger.log_warning(constant.WARNING_INVALID_LS_ONELAKE, COMMAND)
-        return
+        raise CustomError(constant.WARNING_INVALID_LS_ONELAKE, constant.ERROR_NOT_SUPPORTED)
 
     show_details = bool(args.long)
     tenant_id = Context().get_tenant_id()

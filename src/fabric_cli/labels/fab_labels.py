@@ -8,7 +8,7 @@ from fabric_cli.commands import Command
 from fabric_cli.utils.fab_error_parser import handle_custom_exceptions
 
 
-@handle_custom_exceptions(Command.LABEL_SET.value)
+@handle_custom_exceptions()
 def set_command(args):
     path_type, context = handle_context.get_command_context(args.path)
     exists = _read_labels_definition(args)
@@ -17,7 +17,7 @@ def set_command(args):
         labels_set.exec_command(args, path_type, context)
 
 
-@handle_custom_exceptions(Command.LABEL_RM.value)
+@handle_custom_exceptions()
 def rm_command(args):
     path_type, context = handle_context.get_command_context(args.path)
     exists = _read_labels_definition(args)

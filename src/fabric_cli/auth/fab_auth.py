@@ -1,6 +1,7 @@
 import jwt
 
 from fabric_cli import constant, logger
+from fabric_cli.utils.fab_custom_exception import CustomError
 from fabric_cli.utils import fab_ui as ui
 from fabric_cli.utils.fab_auth import FabAuth
 from fabric_cli.utils import fab_mem_store as mem_store
@@ -18,10 +19,7 @@ def init(args):
 
     if any([args.username, args.password]):
         if not all([args.username, args.tenant, args.password]):
-            logger.log_warning(
-                "-u/--username, -p/--password and -t/--tenant all must be provided", f"auth {args.auth_command}"
-            )
-            return
+            raise CustomError("-u/--username, -p/--password and -t/--tenant all must be provided", constant.ERROR_INVALID_INPUT)
         else:
             FabAuth().set_access_mode("service_principal")
             FabAuth().set_tenant(args.tenant)

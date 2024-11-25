@@ -109,7 +109,7 @@ WARNING_OPERATION_NO_RESULT = "Long Running Operation returned no result"
 WARNING_FABRIC_ADMIN_ROLE = "Requires Fabric admin role"
 
 
-# Error status
+# Error codes
 ERROR_NOT_FOUND = "NotFound"
 ERROR_UNAUTHORIZED = "Unauthorized"
 ERROR_FORBIDDEN = "Forbidden"
@@ -119,6 +119,9 @@ ERROR_OPERATION_FAILED = "LongRunningOperationFailed"
 ERROR_INVALID_JSON = "InvalidJson"
 ERROR_AUTHENTICATION_FAILED = "AuthenticationFailed"
 ERROR_INVALID_OPERATION = "InvalidOperation"
+ERROR_NOT_SUPPORTED = "NotSupported"
+ERROR_INVALID_INPUT = "InvalidInput"
+ERROR_ALREADY_EXISTS = "AlreadyExists"
 
 # Contextual commands
 OS_COMMANDS = {

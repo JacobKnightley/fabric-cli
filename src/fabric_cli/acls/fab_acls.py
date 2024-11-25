@@ -8,7 +8,7 @@ from fabric_cli.acls import fab_acls_set as acls_set
 from fabric_cli.utils.fab_error_parser import handle_custom_exceptions
 
 
-@handle_custom_exceptions(Command.ACL_LS.value)
+@handle_custom_exceptions()
 def ls_command(args):
     path_type, context = handle_context.get_command_context(args.path)
     # if context["type"] != constant.CONTEXT_TYPE_ONELAKE:
@@ -18,21 +18,21 @@ def ls_command(args):
     acls_ls.exec_command(args, path_type, context)
 
 
-@handle_custom_exceptions(Command.ACL_RM.value)
+@handle_custom_exceptions()
 def rm_command(args):
     path_type, context = handle_context.get_command_context(args.path)
     # logger.log_warning(constant.WARNING_FABRIC_ADMIN_ROLE, f"acl {args.acls_command}")
     acls_rm.exec_command(args, path_type, context)
 
 
-@handle_custom_exceptions(Command.ACL_GET.value)
+@handle_custom_exceptions()
 def get_command(args):
     path_type, context = handle_context.get_command_context(args.path)
     # logger.log_warning(constant.WARNING_FABRIC_ADMIN_ROLE, f"acl {args.acls_command}")
     acls_get.exec_command(args, path_type, context)
 
 
-@handle_custom_exceptions(Command.ACL_SET.value)
+@handle_custom_exceptions()
 def set_command(args):
     path_type, context = handle_context.get_command_context(args.path)
     # logger.log_warning(constant.WARNING_FABRIC_ADMIN_ROLE, f"acl {args.acls_command}")

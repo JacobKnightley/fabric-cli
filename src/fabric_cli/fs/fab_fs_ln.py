@@ -3,18 +3,18 @@ import re
 from xml.sax.saxutils import escape
 
 from fabric_cli import logger, constant
+from fabric_cli.commands import Command
 from fabric_cli.utils import fab_ui as ui
 from fabric_cli.client import fab_api_shortcuts as shortcut_api
 from fabric_cli.utils import fab_handle_context as handle_context
 from fabric_cli.utils.fab_custom_exception import CustomError
 
-COMMAND = f"{ui.get_os_specific_command('ln')}"
 
 
 def exec_command(args, path_type, context):
 
     if not (args.force or ui.prompt_confirm()):
-        logger.log_warning(constant.WARNING_OPERATION_CANCELLED, COMMAND)
+        logger.log_warning(constant.WARNING_OPERATION_CANCELLED, args.command_path)
         return
 
     args.directory = context["path"]
@@ -23,8 +23,7 @@ def exec_command(args, path_type, context):
     args.shortcutConflictPolicy = "GenerateUniqueName" if args.force else "Abort"
 
     if context["type"] != constant.CONTEXT_TYPE_ONELAKE:
-        logger.log_warning("Not supported", COMMAND)
-        return
+        raise CustomError("Not supported")
 
     if not context["result"]["third_part"].endswith(".Shortcut"):
         raise CustomError(
@@ -84,7 +83,7 @@ def _create_shortcut_from_json(args, target_json):
         "target": {args.type: target_json},
     }
     response = shortcut_api.create_shortcut(args, payload)
-    ui.print_done(f"{COMMAND}: shortcut created \n{response.text}")
+    ui.print_done(f"{args.command_path}: shortcut created \n{response.text}")
 
 
 # Utils

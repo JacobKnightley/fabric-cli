@@ -1,6 +1,7 @@
 import json, base64, os
 
 from fabric_cli import logger, constant
+from fabric_cli.commands import Command
 from fabric_cli.context import Context
 from fabric_cli.utils import fab_ui as ui
 from fabric_cli.client import fab_api_item as item_api
@@ -8,9 +9,9 @@ from fabric_cli.utils import fab_itemtype as types
 from fabric_cli.utils import fab_mem_store as mem_store
 from fabric_cli.utils import fab_util as utils
 from fabric_cli.fs import fab_fs_export as fs_export
+from fabric_cli.utils.fab_custom_exception import CustomError
 
 
-COMMAND = "import"
 
 
 def exec_command(args, path_type, context):
@@ -27,14 +28,13 @@ def exec_command(args, path_type, context):
     if context_function:
         context_function()
     else:
-        logger.log_warning("Not supported", COMMAND)
+        raise CustomError("Not supported")
 
 
 def _import_item(item, workspace_name, args):
 
     if not fs_export._is_supported_for_import_export(item):
-        logger.log_warning(f"'{item}' Not supported", COMMAND)
-        return
+        raise CustomError(f"'{item}' Not supported", constant.ERROR_NOT_SUPPORTED)
 
     path = args.input
 
@@ -56,7 +56,7 @@ def _import_item(item, workspace_name, args):
             payload = _get_payload_for_item_type(path, item_name, item_type)
 
             if item_exists:
-                logger.log_warning("An item with the same name exists", COMMAND)
+                logger.log_warning("An item with the same name exists", args.command_path)
 
                 # Update
                 if ui.prompt_confirm("Do you want to update it?"):

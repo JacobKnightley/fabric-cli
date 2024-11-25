@@ -1,6 +1,7 @@
 import os, re
 
 from fabric_cli import constant, logger
+from fabric_cli.commands import Command
 from fabric_cli.fs import fab_fs as fs
 from fabric_cli.context import Context
 from fabric_cli.utils import fab_ui as ui
@@ -9,9 +10,9 @@ from fabric_cli.client import fab_api_workspace as workspace_api
 from fabric_cli.client import fab_api_item as item_api
 from fabric_cli.client import fab_api_onelake as onelake_api
 from fabric_cli.client import fab_api_shortcuts as shortcut_api
+from fabric_cli.utils.fab_custom_exception import CustomError
 
 
-COMMAND = f"{ui.get_os_specific_command('rm')}"
 
 
 def exec_command(args, path_type, context):
@@ -34,7 +35,7 @@ def exec_command(args, path_type, context):
     if context_function:
         context_function()
     else:
-        logger.log_warning("Not supported", COMMAND)
+        raise CustomError("Not supported")
 
 
 def _rm_workspace(workspace_name, args, force_delete):
@@ -106,7 +107,7 @@ def _rm_workspace(workspace_name, args, force_delete):
                         f"pew pew! {len(selected_items)} items deleted successfully"
                     )
         else:
-            logger.log_warning("Empty workspace. Use -f to remove it", COMMAND)
+            logger.log_warning("Empty workspace. Use -f to remove it", args.command_path)
 
 
 def _rm_item(item, workspace_name, args, force_delete):

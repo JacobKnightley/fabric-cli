@@ -1,6 +1,7 @@
 import json
 
 from fabric_cli import logger, constant
+from fabric_cli.commands import Command
 from fabric_cli.context import Context
 from fabric_cli.utils import fab_ui as ui
 from fabric_cli.utils import fab_itemtype as types
@@ -27,7 +28,7 @@ def exec_command(args, path_type, context):
     if context_function:
         context_function()
     else:
-        logger.log_warning("Not supported at root level", f"acl {args.acls_command}")
+        raise CustomError("Not supported at root level", constant.ERROR_NOT_SUPPORTED)
 
 
 def _ls_acls_workspace(workspace_name, args):
@@ -124,10 +125,9 @@ def _ls_acls_onelake(context, args):
     item_name, item_type = item.split(".", 1)
 
     if types.FabricItemType(item_type) != types.FabricItemType.LAKEHOUSE:
-        logger.log_warning("Only supported for Lakehouse", f"acl {args.acls_command}")
-        return
+        raise CustomError("Only supported for Lakehouse", constant.ERROR_NOT_SUPPORTED)
 
-    logger.log_warning("Requires data access roles enabled", f"acl {args.acls_command}")
+    logger.log_warning("Requires data access roles enabled", args.command_path)
 
     show_details = bool(args.long)
     workspace_name = context["workspace_name"]
@@ -200,7 +200,7 @@ def _ls_acls_onelake(context, args):
         ):
             logger.log_error(
                 f"Universal security disabled in '{item}'",
-                f"acl {args.acls_command}",
+                args.command_path,
             )
             ui.print_grey(f"→ '$open /{workspace_name}/{item}' and enable it")
         else:

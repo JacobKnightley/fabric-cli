@@ -1,10 +1,13 @@
 import json
 
 from fabric_cli import logger, constant
+from fabric_cli.commands import Command
 from fabric_cli.context import Context
 from fabric_cli.utils import fab_ui as ui
 from fabric_cli.utils import fab_mem_store as mem_store
 from fabric_cli.client import fab_api_workspace as api_workspaces
+from fabric_cli.utils.fab_custom_exception import CustomError
+
 
 
 def exec_command(args, path_type, context):
@@ -12,14 +15,14 @@ def exec_command(args, path_type, context):
     if context["type"] == constant.CONTEXT_TYPE_WORKSPACE:
         _rm_acls_workspace(context["workspace_name"], args)
     else:
-        logger.log_warning("Only supported for Workspace", f"acl {args.acls_command}")
+        raise CustomError("Only supported for workspaces", constant.ERROR_NOT_SUPPORTED)
 
 
 def _rm_acls_workspace(workspace_name, args):
 
     if not (args.force or ui.prompt_confirm()):
         logger.log_warning(
-            constant.WARNING_OPERATION_CANCELLED, f"acl {args.acls_command}"
+            constant.WARNING_OPERATION_CANCELLED, args.command_path
         )
         return
 
@@ -38,7 +41,7 @@ def _rm_acls_workspace(workspace_name, args):
         if response.status_code == 200:
             ui.print_done(f"ACL removed")
     else:
-        logger.log_warning(f"'{identity}' not found", f"acl {args.acls_command}")
+        raise CustomError(f"'{identity}' not found", constant.ERROR_NOT_FOUND)
 
 
 # Utils

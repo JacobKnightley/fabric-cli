@@ -10,6 +10,7 @@ from fabric_cli.utils import fab_json_storage as json_storage
 from fabric_cli.client import fab_api_workspace as api_workspaces
 from fabric_cli.client import fab_api_item as api_items
 from fabric_cli.client import fab_api_onelake as api_onelake
+from fabric_cli.utils.fab_custom_exception import CustomError
 
 
 def exec_command(args, path_type, context):
@@ -31,7 +32,7 @@ def exec_command(args, path_type, context):
     if context_function:
         context_function()
     else:
-        logger.log_warning("Not supported at root level", f"acl {args.acls_command}")
+        raise CustomError("Not supported at root level", constant.ERROR_NOT_SUPPORTED)
 
 
 def _get_acls_workspace(workspace_name, args):
@@ -77,8 +78,7 @@ def _get_acls_onelake(context, args):
     item_name, item_type = item.split(".", 1)
 
     if types.FabricItemType(item_type) != types.FabricItemType.LAKEHOUSE:
-        logger.log_warning("Supported for Lakehouses", f"acl {args.acls_command}")
-        return
+        raise CustomError("Supported only for Lakehouses", constant.ERROR_NOT_SUPPORTED)
 
     workspace_id = context["workspace_id"]
     item_id = context["item_id"]

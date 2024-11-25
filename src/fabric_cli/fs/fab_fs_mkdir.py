@@ -1,6 +1,7 @@
 import json, re
 
 from fabric_cli import logger, constant, state_config
+from fabric_cli.commands import Command
 from fabric_cli.fs import fab_fs as fs
 from fabric_cli.context import Context
 from fabric_cli.utils import fab_ui as ui
@@ -13,7 +14,6 @@ from fabric_cli.client import fab_api_onelake as onelake_api
 from fabric_cli.client import fab_api_capacity as capacity_api
 
 
-COMMAND = "mkdir"
 
 
 def exec_command(args, path_type, context):
@@ -32,7 +32,7 @@ def exec_command(args, path_type, context):
     if context_function:
         context_function()
     else:
-        logger.log_warning("Not supported", COMMAND)
+        raise CustomError("Not supported")
 
 
 def _mkdir_workspace(workspace_name, args):
@@ -46,8 +46,7 @@ def _mkdir_workspace(workspace_name, args):
         )
 
     if fs.check_if_workspace_exists(workspace_name):
-        logger.log_warning("A workspace with the same name exists", COMMAND)
-        return
+        raise CustomError("A workspace with the same name exists", constant.ERROR_ALREADY_EXISTS)
 
     ui.print_grey(constant.INFO_MKDIR_CREATING_WORKSPACE)
     ws_name, ws_type = workspace_name.split(".", 1)
@@ -63,10 +62,7 @@ def _mkdir_workspace(workspace_name, args):
     if user_provided_capacity_name:
         exists, payload = _add_capacity_to_payload(args, payload)
         if not exists:
-            logger.log_warning(
-                f"{COMMAND} '{user_provided_capacity_name}' not a valid capacity"
-            )
-            return
+            raise CustomError("'{user_provided_capacity_name}' not a valid capacity", constant.ERROR_INVALID_INPUT)
 
     response = workspace_api.create_workspace(args, payload)
     if response.status_code in (200, 201):
@@ -86,16 +82,13 @@ def _mkdir_workspace(workspace_name, args):
 def _mkdir_item(item, workspace_name, args):
 
     if not _is_supported_for_mkdir(item):
-        logger.log_warning(constant.WARNING_NOT_SUPPORTED_ITEM, COMMAND)
-        return
+        raise CustomError(constant.WARNING_NOT_SUPPORTED_ITEM, constant.ERROR_NOT_SUPPORTED)
 
     if not _is_supported_with_special_characters(item):
-        logger.log_warning(constant.WARNING_INVALID_SPECIAL_CHARACTERS, COMMAND)
-        return
+        raise CustomError(constant.WARNING_INVALID_SPECIAL_CHARACTERS, constant.ERROR_INVALID_INPUT)
 
     if fs.check_if_item_exists(workspace_name, item):
-        logger.log_warning("An item with the same name exists", COMMAND)
-        return
+        raise CustomError("An item with the same name exists", constant.ERROR_ALREADY_EXISTS)
 
     tenant_id = Context().get_tenant_id()
     workspace_id = mem_store.get_workspace_id(tenant_id=tenant_id, name=workspace_name)
@@ -141,8 +134,7 @@ def _mkdir_onelake_directory(context, args):
     item_name, item_type = item.split(".", 1)
 
     if types.FabricItemType(item_type) != types.FabricItemType.LAKEHOUSE:
-        logger.log_warning(constant.WARNING_MKDIR_INVALID_ONELAKE, COMMAND)
-        return
+        raise CustomError(constant.WARNING_MKDIR_INVALID_ONELAKE, constant.ERROR_NOT_SUPPORTED)
 
     workspace_name = context["workspace_name"]
     workspace_id = context["workspace_id"]
@@ -166,7 +158,7 @@ def _mkdir_onelake_directory(context, args):
         if response.status_code in (200, 201):
             ui.print_done(f"'{path_name}' created")
     else:
-        logger.log_warning(constant.WARNING_MKDIR_INVALID_ONELAKE)
+        raise CustomError(constant.WARNING_MKDIR_INVALID_ONELAKE, constant.ERROR_NOT_SUPPORTED)
 
 
 # Utils
