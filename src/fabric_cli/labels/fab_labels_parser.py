@@ -1,4 +1,4 @@
-from fabric_cli import constant
+from fabric_cli.core import fab_constant
 from fabric_cli.utils import fab_ui as ui
 from fabric_cli.utils import fab_error_parser as error_parser
 from fabric_cli.labels import fab_labels as labels
@@ -13,7 +13,9 @@ commands = {
 
 
 def register_parser(subparsers):
-    parser = subparsers.add_parser("label", help=constant.COMMAND_LABELS_DESCRIPTION)
+    parser = subparsers.add_parser(
+        "label", help=fab_constant.COMMAND_LABELS_DESCRIPTION
+    )
     parser.set_defaults(func=show_help)
     labels_subparsers = parser.add_subparsers(dest="labels_command")
 
@@ -52,4 +54,4 @@ def register_parser(subparsers):
 
 
 def show_help(args):
-    ui.display_help(commands, custom_header=constant.COMMAND_LABELS_DESCRIPTION)
+    ui.display_help(commands, custom_header=fab_constant.COMMAND_LABELS_DESCRIPTION)

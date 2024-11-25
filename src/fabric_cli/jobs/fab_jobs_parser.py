@@ -1,4 +1,4 @@
-from fabric_cli import constant
+from fabric_cli.core import fab_constant
 from fabric_cli.utils import fab_ui as ui
 from fabric_cli.utils import fab_error_parser as error_parser
 from fabric_cli.jobs import fab_jobs as jobs
@@ -17,7 +17,7 @@ commands = {
 
 
 def register_parser(subparsers):
-    parser = subparsers.add_parser("job", help=constant.COMMAND_JOBS_DESCRIPTION)
+    parser = subparsers.add_parser("job", help=fab_constant.COMMAND_JOBS_DESCRIPTION)
     parser.set_defaults(func=show_help)
     jobs_subparsers = parser.add_subparsers(dest="jobs_command")
 
@@ -100,6 +100,9 @@ def register_parser(subparsers):
     run_cancel_parser.add_argument(
         "--schedule", action="store_true", help="Schedule runs. Optional"
     )
+    run_cancel_parser.add_argument(
+        "-w", "--wait", action="store_true", help="Wait for the job to cancel. Optional"
+    )
 
     run_cancel_parser.usage = f"{error_parser.get_usage_prog(run_cancel_parser)}"
     run_cancel_parser.set_defaults(func=jobs.run_cancel_command)
@@ -109,7 +112,7 @@ def register_parser(subparsers):
         "# set up pipeline schedule",
         f"$ job run-sch pip1.datapipeline --input <json_input>\n",
         "# set up pipeline schedule and enable it",
-        "$ job run-sch pip1.datapipeline --input <json_input> --enabled",
+        "$ job run-sch pip1.datapipeline --input <json_input> --enable",
     ]
     run_sch_parser = jobs_subparsers.add_parser(
         "run-sch", help="Schedule a job for an item.", examples=sch_examples
@@ -122,7 +125,9 @@ def register_parser(subparsers):
         required=True,
         help="JSON payload, inline or path",
     )
-    run_sch_parser.add_argument("--enable", action="store_true", help="Enable schedule. Optional")
+    run_sch_parser.add_argument(
+        "--enable", action="store_true", help="Enable schedule. Optional"
+    )
 
     run_sch_parser.usage = f"{error_parser.get_usage_prog(run_sch_parser)}"
     run_sch_parser.set_defaults(func=jobs.run_sch_command)
@@ -132,7 +137,7 @@ def register_parser(subparsers):
         "# disable pipeline schedule",
         f"$ job run-update pip1.datapipeline --id <schedule_id> --disabled \n",
         "# update pipeline schedule and enable it",
-        "$ job run-update pip1.datapipeline --id <schedule_id> --input <json_input> --enabled",
+        "$ job run-update pip1.datapipeline --id <schedule_id> --input <json_input> --enable",
     ]
     run_update_parser = jobs_subparsers.add_parser(
         "run-update",
@@ -185,4 +190,4 @@ def register_parser(subparsers):
 
 
 def show_help(args):
-    ui.display_help(commands, custom_header=constant.COMMAND_JOBS_DESCRIPTION)
+    ui.display_help(commands, custom_header=fab_constant.COMMAND_JOBS_DESCRIPTION)

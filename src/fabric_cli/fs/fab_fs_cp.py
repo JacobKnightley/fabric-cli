@@ -1,5 +1,12 @@
-from fabric_cli import logger, constant
-from fabric_cli.commands import Command
+from fabric_cli.core import fab_logger
+from fabric_cli.core import fab_constant
+from fabric_cli.core.fab_hiearchy import (
+    FabricElement,
+    Tenant,
+    Workspace,
+    Item,
+    OneLakeItem,
+)
 from fabric_cli.fs import fab_fs as fs
 from fabric_cli.fs import fab_fs_mv as fs_mv
 from fabric_cli.utils import fab_ui as ui
@@ -7,39 +14,38 @@ from fabric_cli.client import fab_api_onelake as onelake_api
 from fabric_cli.utils.fab_custom_exception import CustomError
 
 
+def exec_command(args, from_context: FabricElement, to_context: FabricElement):
+    args.from_path, args.to_path = from_context.get_path(), to_context.get_path()
 
-def exec_command(args, from_path_type, from_context, to_path_type, to_context):
+    if from_context.get_type() != to_context.get_type():
+        raise CustomError(
+            fab_constant.WARNING_INVALID_PATHS, fab_constant.ERROR_INVALID_INPUT
+        )
 
-    # Source and target paths must be the same type, i.e. Notebook = Notebook
-    if from_context["type"] != to_context["type"]:
-        raise CustomError(constant.WARNING_INVALID_PATHS, constant.ERROR_INVALID_INPUT)
+    if args.force:
+        fab_logger.log_warning("Executing with -f force. Use with caution!")
 
-    args.from_path, args.to_path = from_context["path"], to_context["path"]
-
-    context_type_functions = {
-        constant.CONTEXT_TYPE_WORKSPACE: lambda: fs_mv._move_workspace_if_types_match(
+    if isinstance(from_context, Workspace) and isinstance(to_context, Workspace):
+        fs_mv._move_workspace_if_types_match(
             from_context, to_context, args, delete_from_item=False
-        ),
-        constant.CONTEXT_TYPE_ITEM: lambda: fs_mv._move_item_if_types_match(
+        )
+    elif isinstance(from_context, Item) and isinstance(to_context, Item):
+        fs_mv._move_item_if_types_match(
             from_context,
             to_context,
             args,
             delete_from_item=False,
             rename_supported=False,
-        ),
-        constant.CONTEXT_TYPE_ONELAKE: lambda: _copy_onelake(
-            from_context, to_context, args
-        ),
-    }
-
-    context_function = context_type_functions.get(from_context["type"])
-    if context_function:
-        context_function()
+        )
+    elif isinstance(from_context, OneLakeItem) and isinstance(to_context, OneLakeItem):
+        _copy_onelake(from_context, to_context, args)
     else:
-        raise CustomError(constant.WARNING_INVALID_PATHS)
+        raise CustomError(
+            fab_constant.WARNING_INVALID_PATHS, fab_constant.ERROR_INVALID_INPUT
+        )
 
 
-def _copy_onelake(from_context, to_context, args):
+def _copy_onelake(from_context: OneLakeItem, to_context: OneLakeItem, args):
     # TODO -r, maybe local must be import not cp
     from_path_id, from_path_name, to_path_id, to_path_name = (
         fs.obtain_id_names_for_onelake(from_context, to_context)
@@ -47,13 +53,17 @@ def _copy_onelake(from_context, to_context, args):
     args.from_path, args.to_path = from_path_id, to_path_id
 
     ui.print_grey(f"Copying '{from_path_name}' → '{to_path_name}'...")
-    response_get = onelake_api.get(args)
+
+    # TODO: validate because before was get() and now get_properties()
+    response_get = onelake_api.get_properties(args)
     if response_get.status_code not in (200, 201):
-        raise CustomError("source file not found", constant.ERROR_NOT_FOUND)
+        raise CustomError("source file not found", fab_constant.ERROR_NOT_FOUND)
 
     content = response_get.content
     if not content:
-        raise CustomError("Invalid copy, source is empty", constant.ERROR_INVALID_INPUT)
+        raise CustomError(
+            "Invalid copy, source is empty", fab_constant.ERROR_INVALID_INPUT
+        )
 
     response = onelake_api.touch_file(args)
     if response.status_code == 201:

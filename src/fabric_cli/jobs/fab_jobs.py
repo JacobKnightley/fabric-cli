@@ -1,72 +1,83 @@
-import json
+import json, time
 
-from fabric_cli import logger, constant
-from fabric_cli.context import ItemType
-from fabric_cli.commands import Command
+from fabric_cli.core import fab_constant
 from fabric_cli.jobs import fab_jobs_run as jobs_run
 from fabric_cli.jobs import fab_jobs_run_list as jobs_run_list
 from fabric_cli.jobs import fab_jobs_run_cancel as jobs_run_cancel
 from fabric_cli.jobs import fab_jobs_run_sch as jobs_run_sch
 from fabric_cli.jobs import fab_jobs_run_status as jobs_run_status
 from fabric_cli.jobs import fab_jobs_run_update as jobs_run_update
-from fabric_cli.utils import fab_ui as ui
 from fabric_cli.utils import fab_handle_context as handle_context
-from fabric_cli.utils.fab_custom_exception import CustomError
+from fabric_cli.core.fab_commands import Command
+from fabric_cli.core.fab_hiearchy import Item
 from fabric_cli.utils.fab_error_parser import handle_custom_exceptions
+from fabric_cli.utils.fab_custom_exception import CustomError
+from fabric_cli.utils import fab_ui as ui
+from fabric_cli.core import fab_logger
+from fabric_cli.client import fab_api_jobs as jobs_api
 
 
+@handle_custom_exceptions()
 def run_command(args):
-    try:
-        args.wait = None
-        _add_item_props_to_args(args)
-        _validate_item_type(args)
-        _parse_config_args(args)
-        if args.jobs_command == "start":
-            ui.print_grey(f"Starting job (async) for '{args.item}'...")
-        if args.jobs_command == "run":
-            ui.print_grey(f"Running job (sync) for '{args.item}'...")
-            args.wait = True
-        jobs_run.exec_command(args)
-    except CustomError as e:
-        # Both job run and job start commands are using the same function, hence, using jobs_command to log the correct command
-        logger.log_error(e, "job " + args.jobs_command)
+    context = handle_context.get_command_context(args.path)
+    context.check_command_support(Command.JOB_RUN)
+    _add_item_props_to_args(args, context)
+    args.jobType = context.get_job_type()
+    _parse_config_args(args)
+    if args.jobs_command == "start":
+        ui.print_grey(f"Starting job (async) for '{args.item}'...")
+        args.wait = False
+    if args.jobs_command == "run":
+        ui.print_grey(f"Running job (sync) for '{args.item}'...")
+        args.wait = True
+    jobs_run.exec_command(args, context)
 
 
 @handle_custom_exceptions()
 def run_list_command(args):
-    _add_item_props_to_args(args)
-    _validate_item_type(args)
-    jobs_run_list.exec_command(args)
+    context = handle_context.get_command_context(args.path)
+    context.check_command_support(Command.JOB_RUN_LIST)
+    _add_item_props_to_args(args, context)
+    args.jobType = context.get_job_type()
+    jobs_run_list.exec_command(args, context)
 
 
 @handle_custom_exceptions()
 def run_cancel_command(args):
-    _add_item_props_to_args(args)
-    _validate_item_type(args)
-    jobs_run_cancel.exec_command(args)
+    context = handle_context.get_command_context(args.path)
+    context.check_command_support(Command.JOB_RUN_CANCEL)
+    _add_item_props_to_args(args, context)
+    args.jobType = context.get_job_type()
+    jobs_run_cancel.exec_command(args, context)
 
 
 @handle_custom_exceptions()
 def run_sch_command(args):
-    _add_item_props_to_args(args)
-    _validate_item_type(args)
+    context = handle_context.get_command_context(args.path)
+    context.check_command_support(Command.JOB_RUN_SCH)
+    _add_item_props_to_args(args, context)
+    args.jobType = context.get_job_type()
     _parse_config_args(args)
-    jobs_run_sch.exec_command(args)
+    jobs_run_sch.exec_command(args, context)
 
 
 @handle_custom_exceptions()
 def run_status_command(args):
-    _add_item_props_to_args(args)
-    _validate_item_type(args)
-    jobs_run_status.exec_command(args)
+    context = handle_context.get_command_context(args.path)
+    context.check_command_support(Command.JOB_RUN_STATUS)
+    _add_item_props_to_args(args, context)
+    args.jobType = context.get_job_type()
+    jobs_run_status.exec_command(args, context)
 
 
 @handle_custom_exceptions()
 def run_update_command(args):
-    _add_item_props_to_args(args)
-    _validate_item_type(args)
+    context = handle_context.get_command_context(args.path)
+    context.check_command_support(Command.JOB_RUN_UPDATE)
+    _add_item_props_to_args(args, context)
+    args.jobType = context.get_job_type()
     _parse_config_args(args)
-    jobs_run_update.exec_command(args)
+    jobs_run_update.exec_command(args, context)
 
 
 # Utils
@@ -76,7 +87,7 @@ def parse_instance_parameters(args):
 
 def _parse_config_args(args):
     # Helper function to parse the execution data into a correct json format
-    if getattr(args, "json", None) is None:
+    if getattr(args, "input", None) is None:
         args.configuration = None
         return
 
@@ -88,7 +99,7 @@ def _parse_config_args(args):
     else:
         raise CustomError(
             f"Invalid JSON content: {args.input}.",
-            constant.ERROR_NOT_RUNNABLE,
+            fab_constant.ERROR_NOT_RUNNABLE,
         )
 
     if normalized_content.startswith("{") and normalized_content.endswith("}"):
@@ -102,64 +113,57 @@ def _parse_config_args(args):
         except Exception as e:
             raise CustomError(
                 f"Invalid JSON content: {normalized_content}. Error: {str(e)}",
-                constant.ERROR_NOT_RUNNABLE,
+                fab_constant.ERROR_NOT_RUNNABLE,
             )
 
     args.configuration = json.dumps(configuration)
     args.input = None
 
 
-def _add_item_props_to_args(args):
-
-    path_type, context = handle_context.get_command_context(args.path)
-    if context["type"] != "item":
-        raise CustomError(
-            "Invalid path. Please provide a valid item path.",
-            constant.ERROR_NOT_RUNNABLE,
-        )
-    args.ws_id = context["workspace_id"]
-    args.item_id = context["item_id"]
-    args.item_type = context["item_name"].split(".")[1]
-    args.item = context["item_name"]
+def _add_item_props_to_args(args, context: Item):
+    # Add the item properties to the args
+    args.ws_id = context.get_workspace_id()
+    args.item_id = context.get_id()
+    args.item_type = context.get_type()
+    args.item = context.get_name()
 
 
-job_type_mapping = {
-    ItemType.SPARK_JOB_DEFINITION: "sparkjob",  #  {"commandLineArguments": "--param1 TEST --param2 1234"}
-    ItemType.NOTEBOOK: "RunNotebook",  # { "parameters": {"param1": {"value": "FullPipeline", "type": "string"}, "param2": { "value": 2, "type": "int" } }}
-    ItemType.DATA_PIPELINE: "Pipeline",  # {"parameters": { "param1": "FullPipeline", "param2": 2 }}
-    ItemType.LAKEHOUSE: "TableMaintenance",  # {"tableName": "orders", "optimizeSettings": {"vOrder": true, "zOrderBy": ["account_id"]}, "vacuumSettings": {"retentionPeriod": "7.01:00:00"}}
-}
+def wait_for_job_completion(ws_id, item_id, job_ins_id, retry_after, retry_count):
 
+    args = type("", (), {})()
+    args.ws_id = ws_id
+    args.item_id = item_id
+    args.instance_id = job_ins_id
+    retry_number = 0
 
-def _get_job_type(item_type):
-    if item_type in job_type_mapping:
-        return job_type_mapping[item_type]
-    else:
-        logger.log_error(
-            f"Unsupported item type: {item_type}.", constant.ERROR_NOT_RUNNABLE
-        )
-        return None
+    while retry_number < retry_count:
+        # ui.print_grey(f"Waiting {retry_after} sec. for job instance to finish...")
+        time.sleep(retry_after)
+        response = jobs_api.get_item_job_instance(args)
 
+        if response.status_code == 200:
+            content = json.loads(response.text)
+            status = content["status"]
 
-def _validate_item_type(args):
-    match args.item_type.lower():
-        case "notebook":
-            item_type = ItemType.NOTEBOOK
-        case "lakehouse":
-            item_type = ItemType.LAKEHOUSE
-        case "sparkjobdefinition":
-            item_type = ItemType.SPARK_JOB_DEFINITION
-        case "datapipeline":
-            item_type = ItemType.DATA_PIPELINE
-        case _:
-            logger.log_error(
-                f"Unsupported item type: {args.item_type}.", constant.ERROR_NOT_RUNNABLE
-            )
+            # Available statuses are: NotStarted, InProgress, Completed, Deduped, Failed, Cancelled
+            if status in ["Completed", "Cancelled", "Deduped"]:
+                ui.print_done(f"Job instance finished with status: {status}")
+                # ui.print_entries_unix_style([content], content.keys(), header=True)
+                return
+            elif status == "Failed":
+                fab_logger.log_error(f"Job instance finished with status: {status}")
+                ui.print_entries_unix_style([content], content.keys(), header=True)
+                return
+            elif status in ["NotStarted", "InProgress"]:
+                ui.print_grey(f"∟ Job instance status: {status}")
+            else:
+                fab_logger.log_warning(f"Unknown Job instance status: {status}")
+                ui.print_entries_unix_style([content], content.keys(), header=True)
+                return
+        retry_number += 1
 
-    args.jobType = _get_job_type(item_type)
-
-    # If jobType is provided and is Auto, get the job type based on the item type
-    # if not args.jobType:
-    #     return
-    # if args.jobType == "Auto":
-    #     args.jobType = _get_job_type(item_type)
+    total_wait_time = retry_number * retry_after
+    fab_logger.log_warning(
+        f"Job {job_ins_id} timed out with status {status} after {total_wait_time} seconds"
+    )
+    ui.print_entries_unix_style([content], content.keys(), header=True)

@@ -1,7 +1,7 @@
 import json
 import jmespath
 
-from fabric_cli import logger
+from fabric_cli.core import fab_logger
 from fabric_cli.utils import fab_ui as ui
 
 
@@ -22,7 +22,9 @@ def search(definition, json_path, verbose=False):
             if "." or "*" == json_path:
                 return json.dumps(definition, indent=2)
             else:
-                logger.log_error("Not a valid jmespath query (https://jmespath.org)")
+                fab_logger.log_error(
+                    "Not a valid jmespath query (https://jmespath.org)"
+                )
                 return None
 
 

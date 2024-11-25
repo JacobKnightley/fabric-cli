@@ -1,44 +1,43 @@
 import json
+import json
 
-from fabric_cli import logger, constant
-from fabric_cli.commands import Command
+from fabric_cli.core.fab_hiearchy import (
+    FabricElement,
+    Tenant,
+    Workspace,
+    VirtualWorkspace,
+    Item,
+    VirtualWorkspaceItem,
+    OneLakeItem,
+)
+from fabric_cli.core.fab_types import VirtualWorkspaceType
 from fabric_cli.fs import fab_fs as fs
 from fabric_cli.utils import fab_ui as ui
-from fabric_cli.utils import fab_itemtype as types
 from fabric_cli.utils import fab_mem_store as mem_store
-from fabric_cli.context import Context
 from fabric_cli.client import fab_api_onelake as onelake_api
 from fabric_cli.client import fab_api_capacity as capacity_api
 from fabric_cli.client import fab_api_workspace as workspace_api
-from fabric_cli.client import fab_api_tables as tables_api
+from fabric_cli.core.fab_commands import Command
 from fabric_cli.utils.fab_custom_exception import CustomError
 
 
+def exec_command(args, context: FabricElement):
+
+    if isinstance(context, Tenant):
+        _ls_workspaces(context, args)
+    elif isinstance(context, VirtualWorkspace):
+        _ls_virtual_workspace(context, args)
+    elif isinstance(context, Workspace):
+        _ls_workspace_items(context, args)
+    elif isinstance(context, Item):
+        _ls_item_folders(context, args)
+    elif isinstance(context, OneLakeItem):
+        _ls_onelake(context, args)
 
 
-def exec_command(args, path_type, context):
-
-    context_type_functions = {
-        constant.CONTEXT_TYPE_TENANT: lambda: _ls_workspaces(args),
-        constant.CONTEXT_TYPE_WORKSPACE: lambda: _ls_workspace_items(
-            context["workspace_name"], args
-        ),
-        constant.CONTEXT_TYPE_ITEM: lambda: _ls_item_folders(
-            context["item_name"], context["workspace_name"], args
-        ),
-        constant.CONTEXT_TYPE_ONELAKE: lambda: _ls_onelake(
-            context["result"], context, args
-        ),
-    }
-
-    context_function = context_type_functions.get(context["type"])
-    if context_function:
-        context_function()
-
-
-def _ls_workspaces(args):
+def _ls_workspaces(tenant: Tenant, args):
     show_details = bool(args.long)
-    workspaces = mem_store.get_workspaces(Context().get_tenant_id())
+    workspaces = mem_store.get_workspaces(tenant)
 
     if workspaces:
         sorted_workspaces = _get_sorted_workspaces(workspaces)
@@ -48,6 +47,8 @@ def _ls_workspaces(args):
             sorted_workspaces = _enrich_workspaces_with_details(
                 sorted_workspaces, workspaces_details, capacities
             )
+            for vws in [{"name": x.value} for x in VirtualWorkspaceType]:
+                sorted_workspaces.append(vws)
 
         columns = (
             ["name", "id", "capacityName", "capacityId", "capacityRegion"]
@@ -57,16 +58,43 @@ def _ls_workspaces(args):
         ui.print_entries_unix_style(sorted_workspaces, columns, header=show_details)
 
 
-def _ls_workspace_items(workspace_name, args):
+def _ls_virtual_workspace(virtual_workspace: VirtualWorkspace, args):
     show_details = bool(args.long)
-    tenant_id = Context().get_tenant_id()
+    match virtual_workspace.get_vws_type():
+        case VirtualWorkspaceType.CAPACITY:
+            _ls_capacities(virtual_workspace, args, show_details)
+        case _:
+            ui.print_grey("Not Supported")
 
-    workspace_id = mem_store.get_workspace_id(tenant_id, workspace_name)
-    ws_items = mem_store.get_workspace_items(tenant_id, workspace_id)
+
+def _ls_capacities(vws: VirtualWorkspace, args, show_details):
+    capacities = mem_store.get_capacities(vws.get_tenant())
+    sorted_capacities = _get_sorted_vwitems(capacities)
+
+    if show_details:
+        capacities = capacity_api.list_capacities(args)
+        if capacities.status_code in {200, 201}:
+            capacities = json.loads(capacities.text)["value"]
+            for capacity in sorted_capacities:
+                capacity_details: dict[str, str] = next(
+                    (c for c in capacities if c["id"] == capacity["id"]), {}
+                )
+                capacity["sku"] = capacity_details.get("sku", "Unknown")
+                capacity["region"] = capacity_details.get("region", "Unknown")
+                capacity["state"] = capacity_details.get("state", "Unknown")
+
+    columns = ["id", "name", "sku", "region", "state"] if show_details else ["name"]
+    ui.print_entries_unix_style(sorted_capacities, columns, header=show_details)
+
+
+def _ls_workspace_items(workspace: Workspace, args):
+    show_details = bool(args.long)
+
+    ws_items: list[Item] = mem_store.get_workspace_items(workspace)
 
     if ws_items:
         sorted_items = sorted(
-            [{"name": name, "id": item_id} for item_id, name in ws_items],
+            [{"name": item.get_name(), "id": item.get_id()} for item in ws_items],
             key=lambda item: item["name"],
         )
 
@@ -74,18 +102,11 @@ def _ls_workspace_items(workspace_name, args):
         ui.print_entries_unix_style(sorted_items, columns, header=show_details)
 
 
-def _ls_item_folders(item_name, workspace_name, args):
-
-    if not _is_supported_for_onelake(item_name):
-        raise CustomError(constant.WARNING_INVALID_LS_ONELAKE, constant.ERROR_NOT_SUPPORTED)
+def _ls_item_folders(item: Item, args):
 
     show_details = bool(args.long)
-    tenant_id = Context().get_tenant_id()
 
-    workspace_id = mem_store.get_workspace_id(tenant_id, workspace_name)
-    item_id = mem_store.get_item_id(tenant_id, workspace_id, item_name)
-
-    args.directory = f"{workspace_id}/{item_id}"
+    args.directory = item.get_path_id().strip("/")
     response = onelake_api.list_tables_files(args)
 
     if response.status_code in (200, 201):
@@ -101,22 +122,15 @@ def _ls_item_folders(item_name, workspace_name, args):
         ui.print_entries_unix_style(paths, columns, header=show_details)
 
 
-def _ls_onelake(result, context, args):
-
-    item = context["item_name"]
-    if not _is_supported_for_onelake(item):
-        raise CustomError(constant.WARNING_INVALID_LS_ONELAKE, constant.ERROR_NOT_SUPPORTED)
+def _ls_onelake(onelake: OneLakeItem, args):
 
     show_details = bool(args.long)
-    tenant_id = Context().get_tenant_id()
-    workspace_name = context["workspace_name"]
-    third_part = result["third_part"]
 
-    third_part = fs.remove_dotshortcut_from_path_for_onelake(third_part)
-    workspace_id = mem_store.get_workspace_id(tenant_id, workspace_name)
-    item_id = mem_store.get_item_id(tenant_id, workspace_id, item)
+    local_path = fs.remove_dotshortcut_from_path_for_onelake(onelake.get_local_path())
+    workspace_id = onelake.get_workspace_id()
+    item_id = onelake.get_item_id()
 
-    args.directory = f"{workspace_id}/?recursive=false&resource=filesystem&directory={item_id}/{third_part}&getShortcutMetadata=true"
+    args.directory = f"{workspace_id}/?recursive=false&resource=filesystem&directory={item_id}/{local_path}&getShortcutMetadata=true"
     response = onelake_api.list_tables_files_recursive(args)
 
     # TODO for Lakehouse call the list Tables and double check and add "format e.g. Delta + table_type Managed or External"
@@ -135,7 +149,7 @@ def _ls_onelake(result, context, args):
 
             if paths:
                 for entry in paths:
-                    _update_entry_name_and_type(entry, third_part)
+                    _update_entry_name_and_type(entry, local_path)
 
                 columns = (
                     ["permissions", "lastModified", "name", "type"]
@@ -147,25 +161,10 @@ def _ls_onelake(result, context, args):
                 ui.print_grey("[]")
 
 
-# Utils
-# TODO [J] move to Hierarchy refactor
-def _is_supported_for_onelake(item):
-    item_name, item_type = item.split(".", 1)
-
-    supported_types = {
-        types.FabricItemType.LAKEHOUSE,
-        types.FabricItemType.SPARK_JOB_DEFINITION,
-        types.FabricItemType.WAREHOUSE,
-        types.FabricItemType.KQL_DATABASE,
-        types.FabricItemType.MIRRORED_DATABASE,
-        types.FabricItemType.SEMANTIC_MODEL,
-    }
-
-    return types.FabricItemType(item_type) in supported_types
-
-
-def _get_sorted_workspaces(workspaces):
-    sorted_workspaces = [{"name": name, "id": id_} for id_, name in workspaces]
+def _get_sorted_workspaces(workspaces: list[Workspace]) -> list[dict[str, str]]:
+    sorted_workspaces = [
+        {"name": ws.get_name(), "id": ws.get_id()} for ws in workspaces
+    ]
     return sorted(sorted_workspaces, key=lambda item: item["name"])
 
 
@@ -179,7 +178,9 @@ def _get_capacities_and_workspaces(args):
     return capacities, workspaces
 
 
-def _enrich_workspaces_with_details(sorted_workspaces, workspaces_dict, capacities):
+def _enrich_workspaces_with_details(
+    sorted_workspaces, workspaces_dict, capacities
+) -> list[dict[str, str]]:
     for workspace in sorted_workspaces:
         workspace_details = workspaces_dict.get(workspace["id"])
         if workspace_details:
@@ -191,8 +192,8 @@ def _enrich_workspaces_with_details(sorted_workspaces, workspaces_dict, capaciti
     return sorted_workspaces
 
 
-def _update_entry_name_and_type(entry, third_part):
-    original_name = entry["name"].split(f"/{third_part}")[-1]
+def _update_entry_name_and_type(entry, local_path):
+    original_name = entry["name"].split(f"/{local_path}")[-1]
 
     if entry.get("isShortcut"):
         entry["name"] = f"{original_name}.Shortcut"
@@ -206,3 +207,8 @@ def _update_entry_name_and_type(entry, third_part):
     else:
         entry["name"] = original_name
         entry["type"] = "File"
+
+
+def _get_sorted_vwitems(items: list[VirtualWorkspaceItem]):
+    sorted_items = [{"name": cp.get_name(), "id": cp.get_id()} for cp in items]
+    return sorted(sorted_items, key=lambda item: item["name"])

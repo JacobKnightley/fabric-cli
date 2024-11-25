@@ -17,6 +17,7 @@ setup(
         "prompt_toolkit>=3.0.41",
         "cachetools>=5.5.0",
         "jmespath",
+        "pyyaml==6.0.2",
     ],
     python_requires=">=3.10",
     entry_points={

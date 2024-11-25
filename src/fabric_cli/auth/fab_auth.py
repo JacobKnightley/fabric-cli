@@ -1,11 +1,13 @@
 import jwt
 
-from fabric_cli import constant, logger
+from fabric_cli.core import fab_logger
+from fabric_cli.core import fab_constant as fab_constant
+from fabric_cli.core import fab_constant
 from fabric_cli.utils.fab_custom_exception import CustomError
 from fabric_cli.utils import fab_ui as ui
-from fabric_cli.utils.fab_auth import FabAuth
 from fabric_cli.utils import fab_mem_store as mem_store
-from fabric_cli import constant as constant
+from fabric_cli.core.fab_context import Context
+from fabric_cli.utils.fab_auth import FabAuth
 
 
 def init(args):
@@ -19,13 +21,17 @@ def init(args):
 
     if any([args.username, args.password]):
         if not all([args.username, args.tenant, args.password]):
-            raise CustomError("-u/--username, -p/--password and -t/--tenant all must be provided", constant.ERROR_INVALID_INPUT)
+            raise CustomError(
+                "-u/--username, -p/--password and -t/--tenant all must be provided",
+                constant.ERROR_INVALID_INPUT,
+            )
         else:
             FabAuth().set_access_mode("service_principal")
             FabAuth().set_tenant(args.tenant)
             FabAuth().set_spn(args.username, args.password)
-            FabAuth().acquire_token_spn(scope=constant.SCOPE_FABRIC_DEFAULT)
-            FabAuth().acquire_token_spn(scope=constant.SCOPE_ONELAKE_DEFAULT)
+            FabAuth().acquire_token_spn(scope=fab_constant.SCOPE_FABRIC_DEFAULT)
+            FabAuth().acquire_token_spn(scope=fab_constant.SCOPE_ONELAKE_DEFAULT)
+            Context().set_context(FabAuth().get_tenant())
     else:
         selected_auth = ui.prompt_select_item(
             "How would you like to authenticate Fabric CLI?", auth_options
@@ -37,11 +43,12 @@ def init(args):
                     FabAuth().set_tenant(args.tenant)
                 FabAuth().set_access_mode("user")
                 FabAuth().get_access_token(
-                    scope=constant.SCOPE_FABRIC_DEFAULT, interactive_renew=True
+                    scope=fab_constant.SCOPE_FABRIC_DEFAULT, interactive_renew=True
                 )
-                FabAuth().get_access_token(scope=constant.SCOPE_ONELAKE_DEFAULT)
+                FabAuth().get_access_token(scope=fab_constant.SCOPE_ONELAKE_DEFAULT)
+                Context().set_context(FabAuth().get_tenant())
             elif selected_auth == "Service principal authentication":
-                logger.log_warning(
+                fab_logger.log_warning(
                     "Ensure tenant setting is enabled for Service Principal auth",
                     f"auth {args.auth_command}",
                 )
@@ -61,8 +68,9 @@ def init(args):
                 FabAuth().set_access_mode("service_principal")
                 FabAuth().set_tenant(tenant_id)
                 FabAuth().set_spn(client_id, client_secret)
-                FabAuth().acquire_token_spn(scope=constant.SCOPE_FABRIC_DEFAULT)
-                FabAuth().acquire_token_spn(scope=constant.SCOPE_ONELAKE_DEFAULT)
+                FabAuth().acquire_token_spn(scope=fab_constant.SCOPE_FABRIC_DEFAULT)
+                FabAuth().acquire_token_spn(scope=fab_constant.SCOPE_ONELAKE_DEFAULT)
+                Context().set_context(FabAuth().get_tenant())
 
         except KeyboardInterrupt:
             return False
@@ -72,24 +80,25 @@ def init(args):
 def logout(args):
     FabAuth().logout()
     mem_store.clear_caches()
+    Context().reset_context()
     ui.print_done("Logged out of Fabric account")
 
 
 def status(args):
     upn = _get_token_info_from_bearer_token(
-        FabAuth()._get_token(constant.SCOPE_FABRIC_DEFAULT)
+        FabAuth()._get_token(fab_constant.SCOPE_FABRIC_DEFAULT)
     ).get("upn")
     oid = _get_token_info_from_bearer_token(
-        FabAuth()._get_token(constant.SCOPE_FABRIC_DEFAULT)
+        FabAuth()._get_token(fab_constant.SCOPE_FABRIC_DEFAULT)
     ).get("oid")
     # auth_file_path = FabAuth()._get_auth_file()
     tenant_id = FabAuth().get_tenant_id()
     fabric_secret = (
-        FabAuth()._get_token(constant.SCOPE_FABRIC_DEFAULT)[:4]
+        FabAuth()._get_token(fab_constant.SCOPE_FABRIC_DEFAULT)[:4]
         + "************************************"
     )
     storage_secret = (
-        FabAuth()._get_token(constant.SCOPE_ONELAKE_DEFAULT)[:4]
+        FabAuth()._get_token(fab_constant.SCOPE_ONELAKE_DEFAULT)[:4]
         + "************************************"
     )
 

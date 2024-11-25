@@ -1,6 +1,7 @@
 import json, os
 
 from cryptography.fernet import Fernet
+from fabric_cli.utils.fab_files import load_json_from_path
 
 # config_file = 'config.json'
 config_file = os.path.join(os.path.dirname(os.path.abspath(__file__)), "config.json")
@@ -14,7 +15,7 @@ auth_file = os.path.join(
 _key = Fernet.generate_key()
 
 
-def read_config(file_path):
+def read_config(file_path) -> dict:
     try:
         with open(file_path, "r") as file:
             return json.load(file)
@@ -58,6 +59,6 @@ def get_secure_config(key):
 
 def list_configs():
     config = read_config(config_file)
-    #auth_config = read_config(auth_file)
-    #return {**config, **auth_config}
+    # auth_config = read_config(auth_file)
+    # return {**config, **auth_config}
     return {**config}

@@ -1,8 +1,16 @@
 import json, os, base64
 
-from fabric_cli.commands import Command
-from fabric_cli.context import Context
-from fabric_cli import logger, constant
+from fabric_cli.core.fab_commands import Command
+from fabric_cli.core import fab_constant
+from fabric_cli.core.fab_hiearchy import (
+    FabricElement,
+    Tenant,
+    Workspace,
+    Item,
+    OneLakeItem,
+)
+from fabric_cli.core.fab_types import OneLakeItemType
+from fabric_cli.core import fab_logger
 from fabric_cli.fs import fab_fs_get as fs_get
 from fabric_cli.fs import fab_fs_rm as fs_rm
 from fabric_cli.client import fab_api_workspace as workspace_api
@@ -14,44 +22,39 @@ from fabric_cli.utils.fab_custom_exception import CustomError
 from fabric_cli.utils import fab_util as utils
 
 
+def exec_command(args, context: FabricElement):
+
+    if not (args.force or ui.prompt_confirm()):
+        fab_logger.log_warning(fab_constant.WARNING_OPERATION_CANCELLED)
+        return
+
+    if bool(args.force):
+        fab_logger.log_warning("Executing with -f force. Use with caution!")
+
+    if isinstance(context, Workspace):
+        _set_workspace(context, args)
+    elif isinstance(context, Item):
+        _set_item(context, args)
+    elif isinstance(context, OneLakeItem):
+        if context.get_nested_type() == OneLakeItemType.SHORTCUT:
+            _set_shortcut(context, args)
+        else:
+            raise CustomError("Not supported")
 
 
-def exec_command(args, path_type, context):
-
-    args.input = utils.process_nargs(args.output)
-    args.query = utils.process_nargs(args.query)
-
-    context_type_functions = {
-        constant.CONTEXT_TYPE_WORKSPACE: lambda: _set_workspace(
-            context["workspace_name"], args
-        ),
-        constant.CONTEXT_TYPE_ITEM: lambda: _set_item(
-            context["item_name"], context["workspace_name"], args
-        ),
-        constant.CONTEXT_TYPE_ONELAKE: lambda: _set_onelake(context, args),
-    }
-
-    context_function = context_type_functions.get(context["type"])
-    if context_function:
-        context_function()
-    else:
-        raise CustomError("Not supported")
-
-
-def _set_workspace(workspace_name, args):
+def _set_workspace(workspace: Workspace, args):
+    """Set workspace property"""
 
     if not _is_json_path_valid(args.query):
         raise CustomError(
-            "Property not supported. Supported properties are 'displayName' and 'description'"
-            , constant.ERROR_NOT_SUPPORTED
+            "Property not supported. Supported properties are 'displayName' and 'description'",
+            fab_constant.ERROR_NOT_SUPPORTED,
         )
 
     # Get workspace, verbose and no output
     args.verbose = True
     args.output = None
-    workspace_def, workspace_id = fs_get._get_workspace(
-        workspace_name, args, debug=False
-    )
+    workspace_def = fs_get._get_workspace_definition(workspace, args, debug=False)
 
     json_payload, updated_def = _confirm_and_update_resource(
         workspace_def, args, decode_encode=False
@@ -62,36 +65,33 @@ def _set_workspace(workspace_name, args):
         updated_def, definition=False
     )
 
-    args.ws_id = workspace_id
+    args.ws_id = workspace.get_id()
     json_workspace = json.dumps(item_properties_to_update)
 
-    ui.print_grey(f"Setting the property for '{workspace_name}'...")
+    ui.print_grey(f"Setting the property for '{workspace.get_name()}'...")
     response = workspace_api.update_workspace(args, json_workspace)
 
     if response.status_code == 200:
         # Update mem_store
-        new_ws_name = item_properties_to_update["displayName"]
-        mem_store.upsert_workspace_to_cache(
-            Context().get_tenant_id(), f"{new_ws_name}.Workspace", workspace_id
-        )
+        workspace._name = item_properties_to_update["displayName"]
+        mem_store.upsert_workspace_to_cache(workspace)
 
         ui.print_done("Completed")
 
 
-def _set_item(item, workspace_name, args):
+def _set_item(item: Item, args):
+    """Set item property"""
 
     args.output = None
 
     if not _is_json_path_valid(args.p):
         raise CustomError(
-            "Property not supported. Supported properties are 'displayName', 'description' and 'definition'"
-            , constant.ERROR_NOT_SUPPORTED
+            "Property not supported. Supported properties are 'displayName', 'description' and 'definition'",
+            fab_constant.ERROR_NOT_SUPPORTED,
         )
 
     # Get item
-    item_def, item_id, workspace_id = fs_get._get_item_with_metadata(
-        item, workspace_name, args, decode=False
-    )
+    item_def = fs_get._get_item(item, args)
 
     # Update item
     json_payload, updated_def = _confirm_and_update_resource(
@@ -103,13 +103,14 @@ def _set_item(item, workspace_name, args):
         updated_def
     )
 
-    args.ws_id = workspace_id
-    args.id = item_id
+    args.ws_id = item.get_workspace_id()
+    args.id = item.get_id()
     json_payload = json.dumps(definition_base64_to_update)
     json_item = json.dumps(item_properties_to_update)
-    item_name, item_type = item.split(".", 1)
 
-    ui.print_grey(f"{args.command_path}: Setting the property for '{item}'...")
+    ui.print_grey(
+        f"{args.command_path}: Setting the property for '{item.get_name()}'..."
+    )
     item_api.update_item(args, json_item)
 
     # Only update definition for those supported TODO with --input check
@@ -119,42 +120,26 @@ def _set_item(item, workspace_name, args):
 
     # Update mem_store
     new_item_name = item_properties_to_update["displayName"]
-    mem_store.upsert_item_to_cache(
-        Context().get_tenant_id(),
-        workspace_id,
-        f"{new_item_name}.{item_type}",
-        item_id,
-    )
+    item._name = new_item_name
+    mem_store.upsert_item_to_cache(item)
 
     ui.print_done("Completed")
 
 
-def _set_onelake(context, args):
-    if _is_shortcut(context):
-        _set_shortcut(context, args)
-    else:
-        raise CustomError("Not supported")
-
-
-def _set_shortcut(context, args):
-
-    workspace_name = context["workspace_name"]
-    item = context["item_name"]
-    shortcut_full_path = context["result"]["third_part"]
+def _set_shortcut(onelake: OneLakeItem, args):
+    """Set shortcut property"""
 
     # Check if the provided JSON path is valid.
     if not _is_json_path_valid_shortcut(args.p):
         raise CustomError(
-            "Property not supported. Supported properties are 'name'"
-            , constant.ERROR_NOT_SUPPORTED
+            "Property not supported. Supported properties are 'name'",
+            fab_constant.ERROR_NOT_SUPPORTED,
         )
 
     # Get shortcut
     args.output = None
     args.verbose = True
-    shortcut_def = shortcut_api._get_shortcut(
-        workspace_name, item, shortcut_full_path, args, debug=False
-    )
+    shortcut_def = fs_get._get_shortcut(onelake, args, debug=False)
     current_name = shortcut_def.get("name", "")
 
     # Read new values from the user and retireve updated shortcut definition with the new values.
@@ -165,8 +150,9 @@ def _set_shortcut(context, args):
     # Check if the new name matches the existing name
     new_name = updated_def.get("name", "")
     if new_name == current_name:
-        logger.log_warning(
-            "The new name matches the existing name. No changes will be made.", args.command_path
+        fab_logger.log_warning(
+            "The new name matches the existing name. No changes will be made.",
+            args.command_path,
         )
         return
 
@@ -178,10 +164,10 @@ def _set_shortcut(context, args):
     # Create a new shortcut with the updated values
     args.shortcutConflictPolicy = "Abort"
     create_response = shortcut_api.create_shortcut(args, json_payload)
-    ui.print_done("new shortcut created. \n{create_response.text}", args.command_path)
+    ui.print_done(f"new shortcut created. \n{create_response.text}")
 
     # Delete the old shortcut
-    fs_rm._rm_onelake(context, args, recursive=False, force_delete=bool(args.force))
+    fs_rm._rm_onelake(onelake, args, force_delete=bool(args.force))
 
 
 def _replace_value(json_obj, json_path, replacement):
@@ -278,7 +264,7 @@ def _confirm_and_update_resource(resource_def, args, decode_encode=False):
         updated_def = _replace_value(resource_def, json_path, input)
         json_payload = json.dumps(updated_def)
 
-    logger.log_warning(
+    fab_logger.log_warning(
         "Modifying properties may lead to unintended consequences", args.command_path
     )
 
@@ -380,11 +366,3 @@ def _is_json_path_valid(json_path):
 def _is_json_path_valid_shortcut(json_path):
     json_path_lower = json_path.lower()
     return json_path_lower == "name"
-
-
-def _is_shortcut(context):
-    return (
-        context["result"] is not None
-        and context["result"]["third_part"] is not None
-        and context["result"]["third_part"].endswith(".Shortcut")
-    )

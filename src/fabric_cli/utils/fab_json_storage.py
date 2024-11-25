@@ -1,6 +1,7 @@
 import json, os
 
-from fabric_cli import logger, constant
+from fabric_cli.core import fab_logger
+from fabric_cli.core import fab_constant
 from fabric_cli.utils import fab_ui as ui
 
 
@@ -34,9 +35,9 @@ def _read_from_local(path):
                 configuration = json.load(file)
                 return configuration
         except Exception as e:
-            logger.error(
+            fab_logger.error(
                 f"Invalid JSON content: {path}. Error: {str(e)}",
-                constant.ERROR_NOT_RUNNABLE,
+                fab_constant.ERROR_NOT_RUNNABLE,
             )
 
 

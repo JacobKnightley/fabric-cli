@@ -7,7 +7,8 @@ from prompt_toolkit.styles import Style
 from prompt_toolkit.formatted_text import HTML
 from prompt_toolkit.cursor_shapes import CursorShape
 
-from fabric_cli.commands import Command
+from fabric_cli.core import fab_constant, fab_state_config
+from fabric_cli.core.fab_commands import Command
 from fabric_cli.jobs import fab_jobs_parser as jobs_parser
 from fabric_cli.tables import fab_tables_parser as tables_parser
 from fabric_cli.acls import fab_acls_parser as acls_parser
@@ -17,12 +18,13 @@ from fabric_cli.auth import fab_auth_parser as auth_parser
 from fabric_cli.auth import fab_auth as login
 
 from fabric_cli import __version__
-from fabric_cli import constant, logger, state_config
+from fabric_cli.core import fab_logger
 from fabric_cli.fs import fab_fs_parser as fs_parser
 from fabric_cli.utils import fab_ui as ui
 from fabric_cli.utils import fab_error_parser as error_parser
 from fabric_cli.config import fab_config_parser as config_parser
-from fabric_cli.context import Context, HierarchyLevel
+from fabric_cli.core.fab_context import Context
+from fabric_cli.core.fab_types import FabricElementType
 
 
 commands = {
@@ -45,16 +47,16 @@ commands = {
         "set": "Set a workspace or item property.",
     },
     "Resource Commands": {
-        "acl": constant.COMMAND_ACLS_DESCRIPTION,
-        "label": constant.COMMAND_LABELS_DESCRIPTION,
-        "job": constant.COMMAND_JOBS_DESCRIPTION,
-        "table": constant.COMMAND_TABLES_DESCRIPTION,
+        "acl": fab_constant.COMMAND_ACLS_DESCRIPTION,
+        "label": fab_constant.COMMAND_LABELS_DESCRIPTION,
+        "job": fab_constant.COMMAND_JOBS_DESCRIPTION,
+        "table": fab_constant.COMMAND_TABLES_DESCRIPTION,
     },
     "Util Commands": {
-        "api": constant.COMMAND_API_DESCRIPTION,
-        "auth": constant.COMMAND_AUTH_DESCRIPTION,
-        "config": constant.COMMAND_CONFIG_DESCRIPTION,
-        "extension": constant.COMMAND_EXTENSIONS_DESCRIPTION,
+        "api": fab_constant.COMMAND_API_DESCRIPTION,
+        "auth": fab_constant.COMMAND_AUTH_DESCRIPTION,
+        "config": fab_constant.COMMAND_CONFIG_DESCRIPTION,
+        "extension": fab_constant.COMMAND_EXTENSIONS_DESCRIPTION,
     },
 }
 
@@ -130,7 +132,7 @@ class CustomArgumentParser(argparse.ArgumentParser):
         super().__init__(*args, **kwargs)
         # Add custom help flags
         self.add_argument("-help", action="help")
-        self.mode = constant.FAB_MODE_COMMANDLINE
+        self.mode = fab_constant.FAB_MODE_COMMANDLINE
         self.examples = examples or []
 
     def print_help(self, file=None):
@@ -145,6 +147,7 @@ class CustomArgumentParser(argparse.ArgumentParser):
             "auth": lambda: auth_parser.show_help(None),
             "config": lambda: config_parser.show_help(None),
             "fab": lambda: ui.display_help(commands),
+            # TODO: [J] ".capacities": lambda: ,
             # Add more mappings as needed
         }
 
@@ -157,7 +160,7 @@ class CustomArgumentParser(argparse.ArgumentParser):
         self.mode = mode
 
     def error(self, message):
-        if self.mode == constant.FAB_MODE_COMMANDLINE and sys.argv[1] not in (
+        if self.mode == fab_constant.FAB_MODE_COMMANDLINE and sys.argv[1] not in (
             "-c",
             "auth",
         ):
@@ -171,16 +174,16 @@ class CustomArgumentParser(argparse.ArgumentParser):
                 error_parser.missing_required_arguments(message)
             else:
                 # TODO add more custom error parsers here
-                logger.log_warning(message)
+                fab_logger.log_warning(message)
 
-        if self.mode == constant.FAB_MODE_COMMANDLINE:
+        if self.mode == fab_constant.FAB_MODE_COMMANDLINE:
             sys.exit(2)
 
 
 class InteractiveCLI:
     def __init__(self, parser, subparsers):
         self.parser = parser
-        self.parser.set_mode(constant.FAB_MODE_INTERACTIVE)
+        self.parser.set_mode(fab_constant.FAB_MODE_INTERACTIVE)
         self.subparsers = subparsers
         self.history = InMemoryHistory()
         self.session = PromptSession(history=self.history)
@@ -214,9 +217,11 @@ class InteractiveCLI:
                 subparser = self.subparsers.choices[subcommand_name]
 
                 try:
-                    subparser_args = subparser.parse_args(command_parts[1:])   
-                    subparser_args.command = subcommand_name               
-                    subparser_args.command_path = Command.get_command_path(subparser_args)
+                    subparser_args = subparser.parse_args(command_parts[1:])
+                    subparser_args.command = subcommand_name
+                    subparser_args.command_path = Command.get_command_path(
+                        subparser_args
+                    )
 
                     if not command_parts[1:]:
                         subparser_args.func(subparser_args)
@@ -243,17 +248,8 @@ class InteractiveCLI:
 
         while True:
             try:
-                current_level = Context().get_context_type()
-                pwd_context = "(#)"
-                if current_level == HierarchyLevel.WORKSPACE:
-                    workspace = Context().get_workspace()
-                    ws_name = workspace.get("name")
-                    pwd_context = f"(#{ws_name})"
-                elif current_level == HierarchyLevel.ITEM:
-                    ws_name = Context().get_item_parent_name()
-                    item = Context().get_item_name()
-                    pwd_context = f"(#{ws_name}/{item})"
-
+                context = Context().get_context()
+                pwd_context = f"(#{context.get_path().strip('/')})"
                 prompt_text = HTML(
                     f"<prompt>fab</prompt><context>{pwd_context}</context>> "
                 )
@@ -333,8 +329,8 @@ def main():
         if args.command == "auth" and args.auth_command == "login":
             if login.init(args):
                 if (
-                    state_config.get_config(constant.FAB_MODE)
-                    == constant.FAB_MODE_INTERACTIVE
+                    fab_state_config.get_config(fab_constant.FAB_MODE)
+                    == fab_constant.FAB_MODE_INTERACTIVE
                 ):
                     # Initialize InteractiveCLI
                     interactive_cli = InteractiveCLI(parser, subparsers)
@@ -353,7 +349,7 @@ def main():
             if args.command not in ["auth"]:
 
                 # Command line mode
-                parser.set_mode(constant.FAB_MODE_COMMANDLINE)
+                parser.set_mode(fab_constant.FAB_MODE_COMMANDLINE)
 
                 commands_execs = 0
                 for index, command in enumerate(args.command):
@@ -363,8 +359,10 @@ def main():
                     if command_parts[0] in subparsers.choices:
                         subparser = subparsers.choices[command_parts[0]]
                         subparser_args = subparser.parse_args(command_parts[1:])
-                        subparser_args.command = command_parts[0]                 
-                        subparser_args.command_path = Command.get_command_path(subparser_args)
+                        subparser_args.command = command_parts[0]
+                        subparser_args.command_path = Command.get_command_path(
+                            subparser_args
+                        )
 
                         if not command_parts[1:]:
                             # Print help

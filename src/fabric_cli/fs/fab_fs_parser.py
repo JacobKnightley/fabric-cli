@@ -1,6 +1,13 @@
 import os
 
 from fabric_cli.fs import fab_fs as fs
+from fabric_cli.core.fab_hiearchy import (
+    FabricElement,
+    Tenant,
+    Workspace,
+    Item,
+    OneLakeItem,
+)
 from fabric_cli.utils import fab_error_parser as error_parser
 
 
@@ -17,7 +24,11 @@ def register_ls_parser(subparsers):
         "path", nargs="*", type=str, default=None, help="Directory path"
     )
     ls_parser.add_argument(
-        "-l", "--long", required=False, action="store_true", help="Show detailed output. Optional"
+        "-l",
+        "--long",
+        required=False,
+        action="store_true",
+        help="Show detailed output. Optional",
     )
 
     ls_parser.usage = f"{error_parser.get_usage_prog(ls_parser)}"
@@ -211,7 +222,11 @@ def register_get_parser(subparsers):
         help="Output path for export. Optional",
     )
     get_parser.add_argument(
-        "-v", "--verbose", required=False, action="store_true", help="Verbose, show all JSON properties. Optional"
+        "-v",
+        "--verbose",
+        required=False,
+        action="store_true",
+        help="Verbose, show all JSON properties. Optional",
     )
 
     get_parser.usage = f"{error_parser.get_usage_prog(get_parser)}"
@@ -237,7 +252,14 @@ def register_import_parser(subparsers):
 def register_set_parser(subparsers):
     set_parser = subparsers.add_parser("set")
     set_parser.add_argument("path", nargs="+", type=str, help="Directory path")
-    set_parser.add_argument("-q", "--query", nargs="+", metavar="", required=True, help="JSON path to filter")
+    set_parser.add_argument(
+        "-q",
+        "--query",
+        nargs="+",
+        metavar="",
+        required=True,
+        help="JSON path to filter",
+    )
     set_parser.add_argument(
         "-i", "--input", nargs="+", required=True, help="Input path for replace"
     )
@@ -281,7 +303,9 @@ def register_ln_parser(subparsers):
         type=str,
         help="OneLake target. Optinal for internal (OneLake) shortcut",
     )
-    ln_parser.add_argument("-i", "--input", nargs="+", required=False, help="JSON path. Optional")
+    ln_parser.add_argument(
+        "-i", "--input", nargs="+", required=False, help="JSON path. Optional"
+    )
     ln_parser.add_argument(
         "-f", "--force", required=False, action="store_true", help="Force. Optional"
     )

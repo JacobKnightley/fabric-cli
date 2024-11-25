@@ -8,12 +8,7 @@ def exec_command(args):
     # Adequate parameters to job run command
     args.jobType = "TableMaintenance"
     args.path = args.lakehouse_path
-    _config = json.loads(args.configuration)
-    _config["tableName"] = args.table_name
-
-    # Adequate parameters to job run command
-    args.jobType = "TableMaintenance"
-    args.path = args.lakehouse_path
+    args.jobs_command = "run"
     _config = json.loads(args.configuration)
     _config["tableName"] = args.table_name
 

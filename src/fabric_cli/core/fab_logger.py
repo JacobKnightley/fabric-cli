@@ -6,7 +6,8 @@ import platform
 
 from datetime import datetime
 
-from fabric_cli import constant, state_config
+from fabric_cli.core import fab_constant
+from fabric_cli.core import fab_state_config
 from fabric_cli.utils import fab_ui as ui
 from fabric_cli.utils.fab_custom_exception import CustomError
 
@@ -40,7 +41,7 @@ def log_debug_http_request(
     method, url, headers, timeout_sec, attempt=1, json=None, data=None, files=None
 ):
     """Logs a http request debug message if FAB_DEBUG is enabled."""
-    if state_config.get_config(constant.FAB_DEBUG) != "1":
+    if fab_state_config.get_config(fab_constant.FAB_DEBUG) != "1":
         return
 
     logger = get_logger()
@@ -83,7 +84,7 @@ def log_debug_http_request(
 
 def log_debug_http_response(status_code, headers, response_text):
     """Logs a http response debug message if FAB_DEBUG is enabled."""
-    if state_config.get_config(constant.FAB_DEBUG) != "1":
+    if fab_state_config.get_config(fab_constant.FAB_DEBUG) != "1":
         return
 
     logger = get_logger()
@@ -131,7 +132,7 @@ def log_debug_http_request_exception(e):
     This function is intended to be used when an HTTP request fails and raises a
     RequestException. It logs the exception details to help with debugging.
     """
-    if state_config.get_config(constant.FAB_DEBUG) != "1":
+    if fab_state_config.get_config(fab_constant.FAB_DEBUG) != "1":
         return
 
     logger = get_logger()

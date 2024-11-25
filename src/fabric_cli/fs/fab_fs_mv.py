@@ -1,11 +1,18 @@
 import json, re
 
-from fabric_cli import logger, constant
-from fabric_cli.commands import Command
+from fabric_cli.core import fab_logger
+from fabric_cli.core import fab_constant
+from fabric_cli.core.fab_hiearchy import (
+    FabricElement,
+    Tenant,
+    Workspace,
+    Item,
+    OneLakeItem,
+)
+from fabric_cli.core.fab_commands import Command
+from fabric_cli.core.fab_commands import Command
 from fabric_cli.fs import fab_fs as fs
-from fabric_cli.context import Context
 from fabric_cli.utils import fab_ui as ui
-from fabric_cli.utils import fab_itemtype as types
 from fabric_cli.utils import fab_mem_store as mem_store
 from fabric_cli.utils.fab_custom_exception import CustomError
 from fabric_cli.client import fab_api_item as item_api
@@ -15,105 +22,101 @@ from fabric_cli.fs import fab_fs_mkdir as fs_mkdir
 from fabric_cli.fs import fab_fs as fs
 
 
+def exec_command(args, from_context: FabricElement, to_context: FabricElement):
 
+    args.from_path = from_context.get_path()
+    args.to_path = to_context.get_path()
+    context_type = from_context.get_type()
 
-def exec_command(args, from_path_type, from_context, to_path_type, to_context):
-
-    args.from_path = from_context["path"]
-    args.to_path = to_context["path"]
-    context_type = from_context["type"]
-
-    if context_type == to_context["type"]:
+    if context_type == to_context.get_type():
 
         if bool(args.force):
-            logger.log_warning("Executing with -f force. Use with caution!", args.command_path)
+            fab_logger.log_warning(
+                "Executing with -f force. Use with caution!", args.command_path
+            )
 
-        if context_type == constant.CONTEXT_TYPE_WORKSPACE:
+        if isinstance(from_context, Workspace) and isinstance(to_context, Workspace):
             _move_workspace_if_types_match(from_context, to_context, args)
-        elif context_type == constant.CONTEXT_TYPE_ITEM:
+        elif isinstance(from_context, Item) and isinstance(to_context, Item):
             _move_item_if_types_match(from_context, to_context, args)
-        elif context_type == constant.CONTEXT_TYPE_ONELAKE:
+        elif isinstance(from_context, OneLakeItem) and isinstance(
+            to_context, OneLakeItem
+        ):
             _move_onelake(from_context, to_context, args)
         else:
-            raise CustomError(constant.WARNING_INVALID_PATHS)
+            raise CustomError(fab_constant.WARNING_INVALID_PATHS)
     else:
-        raise CustomError(constant.WARNING_INVALID_PATHS)
+        raise CustomError(fab_constant.WARNING_INVALID_PATHS)
 
 
 def _move_workspace_if_types_match(
-    from_context, to_context, args, delete_from_item=True
+    from_context: Workspace, to_context: Workspace, args, delete_from_item=True
 ):
-    ws_from, wstype_from = from_context["workspace_name"].split(".", 1)
-    ws_to, wstype_to = to_context["workspace_name"].split(".", 1)
+    wstype_from = from_context.get_ws_type()
+    wstype_to = to_context.get_ws_type()
 
     if wstype_from == wstype_to:
         _move_workspace(
             from_context, to_context, args, delete_from_item=delete_from_item
         )
     else:
-        raise CustomError(constant.WARNING_DIFFERENT_ITEM_TYPES, constant.ERROR_INVALID_INPUT)
+        raise CustomError(
+            fab_constant.WARNING_DIFFERENT_ITEM_TYPES, fab_constant.ERROR_INVALID_INPUT
+        )
 
 
-def _move_workspace(from_context, to_context, args, delete_from_item=True):
-    tenant_id = Context().get_tenant_id()
-    from_workspace_name = from_context["workspace_name"]
-
-    from_workspace_id = mem_store.get_workspace_id(tenant_id, from_workspace_name)
-    ws_items = mem_store.get_workspace_items(tenant_id, from_workspace_id)
+def _move_workspace(
+    from_context: Workspace, to_context: Workspace, args, delete_from_item=True
+):
+    ws_items: list[Item] = mem_store.get_workspace_items(from_context)
 
     if not ws_items:
-        logger.log_warning("Your workspace is empty", args.command_path)
+        fab_logger.log_warning("Your workspace is empty", args.command_path)
         return
 
     # Only filter those items supporting definition
     supported_items = [
-        {"compound_name": compound_name, "id": item_id}
-        for item_id, compound_name in ws_items
-        if fs_export._is_supported_for_import_export(compound_name)
+        item for item in ws_items if item.check_command_support(Command.FS_MV)
     ]
 
-    supported_items = sorted(
-        supported_items, key=lambda item: item["compound_name"]
-    )
+    supported_items = sorted(supported_items, key=lambda item: item.get_full_name())
 
     if not supported_items:
         raise CustomError(
-            "Move not possible. Your workspace items don't support definition"
-            , constant.ERROR_NOT_SUPPORTED
+            "Move not possible. Your workspace items don't support definition",
+            fab_constant.ERROR_NOT_SUPPORTED,
         )
         return
 
     selected_items = ui.prompt_select_items(
         "Select items you want to move:",
-        [item["compound_name"] for item in supported_items],
+        [item.get_name() for item in supported_items],
     )
 
     if selected_items:
         ui.print_grey("\n".join(selected_items))
         ui.print_grey("------------------------------")
         filtered_items = [
-            item
-            for item in supported_items
-            if item["compound_name"] in selected_items
+            item for item in supported_items if item.get_name() in selected_items
         ]
 
         if ui.prompt_confirm():
 
-            from_path = args.from_path
-            to_path = args.to_path
-
             for item in filtered_items:
-                item = item["compound_name"]
-                from_context["item_name"] = to_context["item_name"] = item
+
+                if (mem_store.get_item_id(to_context, item.get_name())) is not None:
+                    raise CustomError(
+                        f"Item already exists: '{item.get_name()}'",
+                        fab_constant.ERROR_ALREADY_EXISTS,
+                    )
+
+                new_item = Item(item.get_name(), None, to_context, str(item.get_type()))
 
                 args.force = True
-                args.from_path = f"{from_path}/{item}"
-                args.to_path = f"{to_path}/{item}"
 
-                # TODO in the target workspace item naming conflicts
                 _move_item(
-                    from_context,
-                    to_context,
+                    item,
+                    new_item,
                     args,
                     delete_from_item=delete_from_item,
                 )
@@ -122,12 +125,14 @@ def _move_workspace(from_context, to_context, args, delete_from_item=True):
 
 
 def _move_item_if_types_match(
-    from_context, to_context, args, delete_from_item=True, rename_supported=True
+    from_context: Item,
+    to_context: Item,
+    args,
+    delete_from_item=True,
+    rename_supported=True,
 ):
-    item_from, itemtype_from = from_context["item_name"].split(".", 1)
-    item_to, itemtype_to = to_context["item_name"].split(".", 1)
 
-    if itemtype_from == itemtype_to:
+    if from_context.get_item_type() == to_context.get_item_type():
         _move_item(
             from_context,
             to_context,
@@ -136,117 +141,105 @@ def _move_item_if_types_match(
             rename_supported=rename_supported,
         )
     else:
-        raise CustomError(constant.WARNING_DIFFERENT_ITEM_TYPES, constant.ERROR_INVALID_INPUT)
+        raise CustomError(
+            fab_constant.WARNING_DIFFERENT_ITEM_TYPES, fab_constant.ERROR_INVALID_INPUT
+        )
 
 
 def _move_item(
-    from_context, to_context, args, delete_from_item=True, rename_supported=True
+    from_context: Item,
+    to_context: Item,
+    args,
+    delete_from_item=True,
+    rename_supported=True,
 ):
-    from_item, to_item = from_context["item_name"], to_context["item_name"]
-    tenant_id = Context().get_tenant_id()
-
     # Check if the source item is support to move (supports mkdir, except lakehouse)
-    if not _is_supported_for_move(from_item):
-        raise CustomError(constant.WARNING_NOT_SUPPORTED_ITEM, constant.ERROR_NOT_SUPPORTED)
+    if not from_context.check_command_support(Command.FS_MV):
+        raise CustomError(
+            fab_constant.WARNING_NOT_SUPPORTED_ITEM, fab_constant.ERROR_NOT_SUPPORTED
+        )
 
-    if not fs_mkdir._is_supported_with_special_characters(to_item):
-        raise CustomError(constant.WARNING_INVALID_SPECIAL_CHARACTERS, constant.ERROR_INVALID_INPUT)
-
-    from_workspace_id = mem_store.get_workspace_id(tenant_id, from_context["workspace_name"])
-    to_workspace_id = mem_store.get_workspace_id(tenant_id, to_context["workspace_name"])
-
-    args.ws_id_from, args.ws_id_to = from_workspace_id, to_workspace_id
-
-    try:
-        # Obtain the source item id
-        args.id = mem_store._get_item_id(tenant_id, from_workspace_id, from_item)
-    except Exception as e:
-        raise CustomError(f"Itme not found: '{from_item}'", constant.ERROR_NOT_FOUND)
+    args.ws_id_from, args.ws_id_to = (
+        from_context.get_workspace_id(),
+        to_context.get_workspace_id(),
+    )
 
     # Obtain the source workspace id
-    if fs_export._is_supported_for_import_export(from_item):
+    if from_context.check_command_support(Command.FS_MV):
         if _confirm_move(args.force):
             ui.print_grey(f"Moving '{args.from_path}' → '{args.to_path}'...")
             # Move including definition, cross ws
-            _move_item_with_definition(args, to_item, delete_from_item)
+            _move_item_with_definition(args, from_context, to_context, delete_from_item)
     elif rename_supported:
         # Rename only within the same workspace
-        if from_workspace_id == to_workspace_id:
+        if from_context.get_workspace_id() == to_context.get_workspace_id():
             if _confirm_move(args.force):
                 ui.print_grey(f"Renaming '{args.from_path}' → '{args.to_path}'...")
                 _move_item_with_definition(
-                    args, to_item, delete_from_item, definition=False
+                    args, from_context, to_context, delete_from_item, definition=False
                 )
         else:
             raise CustomError(
-                "Rename not supported across workspaces. Use the same workspace"
-                , constant.ERROR_NOT_SUPPORTED
+                "Rename not supported across workspaces. Use the same workspace",
+                fab_constant.ERROR_NOT_SUPPORTED,
             )
 
 
-def _move_item_with_definition(args, to_item, delete_from_item, definition=True):
-    item_to, itemtype_to = to_item.split(".", 1)
-    tenant_id = Context().get_tenant_id()
+def _move_item_with_definition(
+    args, from_item, to_item, delete_from_item, definition=True
+):
 
     # Obtain the source
+    args.id = from_item.get_id()
+    args.ws_id = from_item.get_workspace_id()
     if definition:
-        args.ws_id = args.ws_id_from
         args.format = ""
         item = item_api.get_item_withdefinition(args)
         payload = json.dumps(
             {
-                "type": itemtype_to,
+                "type": str(from_item.get_item_type()),
                 "description": item["description"],
-                "displayName": item_to,
+                "displayName": to_item.get_short_name(),
                 "definition": item["definition"],
             }
         )
     else:
         # Obtain get the description, no definition (simple rename)
-        args.ws_id = args.ws_id_from
         response = item_api.get_item(args)
         item = json.loads(response.text)
         payload = json.dumps(
             {
-                "type": itemtype_to,
+                "type": str(to_item.get_item_type()),
                 "description": item["description"],
-                "displayName": item_to,
+                "displayName": to_item.get_short_name(),
             }
         )
 
     # Create in target
     args.method = "post"
-    args.ws_id = args.ws_id_to
-    args.item_type = itemtype_to
+    args.ws_id = to_item.get_workspace_id()
+    args.item_type = str(to_item.get_type())
     response = item_api.create_item(args, payload=payload)
 
     if response.status_code in (200, 201, 202):
-        args.ws_id = args.ws_id_from
+        args.ws_id = from_item.get_workspace_id()
 
         if delete_from_item:
             item_api.delete_item(args, bypass_confirmation=True, debug=False)
             # Remove from mem_store
-            mem_store.delete_item_from_cache(
-                tenant_id,
-                args.ws_id_from,
-                args.id,
-            )
+
+            mem_store.delete_item_from_cache(from_item)
 
         data = json.loads(response.text)
-        new_item_id = data["id"]
+        to_item._id = data["id"]
 
         # Add new one to mem_store
-        mem_store.upsert_item_to_cache(
-            tenant_id,
-            args.ws_id_to,
-            to_item,
-            new_item_id,
-        )
+        mem_store.upsert_item_to_cache(to_item)
 
         ui.print_done("Completed")
 
 
-def _move_onelake(from_context, to_context, args):
+def _move_onelake(from_context: OneLakeItem, to_context: OneLakeItem, args):
     """Move an item from one location to another in OneLake."""
 
     # TODO add validation same workspace and item
@@ -261,8 +254,8 @@ def _move_onelake(from_context, to_context, args):
 
     # Validate paths
     from_match, to_match = _validate_paths(
-        from_context["result"]["third_part"],
-        to_context["result"]["third_part"],
+        from_context.get_local_path(),
+        to_context.get_local_path(),
     )
 
     if from_match and to_match:
@@ -275,35 +268,17 @@ def _move_onelake(from_context, to_context, args):
                 response = onelake_api.move_rename(args)
 
                 if response.status_code in (200, 201):
-                    ui.print_done(constant.INFO_MV_COMPLETED)
+                    ui.print_done(fab_constant.INFO_MV_COMPLETED)
         else:
             raise CustomError(
-                "Both paths start with the same category but different prefixes."
-                , constant.ERROR_INVALID_INPUT
+                "Both paths start with the same category but different prefixes.",
+                fab_constant.ERROR_INVALID_INPUT,
             )
     else:
         raise CustomError(
-            "Both paths must start with 'Files', 'Tables', 'Shortcut', 'Libs', 'Main', or 'Snapshots'."
-            , constant.ERROR_INVALID_INPUT
+            "Both paths must start with 'Files', 'Tables', 'Shortcut', 'Libs', 'Main', or 'Snapshots'.",
+            fab_constant.ERROR_INVALID_INPUT,
         )
-
-
-# Utils
-def _is_supported_for_move(item):
-    item_name, item_type = item.split(".", 1)
-
-    # Same as mkdir + comments below
-    unsupported_types = {
-        types.FabricItemType.DASHBOARD,
-        types.FabricItemType.PAGINATED_REPORT,
-        types.FabricItemType.SQL_ENDPOINT,
-        types.FabricItemType.MIRRORED_DATABASE,
-        types.FabricItemType.DATAMART,
-        # types.FabricItemType.SEMANTIC_MODEL, # Commented since you can create with defintion
-        # types.FabricItemType.REPORT, # Commented since you can create with definition
-    }
-
-    return types.FabricItemType(item_type) not in unsupported_types
 
 
 def _validate_paths(from_path, to_path):

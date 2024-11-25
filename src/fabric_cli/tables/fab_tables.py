@@ -1,41 +1,52 @@
 import json
 
-from fabric_cli import logger, constant
+from fabric_cli.core import fab_logger
+from fabric_cli.core import fab_constant
 from fabric_cli.tables import fab_tables_schema as tables_schema
 from fabric_cli.tables import fab_tables_load as tables_load
 from fabric_cli.tables import fab_tables_opt as tables_opt
 from fabric_cli.utils import fab_ui as ui
-from fabric_cli.utils import fab_itemtype as types
 from fabric_cli.utils import fab_json_storage as json_storage
 from fabric_cli.utils import fab_handle_context as handle_context
 from fabric_cli.utils.fab_custom_exception import CustomError
-from fabric_cli.commands import Command
+from fabric_cli.core.fab_commands import Command
 from fabric_cli.utils.fab_error_parser import handle_custom_exceptions
+from fabric_cli.core.fab_hiearchy import OneLakeItem
+from fabric_cli.core.fab_types import OneLakeItemType
 
 
 @handle_custom_exceptions()
 def schema_command(args):
-    _add_table_props_to_args(args, "schema")
+    context = handle_context.get_command_context(args.path)
+    context.check_command_support(Command.TABLE_SCHEMA)
+    _add_table_props_to_args(args, context)
     ui.print_grey(f"Getting schema for '{args.table_name}' table...")
     tables_schema.exec_command(args)
 
 
 @handle_custom_exceptions()
 def load_command(args):
+    context = handle_context.get_command_context(args.path)
+    context.check_command_support(Command.TABLE_LOAD)
     args.wait = True
-    _add_table_props_to_args(args, "load")
-    # TODO
-    configuration = json_storage.read_from_storage(args.input)
-    args.configuration = json.dumps(configuration)
+    _add_table_props_to_args(args, context)
+    # TODO: Make it work with both local and remote files
+    if args.input != ["{}"]:
+        configuration = json_storage.read_from_storage(args.input)
+        args.configuration = json.dumps(configuration)
+    else:
+        args.configuration = "{}"
     args.input = None
     ui.print_grey(f"Loading the '{args.table_name}' table. It may take some time...")
-    tables_load.exec_command(args)
+    tables_load.exec_command(args, context)
 
 
 @handle_custom_exceptions()
 def vacuum_command(args):
+    context = handle_context.get_command_context(args.path)
+    context.check_command_support(Command.TABLE_VACUUM)
     args.wait = True
-    _add_table_props_to_args(args, "vacuum")
+    _add_table_props_to_args(args, context)
     retention_period = _convert_hours_to_dhhmmss(args.retain_n_hours)
     vacuum_config = {
         "vacuumSettings": {"retentionPeriod": retention_period},
@@ -47,8 +58,10 @@ def vacuum_command(args):
 
 @handle_custom_exceptions()
 def optimize_command(args):
+    context = handle_context.get_command_context(args.path)
+    context.check_command_support(Command.TABLE_OPTIMIZE)
     args.wait = True
-    _add_table_props_to_args(args, "optimize")
+    _add_table_props_to_args(args, context)
     optimize_config = {"optimizeSettings": {}}
 
     if args.vorder:
@@ -64,35 +77,24 @@ def optimize_command(args):
 
 
 # Utils
-def _add_table_props_to_args(args, command):
+def _add_table_props_to_args(args, context):
 
-    path_type, context = handle_context.get_command_context(args.path)
-    if context["type"] != "onelake":
+    if not isinstance(context, OneLakeItem):
         raise CustomError(
             "Invalid path. Please provide a valid table path",
-            constant.ERROR_INVALID_PATH,
+            fab_constant.ERROR_INVALID_PATH,
         )
-    args.ws_id = context["workspace_id"]
-    args.lakehouse_id = context["item_id"]
-    args.item_type = context["item_name"].split(".")[1]
-    if command != "schema" and args.item_type != "Lakehouse":
-        raise CustomError(
-            f"Only supported for Lakehouse",
-            constant.ERROR_INVALID_PATH,
-        )
-    if command == "schema" and not _is_supported_for_schema(context["item_name"]):
-        raise CustomError(
-            f"Only supported for Lakehouse, Warehouse, KQLDatabase, SemanticModel and MirroredDatabase",
-            constant.ERROR_INVALID_PATH,
-        )
-    args.lakehouse_path = context["item_path"]
+    args.ws_id = context.get_workspace_id()
+    args.lakehouse_id = context.get_item_id()
+    args.item_type = str(context.get_item_type())
+    args.lakehouse_path = context.get_parent().get_path()
 
-    table_path = context["result"]["third_part"].split("/")
+    table_path = context.get_local_path().split("/")
     # Check if the path starts with "Tables" and has exactly 2 (Tables/table) or 3 components (Tables/schema/table)
-    if len(table_path) < 2 or table_path[0] != "Tables":
+    if context.get_nested_type() != OneLakeItemType.TABLE:
         raise CustomError(
             f"Invalid path. Please provide a valid table path",
-            constant.ERROR_INVALID_PATH,
+            fab_constant.ERROR_INVALID_PATH,
         )
     args.table_name = table_path[-1]
     args.schema = table_path[-2] if len(table_path) == 3 else None
@@ -106,20 +108,3 @@ def _convert_hours_to_dhhmmss(hours):
     minutes = 0
     seconds = 0
     return f"{days}:{hours_left:02}:{minutes:02}:{seconds:02}"
-
-
-# TODO [J] move to Hierarchy refactor
-def _is_supported_for_schema(item):
-    item_name, item_type = item.split(".", 1)
-    return types.FabricItemType(item_type) in _get_supported_schema_types()
-
-
-# TODO [J] move to Hierarchy refactor
-def _get_supported_schema_types():
-    return [
-        types.FabricItemType.SEMANTIC_MODEL,
-        types.FabricItemType.LAKEHOUSE,
-        types.FabricItemType.WAREHOUSE,
-        types.FabricItemType.MIRRORED_DATABASE,
-        types.FabricItemType.KQL_DATABASE,
-    ]

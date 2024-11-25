@@ -1,6 +1,7 @@
 import json
 import html
 
+
 class CustomError(Exception):
     def __init__(self, message, status_code=None):
         super().__init__(message)
@@ -13,7 +14,7 @@ class CustomError(Exception):
             if self.status_code
             else f"{self.args[0]}"
         )
-    
+
     def formatted_message(self):
         escaped_text = html.escape(self.message)
 

@@ -1,39 +1,44 @@
 import json
 
-from fabric_cli import logger, constant, state_config
-from fabric_cli.commands import Command
-from fabric_cli.context import Context
+from fabric_cli.core import fab_constant, fab_logger
+from fabric_cli.core.fab_hiearchy import (
+    FabricElement,
+    Tenant,
+    Workspace,
+    Item,
+    OneLakeItem,
+)
+from fabric_cli.core import fab_state_config
 from fabric_cli.utils import fab_ui as ui
-from fabric_cli.utils import fab_mem_store as mem_store
 from fabric_cli.client import fab_api_labels as api_labels
+from fabric_cli.core.fab_commands import Command
 from fabric_cli.utils.fab_custom_exception import CustomError
 
 
-
-
-def exec_command(args, path_type, context):
-    if context["type"] == constant.CONTEXT_TYPE_ITEM:
-        _set_label_item(context["item_name"], context["workspace_name"], args)
+def exec_command(args, context):
+    if isinstance(context, Item):
+        _set_label_item(context, args)
     else:
-        raise CustomError("Only supported for Item", constant.ERROR_NOT_SUPPORTED)
+        raise CustomError("Only supported for Item", fab_constant.ERROR_NOT_SUPPORTED)
 
 
-def _set_label_item(item, workspace_name, args):
+def _set_label_item(item: Item, args):
     if not (args.force or ui.prompt_confirm()):
-        logger.log_warning(constant.WARNING_OPERATION_CANCELLED, args.command_path)
+        fab_logger.log_warning(
+            fab_constant.WARNING_OPERATION_CANCELLED, args.command_path
+        )
         return
 
-    tenant_id = Context().get_tenant_id()
-    workspace_id = mem_store.get_workspace_id(tenant_id, workspace_name)
-    item_id = mem_store.get_item_id(tenant_id, workspace_id, item)
-
-    name, item_type = item.split(".", 1)
+    item_id = item.get_id()
+    item_type = item.get_item_type()
     label_id = _get_id_by_name(args)
 
     if label_id is None:
-        logger.log_warning(f"Id not found for label '{args.name}'", args.command_path)
+        fab_logger.log_warning(
+            f"Id not found for label '{args.name}'", args.command_path
+        )
         ui.print_grey(
-            f"Label definitions ({state_config.get_config(constant.FAB_DEFINITION_LABELS)})"
+            f"Label definitions ({fab_state_config.get_config(fab_constant.FAB_DEFINITION_LABELS)})"
         )
         return
 
@@ -49,7 +54,7 @@ def _set_label_item(item, workspace_name, args):
     response = api_labels.set_sensi_labels(args, payload)
 
     if response.status_code == 403:
-        logger.log_warning(
+        fab_logger.log_warning(
             f"Not sufficient permissions to perform this operation",
             f"label {args.labels_command}",
         )

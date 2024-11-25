@@ -1,4 +1,4 @@
-from fabric_cli import constant
+from fabric_cli.core import fab_constant
 from fabric_cli.utils import fab_ui as ui
 from fabric_cli.utils import fab_error_parser as error_parser
 from fabric_cli.api import fab_api as api
@@ -12,11 +12,9 @@ def register_parser(subparsers):
         "$ api -X get workspaces --show_headers",
     ]
     api_parser = subparsers.add_parser(
-        "api", help=constant.COMMAND_API_DESCRIPTION, examples=api_examples
+        "api", help=fab_constant.COMMAND_API_DESCRIPTION, examples=api_examples
     )
-    api_parser.add_argument(
-        "endpoint", nargs="+", metavar="<endpoint>", help="API endpoint URI"
-    )
+    api_parser.add_argument("endpoint", metavar="<endpoint>", help="API endpoint URI")
     api_parser.add_argument(
         "-X",
         "--method",
@@ -39,7 +37,11 @@ def register_parser(subparsers):
         help="Audience for token (fabric, storage). Optional, default: fabric",
     )
     api_parser.add_argument(
-        "-P", "--params", metavar="", nargs="+", help="Query parameters in key=value format, separated by commas. Optional"
+        "-P",
+        "--params",
+        metavar="",
+        nargs="+",
+        help="Query parameters in key=value format, separated by commas. Optional",
     )
     api_parser.add_argument(
         "-H",

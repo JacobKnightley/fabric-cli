@@ -1,6 +1,6 @@
 import questionary, json, platform, html
 
-from fabric_cli import constant
+from fabric_cli.core import fab_constant
 from questionary import Style
 from prompt_toolkit import print_formatted_text, HTML
 
@@ -186,6 +186,6 @@ def print_entries_unix_style(entries, fields, header=False):
 
 def get_os_specific_command(command):
     if platform.system() == "Windows":
-        return constant.OS_COMMANDS.get(command, {}).get("windows", command)
+        return fab_constant.OS_COMMANDS.get(command, {}).get("windows", command)
     else:
-        return constant.OS_COMMANDS.get(command, {}).get("unix", command)
+        return fab_constant.OS_COMMANDS.get(command, {}).get("unix", command)

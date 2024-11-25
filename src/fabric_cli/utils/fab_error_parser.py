@@ -1,7 +1,8 @@
 import argparse
 
-from fabric_cli import constant, logger
-from fabric_cli.commands import Command
+from fabric_cli.core import fab_logger
+from fabric_cli.core import fab_constant
+from fabric_cli.core.fab_commands import Command
 from fabric_cli.utils import fab_ui as ui
 from fabric_cli.utils.fab_custom_exception import CustomError
 
@@ -32,11 +33,11 @@ def invalid_choice(self, message=None):
         # TODO for interactive mode don't print "fab"
         usage_format = (
             f"{self.prog} <subcommand> [flags]"
-            if command_name != "fab" and self.mode == constant.FAB_MODE_COMMANDLINE
+            if command_name != "fab" and self.mode == fab_constant.FAB_MODE_COMMANDLINE
             else f"{self.prog} <command> <subcommand> [flags]"
         )
 
-        logger.log_warning(f'unknown command for "{command_name}"\n')
+        fab_logger.log_warning(f'unknown command for "{command_name}"\n')
         custom_message = (
             f"Usage:  {usage_format}\n\n" f"Available commands:\n  {command_list}\n"
         )
@@ -44,21 +45,21 @@ def invalid_choice(self, message=None):
 
     except Exception as e:
         if message:
-            logger.log_warning(message)
+            fab_logger.log_warning(message)
 
 
 def unrecognized_arguments(message):
     _, unrecognized_args = message.split(":", 1)
-    logger.log_warning(f"unknown shorthand flag: {unrecognized_args}")
+    fab_logger.log_warning(f"unknown shorthand flag: {unrecognized_args}")
 
 
 def missing_required_arguments(message):
     _, required_args = message.split(":", 1)
-    logger.log_warning(f"missing arg(s): {required_args}")
+    fab_logger.log_warning(f"missing arg(s): {required_args}")
 
 
 def invalid_for_command_line_mode():
-    logger.log_warning("invalid command usage")
+    fab_logger.log_warning("invalid command usage")
     custom_message = (
         f"Usage:  fab -c '<command> <subcommand> [flags]' or enter interactive mode\n"
     )
@@ -90,7 +91,8 @@ def handle_custom_exceptions():
             try:
                 return func(*args, **kwargs)
             except CustomError as e:
-                logger.log_error(e, args[0].command_path)
+                fab_logger.log_error(e, args[0].command_path)
+
         return wrapper
 
     return decorator

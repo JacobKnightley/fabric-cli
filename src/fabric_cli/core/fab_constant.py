@@ -49,6 +49,8 @@ FAB_DEFAULT_EXPERIENCE = "data-engineering"
 
 FAB_DEBUG = "fab_debug"
 
+FAB_COMMAND_SUPPORT = "fab_command_support"
+
 # Settings that can be set with config set
 CONFIG_KEYS = {
     FAB_MODE: ["interactive", "command_line"],
@@ -61,6 +63,7 @@ CONFIG_KEYS = {
     FAB_SPN_CLIENT_SECRET: [],
     FAB_TENANT_ID: [],
     FAB_DEBUG: ["0", "1"],
+    FAB_COMMAND_SUPPORT: [],
     # Add more keys and their respective allowed values as needed
 }
 
@@ -76,12 +79,6 @@ COMMAND_API_DESCRIPTION = "Make an authenticated API request."
 COMMAND_EXTENSIONS_DESCRIPTION = "Manage extensions."
 COMMAND_LABELS_DESCRIPTION = "Manage sensitivity labels [admin]."
 
-# Context
-CONTEXT_TYPE_TENANT = "tenant"
-CONTEXT_TYPE_WORKSPACE = "workspace"
-CONTEXT_TYPE_ITEM = "item"
-CONTEXT_TYPE_ONELAKE = "onelake"
-
 # Info
 INFO_EXISTS_TRUE = "true"
 INFO_EXISTS_FALSE = "false"
@@ -91,6 +88,7 @@ INFO_MKDIR_CREATING_WORKSPACE = "Creating a new workspace..."
 
 # Warnings
 WARNING_INVALID_WORKSPACE_NAME = "Invalid workspace name"
+WARNING_INVALID_WORKSPACE_TYPE = "Invalid workspace type"
 WARNING_INVALID_ITEM_NAME = "Invalid item name"
 WARNING_INVALID_ITEM_TYPE = "Invalid item type"
 
@@ -107,6 +105,8 @@ WARNING_MKDIR_INVALID_ONELAKE = "Only supported within Lakehouse/Files/"
 WARNING_OPERATION_NO_RESULT = "Long Running Operation returned no result"
 
 WARNING_FABRIC_ADMIN_ROLE = "Requires Fabric admin role"
+
+WARNING_UNSUPPORTED_COMMAND = "Unsupported command"
 
 
 # Error codes

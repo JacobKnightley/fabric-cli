@@ -1,5 +1,6 @@
 from datetime import datetime
-from fabric_cli import constant, logger
+from fabric_cli.core import fab_logger
+from fabric_cli.core import fab_constant
 from fabric_cli.utils.fab_auth import FabAuth
 
 from fabric_cli.utils import fab_files as files_utils
@@ -66,13 +67,13 @@ def do_request(
 
     # Get endpoint and token, and set continuation token if present (pbi and storage audience)
     if audience_value == "storage":
-        scope = constant.SCOPE_ONELAKE_DEFAULT
-        url = constant.API_ENDPOINT_ONELAKE
+        scope = fab_constant.SCOPE_ONELAKE_DEFAULT
+        url = fab_constant.API_ENDPOINT_ONELAKE
         if continuation_token:
             request_params["continuation"] = continuation_token
     else:
-        scope = constant.SCOPE_FABRIC_DEFAULT
-        url = f"{constant.API_ENDPOINT_FABRIC}/v1"
+        scope = fab_constant.SCOPE_FABRIC_DEFAULT
+        url = f"{fab_constant.API_ENDPOINT_FABRIC}/v1"
         if continuation_token:
             request_params["continuationToken"] = continuation_token
 
@@ -88,14 +89,16 @@ def do_request(
     headers = {
         "Authorization": "Bearer " + str(token),
         "Content-Type": "application/json",
-        "User-Agent": constant.API_USER_AGENT,
+        "User-Agent": fab_constant.API_USER_AGENT,
     }
 
     if headers_value is not None:
         if isinstance(args.headers, dict):
             headers.update(args.headers)
         else:
-            raise CustomError("Invalid headers format. Expected dictionary.", constant)
+            raise CustomError(
+                "Invalid headers format. Expected dictionary.", fab_constant
+            )
 
     try:
         session = requests.Session()
@@ -121,11 +124,11 @@ def do_request(
 
         for attempt in range(retries_count + 1):
 
-            logger.log_debug_http_request(
+            fab_logger.log_debug_http_request(
                 method, url, headers, timeout_sec, attempt, json, data, files
             )
             response = session.request(method=method, url=url, **request_params)
-            logger.log_debug_http_response(
+            fab_logger.log_debug_http_response(
                 response.status_code, response.headers, response.text
             )
 
@@ -140,12 +143,12 @@ def do_request(
                         continue
                     raise CustomError(
                         "Unauthorized access - please check your credentials.",
-                        constant.ERROR_UNAUTHORIZED,
+                        fab_constant.ERROR_UNAUTHORIZED,
                     )
                 case 403:
                     raise CustomError(
                         "Forbidden access - you do not have permission to access this resource.",
-                        constant.ERROR_FORBIDDEN,
+                        fab_constant.ERROR_FORBIDDEN,
                     )
                 case 429:
                     retry_after = int(response.headers["Retry-After"])
@@ -170,7 +173,7 @@ def do_request(
                     )
                     return handle_successful_response(args, api_response)
                 case _:
-                    if constant.API_ENDPOINT_FABRIC in url:
+                    if fab_constant.API_ENDPOINT_FABRIC in url:
                         raise FabricAPIError(response_text=response.text)
                     raise CustomError(
                         f"Unexpected error: {response.status_code} - {response.text}",
@@ -178,12 +181,12 @@ def do_request(
                     )
 
     except requests.RequestException as ex:
-        logger.log_debug_http_request_exception(ex)
+        fab_logger.log_debug_http_request_exception(ex)
         raise CustomError(f"Unexpected error: {ex}")
 
 
 def handle_successful_response(args, response: ApiResponse):
-    if constant.DEBUG:
+    if fab_constant.DEBUG:
         print_response_details(response)
 
     _continuation_token = None
@@ -227,7 +230,7 @@ def print_response_details(response):
     except json.JSONDecodeError:
         pass
 
-    logger.log_debug(json.dumps(dict(response_details), indent=4))
+    fab_logger.log_debug(json.dumps(dict(response_details), indent=4))
 
 
 def handle_long_running_op(args, response, max_attempts=10):
@@ -255,7 +258,7 @@ def handle_long_running_op(args, response, max_attempts=10):
             elif status == "Failed":
                 raise CustomError(
                     f"Operation failed: {result_json.get('error')}",
-                    constant.ERROR_OPERATION_FAILED,
+                    fab_constant.ERROR_OPERATION_FAILED,
                 )
         elif response.status_code == 202:
             time.sleep(interval)
@@ -276,10 +279,10 @@ def fetch_operation_result(args, uri, original_response):
         args.uri = f"{uri}/result"
         args.method = "get"
         return do_request(args)
-    except CustomError as e:
-        if e.status_code != 400:
+    except FabricAPIError as e:
+        if e.status_code != "OperationHasNoResult":
             raise e
-        logger.log_warning("Long Running Operation has no result")
+        fab_logger.log_warning("Long Running Operation has no result")
         return original_response
 
 

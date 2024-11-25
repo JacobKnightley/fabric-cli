@@ -1,10 +1,20 @@
 import json
 
+
+from fabric_cli.core.fab_hiearchy import (
+    FabricElement,
+    Tenant,
+    Workspace,
+    Item,
+    OneLakeItem,
+)
+from fabric_cli.jobs import fab_jobs as jobs
 from fabric_cli.utils import fab_ui as ui
 from fabric_cli.client import fab_api_jobs as jobs_api
+from fabric_cli.core.fab_commands import Command
 
 
-def exec_command(args):
+def exec_command(args, context: Item):
 
     if args.schedule:
         response = jobs_api.list_item_schedules(args)
@@ -22,4 +32,7 @@ def exec_command(args):
             )
             ui.print_entries_unix_style(data["value"], _keys, header=True)
         else:
-            ui.print_done("No schedules found")
+            if args.schedule:
+                ui.print_done("No schedules found")
+            else:
+                ui.print_done("No runs found")

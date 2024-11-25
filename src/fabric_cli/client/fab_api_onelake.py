@@ -9,7 +9,7 @@ def delete_dir(args, bypass_confirmation):
     args.method = "delete"
     args.audience = "storage"
 
-    api_utils.delete_resource("", args, bypass_confirmation)
+    api_utils.delete_resource(args, bypass_confirmation)
 
 
 def list_tables_files(args):
@@ -116,7 +116,7 @@ def flush_file(args, position):
     args.audience = "storage"
     args.headers = {
         "Content-Length": "0",
-        #'x-ms-content-type': ""
+        # 'x-ms-content-type': ""
         # "x-ms-date": str(utc_now_rfc1123),
         # "x-ms-vsersion": "2019-12-12"
     }

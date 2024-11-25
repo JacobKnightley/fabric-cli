@@ -1,4 +1,5 @@
 import sys, json
+from fabric_cli.utils.fab_custom_exception import CustomError
 
 
 def load_json_from_path(file_path):
@@ -9,8 +10,8 @@ def load_json_from_path(file_path):
 
     except FileNotFoundError:
         print(f"The file at {file_path} was not found.")
-        sys.exit(1)
+        raise CustomError(f"The file at {file_path} was not found.")
 
     except json.JSONDecodeError:
         print(f"The file at {file_path} is not a valid JSON file.")
-        sys.exit(1)
+        raise CustomError(f"The file at {file_path} is not a valid JSON file.")

@@ -1,10 +1,20 @@
 import json
 
+
+from fabric_cli.core.fab_hiearchy import (
+    FabricElement,
+    Tenant,
+    Workspace,
+    Item,
+    OneLakeItem,
+)
+from fabric_cli.jobs import fab_jobs as jobs
 from fabric_cli.utils import fab_ui as ui
 from fabric_cli.client import fab_api_jobs as jobs_api
+from fabric_cli.core.fab_commands import Command
 
 
-def exec_command(args):
+def exec_command(args, context: Item):
 
     if args.schedule:
         args.schedule_id = args.id

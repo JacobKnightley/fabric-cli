@@ -1,11 +1,12 @@
 import json
 
-from fabric_cli import logger
+from fabric_cli.core import fab_logger
 from fabric_cli.fs import fab_fs as fs
 from fabric_cli.utils import fab_ui as ui
 from fabric_cli.utils import fab_handle_context as handle_context
 from fabric_cli.client import fab_api_onelake as onelake_api
 from fabric_cli.utils.fab_custom_exception import CustomError
+from fabric_cli.core.fab_hiearchy import OneLakeItem
 
 
 def exec_command(args):
@@ -27,15 +28,16 @@ def _get_commit_logs(args):
     _delta_log_path = args.path
     _delta_log_path[-1] = _delta_log_path[-1] + "/_delta_log"
 
-    path_type, context = handle_context.get_command_context(
+    onelake: OneLakeItem = handle_context.get_command_context(
         _delta_log_path, raise_error=True
     )
-    workspace_id = context["workspace_id"]
-    item_id = context["item_id"]
-    third_part = context["result"]["third_part"]
+    workspace_id = onelake.get_workspace_id()
+    item_id = onelake.get_item_id()
+    local_path = onelake.get_local_path()
 
-    third_part = fs.remove_dotshortcut_from_path_for_onelake(third_part)
-    args.directory = f"{workspace_id}/?recursive=false&resource=filesystem&directory={item_id}/{third_part}&getShortcutMetadata=true"
+    local_path = fs.remove_dotshortcut_from_path_for_onelake(local_path)
+    args.directory = f"{workspace_id}/?recursive=false&resource=filesystem&directory={
+        item_id}/{local_path}&getShortcutMetadata=true"
     response = onelake_api.list_tables_files_recursive(args)
 
     if response.status_code in {200, 201}:

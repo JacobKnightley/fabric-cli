@@ -1,40 +1,39 @@
 import json
 
-from fabric_cli import logger, constant
-from fabric_cli.commands import Command
-from fabric_cli.context import Context
+from fabric_cli.core import fab_logger, fab_constant as constant
+from fabric_cli.core.fab_commands import Command
+from fabric_cli.core.fab_hiearchy import (
+    FabricElement,
+    Tenant,
+    Workspace,
+    Item,
+    OneLakeItem,
+)
 from fabric_cli.utils import fab_ui as ui
-from fabric_cli.utils import fab_itemtype as types
-from fabric_cli.utils import fab_mem_store as mem_store
 from fabric_cli.client import fab_api_workspace as api_workspaces
 from fabric_cli.client import fab_api_item as api_items
 from fabric_cli.client import fab_api_onelake as api_onelake
 from fabric_cli.utils.fab_custom_exception import CustomError
 
 
-def exec_command(args, path_type, context):
+def exec_command(args, context: FabricElement):
 
-    context_type_functions = {
-        constant.CONTEXT_TYPE_WORKSPACE: lambda: _ls_acls_workspace(
-            context["workspace_name"], args
-        ),
-        constant.CONTEXT_TYPE_ITEM: lambda: _ls_acls_item(
-            context["item_name"], context["workspace_name"], args
-        ),
-        constant.CONTEXT_TYPE_ONELAKE: lambda: _ls_acls_onelake(context, args),
-    }
-
-    context_function = context_type_functions.get(context["type"])
-    if context_function:
-        context_function()
+    if isinstance(context, Workspace):
+        ui.print_warning("Requires Fabric admin role to view")
+        _ls_acls_workspace(context, args)
+    elif isinstance(context, Item):
+        ui.print_warning("Requires Fabric admin role to view")
+        _ls_acls_item(context, args)
+    elif isinstance(context, OneLakeItem):
+        _ls_acls_onelake(context, args)
     else:
         raise CustomError("Not supported at root level", constant.ERROR_NOT_SUPPORTED)
 
 
-def _ls_acls_workspace(workspace_name, args):
+def _ls_acls_workspace(workspace: Workspace, args):
 
     show_details = bool(args.long)
-    workspace_id = mem_store.get_workspace_id(Context().get_tenant_id(), workspace_name)
+    workspace_id = workspace.get_id()
 
     args.ws_id = workspace_id
     response = api_workspaces.acl_list_from_workspace(args)
@@ -77,13 +76,12 @@ def _ls_acls_workspace(workspace_name, args):
         ui.print_entries_unix_style(sorted_acls, columns, header=True)
 
 
-def _ls_acls_item(item, workspace_name, args):
+def _ls_acls_item(item: Item, args):
 
     show_details = bool(args.long)
-    tenant_id = Context().get_tenant_id()
 
-    workspace_id = mem_store.get_workspace_id(tenant_id, workspace_name)
-    item_id = mem_store.get_item_id(tenant_id, workspace_id, item)
+    workspace_id = item.get_workspace_id()
+    item_id = item.get_id()
 
     args.ws_id = workspace_id
     args.id = item_id
@@ -119,20 +117,17 @@ def _ls_acls_item(item, workspace_name, args):
         ui.print_entries_unix_style(sorted_acls, columns, header=True)
 
 
-def _ls_acls_onelake(context, args):
+def _ls_acls_onelake(context: OneLakeItem, args):
 
-    item = context["item_name"]
-    item_name, item_type = item.split(".", 1)
-
-    if types.FabricItemType(item_type) != types.FabricItemType.LAKEHOUSE:
-        raise CustomError("Only supported for Lakehouse", constant.ERROR_NOT_SUPPORTED)
-
-    logger.log_warning("Requires data access roles enabled", args.command_path)
+    fab_logger.log_warning(
+        "Requires data access roles enabled", f"acl {args.command_path}"
+    )
 
     show_details = bool(args.long)
-    workspace_name = context["workspace_name"]
-    workspace_id = context["workspace_id"]
-    item_id = context["item_id"]
+    workspace_name = context.get_workspace_name()
+    workspace_id = context.get_workspace_id()
+    item_id = context.get_item_id()
+    item_name = context.get_parent().get_name()
 
     args.ws_id = workspace_id
     args.id = item_id
@@ -198,10 +193,10 @@ def _ls_acls_onelake(context, args):
             e.status_code == 400
             and "UniversalSecurityFeatureDisabledForWorkspace" in str(e)
         ):
-            logger.log_error(
-                f"Universal security disabled in '{item}'",
-                args.command_path,
+            fab_logger.log_error(
+                f"Universal security disabled in '{item_name}'",
+                f"acl {args.command_path}",
             )
-            ui.print_grey(f"→ '$open /{workspace_name}/{item}' and enable it")
+            ui.print_grey(f"→ '$open /{workspace_name}/{item_name}' and enable it")
         else:
             raise

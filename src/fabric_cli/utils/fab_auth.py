@@ -3,10 +3,11 @@ import time
 import json
 import os
 
-from fabric_cli import logger
+from fabric_cli.core import fab_logger
+from fabric_cli.core.fab_hiearchy import Tenant
 from fabric_cli.utils.fab_custom_exception import CustomError
 from fabric_cli.utils import fab_ui as ui
-from fabric_cli import constant as con
+from fabric_cli.core import fab_constant as con
 
 # https://msal-python.readthedocs.io/en/latest/
 
@@ -125,6 +126,16 @@ class FabAuth:
                     status_code=con.ERROR_AUTHENTICATION_FAILED,
                 )
 
+    def get_tenant(self):
+        return Tenant(
+            name=self.get_tenant_name(),
+            id=self.get_tenant_id(),
+        )
+
+    def get_tenant_name(self):
+        # TODO: Get the tenant name from the tenant ID
+        return "Unknown"
+
     def get_tenant_id(self):
         return self._get_auth_property(con.FAB_TENANT_ID)
 
@@ -134,7 +145,8 @@ class FabAuth:
     def set_access_mode(self, mode):
         if mode not in con.AUTH_KEYS[con.FAB_AUTH_MODE]:
             raise CustomError(
-                f"Invalid access mode: {mode}. Allowed values are: {con.AUTH_KEYS[con.FAB_AUTH_MODE]}",
+                f"Invalid access mode: {mode}. Allowed values are: {
+                    con.AUTH_KEYS[con.FAB_AUTH_MODE]}",
                 status_code=con.ERROR_AUTHENTICATION_FAILED,
             )
         if mode != self.get_auth_mode():
@@ -145,7 +157,7 @@ class FabAuth:
         if tenant_id is not None:
             current_tenant_id = self.get_tenant_id()
             if current_tenant_id is not None and current_tenant_id != tenant_id:
-                logger.log_warning(
+                fab_logger.log_warning(
                     f"Tenant ID already set to {current_tenant_id}."
                     + f" Logout done and Tenant ID set to {tenant_id}."
                 )
@@ -170,8 +182,9 @@ class FabAuth:
             self._get_auth_property(con.FAB_SPN_CLIENT_ID) is not None
             and self._get_auth_property(con.FAB_SPN_CLIENT_ID) != client_id
         ):
-            logger.log_warning(
-                f"Client ID already set to {self._get_auth_property(con.FAB_SPN_CLIENT_ID)}. Overwriting with {client_id} and clearing the existing auth tokens."
+            fab_logger.log_warning(
+                f"Client ID already set to {self._get_auth_property(con.FAB_SPN_CLIENT_ID)}. Overwriting with {
+                    client_id} and clearing the existing auth tokens."
             )
             self.logout()
         self._set_auth_properties(
@@ -235,14 +248,16 @@ class FabAuth:
             # Remove the refresh token if it's invalid or expired
             self._rm_auth_properties([con.FAB_REFRESH_TOKEN])
             raise CustomError(
-                f"Error while refreshing token for scope {scope}: {e}. Please logout and login again.",
+                f"Error while refreshing token for scope {
+                    scope}: {e}. Please logout and login again.",
                 status_code=con.ERROR_AUTHENTICATION_FAILED,
             )
 
     def _process_token_request(self, scope, _request):
         if "error" in _request:
             raise CustomError(
-                f"Error processing auth token: {_request['error']}. Please logout and login again.",
+                f"Error processing auth token: {
+                    _request['error']}. Please logout and login again.",
                 status_code=con.ERROR_AUTHENTICATION_FAILED,
             )
         if "refresh_token" in _request:

@@ -46,7 +46,7 @@ def delete_workspace(args, bypass_confirmation=False):
     args.uri = f"workspaces/{args.ws_id}"
     args.method = "delete"
 
-    return api_utils.delete_resource("workspace", args, bypass_confirmation)
+    return api_utils.delete_resource(args, bypass_confirmation)
 
 
 def get_workspace(args):

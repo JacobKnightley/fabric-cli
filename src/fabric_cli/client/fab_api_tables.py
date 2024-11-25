@@ -1,4 +1,4 @@
-from fabric_cli import constant
+from fabric_cli.core import fab_constant
 from fabric_cli.client import fab_api_client as fabric_api
 
 

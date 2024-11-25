@@ -15,6 +15,11 @@ skip_install = true
 deps = ["black"]
 commands = [["black", { replace = "posargs", default = ["."], extend = true} ]]
 
+[env.type]
+description = "run type checks"
+deps = ["mypy","types-PyYAML","types-jmespath", "types-requests", "types-cachetools"]
+commands = [["mypy", { replace = "posargs", default = ["src", "tests"], extend = true} ]]
+
 [tool.black]
 line-length = 88
 target-version = ['py310']

@@ -29,7 +29,7 @@ def delete_item(args, bypass_confirmation=False, debug=True):
     args.uri = f"workspaces/{args.ws_id}/items/{args.id}"
     args.method = "delete"
 
-    return api_utils.delete_resource(args.item_type, args, bypass_confirmation, debug)
+    return api_utils.delete_resource(args, bypass_confirmation, debug)
 
 
 def get_item_withdefinition(args):
@@ -41,7 +41,8 @@ def get_item_withdefinition(args):
     response = fabric_api.do_request(args)
     item = json.loads(response.text)
 
-    args.uri = f"workspaces/{args.ws_id}/items/{args.id}/getDefinition{args.format}"
+    args.uri = f"workspaces/{args.ws_id}/items/{
+        args.id}/getDefinition{args.format}"
     args.method = "post"
     args.wait = True  # Wait for the details to be retrieved
 

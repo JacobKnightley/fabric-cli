@@ -1,0 +1,350 @@
+from enum import Enum, StrEnum, auto
+from fabric_cli.core import fab_constant
+from fabric_cli.utils.fab_custom_exception import CustomError
+
+
+####################################################################################################
+# Fabric Element Types and Sub-Types                                                               #
+####################################################################################################
+
+
+# The FabricElement class is the base class for all elements in the fabric hierarchy.
+class FabricElementType(Enum):
+    TENANT = auto()
+    WORKSPACE = auto()
+    VIRTUAL_WORKSPACE = auto()
+    ITEM = auto()
+    VIRTUAL_ITEM = auto()
+    VIRTUAL_WORKSPACE_ITEM = auto()
+    ONELAKE = auto()
+
+    def __str__(self):
+        """Return the camel case name of the enum, removing the underscores.
+        Example:
+            FabricElementType.VIRTUAL_WORKSPACE_ITEM -> "VirtualWorkspaceItem"
+        """
+        return self.name.title().replace("_", "")
+
+    @classmethod
+    def from_string(cls, elem_type_str):
+        """Case-insensitive match for enum values."""
+        for elem in cls:
+            if str(elem).lower() == elem_type_str.lower():
+                return elem
+        match elem_type_str.lower():
+            case "personal":
+                return FabricElementType.WORKSPACE
+            case x if x.startswith("."):
+                try:
+                    VirtualWorkspaceType.from_string(x)
+                    return FabricElementType.VIRTUAL_WORKSPACE
+                except Exception as e:
+                    raise ValueError(
+                        f"{elem_type_str} is not a valid FabricElementType."
+                    )
+            case _:
+                raise ValueError(f"{elem_type_str} is not a valid FabricElementType.")
+
+
+########################
+# Fabric Wrorkspaces   #
+########################
+
+
+class WorkspaceType(Enum):
+    WORKSPACE = "Workspace"
+    PERSONAL = "Personal"
+
+    def __str__(self):
+        return self.value
+
+    @classmethod
+    def from_string(cls, ws_type_str):
+        """Case-insensitive match for enum values."""
+        for item in cls:
+            if item.value.lower() == ws_type_str.lower():
+                return item
+        raise CustomError(
+            f"{ws_type_str} is not a valid Fabric Workspace Type.",
+            fab_constant.WARNING_INVALID_WORKSPACE_TYPE,
+        )
+
+
+#############################
+# Fabric Virtual Workspaces #
+#############################
+
+
+class VirtualWorkspaceType(Enum):
+    CAPACITY = ".capacities"
+    CONNECTION = ".connections"
+    DOMAIN = ".domains"
+    DEPLOYMENT_PIPELINE = ".deployment_pipelines"
+    EXTERNAL_DATA_SHARE = ".external_data_shares"
+    CHILD_WORKSPACE = ".child_workspaces"
+    # Add more virtual workspace item types as needed
+
+    def __str__(self):
+        return self.value
+
+    @classmethod
+    def from_string(cls, vws_type_str):
+        """Case-insensitive match for enum values."""
+        for item in cls:
+            if item.value.lower() == vws_type_str.lower():
+                return item
+        raise CustomError(
+            f"{vws_type_str} is not a valid FabricVirtualWorkspaceType.",
+            fab_constant.WARNING_INVALID_WORKSPACE_TYPE,
+        )
+
+
+##################################
+# Fabric Virtual Workspace Items #
+##################################
+
+
+class _BaseItemType(Enum):
+    @classmethod
+    def from_string(cls, item_type_str):
+        raise NotImplementedError("This method must be implemented in the subclass.")
+
+
+##################################
+# Fabric Virtual Workspace Items #
+##################################
+
+
+# The VirtualWorkspaceItem class is the base class for all elements in the fabric hierarchy.
+class VirtualWorkspaceItemType(_BaseItemType):
+    CAPACITY = auto()
+    CONNECTION = auto()
+    DOMAIN = auto()
+    DEPLOYMENT_PIPELINE = auto()
+    EXTERNAL_DATA_SHARE = auto()
+    CHILD_WORKSPACE = auto()
+    # Add more virtual workspace item types as needed
+
+    def __str__(self):
+        return self.name.title().replace("_", "")
+
+    @classmethod
+    def from_string(cls, item_type_str):
+        """Case-insensitive match for enum values."""
+        for item in cls:
+            if str(item).lower() == item_type_str.lower():
+                return item
+        raise CustomError(
+            f"{item_type_str} is not a valid FabricItemType.",
+            fab_constant.WARNING_INVALID_ITEM_TYPE,
+        )
+
+
+# VirutaWorkspace to VirtualWorkspaceItem mapping
+VWIMap: dict[VirtualWorkspaceType, VirtualWorkspaceItemType] = {
+    VirtualWorkspaceType.CAPACITY: VirtualWorkspaceItemType.CAPACITY,
+    VirtualWorkspaceType.CONNECTION: VirtualWorkspaceItemType.CONNECTION,
+    VirtualWorkspaceType.DOMAIN: VirtualWorkspaceItemType.DOMAIN,
+    VirtualWorkspaceType.DEPLOYMENT_PIPELINE: VirtualWorkspaceItemType.DEPLOYMENT_PIPELINE,
+    VirtualWorkspaceType.EXTERNAL_DATA_SHARE: VirtualWorkspaceItemType.EXTERNAL_DATA_SHARE,
+    VirtualWorkspaceType.CHILD_WORKSPACE: VirtualWorkspaceItemType.CHILD_WORKSPACE,
+}
+
+
+########################
+# Fabric Virtual Items #
+########################
+
+
+class VirtualItemType(_BaseItemType):
+    SPARK_POOL = auto()
+    MANAGED_IDENTITY = auto()
+    MANAGED_PRIVATE_ENDPOINT = auto()
+    VARIABLE = auto()
+    FOLDER = auto()
+    # Add more virtual item types as needed
+
+    def __str__(self):
+        return self.name.title().replace("_", "")
+
+    @classmethod
+    def from_string(cls, item_type_str):
+        """Case-insensitive match for enum values."""
+        for item in cls:
+            if str(item).lower() == item_type_str.lower():
+                return item
+        raise CustomError(
+            f"{item_type_str} is not a valid FabricItemType.",
+            fab_constant.WARNING_INVALID_ITEM_TYPE,
+        )
+
+
+################
+# Fabric Items #
+################
+
+
+class ItemType(_BaseItemType):
+    DASHBOARD = "Dashboard"
+    DATAMART = "Datamart"
+    DATA_PIPELINE = "DataPipeline"
+    ENVIRONMENT = "Environment"
+    EVENTHOUSE = "Eventhouse"
+    EVENTSTREAM = "Eventstream"
+    KQL_DASHBOARD = "KQLDashboard"
+    KQL_DATABASE = "KQLDatabase"
+    KQL_QUERYSET = "KQLQueryset"
+    LAKEHOUSE = "Lakehouse"
+    MIRRORED_WAREHOUSE = "MirroredWarehouse"  # "MirroredDatabase" > seems a bug in the API docs TODO: Check with Aitor
+    MIRRORED_DATABASE = "MirroredDatabase"  # "MirroredWarehouse" > seems a bug in the API docs TODO: Check with Aitor
+    ML_EXPERIMENT = "MLExperiment"
+    ML_MODEL = "MLModel"
+    NOTEBOOK = "Notebook"
+    PAGINATED_REPORT = "PaginatedReport"
+    REPORT = "Report"
+    SEMANTIC_MODEL = "SemanticModel"
+    SPARK_JOB_DEFINITION = "SparkJobDefinition"
+    SQL_ENDPOINT = "SQLEndpoint"
+    WAREHOUSE = "Warehouse"
+    HEALTHCARE_DATA_SOLUTION = (
+        "Healthcaredatasolution"  # TODO: Check with Aitor for other solutions
+    )
+
+    def __str__(self):
+        return self.value
+
+    @classmethod
+    def from_string(cls, item_type_str):
+        """Case-insensitive match for enum values."""
+        for item in cls:
+            if item.value.lower() == item_type_str.lower():
+                return item
+        raise CustomError(
+            f"{item_type_str} is not a valid FabricItemType.",
+            fab_constant.WARNING_INVALID_ITEM_TYPE,
+        )
+
+
+#################
+# One Lake Item #
+#################
+
+
+class OneLakeItemType(Enum):
+    FILE = auto()
+    TABLE = auto()
+    SHORTCUT = auto()
+    OTHER = auto()
+    # Add more one lake item types as needed
+
+
+####################
+# Fabric Job Types #
+####################
+
+
+class FabricJobType(StrEnum):
+    SPARK_JOB = "sparkjob"
+    RUN_NOTEBOOK = "RunNotebook"
+    PIPELINE = "Pipeline"
+    TABLE_MAINTENANCE = "TableMaintenance"
+
+
+# TODO: Support multiple job types per item type
+ITJobMap: dict[ItemType, FabricJobType] = {
+    ItemType.SPARK_JOB_DEFINITION: FabricJobType.SPARK_JOB,  # {"commandLineArguments": "--param1 TEST --param2 1234"}
+    ItemType.NOTEBOOK: FabricJobType.RUN_NOTEBOOK,  # { "parameters": {"param1": {"value": "FullPipeline", "type": "string"}, "param2": { "value": 2, "type": "int" } }}
+    ItemType.DATA_PIPELINE: FabricJobType.PIPELINE,  # {"parameters": { "param1": "FullPipeline", "param2": 2 }}
+    ItemType.LAKEHOUSE: FabricJobType.TABLE_MAINTENANCE,  # {"tableName": "orders", "optimizeSettings": {"vOrder": true, "zOrderBy": ["account_id"]}, "vacuumSettings": {"retentionPeriod": "7.01:00:00"}}
+}
+
+
+#################
+# Item Folders  #
+#################
+
+
+class LakehouseFolders(Enum):
+    FILES = "Files"
+    TABLES = "Tables"
+    TABLE_MAINTENANCE = "TableMaintenance"
+
+
+class WarehouseFolders(Enum):
+    FILES = "Files"
+    TABLES = "Tables"
+
+
+class SemanticModelFolders(Enum):
+    TABLES = "Tables"
+
+
+class SparkJobDefinitionFolders(Enum):
+    LIBS = "Libs"
+    MAIN = "Main"
+    SNAPSHOTS = "Snapshots"
+
+
+class KQLDatabaseFolders(Enum):
+    TABLES = "Tables"
+    SHORTCUT = "Shorcut"
+
+
+# TODO validate MirroredWarehouse OneLake folders
+class MirroredDatabaseFolders(Enum):
+    FILES = "Files"
+    TABLES = "Tables"
+
+
+####################################################################################################
+# Fabric Item Format Mapping                                                                           #
+####################################################################################################
+
+
+format_mapping = {
+    ItemType.DASHBOARD: "dashboards",
+    ItemType.DATA_PIPELINE: "dataPipelines",
+    ItemType.DATAMART: "datamarts",
+    ItemType.ENVIRONMENT: "environments",
+    ItemType.EVENTHOUSE: "eventhouses",
+    ItemType.EVENTSTREAM: "eventstreams",
+    ItemType.KQL_DASHBOARD: "kqlDashboards",
+    ItemType.KQL_DATABASE: "kqlDatabases",
+    ItemType.KQL_QUERYSET: "kqlQuerysets",
+    ItemType.LAKEHOUSE: "lakehouses",
+    ItemType.ML_EXPERIMENT: "mlExperiments",
+    ItemType.ML_MODEL: "mlModels",
+    ItemType.MIRRORED_WAREHOUSE: "mirroredWarehouses",
+    ItemType.MIRRORED_DATABASE: "mirroredDatabases",  # TODO: Check with Aitor
+    ItemType.NOTEBOOK: "notebooks",
+    ItemType.PAGINATED_REPORT: "paginatedReports",
+    ItemType.REPORT: "reports",
+    ItemType.SQL_ENDPOINT: "sqlEndpoints",
+    ItemType.SEMANTIC_MODEL: "semanticModels",
+    ItemType.SPARK_JOB_DEFINITION: "sparkJobDefinitions",
+    ItemType.WAREHOUSE: "warehouses",
+}
+
+
+uri_mapping = {
+    ItemType.DASHBOARD: "dashboards",
+    ItemType.DATAMART: "datamarts",
+    ItemType.DATA_PIPELINE: "pipelines",
+    ItemType.ENVIRONMENT: "sparkenvironments",
+    ItemType.EVENTHOUSE: "eventhouses",
+    ItemType.EVENTSTREAM: "eventstreams",
+    ItemType.KQL_DASHBOARD: "kustodashboards",
+    ItemType.KQL_DATABASE: "databases",
+    ItemType.KQL_QUERYSET: "queryworkbenches",
+    ItemType.LAKEHOUSE: "lakehouses",
+    ItemType.MIRRORED_DATABASE: "mirroreddatabases",
+    ItemType.ML_EXPERIMENT: "mlexperiments",
+    ItemType.ML_MODEL: "mlmodels",
+    ItemType.NOTEBOOK: "synapsenotebooks",
+    ItemType.PAGINATED_REPORT: "rdlreports",
+    ItemType.REPORT: "reports",
+    ItemType.SEMANTIC_MODEL: "datasets",
+    ItemType.SPARK_JOB_DEFINITION: "sparkjobdefinitions",
+    ItemType.SQL_ENDPOINT: "lakewarehouses",
+    ItemType.WAREHOUSE: "datawarehouses",
+}

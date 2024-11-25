@@ -1,7 +1,8 @@
 import json
 
-from fabric_cli import logger, constant
-from fabric_cli.commands import Command
+from fabric_cli.core import fab_logger
+from fabric_cli.core import fab_constant
+from fabric_cli.core.fab_commands import Command
 from fabric_cli.api import fab_api_request as api_request
 from fabric_cli.utils.fab_error_parser import handle_custom_exceptions
 from fabric_cli.utils import fab_util as utils
@@ -40,7 +41,7 @@ def _build_headers(args):
     if args.headers:
         header_pairs = args.headers.split(",")
         for header in header_pairs:
-            key, value = header.split("=", 1) 
+            key, value = header.split("=", 1)
             headers[key.strip()] = value.strip()  # Trim extra spaces
 
     args.headers = headers  # Assign the resulting dictionary back to args
@@ -62,8 +63,8 @@ def _parse_config_args(args):
             with open(normalized_content, "r") as file:
                 configuration = json.load(file)
         except Exception as e:
-            logger.error(
+            fab_logger.error(
                 f"Invalid JSON content: {normalized_content}. Error: {str(e)}",
-                constant.ERROR_INVALID_JSON,
+                fab_constant.ERROR_INVALID_JSON,
             )
     args.input = configuration

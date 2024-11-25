@@ -1,41 +1,53 @@
 import json
 
-from fabric_cli.utils import fab_ui as ui
+from fabric_cli.core import fab_constant
+from fabric_cli.core.fab_hiearchy import (
+    FabricElement,
+    Tenant,
+    Workspace,
+    Item,
+    VirtualWorkspaceItem,
+)
+from fabric_cli.core.fab_types import VirtualWorkspaceItemType
+import fabric_cli.core.fab_commands as fab_commands
 from fabric_cli.client import fab_api_workspace as workspace_api
-from fabric_cli.context import Context
-from fabric_cli import logger, constant
+from fabric_cli.client import fab_api_capacity as capacity_api
+from fabric_cli.core import fab_logger
 from cachetools import cached, TTLCache, keys
 from fabric_cli.utils.fab_custom_exception import CustomError
+
+
+## Workspaces
 
 
 # We add the explicit function to build the cache key for the item id
 # This is necessary because unnamed and named arguments generate different cache keys
 # by default, and we need to be able to generate the same cache key for the same arguments
-def build_ws_cache_key(tenant_id):
-    return keys.hashkey(tenant_id)
+def build_ws_cache_key(tenant: Tenant):
+    return keys.hashkey(tenant.get_id())
 
 
-@cached(TTLCache(maxsize=1024, ttl=600), build_ws_cache_key)
-def get_workspaces(tenant_id):
-    id_name_pairs = []
+@cached(TTLCache(maxsize=1024, ttl=600), key=build_ws_cache_key)
+def get_workspaces(tenant: Tenant) -> list[Workspace]:
+    workspaces = []
     args = type("", (), {})()
     response = workspace_api.list_workspaces(args)
     if response.status_code in (200, 201):
         data = json.loads(response.text)
         for item in data["value"]:
-            compound_name = f"{item['displayName']}.{item['type']}"
-            id_name_pairs.append((item["id"], compound_name))
+            ws = Workspace(item["displayName"], item["id"], tenant, item["type"])
+            workspaces.append(ws)
 
-    return id_name_pairs
+    return workspaces
 
 
-def _get_workspace_id(tenant_id, ws_name):
+def _get_workspace_id(tenant: Tenant, ws_name: str):
 
-    workspaces = get_workspaces(tenant_id)
+    workspaces = get_workspaces(tenant)
 
-    for _id, _name in workspaces:
-        if _name == ws_name:
-            return _id
+    for ws in workspaces:
+        if ws.get_name() == ws_name:
+            return ws.get_id()
 
     return None
 
@@ -43,80 +55,175 @@ def _get_workspace_id(tenant_id, ws_name):
 # We add the explicit function to build the cache key for the item id
 # This is necessary because unnamed and named arguments generate different cache keys
 # by default, and we need to be able to generate the same cache key for the same arguments
-def build_ws_id_cache_key(tenant_id, name):
-    return keys.hashkey(tenant_id, name)
+def build_ws_id_cache_key(tenant: Tenant, name: str):
+    return keys.hashkey(tenant.get_id(), name)
 
 
 @cached(TTLCache(maxsize=1024, ttl=600), key=build_ws_id_cache_key)
-def get_workspace_id(tenant_id, name):
+def get_workspace_id(tenant: Tenant, name):
     """
     Get workspace id and name from id or name
 
     Returns:
         tuple: Workspace id and name
     """
-    if tenant_id is None:
-        tenant_id = Context().get_tenant_id()
-
     ws_name = name.strip("/")
-    ws_id = _get_workspace_id(tenant_id, ws_name)
+    ws_id = _get_workspace_id(tenant, ws_name)
 
     # if not found, invalidate the cache and try again
     if ws_id is None:
         get_workspaces.cache.clear()
-        ws_id = _get_workspace_id(tenant_id, ws_name)
+        ws_id = _get_workspace_id(tenant, ws_name)
 
     if ws_id:
         return ws_id
 
-    raise CustomError("Workspace not found: %s" % name, constant.ERROR_NOT_FOUND)
+    raise CustomError("Workspace not found: %s" % name, fab_constant.ERROR_NOT_FOUND)
 
 
-def upsert_workspace_to_cache(tenant_id, workspace_name, workspace_id):
+def upsert_workspace_to_cache(workspace: Workspace):
     # TODO: Improve logic to invalidate single workspace cache
     get_workspace_id.cache.clear()
-    ws_name = workspace_name.strip("/")
-
+    tenant = workspace.get_tenant()
     # Retrieve existing workspaces from the cache or API
-    workspaces = get_workspaces.cache.get(tenant_id, get_workspaces(tenant_id))
+    _cache_key = build_ws_cache_key(tenant)
+    workspaces = get_workspaces.cache.get(_cache_key, get_workspaces(tenant))
 
-    # Create a mapping of workspace IDs to names for faster lookup
-    workspace_dict = {id: name for id, name in workspaces}
-
-    # Update or add the workspace
-    workspace_dict[workspace_id] = ws_name
-
-    # Convert back to a list of tuples for caching
-    updated_workspaces = list(workspace_dict.items())
+    # If there is a workspace with the same id, update it
+    _update = False
+    for i, ws in enumerate(workspaces):
+        if ws.get_id() == workspace.get_id():
+            workspaces[i] = workspace
+            _update = True
+            break
+    # If there is no workspace with the same id, add it
+    if not _update:
+        workspaces.append(workspace)
 
     # Update the cache with the new list of workspaces
-    cache_key = build_ws_cache_key(tenant_id)
-    get_workspaces.cache.__setitem__((tenant_id,), updated_workspaces)
+    cache_key = build_ws_cache_key(tenant)
+    get_workspaces.cache.__setitem__(cache_key, workspaces)
 
 
-def delete_workspace_from_cache(tenant_id, workspace_id):
+def delete_workspace_from_cache(tenant: Tenant, workspace_id: str):
     # TODO: Improve logic to invalidate single workspace cache
     get_workspace_id.cache.clear()
-    worspaces = get_workspaces(tenant_id)
+    worspaces = get_workspaces(tenant)
     # Look for the workspace in the cache and delete it
-    for i, (id, name) in enumerate(worspaces):
-        if id == workspace_id:
+    for i, ws in enumerate(worspaces):
+        if workspace_id == ws.get_id():
             worspaces.pop(i)
             break
-    cache_key = build_ws_cache_key(tenant_id)
+    cache_key = build_ws_cache_key(tenant)
     get_workspaces.cache.__setitem__(cache_key, worspaces)
+
+
+## Capacities
+
+
+@cached(TTLCache(maxsize=1024, ttl=600), key=build_ws_cache_key)
+def get_capacities(tenant: Tenant):
+    capacities = []
+    args = type("", (), {})()
+    response = capacity_api.list_capacities(args)
+    if response.status_code in (200, 201):
+        data = json.loads(response.text)
+        capacities = [
+            VirtualWorkspaceItem(
+                item["displayName"],
+                item["id"],
+                tenant,
+                VirtualWorkspaceItemType.CAPACITY,
+            )
+            for item in data["value"]
+        ]
+
+    return capacities
+
+
+def _get_capacity_id(tenant: Tenant, capacity_name: str):
+
+    capacities = get_capacities(tenant)
+
+    for c in capacities:
+        if c.get_name() == capacity_name:
+            return c.get_id()
+
+    return None
+
+
+@cached(TTLCache(maxsize=1024, ttl=600), key=build_ws_id_cache_key)
+def get_capacity_id(tenant: Tenant, name):
+    """
+    Get capacity from name
+
+    Returns:
+        VirtualWorkspaceItem: Capacity
+    """
+    capacity_name = name.strip("/")
+    capacity_id = _get_capacity_id(tenant, capacity_name)
+
+    # if not found, invalidate the cache and try again
+    if capacity_id is None:
+        get_capacities.cache.clear()
+        capacity_id = _get_capacity_id(tenant, capacity_name)
+
+    if capacity_id:
+        return capacity_id
+
+    raise CustomError("Capacity not found: %s" % name, fab_constant.ERROR_NOT_FOUND)
+
+
+def upsert_capacity_to_cache(capacity: VirtualWorkspaceItem):
+    # TODO: Improve logic to invalidate single capacity cache
+    get_capacity_id.cache.clear()
+    tenant = capacity.get_tenant()
+    # Retrieve existing capacities from the cache or API
+    _cache_key = build_ws_cache_key(tenant)
+    capacities = get_capacity_id.cache.get(_cache_key, get_capacities(tenant))
+
+    # If there is a capacity with the same id, update it
+    _update = False
+    for i, cp in enumerate(capacities):
+        if cp.get_id() == capacity.get_id():
+            capacities[i] = capacity
+            _update = True
+            break
+    # If there is no capacity with the same id, add it
+    if not _update:
+        capacities.append(capacity)
+
+    # Update the cache with the new list of capacities
+    cache_key = build_ws_cache_key(tenant)
+    get_capacities.cache.__setitem__(cache_key, capacities)
+
+
+def delete_capacity_from_cache(tenant: Tenant, capacity_id: str):
+    # TODO: Improve logic to invalidate single capacity cache
+    get_capacity_id.cache.clear()
+    capacities = get_capacities(tenant)
+    # Look for the capacity in the cache and delete it
+    for i, cp in enumerate(capacities):
+        if capacity_id == cp.get_id():
+            capacities.pop(i)
+            break
+    cache_key = build_ws_cache_key(tenant)
+    get_capacities.cache.__setitem__(cache_key, capacities)
+
+
+## Items
 
 
 # We add the explicit function to build the cache key for the item id
 # This is necessary because unnamed and named arguments generate different cache keys
 # by default, and we need to be able to generate the same cache key for the same arguments
-def build_item_cache_key(tenant_id, workspace_id):
+def build_item_cache_key(workspace: Workspace):
     # Combine args and kwargs into a single key
-    return keys.hashkey((tenant_id, workspace_id))
+    return keys.hashkey((workspace.get_tenant_id(), workspace.get_id()))
 
 
 @cached(TTLCache(maxsize=1024, ttl=600), key=build_item_cache_key)
-def get_workspace_items(tenant_id, workspace_id):
+def get_workspace_items(workspace: Workspace) -> list[Item]:
     """
     Get workspace items
 
@@ -125,34 +232,40 @@ def get_workspace_items(tenant_id, workspace_id):
     """
     items = []
     args = type("", (), {})()
-    response = workspace_api.ls_workspace(args, workspace_id)
+    response = workspace_api.ls_workspace(args, workspace.get_id())
+    # Seems to be a bug in the API, for which Mirrored Databases are duplicated, one as a MirroredDatabase and other as MirroredWarehouse
     if response.status_code in (200, 201):
         data = json.loads(response.text)
         items = [
-            (item["id"], f"{item['displayName']}.{item['type']}")
+            Item(
+                item["displayName"],
+                item["id"],
+                workspace,
+                item["type"],
+            )
             for item in data["value"]
         ]
 
     return items
 
 
-def _get_item_id(tenant_id, workspace_id, item_name):
-    ws_items = get_workspace_items(tenant_id, workspace_id)
-    for _id, _name in ws_items:
-        if _name == item_name:
-            return _id
+def _get_item_id(workspace: Workspace, item_name: str):
+    ws_items = get_workspace_items(workspace)
+    for item in ws_items:
+        if item.get_name() == item_name:
+            return item.get_id()
     return None
 
 
 # We add the explicit function to build the cache key for the item id
 # This is necessary because unnamed and named arguments generate different cache keys
 # by default, and we need to be able to generate the same cache key for the same arguments
-def build_item_id_cache_key(tenant_id, workspace_id, item_name):
-    return keys.hashkey(tenant_id, workspace_id, item_name)
+def build_item_id_cache_key(workspace: Workspace, name: str):
+    return keys.hashkey(workspace.get_tenant_id(), workspace.get_id(), name)
 
 
 @cached(TTLCache(maxsize=1024, ttl=600), key=build_item_id_cache_key)
-def get_item_id(tenant_id, workspace_id, item_name):
+def get_item_id(workspace: Workspace, name):
     """
     Get item id from name
 
@@ -160,77 +273,37 @@ def get_item_id(tenant_id, workspace_id, item_name):
         str: Item id
     """
 
-    item_name = item_name.strip("/")
-    item_id = _get_item_id(tenant_id, workspace_id, item_name)
+    item_name = name.strip("/")
+    item_id = _get_item_id(workspace, item_name)
 
     # if not found, invalidate the cache and try again
     if item_id is None:
         get_workspace_items.cache.clear()
-        item_id = _get_item_id(tenant_id, workspace_id, item_name)
+        item_id = _get_item_id(workspace, item_name)
 
     if item_id:
         return item_id
 
-    #raise CustomError("Item not found: %s" % item_name, constant.ERROR_NOT_FOUND)
+    raise CustomError("Item not found: %s" % name, fab_constant.ERROR_NOT_FOUND)
 
 
-def upsert_item_to_cache(tenant_id, workspace_id, item_name, item_id):
-
-    invalidate_item_cache(tenant_id, workspace_id)
-    return
-
+def upsert_item_to_cache(item: Item):
     # TODO: Improve logic to invalidate single workspace cache
-    get_item_id.cache.clear()
-    item_name = item_name.strip("/")
-
-    # cache_entry = keys.hashkey(*(), **{'tenant_id':tenant_id, 'workspace_id': workspace_id})
-    cache_entry = build_item_cache_key(tenant_id, workspace_id)
-
-    items = get_workspace_items.cache.get(
-        (tenant_id, workspace_id), get_workspace_items(tenant_id, workspace_id)
-    )
-
-    # Create a mapping of item IDs to names for faster lookup
-    item_dict = {id: name for id, name in items}
-
-    # Update or add the item to the cache
-    item_dict[item_id] = item_name
-
-    # Convert back to a list of tuples for caching
-    updated_items = list(item_dict.items())
-
-    # Update the cache with the new list of items
-    get_workspace_items.cache.__setitem__(cache_entry, updated_items)
+    invalidate_item_cache(item.get_parent())
 
 
-def invalidate_item_cache(tenant_id, workspace_id):
+def invalidate_item_cache(workspace: Workspace):
     # Due to dependent elements (e.g. SQLEndpoint for Lakehouse), we need to invalidate the cache
     get_item_id.cache.clear()
     # Invalidation of the cache for the workspace
-    cache_key = build_item_cache_key(tenant_id, workspace_id)
+    cache_key = build_item_cache_key(workspace)
     if get_workspace_items.cache.get(cache_key, None) is not None:
         del get_workspace_items.cache[cache_key]
 
 
-def delete_item_from_cache(tenant_id, workspace_id, item_id):
-
-    invalidate_item_cache(tenant_id, workspace_id)
-    return
-
+def delete_item_from_cache(item: Item):
     # TODO: Improve logic to invalidate single workspace cache
-    get_item_id.cache.clear()
-    items = get_workspace_items(tenant_id, workspace_id)
-    # Look for the workspace in the cache and delete it
-    for i, (id, name) in enumerate(items):
-        if id == item_id:
-            items.pop(i)
-            break
-    cache_entry = build_item_cache_key(tenant_id, workspace_id)
-    get_workspace_items.cache.__setitem__(cache_entry, items)
-
-
-def get_tenant_id():
-    return Context().get_tenant_id()
+    invalidate_item_cache(item.get_parent())
 
 
 def clear_caches():
@@ -238,4 +311,4 @@ def clear_caches():
     get_workspace_id.cache.clear()
     get_workspace_items.cache.clear()
     get_item_id.cache.clear()
-    logger.log_debug("Caches cleared")
+    fab_logger.log_debug("Caches cleared")

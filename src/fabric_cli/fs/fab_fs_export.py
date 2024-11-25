@@ -1,106 +1,100 @@
-import json, base64, os
+import json
+import base64
+import os
 
-from fabric_cli import logger, constant
-from fabric_cli.commands import Command
-from fabric_cli.context import Context
+from fabric_cli.core import fab_logger
+from fabric_cli.core import fab_constant
+from fabric_cli.core.fab_commands import Command
+from fabric_cli.core.fab_hiearchy import (
+    FabricElement,
+    Tenant,
+    Workspace,
+    Item,
+    OneLakeItem,
+)
+from fabric_cli.core.fab_types import ItemType
 from fabric_cli.utils import fab_ui as ui
 from fabric_cli.client import fab_api_item as item_api
-from fabric_cli.utils import fab_itemtype as types
 from fabric_cli.utils import fab_mem_store as mem_store
+from fabric_cli.core.fab_commands import Command
 from fabric_cli.utils import fab_util as utils
 from fabric_cli.utils.fab_custom_exception import CustomError
 
 
-
 # TODO [J] move to Hierarchy refactor
 format_mapping = {
-    types.FabricItemType.SPARK_JOB_DEFINITION: "?format=SparkJobDefinitionV1",
-    types.FabricItemType.NOTEBOOK: "?format=ipynb",
+    ItemType.SPARK_JOB_DEFINITION: "?format=SparkJobDefinitionV1",
+    ItemType.NOTEBOOK: "?format=ipynb",
 }
 
 
-def exec_command(args, path_type, context):
-
-    args.output = utils.process_nargs(args.output)
-
-    context_type_functions = {
-        constant.CONTEXT_TYPE_WORKSPACE: lambda: _export_workspace(
-            context["workspace_name"], args
-        ),
-        constant.CONTEXT_TYPE_ITEM: lambda: _export_item(
-            context["item_name"], context["workspace_name"], args
-        ),
-    }
-
-    context_function = context_type_functions.get(context["type"])
-    if context_function:
-        context_function()
-    else:
-        raise CustomError("Not supported")
+def exec_command(args, context: FabricElement):
+    if isinstance(context, Workspace):
+        _export_workspace(context, args)
+    elif isinstance(context, Item):
+        _export_item(context, args)
 
 
-def _export_workspace(workspace_name, args):
-
-    tenant_id = Context().get_tenant_id()
-    workspace_id = mem_store.get_workspace_id(tenant_id, workspace_name)
-    ws_items = mem_store.get_workspace_items(tenant_id, workspace_id)
+def _export_workspace(workspace: Workspace, args):
+    """Exports the specified workspace's items (only those supporting item definition)."""
+    ws_items = mem_store.get_workspace_items(workspace)
 
     if not ws_items:
-        logger.log_warning("Your workspace is empty", args.command_path)
+        fab_logger.log_warning("Your workspace is empty", args.command_path)
         return
 
     # Only filter those items supporting definition
     supported_items = sorted(
-        [
-            {"compound_name": c_name, "id": item_id}
-            for item_id, c_name in ws_items
-            if _is_supported_for_import_export(c_name)
-        ],
-        key=lambda item: item["compound_name"],
+        [item for item in ws_items if item.check_command_support(Command.FS_MV)],
+        key=lambda item: item.get_name(),
     )
 
     if not supported_items:
-        raise CustomError("Export not possible. Existing items don't support definition", constant.ERROR_NOT_SUPPORTED)
+        raise CustomError(
+            "Export not possible. Existing items don't support definition",
+            fab_constant.ERROR_NOT_SUPPORTED,
+        )
 
     selected_items = ui.prompt_select_items(
         "Select items you want to export:",
-        [item["compound_name"] for item in supported_items],
+        [item.get_name() for item in supported_items],
     )
 
     if selected_items:
         ui.print_grey("\n".join(selected_items))
         ui.print_grey("------------------------------")
         filtered_items = [
-            item for item in supported_items if item["compound_name"] in selected_items
+            item for item in supported_items if item.get_name() in selected_items
         ]
 
         if not (args.force or ui.prompt_confirm()):
-            logger.log_warning(constant.WARNING_OPERATION_CANCELLED, args.command_path)
+            fab_logger.log_warning(
+                fab_constant.WARNING_OPERATION_CANCELLED, args.command_path
+            )
             return
 
         successful_exports = 0
 
         for item in filtered_items:
-            item = item["compound_name"]
-            args.force = True
-            if _export_item(
-                item,
-                workspace_name,
-                args,
-            ):
+            args.force = True  # Already confirmed for workspace
+            if _export_item(item, args):
                 successful_exports = successful_exports + 1
-
-        print("")
-        ui.print_done(f"{successful_exports} item(s) exported")
+        ui.print_done(f"\n{successful_exports} items exported")
 
 
-def _export_item(item, workspace_name, args, do_export=True, decode=True):
-
-    if not _is_supported_for_import_export(item):
-        raise CustomError("'{item}' not supported for import/export", constant.ERROR_NOT_SUPPORTED)
+def _export_item(item: Item, args, do_export=True, decode=True):
+    """Exports the specified item from the workspace, with options to decode and control export behavior."""
+    if not item.check_command_support(Command.FS_MV):
+        raise CustomError(
+            f"'{item.get_name()}' not supported for import/export",
+            fab_constant.ERROR_NOT_SUPPORTED,
+        )
+        return
 
     if not (args.force or ui.prompt_confirm()):
-        logger.log_warning(constant.WARNING_OPERATION_CANCELLED, args.command_path)
+        fab_logger.log_warning(
+            fab_constant.WARNING_OPERATION_CANCELLED, args.command_path
+        )
         return
 
     # Check if the path is an array, and if true join it using whitespace
@@ -108,14 +102,13 @@ def _export_item(item, workspace_name, args, do_export=True, decode=True):
     if isinstance(export_path, list):
         export_path = " ".join(export_path).strip("\"'")
 
-    item_name, item_type = item.split(".", 1)
-    tenant_id = Context().get_tenant_id
-    workspace_id = mem_store.get_workspace_id(tenant_id, workspace_name)
-    item_id = mem_store.get_item_id(tenant_id, workspace_id, item)
-
-    args.from_path = f"{workspace_name}/{item}"
-    args.ws_id, args.id, args.item_type = workspace_id, item_id, item_type
-    args.format = format_mapping.get(types.FabricItemType(item_type), "")
+    args.from_path = item.get_path().strip("/")
+    workspace_id = item.get_workspace_id()
+    item_id = item.get_id()
+    item_type = item.get_item_type()
+    args.from_path = item.get_path().strip("/")
+    args.ws_id, args.id, args.item_type = workspace_id, item_id, str(item_type)
+    args.format = format_mapping.get(item_type, "")
 
     item_def = item_api.get_item_withdefinition(args)
 
@@ -123,7 +116,8 @@ def _export_item(item, workspace_name, args, do_export=True, decode=True):
         item_def = _decode_payload(item_def)
 
     if do_export:
-        export_path = f"{export_path}/{item}"
+        # TODO export  lakehouse + environment
+        export_path = f"{export_path}/{item.get_name()}"
         os.makedirs(export_path, exist_ok=True)
         ui.print_grey(f"Exporting '{args.from_path}' → '{export_path}'...")
 
@@ -131,27 +125,6 @@ def _export_item(item, workspace_name, args, do_export=True, decode=True):
         ui.print_done(f"'{item}' exported")
 
     return item_def
-
-
-# Utils
-# TODO [J] move to Hierarchy refactor
-def _is_supported_for_import_export(item):
-    item_name, item_type = item.split(".", 1)
-
-    supported_types = {
-        types.FabricItemType.REPORT,
-        types.FabricItemType.SPARK_JOB_DEFINITION,
-        types.FabricItemType.SEMANTIC_MODEL,
-        types.FabricItemType.NOTEBOOK,
-        types.FabricItemType.KQL_DASHBOARD,
-        types.FabricItemType.DATA_PIPELINE,
-        types.FabricItemType.KQL_QUERYSET,
-        types.FabricItemType.EVENTHOUSE,
-        types.FabricItemType.KQL_DATABASE,
-        types.FabricItemType.MIRRORED_DATABASE,
-    }
-
-    return types.FabricItemType(item_type) in supported_types
 
 
 def _decode_payload(item_def):

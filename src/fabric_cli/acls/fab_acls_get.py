@@ -1,42 +1,46 @@
-import json, re
+import json
 
-from fabric_cli import logger, constant
-from fabric_cli.context import Context
+from fabric_cli.core import fab_constant as constant
+from fabric_cli.core.fab_hiearchy import (
+    FabricElement,
+    Tenant,
+    Workspace,
+    Item,
+    OneLakeItem,
+)
+from fabric_cli.fs import fab_fs_get as fs_get
 from fabric_cli.utils import fab_ui as ui
-from fabric_cli.utils import fab_itemtype as types
-from fabric_cli.utils import fab_mem_store as mem_store
 from fabric_cli.utils import fab_json_query as json_query
 from fabric_cli.utils import fab_json_storage as json_storage
 from fabric_cli.client import fab_api_workspace as api_workspaces
 from fabric_cli.client import fab_api_item as api_items
 from fabric_cli.client import fab_api_onelake as api_onelake
+from fabric_cli.core.fab_commands import Command
 from fabric_cli.utils.fab_custom_exception import CustomError
 
 
-def exec_command(args, path_type, context):
+def exec_command(args, context: FabricElement):
 
     if args.query:
         args.query = " ".join(args.query).strip("\"'")
 
-    context_type_functions = {
-        constant.CONTEXT_TYPE_WORKSPACE: lambda: _get_acls_workspace(
-            context["workspace_name"], args
-        ),
-        constant.CONTEXT_TYPE_ITEM: lambda: _get_acls_item(
-            context["item_name"], context["workspace_name"], args
-        ),
-        constant.CONTEXT_TYPE_ONELAKE: lambda: _get_acls_onelake(context, args),
-    }
-
-    context_function = context_type_functions.get(context["type"])
-    if context_function:
-        context_function()
+    if isinstance(context, Workspace):
+        ui.print_warning("Requires Fabric admin role to view")
+        _get_acls_workspace(context, args)
+    elif isinstance(context, Item):
+        ui.print_warning("Requires Fabric admin role to view")
+        _get_acls_item(context, args)
+    elif isinstance(context, OneLakeItem):
+        _get_acls_onelake(context, args)
     else:
-        raise CustomError("Not supported at root level", constant.ERROR_NOT_SUPPORTED)
+        raise CustomError(
+            f"Not supported for {context.get_type()} level",
+            constant.ERROR_NOT_SUPPORTED,
+        )
 
 
-def _get_acls_workspace(workspace_name, args):
-    args.ws_id = mem_store.get_workspace_id(Context().get_tenant_id(), workspace_name)
+def _get_acls_workspace(ws: Workspace, args):
+    args.ws_id = ws.get_id()
     response = api_workspaces.acl_list_from_workspace(args)
 
     if response.status_code == 200:
@@ -45,17 +49,15 @@ def _get_acls_workspace(workspace_name, args):
 
     export_path = args.output
     if export_path:
-        json_storage.write_to_storage(workspace_name, json_path_response, args)
+        json_storage.write_to_storage(ws.get_name(), json_path_response)
     else:
         if json_path_response:
             ui.print_grey(json_path_response)
 
 
-def _get_acls_item(item, workspace_name, args):
-    tenant_id = Context().get_tenant_id()
-
-    workspace_id = mem_store.get_workspace_id(tenant_id, workspace_name)
-    item_id = mem_store.get_item_id(tenant_id, workspace_id, item)
+def _get_acls_item(item: Item, args):
+    workspace_id = item.get_workspace_id()
+    item_id = item.get_id()
 
     args.ws_id = workspace_id
     args.id = item_id
@@ -67,22 +69,16 @@ def _get_acls_item(item, workspace_name, args):
 
     export_path = args.output
     if export_path:
-        json_storage.write_to_storage(item, json_path_response, args)
+        json_storage.write_to_storage(item.get_name(), json_path_response)
     else:
         if json_path_response:
             ui.print_grey(json_path_response)
 
 
-def _get_acls_onelake(context, args):
-    item = context["item_name"]
-    item_name, item_type = item.split(".", 1)
-
-    if types.FabricItemType(item_type) != types.FabricItemType.LAKEHOUSE:
-        raise CustomError("Supported only for Lakehouses", constant.ERROR_NOT_SUPPORTED)
-
-    workspace_id = context["workspace_id"]
-    item_id = context["item_id"]
-    item_name = context["item_name"]
+def _get_acls_onelake(context: OneLakeItem, args):
+    workspace_id = context.get_workspace_id()
+    item_id = context.get_item_id()
+    item_name = context.get_item_name()
 
     args.ws_id = workspace_id
     args.id = item_id
@@ -94,7 +90,7 @@ def _get_acls_onelake(context, args):
 
     export_path = args.output
     if export_path:
-        json_storage.write_to_storage(item_name, json_path_response, args)
+        json_storage.write_to_storage(item_name, json_path_response)
     else:
         if json_path_response:
             ui.print_grey(json_path_response)

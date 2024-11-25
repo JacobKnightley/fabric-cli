@@ -70,7 +70,7 @@ def update_item_schedule(args, payload):
     args.method = "patch"
 
     args.payload = {
-        "enabled": args.enabled,
+        "enabled": args.enable,
         "configuration": args.configuration,
     }
 

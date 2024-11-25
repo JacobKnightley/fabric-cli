@@ -1,0 +1,180 @@
+---
+commands:
+  acl:
+    supported_elements:
+      - workspace
+    subcommands:
+      ls:
+        supported_elements:
+          - item
+          - onelake
+      get:
+        supported_elements:
+          - item
+          - onelake
+      set:
+      rm:
+  
+  job:
+    supported_items:
+      - spark_job_definition
+      - notebook
+      - data_pipeline
+      - lakehouse
+    subcommands:
+      run:
+      run_cancel:
+      run_list:
+      run_update:
+      run_update:
+      run_sch:
+      run_status:
+      run_wait:
+  
+  label:
+    supported_elements:
+      - item
+    subcommands:
+      set:
+      rm:
+  
+  table:
+    supported_elements:
+      - onelake
+    supported_items:
+      - lakehouse
+    subcommands:
+      load:
+      optimize:
+      schema:
+        supported_items:
+          - lakehouse
+          - warehouse
+          - kql_database
+          - mirrored_database
+          - semantic_model
+      vacuum:
+  
+  fs:
+    subcommands:
+      ls:
+        supported_elements: 
+          - tenant
+          - workspace
+          - virtual_workspace
+          - onelake
+        supported_items:
+          - lakehouse
+          - spark_job_definition
+          - warehouse
+          - kql_database
+          - mirrored_database
+          - semantic_model
+      rm:
+        supported_elements: 
+          - workspace
+          - virtual_item
+          - item
+          - onelake
+      mv:
+        supported_elements:
+          - workspace
+          - item
+          - onelake
+        unsupported_items:
+          - dashboard
+          - paginated_report
+          - sql_endpoint
+          - mirrored_database
+          - datamart
+          #- semantic_model - Commented since you can create with defintion
+          #- report         - Commented since you can create with defintion
+      cp:
+        supported_elements:
+          - workspace
+          - item
+          - onelake
+        unsupported_items:
+          - dashboard
+          - paginated_report
+          - sql_endpoint
+          - mirrored_database
+          - datamart
+      ln:
+        supported_elements:
+          - onelake
+      cd:
+        supported_elements:
+          - tenant
+          - workspace
+          - virtual_workspace
+          - item
+          - virtual_item
+          - virtual_workspace_item
+      exists:
+        supported_elements:
+          - workspace
+          - virtual_workspace
+          - item
+          - virtual_item
+          - onelake
+        supported_items:
+          - capacity
+      export:
+        supported_elements:
+          - workspace
+        supported_items:
+          - report
+          - spark_job_definition
+          - semantic_model
+          - notebook
+          - kql_dashboard
+          - data_pipeline
+          - kql_queryset
+          - eventhouse
+          - kql_database
+          - mirrored_database
+          # - environment TODO ask Shu for an example
+      import:
+        supported_elements:
+          # - workspace
+        supported_items:
+          - report
+          - spark_job_definition
+          - semantic_model
+          - notebook
+          - kql_dashboard
+          - data_pipeline
+          - kql_queryset
+          # - environment TODO import -r > read a directory and import all the underlying items to a workspace.
+      get:
+        supported_elements:
+          - workspace
+          - item
+          - onelake # TODO only shortcuts
+        unsupported_items:
+          - environment
+          - lakehouse
+      set:
+        supported_elements:
+          - workspace
+          - item
+          - onelake # TODO only shortcuts
+      open:
+        supported_elements: 
+          - workspace
+          - item
+      mkdir:
+        supported_elements: 
+          - workspace
+          - item
+          - onelake
+        unsupported_items:
+          - dashboard
+          - paginated_report
+          - sql_endpoint
+          - mirrored_database
+          - datamart
+          - semantic_model
+          - report
+          - kql_database

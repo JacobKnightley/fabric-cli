@@ -1,6 +1,8 @@
-from fabric_cli import constant
-from fabric_cli.commands import Command
-from fabric_cli.context import Context
+from fabric_cli.core import fab_constant
+
+from fabric_cli.core.fab_hiearchy import FabricElement, Item, OneLakeItem
+from fabric_cli.core.fab_commands import Command
+from fabric_cli.core.fab_context import Context
 from fabric_cli.utils import fab_handle_context as handle_context
 from fabric_cli.utils.fab_custom_exception import CustomError, CustomWarning
 from fabric_cli.utils import fab_mem_store as mem_store
@@ -22,53 +24,61 @@ from fabric_cli.utils.fab_error_parser import handle_custom_exceptions
 
 COMMAND_GROUP = "fs"
 
+
 @handle_custom_exceptions()
 def ls_command(args):
-    path_type, context = handle_context.get_command_context(args.path)
-    fs_ls.exec_command(args, path_type, context)
+    context = handle_context.get_command_context(args.path)
+    context.check_command_support(Command.FS_LS)
+    fs_ls.exec_command(args, context)
 
 
 @handle_custom_exceptions()
 def cd_command(args):
-    path_type, context = handle_context.get_command_context(args.path)
-    fs_cd.exec_command(args, path_type, context)
+    context = handle_context.get_command_context(args.path)
+    context.check_command_support(Command.FS_CD)
+    fs_cd.exec_command(args, context)
 
 
 @handle_custom_exceptions()
 def mkdir_command(args):
-    path_type, context = handle_context.get_command_context(args.path, False)
-    fs_mkdir.exec_command(args, path_type, context)
+    context = handle_context.get_command_context(args.path, False)
+    context.check_command_support(Command.FS_MKDIR)
+    fs_mkdir.exec_command(args, context)
 
 
 @handle_custom_exceptions()
 def rm_command(args):
-    path_type, context = handle_context.get_command_context(args.path)
-    fs_rm.exec_command(args, path_type, context)
+    context = handle_context.get_command_context(args.path)
+    context.check_command_support(Command.FS_RM)
+    fs_rm.exec_command(args, context)
 
 
 @handle_custom_exceptions()
 def mv_command(args):
-    print(args.command)
-    from_path_type, from_context, to_path_type, to_context = extract_from_to_paths(args)
-    fs_mv.exec_command(args, from_path_type, from_context, to_path_type, to_context)
+    from_context, to_context = extract_from_to_paths(args)
+    from_context.check_command_support(Command.FS_MV)
+    fs_mv.exec_command(args, from_context, to_context)
 
 
 @handle_custom_exceptions()
 def cp_command(args):
-    from_path_type, from_context, to_path_type, to_context = extract_from_to_paths(args)
-    fs_cp.exec_command(args, from_path_type, from_context, to_path_type, to_context)
+    from_context, to_context = extract_from_to_paths(args)
+    from_context.check_command_support(Command.FS_CP)
+    fs_cp.exec_command(args, from_context, to_context)
 
 
 @handle_custom_exceptions()
 def exists_command(args):
-    path_type, context = handle_context.get_command_context(args.path, False)
-    fs_exists.exec_command(args, path_type, context)
+    context = handle_context.get_command_context(args.path, False)
+    context.check_command_support(Command.FS_EXISTS)
+    fs_exists.exec_command(args, context)
 
 
 @handle_custom_exceptions()
 def open_command(args):
-    path_type, context = handle_context.get_command_context(args.path)
-    fs_open.exec_command(args, path_type, context)
+    context = handle_context.get_command_context(args.path)
+    context.check_command_support(Command.FS_OPEN)
+    fs_open.exec_command(args, context)
 
 
 def pwd_command(args):
@@ -77,32 +87,37 @@ def pwd_command(args):
 
 @handle_custom_exceptions()
 def export_command(args):
-    path_type, context = handle_context.get_command_context(args.path)
-    fs_export.exec_command(args, path_type, context)
+    context = handle_context.get_command_context(args.path)
+    context.check_command_support(Command.FS_EXPORT)
+    fs_export.exec_command(args, context)
 
 
 @handle_custom_exceptions()
 def get_command(args):
-    path_type, context = handle_context.get_command_context(args.path)
-    fs_get.exec_command(args, path_type, context)
+    context = handle_context.get_command_context(args.path)
+    context.check_command_support(Command.FS_GET)
+    fs_get.exec_command(args, context)
 
 
 @handle_custom_exceptions()
 def import_command(args):
-    path_type, context = handle_context.get_command_context(args.path)
-    fs_import.exec_command(args, path_type, context)
+    context = handle_context.get_command_context(args.path, raise_error=False)
+    context.check_command_support(Command.FS_IMPORT)
+    fs_import.exec_command(args, context)
 
 
 @handle_custom_exceptions()
 def set_command(args):
-    path_type, context = handle_context.get_command_context(args.path)
-    fs_set.exec_command(args, path_type, context)
+    context = handle_context.get_command_context(args.path)
+    context.check_command_support(Command.FS_SET)
+    fs_set.exec_command(args, context)
 
 
 @handle_custom_exceptions()
 def ln_command(args):
-    path_type, context = handle_context.get_command_context(args.path, False)
-    fs_ln.exec_command(args, path_type, context)
+    context = handle_context.get_command_context(args.path, False)
+    context.check_command_support(Command.FS_LN)
+    fs_ln.exec_command(args, context)
 
 
 # Utils
@@ -112,20 +127,15 @@ def remove_dotshortcut_from_path_for_onelake(path):
     return path.replace(".Shortcut", "")
 
 
-def extract_paths(context):
-    workspace_id = context["workspace_id"]
-    workspace_name = context["workspace_name"]
-    item_id = context["item_id"]
-    item_name = context["item_name"]
-    third_part = context["result"]["third_part"]
+def extract_paths(context: FabricElement):
 
-    path_id = f"{workspace_id}/{item_id}/{third_part}"
-    path_name = f"{workspace_name}/{item_name}/{third_part}"
+    path_id = context.get_path_id().lstrip("/")
+    path_name = context.get_path().lstrip("/")
 
     return path_id, path_name
 
 
-def obtain_id_names_for_onelake(from_context, to_context):
+def obtain_id_names_for_onelake(from_context: OneLakeItem, to_context: OneLakeItem):
     from_path_id, from_path_name = extract_paths(from_context)
     to_path_id, to_path_name = extract_paths(to_context)
 
@@ -135,28 +145,31 @@ def obtain_id_names_for_onelake(from_context, to_context):
 def extract_from_to_paths(args):
     if len(args.from_path) == len(args.to_path) == 1:
         args.path = args.from_path
-        from_path_type, from_context = handle_context.get_command_context(args.path)
+        from_context = handle_context.get_command_context(args.path)
         args.path = args.to_path
-        to_path_type, to_context = handle_context.get_command_context(args.path)
-        return from_path_type, from_context, to_path_type, to_context
+        to_context = handle_context.get_command_context(args.path, raise_error=False)
+        return from_context, to_context
     else:
         combined_paths = args.from_path + args.to_path
         # Iterate until finding the first correct path as from_path and assume the rest is the valid to_path
         for i in range(1, len(combined_paths)):
             args.path = combined_paths[:i]
             try:
-                from_path_type, from_context = handle_context.get_command_context(
-                    args.path
-                )
+                from_context = handle_context.get_command_context(args.path)
                 args.path = combined_paths[i:]
-                to_path_type, to_context = handle_context.get_command_context(
+                to_context = handle_context.get_command_context(
                     args.path, raise_error=False
                 )
-                return from_path_type, from_context, to_path_type, to_context
+                # Check that all paths are of type OneLakeItem
+                if all(
+                    isinstance(context, OneLakeItem) or isinstance(context, Item)
+                    for context in (from_context, to_context)
+                ):
+                    return from_context, to_context
             except CustomError:
                 continue
         # If no valid path is found, raise an error
-        raise CustomError("Invalid path", constant.ERROR_INVALID_PATH)
+        raise CustomError("Invalid path", fab_constant.ERROR_INVALID_PATH)
 
 
 def check_if_workspace_exists(workspace_name):
