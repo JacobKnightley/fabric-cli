@@ -81,7 +81,7 @@ class VirtualWorkspaceType(Enum):
     GATEWAY = ".gateways"
     DOMAIN = ".domains"
     # DEPLOYMENT_PIPELINE = ".deployment_pipelines"
-    EXTERNAL_DATA_SHARE = ".external_data_shares"
+    EXTERNAL_DATA_SHARE = ".externaldatashares"
     # CHILD_WORKSPACE = ".child_workspaces"
     # Add more virtual workspace item types as needed
 
@@ -144,7 +144,7 @@ class VirtualWorkspaceItemType(_BaseItemType):
 
 # VirutaWorkspace to VirtualWorkspaceItem mapping
 VWIMap: dict[VirtualWorkspaceType, VirtualWorkspaceItemType] = {
-    VirtualWorkspaceType.CAPACITY: VirtualWorkspaceItemType.CAPACITY,
+    VirtualWorkspaceType.CAPACITY: VirtualWorkspaceItemType.CAPACITY, 
     VirtualWorkspaceType.CONNECTION: VirtualWorkspaceItemType.CONNECTION,
     VirtualWorkspaceType.GATEWAY: VirtualWorkspaceItemType.GATEWAY,
     VirtualWorkspaceType.DOMAIN: VirtualWorkspaceItemType.DOMAIN,

@@ -58,7 +58,7 @@ commands = {
         "api": fab_constant.COMMAND_API_DESCRIPTION,
         "auth": fab_constant.COMMAND_AUTH_DESCRIPTION,
         "config": fab_constant.COMMAND_CONFIG_DESCRIPTION,
-        "describe": fab_constant.COMMAND_DESCRIBE_DESCRIPTION,
+        "desc": fab_constant.COMMAND_DESCRIBE_DESCRIPTION,
         "extension": fab_constant.COMMAND_EXTENSIONS_DESCRIPTION,
     },
 }
@@ -149,8 +149,6 @@ class CustomArgumentParser(argparse.ArgumentParser):
             "auth": lambda: auth_parser.show_help(None),
             "config": lambda: config_parser.show_help(None),
             "fab": lambda: ui.display_help(commands),
-            ".capacities": lambda: capacities_parser.show_help(commands),
-            # Add more mappings as needed
         }
 
         if command_name in help_functions:

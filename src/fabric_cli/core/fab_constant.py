@@ -92,7 +92,7 @@ COMMAND_MANAGED_PRIVATE_ENDPOINTS_DESCRIPTION = (
 )
 COMMAND_SPARK_POOLS_DESCRIPTION = "(workspace) Manage Apache Spark pools."
 COMMAND_VARIABLES_DESCRIPTION = "(workspace) Manage variables."
-COMMAND_DESCRIBE_DESCRIPTION = "Describe commands supported by dot element or path."
+COMMAND_DESCRIBE_DESCRIPTION = "Show commands supported by each Fabric element or path."
 
 # Info
 INFO_EXISTS_TRUE = "true"

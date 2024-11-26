@@ -98,7 +98,7 @@ class Command(Enum):
             return cli_command_string + " " + (args.tables_command or "")
         elif command_group == "job":
             return cli_command_string + " " + (args.jobs_command or "")
-        elif command_group == "api":
+        elif command_group == "api" or command_group == "desc":
             return cli_command_string
 
         return cli_command_string
