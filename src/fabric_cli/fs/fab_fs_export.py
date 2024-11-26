@@ -18,6 +18,7 @@ from fabric_cli.client import fab_api_item as item_api
 from fabric_cli.utils import fab_mem_store as mem_store
 from fabric_cli.core.fab_commands import Command
 from fabric_cli.utils import fab_util as utils
+from fabric_cli.utils import fab_json_storage as json_storage
 from fabric_cli.utils.fab_custom_exception import CustomError
 
 
@@ -176,14 +177,15 @@ def _export_json_parts(definition, export_dir):
         payload = part.get("payload", {})
 
         file_path = os.path.join(export_dir, path)
+        json_storage.write_to_storage(file_path, payload, export=True)
 
-        file_dir = os.path.dirname(file_path)
-        if not os.path.exists(file_dir):
-            os.makedirs(file_dir)
+        # file_dir = os.path.dirname(file_path)
+        # if not os.path.exists(file_dir):
+        #     os.makedirs(file_dir)
 
-        # TODO move to storage_utils
-        with open(file_path, "w") as f:
-            if isinstance(payload, dict):
-                json.dump(payload, f, indent=4)
-            else:
-                f.write(payload)
+        # # TODO move to storage_utils
+        # with open(file_path, "w") as f:
+        #     if isinstance(payload, dict):
+        #         json.dump(payload, f, indent=4)
+        #     else:
+        #         f.write(payload)

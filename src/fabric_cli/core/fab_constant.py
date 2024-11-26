@@ -78,6 +78,21 @@ COMMAND_CONFIG_DESCRIPTION = "Manage configuration settings."
 COMMAND_API_DESCRIPTION = "Make an authenticated API request."
 COMMAND_EXTENSIONS_DESCRIPTION = "Manage extensions."
 COMMAND_LABELS_DESCRIPTION = "Manage sensitivity labels [admin]."
+COMMAND_CAPACITIES_DESCRIPTION = "(tenant) Manage capacities [admin]."
+COMMAND_CONNECTIONS_DESCRIPTION = "(tenant) Manage connections."
+COMMAND_DOMAINS_DESCRIPTION = "(tenant) Manage domains [admin]."
+COMMAND_EXTERNAL_DATA_SHARES_DESCRIPTION = (
+    "(tenant) Manage external data shares [admin]."
+)
+COMMAND_GATEWAYS_DESCRIPTION = "(tenant) Manage gateways."
+COMMAND_FOLDERS_DESCRIPTION = "(workspace) Manage folders."
+COMMAND_MANAGED_IDENTITIES_DESCRIPTION = "(workspace) Manage managed identities."
+COMMAND_MANAGED_PRIVATE_ENDPOINTS_DESCRIPTION = (
+    "(workspace) Manage managed private endpoints."
+)
+COMMAND_SPARK_POOLS_DESCRIPTION = "(workspace) Manage Apache Spark pools."
+COMMAND_VARIABLES_DESCRIPTION = "(workspace) Manage variables."
+COMMAND_DESCRIBE_DESCRIPTION = "Describe commands supported by dot element or path."
 
 # Info
 INFO_EXISTS_TRUE = "true"

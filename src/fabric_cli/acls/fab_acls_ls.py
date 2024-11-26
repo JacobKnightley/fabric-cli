@@ -13,7 +13,7 @@ from fabric_cli.utils import fab_ui as ui
 from fabric_cli.client import fab_api_workspace as api_workspaces
 from fabric_cli.client import fab_api_item as api_items
 from fabric_cli.client import fab_api_onelake as api_onelake
-from fabric_cli.utils.fab_custom_exception import CustomError
+from fabric_cli.utils.fab_custom_exception import CustomError, FabricAPIError
 
 
 def exec_command(args, context: FabricElement):
@@ -119,9 +119,7 @@ def _ls_acls_item(item: Item, args):
 
 def _ls_acls_onelake(context: OneLakeItem, args):
 
-    fab_logger.log_warning(
-        "Requires data access roles enabled", f"acl {args.command_path}"
-    )
+    fab_logger.log_warning("Requires data access roles enabled", f"{args.command_path}")
 
     show_details = bool(args.long)
     workspace_name = context.get_workspace_name()
@@ -188,14 +186,11 @@ def _ls_acls_onelake(context: OneLakeItem, args):
             )
             ui.print_entries_unix_style(sorted_acls, columns, header=True)
 
-    except CustomError as e:
-        if (
-            e.status_code == 400
-            and "UniversalSecurityFeatureDisabledForWorkspace" in str(e)
-        ):
+    except FabricAPIError as e:
+        if e.status_code == "BadRequest":
             fab_logger.log_error(
                 f"Universal security disabled in '{item_name}'",
-                f"acl {args.command_path}",
+                f"{args.command_path}",
             )
             ui.print_grey(f"→ '$open /{workspace_name}/{item_name}' and enable it")
         else:

@@ -145,8 +145,7 @@ class FabAuth:
     def set_access_mode(self, mode):
         if mode not in con.AUTH_KEYS[con.FAB_AUTH_MODE]:
             raise CustomError(
-                f"Invalid access mode: {mode}. Allowed values are: {
-                    con.AUTH_KEYS[con.FAB_AUTH_MODE]}",
+                f"Invalid access mode: {mode}. Allowed values are: {con.AUTH_KEYS[con.FAB_AUTH_MODE]}",
                 status_code=con.ERROR_AUTHENTICATION_FAILED,
             )
         if mode != self.get_auth_mode():
@@ -183,8 +182,7 @@ class FabAuth:
             and self._get_auth_property(con.FAB_SPN_CLIENT_ID) != client_id
         ):
             fab_logger.log_warning(
-                f"Client ID already set to {self._get_auth_property(con.FAB_SPN_CLIENT_ID)}. Overwriting with {
-                    client_id} and clearing the existing auth tokens."
+                f"Client ID already set to {self._get_auth_property(con.FAB_SPN_CLIENT_ID)}. Overwriting with {client_id} and clearing the existing auth tokens."
             )
             self.logout()
         self._set_auth_properties(
@@ -248,16 +246,14 @@ class FabAuth:
             # Remove the refresh token if it's invalid or expired
             self._rm_auth_properties([con.FAB_REFRESH_TOKEN])
             raise CustomError(
-                f"Error while refreshing token for scope {
-                    scope}: {e}. Please logout and login again.",
+                f"Error while refreshing token for scope {scope}: {e}. Please logout and login again.",
                 status_code=con.ERROR_AUTHENTICATION_FAILED,
             )
 
     def _process_token_request(self, scope, _request):
         if "error" in _request:
             raise CustomError(
-                f"Error processing auth token: {
-                    _request['error']}. Please logout and login again.",
+                f"Error processing auth token: {_request['error']}. Please logout and login again.",
                 status_code=con.ERROR_AUTHENTICATION_FAILED,
             )
         if "refresh_token" in _request:

@@ -41,8 +41,7 @@ def get_item_withdefinition(args):
     response = fabric_api.do_request(args)
     item = json.loads(response.text)
 
-    args.uri = f"workspaces/{args.ws_id}/items/{
-        args.id}/getDefinition{args.format}"
+    args.uri = f"workspaces/{args.ws_id}/items/{args.id}/getDefinition{args.format}"
     args.method = "post"
     args.wait = True  # Wait for the details to be retrieved
 

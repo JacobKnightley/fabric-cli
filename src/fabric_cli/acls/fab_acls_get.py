@@ -8,7 +8,6 @@ from fabric_cli.core.fab_hiearchy import (
     Item,
     OneLakeItem,
 )
-from fabric_cli.fs import fab_fs_get as fs_get
 from fabric_cli.utils import fab_ui as ui
 from fabric_cli.utils import fab_json_query as json_query
 from fabric_cli.utils import fab_json_storage as json_storage

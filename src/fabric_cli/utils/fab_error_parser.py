@@ -20,7 +20,7 @@ def invalid_choice(self, message=None):
             if isinstance(action, argparse._SubParsersAction):
                 for command, subparser in action.choices.items():
                     if subparser not in seen_subparsers:
-                        if command not in {"clear", "version"}:
+                        if command not in {"clear", "version", "cls"}:
                             available_commands.add(command)
                             seen_subparsers.add(
                                 subparser

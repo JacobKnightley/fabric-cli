@@ -15,6 +15,8 @@ from fabric_cli.acls import fab_acls_parser as acls_parser
 from fabric_cli.labels import fab_labels_parser as labels_parser
 from fabric_cli.api import fab_api_parser as api_parser
 from fabric_cli.auth import fab_auth_parser as auth_parser
+from fabric_cli.capacities import fab_capacities_parser as capacities_parser
+from fabric_cli.describe import fab_describe_parser as describe_parser
 from fabric_cli.auth import fab_auth as login
 
 from fabric_cli import __version__
@@ -56,6 +58,7 @@ commands = {
         "api": fab_constant.COMMAND_API_DESCRIPTION,
         "auth": fab_constant.COMMAND_AUTH_DESCRIPTION,
         "config": fab_constant.COMMAND_CONFIG_DESCRIPTION,
+        "describe": fab_constant.COMMAND_DESCRIBE_DESCRIPTION,
         "extension": fab_constant.COMMAND_EXTENSIONS_DESCRIPTION,
     },
 }
@@ -143,11 +146,10 @@ class CustomArgumentParser(argparse.ArgumentParser):
             "job": lambda: jobs_parser.show_help(None),
             "label": lambda: labels_parser.show_help(None),
             "table": lambda: tables_parser.show_help(None),
-            # "api": lambda: api_parser.show_help(None),
             "auth": lambda: auth_parser.show_help(None),
             "config": lambda: config_parser.show_help(None),
             "fab": lambda: ui.display_help(commands),
-            # TODO: [J] ".capacities": lambda: ,
+            ".capacities": lambda: capacities_parser.show_help(commands),
             # Add more mappings as needed
         }
 
@@ -173,7 +175,7 @@ class CustomArgumentParser(argparse.ArgumentParser):
             elif "the following arguments are required" in message:
                 error_parser.missing_required_arguments(message)
             else:
-                # TODO add more custom error parsers here
+                # Add more custom error parsers here
                 fab_logger.log_warning(message)
 
         if self.mode == fab_constant.FAB_MODE_COMMANDLINE:
@@ -189,8 +191,9 @@ class InteractiveCLI:
         self.session = PromptSession(history=self.history)
         self.custom_style = Style(
             [
-                ("prompt", "fg:#49C5B1"),  # Prompt color
-                ("context", "fg:#017864"),  # Context color
+                ("prompt", "fg:#49C5B1"),  # Prompt color, original #49C5B1
+                ("context", "fg:#017864"),  # Context color, original #017864
+                ("detail", "fg:grey"),
                 ("input", "fg:white"),  # Input color
             ]
         )
@@ -200,7 +203,7 @@ class InteractiveCLI:
         command_parts = command.strip().split()  # Split the command into parts
 
         # Handle special commands first
-        if command in ["quit", "q"]:
+        if command in ["quit", "q", "exit"]:
             ui.print("Exiting interactive mode. Goodbye!")
             return True
         elif command in ["help", "h", "fab"]:
@@ -249,9 +252,9 @@ class InteractiveCLI:
         while True:
             try:
                 context = Context().get_context()
-                pwd_context = f"(#{context.get_path().strip('/')})"
+                pwd_context = f"/{context.get_path().strip('/')}"
                 prompt_text = HTML(
-                    f"<prompt>fab</prompt><context>{pwd_context}</context>> "
+                    f"<prompt>fab</prompt><detail>:</detail><context>{pwd_context}</context><detail>$</detail> "
                 )
 
                 user_input = self.session.prompt(
@@ -311,8 +314,10 @@ def main():
     tables_parser.register_parser(subparsers)  # tables
     acls_parser.register_parser(subparsers)  # acls
     labels_parser.register_parser(subparsers)  # labels
+
     api_parser.register_parser(subparsers)  # api
     auth_parser.register_parser(subparsers)  # auth
+    describe_parser.register_parser(subparsers)  # describe
 
     # version
     version_parser = subparsers.add_parser("version")

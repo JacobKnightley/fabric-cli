@@ -36,8 +36,7 @@ def _get_commit_logs(args):
     local_path = onelake.get_local_path()
 
     local_path = fs.remove_dotshortcut_from_path_for_onelake(local_path)
-    args.directory = f"{workspace_id}/?recursive=false&resource=filesystem&directory={
-        item_id}/{local_path}&getShortcutMetadata=true"
+    args.directory = f"{workspace_id}/?recursive=false&resource=filesystem&directory={item_id}/{local_path}&getShortcutMetadata=true"
     response = onelake_api.list_tables_files_recursive(args)
 
     if response.status_code in {200, 201}:

@@ -89,17 +89,17 @@ class Command(Enum):
         cli_command_string = command_group
 
         if command_group == "acl":
-            return cli_command_string + " " + args.acls_command
+            return cli_command_string + " " + (args.acls_command or "")
         elif command_group == "config":
-            return cli_command_string + " " + args.config_subcommand
+            return cli_command_string + " " + (args.config_subcommand or "")
         elif command_group == "label":
-            return cli_command_string + " " + args.labels_command
+            return cli_command_string + " " + (args.labels_command or "")
         elif command_group == "table":
-            return cli_command_string + " " + args.tables_command
+            return cli_command_string + " " + (args.tables_command or "")
         elif command_group == "job":
-            return cli_command_string + " " + args.jobs_command
+            return cli_command_string + " " + (args.jobs_command or "")
         elif command_group == "api":
-            return cli_command_string + " " + args.api_command
+            return cli_command_string
 
         return cli_command_string
 

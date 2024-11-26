@@ -15,7 +15,6 @@ def set_command(args):
     context.check_command_support(Command.LABEL_SET)
     exists = _read_labels_definition(args)
     if exists:
-        # ui.print_warning("Requires Fabric admin role")
         labels_set.exec_command(args, context)
 
 
@@ -25,7 +24,6 @@ def rm_command(args):
     context.check_command_support(Command.LABEL_RM)
     exists = _read_labels_definition(args)
     if exists:
-        # ui.print_warning("Requires Fabric admin role")
         labels_rm.exec_command(args, context)
 
 

@@ -105,7 +105,7 @@ def append_file(args, content, position):
         # "x-ms-vsersion": "2019-12-12"
     }
 
-    response = fabric_api.do_request(args, data=content, debug=False)
+    response = fabric_api.do_request(args, data=content)
 
     return response.status_code
 

@@ -226,8 +226,7 @@ class _BaseItem(FabricElement):
             return (match.group(1), item_type)
         else:
             raise CustomError(
-                f"Invalid item name '{
-                    name}'",
+                f"Invalid item name '{name}'",
                 fab_constant.WARNING_INVALID_ITEM_NAME,
             )
 

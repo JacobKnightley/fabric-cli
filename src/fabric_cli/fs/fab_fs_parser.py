@@ -30,6 +30,13 @@ def register_ls_parser(subparsers):
         action="store_true",
         help="Show detailed output. Optional",
     )
+    ls_parser.add_argument(
+        "-a",
+        "--all",
+        required=False,
+        action="store_true",
+        help="Show all. Optional",
+    )
 
     ls_parser.usage = f"{error_parser.get_usage_prog(ls_parser)}"
     ls_parser.set_defaults(func=fs.ls_command)

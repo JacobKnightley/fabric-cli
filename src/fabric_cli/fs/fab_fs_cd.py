@@ -5,7 +5,6 @@ from fabric_cli.core.fab_hiearchy import FabricElement
 
 
 def exec_command(args, context: FabricElement):
-
     _change_context(context)
 
 

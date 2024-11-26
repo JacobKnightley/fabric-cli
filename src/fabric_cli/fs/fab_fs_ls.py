@@ -37,6 +37,7 @@ def exec_command(args, context: FabricElement):
 
 def _ls_workspaces(tenant: Tenant, args):
     show_details = bool(args.long)
+    show_all = bool(args.all)
     workspaces = mem_store.get_workspaces(tenant)
 
     if workspaces:
@@ -47,8 +48,8 @@ def _ls_workspaces(tenant: Tenant, args):
             sorted_workspaces = _enrich_workspaces_with_details(
                 sorted_workspaces, workspaces_details, capacities
             )
-            for vws in [{"name": x.value} for x in VirtualWorkspaceType]:
-                sorted_workspaces.append(vws)
+            # for vws in [{"name": x.value} for x in VirtualWorkspaceType]:
+            #    sorted_workspaces.append(vws)
 
         columns = (
             ["name", "id", "capacityName", "capacityId", "capacityRegion"]
@@ -56,6 +57,12 @@ def _ls_workspaces(tenant: Tenant, args):
             else ["name"]
         )
         ui.print_entries_unix_style(sorted_workspaces, columns, header=show_details)
+
+    if show_all:
+        ui.print_grey("------------------------------")
+        sorted_vws = sorted(VirtualWorkspaceType, key=lambda vws: vws.value)
+        for vws in sorted_vws:
+            ui.print_grey(vws.value)
 
 
 def _ls_virtual_workspace(virtual_workspace: VirtualWorkspace, args):

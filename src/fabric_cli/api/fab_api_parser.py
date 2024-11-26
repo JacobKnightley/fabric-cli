@@ -1,5 +1,4 @@
 from fabric_cli.core import fab_constant
-from fabric_cli.utils import fab_ui as ui
 from fabric_cli.utils import fab_error_parser as error_parser
 from fabric_cli.api import fab_api as api
 

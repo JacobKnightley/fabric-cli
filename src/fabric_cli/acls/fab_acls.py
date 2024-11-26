@@ -1,5 +1,3 @@
-from fabric_cli.core import fab_logger
-from fabric_cli.core import fab_constant
 from fabric_cli.core.fab_commands import Command
 from fabric_cli.utils import fab_handle_context as handle_context
 from fabric_cli.acls import fab_acls_ls as acls_ls

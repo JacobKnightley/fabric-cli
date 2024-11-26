@@ -1,4 +1,4 @@
-from enum import Enum, StrEnum, auto
+from enum import Enum, auto
 from fabric_cli.core import fab_constant
 from fabric_cli.utils.fab_custom_exception import CustomError
 
@@ -78,10 +78,11 @@ class WorkspaceType(Enum):
 class VirtualWorkspaceType(Enum):
     CAPACITY = ".capacities"
     CONNECTION = ".connections"
+    GATEWAY = ".gateways"
     DOMAIN = ".domains"
-    DEPLOYMENT_PIPELINE = ".deployment_pipelines"
+    # DEPLOYMENT_PIPELINE = ".deployment_pipelines"
     EXTERNAL_DATA_SHARE = ".external_data_shares"
-    CHILD_WORKSPACE = ".child_workspaces"
+    # CHILD_WORKSPACE = ".child_workspaces"
     # Add more virtual workspace item types as needed
 
     def __str__(self):
@@ -119,10 +120,11 @@ class _BaseItemType(Enum):
 class VirtualWorkspaceItemType(_BaseItemType):
     CAPACITY = auto()
     CONNECTION = auto()
+    GATEWAY = auto()
     DOMAIN = auto()
-    DEPLOYMENT_PIPELINE = auto()
+    # DEPLOYMENT_PIPELINE = auto()
     EXTERNAL_DATA_SHARE = auto()
-    CHILD_WORKSPACE = auto()
+    # CHILD_WORKSPACE = auto()
     # Add more virtual workspace item types as needed
 
     def __str__(self):
@@ -144,10 +146,11 @@ class VirtualWorkspaceItemType(_BaseItemType):
 VWIMap: dict[VirtualWorkspaceType, VirtualWorkspaceItemType] = {
     VirtualWorkspaceType.CAPACITY: VirtualWorkspaceItemType.CAPACITY,
     VirtualWorkspaceType.CONNECTION: VirtualWorkspaceItemType.CONNECTION,
+    VirtualWorkspaceType.GATEWAY: VirtualWorkspaceItemType.GATEWAY,
     VirtualWorkspaceType.DOMAIN: VirtualWorkspaceItemType.DOMAIN,
-    VirtualWorkspaceType.DEPLOYMENT_PIPELINE: VirtualWorkspaceItemType.DEPLOYMENT_PIPELINE,
+    # VirtualWorkspaceType.DEPLOYMENT_PIPELINE: VirtualWorkspaceItemType.DEPLOYMENT_PIPELINE,
     VirtualWorkspaceType.EXTERNAL_DATA_SHARE: VirtualWorkspaceItemType.EXTERNAL_DATA_SHARE,
-    VirtualWorkspaceType.CHILD_WORKSPACE: VirtualWorkspaceItemType.CHILD_WORKSPACE,
+    # VirtualWorkspaceType.CHILD_WORKSPACE: VirtualWorkspaceItemType.CHILD_WORKSPACE,
 }
 
 
@@ -204,6 +207,7 @@ class ItemType(_BaseItemType):
     REPORT = "Report"
     SEMANTIC_MODEL = "SemanticModel"
     SPARK_JOB_DEFINITION = "SparkJobDefinition"
+    SQL_DATABASE = "SQLDatabase"
     SQL_ENDPOINT = "SQLEndpoint"
     WAREHOUSE = "Warehouse"
     HEALTHCARE_DATA_SOLUTION = (
@@ -243,7 +247,7 @@ class OneLakeItemType(Enum):
 ####################
 
 
-class FabricJobType(StrEnum):
+class FabricJobType(Enum):
     SPARK_JOB = "sparkjob"
     RUN_NOTEBOOK = "RunNotebook"
     PIPELINE = "Pipeline"
@@ -319,6 +323,7 @@ format_mapping = {
     ItemType.NOTEBOOK: "notebooks",
     ItemType.PAGINATED_REPORT: "paginatedReports",
     ItemType.REPORT: "reports",
+    ItemType.SQL_DATABASE: "sqlDatabases",
     ItemType.SQL_ENDPOINT: "sqlEndpoints",
     ItemType.SEMANTIC_MODEL: "semanticModels",
     ItemType.SPARK_JOB_DEFINITION: "sparkJobDefinitions",
@@ -345,6 +350,7 @@ uri_mapping = {
     ItemType.REPORT: "reports",
     ItemType.SEMANTIC_MODEL: "datasets",
     ItemType.SPARK_JOB_DEFINITION: "sparkjobdefinitions",
+    ItemType.SQL_DATABASE: "sqldatabases",
     ItemType.SQL_ENDPOINT: "lakewarehouses",
     ItemType.WAREHOUSE: "datawarehouses",
 }

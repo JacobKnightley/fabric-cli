@@ -8,8 +8,7 @@ from fabric_cli.client import fab_api_utils as api_utils
 def create_shortcut(args, payload):
     """https://learn.microsoft.com/en-us/rest/api/fabric/core/onelake-shortcuts/create-shortcut?tabs=HTTP"""
 
-    args.uri = f"workspaces/{args.ws_id}/items/{
-        args.id}/shortcuts?shortcutConflictPolicy={args.shortcutConflictPolicy}"
+    args.uri = f"workspaces/{args.ws_id}/items/{args.id}/shortcuts?shortcutConflictPolicy={args.shortcutConflictPolicy}"
     args.method = "post"
 
     return fabric_api.do_request(args, json=payload)
