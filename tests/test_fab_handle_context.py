@@ -576,7 +576,7 @@ def test_get_command_context_invalid_workspace_name(monkeypatch):
 def test_get_command_context_incompatible_vws_type(monkeypatch):
     mock_get_fabric_ids(monkeypatch)
 
-    path = "/.capacities/item1.DeploymentPipeline"
+    path = "/.capacities/item1.ExternalDataShare"
 
     with pytest.raises(CustomError) as e:
         handle_context.get_command_context(path)

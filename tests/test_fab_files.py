@@ -1,23 +1,24 @@
 import pytest
 import tempfile
+import os
 from fabric_cli.utils.fab_files import load_json_from_path
 from fabric_cli.utils.fab_custom_exception import CustomError
 
 
 def test_load_good_json_file():
 
-    with tempfile.NamedTemporaryFile("w", delete_on_close=False) as fp:
+    with tempfile.NamedTemporaryFile("w") as fp:
         fp.write('{"key": "value"}')
-        fp.close()
+        fp.flush()
         with open(fp.name, "r") as file:
             data = load_json_from_path(file.name)
             assert data == {"key": "value"}
 
 
 def test_load_bad_json_file():
-    with tempfile.NamedTemporaryFile("w", delete_on_close=False) as fp:
+    with tempfile.NamedTemporaryFile("w") as fp:
         fp.write('{"key": "value"')
-        fp.close()
+        fp.flush()
         with open(fp.name, "r") as file:
             with pytest.raises(CustomError) as e:
                 load_json_from_path(file.name)
