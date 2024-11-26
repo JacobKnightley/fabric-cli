@@ -220,7 +220,9 @@ def _handle_path_in_tenant(
 
         case _:
             _path = tenant.get_path() + path_part
-            raise CustomError(f"Invalid path: {_path}", fab_constant.ERROR_INVALID_PATH)
+            raise CustomError(
+                f"Invalid path '{_path}'", fab_constant.ERROR_INVALID_PATH
+            )
 
 
 def _handle_path_in_ws(
@@ -229,7 +231,7 @@ def _handle_path_in_ws(
     ws_id = workspace.get_id()
     if ws_id is None:
         raise CustomError(
-            f"Workspace not found: {workspace.get_name()}",
+            f"Workspace not found '{workspace.get_name()}'",
             fab_constant.ERROR_NOT_FOUND,
         )
     (item_name, item_type) = Item.validate_name(path_part)
@@ -252,7 +254,7 @@ def _handle_path_in_item(path_part, path_parts, item: Item, context, raise_error
         item_id = item.get_id()
         if item_id is None:
             raise CustomError(
-                f"Item not found: {item.get_name()}",
+                f"Item not found '{item.get_name()}'",
                 fab_constant.ERROR_NOT_FOUND,
             )
         one_lake_path = f"{path_part}/" + "/".join(path_parts)

@@ -22,6 +22,9 @@ def register_parser(subparsers):
     describe_parser.add_argument(
         "path", nargs="*", type=str, default=None, help="Directory path"
     )
+    # describe_parser.add_argument(
+    #     "-c", "--command", action="store_true", help="Command mode. Optional"
+    # )
     describe_parser.usage = f"{error_parser.get_usage_prog(describe_parser)}"
     describe_parser.set_defaults(func=_show_commands_supported)
 
@@ -29,11 +32,23 @@ def register_parser(subparsers):
 def _show_commands_supported(args):
 
     try:
+        # if args.command:
+        #     try:
+        #         command = cmd.Command(util.process_nargs(args.path))
+        #         available_elements = _get_available_elements()
+
+        #         for element in available_elements:
+        #             print(element)
+        #         # TODO
+        #         # cmd.get_all_supported_commands()
+        #     except:
+        #         # TODO
+        #         pass
+        # else:
         context = handle_context.get_command_context(args.path)
         commands = cmd.get_all_supported_commands()
         available_commands = _get_available_commands(context, commands)
-        element_or_path = util.process_nargs(args.path)
-        _print_available_commands(element_or_path, available_commands)
+        _print_available_commands(f".{context.get_type()}", available_commands)
     except Exception as e:
         element_or_path = util.process_nargs(args.path)
         available_elements = _get_available_elements()

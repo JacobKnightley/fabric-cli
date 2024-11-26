@@ -4,15 +4,11 @@ from fabric_cli.core import fab_logger, fab_constant as constant
 from fabric_cli.core import fab_constant
 from fabric_cli.core.fab_hiearchy import (
     FabricElement,
-    Tenant,
     Workspace,
-    Item,
-    OneLakeItem,
 )
 from fabric_cli.utils import fab_ui as ui
-from fabric_cli.client import fab_api_workspace as api_workspaces
-from fabric_cli.core.fab_commands import Command
 from fabric_cli.utils.fab_custom_exception import CustomError
+from fabric_cli.client import fab_api_workspace as api_workspaces
 
 
 def exec_command(args, context: FabricElement):

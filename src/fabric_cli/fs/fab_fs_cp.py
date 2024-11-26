@@ -57,7 +57,7 @@ def _copy_onelake(from_context: OneLakeItem, to_context: OneLakeItem, args):
     # TODO: validate because before was get() and now get_properties()
     response_get = onelake_api.get_properties(args)
     if response_get.status_code not in (200, 201):
-        raise CustomError("source file not found", fab_constant.ERROR_NOT_FOUND)
+        raise CustomError("Source file not found", fab_constant.ERROR_NOT_FOUND)
 
     content = response_get.content
     if not content:

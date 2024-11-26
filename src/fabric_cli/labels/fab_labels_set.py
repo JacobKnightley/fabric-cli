@@ -2,11 +2,7 @@ import json
 
 from fabric_cli.core import fab_constant, fab_logger
 from fabric_cli.core.fab_hiearchy import (
-    FabricElement,
-    Tenant,
-    Workspace,
     Item,
-    OneLakeItem,
 )
 from fabric_cli.core import fab_state_config
 from fabric_cli.utils import fab_ui as ui
@@ -59,7 +55,7 @@ def _set_label_item(item: Item, args):
             f"label {args.labels_command}",
         )
     elif response.status_code == 200:
-        ui.print_done("Label sety")
+        ui.print_done("Label set")
 
 
 # Utils

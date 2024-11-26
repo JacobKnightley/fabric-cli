@@ -33,6 +33,7 @@ Work seamlessly with Microsoft Fabric from the command line.
 - [fab api](#fab-api)
 - [fab auth](#fab-auth)
 - [fab config](#fab-config)
+- [fab desc](#fab-desc)
 - fab extension
 
 
@@ -262,3 +263,22 @@ $ fab -c "config [subcommand] [args]"
 See [environment variables and settings](./environment.md).
 
 ∟ [All commands](#fab)
+
+
+### fab desc
+Show commands supported by each Fabric element or path.
+
+```bash
+$ fab -c "desc <args> [flags]"
+```
+
+Flags:
+
+- `-c, --command`: [Optional] fab command.
+
+Examples:
+
+```
+$ desc .workspace
+$ desc fab.workspace/fab.lakehouse
+```

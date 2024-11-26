@@ -1,19 +1,18 @@
 import json
 
 from fabric_cli.core import fab_logger, fab_constant as constant
-from fabric_cli.core.fab_commands import Command
 from fabric_cli.core.fab_hiearchy import (
     FabricElement,
-    Tenant,
     Workspace,
     Item,
     OneLakeItem,
 )
+from fabric_cli.core.fab_types import ItemType
 from fabric_cli.utils import fab_ui as ui
+from fabric_cli.utils.fab_custom_exception import CustomError, FabricAPIError
 from fabric_cli.client import fab_api_workspace as api_workspaces
 from fabric_cli.client import fab_api_item as api_items
 from fabric_cli.client import fab_api_onelake as api_onelake
-from fabric_cli.utils.fab_custom_exception import CustomError, FabricAPIError
 
 
 def exec_command(args, context: FabricElement):
@@ -24,10 +23,13 @@ def exec_command(args, context: FabricElement):
     elif isinstance(context, Item):
         ui.print_warning("Requires Fabric admin role to view")
         _ls_acls_item(context, args)
-    elif isinstance(context, OneLakeItem):
+    elif (
+        isinstance(context, OneLakeItem)
+        and context.get_parent().get_item_type() == ItemType.LAKEHOUSE
+    ):
         _ls_acls_onelake(context, args)
     else:
-        raise CustomError("Not supported at root level", constant.ERROR_NOT_SUPPORTED)
+        raise CustomError("Not supported", constant.ERROR_NOT_SUPPORTED)
 
 
 def _ls_acls_workspace(workspace: Workspace, args):

@@ -95,7 +95,7 @@ class FabricElement:
         is_supported = self.get_type() in cmd.get_supported_elements(commmand)
         if not is_supported:
             raise CustomError(
-                f"{self.get_type()} is not supported for command {commmand}.",
+                f"{self.get_type()} is not supported for command '{commmand.value}'",
                 fab_constant.WARNING_UNSUPPORTED_COMMAND,
             )
         return True
@@ -262,7 +262,7 @@ class _BaseItem(FabricElement):
         is_supported = self.get_item_type() in cmd.get_supported_items(commmand)
         if is_unsupported:
             raise CustomError(
-                f"{self.get_item_type()} is not supported for command {commmand.value}.",
+                f"{self.get_item_type()} is not supported for command '{commmand.value}'",
                 fab_constant.WARNING_UNSUPPORTED_COMMAND,
             )
         if is_supported:
@@ -271,7 +271,7 @@ class _BaseItem(FabricElement):
             super().check_command_support(commmand)
         except CustomError:
             raise CustomError(
-                f"{self.get_item_type()} is not supported for command {commmand.value}.",
+                f"{self.get_item_type()} is not supported for command '{commmand.value}'",
                 fab_constant.WARNING_UNSUPPORTED_COMMAND,
             )
         return True

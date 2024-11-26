@@ -14,6 +14,7 @@ For a list of commands available in the CLI, see the [Commands page](cheatsheet.
 |--------------------|-------------------------------------------------------|
 | `-A, --audience`    | Audience for `api` token                              |
 | `-a, --all`         | Show all in `ls` or `dir`                             |
+| `-c, --command`     | fab command                                           |
 | `-f, --force`       | Force execution, skip validation                      |
 | `-h, --help`        | Show help message                                     |
 | `-H, --headers`     | Set HTTP headers for `api` in key=value format        |

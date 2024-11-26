@@ -115,13 +115,6 @@ def register_parser(subparsers):
         help="Role (admin, member, contributor, viewer)",
         choices=["admin", "member", "contributor", "viewer"],
     )
-    # set_parser.add_argument(
-    #     "--type",
-    #     metavar="",
-    #     default="user",
-    #     choices=["user", "serviceprincipal"],
-    #     help="Type of the princial (user, serviceprincipal). Optional, default: user",
-    # )
     set_parser.add_argument(
         "-f", "--force", action="store_true", help="Force. Optional"
     )

@@ -78,7 +78,7 @@ def get_workspace_id(tenant: Tenant, name):
     if ws_id:
         return ws_id
 
-    raise CustomError("Workspace not found: %s" % name, fab_constant.ERROR_NOT_FOUND)
+    raise CustomError(f"Workspace not found '{name}'", fab_constant.ERROR_NOT_FOUND)
 
 
 def upsert_workspace_to_cache(workspace: Workspace):
@@ -171,7 +171,7 @@ def get_capacity_id(tenant: Tenant, name):
     if capacity_id:
         return capacity_id
 
-    raise CustomError("Capacity not found: %s" % name, fab_constant.ERROR_NOT_FOUND)
+    raise CustomError(f"Capacity not found '{name}'", fab_constant.ERROR_NOT_FOUND)
 
 
 def upsert_capacity_to_cache(capacity: VirtualWorkspaceItem):
@@ -284,7 +284,7 @@ def get_item_id(workspace: Workspace, name):
     if item_id:
         return item_id
 
-    raise CustomError("Item not found: %s" % name, fab_constant.ERROR_NOT_FOUND)
+    raise CustomError(f"Item not found '{name}'", fab_constant.ERROR_NOT_FOUND)
 
 
 def upsert_item_to_cache(item: Item):

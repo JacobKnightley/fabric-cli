@@ -40,10 +40,10 @@ class FabricElementType(Enum):
                     return FabricElementType.VIRTUAL_WORKSPACE
                 except Exception as e:
                     raise ValueError(
-                        f"{elem_type_str} is not a valid FabricElementType."
+                        f"{elem_type_str} is not a valid FabricElementType"
                     )
             case _:
-                raise ValueError(f"{elem_type_str} is not a valid FabricElementType.")
+                raise ValueError(f"{elem_type_str} is not a valid FabricElementType")
 
 
 ########################
@@ -65,7 +65,7 @@ class WorkspaceType(Enum):
             if item.value.lower() == ws_type_str.lower():
                 return item
         raise CustomError(
-            f"{ws_type_str} is not a valid Fabric Workspace Type.",
+            f"{ws_type_str} is not a valid Fabric Workspace Type",
             fab_constant.WARNING_INVALID_WORKSPACE_TYPE,
         )
 
@@ -95,7 +95,7 @@ class VirtualWorkspaceType(Enum):
             if item.value.lower() == vws_type_str.lower():
                 return item
         raise CustomError(
-            f"{vws_type_str} is not a valid FabricVirtualWorkspaceType.",
+            f"{vws_type_str} is not a valid FabricVirtualWorkspaceType",
             fab_constant.WARNING_INVALID_WORKSPACE_TYPE,
         )
 
@@ -137,14 +137,14 @@ class VirtualWorkspaceItemType(_BaseItemType):
             if str(item).lower() == item_type_str.lower():
                 return item
         raise CustomError(
-            f"{item_type_str} is not a valid FabricItemType.",
+            f"{item_type_str} is not a valid FabricItemType",
             fab_constant.WARNING_INVALID_ITEM_TYPE,
         )
 
 
 # VirutaWorkspace to VirtualWorkspaceItem mapping
 VWIMap: dict[VirtualWorkspaceType, VirtualWorkspaceItemType] = {
-    VirtualWorkspaceType.CAPACITY: VirtualWorkspaceItemType.CAPACITY, 
+    VirtualWorkspaceType.CAPACITY: VirtualWorkspaceItemType.CAPACITY,
     VirtualWorkspaceType.CONNECTION: VirtualWorkspaceItemType.CONNECTION,
     VirtualWorkspaceType.GATEWAY: VirtualWorkspaceItemType.GATEWAY,
     VirtualWorkspaceType.DOMAIN: VirtualWorkspaceItemType.DOMAIN,
@@ -177,7 +177,7 @@ class VirtualItemType(_BaseItemType):
             if str(item).lower() == item_type_str.lower():
                 return item
         raise CustomError(
-            f"{item_type_str} is not a valid FabricItemType.",
+            f"{item_type_str} is not a valid FabricItemType",
             fab_constant.WARNING_INVALID_ITEM_TYPE,
         )
 
@@ -224,7 +224,7 @@ class ItemType(_BaseItemType):
             if item.value.lower() == item_type_str.lower():
                 return item
         raise CustomError(
-            f"{item_type_str} is not a valid FabricItemType.",
+            f"{item_type_str} is not a valid FabricItemType",
             fab_constant.WARNING_INVALID_ITEM_TYPE,
         )
 
