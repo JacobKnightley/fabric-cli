@@ -7,14 +7,14 @@ from fabric_cli.core.fab_hiearchy import (
     OneLakeItem,
 )
 from fabric_cli.core.fab_types import OneLakeItemType
-from fabric_cli.utils import fab_util as util
+from fabric_cli.utils import fab_util as utils
 from fabric_cli.utils import fab_ui as ui
 from fabric_cli.utils import fab_mem_store as mem_store
+
 from fabric_cli.client import fab_api_workspace as workspace_api
 from fabric_cli.client import fab_api_item as item_api
 from fabric_cli.client import fab_api_onelake as onelake_api
 from fabric_cli.client import fab_api_shortcuts as shortcut_api
-from fabric_cli.utils.fab_custom_exception import CustomError
 
 
 def exec_command(args, context):
@@ -28,11 +28,12 @@ def exec_command(args, context):
         _rm_onelake(context, args, force_delete)
 
 
-def _rm_workspace(workspace, args, force_delete):
-    """Remove the specified workspace, optionally deleting forcefully based on the provided flags."""
+# Workspaces
 
-    workspace_id = workspace.get_id()
-    args.ws_id = workspace_id
+
+def _rm_workspace(workspace, args, force_delete):
+
+    args.ws_id = workspace.get_id()
     args.name = workspace.get_name()
 
     ws_items: list[Item] = mem_store.get_workspace_items(workspace)
@@ -45,7 +46,6 @@ def _rm_workspace(workspace, args, force_delete):
     else:
         if ws_items:
             sorted_items = [item for item in ws_items]
-
             sorted_items = sorted(sorted_items, key=lambda item: item.get_name())
 
             names = [item.get_name() for item in sorted_items]
@@ -74,19 +74,18 @@ def _rm_workspace(workspace, args, force_delete):
                             mem_store.delete_item_from_cache(item)
 
                     ui.print("\n")
-                    ui.print_done(
-                        f"pew pew! {len(selected_items)} items deleted successfully"
-                    )
+                    ui.print_done(f"{len(selected_items)} items deleted successfully")
         else:
             fab_logger.log_warning(
                 "Empty workspace. Use -f to remove it", args.command_path
             )
 
 
-def _rm_item(item, args, force_delete):
-    """Remove the specified item from the workspace, optionally deleting forcefully."""
+# Items
 
-    # args.directory = workspace_name
+
+def _rm_item(item, args, force_delete):
+
     args.ws_id = item.get_workspace_id()
     args.id = item.get_id()
     args.name = item.get_name()
@@ -97,14 +96,16 @@ def _rm_item(item, args, force_delete):
         mem_store.delete_item_from_cache(item)
 
 
+# OneLake - Shortcut, File and Folder
+
+
 def _rm_onelake(onelake: OneLakeItem, args, force_delete):
-    """Remove the specified directory, file, shortcut or table from OneLake."""
 
     if onelake.get_nested_type() == OneLakeItemType.SHORTCUT:
         args.ws_id = onelake.get_workspace_id()
         args.id = onelake.get_item_id()
         args.path, name = os.path.split(onelake.get_local_path().rstrip("/"))
-        args.name = util.remove_dotshortcut_from_path_for_onelake(name)
+        args.name = utils.remove_dotshortcut_from_path_for_onelake(name)
 
         shortcut_api.delete_shortcut(args, force_delete)
         return

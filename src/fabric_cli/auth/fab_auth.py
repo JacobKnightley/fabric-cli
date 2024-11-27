@@ -1,5 +1,6 @@
 import jwt
 
+from fabric_cli.core import fab_constant, fab_state_config
 from fabric_cli.core import fab_logger
 from fabric_cli.core import fab_constant as fab_constant
 from fabric_cli.core import fab_constant
@@ -79,8 +80,16 @@ def init(args):
 
 def logout(args):
     FabAuth().logout()
+
+    # Clear cache and context
     mem_store.clear_caches()
     Context().reset_context()
+
+    # Reset settings
+    fab_state_config.set_config(fab_constant.FAB_DEFAULT_CAPACITY, "")
+    fab_state_config.set_config(fab_constant.FAB_DEFAULT_CAPACITY_ID, "")
+    fab_state_config.set_config(fab_constant.FAB_DEFINITION_LABELS, "")
+
     ui.print_done("Logged out of Fabric account")
 
 

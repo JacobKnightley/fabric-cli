@@ -11,7 +11,6 @@ from fabric_cli.core.fab_hiearchy import (
 from fabric_cli.core.fab_types import (
     OneLakeItemType,
     ItemType,
-    ITJobMap,
 )
 from fabric_cli.core import fab_constant
 from fabric_cli.client import fab_api_shortcuts as shortcut_api
@@ -20,10 +19,8 @@ from fabric_cli.client import fab_api_item as item_api
 from fabric_cli.client import fab_api_onelake as onelake_api
 from fabric_cli.client import fab_api_jobs as jobs_api
 from fabric_cli.utils import fab_ui as ui
-from fabric_cli.utils import fab_util as util
 from fabric_cli.utils import fab_json_query as json_query
 from fabric_cli.utils import fab_json_storage as json_storage
-from fabric_cli.utils import fab_mem_store as mem_store
 from fabric_cli.utils import fab_items_util as item_utils
 from fabric_cli.utils import fab_util as utils
 from fabric_cli.utils.fab_custom_exception import CustomError
@@ -166,7 +163,7 @@ def _get_shortcut(shortcut: OneLakeItem, args, debug=True):
     args.path, name = os.path.split(shortcut.get_local_path().rstrip("/"))
 
     # Get rid of the .Shortcut extension
-    args.name = util.remove_dotshortcut_from_path_for_onelake(name)
+    args.name = utils.remove_dotshortcut_from_path_for_onelake(name)
 
     # Obtain shortcut metadata
     response = shortcut_api.get_shortcut(args)

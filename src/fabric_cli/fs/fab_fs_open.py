@@ -2,18 +2,14 @@ import webbrowser
 
 from fabric_cli.core import fab_logger
 from fabric_cli.core import fab_constant
-from fabric_cli.core.fab_commands import Command
 from fabric_cli.core.fab_hiearchy import (
     FabricElement,
-    Tenant,
     Workspace,
     Item,
-    OneLakeItem,
 )
-from fabric_cli.core.fab_types import ItemType, uri_mapping
+from fabric_cli.core.fab_types import uri_mapping
 from fabric_cli.utils import fab_ui as ui
 from fabric_cli.utils.fab_auth import FabAuth
-from fabric_cli.utils import fab_mem_store as mem_store
 from fabric_cli.utils.fab_custom_exception import CustomError
 
 
@@ -36,6 +32,9 @@ def exec_command(args, context: FabricElement):
         )
 
 
+# Workspaces
+
+
 def _open_workspace(workspace: Workspace):
     workspace_id = workspace.get_id()
     workspace_name = workspace.get_name()
@@ -43,6 +42,9 @@ def _open_workspace(workspace: Workspace):
     if workspace_id:
         url = f"{fab_constant.WEB_URI}/{workspace_id}/list?experience={fab_constant.FAB_DEFAULT_EXPERIENCE}"
         _open_in_browser(url, workspace_name)
+
+
+# Items
 
 
 def _open_item(item: Item):

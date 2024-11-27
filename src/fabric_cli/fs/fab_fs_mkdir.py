@@ -1,26 +1,24 @@
 import json
 import re
 
-from fabric_cli.core import fab_constant, fab_logger
+from fabric_cli.core import fab_constant
 from fabric_cli.core.fab_hiearchy import (
     FabricElement,
-    Tenant,
     Workspace,
     Item,
     OneLakeItem,
 )
 from fabric_cli.core.fab_types import ItemType, format_mapping
 from fabric_cli.core import fab_state_config
-from fabric_cli.core.fab_commands import Command
-from fabric_cli.utils import fab_util as util
+from fabric_cli.utils import fab_util as utils
 from fabric_cli.utils import fab_ui as ui
 from fabric_cli.utils import fab_mem_store as mem_store
 from fabric_cli.utils.fab_custom_exception import CustomError
+
 from fabric_cli.client import fab_api_workspace as workspace_api
 from fabric_cli.client import fab_api_item as item_api
 from fabric_cli.client import fab_api_onelake as onelake_api
 from fabric_cli.client import fab_api_capacity as capacity_api
-from fabric_cli.core.fab_commands import Command
 
 
 def exec_command(args, context: FabricElement):
@@ -33,6 +31,9 @@ def exec_command(args, context: FabricElement):
         _mkdir_onelake_directory(context, args)
 
 
+# Workspaces
+
+
 def _mkdir_workspace(workspace: Workspace, args):
 
     default_capacity_id = fab_state_config.get_config(
@@ -42,7 +43,7 @@ def _mkdir_workspace(workspace: Workspace, args):
 
     if default_capacity_id is None and user_provided_capacity_name is None:
         raise CustomError(
-            f"'{fab_constant.FAB_DEFAULT_CAPACITY}' is not set. Use 'config set'"
+            f"'{fab_constant.FAB_DEFAULT_CAPACITY}' config is not set or use --wh_capacity"
         )
 
     if workspace.get_id() is not None:
@@ -78,8 +79,12 @@ def _mkdir_workspace(workspace: Workspace, args):
         mem_store.upsert_workspace_to_cache(workspace)
 
 
+# Items
+
+
 def _mkdir_item(item: Item, args):
 
+    # TODO support default create for SemanticModel, Report, KQLDatabase, MirroredDB)
     if item.get_id() is not None:
         raise CustomError(
             "An item with the same name exists", fab_constant.ERROR_ALREADY_EXISTS
@@ -112,6 +117,9 @@ def _mkdir_item(item: Item, args):
         mem_store.upsert_item_to_cache(item)
 
 
+# OneLake - Folder
+
+
 def _mkdir_onelake_directory(onelake: OneLakeItem, args):
 
     item: Item = onelake.get_parent()
@@ -123,7 +131,9 @@ def _mkdir_onelake_directory(onelake: OneLakeItem, args):
             fab_constant.WARNING_MKDIR_INVALID_ONELAKE, fab_constant.ERROR_NOT_SUPPORTED
         )
 
-    local_path = util.remove_dotshortcut_from_path_for_onelake(onelake.get_local_path())
+    local_path = utils.remove_dotshortcut_from_path_for_onelake(
+        onelake.get_local_path()
+    )
 
     path_name = onelake.get_path().strip("/")
     path_id = onelake.get_path_id().strip("/")
@@ -144,6 +154,7 @@ def _mkdir_onelake_directory(onelake: OneLakeItem, args):
         )
 
 
+# Utils
 def _add_type_specific_payload(item: Item, args, payload):
     payload_dict = json.loads(payload)
 

@@ -69,12 +69,12 @@ def _write_to_local(file_path, data, export):
     file_dir = os.path.dirname(file_path)
 
     if not os.path.exists(file_dir):
-        parent_dir = os.path.dirname(file_dir)
-        if not os.path.exists(parent_dir):
-            raise CustomError(
-                f"Cannot access '{parent_dir}'. No such file or directory"
-            )
-        os.makedirs(file_dir, exist_ok=True)
+        # parent_dir = os.path.dirname(file_dir)
+        # if not os.path.exists(parent_dir):
+        #     raise CustomError(
+        #         f"Cannot access '{parent_dir}'. No such file or directory"
+        #     )
+        os.makedirs(file_dir, exist_ok=False)
 
     processed_data, is_json = _validate_json(data)
     try:

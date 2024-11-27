@@ -6,11 +6,11 @@ from fabric_cli.core.fab_hiearchy import (
     Item,
     OneLakeItem,
 )
-from fabric_cli.fs import fab_fs as fs
 from fabric_cli.fs import fab_fs_mv as fs_mv
 from fabric_cli.utils import fab_ui as ui
-from fabric_cli.client import fab_api_onelake as onelake_api
 from fabric_cli.utils.fab_custom_exception import CustomError
+from fabric_cli.utils import fab_util as utils
+from fabric_cli.client import fab_api_onelake as onelake_api
 
 
 def exec_command(args, from_context: FabricElement, to_context: FabricElement):
@@ -47,7 +47,7 @@ def exec_command(args, from_context: FabricElement, to_context: FabricElement):
 def _copy_onelake(from_context: OneLakeItem, to_context: OneLakeItem, args):
     # TODO -r, maybe local must be import not cp
     from_path_id, from_path_name, to_path_id, to_path_name = (
-        fs.obtain_id_names_for_onelake(from_context, to_context)
+        utils.obtain_id_names_for_onelake(from_context, to_context)
     )
     args.from_path, args.to_path = from_path_id, to_path_id
 

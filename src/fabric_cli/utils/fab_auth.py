@@ -220,7 +220,7 @@ class FabAuth:
                 self.acquire_token_interactive(scope)
             else:
                 raise CustomError(
-                    "Authentication token expired. Please logout and login again.",
+                    "Authentication token expired. Please logout and login again",
                     status_code=con.ERROR_AUTHENTICATION_FAILED,
                 )
 
@@ -246,14 +246,14 @@ class FabAuth:
             # Remove the refresh token if it's invalid or expired
             self._rm_auth_properties([con.FAB_REFRESH_TOKEN])
             raise CustomError(
-                f"Error while refreshing token for scope {scope}: {e}. Please logout and login again.",
+                f"Error while refreshing token for scope {scope}: {e}. Please logout and login again",
                 status_code=con.ERROR_AUTHENTICATION_FAILED,
             )
 
     def _process_token_request(self, scope, _request):
         if "error" in _request:
             raise CustomError(
-                f"Error processing auth token: {_request['error']}. Please logout and login again.",
+                f"Error processing auth token: {_request['error']}. Please logout and login again",
                 status_code=con.ERROR_AUTHENTICATION_FAILED,
             )
         if "refresh_token" in _request:

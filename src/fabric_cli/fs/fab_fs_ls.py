@@ -1,5 +1,4 @@
 import json
-import json
 
 from fabric_cli.core.fab_hiearchy import (
     FabricElement,
@@ -10,15 +9,15 @@ from fabric_cli.core.fab_hiearchy import (
     VirtualWorkspaceItem,
     OneLakeItem,
 )
+from fabric_cli.core import fab_constant, fab_state_config
 from fabric_cli.core.fab_types import VirtualWorkspaceType
-from fabric_cli.utils import fab_util as util
+from fabric_cli.utils import fab_util as utils
 from fabric_cli.utils import fab_ui as ui
 from fabric_cli.utils import fab_mem_store as mem_store
+
 from fabric_cli.client import fab_api_onelake as onelake_api
 from fabric_cli.client import fab_api_capacity as capacity_api
 from fabric_cli.client import fab_api_workspace as workspace_api
-from fabric_cli.core.fab_commands import Command
-from fabric_cli.utils.fab_custom_exception import CustomError
 
 
 def exec_command(args, context: FabricElement):
@@ -35,6 +34,9 @@ def exec_command(args, context: FabricElement):
         _ls_onelake(context, args)
 
 
+# Workspaces
+
+
 def _ls_workspaces(tenant: Tenant, args):
     show_details = bool(args.long)
     show_all = bool(args.all)
@@ -48,8 +50,6 @@ def _ls_workspaces(tenant: Tenant, args):
             sorted_workspaces = _enrich_workspaces_with_details(
                 sorted_workspaces, workspaces_details, capacities
             )
-            # for vws in [{"name": x.value} for x in VirtualWorkspaceType]:
-            #    sorted_workspaces.append(vws)
 
         columns = (
             ["name", "id", "capacityName", "capacityId", "capacityRegion"]
@@ -58,11 +58,14 @@ def _ls_workspaces(tenant: Tenant, args):
         )
         ui.print_entries_unix_style(sorted_workspaces, columns, header=show_details)
 
-    if show_all:
+    if show_all or fab_state_config.get_config(fab_constant.FAB_SHOW_ALL) == "1":
         ui.print_grey("------------------------------")
         sorted_vws = sorted(VirtualWorkspaceType, key=lambda vws: vws.value)
         for vws in sorted_vws:
             ui.print_grey(vws.value)
+
+
+# Virtual Workspaces
 
 
 def _ls_virtual_workspace(virtual_workspace: VirtualWorkspace, args):
@@ -72,6 +75,9 @@ def _ls_virtual_workspace(virtual_workspace: VirtualWorkspace, args):
             _ls_capacities(virtual_workspace, args, show_details)
         case _:
             ui.print_grey("Not Supported")
+
+
+# Virtual - Capacities
 
 
 def _ls_capacities(vws: VirtualWorkspace, args, show_details):
@@ -94,9 +100,12 @@ def _ls_capacities(vws: VirtualWorkspace, args, show_details):
     ui.print_entries_unix_style(sorted_capacities, columns, header=show_details)
 
 
+# Items
+
+
 def _ls_workspace_items(workspace: Workspace, args):
     show_details = bool(args.long)
-
+    show_all = bool(args.all)
     ws_items: list[Item] = mem_store.get_workspace_items(workspace)
 
     if ws_items:
@@ -107,6 +116,11 @@ def _ls_workspace_items(workspace: Workspace, args):
 
         columns = ["name", "id"] if show_details else ["name"]
         ui.print_entries_unix_style(sorted_items, columns, header=show_details)
+
+    # TODO show Virtual Workspace Items
+
+
+# Onelake - Folders
 
 
 def _ls_item_folders(item: Item, args):
@@ -129,25 +143,21 @@ def _ls_item_folders(item: Item, args):
         ui.print_entries_unix_style(paths, columns, header=show_details)
 
 
+# Onelake - SubFolders, Shortcut, File
+
+
 def _ls_onelake(onelake: OneLakeItem, args):
 
     show_details = bool(args.long)
 
-    local_path = util.remove_dotshortcut_from_path_for_onelake(onelake.get_local_path())
+    local_path = utils.remove_dotshortcut_from_path_for_onelake(
+        onelake.get_local_path()
+    )
     workspace_id = onelake.get_workspace_id()
     item_id = onelake.get_item_id()
 
     args.directory = f"{workspace_id}/?recursive=false&resource=filesystem&directory={item_id}/{local_path}&getShortcutMetadata=true"
     response = onelake_api.list_tables_files_recursive(args)
-
-    # TODO for Lakehouse call the list Tables and double check and add "format e.g. Delta + table_type Managed or External"
-    # item_name, item_type = item.split(".", 1)
-    # if types.FabricItemType.LAKEHOUSE == types.FabricItemType(
-    #     item_type
-    # ) and re.search(r"Tables/?$", third_part):
-    #     args.ws_id = workspace_id
-    #     args.lakehouse_id = item_id
-    #     response_tables = tables_api.list_tables(args)
 
     if response.status_code in {200, 201}:
         if response.text:
@@ -168,6 +178,7 @@ def _ls_onelake(onelake: OneLakeItem, args):
                 ui.print_grey("[]")
 
 
+# Utils
 def _get_sorted_workspaces(workspaces: list[Workspace]) -> list[dict[str, str]]:
     sorted_workspaces = [
         {"name": ws.get_name(), "id": ws.get_id()} for ws in workspaces

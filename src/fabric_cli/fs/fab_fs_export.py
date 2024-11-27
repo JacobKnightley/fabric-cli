@@ -117,13 +117,12 @@ def _export_item(item: Item, args, do_export=True, decode=True):
         item_def = _decode_payload(item_def)
 
     if do_export:
-        # TODO export  lakehouse + environment
         export_path = f"{export_path}/{item.get_name()}"
         os.makedirs(export_path, exist_ok=True)
         ui.print_grey(f"Exporting '{args.from_path}' → '{export_path}'...")
 
         _export_json_parts(item_def["definition"], export_path)
-        ui.print_done(f"'{item}' exported")
+        ui.print_done(f"'{item.get_full_name()}' exported")
 
     return item_def
 

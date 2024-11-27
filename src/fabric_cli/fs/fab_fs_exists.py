@@ -6,12 +6,13 @@ from fabric_cli.core.fab_hiearchy import (
     VirtualWorkspaceItem,
     OneLakeItem,
 )
-from fabric_cli.utils import fab_util as util
+from fabric_cli.utils import fab_util as utils
 from fabric_cli.utils import fab_ui as ui
 from fabric_cli.client import fab_api_onelake as onelake_api
 
 
 def exec_command(args, context: FabricElement):
+
     if (
         isinstance(context, Workspace)
         or isinstance(context, Item)
@@ -19,10 +20,14 @@ def exec_command(args, context: FabricElement):
     ):
         _check_if_element_exists(context, args)
     elif isinstance(context, OneLakeItem):
-        _check_if_onelake_file_directory_exists(context, args)
+        _check_if_onelake_file_or_directory_exists(context, args)
+
+
+# Workspaces and Items
 
 
 def _check_if_element_exists(element: FabricElement, args):
+
     try:
         if element.get_id():
             ui.print_done(f"{fab_constant.INFO_EXISTS_TRUE}")
@@ -32,10 +37,16 @@ def _check_if_element_exists(element: FabricElement, args):
         ui.print_done(f"{fab_constant.INFO_EXISTS_FALSE}")
 
 
-def _check_if_onelake_file_directory_exists(context: OneLakeItem, args):
+# OneLake - Shortcut, File and Folder
+
+
+def _check_if_onelake_file_or_directory_exists(context: OneLakeItem, args):
+
     workspace_id = context.get_workspace_id()
     item_id = context.get_item_id()
-    local_path = util.remove_dotshortcut_from_path_for_onelake(context.get_local_path())
+    local_path = utils.remove_dotshortcut_from_path_for_onelake(
+        context.get_local_path()
+    )
 
     args.directory = f"{workspace_id}/?recursive=false&resource=filesystem&directory={item_id}/{local_path}&getShortcutMetadata=true"
     try:

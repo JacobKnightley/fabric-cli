@@ -1,13 +1,6 @@
 import os
 
 from fabric_cli.fs import fab_fs as fs
-from fabric_cli.core.fab_hiearchy import (
-    FabricElement,
-    Tenant,
-    Workspace,
-    Item,
-    OneLakeItem,
-)
 from fabric_cli.utils import fab_error_parser as error_parser
 
 

@@ -14,7 +14,7 @@ from fabric_cli.core import fab_commands as cmd
 from fabric_cli.utils import fab_error_parser as error_parser
 from fabric_cli.utils import fab_handle_context as handle_context
 from fabric_cli.utils import fab_ui as ui
-from fabric_cli.utils import fab_util as util
+from fabric_cli.utils import fab_util as utils
 
 
 def register_parser(subparsers):
@@ -50,7 +50,7 @@ def _show_commands_supported(args):
         available_commands = _get_available_commands(context, commands)
         _print_available_commands(f".{context.get_type()}", available_commands)
     except Exception as e:
-        element_or_path = util.process_nargs(args.path)
+        element_or_path = utils.process_nargs(args.path)
         available_elements = _get_available_elements()
 
         if element_or_path.lower() in (item.lower() for item in available_elements):
@@ -112,7 +112,7 @@ def _get_enum_type_from_string_element(s):
 def _print_available_commands(element_or_path, available_commands):
     command_list = "\n  ".join(sorted(available_commands))
     custom_message = (
-        f"'{element_or_path}' usage. Type '<command> -h' for help.\n\n"
+        f"Commands for '{element_or_path}'. Type '<command> -h' for help.\n\n"
         f"Available commands:\n  {command_list}\n"
     )
     ui.print(custom_message)

@@ -1,18 +1,17 @@
+# Endpoints
 API_ENDPOINT_FABRIC = "api.fabric.microsoft.com"
 API_ENDPOINT_ONELAKE = "onelake.dfs.fabric.microsoft.com"
 API_USER_AGENT = "ms-fabric-cli"
+WEB_URI = "https://app.powerbi.com/groups"
 
+# Scopes
 SCOPE_FABRIC_DEFAULT = ["https://analysis.windows.net/powerbi/api/.default"]
 SCOPE_ONELAKE_DEFAULT = ["https://storage.azure.com/.default"]
 
 # Auth
 AUTH_DEFAULT_AUTHORITY = "https://login.microsoftonline.com/common"
-# TODO create a 1st party app / onboarding https://learn.microsoft.com/en-us/troubleshoot/azure/entra/entra-id/governance/verify-first-party-apps-sign-in
-# Below is PowerShell, just for testing
 AUTH_DEFAULT_CLIENT_ID = "1950a258-227b-4e31-a9cf-717495945fc2"
 AUTH_TENANT_AUTHORITY = "https://login.microsoftonline.com/"
-
-WEB_URI = "https://app.powerbi.com/groups"
 
 # Env variables, always FAB_
 FAB_TOKEN = "fab_token"
@@ -35,34 +34,33 @@ AUTH_KEYS = {
     FAB_AUTH_MODE: ["user", "service_principal"],
 }
 
-FAB_MODE = "fab_mode"
+# Other constants
+FAB_DEFAULT_EXPERIENCE = "data-engineering"
+FAB_DEFAULT_CAPACITY_ID = "fab_default_capacity_id"
 FAB_MODE_INTERACTIVE = "interactive"
 FAB_MODE_COMMANDLINE = "command_line"
 
+# Settings that can be set with config set
+FAB_MODE = "fab_mode"
 FAB_DEFAULT_CAPACITY = "fab_default_capacity"
-FAB_DEFAULT_CAPACITY_ID = "fab_default_capacity_id"
-
+#FAB_OUTPUT = "fab_output"
 FAB_DEFINITION_LABELS = "fab_definition_labels"
-
-FAB_OUTPUT = "fab_output"
-FAB_DEFAULT_EXPERIENCE = "data-engineering"
-
 FAB_DEBUG = "fab_debug"
-
+FAB_SHOW_ALL = "fab_show_all"
 FAB_COMMAND_SUPPORT = "fab_command_support"
 
-# Settings that can be set with config set
 CONFIG_KEYS = {
     FAB_MODE: ["interactive", "command_line"],
     FAB_DEFAULT_CAPACITY: [],
-    FAB_OUTPUT: ["json", "markdown", "plain"],
+    #FAB_OUTPUT: ["json", "markdown", "plain"],
     FAB_DEFINITION_LABELS: [],
-    FAB_TOKEN: [],
-    FAB_TOKEN_ONELAKE: [],
-    FAB_SPN_CLIENT_ID: [],
-    FAB_SPN_CLIENT_SECRET: [],
-    FAB_TENANT_ID: [],
+    # FAB_TOKEN: [],
+    # FAB_TOKEN_ONELAKE: [],
+    # FAB_SPN_CLIENT_ID: [],
+    # FAB_SPN_CLIENT_SECRET: [],
+    # FAB_TENANT_ID: [],
     FAB_DEBUG: ["0", "1"],
+    FAB_SHOW_ALL: ["0", "1"],
     FAB_COMMAND_SUPPORT: [],
     # Add more keys and their respective allowed values as needed
 }
@@ -100,6 +98,7 @@ INFO_EXISTS_FALSE = "false"
 INFO_CP_COMPLETED = "Copy completed"
 INFO_MV_COMPLETED = "Item moved or renamed"
 INFO_MKDIR_CREATING_WORKSPACE = "Creating a new workspace..."
+INFO_FEATURE_NOT_SUPPORTED = "Feature is not supported yet"
 
 # Warnings
 WARNING_INVALID_WORKSPACE_NAME = "Invalid workspace name"
@@ -120,7 +119,6 @@ WARNING_MKDIR_INVALID_ONELAKE = "Only supported within Lakehouse/Files/"
 WARNING_OPERATION_NO_RESULT = "Long Running Operation returned no result"
 
 WARNING_FABRIC_ADMIN_ROLE = "Requires Fabric admin role"
-
 WARNING_UNSUPPORTED_COMMAND = "Unsupported command"
 
 

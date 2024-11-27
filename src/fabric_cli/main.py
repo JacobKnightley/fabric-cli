@@ -17,6 +17,7 @@ from fabric_cli.api import fab_api_parser as api_parser
 from fabric_cli.auth import fab_auth_parser as auth_parser
 from fabric_cli.capacities import fab_capacities_parser as capacities_parser
 from fabric_cli.describe import fab_describe_parser as describe_parser
+from fabric_cli.extension import fab_extension_parser as extension_parser
 from fabric_cli.auth import fab_auth as login
 
 from fabric_cli import __version__
@@ -26,7 +27,6 @@ from fabric_cli.utils import fab_ui as ui
 from fabric_cli.utils import fab_error_parser as error_parser
 from fabric_cli.config import fab_config_parser as config_parser
 from fabric_cli.core.fab_context import Context
-from fabric_cli.core.fab_types import FabricElementType
 
 
 commands = {
@@ -317,7 +317,8 @@ def main():
 
     api_parser.register_parser(subparsers)  # api
     auth_parser.register_parser(subparsers)  # auth
-    describe_parser.register_parser(subparsers)  # describe
+    describe_parser.register_parser(subparsers)  # desc
+    extension_parser.register_parser(subparsers)  # extension
 
     # version
     version_parser = subparsers.add_parser("version")

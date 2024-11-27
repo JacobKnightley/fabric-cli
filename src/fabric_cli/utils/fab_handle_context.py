@@ -116,7 +116,7 @@ def process_context_path(
         # FabricElementType.VIRTUAL_ITEM | FabricElementType.VIRTUAL_WORKSPACE_ITEM:
         case _:
             raise CustomError(
-                f"Traversing into {cur_ctxt.get_path()} is not supported.",
+                f"Traversing into {cur_ctxt.get_path()} is not supported",
                 fab_constant.ERROR_INVALID_PATH,
             )
 

@@ -10,16 +10,12 @@ from fabric_cli.core.fab_hiearchy import (
     OneLakeItem,
 )
 from fabric_cli.core.fab_commands import Command
-from fabric_cli.core.fab_commands import Command
-from fabric_cli.fs import fab_fs as fs
 from fabric_cli.utils import fab_ui as ui
 from fabric_cli.utils import fab_mem_store as mem_store
 from fabric_cli.utils.fab_custom_exception import CustomError
 from fabric_cli.client import fab_api_item as item_api
 from fabric_cli.client import fab_api_onelake as onelake_api
-from fabric_cli.fs import fab_fs_export as fs_export
-from fabric_cli.fs import fab_fs_mkdir as fs_mkdir
-from fabric_cli.fs import fab_fs as fs
+from fabric_cli.utils import fab_util as utils
 
 
 def exec_command(args, from_context: FabricElement, to_context: FabricElement):
@@ -246,7 +242,7 @@ def _move_onelake(from_context: OneLakeItem, to_context: OneLakeItem, args):
 
     # Extract IDs
     from_path_id, from_path_name, to_path_id, to_path_name = (
-        fs.obtain_id_names_for_onelake(from_context, to_context)
+        utils.obtain_id_names_for_onelake(from_context, to_context)
     )
 
     args.from_path = from_path_id

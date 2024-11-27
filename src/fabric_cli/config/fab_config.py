@@ -50,13 +50,14 @@ def get_config(args):
 @handle_custom_exceptions()
 def list_configs(args):
     configs = fab_state_config.list_configs()
-    matching_items = [
-        {"setting": key, "value": value}
-        for key, value in configs.items()
-        if key in fab_constant.CONFIG_KEYS
+
+    all_configs = [
+        {"setting": key, "value": configs.get(key, "")}
+        for key in fab_constant.CONFIG_KEYS
     ]
+
     columns = ["setting", "value"]
-    ui.print_entries_unix_style(matching_items, columns, header=True)
+    ui.print_entries_unix_style(all_configs, columns, header=True)
 
 
 @handle_custom_exceptions()

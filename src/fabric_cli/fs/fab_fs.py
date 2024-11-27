@@ -1,11 +1,9 @@
 from fabric_cli.core import fab_constant
-
-from fabric_cli.core.fab_hiearchy import FabricElement, Item, OneLakeItem
+from fabric_cli.core.fab_hiearchy import Item, OneLakeItem
 from fabric_cli.core.fab_commands import Command
-from fabric_cli.core.fab_context import Context
 from fabric_cli.utils import fab_handle_context as handle_context
-from fabric_cli.utils.fab_custom_exception import CustomError, CustomWarning
-from fabric_cli.utils import fab_mem_store as mem_store
+from fabric_cli.utils.fab_custom_exception import CustomError
+from fabric_cli.utils.fab_error_parser import handle_custom_exceptions
 
 from fabric_cli.fs import fab_fs_ls as fs_ls
 from fabric_cli.fs import fab_fs_mkdir as fs_mkdir
@@ -20,7 +18,7 @@ from fabric_cli.fs import fab_fs_set as fs_set
 from fabric_cli.fs import fab_fs_get as fs_get
 from fabric_cli.fs import fab_fs_ln as fs_ln
 from fabric_cli.fs import fab_fs_cd as fs_cd
-from fabric_cli.utils.fab_error_parser import handle_custom_exceptions
+
 
 COMMAND_GROUP = "fs"
 
@@ -55,14 +53,14 @@ def rm_command(args):
 
 @handle_custom_exceptions()
 def mv_command(args):
-    from_context, to_context = extract_from_to_paths(args)
+    from_context, to_context = _extract_from_to_paths(args)
     from_context.check_command_support(Command.FS_MV)
     fs_mv.exec_command(args, from_context, to_context)
 
 
 @handle_custom_exceptions()
 def cp_command(args):
-    from_context, to_context = extract_from_to_paths(args)
+    from_context, to_context = _extract_from_to_paths(args)
     from_context.check_command_support(Command.FS_CP)
     fs_cp.exec_command(args, from_context, to_context)
 
@@ -121,22 +119,7 @@ def ln_command(args):
 
 
 # Utils
-def extract_paths(context: FabricElement):
-
-    path_id = context.get_path_id().lstrip("/")
-    path_name = context.get_path().lstrip("/")
-
-    return path_id, path_name
-
-
-def obtain_id_names_for_onelake(from_context: OneLakeItem, to_context: OneLakeItem):
-    from_path_id, from_path_name = extract_paths(from_context)
-    to_path_id, to_path_name = extract_paths(to_context)
-
-    return from_path_id, from_path_name, to_path_id, to_path_name
-
-
-def extract_from_to_paths(args):
+def _extract_from_to_paths(args):
     if len(args.from_path) == len(args.to_path) == 1:
         args.path = args.from_path
         from_context = handle_context.get_command_context(args.path)
@@ -164,20 +147,3 @@ def extract_from_to_paths(args):
                 continue
         # If no valid path is found, raise an error
         raise CustomError("Invalid path", fab_constant.ERROR_INVALID_PATH)
-
-
-def check_if_workspace_exists(workspace_name):
-    tenant_id = Context().get_tenant_id()
-    workspaces = mem_store.get_workspaces(tenant_id)
-
-    exists = any(compound_name == workspace_name for _, compound_name in workspaces)
-    return exists
-
-
-def check_if_item_exists(workspace_name, item):
-    tenant_id = Context().get_tenant_id()
-    workspace_id = mem_store.get_workspace_id(tenant_id=tenant_id, name=workspace_name)
-
-    ws_items = mem_store.get_workspace_items(tenant_id, workspace_id)
-    exists = any(compound_name == item for _, compound_name in ws_items)
-    return exists
