@@ -198,6 +198,8 @@ class InteractiveCLI:
 
     def handle_command(self, command):
         """Process the user command."""
+        _print_log_file_path()
+
         command_parts = command.strip().split()  # Split the command into parts
 
         # Handle special commands first
@@ -350,6 +352,7 @@ def main():
 
         if args.command:
             if args.command not in ["auth"]:
+                _print_log_file_path()
 
                 # Command line mode
                 parser.set_mode(fab_constant.FAB_MODE_COMMANDLINE)
@@ -405,6 +408,17 @@ def main():
 def _print_version():
     ui.print(f"fab version {__version__} (2024)")
     ui.print("https://github.com/microsoft/fabric-cli/releases/tag/v0.1.3")
+
+def _print_log_file_path():
+    """Print the log file path if FAB_DEBUG is enabled."""
+
+    if state_config.get_config(constant.FAB_DEBUG) == "1":
+        log_file_path = logger.get_log_file_path()
+        if log_file_path:
+            logger.log_warning(f"FAB_DEBUG is enabled ({log_file_path})\n")
+        else:
+            logger.log_warning("FAB_DEBUG is enabled\n")
+
 
 
 if __name__ == "__main__":
