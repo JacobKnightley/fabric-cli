@@ -1,18 +1,13 @@
 import os, re
 
 from fabric_cli.core import fab_logger
-from fabric_cli.core import fab_constant
 from fabric_cli.core.fab_hiearchy import (
-    FabricElement,
-    Tenant,
     Workspace,
     Item,
     OneLakeItem,
 )
 from fabric_cli.core.fab_types import OneLakeItemType
-from fabric_cli.core.fab_commands import Command
-from fabric_cli.fs import fab_fs as fs
-from fabric_cli.core.fab_context import Context
+from fabric_cli.utils import fab_util as util
 from fabric_cli.utils import fab_ui as ui
 from fabric_cli.utils import fab_mem_store as mem_store
 from fabric_cli.client import fab_api_workspace as workspace_api
@@ -109,7 +104,7 @@ def _rm_onelake(onelake: OneLakeItem, args, force_delete):
         args.ws_id = onelake.get_workspace_id()
         args.id = onelake.get_item_id()
         args.path, name = os.path.split(onelake.get_local_path().rstrip("/"))
-        args.name = fs.remove_dotshortcut_from_path_for_onelake(name)
+        args.name = util.remove_dotshortcut_from_path_for_onelake(name)
 
         shortcut_api.delete_shortcut(args, force_delete)
         return

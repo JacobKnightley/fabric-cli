@@ -2,7 +2,6 @@ from fabric_cli.core import fab_logger
 from fabric_cli.core import fab_constant
 from fabric_cli.core.fab_hiearchy import (
     FabricElement,
-    Tenant,
     Workspace,
     Item,
     OneLakeItem,

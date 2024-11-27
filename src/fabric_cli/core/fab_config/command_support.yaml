@@ -154,6 +154,12 @@ commands:
           - workspace
           - item
           - onelake # TODO only shortcuts
+        unsupported_items:
+          - dashboard
+          - paginated_report
+          - sql_endpoint
+          - mirrored_warehouse
+          - datamart
       set:
         supported_elements:
           - workspace

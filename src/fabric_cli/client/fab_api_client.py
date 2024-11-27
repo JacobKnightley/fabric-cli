@@ -142,18 +142,18 @@ def do_request(
                         FabAuth().refresh_token(scope)
                         continue
                     raise CustomError(
-                        "Unauthorized access - please check your credentials.",
+                        "Unauthorized access - please check your credentials",
                         fab_constant.ERROR_UNAUTHORIZED,
                     )
                 case 403:
                     raise CustomError(
-                        "Forbidden access - you do not have permission to access this resource.",
+                        "Forbidden access - you do not have permission to access this resource",
                         fab_constant.ERROR_FORBIDDEN,
                     )
                 case 429:
                     retry_after = int(response.headers["Retry-After"])
                     ui.print_info(
-                        f"Rate limit exceeded. {attempt}º retrying attemp in {retry_after} seconds."
+                        f"Rate limit exceeded. {attempt}º retrying attemp in {retry_after} seconds"
                     )
                     time.sleep(retry_after)
                     continue

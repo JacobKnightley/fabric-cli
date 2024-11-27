@@ -224,7 +224,7 @@ class ItemType(_BaseItemType):
             if item.value.lower() == item_type_str.lower():
                 return item
         raise CustomError(
-            f"{item_type_str} is not a valid FabricItemType",
+            f"{item_type_str} is not a valid FabricItemType.",
             fab_constant.WARNING_INVALID_ITEM_TYPE,
         )
 

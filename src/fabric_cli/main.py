@@ -7,7 +7,7 @@ from prompt_toolkit.styles import Style
 from prompt_toolkit.formatted_text import HTML
 from prompt_toolkit.cursor_shapes import CursorShape
 
-from fabric_cli.core import fab_constant, fab_state_config
+from fabric_cli.core import fab_constant, fab_state_config, fab_logger
 from fabric_cli.core.fab_commands import Command
 from fabric_cli.jobs import fab_jobs_parser as jobs_parser
 from fabric_cli.tables import fab_tables_parser as tables_parser
@@ -409,16 +409,14 @@ def _print_version():
     ui.print(f"fab version {__version__} (2024)")
     ui.print("https://github.com/microsoft/fabric-cli/releases/tag/v0.1.3")
 
+
 def _print_log_file_path():
-    """Print the log file path if FAB_DEBUG is enabled."""
-
-    if state_config.get_config(constant.FAB_DEBUG) == "1":
-        log_file_path = logger.get_log_file_path()
+    if fab_state_config.get_config(fab_constant.FAB_DEBUG) == "1":
+        log_file_path = fab_logger.get_log_file_path()
         if log_file_path:
-            logger.log_warning(f"FAB_DEBUG is enabled ({log_file_path})\n")
+            fab_logger.log_warning(f"FAB_DEBUG is enabled ({log_file_path})\n")
         else:
-            logger.log_warning("FAB_DEBUG is enabled\n")
-
+            fab_logger.log_warning("FAB_DEBUG is enabled\n")
 
 
 if __name__ == "__main__":

@@ -5,7 +5,6 @@ from fabric_cli.core import fab_state_config
 from fabric_cli.utils import fab_ui as ui
 from fabric_cli.utils import fab_mem_store as mem_store
 from fabric_cli.client import fab_api_capacity as capacity_api
-from fabric_cli.core.fab_commands import Command
 from fabric_cli.utils.fab_custom_exception import CustomError
 from fabric_cli.utils.fab_error_parser import handle_custom_exceptions
 

@@ -121,10 +121,6 @@ def ln_command(args):
 
 
 # Utils
-def remove_dotshortcut_from_path_for_onelake(path):
-    return path.replace(".Shortcut", "")
-
-
 def extract_paths(context: FabricElement):
 
     path_id = context.get_path_id().lstrip("/")

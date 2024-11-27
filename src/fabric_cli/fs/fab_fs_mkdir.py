@@ -12,7 +12,7 @@ from fabric_cli.core.fab_hiearchy import (
 from fabric_cli.core.fab_types import ItemType, format_mapping
 from fabric_cli.core import fab_state_config
 from fabric_cli.core.fab_commands import Command
-from fabric_cli.fs import fab_fs as fs
+from fabric_cli.utils import fab_util as util
 from fabric_cli.utils import fab_ui as ui
 from fabric_cli.utils import fab_mem_store as mem_store
 from fabric_cli.utils.fab_custom_exception import CustomError
@@ -123,7 +123,7 @@ def _mkdir_onelake_directory(onelake: OneLakeItem, args):
             fab_constant.WARNING_MKDIR_INVALID_ONELAKE, fab_constant.ERROR_NOT_SUPPORTED
         )
 
-    local_path = fs.remove_dotshortcut_from_path_for_onelake(onelake.get_local_path())
+    local_path = util.remove_dotshortcut_from_path_for_onelake(onelake.get_local_path())
 
     path_name = onelake.get_path().strip("/")
     path_id = onelake.get_path_id().strip("/")

@@ -5,6 +5,7 @@ from fabric_cli.core.fab_types import format_mapping
 from fabric_cli.client import fab_api_item as item_api
 from fabric_cli.fs import fab_fs_export as fs_export
 from fabric_cli.core.fab_commands import Command
+from fabric_cli.utils.fab_custom_exception import CustomError
 
 
 def get_item_definition(item: Item, args, decode=True):
@@ -13,10 +14,11 @@ def get_item_definition(item: Item, args, decode=True):
     args.ws_id = item.get_workspace_id()
     args.id = item.get_id()
 
-    if item.check_command_support(Command.FS_EXPORT):
+    try:
         # Obtain item + definition
+        item.check_command_support(Command.FS_EXPORT)
         item_def = fs_export._export_item(item, args, do_export=False, decode=decode)
-    else:
+    except CustomError as e:
         # Obtain item
         args.item_uri = format_mapping.get(item.get_item_type(), "items")
 

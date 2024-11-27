@@ -1,8 +1,11 @@
-import json, os
+import json, os, re
+from argparse import Namespace
 
 from fabric_cli.core import fab_logger
 from fabric_cli.core import fab_constant
 from fabric_cli.utils import fab_ui as ui
+from fabric_cli.utils.fab_custom_exception import CustomError
+from fabric_cli.utils import fab_mem_store as mem_store
 from fabric_cli.client import fab_api_onelake as onelake_api
 
 
@@ -19,6 +22,7 @@ def read_from_storage(source_path):
 
 
 def _read_from_local(path):
+
     if path.startswith("{") and path.endswith("}"):
         configuration = json.loads(path.replace("'", '"'))
         return configuration
@@ -52,9 +56,25 @@ def write_to_storage(file_path, data, export=False):
 
 
 def _write_to_local(file_path, data, export):
+
+    if re.match(
+        r"^[a-zA-Z]+://", file_path
+    ):  # This matches valid URL-like paths (http://, https://, etc.)
+        raise CustomError(f"Cannot access '{file_path}'. No such file or directory")
+
+    file_path = os.path.normpath(
+        file_path
+    )  # Convert to a standard path format (Unix/Windows)
+
     file_dir = os.path.dirname(file_path)
+
     if not os.path.exists(file_dir):
-        os.makedirs(file_dir)
+        parent_dir = os.path.dirname(file_dir)
+        if not os.path.exists(parent_dir):
+            raise CustomError(
+                f"Cannot access '{parent_dir}'. No such file or directory"
+            )
+        os.makedirs(file_dir, exist_ok=True)
 
     processed_data, is_json = _validate_json(data)
     try:
@@ -79,6 +99,7 @@ def _write_to_local(file_path, data, export):
 
 
 def _write_to_lakehouse(file_path, data, export):
+
     processed_data, is_json = _validate_json(data)
     if is_json:
         data = json.dumps(processed_data)
@@ -90,15 +111,21 @@ def _write_to_lakehouse(file_path, data, export):
     lakehouse_id = result["item_guid"]
     relative_path = result["path"]
 
+    if not relative_path.startswith("Files"):
+        raise CustomError(f"Write is supported to Lakehouse/Files. Use /Files")
+
     args = Namespace()
     args.to_path = f"{workspace_id}/{lakehouse_id}/{relative_path}"
 
-    response = onelake_api.touch_file(args)
-    if response.status_code == 201:
-        onelake_api.append_file(args, data, 0)
-        onelake_api.flush_file(args, len(data))
-        if not export:
-            ui.print_done("Export completed")
+    try:
+        response = onelake_api.touch_file(args)
+        if response.status_code == 201:
+            onelake_api.append_file(args, data, 0)
+            onelake_api.flush_file(args, len(data))
+            if not export:
+                ui.print_done("Export completed")
+    except Exception as e:
+        raise CustomError(f"Cannot access '{file_path}'. No such file or directory")
 
 
 # Utils

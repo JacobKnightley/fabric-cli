@@ -9,9 +9,7 @@ def exec_command(args, context: FabricElement):
 
 
 def _change_context(context: FabricElement):
-
     Context().set_context(context)
-
     match context.get_type():
         case FabricElementType.TENANT:
             ui.print_done("Switched to root")

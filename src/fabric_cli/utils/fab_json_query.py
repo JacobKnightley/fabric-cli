@@ -2,7 +2,6 @@ import json
 import jmespath
 
 from fabric_cli.core import fab_logger
-from fabric_cli.utils import fab_ui as ui
 
 
 def search(definition, json_path, verbose=False):
