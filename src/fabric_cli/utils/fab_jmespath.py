@@ -10,20 +10,20 @@ from fabric_cli.core import fab_logger
 # Search
 
 
-def search(input, expression, verbose=False):
+def search(data, expression, verbose=False):
     if not expression:
         max_depth = float("inf") if verbose else 4
-        paths = _get_json_paths(input, max_depth=max_depth)
+        paths = _get_json_paths(data, max_depth=max_depth)
         return "\n".join(paths)
     else:
         try:
-            result = jmespath.search(expression, input, options=None)
+            result = jmespath.search(expression, data, options=None)
             if isinstance(result, (dict, list)):
                 return json.dumps(result, indent=2)
             return str(result)
         except Exception as e:
             if "." or "*" == expression:
-                return json.dumps(input, indent=2)
+                return json.dumps(data, indent=2)
             else:
                 fab_logger.log_error(
                     "Not a valid jmespath query (https://jmespath.org)"
@@ -34,7 +34,7 @@ def search(input, expression, verbose=False):
 # Replace
 
 
-def replace(input, expression, new_value):
+def replace(data, expression, new_value):
     """
     Replace the value of a property or subtree in a JSON structure using JMESPath.
 
@@ -43,26 +43,31 @@ def replace(input, expression, new_value):
     :param new_value: The new value to set.
     :return: Updated JSON object.
     """
-    # Split the expression to identify parent and key
-    parts = expression.split(".")
+    if not expression:
+        raise ValueError("The JMESPath expression cannot be empty.")
 
-    # Handle array indices in the path (e.g., "roleAssignments[0].id")
+    # Split the expression to identify parent and key
+    parts = expression.strip(".").split(".")
+
+    # Handle array indices in the path
     for i, part in enumerate(parts):
         if "[" in part and "]" in part:
             key, index = part.split("[")
-            index = int(index.rstrip("]"))  # Extract and convert index
+            index = int(index.rstrip("]"))
             parts[i] = f"{key}[{index}]"
-        else:
-            parts[i] = part
 
-    # Identify the parent container and target key
-    parent_expr = ".".join(parts[:-1])  # Parent container expression
-    key = parts[-1]  # Target key or array index
+    if len(parts) == 1:  # No parent, top-level key
+        key = parts[0]
+        parent = data
+    else:
+        # Identify parent container and target key
+        parent_expr = ".".join(parts[:-1])
+        key = parts[-1]
 
-    # Locate the parent container using JMESPath
-    parent = jmespath.search(parent_expr, input)
-    if parent is None:
-        raise ValueError(f"Cannot locate parent for expression '{expression}'")
+        # Locate parent container
+        parent = jmespath.search(parent_expr, data)
+        if parent is None:
+            raise ValueError(f"Cannot locate parent for expression '{expression}'")
 
     # Update the target key or array index
     if "[" in key and "]" in key:  # Handle array index
@@ -75,7 +80,7 @@ def replace(input, expression, new_value):
             raise ValueError(f"Parent for '{key}' is not a dictionary.")
         parent[key] = new_value
 
-    return input
+    return data
 
 
 def _get_json_paths(json_obj, current_path="", depth=0, max_depth=4):

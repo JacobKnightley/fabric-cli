@@ -1,5 +1,3 @@
-from fabric_cli.client import fab_api_client as fabric_api
-from fabric_cli.client import fab_api_utils as api_utils
 from fabric_cli.client import fab_api_item as item_api
 
 

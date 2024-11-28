@@ -41,7 +41,7 @@ def extract_paths(context: FabricElement):
 # Item utils
 
 
-def get_item_definition(item: Item, args, decode=True):
+def get_item_with_definition(item: Item, args, decode=True):
 
     args.force = True
     args.ws_id = item.get_workspace_id()

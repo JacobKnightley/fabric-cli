@@ -237,7 +237,7 @@ def _handle_path_in_tenant(
             (vws_name, type) = VirtualWorkspace.validate_name(path_part)
             if type != VirtualWorkspaceType.CAPACITY:
                 raise CustomError(
-                    f"Virtual workspace type {type} not supported",
+                    f"type {type} not supported",
                     fab_constant.ERROR_INVALID_OPERATION,
                 )
             vws = VirtualWorkspace(vws_name, None, tenant)
@@ -284,7 +284,7 @@ def _handle_path_in_ws(
             (vic_name, vic_type) = VirtualItemContainer.validate_name(path_part)
             if vic_type != VirtualItemContainerType.SPARK_POOL:
                 raise CustomError(
-                    f"Virtual item type {vic_type} not supported",
+                    f"type {vic_type} not supported",
                     fab_constant.ERROR_INVALID_OPERATION,
                 )
             vic = VirtualItemContainer(vic_name, None, workspace)

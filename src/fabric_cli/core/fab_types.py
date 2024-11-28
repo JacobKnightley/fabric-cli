@@ -190,8 +190,8 @@ class VirtualItemContainerType(Enum):
     SPARK_POOL = ".sparkpools"
     MANAGED_IDENTITY = ".managedidentities"
     MANAGED_PRIVATE_ENDPOINT = ".managedprivateendpoints"
-    VARIABLE = ".variables"
-    FOLDER = ".folders"
+    # VARIABLE = ".variables"
+    # FOLDER = ".folders"
     # Add more virtual workspace item types as needed
 
     def __str__(self):
@@ -218,8 +218,8 @@ class VirtualItemType(_BaseItemType):
     SPARK_POOL = auto()
     MANAGED_IDENTITY = auto()
     MANAGED_PRIVATE_ENDPOINT = auto()
-    VARIABLE = auto()
-    FOLDER = auto()
+    # VARIABLE = auto()
+    # FOLDER = auto()
     # Add more virtual item types as needed
 
     def __str__(self):
@@ -242,8 +242,8 @@ VICMap: dict[VirtualItemContainerType, VirtualItemType] = {
     VirtualItemContainerType.SPARK_POOL: VirtualItemType.SPARK_POOL,
     VirtualItemContainerType.MANAGED_IDENTITY: VirtualItemType.MANAGED_IDENTITY,
     VirtualItemContainerType.MANAGED_PRIVATE_ENDPOINT: VirtualItemType.MANAGED_PRIVATE_ENDPOINT,
-    VirtualItemContainerType.VARIABLE: VirtualItemType.VARIABLE,
-    VirtualItemContainerType.FOLDER: VirtualItemType.FOLDER,
+    # VirtualItemContainerType.VARIABLE: VirtualItemType.VARIABLE,
+    # VirtualItemContainerType.FOLDER: VirtualItemType.FOLDER,
 }
 
 
@@ -253,6 +253,19 @@ VICMap: dict[VirtualItemContainerType, VirtualItemType] = {
 
 
 class ItemType(_BaseItemType):
+    # Portal only
+    AISKILL = "AISkill"
+    APACHE_AIRFLOW_PROJECT = "ApacheAirflowProject"
+    COPYJOB = "CopyJob"
+    EXPLORATION = "Exploration"
+    GRAPHQLAPI = "GraphQLApi"
+    MOUNTED_DATA_FACTORY = "MountedDataFactory"
+    SQL_DATABASE = "SQLDatabase"
+    RETAIL_DATA_MANAGER = "RetailDataManager"
+    HEALTHCARE_DATA_SOLUTION = "Healthcaredatasolution"
+    SUSTAINABILITY_DATA_SOLUTION = "SustainabilityDataSolution"
+
+    # API
     DASHBOARD = "Dashboard"
     DATAMART = "Datamart"
     DATA_PIPELINE = "DataPipeline"
@@ -275,12 +288,8 @@ class ItemType(_BaseItemType):
     REPORT = "Report"
     SEMANTIC_MODEL = "SemanticModel"
     SPARK_JOB_DEFINITION = "SparkJobDefinition"
-    SQL_DATABASE = "SQLDatabase"
     SQL_ENDPOINT = "SQLEndpoint"
     WAREHOUSE = "Warehouse"
-    HEALTHCARE_DATA_SOLUTION = (
-        "Healthcaredatasolution"  # TODO: Check with Aitor for other solutions
-    )
 
     def __str__(self):
         return self.value
@@ -380,6 +389,17 @@ class MirroredDatabaseFolders(Enum):
 # Item URI in the Fabric API
 
 format_mapping = {
+    # Portal only
+    ItemType.AISKILL: "aiskills",
+    ItemType.APACHE_AIRFLOW_PROJECT: "apacheairflowprojects",
+    ItemType.COPYJOB: "copyjobs",
+    ItemType.EXPLORATION: "explorations",
+    ItemType.GRAPHQLAPI: "graphqlapis",
+    ItemType.MOUNTED_DATA_FACTORY: "mounteddatafactory",
+    ItemType.RETAIL_DATA_MANAGER: "retaildatamanagers",
+    ItemType.HEALTHCARE_DATA_SOLUTION: "healthcaredatasolutions",
+    ItemType.SUSTAINABILITY_DATA_SOLUTION: "sustainabilitydatasolutions",
+    # API
     ItemType.DASHBOARD: "dashboards",
     ItemType.DATA_PIPELINE: "dataPipelines",
     ItemType.DATAMART: "datamarts",
@@ -393,7 +413,7 @@ format_mapping = {
     ItemType.ML_EXPERIMENT: "mlExperiments",
     ItemType.ML_MODEL: "mlModels",
     ItemType.MIRRORED_WAREHOUSE: "mirroredWarehouses",
-    ItemType.MIRRORED_DATABASE: "mirroredDatabases",  # TODO: Check with Aitor
+    ItemType.MIRRORED_DATABASE: "mirroredDatabases",
     ItemType.NOTEBOOK: "notebooks",
     ItemType.PAGINATED_REPORT: "paginatedReports",
     ItemType.REFLEX: "reflexes",
@@ -408,6 +428,17 @@ format_mapping = {
 # Item URI in the Fabric Portal
 
 uri_mapping = {
+    # Portal only
+    ItemType.AISKILL: "aiskills",
+    ItemType.APACHE_AIRFLOW_PROJECT: "apacheairflowprojects",
+    ItemType.COPYJOB: "copyjobs",
+    ItemType.EXPLORATION: "explorations",
+    ItemType.GRAPHQLAPI: "graphql",
+    ItemType.MOUNTED_DATA_FACTORY: "mounteddatafactories",
+    ItemType.RETAIL_DATA_MANAGER: "retail-data-manager",
+    ItemType.HEALTHCARE_DATA_SOLUTION: "health-data-manager",
+    ItemType.SUSTAINABILITY_DATA_SOLUTION: "sustainability-data-manager",
+    # API
     ItemType.DASHBOARD: "dashboards",
     ItemType.DATAMART: "datamarts",
     ItemType.DATA_PIPELINE: "pipelines",

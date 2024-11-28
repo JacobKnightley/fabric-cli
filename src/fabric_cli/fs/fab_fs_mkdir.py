@@ -129,6 +129,9 @@ def _mkdir_item(item: Item, args):
         utils_mem_store.upsert_item_to_cache(item)
 
 
+# Virtual Items
+
+
 def _mkdir_virtual_item(virtual_item: VirtualItem, args):
 
     if virtual_item.get_id() is not None:
@@ -143,6 +146,9 @@ def _mkdir_virtual_item(virtual_item: VirtualItem, args):
             raise CustomError(
                 f"{str(x)} not supported", fab_constant.ERROR_NOT_SUPPORTED
             )
+
+
+# Virtual Items - Spark Pool
 
 
 def _mkdir_spark_pool(spark_pool: VirtualItem, args):
@@ -175,6 +181,9 @@ def _mkdir_spark_pool(spark_pool: VirtualItem, args):
         utils_mem_store.upsert_spark_pool_to_cache(spark_pool)
 
 
+# Virtual Workspace Items
+
+
 def _mkdir_virtual_ws_item(virtual_ws_item: VirtualWorkspaceItem, args):
 
     if virtual_ws_item.get_id() is not None:
@@ -191,6 +200,9 @@ def _mkdir_virtual_ws_item(virtual_ws_item: VirtualWorkspaceItem, args):
             )
 
 
+# Virtual Workspace Items - Capacity
+
+
 def _mkdir_capacity(capacity: VirtualWorkspaceItem, args):
     az_subscription_id = fab_state_config.get_config(
         fab_constant.FAB_AZ_SUBSCRIPTION_ID
@@ -202,22 +214,22 @@ def _mkdir_capacity(capacity: VirtualWorkspaceItem, args):
     az_default_admin = fab_state_config.get_config(fab_constant.FAB_AZ_DEFAULT_ADMIN)
     if az_subscription_id is None:
         raise CustomError(
-            "Azure subscription ID is not set. Use 'config set fab_az_subscription_id <subscription_id>' to set it",
+            "Azure subscription ID is not set. Set it with 'config set fab_az_subscription_id <subscription_id>'",
             fab_constant.ERROR_INVALID_INPUT,
         )
     if az_resource_group is None:
         raise CustomError(
-            "Azure resource group is not set. Use 'config set fab_az_resource_group <resource_group>' to set it",
+            "Azure resource group is not set. Set it with 'config set fab_az_resource_group <resource_group>'",
             fab_constant.ERROR_INVALID_INPUT,
         )
     if az_default_location is None:
         raise CustomError(
-            "Azure default location is not set. Use 'config set fab_az_default_location <location>' to set it",
+            "Azure default location is not set. Set it with 'config set fab_az_default_location <location>'",
             fab_constant.ERROR_INVALID_INPUT,
         )
     if az_default_admin is None:
         raise CustomError(
-            "Azure default admin is not set. Use 'config set fab_az_default_admin <admin>' to set it",
+            "Azure default admin is not set. Set it with 'config set fab_az_default_admin <admin>'",
             fab_constant.ERROR_INVALID_INPUT,
         )
     utils_ui.print_grey(f"Creating a new Capacity...")

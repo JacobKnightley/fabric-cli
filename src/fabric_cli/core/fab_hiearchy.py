@@ -174,7 +174,7 @@ class VirtualWorkspace(_BaseWorkspace):
             vws_type = VirtualWorkspaceType.from_string(name)
         except CustomError:
             raise CustomError(
-                f"Invalid virtual workspace type '{name}'",
+                f"Invalid type '{name}'",
                 fab_constant.WARNING_INVALID_WORKSPACE_TYPE,
             )
         return (str(vws_type), vws_type)
@@ -208,7 +208,7 @@ class VirtualItemContainer(FabricElement):
             vic_type = VirtualItemContainerType.from_string(name)
         except CustomError:
             raise CustomError(
-                f"Invalid virtual item container type '{name}'",
+                f"Invalid type '{name}'",
                 fab_constant.WARNING_INVALID_ITEM_TYPE,
             )
         return (str(vic_type), vic_type)

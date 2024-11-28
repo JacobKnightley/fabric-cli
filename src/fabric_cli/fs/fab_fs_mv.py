@@ -1,7 +1,6 @@
 import json, re
 
-from fabric_cli.core import fab_logger
-from fabric_cli.core import fab_constant
+from fabric_cli.core import fab_logger, fab_constant, fab_state_config
 from fabric_cli.core.fab_hiearchy import (
     FabricElement,
     Workspace,
@@ -76,6 +75,16 @@ def _move_workspace(
     ]
 
     supported_items = sorted(supported_items, key=lambda item: item.get_full_name())
+
+    # Only supported in Interactive mode
+    if (
+        fab_state_config.get_config(fab_constant.FAB_MODE)
+        == fab_constant.FAB_MODE_COMMANDLINE
+    ):
+        raise CustomError(
+            f"Not supported in '{fab_constant.FAB_MODE_COMMANDLINE}' mode",
+            fab_constant.ERROR_NOT_SUPPORTED,
+        )
 
     if not supported_items:
         raise CustomError(

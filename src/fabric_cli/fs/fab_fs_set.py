@@ -9,6 +9,7 @@ from fabric_cli.core.fab_hiearchy import (
 )
 from fabric_cli.core.fab_types import OneLakeItemType
 from fabric_cli.core import fab_logger
+from fabric_cli.core.fab_commands import Command
 from fabric_cli.fs import fab_fs_get as fs_get
 from fabric_cli.fs import fab_fs_rm as fs_rm
 from fabric_cli.utils import fab_util as utils
@@ -21,9 +22,17 @@ from fabric_cli.client import fab_api_workspace as workspace_api
 from fabric_cli.client import fab_api_item as item_api
 from fabric_cli.client import fab_api_shortcuts as shortcut_api
 
-JMESPATH_UPDATE_WORKSPACE = ["description", "displayName", "sparkSettings"]
-JMESPATH_UPDATE_ITEM = ["description", "displayName", "sparkSettings"]
-JMESPATH_UPDATE_SHORTCUT = ["displayName"]
+JMESPATH_UPDATE_WORKSPACE = [
+    "description",
+    "displayName",
+    "sparkSettings",
+]  # TODO custom sparkSettings
+JMESPATH_UPDATE_ITEM = [
+    "description",
+    "displayName",
+    "definition",
+]  # TODO Environment itemType custom Properties
+JMESPATH_UPDATE_SHORTCUT = ["name"]
 
 
 def exec_command(args, context: FabricElement):
@@ -97,7 +106,8 @@ def _set_item(item: Item, args):
 
     # Get item
     args.output = None
-    item_def = fs_get._get_item(item, args)
+    args.verbose = True
+    item_def = fs_get._get_item(item, args, debug=False, decode=False)
 
     fab_logger.log_warning(
         "Modifying properties may lead to unintended consequences", args.command_path
@@ -121,14 +131,14 @@ def _set_item(item: Item, args):
         update_item_payload = json.dumps(name_description_properties)
 
         utils_ui.print_grey(
-            f"{args.command_path}: Setting the property for '{item.get_name()}'..."
+            f"{args.command_path}: Setting new property for '{item.get_name()}'..."
         )
         item_api.update_item(args, update_item_payload)
 
-        # Only update definition for those supported TODO with --input check
-        # if fs_export._is_supported_for_import_export(item):
-        #    if json_payload: # check if it's not empty
-        #        item_api.update_item_definition(args, json_payload)
+        if item.check_command_support(Command.FS_EXPORT) and query.startswith(
+            "definition"
+        ):
+            item_api.update_item_definition(args, update_item_definition_payload)
 
         # Update mem_store
         new_item_name = name_description_properties["displayName"]
@@ -170,7 +180,7 @@ def _set_shortcut(onelake: OneLakeItem, args):
         new_name = updated_def.get("name", "")
         if new_name == current_name:
             fab_logger.log_warning(
-                "The new name matches the existing name. No changes will be made.",
+                "The new name matches the existing name. No changes will be made",
                 args.command_path,
             )
             return
@@ -182,7 +192,7 @@ def _set_shortcut(onelake: OneLakeItem, args):
 
         # Create a new shortcut with the updated values
         args.shortcutConflictPolicy = "Abort"
-        create_response = shortcut_api.create_shortcut(args, json_payload)
+        shortcut_api.create_shortcut(args, json_payload)
 
         # Delete the old shortcut
         fs_rm._rm_onelake(onelake, args, force_delete=bool(args.force))
@@ -211,11 +221,11 @@ def _update_fabric_element(resource_def, query, input, decode_encode=False):
     # Decode > replace > encode
     if decode_encode:
         decoded_item_def = _decode_payload(resource_def)
-        updated_item_def = utils_jmespath.replace_value(decoded_item_def, query, input)
+        updated_item_def = utils_jmespath.replace(decoded_item_def, query, input)
         updated_def = _encode_payload(updated_item_def)
         json_payload = json.dumps(updated_def)
     else:
-        updated_def = utils_jmespath.replace_value(resource_def, query, input)
+        updated_def = utils_jmespath.replace(resource_def, query, input)
         json_payload = json.dumps(updated_def)
 
     return json_payload, updated_def

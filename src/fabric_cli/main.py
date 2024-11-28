@@ -22,7 +22,6 @@ from fabric_cli.labels import fab_labels_parser as labels_parser
 from fabric_cli.api import fab_api_parser as api_parser
 from fabric_cli.auth import fab_auth_parser as auth_parser
 from fabric_cli.config import fab_config_parser as config_parser
-from fabric_cli.capacities import fab_capacities_parser as capacities_parser
 from fabric_cli.describe import fab_describe_parser as describe_parser
 from fabric_cli.extension import fab_extension_parser as extension_parser
 from fabric_cli.auth import fab_auth as login

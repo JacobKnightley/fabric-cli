@@ -285,7 +285,7 @@ def fetch_operation_result(args, uri, original_response):
     except FabricAPIError as e:
         if e.status_code != "OperationHasNoResult":
             raise e
-        fab_logger.log_warning("Long Running Operation has no result")
+        # fab_logger.log_warning("Long Running Operation has no result")
         return original_response
 
 

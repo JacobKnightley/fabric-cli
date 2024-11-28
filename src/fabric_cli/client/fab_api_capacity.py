@@ -20,7 +20,7 @@ def list_capacities_azure(args):
     if not az_subscription_id:
         raise Exception(
             "Azure subscription ID is not set."
-            + " Please set it with 'config set fab_az_subscription_id <subscription_id>'"
+            + "Set it with 'config set fab_az_subscription_id <subscription_id>'"
         )
     args.audience = "azure"
     args.uri = f"subscriptions/{az_subscription_id}/providers/Microsoft.Fabric/capacities?api-version=2023-11-01"

@@ -110,9 +110,9 @@ def _get_workspace(workspace: Workspace, args, debug=True):
 # Items
 
 
-def _get_item(item: Item, args):
+def _get_item(item: Item, args, debug=True, decode=True):
 
-    item_def = utils.get_item_definition(item, args)
+    item_def = utils.get_item_with_definition(item, args, decode)
 
     # Add connections
     try:
@@ -152,7 +152,7 @@ def _get_item(item: Item, args):
         except Exception as e:
             pass
 
-    _query_and_export(item_def, args, item.get_full_name())
+    _query_and_export(item_def, args, item.get_full_name(), debug)
 
     return item_def
 
@@ -203,7 +203,7 @@ def _get_onelake_resource(context: OneLakeItem, args, debug=True):
     response = onelake_api.list_tables_files_recursive(args)
 
     onelake_def = json.loads(response.text)
-    _query_and_export(onelake_def, args, third_part)
+    _query_and_export(onelake_def, args, third_part, debug)
 
     return onelake_def
 
@@ -221,7 +221,7 @@ def _get_shortcut(shortcut: OneLakeItem, args, debug=True):
     response = shortcut_api.get_shortcut(args)
 
     shortcut_def = json.loads(response.text)
-    _query_and_export(shortcut_def, args, shortcut.get_full_name())
+    _query_and_export(shortcut_def, args, shortcut.get_full_name(), debug)
 
     return shortcut_def
 

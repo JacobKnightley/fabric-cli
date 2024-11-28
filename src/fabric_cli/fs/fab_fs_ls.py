@@ -6,10 +6,8 @@ from fabric_cli.core.fab_hiearchy import (
     Workspace,
     VirtualWorkspace,
     Item,
-    VirtualWorkspaceItem,
     OneLakeItem,
     VirtualItemContainer,
-    _BaseItem,
 )
 from fabric_cli.core import fab_constant, fab_state_config
 from fabric_cli.core.fab_types import VirtualWorkspaceType, VirtualItemContainerType
@@ -83,7 +81,7 @@ def _ls_virtual_workspace(virtual_workspace: VirtualWorkspace, args):
             utils_ui.print_grey("Not Supported")
 
 
-# Virtual - Capacities
+# Virtual Workspace Item - Capacities
 
 
 def _ls_capacities(vws: VirtualWorkspace, args, show_details):
@@ -105,7 +103,7 @@ def _ls_capacities(vws: VirtualWorkspace, args, show_details):
                 capacity["region"] = capacity_details.get("region", "Unknown")
                 capacity["state"] = capacity_details.get("state", "Unknown")
 
-    columns = ["id", "name", "sku", "region", "state"] if show_details else ["name"]
+    columns = ["name", "id", "sku", "region", "state"] if show_details else ["name"]
     utils_ui.print_entries_unix_style(sorted_capacities, columns, header=show_details)
 
 
@@ -126,7 +124,63 @@ def _ls_workspace_items(workspace: Workspace, args):
         columns = ["name", "id"] if show_details else ["name"]
         utils_ui.print_entries_unix_style(sorted_items, columns, header=show_details)
 
-    # TODO show Virtual Workspace Items
+    if show_all or fab_state_config.get_config(fab_constant.FAB_SHOW_ALL) == "1":
+        utils_ui.print_grey("------------------------------")
+        sorted_vic = sorted(VirtualItemContainerType, key=lambda vic: vic.value)
+        for vic in sorted_vic:
+            utils_ui.print_grey(vic.value)
+
+
+# Virtual Items
+
+
+def _ls_virtual_item_container(virtual_item_container: VirtualItemContainer, args):
+    show_details = bool(args.long)
+    match virtual_item_container.get_vic_type():
+        case VirtualItemContainerType.SPARK_POOL:
+            _ls_spark_pools(virtual_item_container, args, show_details)
+        case _:
+            utils_ui.print_grey("Not Supported")
+
+
+# Virtual Item - Spark Pools
+
+
+def _ls_spark_pools(vic: VirtualItemContainer, args, show_details):
+    spark_pools = utils_mem_store.get_spark_pools(vic.get_parent())
+
+    if spark_pools:
+        sorted_spark_pools = sorted(
+            [{"name": sp.get_name(), "id": sp.get_id()} for sp in spark_pools],
+            key=lambda item: item["name"],
+        )
+        base_cols = ["name"]
+
+        if show_details:
+            sp_detail_cols = [
+                "id",
+                "nodeFamily",
+                "nodeSize",
+                "type",
+                "autoScale",
+                "dynamicExecutorAllocation",
+            ]
+            response = workspace_api.ls_workspace_spark_pools(
+                args, vic.get_workspace_id()
+            )
+            if response.status_code in {200, 201}:
+                _spark_pools: list = json.loads(response.text)["value"]
+                for spark_pool in sorted_spark_pools:
+                    sp_details: dict[str, str] = next(
+                        (c for c in _spark_pools if c["id"] == spark_pool["id"]), {}
+                    )
+                    for col in sp_detail_cols:
+                        spark_pool[col] = sp_details.get(col, "Unknown")
+
+        columns = base_cols + sp_detail_cols if show_details else base_cols
+        utils_ui.print_entries_unix_style(
+            sorted_spark_pools, columns, header=show_details
+        )
 
 
 # Onelake - Folders
@@ -234,42 +288,3 @@ def _update_entry_name_and_type(entry, local_path):
     else:
         entry["name"] = original_name
         entry["type"] = "File"
-
-
-def _ls_virtual_item_container(virtual_item_container: VirtualItemContainer, args):
-    show_details = bool(args.long)
-    match virtual_item_container.get_vic_type():
-        case VirtualItemContainerType.SPARK_POOL:
-            _ls_spark_pools(virtual_item_container, args, show_details)
-        case _:
-            utils_ui.print_grey("Not Supported")
-
-
-def _ls_spark_pools(vic: VirtualItemContainer, args, show_details):
-    spark_pools = utils_mem_store.get_spark_pools(vic.get_parent())
-    sorted_spark_pools = sorted(
-        [{"name": sp.get_name(), "id": sp.get_id()} for sp in spark_pools],
-        key=lambda item: item["name"],
-    )
-    base_cols = ["name", "id"]
-
-    if show_details:
-        sp_detail_cols = [
-            "nodeFamily",
-            "nodeSize",
-            "type",
-            "autoScale",
-            "dynamicExecutorAllocation",
-        ]
-        response = workspace_api.ls_workspace_spark_pools(args, vic.get_workspace_id())
-        if response.status_code in {200, 201}:
-            _spark_pools: list = json.loads(response.text)["value"]
-            for spark_pool in sorted_spark_pools:
-                sp_details: dict[str, str] = next(
-                    (c for c in _spark_pools if c["id"] == spark_pool["id"]), {}
-                )
-                for col in sp_detail_cols:
-                    spark_pool[col] = sp_details.get(col, "Unknown")
-
-    columns = base_cols + sp_detail_cols if show_details else base_cols
-    utils_ui.print_entries_unix_style(sorted_spark_pools, columns, header=show_details)

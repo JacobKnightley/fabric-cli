@@ -14,8 +14,9 @@ from fabric_cli.core.fab_types import (
     VirtualItemType,
     VirtualWorkspaceItemType,
 )
-from fabric_cli.core import fab_state_config as state_config
+from fabric_cli.core import fab_state_config as fab_state_config
 from fabric_cli.core import fab_constant
+from fabric_cli.utils.fab_custom_exception import CustomError
 
 from fabric_cli.utils import fab_util as utils
 from fabric_cli.utils import fab_ui as utils_ui
@@ -60,6 +61,17 @@ def _rm_workspace(workspace: Workspace, args, force_delete):
             # Remove from mem_store
             utils_mem_store.delete_workspace_from_cache(workspace)
     else:
+
+        # Only supported in Interactive mode
+        if (
+            fab_state_config.get_config(fab_constant.FAB_MODE)
+            == fab_constant.FAB_MODE_COMMANDLINE
+        ):
+            raise CustomError(
+                f"Not supported in '{fab_constant.FAB_MODE_COMMANDLINE}' mode",
+                fab_constant.ERROR_NOT_SUPPORTED,
+            )
+
         if ws_items:
             sorted_items = [item for item in ws_items]
             sorted_items = sorted(sorted_items, key=lambda item: item.get_name())
@@ -105,7 +117,6 @@ def _rm_workspace(workspace: Workspace, args, force_delete):
 
 
 def _rm_item(item: Item, args, force_delete):
-    """Remove the specified item from the workspace, optionally deleting forcefully."""
 
     args.ws_id = item.get_workspace_id()
     args.id = item.get_id()
@@ -117,8 +128,10 @@ def _rm_item(item: Item, args, force_delete):
         utils_mem_store.delete_item_from_cache(item)
 
 
+# Virtual Item
+
+
 def _rm_virtual_item(virtual_item: VirtualItem, args, force_delete):
-    """Remove the specified virtual item from the workspace, optionally deleting forcefully."""
 
     if virtual_item.get_item_type() == VirtualItemType.SPARK_POOL:
         args.ws_id = virtual_item.get_workspace_id()
@@ -130,18 +143,20 @@ def _rm_virtual_item(virtual_item: VirtualItem, args, force_delete):
             utils_mem_store.delete_spark_pool_from_cache(virtual_item)
         return
 
-    fab_logger.log_warning("Virtual item deletion is not supported", args.command_path)
+    fab_logger.log_warning("Deletion is not supported", args.command_path)
+
+
+# Virtual Workspace Item
 
 
 def _rm_virtual_ws_item(virtual_ws_item: VirtualWorkspaceItem, args, force_delete):
-    """Remove the specified virtual workspace item from the workspace, optionally deleting forcefully."""
 
     if virtual_ws_item.get_item_type() == VirtualWorkspaceItemType.CAPACITY:
         # TODO: Obtain the subscription_id and resource_group from the item
-        args.subscription_id = state_config.get_config(
+        args.subscription_id = fab_state_config.get_config(
             fab_constant.FAB_AZ_SUBSCRIPTION_ID
         )
-        args.resource_group_name = state_config.get_config(
+        args.resource_group_name = fab_state_config.get_config(
             fab_constant.FAB_AZ_RESOURCE_GROUP
         )
         args.name = virtual_ws_item.get_short_name()
@@ -151,7 +166,7 @@ def _rm_virtual_ws_item(virtual_ws_item: VirtualWorkspaceItem, args, force_delet
             utils_mem_store.delete_capacity_from_cache(virtual_ws_item)
         return
 
-    fab_logger.log_warning("Virtual item deletion is not supported", args.command_path)
+    fab_logger.log_warning("Deletion is not supported", args.command_path)
 
 
 # OneLake - Shortcut, File and Folder
