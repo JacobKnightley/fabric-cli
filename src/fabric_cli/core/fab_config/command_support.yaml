@@ -65,6 +65,7 @@ commands:
           - tenant
           - workspace
           - virtual_workspace
+          - virtual_item_container
           - onelake
         supported_items:
           - lakehouse
@@ -74,12 +75,15 @@ commands:
           - mirrored_database
           - semantic_model
           - sql_database
+          - spark_pool
       rm:
         supported_elements: 
           - workspace
-          - virtual_item
           - item
           - onelake
+        supported_items:
+          - spark_pool
+          - capacity
       mv:
         supported_elements:
           - workspace
@@ -112,6 +116,7 @@ commands:
           - tenant
           - workspace
           - virtual_workspace
+          - virtual_item_container
           - item
           - virtual_item
           - virtual_workspace_item
@@ -124,6 +129,7 @@ commands:
           - onelake
         supported_items:
           - capacity
+          - spark_pools
       export:
         supported_elements:
           - workspace
@@ -156,6 +162,9 @@ commands:
           - workspace
           - item
           - onelake # TODO only shortcuts
+        supported_items:
+          - sparkpool
+          - capacity
         unsupported_items:
           - dashboard
           - paginated_report
@@ -176,6 +185,9 @@ commands:
           - workspace
           - item
           - onelake
+        supported_items:
+          - spark_pool
+          - capacity
         unsupported_items:
           - dashboard
           - paginated_report
@@ -185,3 +197,17 @@ commands:
           - semantic_model
           - report
           - kql_database
+      start:
+        supported_items:
+          - capacity
+          - mirrored_database
+      stop:
+        supported_items:
+          - capacity
+          - mirrored_database
+      assign:
+        supported_items:
+          - capacity
+      unassign:
+        supported_items:
+          - capacity

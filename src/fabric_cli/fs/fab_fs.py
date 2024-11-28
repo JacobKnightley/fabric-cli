@@ -18,6 +18,10 @@ from fabric_cli.fs import fab_fs_set as fs_set
 from fabric_cli.fs import fab_fs_get as fs_get
 from fabric_cli.fs import fab_fs_ln as fs_ln
 from fabric_cli.fs import fab_fs_cd as fs_cd
+from fabric_cli.fs import fab_fs_start as fs_start
+from fabric_cli.fs import fab_fs_stop as fs_stop
+from fabric_cli.fs import fab_fs_assign as fs_assign
+from fabric_cli.fs import fab_fs_unassign as fs_unassign
 
 
 COMMAND_GROUP = "fs"
@@ -116,6 +120,36 @@ def ln_command(args):
     context = handle_context.get_command_context(args.path, False)
     context.check_command_support(Command.FS_LN)
     fs_ln.exec_command(args, context)
+
+
+@handle_custom_exceptions()
+def start_command(args):
+    context = handle_context.get_command_context(args.path)
+    context.check_command_support(Command.FS_START)
+    fs_start.exec_command(args, context)
+
+
+@handle_custom_exceptions()
+def stop_command(args):
+    context = handle_context.get_command_context(args.path)
+    context.check_command_support(Command.FS_STOP)
+    fs_stop.exec_command(args, context)
+
+
+@handle_custom_exceptions()
+def assign_command(args):
+    from_context = handle_context.get_command_context(args.path)
+    from_context.check_command_support(Command.FS_ASSIGN)
+    to_context = handle_context.get_command_context(args.workspace)
+    fs_assign.exec_command(args, from_context, to_context)
+
+
+@handle_custom_exceptions()
+def unassign_command(args):
+    from_context = handle_context.get_command_context(args.path)
+    from_context.check_command_support(Command.FS_UNASSIGN)
+    to_context = handle_context.get_command_context(args.workspace)
+    fs_unassign.exec_command(args, from_context, to_context)
 
 
 # Utils

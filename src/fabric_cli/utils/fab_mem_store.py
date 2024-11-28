@@ -7,8 +7,14 @@ from fabric_cli.core.fab_hiearchy import (
     Workspace,
     Item,
     VirtualWorkspaceItem,
+    VirtualItem,
+    VirtualItemContainer,
 )
-from fabric_cli.core.fab_types import VirtualWorkspaceItemType
+from fabric_cli.core.fab_types import (
+    VirtualWorkspaceItemType,
+    VirtualItemType,
+    VirtualItemContainerType,
+)
 import fabric_cli.core.fab_commands as fab_commands
 from fabric_cli.client import fab_api_workspace as workspace_api
 from fabric_cli.client import fab_api_capacity as capacity_api
@@ -17,7 +23,7 @@ from cachetools import cached, TTLCache, keys
 from fabric_cli.utils.fab_custom_exception import CustomError
 
 
-## Workspaces
+# Workspaces
 
 
 # We add the explicit function to build the cache key for the item id
@@ -105,24 +111,24 @@ def upsert_workspace_to_cache(workspace: Workspace):
     get_workspaces.cache.__setitem__(cache_key, workspaces)
 
 
-def delete_workspace_from_cache(tenant: Tenant, workspace_id: str):
+def delete_workspace_from_cache(workspace: Workspace):
     # TODO: Improve logic to invalidate single workspace cache
     get_workspace_id.cache.clear()
-    worspaces = get_workspaces(tenant)
+    worspaces = get_workspaces(workspace.get_tenant())
     # Look for the workspace in the cache and delete it
     for i, ws in enumerate(worspaces):
-        if workspace_id == ws.get_id():
+        if workspace.get_id() == ws.get_id():
             worspaces.pop(i)
             break
-    cache_key = build_ws_cache_key(tenant)
+    cache_key = build_ws_cache_key(workspace.get_tenant())
     get_workspaces.cache.__setitem__(cache_key, worspaces)
 
 
-## Capacities
+# Capacities
 
 
 @cached(TTLCache(maxsize=1024, ttl=600), key=build_ws_cache_key)
-def get_capacities(tenant: Tenant):
+def get_capacities(tenant: Tenant) -> list[VirtualWorkspaceItem]:
     capacities = []
     args = type("", (), {})()
     response = capacity_api.list_capacities(args)
@@ -141,7 +147,7 @@ def get_capacities(tenant: Tenant):
     return capacities
 
 
-def _get_capacity_id(tenant: Tenant, capacity_name: str):
+def _get_capacity_id(tenant: Tenant, capacity_name: str) -> str:
 
     capacities = get_capacities(tenant)
 
@@ -153,7 +159,7 @@ def _get_capacity_id(tenant: Tenant, capacity_name: str):
 
 
 @cached(TTLCache(maxsize=1024, ttl=600), key=build_ws_id_cache_key)
-def get_capacity_id(tenant: Tenant, name):
+def get_capacity_id(tenant: Tenant, name) -> str:
     """
     Get capacity from name
 
@@ -174,7 +180,7 @@ def get_capacity_id(tenant: Tenant, name):
     raise CustomError(f"Capacity not found '{name}'", fab_constant.ERROR_NOT_FOUND)
 
 
-def upsert_capacity_to_cache(capacity: VirtualWorkspaceItem):
+def upsert_capacity_to_cache(capacity: VirtualWorkspaceItem) -> None:
     # TODO: Improve logic to invalidate single capacity cache
     get_capacity_id.cache.clear()
     tenant = capacity.get_tenant()
@@ -198,20 +204,20 @@ def upsert_capacity_to_cache(capacity: VirtualWorkspaceItem):
     get_capacities.cache.__setitem__(cache_key, capacities)
 
 
-def delete_capacity_from_cache(tenant: Tenant, capacity_id: str):
+def delete_capacity_from_cache(capacity: VirtualWorkspaceItem) -> None:
     # TODO: Improve logic to invalidate single capacity cache
     get_capacity_id.cache.clear()
-    capacities = get_capacities(tenant)
+    capacities = get_capacities(capacity.get_tenant())
     # Look for the capacity in the cache and delete it
     for i, cp in enumerate(capacities):
-        if capacity_id == cp.get_id():
+        if capacity.get_id() == cp.get_id():
             capacities.pop(i)
             break
-    cache_key = build_ws_cache_key(tenant)
+    cache_key = build_ws_cache_key(capacity.get_tenant())
     get_capacities.cache.__setitem__(cache_key, capacities)
 
 
-## Items
+# Items
 
 
 # We add the explicit function to build the cache key for the item id
@@ -232,7 +238,7 @@ def get_workspace_items(workspace: Workspace) -> list[Item]:
     """
     items = []
     args = type("", (), {})()
-    response = workspace_api.ls_workspace(args, workspace.get_id())
+    response = workspace_api.ls_workspace_items(args, workspace.get_id())
     # Seems to be a bug in the API, for which Mirrored Databases are duplicated, one as a MirroredDatabase and other as MirroredWarehouse
     if response.status_code in (200, 201):
         data = json.loads(response.text)
@@ -249,7 +255,7 @@ def get_workspace_items(workspace: Workspace) -> list[Item]:
     return items
 
 
-def _get_item_id(workspace: Workspace, item_name: str):
+def _get_item_id(workspace: Workspace, item_name: str) -> str:
     ws_items = get_workspace_items(workspace)
     for item in ws_items:
         if item.get_name() == item_name:
@@ -265,7 +271,7 @@ def build_item_id_cache_key(workspace: Workspace, name: str):
 
 
 @cached(TTLCache(maxsize=1024, ttl=600), key=build_item_id_cache_key)
-def get_item_id(workspace: Workspace, name):
+def get_item_id(workspace: Workspace, name) -> str:
     """
     Get item id from name
 
@@ -287,12 +293,12 @@ def get_item_id(workspace: Workspace, name):
     raise CustomError(f"Item not found '{name}'", fab_constant.ERROR_NOT_FOUND)
 
 
-def upsert_item_to_cache(item: Item):
+def upsert_item_to_cache(item: Item) -> None:
     # TODO: Improve logic to invalidate single workspace cache
     invalidate_item_cache(item.get_parent())
 
 
-def invalidate_item_cache(workspace: Workspace):
+def invalidate_item_cache(workspace: Workspace) -> None:
     # Due to dependent elements (e.g. SQLEndpoint for Lakehouse), we need to invalidate the cache
     get_item_id.cache.clear()
     # Invalidation of the cache for the workspace
@@ -301,14 +307,117 @@ def invalidate_item_cache(workspace: Workspace):
         del get_workspace_items.cache[cache_key]
 
 
-def delete_item_from_cache(item: Item):
+def delete_item_from_cache(item: Item) -> None:
     # TODO: Improve logic to invalidate single workspace cache
     invalidate_item_cache(item.get_parent())
 
 
-def clear_caches():
+# Virtual Items
+
+
+# We add the explicit function to build the cache key for the item id
+# This is necessary because unnamed and named arguments generate different cache keys
+# by default, and we need to be able to generate the same cache key for the same arguments
+def build_virtual_item_cache_key(container: VirtualItemContainer):
+    # Combine args and kwargs into a single key
+    return keys.hashkey((container.get_tenant_id(), container.get_workspace_id()))
+
+
+@cached(TTLCache(maxsize=1024, ttl=600), key=build_virtual_item_cache_key)
+def get_spark_pools(container: VirtualItemContainer) -> list[VirtualItem]:
+    """
+    Get workspace spark pools
+
+    Returns:
+        list: List of workspace spark pools
+    """
+    spark_pools = []
+    args = type("", (), {})()
+    response = workspace_api.ls_workspace_spark_pools(
+        args, container.get_workspace_id()
+    )
+    if response.status_code in (200, 201):
+        data = json.loads(response.text)
+        spark_pools = [
+            VirtualItem(
+                sp["name"],
+                sp["id"],
+                container,
+                str(VirtualItemType.SPARK_POOL),
+            )
+            for sp in data["value"]
+        ]
+
+    return spark_pools
+
+
+def _get_spark_pool_id(container: VirtualItemContainer, spark_pool_name: str) -> str:
+    ws_spark_pools = get_spark_pools(container)
+    for sp in ws_spark_pools:
+        if sp.get_name() == spark_pool_name:
+            return sp.get_id()
+    return None
+
+
+# We add the explicit function to build the cache key for the item id
+# This is necessary because unnamed and named arguments generate different cache keys
+# by default, and we need to be able to generate the same cache key for the same arguments
+def build_virtual_item_id_cache_key(container: VirtualItemContainer, name: str):
+    return keys.hashkey(container.get_tenant_id(), container.get_workspace_id(), name)
+
+
+@cached(TTLCache(maxsize=1024, ttl=600), key=build_virtual_item_id_cache_key)
+def get_spark_pool_id(container: VirtualItemContainer, name) -> str:
+    """
+    Get spark_pool id from name
+
+    Returns:
+        str: Spark Pool id
+    """
+
+    spark_pool_name = name.strip("/")
+    spark_pool_id = _get_spark_pool_id(container, spark_pool_name)
+
+    # if not found, invalidate the cache and try again
+    if spark_pool_id is None:
+        get_spark_pools.cache.clear()
+        spark_pool_id = _get_spark_pool_id(container, spark_pool_name)
+
+    if spark_pool_id:
+        return spark_pool_id
+
+    raise CustomError("Spark Pool not found: %s" % name, fab_constant.ERROR_NOT_FOUND)
+
+
+def upsert_spark_pool_to_cache(spark_pool: VirtualItem) -> None:
+    # TODO: Improve logic
+    invalidate_spark_pool_cache(spark_pool.get_parent())
+
+
+def invalidate_spark_pool_cache(container: VirtualItemContainer) -> None:
+    # TODO: Improve logic
+    get_spark_pool_id.cache.clear()
+    # Invalidation of the cache for the workspace
+    cache_key = build_virtual_item_cache_key(container)
+    if get_spark_pools.cache.get(cache_key, None) is not None:
+        del get_spark_pools.cache[cache_key]
+
+
+def delete_spark_pool_from_cache(spark_pool: VirtualItem) -> None:
+    # TODO: Improve logic
+    invalidate_spark_pool_cache(spark_pool.get_parent())
+
+
+# Clear caches
+
+
+def clear_caches() -> None:
     get_workspaces.cache.clear()
     get_workspace_id.cache.clear()
     get_workspace_items.cache.clear()
     get_item_id.cache.clear()
+    get_capacities.cache.clear()
+    get_capacity_id.cache.clear()
+    get_spark_pools.cache.clear()
+    get_spark_pool_id.cache.clear()
     fab_logger.log_debug("Caches cleared")

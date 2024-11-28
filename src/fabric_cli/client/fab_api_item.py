@@ -23,10 +23,13 @@ def create_item(args, payload=None, item_uri=False):
     return response
 
 
-def delete_item(args, bypass_confirmation=False, debug=True):
+def delete_item(args, bypass_confirmation=False, item_uri=False, debug=True):
     """https://learn.microsoft.com/en-us/rest/api/fabric/core/items/delete-item?tabs=HTTP"""
 
-    args.uri = f"workspaces/{args.ws_id}/items/{args.id}"
+    if item_uri:
+        args.uri = f"workspaces/{args.ws_id}/{args.item_uri}/{args.id}"
+    else:
+        args.uri = f"workspaces/{args.ws_id}/items/{args.id}"
     args.method = "delete"
 
     return api_utils.delete_resource(args, bypass_confirmation, debug)
@@ -86,10 +89,14 @@ def update_item_definition(args, payload):
         return response
 
 
-def update_item(args, payload):
+def update_item(args, payload, item_uri=False):
     """https://learn.microsoft.com/en-us/rest/api/fabric/core/items/update-item"""
 
-    args.uri = f"workspaces/{args.ws_id}/items/{args.id}"
+    if item_uri:
+        args.uri = f"workspaces/{args.ws_id}/{args.item_uri}/{args.id}"
+    else:
+        args.uri = f"workspaces/{args.ws_id}/items/{args.id}"
+
     args.method = "patch"
 
     response = fabric_api.do_request(args, data=payload)

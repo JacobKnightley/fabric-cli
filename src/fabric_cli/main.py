@@ -48,6 +48,10 @@ commands = {
             "rm"
         ): "Delete a workspace, item, or file. Use with caution.",
         "set": "Set a workspace or item property.",
+        "start": "Start an item.",
+        "stop": "Stop an item.",
+        "assign": "Assign an item to a workspace.",
+        "unassign": "Unassign an item from a workspace.",
     },
     "Resource Commands": {
         "acl": fab_constant.COMMAND_ACLS_DESCRIPTION,
@@ -310,6 +314,10 @@ def main():
     fs_parser.register_get_parser(subparsers)  # get
     fs_parser.register_clear_parser(subparsers)  # clear
     fs_parser.register_ln_parser(subparsers)  # ln
+    fs_parser.register_start_parser(subparsers)  # start
+    fs_parser.register_stop_parser(subparsers)  # stop
+    fs_parser.register_assign_parser(subparsers)  # assign
+    fs_parser.register_unassign_parser(subparsers)  # unassign
 
     jobs_parser.register_parser(subparsers)  # jobs
     tables_parser.register_parser(subparsers)  # tables

@@ -29,7 +29,7 @@ def list_workspaces(args):
     return response
 
 
-def ls_workspace(args, workspace_id):
+def ls_workspace_items(args, workspace_id):
     """https://learn.microsoft.com/en-us/rest/api/fabric/core/items/list-items?tabs=HTTP"""
 
     args.uri = f"workspaces/{workspace_id}/items"
@@ -156,3 +156,38 @@ def get_managed_private_endpoints(args):
     response = fabric_api.do_request(args)
 
     return response
+
+
+# Spark Pools
+
+
+def ls_workspace_spark_pools(args, workspace_id):
+    """https://learn.microsoft.com/en-us/rest/api/fabric/spark/custom-pools/list-workspace-custom-pools?tabs=HTTP"""
+
+    args.uri = f"workspaces/{workspace_id}/spark/pools"
+    args.method = "get"
+
+    response = fabric_api.do_request(args)
+
+    return response
+
+
+# Capacities
+
+
+def assign_to_capacity(args, payload, bypass_confirmation=False, debug=True):
+    """https://learn.microsoft.com/en-us/rest/api/fabric/core/workspaces/assign-to-capacity?tabs=HTTP"""
+
+    args.uri = f"workspaces/{args.ws_id}/assignToCapacity"
+    args.method = "post"
+
+    return api_utils.assign_resource(args, payload, bypass_confirmation, debug)
+
+
+def unassign_from_capacity(args, bypass_confirmation=False, debug=True):
+    """https://learn.microsoft.com/en-us/rest/api/fabric/core/workspaces/unassign-from-capacity?tabs=HTTP"""
+
+    args.uri = f"workspaces/{args.ws_id}/unassignFromCapacity"
+    args.method = "post"
+
+    return api_utils.unassign_resource(args, bypass_confirmation, debug)

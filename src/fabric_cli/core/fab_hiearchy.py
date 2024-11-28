@@ -9,29 +9,32 @@ from fabric_cli.core.fab_types import (
     WorkspaceType,
     ItemType,
     VirtualWorkspaceType,
+    VirtualItemContainerType,
     VirtualWorkspaceItemType,
     VirtualItemType,
     OneLakeItemType,
     FabricJobType,
     ITJobMap,
     VWIMap,
+    VICMap,
 )
 
-####################################################################
-# Fabric Element Hiearchy Classes                                  #
-####################################################################
-#                                                 (FabricElement)  #
-####################################################################
-#                   Tenant                      |                  #
-#           __________|___________              |                  #
-#          |                      |             |                  #
-#  Virtual Workspace          Workspace         | (_BaseWorkspace) #
-#          |                ______|______       |                  #
-#          |               |             |      |                  #
-#  Virtual Ws Item     Virtual Item     Item    | (_BaseItem)      #
-#                                        |      |                  #
-#                                      OneLake  | (_BaseSubItem)   #
-####################################################################
+###########################################################################################
+# Fabric Element Hiearchy Classes                                                         #
+###########################################################################################
+#                                                                        (FabricElement)  #
+###########################################################################################
+#                   Tenant                                             |                  #
+#           __________|__________ _ _ _ _ _ _ _ _ _ _ _                |                  #
+#          |                    |                      |               |                  #
+#  Virtual Workspace        Workspace ----->  Virtual Item Container   | (_BaseWorkspace) #
+#          |                    | _ _ _ _ _ _ _ _ _ _ _|               |                  #
+#          |                    |                      |               |                  #
+#  Virtual Ws Item            Item               Virtual Item          | (_BaseItem)      #
+#                               |                                      |                  #
+#                            OneLake                                   | (_BaseSubItem)   #
+#                                                                      |                  #
+###########################################################################################
 
 
 ####################################################################################################
@@ -197,6 +200,55 @@ class VirtualWorkspace(_BaseWorkspace):
         return self.item_type
 
 
+class VirtualItemContainer(FabricElement):
+    @staticmethod
+    def validate_name(name) -> tuple[str, VirtualItemContainerType]:
+        """Normalize the virtual item container name."""
+        try:
+            vic_type = VirtualItemContainerType.from_string(name)
+        except CustomError:
+            raise CustomError(
+                f"Invalid virtual item container type '{name}'",
+                fab_constant.WARNING_INVALID_ITEM_TYPE,
+            )
+        return (str(vic_type), vic_type)
+
+    def __init__(self, name, id, parent: Workspace):
+        super().__init__(name, id, FabricElementType.VIRTUAL_ITEM_CONTAINER, parent)
+        (_, _type) = VirtualItemContainer.validate_name(f"{name}")
+        self.vic_type = _type
+        self.item_type = VICMap[_type]
+
+    def __eq__(self, value) -> bool:
+        _eq_vit_type = self.get_vic_type() == value.get_vic_type()
+        _eq_item_type = self.get_item_type() == value.get_item_type()
+        return super().__eq__(value) and _eq_vit_type and _eq_item_type
+
+    def get_tenant_id(self) -> str:
+        return self.get_parent().get_tenant_id()
+
+    def get_tenant_name(self) -> str:
+        return self.get_parent().get_tenant_name()
+
+    def get_workspace_id(self) -> str:
+        return self.get_parent().get_id()
+
+    def get_workspace_name(self) -> str:
+        return self.get_parent().get_name()
+
+    def get_full_name(self) -> str:
+        return super().get_short_name()
+
+    def get_vic_type(self) -> VirtualItemContainerType:
+        return self.vic_type
+
+    def get_item_type(self) -> VirtualItemType:
+        return self.item_type
+
+    def get_path_id(self) -> str:
+        return self.get_parent().get_path_id()
+
+
 class _BaseItem(FabricElement):
     @staticmethod
     def _validate_name(name, sub_class_type) -> tuple[str, Any]:
@@ -230,7 +282,7 @@ class _BaseItem(FabricElement):
                 fab_constant.WARNING_INVALID_ITEM_NAME,
             )
 
-    def __init__(self, name, id, element_type, parent: _BaseWorkspace, item_type=None):
+    def __init__(self, name, id, element_type, parent: FabricElement, item_type=None):
         super().__init__(name, id, element_type, parent)
         self.item_type = item_type
 
@@ -247,11 +299,14 @@ class _BaseItem(FabricElement):
     def get_tenant_name(self) -> str:
         return self.get_parent().get_tenant_name()
 
+    def get_workspace(self) -> _BaseWorkspace:
+        return self.get_parent()
+
     def get_workspace_id(self) -> str:
-        return self.get_parent().get_id()
+        return self.get_workspace().get_id()
 
     def get_workspace_name(self) -> str:
-        return self.get_parent().get_name()
+        return self.get_workspace().get_name()
 
     def get_item_type(self) -> Any:
         return self.item_type
@@ -298,18 +353,69 @@ class Item(_BaseItem):
     def get_job_type(self) -> FabricJobType:
         return ITJobMap[self.get_item_type()]
 
+    def get_parent(self) -> Workspace:
+        return super().get_parent()
+
+    def get_payload(self, definition) -> dict:
+        match self.get_item_type():
+
+            case ItemType.SPARK_JOB_DEFINITION:
+                return {
+                    "type": str(self.get_item_type()),
+                    "description": "Imported from fab",
+                    "displayName": self.get_short_name(),
+                    "definition": {
+                        "format": "SparkJobDefinitionV1",
+                        "parts": definition["parts"],
+                    },
+                }
+            case ItemType.NOTEBOOK:
+                return {
+                    "type": str(self.get_item_type()),
+                    "description": "Imported from fab",
+                    "displayName": self.get_short_name(),
+                    "definition": {"format": "ipynb", "parts": definition["parts"]},
+                }
+            case (
+                ItemType.REPORT
+                | ItemType.SEMANTIC_MODEL
+                | ItemType.KQL_DASHBOARD
+                | ItemType.DATA_PIPELINE
+                | ItemType.KQL_QUERYSET
+                | ItemType.EVENTHOUSE
+                | ItemType.KQL_DATABASE
+                | ItemType.MIRRORED_DATABASE
+            ):
+                return {
+                    "type": str(self.get_item_type()),
+                    "description": "Imported from fab",
+                    "displayName": self.get_short_name(),
+                    "definition": definition,
+                }
+            case _:
+                raise CustomError(
+                    f"{self.get_item_type()} doesn't support definition payload",
+                    fab_constant.WARNING_UNSUPPORTED_COMMAND,
+                )
+
 
 class VirtualItem(_BaseItem):
     @staticmethod
     def validate_name(name) -> tuple[str, VirtualItemType]:
         return _BaseItem._validate_name(name, VirtualItemType)
 
-    def __init__(self, name, id, parent: Workspace, item_type: str):
+    def __init__(self, name, id, parent: VirtualItemContainer, item_type: str):
         (_, _type) = VirtualItem.validate_name(f"{name}.{item_type}")
         super().__init__(name, id, FabricElementType.VIRTUAL_ITEM, parent, _type)
 
     def get_item_type(self) -> VirtualItemType:
         return super().get_item_type()
+
+    def get_parent(self) -> VirtualItemContainer:
+        return super().get_parent()
+
+    def get_workspace(self) -> Workspace:
+        return self.get_parent().get_parent()
 
 
 class VirtualWorkspaceItem(_BaseItem):
@@ -325,6 +431,9 @@ class VirtualWorkspaceItem(_BaseItem):
 
     def get_item_type(self) -> VirtualWorkspaceItemType:
         return super().get_item_type()
+
+    def get_parent(self) -> VirtualWorkspace:
+        return super().get_parent()
 
 
 class _BaseSubItem(FabricElement):

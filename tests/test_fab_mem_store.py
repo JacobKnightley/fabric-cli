@@ -114,7 +114,7 @@ def test_delete_workspace_from_cache(monkeypatch):
         mem_store.get_workspace_id(tenant, workspace.get_name()) == workspace.get_id()
     )
     # Delete the workspace from the cache
-    mem_store.delete_workspace_from_cache(tenant, workspace.get_id())
+    mem_store.delete_workspace_from_cache(workspace)
     # Check that the workspace is deleted from the cache
     with pytest.raises(CustomError) as e:
         mem_store.get_workspace_id(tenant, workspace.get_name())
@@ -141,7 +141,7 @@ def test_add_item_to_cache(monkeypatch):
         return type("", (), {"status_code": status_code, "text": text})
 
     # Mocking the clear function
-    monkeypatch.setattr(workspace_api, "ls_workspace", mock_api_ls_workspaces)
+    monkeypatch.setattr(workspace_api, "ls_workspace_items", mock_api_ls_workspaces)
 
     # Assert that workspace cache works
     assert mem_store.get_workspace_items(workspace) == _items_reply
@@ -176,7 +176,7 @@ def test_delete_item_from_cache(monkeypatch):
         return type("", (), {"status_code": status_code, "text": text})
 
     # Mocking the clear function
-    monkeypatch.setattr(workspace_api, "ls_workspace", mock_api_ls_workspaces)
+    monkeypatch.setattr(workspace_api, "ls_workspace_items", mock_api_ls_workspaces)
 
     # Assert that workspace cache works
     assert mem_store.get_workspace_items(workspace) == _items_reply

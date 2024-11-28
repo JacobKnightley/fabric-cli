@@ -8,9 +8,11 @@ from fabric_cli.core.fab_hiearchy import (
     Item,
     VirtualWorkspaceItem,
     OneLakeItem,
+    VirtualItemContainer,
+    _BaseItem,
 )
 from fabric_cli.core import fab_constant, fab_state_config
-from fabric_cli.core.fab_types import VirtualWorkspaceType
+from fabric_cli.core.fab_types import VirtualWorkspaceType, VirtualItemContainerType
 from fabric_cli.utils import fab_util as utils
 from fabric_cli.utils import fab_ui as utils_ui
 from fabric_cli.utils import fab_mem_store as utils_mem_store
@@ -32,6 +34,8 @@ def exec_command(args, context: FabricElement):
         _ls_item_folders(context, args)
     elif isinstance(context, OneLakeItem):
         _ls_onelake(context, args)
+    elif isinstance(context, VirtualItemContainer):
+        _ls_virtual_item_container(context, args)
 
 
 # Workspaces
@@ -84,15 +88,18 @@ def _ls_virtual_workspace(virtual_workspace: VirtualWorkspace, args):
 
 def _ls_capacities(vws: VirtualWorkspace, args, show_details):
     capacities = utils_mem_store.get_capacities(vws.get_tenant())
-    sorted_capacities = _get_sorted_vwitems(capacities)
+    sorted_capacities = sorted(
+        [{"name": c.get_name(), "id": c.get_id()} for c in capacities],
+        key=lambda item: item["name"],
+    )
 
     if show_details:
-        capacities = capacity_api.list_capacities(args)
-        if capacities.status_code in {200, 201}:
-            capacities = json.loads(capacities.text)["value"]
+        response = capacity_api.list_capacities(args)
+        if response.status_code in {200, 201}:
+            _capacities: list = json.loads(response.text)["value"]
             for capacity in sorted_capacities:
                 capacity_details: dict[str, str] = next(
-                    (c for c in capacities if c["id"] == capacity["id"]), {}
+                    (c for c in _capacities if c["id"] == capacity["id"]), {}
                 )
                 capacity["sku"] = capacity_details.get("sku", "Unknown")
                 capacity["region"] = capacity_details.get("region", "Unknown")
@@ -229,6 +236,40 @@ def _update_entry_name_and_type(entry, local_path):
         entry["type"] = "File"
 
 
-def _get_sorted_vwitems(items: list[VirtualWorkspaceItem]):
-    sorted_items = [{"name": cp.get_name(), "id": cp.get_id()} for cp in items]
-    return sorted(sorted_items, key=lambda item: item["name"])
+def _ls_virtual_item_container(virtual_item_container: VirtualItemContainer, args):
+    show_details = bool(args.long)
+    match virtual_item_container.get_vic_type():
+        case VirtualItemContainerType.SPARK_POOL:
+            _ls_spark_pools(virtual_item_container, args, show_details)
+        case _:
+            utils_ui.print_grey("Not Supported")
+
+
+def _ls_spark_pools(vic: VirtualItemContainer, args, show_details):
+    spark_pools = utils_mem_store.get_spark_pools(vic.get_parent())
+    sorted_spark_pools = sorted(
+        [{"name": sp.get_name(), "id": sp.get_id()} for sp in spark_pools],
+        key=lambda item: item["name"],
+    )
+    base_cols = ["name", "id"]
+
+    if show_details:
+        sp_detail_cols = [
+            "nodeFamily",
+            "nodeSize",
+            "type",
+            "autoScale",
+            "dynamicExecutorAllocation",
+        ]
+        response = workspace_api.ls_workspace_spark_pools(args, vic.get_workspace_id())
+        if response.status_code in {200, 201}:
+            _spark_pools: list = json.loads(response.text)["value"]
+            for spark_pool in sorted_spark_pools:
+                sp_details: dict[str, str] = next(
+                    (c for c in _spark_pools if c["id"] == spark_pool["id"]), {}
+                )
+                for col in sp_detail_cols:
+                    spark_pool[col] = sp_details.get(col, "Unknown")
+
+    columns = base_cols + sp_detail_cols if show_details else base_cols
+    utils_ui.print_entries_unix_style(sorted_spark_pools, columns, header=show_details)

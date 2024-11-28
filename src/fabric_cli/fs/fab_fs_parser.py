@@ -314,5 +314,67 @@ def register_ln_parser(subparsers):
     ln_parser.set_defaults(func=fs.ln_command)
 
 
+# Command for 'start'
+def register_start_parser(subparsers):
+    start_parser = subparsers.add_parser("start")
+    start_parser.add_argument("path", nargs="+", type=str, help="Directory path")
+    start_parser.add_argument(
+        "-f", "--force", required=False, action="store_true", help="Force. Optional"
+    )
+
+    start_parser.usage = f"{utils_error_parser.get_usage_prog(start_parser)}"
+    start_parser.set_defaults(func=fs.start_command)
+
+
+# Command for 'stop'
+def register_stop_parser(subparsers):
+    stop_parser = subparsers.add_parser("stop")
+    stop_parser.add_argument("path", nargs="+", type=str, help="Directory path")
+    stop_parser.add_argument(
+        "-f", "--force", required=False, action="store_true", help="Force. Optional"
+    )
+
+    stop_parser.usage = f"{utils_error_parser.get_usage_prog(stop_parser)}"
+    stop_parser.set_defaults(func=fs.stop_command)
+
+
+# Command for 'assign'
+def register_assign_parser(subparsers):
+    assign_parser = subparsers.add_parser("assign")
+    assign_parser.add_argument("path", nargs="+", type=str, help="Directory path")
+    assign_parser.add_argument(
+        "-W",
+        "--workspace",
+        nargs="+",
+        required=True,
+        help="Assign to target Workspace",
+    )
+    assign_parser.add_argument(
+        "-f", "--force", required=False, action="store_true", help="Force. Optional"
+    )
+
+    assign_parser.usage = f"{utils_error_parser.get_usage_prog(assign_parser)}"
+    assign_parser.set_defaults(func=fs.assign_command)
+
+
+# Command for 'unassign'
+def register_unassign_parser(subparsers):
+    unassign_parser = subparsers.add_parser("unassign")
+    unassign_parser.add_argument("path", nargs="+", type=str, help="Directory path")
+    unassign_parser.add_argument(
+        "-W",
+        "--workspace",
+        nargs="+",
+        required=True,
+        help="Unassign from target Workspace",
+    )
+    unassign_parser.add_argument(
+        "-f", "--force", required=False, action="store_true", help="Force. Optional"
+    )
+
+    unassign_parser.usage = f"{utils_error_parser.get_usage_prog(unassign_parser)}"
+    unassign_parser.set_defaults(func=fs.unassign_command)
+
+
 def do_clear(args):
     os.system("cls" if os.name == "nt" else "clear")

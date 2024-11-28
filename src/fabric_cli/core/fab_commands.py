@@ -1,3 +1,4 @@
+from yaml import Loader
 from enum import Enum
 import platform
 import os
@@ -32,6 +33,10 @@ class Command(Enum):
     FS_SET = "set"
     FS_OPEN = "open"
     FS_MKDIR = "mkdir"
+    FS_START = "start"
+    FS_STOP = "stop"
+    FS_ASSIGN = "assign"
+    FS_UNASSIGN = "unassign"
 
     # ACL commands
     ACL_LS = "acl " + FS_LS
@@ -110,8 +115,6 @@ class Command(Enum):
 # except ImportError:
 #    from yaml import Loader
 
-from yaml import Loader
-
 
 def _snake_to_camel(snake_str):
     return snake_str.title().replace("_", "")
@@ -138,46 +141,6 @@ def get_all_supported_commands() -> list[Command]:
     return [c for c in Command if c.name.split("_")[0].lower() in commands]
 
 
-def get_supported_elements(command: Command) -> list[FabricElementType]:
-    _map_key = "supported_elements"
-    elements: list[str] = _get_property_from_commands_and_subcommands(command, _map_key)
-    # Convert elements to FabricElementType Enum objects
-    elements_camel = [_snake_to_camel(e) for e in elements]
-    return [FabricElementType.from_string(e) for e in elements_camel]
-
-
-def get_supported_items(command: Command) -> list[_BaseItemType]:
-    _map_key = "supported_items"
-    items: list[str] = _get_property_from_commands_and_subcommands(command, _map_key)
-    # Convert items to ItemType Enum objects
-    items_camel = [_snake_to_camel(e) for e in items]
-    item_typed = []
-    for i in items_camel:
-        for item_type in (ItemType, VirtualItemType, VirtualWorkspaceItemType):
-            try:
-                item_typed.append(item_type.from_string(i))
-                break
-            except CustomError:
-                continue
-    return item_typed
-
-
-def get_unsupported_items(command: Command) -> list[_BaseItemType]:
-    _map_key = "unsupported_items"
-    items: list[str] = _get_property_from_commands_and_subcommands(command, _map_key)
-    # Convert items to ItemType Enum objects
-    items_camel = [_snake_to_camel(e) for e in items]
-    item_typed = []
-    for i in items_camel:
-        for item_type in (ItemType, VirtualItemType, VirtualWorkspaceItemType):
-            try:
-                item_typed.append(item_type.from_string(i))
-                break
-            except ValueError:
-                continue
-    return item_typed
-
-
 def _get_property_from_commands_and_subcommands(
     command: Command, property: str
 ) -> list[str]:
@@ -198,3 +161,39 @@ def _get_property_from_commands_and_subcommands(
     _sub_command_dict = {} if _sub_command_dict is None else _sub_command_dict
 
     return _command_group_elements + _sub_command_dict.get(property, [])
+
+
+def get_supported_elements(command: Command) -> list[FabricElementType]:
+    _map_key = "supported_elements"
+    elements: list[str] = _get_property_from_commands_and_subcommands(command, _map_key)
+    # Convert elements to FabricElementType Enum objects
+    elements_camel = [_snake_to_camel(e) for e in elements]
+    elements_typed = []
+    for e in elements_camel:
+        try:
+            elements_typed.append(FabricElementType.from_string(e))
+        except CustomError:
+            continue
+    return elements_typed
+
+
+def _get_items(command: Command, key: str) -> list[_BaseItemType]:
+    items: list[str] = _get_property_from_commands_and_subcommands(command, key)
+    items_camel = [_snake_to_camel(e) for e in items]
+    item_typed = []
+    for i in items_camel:
+        for item_type in (ItemType, VirtualItemType, VirtualWorkspaceItemType):
+            try:
+                item_typed.append(item_type.from_string(i))
+                break
+            except CustomError:
+                continue
+    return item_typed
+
+
+def get_supported_items(command: Command) -> list[_BaseItemType]:
+    return _get_items(command, "supported_items")
+
+
+def get_unsupported_items(command: Command) -> list[_BaseItemType]:
+    return _get_items(command, "unsupported_items")

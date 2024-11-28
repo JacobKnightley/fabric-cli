@@ -68,13 +68,15 @@ def do_request(
     if audience_value == "storage":
         scope = fab_constant.SCOPE_ONELAKE_DEFAULT
         url = fab_constant.API_ENDPOINT_ONELAKE
-        if continuation_token:
-            request_params["continuation"] = continuation_token
+    elif audience_value == "azure":
+        scope = fab_constant.SCOPE_AZURE_DEFAULT
+        url = fab_constant.API_ENDPOINT_AZURE
     else:
         scope = fab_constant.SCOPE_FABRIC_DEFAULT
         url = f"{fab_constant.API_ENDPOINT_FABRIC}/v1"
-        if continuation_token:
-            request_params["continuationToken"] = continuation_token
+
+    if continuation_token:
+        request_params["continuationToken"] = continuation_token
 
     # Build url
     url = f"https://{url}/{uri}"

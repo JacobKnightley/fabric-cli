@@ -5,6 +5,7 @@ from fabric_cli.core.fab_hiearchy import (
     Item,
     VirtualWorkspaceItem,
     OneLakeItem,
+    VirtualItem,
 )
 from fabric_cli.utils import fab_util as utils
 from fabric_cli.utils import fab_ui as utils_ui
@@ -18,6 +19,7 @@ def exec_command(args, context: FabricElement):
         isinstance(context, Workspace)
         or isinstance(context, Item)
         or isinstance(context, VirtualWorkspaceItem)
+        or isinstance(context, VirtualItem)
     ):
         _check_if_element_exists(context, args)
     elif isinstance(context, OneLakeItem):

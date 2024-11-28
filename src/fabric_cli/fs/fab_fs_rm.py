@@ -1,12 +1,22 @@
-import os, re
+import os
+import re
 
 from fabric_cli.core import fab_logger
 from fabric_cli.core.fab_hiearchy import (
     Workspace,
     Item,
     OneLakeItem,
+    VirtualItem,
+    VirtualWorkspaceItem,
 )
-from fabric_cli.core.fab_types import OneLakeItemType
+from fabric_cli.core.fab_types import (
+    OneLakeItemType,
+    VirtualItemType,
+    VirtualWorkspaceItemType,
+)
+from fabric_cli.core import fab_state_config as state_config
+from fabric_cli.core import fab_constant
+
 from fabric_cli.utils import fab_util as utils
 from fabric_cli.utils import fab_ui as utils_ui
 from fabric_cli.utils import fab_mem_store as utils_mem_store
@@ -15,6 +25,8 @@ from fabric_cli.client import fab_api_workspace as workspace_api
 from fabric_cli.client import fab_api_item as item_api
 from fabric_cli.client import fab_api_onelake as onelake_api
 from fabric_cli.client import fab_api_shortcuts as shortcut_api
+from fabric_cli.client import fab_api_sparkpool as sparkpool_api
+from fabric_cli.client import fab_api_capacity as capacity_api
 
 
 def exec_command(args, context):
@@ -24,6 +36,10 @@ def exec_command(args, context):
         _rm_workspace(context, args, force_delete)
     elif isinstance(context, Item):
         _rm_item(context, args, force_delete)
+    elif isinstance(context, VirtualItem):
+        _rm_virtual_item(context, args, force_delete)
+    elif isinstance(context, VirtualWorkspaceItem):
+        _rm_virtual_ws_item(context, args, force_delete)
     elif isinstance(context, OneLakeItem):
         _rm_onelake(context, args, force_delete)
 
@@ -31,7 +47,7 @@ def exec_command(args, context):
 # Workspaces
 
 
-def _rm_workspace(workspace, args, force_delete):
+def _rm_workspace(workspace: Workspace, args, force_delete):
 
     args.ws_id = workspace.get_id()
     args.name = workspace.get_name()
@@ -88,7 +104,8 @@ def _rm_workspace(workspace, args, force_delete):
 # Items
 
 
-def _rm_item(item, args, force_delete):
+def _rm_item(item: Item, args, force_delete):
+    """Remove the specified item from the workspace, optionally deleting forcefully."""
 
     args.ws_id = item.get_workspace_id()
     args.id = item.get_id()
@@ -98,6 +115,43 @@ def _rm_item(item, args, force_delete):
     if item_api.delete_item(args, force_delete):
         # Remove from mem_store
         utils_mem_store.delete_item_from_cache(item)
+
+
+def _rm_virtual_item(virtual_item: VirtualItem, args, force_delete):
+    """Remove the specified virtual item from the workspace, optionally deleting forcefully."""
+
+    if virtual_item.get_item_type() == VirtualItemType.SPARK_POOL:
+        args.ws_id = virtual_item.get_workspace_id()
+        args.id = virtual_item.get_id()
+        args.name = virtual_item.get_name()
+
+        if sparkpool_api.delete_spark_pool(args, force_delete):
+            # Remove from mem_store
+            utils_mem_store.delete_spark_pool_from_cache(virtual_item)
+        return
+
+    fab_logger.log_warning("Virtual item deletion is not supported", args.command_path)
+
+
+def _rm_virtual_ws_item(virtual_ws_item: VirtualWorkspaceItem, args, force_delete):
+    """Remove the specified virtual workspace item from the workspace, optionally deleting forcefully."""
+
+    if virtual_ws_item.get_item_type() == VirtualWorkspaceItemType.CAPACITY:
+        # TODO: Obtain the subscription_id and resource_group from the item
+        args.subscription_id = state_config.get_config(
+            fab_constant.FAB_AZ_SUBSCRIPTION_ID
+        )
+        args.resource_group_name = state_config.get_config(
+            fab_constant.FAB_AZ_RESOURCE_GROUP
+        )
+        args.name = virtual_ws_item.get_short_name()
+
+        if capacity_api.delete_capacity(args, force_delete):
+            # Remove from mem_store
+            utils_mem_store.delete_capacity_from_cache(virtual_ws_item)
+        return
+
+    fab_logger.log_warning("Virtual item deletion is not supported", args.command_path)
 
 
 # OneLake - Shortcut, File and Folder

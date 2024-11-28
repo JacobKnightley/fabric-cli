@@ -13,6 +13,7 @@ class FabricElementType(Enum):
     TENANT = auto()
     WORKSPACE = auto()
     VIRTUAL_WORKSPACE = auto()
+    VIRTUAL_ITEM_CONTAINER = auto()
     ITEM = auto()
     VIRTUAL_ITEM = auto()
     VIRTUAL_WORKSPACE_ITEM = auto()
@@ -38,12 +39,38 @@ class FabricElementType(Enum):
                 try:
                     VirtualWorkspaceType.from_string(x)
                     return FabricElementType.VIRTUAL_WORKSPACE
-                except Exception as e:
-                    raise ValueError(
-                        f"{elem_type_str} is not a valid FabricElementType"
-                    )
+                except Exception:
+                    pass
+                try:
+                    VirtualItemContainerType.from_string(x)
+                    return FabricElementType.VIRTUAL_ITEM_CONTAINER
+                except Exception:
+                    pass
+                raise CustomError(
+                    f"{elem_type_str} is not a valid Fabric Element",
+                    fab_constant.WARNING_INVALID_ELEMENT_TYPE,
+                )
             case _:
-                raise ValueError(f"{elem_type_str} is not a valid FabricElementType")
+                # Try to convert it to each item and return ItemType if successful
+                try:
+                    ItemType.from_string(elem_type_str)
+                    return FabricElementType.ITEM
+                except Exception:
+                    pass
+                try:
+                    VirtualItemType.from_string(elem_type_str)
+                    return FabricElementType.VIRTUAL_ITEM
+                except Exception:
+                    pass
+                try:
+                    VirtualWorkspaceItemType.from_string(elem_type_str)
+                    return FabricElementType.VIRTUAL_WORKSPACE_ITEM
+                except Exception:
+                    pass
+                raise CustomError(
+                    f"{elem_type_str} is not a valid Fabric Element",
+                    fab_constant.WARNING_INVALID_ELEMENT_TYPE,
+                )
 
 
 ########################
@@ -101,7 +128,7 @@ class VirtualWorkspaceType(Enum):
 
 
 ##################################
-# Fabric Virtual Workspace Items #
+# Fabric Basic Item              #
 ##################################
 
 
@@ -154,6 +181,34 @@ VWIMap: dict[VirtualWorkspaceType, VirtualWorkspaceItemType] = {
 }
 
 
+##################################
+# Fabric Virtual Item Containers #
+##################################
+
+
+class VirtualItemContainerType(Enum):
+    SPARK_POOL = ".sparkpools"
+    MANAGED_IDENTITY = ".managedidentities"
+    MANAGED_PRIVATE_ENDPOINT = ".managedprivateendpoints"
+    VARIABLE = ".variables"
+    FOLDER = ".folders"
+    # Add more virtual workspace item types as needed
+
+    def __str__(self):
+        return self.value
+
+    @classmethod
+    def from_string(cls, vws_type_str):
+        """Case-insensitive match for enum values."""
+        for item in cls:
+            if item.value.lower() == vws_type_str.lower():
+                return item
+        raise CustomError(
+            f"{vws_type_str} is not a valid FabricVirtualItemContainerType.",
+            fab_constant.WARNING_INVALID_ITEM_TYPE,
+        )
+
+
 ########################
 # Fabric Virtual Items #
 ########################
@@ -182,6 +237,16 @@ class VirtualItemType(_BaseItemType):
         )
 
 
+# VirtualItemContainer to VirtualItem mapping
+VICMap: dict[VirtualItemContainerType, VirtualItemType] = {
+    VirtualItemContainerType.SPARK_POOL: VirtualItemType.SPARK_POOL,
+    VirtualItemContainerType.MANAGED_IDENTITY: VirtualItemType.MANAGED_IDENTITY,
+    VirtualItemContainerType.MANAGED_PRIVATE_ENDPOINT: VirtualItemType.MANAGED_PRIVATE_ENDPOINT,
+    VirtualItemContainerType.VARIABLE: VirtualItemType.VARIABLE,
+    VirtualItemContainerType.FOLDER: VirtualItemType.FOLDER,
+}
+
+
 ################
 # Fabric Items #
 ################
@@ -198,8 +263,10 @@ class ItemType(_BaseItemType):
     KQL_DATABASE = "KQLDatabase"
     KQL_QUERYSET = "KQLQueryset"
     LAKEHOUSE = "Lakehouse"
-    MIRRORED_WAREHOUSE = "MirroredWarehouse"  # "MirroredDatabase" > seems a bug in the API docs TODO: Check with Aitor
-    MIRRORED_DATABASE = "MirroredDatabase"  # "MirroredWarehouse" > seems a bug in the API docs TODO: Check with Aitor
+    # "MirroredDatabase" > seems a bug in the API docs TODO: Check with Aitor
+    MIRRORED_WAREHOUSE = "MirroredWarehouse"
+    # "MirroredWarehouse" > seems a bug in the API docs TODO: Check with Aitor
+    MIRRORED_DATABASE = "MirroredDatabase"
     ML_EXPERIMENT = "MLExperiment"
     ML_MODEL = "MLModel"
     NOTEBOOK = "Notebook"
@@ -257,10 +324,14 @@ class FabricJobType(Enum):
 
 # TODO: Support multiple job types per item type
 ITJobMap: dict[ItemType, FabricJobType] = {
-    ItemType.SPARK_JOB_DEFINITION: FabricJobType.SPARK_JOB,  # {"commandLineArguments": "--param1 TEST --param2 1234"}
-    ItemType.NOTEBOOK: FabricJobType.RUN_NOTEBOOK,  # { "parameters": {"param1": {"value": "FullPipeline", "type": "string"}, "param2": { "value": 2, "type": "int" } }}
-    ItemType.DATA_PIPELINE: FabricJobType.PIPELINE,  # {"parameters": { "param1": "FullPipeline", "param2": 2 }}
-    ItemType.LAKEHOUSE: FabricJobType.TABLE_MAINTENANCE,  # {"tableName": "orders", "optimizeSettings": {"vOrder": true, "zOrderBy": ["account_id"]}, "vacuumSettings": {"retentionPeriod": "7.01:00:00"}}
+    # {"commandLineArguments": "--param1 TEST --param2 1234"}
+    ItemType.SPARK_JOB_DEFINITION: FabricJobType.SPARK_JOB,
+    # { "parameters": {"param1": {"value": "FullPipeline", "type": "string"}, "param2": { "value": 2, "type": "int" } }}
+    ItemType.NOTEBOOK: FabricJobType.RUN_NOTEBOOK,
+    # {"parameters": { "param1": "FullPipeline", "param2": 2 }}
+    ItemType.DATA_PIPELINE: FabricJobType.PIPELINE,
+    # {"tableName": "orders", "optimizeSettings": {"vOrder": true, "zOrderBy": ["account_id"]}, "vacuumSettings": {"retentionPeriod": "7.01:00:00"}}
+    ItemType.LAKEHOUSE: FabricJobType.TABLE_MAINTENANCE,
 }
 
 

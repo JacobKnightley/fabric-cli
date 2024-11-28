@@ -132,7 +132,7 @@ def test_get_command_context_absolute_invalid_item_type(monkeypatch):
 
     with pytest.raises(CustomError) as e:
         handle_context.get_command_context(path)
-    assert str(e.value.status_code) == fab_constant.WARNING_INVALID_ITEM_TYPE
+    assert str(e.value.status_code) == fab_constant.ERROR_INVALID_PATH
 
 
 def test_get_command_context_absolute_invalid_item_name(monkeypatch):
@@ -402,7 +402,7 @@ def test_get_command_context_relative_invalid_home_workspace(monkeypatch):
 
     with pytest.raises(CustomError) as e:
         handle_context.get_command_context(path)
-    assert str(e.value.status_code) == fab_constant.WARNING_INVALID_ITEM_NAME
+    assert str(e.value.status_code) == fab_constant.ERROR_INVALID_PATH
 
 
 def test_get_command_context_relative_item(monkeypatch):
@@ -743,3 +743,22 @@ def test_get_command_context_missing_item(monkeypatch):
     )
     local_context = handle_context.get_command_context(path, raise_error=False)
     assert expected_context == local_context
+
+
+def test_virtual_item_container(monkeypatch):
+    mock_get_fabric_ids(monkeypatch)
+
+    Context().set_context(hierarchy.Tenant("tenant_name", "0000"))
+    path = "cliws4.Workspace/.sparkpools"
+    expected_context = hierarchy.VirtualItemContainer(
+        name=".sparkpools",
+        id=None,
+        parent=hierarchy.Workspace(
+            name="cliws4",
+            id="1111",
+            parent=hierarchy.Tenant("tenant_name", "0000"),
+            type="Workspace",
+        ),
+    )
+    local_context = handle_context.get_command_context(path)
+    assert local_context == expected_context

@@ -7,8 +7,15 @@ from fabric_cli.core.fab_hiearchy import (
     Workspace,
     Item,
     OneLakeItem,
+    VirtualItem,
+    VirtualWorkspaceItem,
 )
-from fabric_cli.core.fab_types import ItemType, format_mapping
+from fabric_cli.core.fab_types import (
+    ItemType,
+    VirtualItemType,
+    VirtualWorkspaceItemType,
+    format_mapping,
+)
 from fabric_cli.core import fab_state_config
 from fabric_cli.utils import fab_util as utils
 from fabric_cli.utils import fab_ui as utils_ui
@@ -19,6 +26,7 @@ from fabric_cli.client import fab_api_workspace as workspace_api
 from fabric_cli.client import fab_api_item as item_api
 from fabric_cli.client import fab_api_onelake as onelake_api
 from fabric_cli.client import fab_api_capacity as capacity_api
+from fabric_cli.client import fab_api_sparkpool as sparkpool_api
 
 
 def exec_command(args, context: FabricElement):
@@ -27,6 +35,10 @@ def exec_command(args, context: FabricElement):
         _mkdir_workspace(context, args)
     elif isinstance(context, Item):
         _mkdir_item(context, args)
+    elif isinstance(context, VirtualItem):
+        _mkdir_virtual_item(context, args)
+    elif isinstance(context, VirtualWorkspaceItem):
+        _mkdir_virtual_ws_item(context, args)
     elif isinstance(context, OneLakeItem):
         _mkdir_onelake_directory(context, args)
 
@@ -115,6 +127,128 @@ def _mkdir_item(item: Item, args):
 
         # Add to mem_store
         utils_mem_store.upsert_item_to_cache(item)
+
+
+def _mkdir_virtual_item(virtual_item: VirtualItem, args):
+
+    if virtual_item.get_id() is not None:
+        raise CustomError(
+            "An item with the same name exists", fab_constant.ERROR_ALREADY_EXISTS
+        )
+
+    match virtual_item.get_item_type():
+        case VirtualItemType.SPARK_POOL:
+            _mkdir_spark_pool(virtual_item, args)
+        case _ as x:
+            raise CustomError(
+                f"{str(x)} not supported", fab_constant.ERROR_NOT_SUPPORTED
+            )
+
+
+def _mkdir_spark_pool(spark_pool: VirtualItem, args):
+    args.ws_id = spark_pool.get_workspace_id()
+    utils_ui.print_grey(f"Creating a new Spark Pool...")
+
+    payload = json.dumps(
+        {
+            "name": f"{spark_pool.get_short_name()}",
+            "nodeFamily": "MemoryOptimized",
+            "nodeSize": "Small",
+            "autoScale": {"enabled": True, "minNodeCount": 1, "maxNodeCount": 2},
+            "dynamicExecutorAllocation": {
+                "enabled": True,
+                "minExecutors": 1,
+                "maxExecutors": 1,
+            },
+        }
+    )
+
+    args.ws_id = spark_pool.get_workspace_id()
+
+    response = sparkpool_api.create_spark_pool(args, payload=payload)
+    if response.status_code in (200, 201):
+        utils_ui.print_done(f"'{spark_pool.get_name()}' created")
+        data = json.loads(response.text)
+        spark_pool._id = data["id"]
+
+        # Add to mem_store
+        utils_mem_store.upsert_spark_pool_to_cache(spark_pool)
+
+
+def _mkdir_virtual_ws_item(virtual_ws_item: VirtualWorkspaceItem, args):
+
+    if virtual_ws_item.get_id() is not None:
+        raise CustomError(
+            "An item with the same name exists", fab_constant.ERROR_ALREADY_EXISTS
+        )
+
+    match virtual_ws_item.get_item_type():
+        case VirtualWorkspaceItemType.CAPACITY:
+            _mkdir_capacity(virtual_ws_item, args)
+        case _ as x:
+            raise CustomError(
+                f"{str(x)} not supported", fab_constant.ERROR_NOT_SUPPORTED
+            )
+
+
+def _mkdir_capacity(capacity: VirtualWorkspaceItem, args):
+    az_subscription_id = fab_state_config.get_config(
+        fab_constant.FAB_AZ_SUBSCRIPTION_ID
+    )
+    az_resource_group = fab_state_config.get_config(fab_constant.FAB_AZ_RESOURCE_GROUP)
+    az_default_location = fab_state_config.get_config(
+        fab_constant.FAB_AZ_DEFAULT_LOCATION
+    )
+    az_default_admin = fab_state_config.get_config(fab_constant.FAB_AZ_DEFAULT_ADMIN)
+    if az_subscription_id is None:
+        raise CustomError(
+            "Azure subscription ID is not set. Use 'config set fab_az_subscription_id <subscription_id>' to set it",
+            fab_constant.ERROR_INVALID_INPUT,
+        )
+    if az_resource_group is None:
+        raise CustomError(
+            "Azure resource group is not set. Use 'config set fab_az_resource_group <resource_group>' to set it",
+            fab_constant.ERROR_INVALID_INPUT,
+        )
+    if az_default_location is None:
+        raise CustomError(
+            "Azure default location is not set. Use 'config set fab_az_default_location <location>' to set it",
+            fab_constant.ERROR_INVALID_INPUT,
+        )
+    if az_default_admin is None:
+        raise CustomError(
+            "Azure default admin is not set. Use 'config set fab_az_default_admin <admin>' to set it",
+            fab_constant.ERROR_INVALID_INPUT,
+        )
+    utils_ui.print_grey(f"Creating a new Capacity...")
+
+    payload = json.dumps(
+        {
+            "properties": {
+                "administration": {
+                    "members": [
+                        f"{az_default_admin}",
+                    ]
+                }
+            },
+            "sku": {"name": "F2", "tier": "Fabric"},
+            "location": f"{az_default_location}",
+        }
+    )
+    args.subscription_id = az_subscription_id
+    args.resource_group_name = az_resource_group
+    args.name = capacity.get_short_name()
+    response = capacity_api.create_capacity(args, payload=payload)
+    if response.status_code in (200, 201):
+        utils_ui.print_done(f"'{capacity.get_name()}' created")
+        data = json.loads(response.text)
+        # In here we use a different approach since the id responded by the API is not the same as the id we use in the code
+        # The id in the response is the fully qualified azure resource ID for the resource
+        # The id in Fabric is the giud of the resource
+        # Calling the mem_store method to get the capacity id from the name invalids the cache and performs and API call to the Fabric endpoint to get the GIUD
+        capacity._id = utils_mem_store.get_capacity_id(
+            capacity.get_tenant(), capacity.get_name()
+        )
 
 
 # OneLake - Folder

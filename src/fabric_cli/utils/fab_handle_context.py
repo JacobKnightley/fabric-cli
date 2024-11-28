@@ -8,6 +8,8 @@ from fabric_cli.core.fab_hiearchy import (
     Item,
     VirtualWorkspaceItem,
     OneLakeItem,
+    VirtualItemContainer,
+    VirtualItem,
 )
 from fabric_cli.core.fab_types import (
     FabricElementType,
@@ -16,6 +18,8 @@ from fabric_cli.core.fab_types import (
     OneLakeItemType,
     VirtualWorkspaceType,
     VirtualWorkspaceItemType,
+    VirtualItemContainerType,
+    VirtualItemType,
 )
 from fabric_cli.core.fab_commands import Command
 from fabric_cli.core import fab_commands as cmd
@@ -113,6 +117,10 @@ def process_context_path(
             return _handle_path_in_item(
                 path_part, path_parts, cur_ctxt, context, raise_error
             )
+        case FabricElementType.VIRTUAL_ITEM_CONTAINER:
+            return _handle_path_in_vic(
+                path_part, path_parts, cur_ctxt, context, raise_error
+            )
         # FabricElementType.VIRTUAL_ITEM | FabricElementType.VIRTUAL_WORKSPACE_ITEM:
         case _:
             raise CustomError(
@@ -164,18 +172,6 @@ def _get_workspace_id(tenant: Tenant, ws_name: str, raise_error: bool = True):
     return workspace_id
 
 
-def _get_item_id(workspace: Workspace, item_name: str, raise_error: bool = True):
-    try:
-        item_id = mem_store.get_item_id(workspace, item_name)
-    except CustomError as e:
-        if not (raise_error) and e.status_code == fab_constant.ERROR_NOT_FOUND:
-            item_id = None
-        else:
-            raise e
-
-    return item_id
-
-
 def _get_capacity_id(tenant: Tenant, capacity_name: str, raise_error: bool = True):
     try:
         capacity_id = mem_store.get_capacity_id(tenant, capacity_name)
@@ -188,16 +184,46 @@ def _get_capacity_id(tenant: Tenant, capacity_name: str, raise_error: bool = Tru
     return capacity_id
 
 
+def _get_item_id(workspace: Workspace, item_name: str, raise_error: bool = True):
+    try:
+        item_id = mem_store.get_item_id(workspace, item_name)
+    except CustomError as e:
+        if not (raise_error) and e.status_code == fab_constant.ERROR_NOT_FOUND:
+            item_id = None
+        else:
+            raise e
+
+    return item_id
+
+
+def _get_spark_pool_id(
+    container: VirtualItemContainer, spark_pool_name: str, raise_error: bool = True
+):
+    try:
+        spark_pool_id = mem_store.get_spark_pool_id(container, spark_pool_name)
+    except CustomError as e:
+        if not (raise_error) and e.status_code == fab_constant.ERROR_NOT_FOUND:
+            spark_pool_id = None
+        else:
+            raise e
+
+    return spark_pool_id
+
+
 def _handle_path_in_tenant(
-    path_part: str, path_parts, tenant: Tenant, context, raise_error
+    path_part: str,
+    path_parts,
+    tenant: Tenant,
+    context: deque[FabricElement],
+    raise_error,
 ):
     elem_type_str = path_part
-    ## There are two types of path parts: Name.ElementType and .VirtualWorkspaceType
+    # There are two types of path parts: Name.ElementType and .VirtualWorkspaceType
     if not path_part.startswith("."):
         elem_type_str = path_part.split(".")[-1]
     try:
         elem = FabricElementType.from_string(elem_type_str)
-    except ValueError:
+    except CustomError:
         elem = None
     match elem:
         case FabricElementType.WORKSPACE:
@@ -226,7 +252,11 @@ def _handle_path_in_tenant(
 
 
 def _handle_path_in_ws(
-    path_part, path_parts, workspace: Workspace, context, raise_error
+    path_part,
+    path_parts,
+    workspace: Workspace,
+    context: deque[FabricElement],
+    raise_error,
 ):
     ws_id = workspace.get_id()
     if ws_id is None:
@@ -234,15 +264,40 @@ def _handle_path_in_ws(
             f"Workspace not found '{workspace.get_name()}'",
             fab_constant.ERROR_NOT_FOUND,
         )
-    (item_name, item_type) = Item.validate_name(path_part)
-    item_full_name = f"{item_name}.{item_type.value}"
-    _item_id = _get_item_id(workspace, item_full_name, raise_error)
-    item = Item(item_name, _item_id, workspace, str(item_type))
-    context.append(item)
-    return process_path_part(path_parts, context, raise_error)
+    elem_type_str = path_part
+    # There are two types of path parts: Name.ElementType and .VirtualWorkspaceType
+    if not path_part.startswith("."):
+        elem_type_str = path_part.split(".")[-1]
+    try:
+        elem = FabricElementType.from_string(elem_type_str)
+    except CustomError:
+        elem = None
+    match elem:
+        case FabricElementType.ITEM:
+            (item_name, item_type) = Item.validate_name(path_part)
+            item_full_name = f"{item_name}.{item_type.value}"
+            _item_id = _get_item_id(workspace, item_full_name, raise_error)
+            item = Item(item_name, _item_id, workspace, str(item_type))
+            context.append(item)
+            return process_path_part(path_parts, context, raise_error)
+        case FabricElementType.VIRTUAL_ITEM_CONTAINER:
+            (vic_name, vic_type) = VirtualItemContainer.validate_name(path_part)
+            if vic_type != VirtualItemContainerType.SPARK_POOL:
+                raise CustomError(
+                    f"Virtual item type {vic_type} not supported",
+                    fab_constant.ERROR_INVALID_OPERATION,
+                )
+            vic = VirtualItemContainer(vic_name, None, workspace)
+            context.append(vic)
+            return process_path_part(path_parts, context, raise_error)
+        case _:
+            _path = workspace.get_path() + path_part
+            raise CustomError(f"Invalid path: {_path}", fab_constant.ERROR_INVALID_PATH)
 
 
-def _handle_path_in_item(path_part, path_parts, item: Item, context, raise_error):
+def _handle_path_in_item(
+    path_part, path_parts, item: Item, context: deque[FabricElement], raise_error
+):
     # Only support traversing into onelake items.
     # Onelake items are items which support the FS_LS command
     _item_type = item.get_item_type()
@@ -278,7 +333,13 @@ def _handle_path_in_item(path_part, path_parts, item: Item, context, raise_error
         )
 
 
-def _handle_path_in_vws(path_part, path_parts, cur_ctxt, context, raise_error):
+def _handle_path_in_vws(
+    path_part,
+    path_parts,
+    cur_ctxt: VirtualWorkspace,
+    context: deque[FabricElement],
+    raise_error,
+):
     (item_name, item_type) = VirtualWorkspaceItem.validate_name(path_part)
 
     if cur_ctxt.get_item_type() != item_type:
@@ -293,8 +354,36 @@ def _handle_path_in_vws(path_part, path_parts, cur_ctxt, context, raise_error):
                 cur_ctxt.get_tenant(), f"{item_name}.{str(item_type)}", raise_error
             )
             capacity = VirtualWorkspaceItem(
-                item_name, _capacity_id, cur_ctxt, item_type
+                item_name, _capacity_id, cur_ctxt, str(item_type)
             )
             context.append(capacity)
             return process_path_part(path_parts, context, raise_error)
         # TODO: Add support for other virtual workspace item types
+
+
+def _handle_path_in_vic(
+    path_part,
+    path_parts,
+    cur_ctxt: VirtualItemContainer,
+    context: deque[FabricElement],
+    raise_error,
+):
+    (item_name, item_type) = VirtualItem.validate_name(path_part)
+
+    if cur_ctxt.get_item_type() != item_type:
+        raise CustomError(
+            f"Item {item_type} not supported in {cur_ctxt.get_type()}",
+            fab_constant.ERROR_INVALID_PATH,
+        )
+
+    match item_type:
+        case VirtualItemType.SPARK_POOL:
+            _spark_pool_id = _get_spark_pool_id(
+                cur_ctxt, f"{item_name}.{str(item_type)}", raise_error
+            )
+            spark_pool = VirtualItem(
+                item_name, _spark_pool_id, cur_ctxt, str(item_type)
+            )
+            context.append(spark_pool)
+            return process_path_part(path_parts, context, raise_error)
+        # TODO: Add support for other virtual item types

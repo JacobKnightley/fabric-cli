@@ -121,6 +121,8 @@ class FabAuth:
                 return self._get_auth_property(con.FAB_TOKEN)
             case con.SCOPE_ONELAKE_DEFAULT:
                 return self._get_auth_property(con.FAB_TOKEN_ONELAKE)
+            case con.SCOPE_AZURE_DEFAULT:
+                return self._get_auth_property(con.FAB_TOKEN_AZURE)
             case _:
                 raise CustomError(
                     f"Invalid scope: {scope}",
@@ -203,6 +205,8 @@ class FabAuth:
                 return con.FAB_TOKEN in self._get_auth_info()
             case con.SCOPE_ONELAKE_DEFAULT:
                 return con.FAB_TOKEN_ONELAKE in self._get_auth_info()
+            case con.SCOPE_AZURE_DEFAULT:
+                return con.FAB_TOKEN_AZURE in self._get_auth_info()
             case _:
                 raise CustomError(
                     f"Invalid scope: {scope}",
@@ -275,6 +279,13 @@ class FabAuth:
                         f"{con.FAB_TOKEN_ONELAKE}_expires_at": _expires_at,
                     }
                 )
+            case con.SCOPE_AZURE_DEFAULT:
+                self._set_auth_properties(
+                    {
+                        con.FAB_TOKEN_AZURE: _request["access_token"],
+                        f"{con.FAB_TOKEN_AZURE}_expires_at": _expires_at,
+                    }
+                )
             case _:
                 raise CustomError(
                     f"Invalid scope: {scope}",
@@ -290,6 +301,8 @@ class FabAuth:
                 _key = f"{con.FAB_TOKEN}_expires_at"
             case con.SCOPE_ONELAKE_DEFAULT:
                 _key = f"{con.FAB_TOKEN_ONELAKE}_expires_at"
+            case con.SCOPE_AZURE_DEFAULT:
+                _key = f"{con.FAB_TOKEN_AZURE}_expires_at"
             case _:
                 raise CustomError(
                     f"Invalid scope: {scope}",

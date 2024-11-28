@@ -1,4 +1,6 @@
-import json, base64, os
+import json
+import base64
+import os
 
 from fabric_cli.core import fab_logger, fab_constant
 from fabric_cli.core.fab_hiearchy import (
@@ -80,67 +82,9 @@ def _encode_file_to_base64(file_path):
 
 
 def _get_payload_for_item_type(path, item: Item):
-    payload_func = item_type_to_payload_func.get(item.get_item_type())
+    base64_definition = _build_payload(path)
 
-    if not payload_func:
-        raise ValueError(f"Unsupported item type: {item.get_item_type()}")
-
-    return payload_func(path, item)
-
-
-def _build_common_payload(path, item: Item):
-    base64_str = _build_payload(path)
-    return json.dumps(
-        {
-            "type": str(item.get_item_type()),
-            "description": "Imported from fab",
-            "displayName": item.get_short_name(),
-            "definition": base64_str,
-        }
-    )
-
-
-def _build_notebook_payload(path, item: Item):
-    base64_str = _build_payload(path)
-    return json.dumps(
-        {
-            "type": str(item.get_item_type()),
-            "description": "Imported from fab",
-            "displayName": item.get_short_name(),
-            "definition": {"format": "ipynb", "parts": base64_str["parts"]},
-        }
-    )
-
-
-def _build_sjd_payload(path, item: Item):
-    base64_str = _build_payload(path)
-    return json.dumps(
-        {
-            "type": str(item.get_item_type()),
-            "description": "Imported from fab",
-            "displayName": item.get_short_name(),
-            "definition": {
-                "format": "SparkJobDefinitionV1",
-                "parts": base64_str["parts"],
-            },
-        }
-    )
-
-
-# TODO [J] move to Hierarchy refactor
-item_type_to_payload_func = {
-    ItemType.REPORT: _build_common_payload,
-    ItemType.SPARK_JOB_DEFINITION: _build_sjd_payload,
-    ItemType.SEMANTIC_MODEL: _build_common_payload,
-    ItemType.NOTEBOOK: _build_notebook_payload,
-    ItemType.KQL_DASHBOARD: _build_common_payload,
-    ItemType.DATA_PIPELINE: _build_common_payload,
-    ItemType.KQL_QUERYSET: _build_common_payload,
-    ItemType.EVENTHOUSE: _build_common_payload,
-    ItemType.KQL_DATABASE: _build_common_payload,
-    ItemType.MIRRORED_DATABASE: _build_common_payload,
-    # Add more types as needed
-}
+    return item.get_payload(base64_definition)
 
 
 def _build_payload(directory):

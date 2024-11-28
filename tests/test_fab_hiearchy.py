@@ -112,28 +112,39 @@ def test_create_invalid_item():
         )
     assert e.value.status_code == fab_constant.WARNING_INVALID_ITEM_TYPE
 
+    with pytest.raises(CustomError) as e:
+        Item(
+            name="item_name",
+            id=None,
+            parent=workspace,
+            item_type="Inv$lid",
+        )
+    assert e.value.status_code == fab_constant.WARNING_INVALID_ITEM_NAME
+
 
 def test_create_virtual_item():
     tenant = Tenant(name="tenant_name", id="0000")
     workspace = Workspace(
         name="My workspace", id="workspace_id", parent=tenant, type="Personal"
     )
+    container = VirtualItemContainer(name=".sparkpools", id=None, parent=workspace)
     item = VirtualItem(
-        name="myFolder",
+        name="mySparkPool",
         id="virtual_item_id",
-        parent=workspace,
-        item_type="Folder",
+        parent=container,
+        item_type="SparkPool",
     )
-    assert item.get_parent() == workspace
+    assert item.get_parent() == container
+    assert item.get_workspace() == workspace
     assert item.get_tenant_id() == "0000"
     assert item.get_tenant_name() == "tenant_name.Tenant"
     assert item.get_workspace_id() == "workspace_id"
     assert item.get_workspace_name() == "My workspace.Personal"
     assert item.get_id() == "virtual_item_id"
-    assert item.get_name() == "myFolder.Folder"
+    assert item.get_name() == "mySparkPool.SparkPool"
     assert item.get_type() == FabricElementType.VIRTUAL_ITEM
-    assert item.get_item_type() == VirtualItemType.FOLDER
-    assert item.get_path() == "/My workspace.Personal/myFolder.Folder"
+    assert item.get_item_type() == VirtualItemType.SPARK_POOL
+    assert item.get_path() == "/My workspace.Personal/.sparkpools/mySparkPool.SparkPool"
     assert item.check_command_support(Command.FS_EXISTS)
 
 
@@ -245,6 +256,17 @@ def test_create_invalid_virtualworkspace():
     assert e.value.status_code == fab_constant.WARNING_INVALID_WORKSPACE_TYPE
 
 
+def test_create_invalid_virtual_item_container():
+    tenant = Tenant(name="tenant_name", id="0000")
+    workspace = Workspace(
+        name="workspace_name", id="workspace_id", parent=tenant, type="Personal"
+    )
+
+    with pytest.raises(CustomError) as e:
+        VirtualItemContainer(name="invalid", id=None, parent=workspace)
+    assert e.value.status_code == fab_constant.WARNING_INVALID_ITEM_TYPE
+
+
 def test_create_invalid_virtual_item():
     tenant = Tenant(name="tenant_name", id="0000")
     workspace = Workspace(
@@ -292,3 +314,25 @@ def test_command_support():
     with pytest.raises(CustomError) as e:
         report_item.check_command_support(Command.FS_MKDIR)
     assert e.value.status_code == fab_constant.WARNING_UNSUPPORTED_COMMAND
+
+
+def test_create_virtual_item_container():
+    tenant = Tenant(name="tenant_name", id="0000")
+    workspace = Workspace(
+        name="My workspace", id="workspace_id", parent=tenant, type="Personal"
+    )
+    container = VirtualItemContainer(name=".sparkpools", id=None, parent=workspace)
+    assert container.get_parent() == workspace
+    assert container.get_tenant_id() == "0000"
+    assert container.get_tenant_name() == "tenant_name.Tenant"
+    assert container.get_workspace_id() == "workspace_id"
+    assert container.get_workspace_name() == "My workspace.Personal"
+    assert container.get_id() == None
+    assert container.get_name() == ".sparkpools"
+    assert container.get_type() == FabricElementType.VIRTUAL_ITEM_CONTAINER
+    assert container.get_vic_type() == VirtualItemContainerType.SPARK_POOL
+    assert container.get_item_type() == VirtualItemType.SPARK_POOL
+
+    assert container.get_path() == "/My workspace.Personal/.sparkpools"
+    assert container.get_path_id() == "/workspace_id"
+    assert container.check_command_support(Command.FS_CD)

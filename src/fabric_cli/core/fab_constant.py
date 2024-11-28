@@ -1,12 +1,14 @@
 # Endpoints
 API_ENDPOINT_FABRIC = "api.fabric.microsoft.com"
 API_ENDPOINT_ONELAKE = "onelake.dfs.fabric.microsoft.com"
+API_ENDPOINT_AZURE = "management.azure.com"
 API_USER_AGENT = "ms-fabric-cli"
 WEB_URI = "https://app.powerbi.com/groups"
 
 # Scopes
 SCOPE_FABRIC_DEFAULT = ["https://analysis.windows.net/powerbi/api/.default"]
 SCOPE_ONELAKE_DEFAULT = ["https://storage.azure.com/.default"]
+SCOPE_AZURE_DEFAULT = ["https://management.azure.com/.default"]
 
 # Auth
 AUTH_DEFAULT_AUTHORITY = "https://login.microsoftonline.com/common"
@@ -16,6 +18,7 @@ AUTH_TENANT_AUTHORITY = "https://login.microsoftonline.com/"
 # Env variables, always FAB_
 FAB_TOKEN = "fab_token"
 FAB_TOKEN_ONELAKE = "fab_token_onelake"
+FAB_TOKEN_AZURE = "fab_token_azure"
 FAB_REFRESH_TOKEN = "fab_refresh_token"
 FAB_SPN_CLIENT_ID = "fab_spn_client_id"
 FAB_SPN_CLIENT_SECRET = "fab_spn_client_secret"
@@ -26,6 +29,7 @@ FAB_AUTH_MODE = "fab_auth_mode"
 AUTH_KEYS = {
     FAB_TOKEN: [],
     FAB_TOKEN_ONELAKE: [],
+    FAB_TOKEN_AZURE: [],
     FAB_REFRESH_TOKEN: [],
     FAB_SPN_CLIENT_ID: [],
     FAB_SPN_CLIENT_SECRET: [],
@@ -49,6 +53,18 @@ FAB_DEBUG = "fab_debug"
 FAB_SHOW_ALL = "fab_show_all"
 FAB_COMMAND_SUPPORT = "fab_command_support"
 
+# Azure settings for the tenant
+FAB_AZ_SUBSCRIPTION_ID = "fab_az_subscription_id"
+FAB_AZ_RESOURCE_GROUP = "fab_az_resource_group"
+FAB_AZ_DEFAULT_LOCATION = "fab_az_default_location"
+FAB_AZ_DEFAULT_ADMIN = "fab_az_default_admin"
+
+# Azure settings for the tenant
+FAB_AZ_SUBSCRIPTION_ID = "fab_az_subscription_id"
+FAB_AZ_RESOURCE_GROUP = "fab_az_resource_group"
+FAB_AZ_DEFAULT_LOCATION = "fab_az_default_location"
+FAB_AZ_DEFAULT_ADMIN = "fab_az_default_admin"
+
 CONFIG_KEYS = {
     FAB_MODE: ["interactive", "command_line"],
     FAB_DEFAULT_CAPACITY: [],
@@ -62,6 +78,10 @@ CONFIG_KEYS = {
     FAB_DEBUG: ["0", "1"],
     FAB_SHOW_ALL: ["0", "1"],
     FAB_COMMAND_SUPPORT: [],
+    FAB_AZ_SUBSCRIPTION_ID: [],
+    FAB_AZ_RESOURCE_GROUP: [],
+    FAB_AZ_DEFAULT_LOCATION: [],
+    FAB_AZ_DEFAULT_ADMIN: [],
     # Add more keys and their respective allowed values as needed
 }
 
@@ -101,6 +121,7 @@ INFO_MKDIR_CREATING_WORKSPACE = "Creating a new workspace..."
 INFO_FEATURE_NOT_SUPPORTED = "Feature is not supported yet"
 
 # Warnings
+WARNING_INVALID_ELEMENT_TYPE = "Invalid element type"
 WARNING_INVALID_WORKSPACE_NAME = "Invalid workspace name"
 WARNING_INVALID_WORKSPACE_TYPE = "Invalid workspace type"
 WARNING_INVALID_ITEM_NAME = "Invalid item name"

@@ -7,12 +7,17 @@ from fabric_cli.core.fab_hiearchy import (
     Workspace,
     Item,
     OneLakeItem,
+    VirtualItem,
+    VirtualWorkspaceItem,
 )
 from fabric_cli.core.fab_types import (
     OneLakeItemType,
     ItemType,
+    VirtualItemType,
+    VirtualWorkspaceItemType,
 )
 from fabric_cli.core import fab_constant
+from fabric_cli.core import fab_state_config
 from fabric_cli.utils import fab_util as utils
 from fabric_cli.utils import fab_ui as utils_ui
 from fabric_cli.utils import fab_jmespath as utils_jmespath
@@ -24,6 +29,8 @@ from fabric_cli.client import fab_api_workspace as workspace_api
 from fabric_cli.client import fab_api_item as item_api
 from fabric_cli.client import fab_api_onelake as onelake_api
 from fabric_cli.client import fab_api_jobs as jobs_api
+from fabric_cli.client import fab_api_sparkpool as sparkpool_api
+from fabric_cli.client import fab_api_capacity as capacity_api
 
 
 def exec_command(args, context: FabricElement):
@@ -35,6 +42,10 @@ def exec_command(args, context: FabricElement):
         _get_workspace(context, args)
     elif isinstance(context, Item):
         _get_item(context, args)
+    elif isinstance(context, VirtualItem):
+        _get_virtual_item(context, args)
+    elif isinstance(context, VirtualWorkspaceItem):
+        _get_virtual_ws_item(context, args)
     elif isinstance(context, OneLakeItem):
         if context.get_nested_type() == OneLakeItemType.SHORTCUT:
             _get_shortcut(context, args)
@@ -144,6 +155,39 @@ def _get_item(item: Item, args):
     _query_and_export(item_def, args, item.get_full_name())
 
     return item_def
+
+
+def _get_virtual_item(virtual_item: VirtualItem, args):
+
+    match virtual_item.get_item_type():
+        case VirtualItemType.SPARK_POOL:
+            args.ws_id = virtual_item.get_workspace_id()
+            args.id = virtual_item.get_id()
+            response = sparkpool_api.get_spark_pool(args)
+            if response.status_code == 200:
+                virtual_item_def = json.loads(response.text)
+                _query_and_export(virtual_item_def, args, virtual_item.get_name())
+        case _:
+            raise CustomError("Not supported")
+
+
+def _get_virtual_ws_item(virtual_ws_item: VirtualWorkspaceItem, args):
+
+    match virtual_ws_item.get_item_type():
+        case VirtualWorkspaceItemType.CAPACITY:
+            args.subscription_id = fab_state_config.get_config(
+                fab_constant.FAB_AZ_SUBSCRIPTION_ID
+            )
+            args.resource_group_name = fab_state_config.get_config(
+                fab_constant.FAB_AZ_RESOURCE_GROUP
+            )
+            args.name = virtual_ws_item.get_short_name()
+            response = capacity_api.get_capacity(args)
+            if response.status_code == 200:
+                virtual_ws_item_def = json.loads(response.text)
+                _query_and_export(virtual_ws_item_def, args, virtual_ws_item.get_name())
+        case _:
+            raise CustomError("Not supported")
 
 
 # OneLake - Shortcut, File and Folder
