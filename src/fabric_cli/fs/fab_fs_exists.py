@@ -7,7 +7,8 @@ from fabric_cli.core.fab_hiearchy import (
     OneLakeItem,
 )
 from fabric_cli.utils import fab_util as utils
-from fabric_cli.utils import fab_ui as ui
+from fabric_cli.utils import fab_ui as utils_ui
+
 from fabric_cli.client import fab_api_onelake as onelake_api
 
 
@@ -30,11 +31,11 @@ def _check_if_element_exists(element: FabricElement, args):
 
     try:
         if element.get_id():
-            ui.print_done(f"{fab_constant.INFO_EXISTS_TRUE}")
+            utils_ui.print_done(f"{fab_constant.INFO_EXISTS_TRUE}")
         else:
-            ui.print_done(f"{fab_constant.INFO_EXISTS_FALSE}")
+            utils_ui.print_done(f"{fab_constant.INFO_EXISTS_FALSE}")
     except Exception as e:
-        ui.print_done(f"{fab_constant.INFO_EXISTS_FALSE}")
+        utils_ui.print_done(f"{fab_constant.INFO_EXISTS_FALSE}")
 
 
 # OneLake - Shortcut, File and Folder
@@ -52,8 +53,8 @@ def _check_if_onelake_file_or_directory_exists(context: OneLakeItem, args):
     try:
         response = onelake_api.list_tables_files_recursive(args)
         if response.status_code == 404:
-            ui.print_done(f"{fab_constant.INFO_EXISTS_FALSE}")
+            utils_ui.print_done(f"{fab_constant.INFO_EXISTS_FALSE}")
         else:
-            ui.print_done(f"{fab_constant.INFO_EXISTS_TRUE}")
+            utils_ui.print_done(f"{fab_constant.INFO_EXISTS_TRUE}")
     except Exception as e:
-        ui.print_done(f"{fab_constant.INFO_EXISTS_FALSE}")
+        utils_ui.print_done(f"{fab_constant.INFO_EXISTS_FALSE}")

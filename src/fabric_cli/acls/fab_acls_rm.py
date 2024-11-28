@@ -6,8 +6,9 @@ from fabric_cli.core.fab_hiearchy import (
     FabricElement,
     Workspace,
 )
-from fabric_cli.utils import fab_ui as ui
+from fabric_cli.utils import fab_ui as utils_ui
 from fabric_cli.utils.fab_custom_exception import CustomError
+
 from fabric_cli.client import fab_api_workspace as api_workspaces
 
 
@@ -21,7 +22,7 @@ def exec_command(args, context: FabricElement):
 
 def _rm_acls_workspace(workspace: Workspace, args):
 
-    if not (args.force or ui.prompt_confirm()):
+    if not (args.force or utils_ui.prompt_confirm()):
         fab_logger.log_warning(
             fab_constant.WARNING_OPERATION_CANCELLED, args.command_path
         )
@@ -35,12 +36,12 @@ def _rm_acls_workspace(workspace: Workspace, args):
     is_valid, matching_id = _validate_identity(identity, data)
 
     if is_valid:
-        ui.print_grey(f"Deleting ACL from '{workspace.get_name()}'...")
+        utils_ui.print_grey(f"Deleting ACL from '{workspace.get_name()}'...")
         args.id = matching_id
         response = api_workspaces.acl_delete_from_workspace(args)
 
         if response.status_code == 200:
-            ui.print_done(f"ACL removed")
+            utils_ui.print_done(f"ACL removed")
     else:
         raise CustomError(f"'{identity}' not found", constant.ERROR_NOT_FOUND)
 

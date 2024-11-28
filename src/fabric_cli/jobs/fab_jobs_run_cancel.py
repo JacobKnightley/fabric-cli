@@ -1,21 +1,16 @@
 from fabric_cli.core.fab_hiearchy import (
-    FabricElement,
-    Tenant,
-    Workspace,
     Item,
-    OneLakeItem,
 )
 from fabric_cli.jobs import fab_jobs as jobs
-from fabric_cli.utils import fab_ui as ui
+from fabric_cli.utils import fab_ui as utils_ui
+
 from fabric_cli.client import fab_api_jobs as jobs_api
-from fabric_cli.utils.fab_custom_exception import CustomError
-from fabric_cli.core.fab_commands import Command
 
 
 def exec_command(args, item: Item):
 
     if args.schedule:
-        ui.print_grey(
+        utils_ui.print_grey(
             f"Disabling job schedule for item {item.get_path()} with id: '{args.id}'..."
         )
         args.schedule_id = args.id
@@ -23,7 +18,7 @@ def exec_command(args, item: Item):
         args.disable = False
         jobs.run_update_command(args)
     else:
-        ui.print_grey(
+        utils_ui.print_grey(
             f"Cancelling job instance for item {item.get_path()} with id: '{args.id}'..."
         )
         args.instance_id = args.id
@@ -39,7 +34,7 @@ def exec_command(args, item: Item):
                     retry_count=50,
                 )
             else:
-                ui.print_done(f"Job instance '{args.id}' cancelled (async)")
-                ui.print_grey(
+                utils_ui.print_done(f"Job instance '{args.id}' cancelled (async)")
+                utils_ui.print_grey(
                     f"→ See status '$job run-status {item.get_path()} --id {args.id}'"
                 )

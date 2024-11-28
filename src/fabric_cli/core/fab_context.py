@@ -4,7 +4,7 @@ import pickle
 
 from fabric_cli.core.fab_types import FabricElementType
 from fabric_cli.core.fab_hiearchy import FabricElement, Tenant
-from fabric_cli.utils import fab_ui as ui
+from fabric_cli.utils import fab_ui as utils_ui
 from fabric_cli.utils.fab_auth import FabAuth
 
 
@@ -59,7 +59,7 @@ class Context:
         self.save_context()
 
     def print_context(self) -> None:
-        ui.print_grey(str(self.get_context()))
+        utils_ui.print_grey(str(self.get_context()))
 
     def get_context_type(self) -> FabricElementType:
         return self.get_context().get_type()

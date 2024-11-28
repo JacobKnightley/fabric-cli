@@ -43,7 +43,7 @@ FAB_MODE_COMMANDLINE = "command_line"
 # Settings that can be set with config set
 FAB_MODE = "fab_mode"
 FAB_DEFAULT_CAPACITY = "fab_default_capacity"
-#FAB_OUTPUT = "fab_output"
+# FAB_OUTPUT = "fab_output"
 FAB_DEFINITION_LABELS = "fab_definition_labels"
 FAB_DEBUG = "fab_debug"
 FAB_SHOW_ALL = "fab_show_all"
@@ -52,7 +52,7 @@ FAB_COMMAND_SUPPORT = "fab_command_support"
 CONFIG_KEYS = {
     FAB_MODE: ["interactive", "command_line"],
     FAB_DEFAULT_CAPACITY: [],
-    #FAB_OUTPUT: ["json", "markdown", "plain"],
+    # FAB_OUTPUT: ["json", "markdown", "plain"],
     FAB_DEFINITION_LABELS: [],
     # FAB_TOKEN: [],
     # FAB_TOKEN_ONELAKE: [],

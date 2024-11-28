@@ -8,14 +8,14 @@ from fabric_cli.core.fab_hiearchy import (
     OneLakeItem,
 )
 from fabric_cli.core.fab_types import ItemType
-from fabric_cli.utils import fab_ui as ui
-from fabric_cli.utils import fab_json_query as json_query
-from fabric_cli.utils import fab_json_storage as json_storage
+from fabric_cli.utils import fab_ui as utils_ui
+from fabric_cli.utils import fab_jmespath as utils_jmespath
+from fabric_cli.utils import fab_storage as utils_storage
 from fabric_cli.utils.fab_custom_exception import CustomError
+
 from fabric_cli.client import fab_api_workspace as api_workspaces
 from fabric_cli.client import fab_api_item as api_items
 from fabric_cli.client import fab_api_onelake as api_onelake
-from fabric_cli.core.fab_commands import Command
 
 
 def exec_command(args, context: FabricElement):
@@ -24,10 +24,10 @@ def exec_command(args, context: FabricElement):
         args.query = " ".join(args.query).strip("\"'")
 
     if isinstance(context, Workspace):
-        ui.print_warning("Requires Fabric admin role to view")
+        utils_ui.print_warning("Requires Fabric admin role to view")
         _get_acls_workspace(context, args)
     elif isinstance(context, Item):
-        ui.print_warning("Requires Fabric admin role to view")
+        utils_ui.print_warning("Requires Fabric admin role to view")
         _get_acls_item(context, args)
     elif (
         isinstance(context, OneLakeItem)
@@ -41,20 +41,26 @@ def exec_command(args, context: FabricElement):
         )
 
 
+# Workspaces
+
+
 def _get_acls_workspace(ws: Workspace, args):
     args.ws_id = ws.get_id()
     response = api_workspaces.acl_list_from_workspace(args)
 
     if response.status_code == 200:
         data = json.loads(response.text)
-        json_path_response = json_query.search(data["value"], args.query)
+        json_path_response = utils_jmespath.search(data["value"], args.query)
 
     export_path = args.output
     if export_path:
-        json_storage.write_to_storage(ws.get_name(), json_path_response)
+        utils_storage.write_to_storage(ws.get_name(), json_path_response)
     else:
         if json_path_response:
-            ui.print_grey(json_path_response)
+            utils_ui.print_grey(json_path_response)
+
+
+# Items
 
 
 def _get_acls_item(item: Item, args):
@@ -67,14 +73,17 @@ def _get_acls_item(item: Item, args):
 
     if response.status_code == 200:
         data = json.loads(response.text)
-        json_path_response = json_query.search(data["accessDetails"], args.query)
+        json_path_response = utils_jmespath.search(data["accessDetails"], args.query)
 
     export_path = args.output
     if export_path:
-        json_storage.write_to_storage(item.get_name(), json_path_response)
+        utils_storage.write_to_storage(item.get_name(), json_path_response)
     else:
         if json_path_response:
-            ui.print_grey(json_path_response)
+            utils_ui.print_grey(json_path_response)
+
+
+# OnaLake - Lakehouse
 
 
 def _get_acls_onelake(context: OneLakeItem, args):
@@ -88,11 +97,11 @@ def _get_acls_onelake(context: OneLakeItem, args):
 
     if response.status_code == 200:
         data = json.loads(response.text)
-        json_path_response = json_query.search(data["value"], args.query)
+        json_path_response = utils_jmespath.search(data["value"], args.query)
 
     export_path = args.output
     if export_path:
-        json_storage.write_to_storage(item_name, json_path_response)
+        utils_storage.write_to_storage(item_name, json_path_response)
     else:
         if json_path_response:
-            ui.print_grey(json_path_response)
+            utils_ui.print_grey(json_path_response)

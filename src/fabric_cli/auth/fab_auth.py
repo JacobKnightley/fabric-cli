@@ -5,9 +5,9 @@ from fabric_cli.core import fab_logger
 from fabric_cli.core import fab_constant as fab_constant
 from fabric_cli.core import fab_constant
 from fabric_cli.core.fab_context import Context
+from fabric_cli.utils import fab_ui as utils_ui
+from fabric_cli.utils import fab_mem_store as utils_mem_store
 from fabric_cli.utils.fab_custom_exception import CustomError
-from fabric_cli.utils import fab_ui as ui
-from fabric_cli.utils import fab_mem_store as mem_store
 from fabric_cli.utils.fab_auth import FabAuth
 
 
@@ -18,7 +18,7 @@ def init(args):
         "Service principal authentication",
     ]
 
-    mem_store.clear_caches()
+    utils_mem_store.clear_caches()
 
     if any([args.username, args.password]):
         if not all([args.username, args.tenant, args.password]):
@@ -34,7 +34,7 @@ def init(args):
             FabAuth().acquire_token_spn(scope=fab_constant.SCOPE_ONELAKE_DEFAULT)
             Context().set_context(FabAuth().get_tenant())
     else:
-        selected_auth = ui.prompt_select_item(
+        selected_auth = utils_ui.prompt_select_item(
             "How would you like to authenticate Fabric CLI?", auth_options
         )
 
@@ -54,15 +54,15 @@ def init(args):
                     f"auth {args.auth_command}",
                 )
 
-                client_id = ui.prompt_ask("Enter client ID:")
+                client_id = utils_ui.prompt_ask("Enter client ID:")
                 if not client_id:
                     return
 
-                client_secret = ui.prompt_password("Enter client secret:")
+                client_secret = utils_ui.prompt_password("Enter client secret:")
                 if not client_secret:
                     return
 
-                tenant_id = ui.prompt_ask("Enter tenant ID:")
+                tenant_id = utils_ui.prompt_ask("Enter tenant ID:")
                 if not tenant_id:
                     return
 
@@ -82,7 +82,7 @@ def logout(args):
     FabAuth().logout()
 
     # Clear cache and context
-    mem_store.clear_caches()
+    utils_mem_store.clear_caches()
     Context().reset_context()
 
     # Reset settings
@@ -90,7 +90,7 @@ def logout(args):
     fab_state_config.set_config(fab_constant.FAB_DEFAULT_CAPACITY_ID, "")
     fab_state_config.set_config(fab_constant.FAB_DEFINITION_LABELS, "")
 
-    ui.print_done("Logged out of Fabric account")
+    utils_ui.print_done("Logged out of Fabric account")
 
 
 def status(args):
@@ -111,7 +111,7 @@ def status(args):
         + "************************************"
     )
 
-    ui.print_grey(
+    utils_ui.print_grey(
         f"""✓ Logged in to app.fabric.microsoft.com
   - Account: {upn if upn is not None else 'N/A'} ({oid})
   - Tenant ID: {tenant_id}

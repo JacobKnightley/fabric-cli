@@ -11,10 +11,10 @@ from fabric_cli.core.fab_hiearchy import (
 from fabric_cli.core import fab_hiearchy as fab_hiearchy
 from fabric_cli.core import fab_logger
 from fabric_cli.core import fab_commands as cmd
-from fabric_cli.utils import fab_error_parser as error_parser
+from fabric_cli.utils import fab_error_parser as utils_error_parser
 from fabric_cli.utils import fab_handle_context as handle_context
-from fabric_cli.utils import fab_ui as ui
 from fabric_cli.utils import fab_util as utils
+from fabric_cli.utils import fab_ui as utils_ui
 
 
 def register_parser(subparsers):
@@ -25,7 +25,7 @@ def register_parser(subparsers):
     # describe_parser.add_argument(
     #     "-c", "--command", action="store_true", help="Command mode. Optional"
     # )
-    describe_parser.usage = f"{error_parser.get_usage_prog(describe_parser)}"
+    describe_parser.usage = f"{utils_error_parser.get_usage_prog(describe_parser)}"
     describe_parser.set_defaults(func=_show_commands_supported)
 
 
@@ -65,7 +65,7 @@ def _show_commands_supported(args):
             custom_message = (
                 f"Usage:  {usage_format}\n\n" f"Available elements:\n  {element_list}\n"
             )
-            ui.print(custom_message)
+            utils_ui.print(custom_message)
 
 
 def _print_supported_commands_by_element(element_or_path):
@@ -115,7 +115,7 @@ def _print_available_commands(element_or_path, available_commands):
         f"Commands for '{element_or_path}'. Type '<command> -h' for help.\n\n"
         f"Available commands:\n  {command_list}\n"
     )
-    ui.print(custom_message)
+    utils_ui.print(custom_message)
 
 
 def _get_available_commands(context, commands):

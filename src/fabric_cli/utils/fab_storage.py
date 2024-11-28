@@ -3,9 +3,9 @@ from argparse import Namespace
 
 from fabric_cli.core import fab_logger
 from fabric_cli.core import fab_constant
-from fabric_cli.utils import fab_ui as ui
+from fabric_cli.utils import fab_ui as utils_ui
 from fabric_cli.utils.fab_custom_exception import CustomError
-from fabric_cli.utils import fab_mem_store as mem_store
+
 from fabric_cli.client import fab_api_onelake as onelake_api
 
 
@@ -84,7 +84,7 @@ def _write_to_local(file_path, data, export):
             with open(file_path, "w") as f:
                 json.dump(processed_data, f, indent=4)
             if not export:
-                ui.print_done("Export completed (JSON)")
+                utils_ui.print_done("Export completed (JSON)")
         else:
             with open(file_path, "w") as f:
                 f.write(
@@ -93,7 +93,7 @@ def _write_to_local(file_path, data, export):
                     else str(processed_data)
                 )
             if not export:
-                ui.print_done("Export completed (file)")
+                utils_ui.print_done("Export completed (file)")
     except Exception as e:
         raise IOError(f"Failed to write to local file: {e}")
 
@@ -106,10 +106,12 @@ def _write_to_lakehouse(file_path, data, export):
         if not export:
             file_path += ".json"
 
-    result = _extract_lakehouse_guids_and_path(file_path)
-    workspace_id = result["workspace_guid"]
-    lakehouse_id = result["item_guid"]
-    relative_path = result["path"]
+    components = file_path.split("/")
+    workspace_id = components[1]
+    lakehouse_id = components[2]
+    relative_path = components[3]
+
+    workspace_id = workspace_id.replace(".Workspace", "").replace(".workspace", "")
 
     if not relative_path.startswith("Files"):
         raise CustomError(f"Write is supported to Lakehouse/Files. Use /Files")
@@ -117,52 +119,25 @@ def _write_to_lakehouse(file_path, data, export):
     args = Namespace()
     args.to_path = f"{workspace_id}/{lakehouse_id}/{relative_path}"
 
+    print(args.to_path)
+
     try:
         response = onelake_api.touch_file(args)
         if response.status_code == 201:
             onelake_api.append_file(args, data, 0)
             onelake_api.flush_file(args, len(data))
             if not export:
-                ui.print_done("Export completed")
+                utils_ui.print_done("Export completed")
     except Exception as e:
         raise CustomError(f"Cannot access '{file_path}'. No such file or directory")
 
 
 # Utils
 def _get_path_type(path):
-    if (
-        path.startswith("https://") or path.startswith("abfss://")
-    ) and "onelake.dfs.fabric.microsoft.com" in path:
+    if path.lower().startswith("onelake/"):
         return "lakehouse"
     else:
         return "local"
-
-
-def _extract_lakehouse_guids_and_path(url):
-    if url.startswith("https://"):
-        parts = url.split("/")
-        return {
-            "workspace_guid": parts[3],
-            "item_guid": parts[4],
-            "path": "/".join(parts[5:]),
-        }
-    elif url.startswith("abfss://"):
-        parts = url.split("/")
-        if len(parts) < 4:
-            raise ValueError(f"Incomplete ABFSS URL: {url}")
-
-        workspace_identifier = parts[2].split("@")[
-            0
-        ]  # Extract the workspace GUID or name
-        item_identifier = parts[3]  # Extract the lakehouse GUID or name
-
-        return {
-            "workspace_guid": workspace_identifier,
-            "item_guid": item_identifier,
-            "path": "/".join(parts[4:]),
-        }
-    else:
-        raise ValueError("Invalid URL format")
 
 
 def _validate_json(data):

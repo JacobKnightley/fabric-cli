@@ -4,18 +4,18 @@ from fabric_cli.core import fab_logger
 from fabric_cli.core import fab_constant
 from fabric_cli.core.fab_hiearchy import (
     FabricElement,
-    Tenant,
     Workspace,
     Item,
     OneLakeItem,
 )
 from fabric_cli.core.fab_commands import Command
-from fabric_cli.utils import fab_ui as ui
-from fabric_cli.utils import fab_mem_store as mem_store
+from fabric_cli.utils import fab_util as utils
+from fabric_cli.utils import fab_ui as utils_ui
+from fabric_cli.utils import fab_mem_store as utils_mem_store
 from fabric_cli.utils.fab_custom_exception import CustomError
+
 from fabric_cli.client import fab_api_item as item_api
 from fabric_cli.client import fab_api_onelake as onelake_api
-from fabric_cli.utils import fab_util as utils
 
 
 def exec_command(args, from_context: FabricElement, to_context: FabricElement):
@@ -64,7 +64,7 @@ def _move_workspace_if_types_match(
 def _move_workspace(
     from_context: Workspace, to_context: Workspace, args, delete_from_item=True
 ):
-    ws_items: list[Item] = mem_store.get_workspace_items(from_context)
+    ws_items: list[Item] = utils_mem_store.get_workspace_items(from_context)
 
     if not ws_items:
         fab_logger.log_warning("Your workspace is empty", args.command_path)
@@ -84,23 +84,25 @@ def _move_workspace(
         )
         return
 
-    selected_items = ui.prompt_select_items(
+    selected_items = utils_ui.prompt_select_items(
         "Select items you want to move:",
         [item.get_name() for item in supported_items],
     )
 
     if selected_items:
-        ui.print_grey("\n".join(selected_items))
-        ui.print_grey("------------------------------")
+        utils_ui.print_grey("\n".join(selected_items))
+        utils_ui.print_grey("------------------------------")
         filtered_items = [
             item for item in supported_items if item.get_name() in selected_items
         ]
 
-        if ui.prompt_confirm():
+        if utils_ui.prompt_confirm():
 
             for item in filtered_items:
 
-                if (mem_store.get_item_id(to_context, item.get_name())) is not None:
+                if (
+                    utils_mem_store.get_item_id(to_context, item.get_name())
+                ) is not None:
                     raise CustomError(
                         f"Item already exists: '{item.get_name()}'",
                         fab_constant.ERROR_ALREADY_EXISTS,
@@ -117,7 +119,7 @@ def _move_workspace(
                     delete_from_item=delete_from_item,
                 )
 
-            ui.print(f"\n⚡ done! {len(filtered_items)} items moved successfully")
+            utils_ui.print(f"\n⚡ done! {len(filtered_items)} items moved successfully")
 
 
 def _move_item_if_types_match(
@@ -163,14 +165,16 @@ def _move_item(
     # Obtain the source workspace id
     if from_context.check_command_support(Command.FS_MV):
         if _confirm_move(args.force):
-            ui.print_grey(f"Moving '{args.from_path}' → '{args.to_path}'...")
+            utils_ui.print_grey(f"Moving '{args.from_path}' → '{args.to_path}'...")
             # Move including definition, cross ws
             _move_item_with_definition(args, from_context, to_context, delete_from_item)
     elif rename_supported:
         # Rename only within the same workspace
         if from_context.get_workspace_id() == to_context.get_workspace_id():
             if _confirm_move(args.force):
-                ui.print_grey(f"Renaming '{args.from_path}' → '{args.to_path}'...")
+                utils_ui.print_grey(
+                    f"Renaming '{args.from_path}' → '{args.to_path}'..."
+                )
                 _move_item_with_definition(
                     args, from_context, to_context, delete_from_item, definition=False
                 )
@@ -223,16 +227,15 @@ def _move_item_with_definition(
         if delete_from_item:
             item_api.delete_item(args, bypass_confirmation=True, debug=False)
             # Remove from mem_store
-
-            mem_store.delete_item_from_cache(from_item)
+            utils_mem_store.delete_item_from_cache(from_item)
 
         data = json.loads(response.text)
         to_item._id = data["id"]
 
         # Add new one to mem_store
-        mem_store.upsert_item_to_cache(to_item)
+        utils_mem_store.upsert_item_to_cache(to_item)
 
-        ui.print_done("Completed")
+        utils_ui.print_done("Completed")
 
 
 def _move_onelake(from_context: OneLakeItem, to_context: OneLakeItem, args):
@@ -260,11 +263,11 @@ def _move_onelake(from_context: OneLakeItem, to_context: OneLakeItem, args):
 
         if from_prefix == to_prefix:
             if _confirm_move(args.force):
-                ui.print_grey(f"Moving '{from_path_name}' → '{to_path_name}'...")
+                utils_ui.print_grey(f"Moving '{from_path_name}' → '{to_path_name}'...")
                 response = onelake_api.move_rename(args)
 
                 if response.status_code in (200, 201):
-                    ui.print_done(fab_constant.INFO_MV_COMPLETED)
+                    utils_ui.print_done(fab_constant.INFO_MV_COMPLETED)
         else:
             raise CustomError(
                 "Both paths start with the same category but different prefixes.",
@@ -288,5 +291,5 @@ def _validate_paths(from_path, to_path):
 def _confirm_move(bypass_confirmation):
     """Prompt the user for confirmation unless bypass is requested."""
     if not bool(bypass_confirmation):
-        return ui.prompt_confirm()
+        return utils_ui.prompt_confirm()
     return True

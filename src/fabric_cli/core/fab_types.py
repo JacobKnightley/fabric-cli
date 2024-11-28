@@ -47,7 +47,7 @@ class FabricElementType(Enum):
 
 
 ########################
-# Fabric Wrorkspaces   #
+# Fabric Workspaces    #
 ########################
 
 
@@ -204,6 +204,7 @@ class ItemType(_BaseItemType):
     ML_MODEL = "MLModel"
     NOTEBOOK = "Notebook"
     PAGINATED_REPORT = "PaginatedReport"
+    REFLEX = "Reflex"
     REPORT = "Report"
     SEMANTIC_MODEL = "SemanticModel"
     SPARK_JOB_DEFINITION = "SparkJobDefinition"
@@ -305,6 +306,8 @@ class MirroredDatabaseFolders(Enum):
 ####################################################################################################
 
 
+# Item URI in the Fabric API
+
 format_mapping = {
     ItemType.DASHBOARD: "dashboards",
     ItemType.DATA_PIPELINE: "dataPipelines",
@@ -322,6 +325,7 @@ format_mapping = {
     ItemType.MIRRORED_DATABASE: "mirroredDatabases",  # TODO: Check with Aitor
     ItemType.NOTEBOOK: "notebooks",
     ItemType.PAGINATED_REPORT: "paginatedReports",
+    ItemType.REFLEX: "reflexes",
     ItemType.REPORT: "reports",
     ItemType.SQL_DATABASE: "sqlDatabases",
     ItemType.SQL_ENDPOINT: "sqlEndpoints",
@@ -330,6 +334,7 @@ format_mapping = {
     ItemType.WAREHOUSE: "warehouses",
 }
 
+# Item URI in the Fabric Portal
 
 uri_mapping = {
     ItemType.DASHBOARD: "dashboards",
@@ -347,10 +352,18 @@ uri_mapping = {
     ItemType.ML_MODEL: "mlmodels",
     ItemType.NOTEBOOK: "synapsenotebooks",
     ItemType.PAGINATED_REPORT: "rdlreports",
+    ItemType.REFLEX: "reflexes",
     ItemType.REPORT: "reports",
     ItemType.SEMANTIC_MODEL: "datasets",
     ItemType.SPARK_JOB_DEFINITION: "sparkjobdefinitions",
     ItemType.SQL_DATABASE: "sqldatabases",
     ItemType.SQL_ENDPOINT: "lakewarehouses",
     ItemType.WAREHOUSE: "datawarehouses",
+}
+
+# Item Payload definition
+
+definition_format_mapping = {
+    ItemType.SPARK_JOB_DEFINITION: "?format=SparkJobDefinitionV1",
+    ItemType.NOTEBOOK: "?format=ipynb",
 }

@@ -8,8 +8,7 @@ from datetime import datetime
 
 from fabric_cli.core import fab_constant
 from fabric_cli.core import fab_state_config
-from fabric_cli.utils import fab_ui as ui
-from fabric_cli.utils.fab_custom_exception import CustomError
+from fabric_cli.utils import fab_ui as utils_ui
 
 
 _logger_instance = None  # Singleton instance
@@ -18,12 +17,12 @@ log_file_path = None  # Path to the current log file
 
 def log_error(message_or_exception, command=None):
     """Print an error message."""
-    ui.print_error(message_or_exception, command)
+    utils_ui.print_error(message_or_exception, command)
 
 
 def log_warning(message, command=None):
     """Print a warning message."""
-    ui.print_warning(message, command)
+    utils_ui.print_warning(message, command)
 
 
 def log_debug(message):
@@ -34,7 +33,7 @@ def log_debug(message):
 def log_info(message):
     """Print an info message."""
     formatted_message = f"[info] {message}"
-    ui.print_info(formatted_message)
+    utils_ui.print_info(formatted_message)
 
 
 def log_debug_http_request(

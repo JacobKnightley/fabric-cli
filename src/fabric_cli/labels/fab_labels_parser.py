@@ -1,13 +1,13 @@
 from fabric_cli.core import fab_constant
-from fabric_cli.utils import fab_ui as ui
-from fabric_cli.utils import fab_error_parser as error_parser
+from fabric_cli.utils import fab_ui as utils_ui
+from fabric_cli.utils import fab_error_parser as utils_error_parser
 from fabric_cli.labels import fab_labels as labels
 
 
 commands = {
     "Commands": {
         "set": "Set a sensitivity label.",
-        ui.get_os_specific_command("rm"): "Remove a sensitivity label.",
+        utils_ui.get_os_specific_command("rm"): "Remove a sensitivity label.",
     },
 }
 
@@ -35,7 +35,7 @@ def register_parser(subparsers):
         "-f", "--force", action="store_true", help="Force. Optional"
     )
 
-    set_parser.usage = f"{error_parser.get_usage_prog(set_parser)}"
+    set_parser.usage = f"{utils_error_parser.get_usage_prog(set_parser)}"
     set_parser.set_defaults(func=labels.set_command)
 
     # Subcommand for 'rm'
@@ -49,9 +49,11 @@ def register_parser(subparsers):
     rm_parser.add_argument("path", nargs="+", type=str, help="Directory path")
     rm_parser.add_argument("-f", "--force", action="store_true", help="Force. Optional")
 
-    rm_parser.usage = f"{error_parser.get_usage_prog(rm_parser)}"
+    rm_parser.usage = f"{utils_error_parser.get_usage_prog(rm_parser)}"
     rm_parser.set_defaults(func=labels.rm_command)
 
 
 def show_help(args):
-    ui.display_help(commands, custom_header=fab_constant.COMMAND_LABELS_DESCRIPTION)
+    utils_ui.display_help(
+        commands, custom_header=fab_constant.COMMAND_LABELS_DESCRIPTION
+    )

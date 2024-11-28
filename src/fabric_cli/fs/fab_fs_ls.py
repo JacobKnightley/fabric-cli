@@ -12,8 +12,8 @@ from fabric_cli.core.fab_hiearchy import (
 from fabric_cli.core import fab_constant, fab_state_config
 from fabric_cli.core.fab_types import VirtualWorkspaceType
 from fabric_cli.utils import fab_util as utils
-from fabric_cli.utils import fab_ui as ui
-from fabric_cli.utils import fab_mem_store as mem_store
+from fabric_cli.utils import fab_ui as utils_ui
+from fabric_cli.utils import fab_mem_store as utils_mem_store
 
 from fabric_cli.client import fab_api_onelake as onelake_api
 from fabric_cli.client import fab_api_capacity as capacity_api
@@ -40,7 +40,7 @@ def exec_command(args, context: FabricElement):
 def _ls_workspaces(tenant: Tenant, args):
     show_details = bool(args.long)
     show_all = bool(args.all)
-    workspaces = mem_store.get_workspaces(tenant)
+    workspaces = utils_mem_store.get_workspaces(tenant)
 
     if workspaces:
         sorted_workspaces = _get_sorted_workspaces(workspaces)
@@ -56,13 +56,15 @@ def _ls_workspaces(tenant: Tenant, args):
             if show_details
             else ["name"]
         )
-        ui.print_entries_unix_style(sorted_workspaces, columns, header=show_details)
+        utils_ui.print_entries_unix_style(
+            sorted_workspaces, columns, header=show_details
+        )
 
     if show_all or fab_state_config.get_config(fab_constant.FAB_SHOW_ALL) == "1":
-        ui.print_grey("------------------------------")
+        utils_ui.print_grey("------------------------------")
         sorted_vws = sorted(VirtualWorkspaceType, key=lambda vws: vws.value)
         for vws in sorted_vws:
-            ui.print_grey(vws.value)
+            utils_ui.print_grey(vws.value)
 
 
 # Virtual Workspaces
@@ -74,14 +76,14 @@ def _ls_virtual_workspace(virtual_workspace: VirtualWorkspace, args):
         case VirtualWorkspaceType.CAPACITY:
             _ls_capacities(virtual_workspace, args, show_details)
         case _:
-            ui.print_grey("Not Supported")
+            utils_ui.print_grey("Not Supported")
 
 
 # Virtual - Capacities
 
 
 def _ls_capacities(vws: VirtualWorkspace, args, show_details):
-    capacities = mem_store.get_capacities(vws.get_tenant())
+    capacities = utils_mem_store.get_capacities(vws.get_tenant())
     sorted_capacities = _get_sorted_vwitems(capacities)
 
     if show_details:
@@ -97,7 +99,7 @@ def _ls_capacities(vws: VirtualWorkspace, args, show_details):
                 capacity["state"] = capacity_details.get("state", "Unknown")
 
     columns = ["id", "name", "sku", "region", "state"] if show_details else ["name"]
-    ui.print_entries_unix_style(sorted_capacities, columns, header=show_details)
+    utils_ui.print_entries_unix_style(sorted_capacities, columns, header=show_details)
 
 
 # Items
@@ -106,7 +108,7 @@ def _ls_capacities(vws: VirtualWorkspace, args, show_details):
 def _ls_workspace_items(workspace: Workspace, args):
     show_details = bool(args.long)
     show_all = bool(args.all)
-    ws_items: list[Item] = mem_store.get_workspace_items(workspace)
+    ws_items: list[Item] = utils_mem_store.get_workspace_items(workspace)
 
     if ws_items:
         sorted_items = sorted(
@@ -115,7 +117,7 @@ def _ls_workspace_items(workspace: Workspace, args):
         )
 
         columns = ["name", "id"] if show_details else ["name"]
-        ui.print_entries_unix_style(sorted_items, columns, header=show_details)
+        utils_ui.print_entries_unix_style(sorted_items, columns, header=show_details)
 
     # TODO show Virtual Workspace Items
 
@@ -140,7 +142,7 @@ def _ls_item_folders(item: Item, args):
             )
 
         columns = ["permissions", "lastModified", "name"] if show_details else ["name"]
-        ui.print_entries_unix_style(paths, columns, header=show_details)
+        utils_ui.print_entries_unix_style(paths, columns, header=show_details)
 
 
 # Onelake - SubFolders, Shortcut, File
@@ -173,9 +175,9 @@ def _ls_onelake(onelake: OneLakeItem, args):
                     if show_details
                     else ["name"]
                 )
-                ui.print_entries_unix_style(paths, columns, header=show_details)
+                utils_ui.print_entries_unix_style(paths, columns, header=show_details)
             else:
-                ui.print_grey("[]")
+                utils_ui.print_grey("[]")
 
 
 # Utils

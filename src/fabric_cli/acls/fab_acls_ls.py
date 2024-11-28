@@ -8,8 +8,9 @@ from fabric_cli.core.fab_hiearchy import (
     OneLakeItem,
 )
 from fabric_cli.core.fab_types import ItemType
-from fabric_cli.utils import fab_ui as ui
+from fabric_cli.utils import fab_ui as utils_ui
 from fabric_cli.utils.fab_custom_exception import CustomError, FabricAPIError
+
 from fabric_cli.client import fab_api_workspace as api_workspaces
 from fabric_cli.client import fab_api_item as api_items
 from fabric_cli.client import fab_api_onelake as api_onelake
@@ -18,10 +19,10 @@ from fabric_cli.client import fab_api_onelake as api_onelake
 def exec_command(args, context: FabricElement):
 
     if isinstance(context, Workspace):
-        ui.print_warning("Requires Fabric admin role to view")
+        utils_ui.print_warning("Requires Fabric admin role to view")
         _ls_acls_workspace(context, args)
     elif isinstance(context, Item):
-        ui.print_warning("Requires Fabric admin role to view")
+        utils_ui.print_warning("Requires Fabric admin role to view")
         _ls_acls_item(context, args)
     elif (
         isinstance(context, OneLakeItem)
@@ -30,6 +31,9 @@ def exec_command(args, context: FabricElement):
         _ls_acls_onelake(context, args)
     else:
         raise CustomError("Not supported", constant.ERROR_NOT_SUPPORTED)
+
+
+# Workspaces
 
 
 def _ls_acls_workspace(workspace: Workspace, args):
@@ -75,7 +79,10 @@ def _ls_acls_workspace(workspace: Workspace, args):
             if show_details
             else ["acl", "identity", "type"]
         )
-        ui.print_entries_unix_style(sorted_acls, columns, header=True)
+        utils_ui.print_entries_unix_style(sorted_acls, columns, header=True)
+
+
+# Items
 
 
 def _ls_acls_item(item: Item, args):
@@ -116,7 +123,10 @@ def _ls_acls_item(item: Item, args):
             if show_details
             else ["acl", "identity", "type"]
         )
-        ui.print_entries_unix_style(sorted_acls, columns, header=True)
+        utils_ui.print_entries_unix_style(sorted_acls, columns, header=True)
+
+
+# OneLake - Lakehouse
 
 
 def _ls_acls_onelake(context: OneLakeItem, args):
@@ -186,7 +196,7 @@ def _ls_acls_onelake(context: OneLakeItem, args):
                 if show_details
                 else ["acl", "identity", "type"]
             )
-            ui.print_entries_unix_style(sorted_acls, columns, header=True)
+            utils_ui.print_entries_unix_style(sorted_acls, columns, header=True)
 
     except FabricAPIError as e:
         if e.status_code == "BadRequest":
@@ -194,6 +204,8 @@ def _ls_acls_onelake(context: OneLakeItem, args):
                 f"Universal security disabled in '{item_name}'",
                 f"{args.command_path}",
             )
-            ui.print_grey(f"→ '$open /{workspace_name}/{item_name}' and enable it")
+            utils_ui.print_grey(
+                f"→ '$open /{workspace_name}/{item_name}' and enable it"
+            )
         else:
             raise

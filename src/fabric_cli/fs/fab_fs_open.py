@@ -8,7 +8,7 @@ from fabric_cli.core.fab_hiearchy import (
     Item,
 )
 from fabric_cli.core.fab_types import uri_mapping
-from fabric_cli.utils import fab_ui as ui
+from fabric_cli.utils import fab_ui as utils_ui
 from fabric_cli.utils.fab_auth import FabAuth
 from fabric_cli.utils.fab_custom_exception import CustomError
 
@@ -59,5 +59,5 @@ def _open_item(item: Item):
 
 # Utils
 def _open_in_browser(url, name):
-    ui.print_grey(f"Opening '{name}' in the web browser...")
+    utils_ui.print_grey(f"Opening '{name}' in the web browser...")
     webbrowser.open_new(url)

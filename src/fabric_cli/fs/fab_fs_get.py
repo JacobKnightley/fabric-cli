@@ -13,17 +13,17 @@ from fabric_cli.core.fab_types import (
     ItemType,
 )
 from fabric_cli.core import fab_constant
+from fabric_cli.utils import fab_util as utils
+from fabric_cli.utils import fab_ui as utils_ui
+from fabric_cli.utils import fab_jmespath as utils_jmespath
+from fabric_cli.utils import fab_storage as utils_storage
+from fabric_cli.utils.fab_custom_exception import CustomError
+
 from fabric_cli.client import fab_api_shortcuts as shortcut_api
 from fabric_cli.client import fab_api_workspace as workspace_api
 from fabric_cli.client import fab_api_item as item_api
 from fabric_cli.client import fab_api_onelake as onelake_api
 from fabric_cli.client import fab_api_jobs as jobs_api
-from fabric_cli.utils import fab_ui as ui
-from fabric_cli.utils import fab_json_query as json_query
-from fabric_cli.utils import fab_json_storage as json_storage
-from fabric_cli.utils import fab_items_util as item_utils
-from fabric_cli.utils import fab_util as utils
-from fabric_cli.utils.fab_custom_exception import CustomError
 
 
 def exec_command(args, context: FabricElement):
@@ -32,7 +32,7 @@ def exec_command(args, context: FabricElement):
     args.query = utils.process_nargs(args.query)
 
     if isinstance(context, Workspace):
-        _get_workspace_definition(context, args)
+        _get_workspace(context, args)
     elif isinstance(context, Item):
         _get_item(context, args)
     elif isinstance(context, OneLakeItem):
@@ -47,10 +47,12 @@ def exec_command(args, context: FabricElement):
         )
 
 
-def _get_workspace_definition(workspace: Workspace, args, debug=True):
+# Workspaces
+
+
+def _get_workspace(workspace: Workspace, args, debug=True):
 
     args.ws_id = workspace.get_id()
-
     response = workspace_api.get_workspace(args)
 
     if response.status_code == 200:
@@ -89,14 +91,17 @@ def _get_workspace_definition(workspace: Workspace, args, debug=True):
         except Exception as e:
             pass
 
-        _query_and_export(workspace_def, args, workspace.get_name(), debug)
+        _query_and_export(workspace_def, args, workspace.get_full_name(), debug)
 
     return workspace_def
 
 
+# Items
+
+
 def _get_item(item: Item, args):
 
-    item_def = item_utils.get_item_definition(item, args)
+    item_def = utils.get_item_definition(item, args)
 
     # Add connections
     try:
@@ -136,9 +141,12 @@ def _get_item(item: Item, args):
         except Exception as e:
             pass
 
-    _query_and_export(item_def, args, item)
+    _query_and_export(item_def, args, item.get_full_name())
 
     return item_def
+
+
+# OneLake - Shortcut, File and Folder
 
 
 def _get_onelake_resource(context: OneLakeItem, args, debug=True):
@@ -169,7 +177,7 @@ def _get_shortcut(shortcut: OneLakeItem, args, debug=True):
     response = shortcut_api.get_shortcut(args)
 
     shortcut_def = json.loads(response.text)
-    _query_and_export(shortcut_def, args, args.name)
+    _query_and_export(shortcut_def, args, shortcut.get_full_name())
 
     return shortcut_def
 
@@ -182,17 +190,17 @@ def _create_get_export_file_name(path):
 
 
 def _query_and_export(data, args, file_name, debug=True):
-    json_path_response = json_query.search(data, args.query, args.verbose)
+    json_path_response = utils_jmespath.search(data, args.query, args.verbose)
 
     export_path = args.output
     if export_path:
         export_path = f"{export_path}/{file_name}"
         file_path = _create_get_export_file_name(export_path)
-        ui.print_grey(f"Exporting result to '{file_path}'...")
-        json_storage.write_to_storage(file_path, json_path_response)
+        utils_ui.print_grey(f"Exporting result to '{file_path}'...")
+        utils_storage.write_to_storage(file_path, json_path_response)
     else:
         if json_path_response and debug:
-            ui.print_grey(json_path_response)
+            utils_ui.print_grey(json_path_response)
 
 
 def _get_json_paths(json_obj, current_path="", depth=0, max_depth=4):

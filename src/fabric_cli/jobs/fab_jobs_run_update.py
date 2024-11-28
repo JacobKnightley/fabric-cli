@@ -1,17 +1,12 @@
 import json
 
 from fabric_cli.core.fab_hiearchy import (
-    FabricElement,
-    Tenant,
-    Workspace,
     Item,
-    OneLakeItem,
 )
-from fabric_cli.jobs import fab_jobs as jobs
-from fabric_cli.utils import fab_ui as ui
-from fabric_cli.client import fab_api_jobs as jobs_api
+from fabric_cli.utils import fab_ui as utils_ui
 from fabric_cli.utils.fab_custom_exception import CustomError
-from fabric_cli.core.fab_commands import Command
+
+from fabric_cli.client import fab_api_jobs as jobs_api
 
 
 def exec_command(args, context: Item):
@@ -53,4 +48,4 @@ def exec_command(args, context: Item):
     if response.status_code == 200:
         content = json.loads(response.text)
         instance_id = content["id"]
-        ui.print_done(f"Job schedule {instance_id} updated")
+        utils_ui.print_done(f"Job schedule {instance_id} updated")

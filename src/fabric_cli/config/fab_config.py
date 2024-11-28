@@ -2,11 +2,12 @@ import json
 
 from fabric_cli.core import fab_constant
 from fabric_cli.core import fab_state_config
-from fabric_cli.utils import fab_ui as ui
-from fabric_cli.utils import fab_mem_store as mem_store
-from fabric_cli.client import fab_api_capacity as capacity_api
+from fabric_cli.utils import fab_ui as utils_ui
+from fabric_cli.utils import fab_mem_store as utils_mem_store
 from fabric_cli.utils.fab_custom_exception import CustomError
 from fabric_cli.utils.fab_error_parser import handle_custom_exceptions
+
+from fabric_cli.client import fab_api_capacity as capacity_api
 
 
 @handle_custom_exceptions()
@@ -14,7 +15,7 @@ def set_config(args):
     key = args.key.lower()
     value = args.value
 
-    ui.print_grey(f"Updating '{key}' value...")
+    utils_ui.print_grey(f"Updating '{key}' value...")
     if key not in fab_constant.CONFIG_KEYS:
         raise CustomError(
             f"'{key}' is not a known configuration key",
@@ -44,7 +45,7 @@ def get_config(args):
     else:
         value = fab_state_config.get_config(key)
         if value:
-            ui.print_grey(value)
+            utils_ui.print_grey(value)
 
 
 @handle_custom_exceptions()
@@ -57,13 +58,13 @@ def list_configs(args):
     ]
 
     columns = ["setting", "value"]
-    ui.print_entries_unix_style(all_configs, columns, header=True)
+    utils_ui.print_entries_unix_style(all_configs, columns, header=True)
 
 
 @handle_custom_exceptions()
 def clear_cache(args):
-    mem_store.clear_caches()
-    ui.print_done("Cleared the cache")
+    utils_mem_store.clear_caches()
+    utils_ui.print_done("Cleared the cache")
 
 
 # Utils
@@ -79,7 +80,7 @@ def _can_key_contain_value(key, value):
 def _set_config(key, value, debug=True):
     fab_state_config.set_config(key, value)
     if debug:
-        ui.print_done(f"Configuration '{key}' set to '{value}'")
+        utils_ui.print_done(f"Configuration '{key}' set to '{value}'")
 
 
 def _set_capacity(args, value):

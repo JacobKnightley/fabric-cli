@@ -1,7 +1,7 @@
 import os
 
 from fabric_cli.fs import fab_fs as fs
-from fabric_cli.utils import fab_error_parser as error_parser
+from fabric_cli.utils import fab_error_parser as utils_error_parser
 
 
 # Command for 'ls' ('dir')
@@ -31,7 +31,7 @@ def register_ls_parser(subparsers):
         help="Show all. Optional",
     )
 
-    ls_parser.usage = f"{error_parser.get_usage_prog(ls_parser)}"
+    ls_parser.usage = f"{utils_error_parser.get_usage_prog(ls_parser)}"
     ls_parser.set_defaults(func=fs.ls_command)
 
 
@@ -59,7 +59,7 @@ def register_mkdir_parser(subparsers):
         help="Enable schema. Optional, Lakehouse only",
     )
 
-    mkdir_parser.usage = f"{error_parser.get_usage_prog(mkdir_parser)}"
+    mkdir_parser.usage = f"{utils_error_parser.get_usage_prog(mkdir_parser)}"
     mkdir_parser.set_defaults(func=fs.mkdir_command)
 
 
@@ -76,7 +76,7 @@ def register_cd_parser(subparsers):
     )
     cd_parser.add_argument("path", nargs="+", type=str, help="Directory path")
 
-    cd_parser.usage = f"{error_parser.get_usage_prog(cd_parser)}"
+    cd_parser.usage = f"{utils_error_parser.get_usage_prog(cd_parser)}"
     cd_parser.set_defaults(func=fs.cd_command)
 
 
@@ -94,7 +94,7 @@ def register_rm_parser(subparsers):
         "-f", "--force", required=False, action="store_true", help="Force. Optional"
     )
 
-    rm_parser.usage = f"{error_parser.get_usage_prog(rm_parser)}"
+    rm_parser.usage = f"{utils_error_parser.get_usage_prog(rm_parser)}"
     rm_parser.set_defaults(func=fs.rm_command)
 
 
@@ -107,7 +107,7 @@ def register_mv_parser(subparsers):
         "-f", "--force", required=False, action="store_true", help="Force. Optional"
     )
 
-    mv_parser.usage = f"{error_parser.get_usage_prog(mv_parser)}"
+    mv_parser.usage = f"{utils_error_parser.get_usage_prog(mv_parser)}"
     mv_parser.set_defaults(func=fs.mv_command)
 
 
@@ -127,7 +127,7 @@ def register_cp_parser(subparsers):
         "-f", "--force", required=False, action="store_true", help="Force. Optional"
     )
 
-    cp_parser.usage = f"{error_parser.get_usage_prog(cp_parser)}"
+    cp_parser.usage = f"{utils_error_parser.get_usage_prog(cp_parser)}"
     cp_parser.set_defaults(func=fs.cp_command)
 
 
@@ -142,7 +142,7 @@ def register_exists_parser(subparsers):
     exists_parser = subparsers.add_parser("exists", examples=exists_examples)
     exists_parser.add_argument("path", nargs="+", type=str, help="Directory path")
 
-    exists_parser.usage = f"{error_parser.get_usage_prog(exists_parser)}"
+    exists_parser.usage = f"{utils_error_parser.get_usage_prog(exists_parser)}"
     exists_parser.set_defaults(func=fs.exists_command)
 
 
@@ -150,7 +150,7 @@ def register_exists_parser(subparsers):
 def register_pwd_parser(subparsers):
     pwd_parser = subparsers.add_parser("pwd")
 
-    pwd_parser.usage = f"{error_parser.get_usage_prog(pwd_parser)}"
+    pwd_parser.usage = f"{utils_error_parser.get_usage_prog(pwd_parser)}"
     pwd_parser.set_defaults(func=fs.pwd_command)
 
 
@@ -165,7 +165,7 @@ def register_open_parser(subparsers):
     open_parser = subparsers.add_parser("open", examples=open_examples)
     open_parser.add_argument("path", nargs="+", type=str, help="Directory path")
 
-    open_parser.usage = f"{error_parser.get_usage_prog(open_parser)}"
+    open_parser.usage = f"{utils_error_parser.get_usage_prog(open_parser)}"
     open_parser.set_defaults(func=fs.open_command)
 
 
@@ -191,7 +191,7 @@ def register_export_parser(subparsers):
         "-f", "--force", required=False, action="store_true", help="Force. Optional"
     )
 
-    export_parser.usage = f"{error_parser.get_usage_prog(export_parser)}"
+    export_parser.usage = f"{utils_error_parser.get_usage_prog(export_parser)}"
     export_parser.set_defaults(func=fs.export_command)
 
 
@@ -229,7 +229,7 @@ def register_get_parser(subparsers):
         help="Verbose, show all JSON properties. Optional",
     )
 
-    get_parser.usage = f"{error_parser.get_usage_prog(get_parser)}"
+    get_parser.usage = f"{utils_error_parser.get_usage_prog(get_parser)}"
     get_parser.set_defaults(func=fs.get_command)
 
 
@@ -244,7 +244,7 @@ def register_import_parser(subparsers):
         "-f", "--force", required=False, action="store_true", help="Force. Optional"
     )
 
-    import_parser.usage = f"{error_parser.get_usage_prog(import_parser)}"
+    import_parser.usage = f"{utils_error_parser.get_usage_prog(import_parser)}"
     import_parser.set_defaults(func=fs.import_command)
 
 
@@ -267,14 +267,14 @@ def register_set_parser(subparsers):
         "-f", "--force", required=False, action="store_true", help="Force. Optional"
     )
 
-    set_parser.usage = f"{error_parser.get_usage_prog(set_parser)}"
+    set_parser.usage = f"{utils_error_parser.get_usage_prog(set_parser)}"
     set_parser.set_defaults(func=fs.set_command)
 
 
 # Command for 'clear'
 def register_clear_parser(subparsers):
     clear_parser = subparsers.add_parser("clear", aliases=["cls"])
-    clear_parser.usage = f"{error_parser.get_usage_prog(clear_parser)}"
+    clear_parser.usage = f"{utils_error_parser.get_usage_prog(clear_parser)}"
     clear_parser.set_defaults(func=do_clear)
 
 
@@ -310,7 +310,7 @@ def register_ln_parser(subparsers):
         "-f", "--force", required=False, action="store_true", help="Force. Optional"
     )
 
-    ln_parser.usage = f"{error_parser.get_usage_prog(ln_parser)}"
+    ln_parser.usage = f"{utils_error_parser.get_usage_prog(ln_parser)}"
     ln_parser.set_defaults(func=fs.ln_command)
 
 

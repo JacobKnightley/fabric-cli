@@ -2,10 +2,9 @@ import json
 
 from fabric_cli.core import fab_logger
 from fabric_cli.core import fab_constant
-from fabric_cli.core.fab_commands import Command
 from fabric_cli.api import fab_api_request as api_request
-from fabric_cli.utils.fab_error_parser import handle_custom_exceptions
 from fabric_cli.utils import fab_util as utils
+from fabric_cli.utils.fab_error_parser import handle_custom_exceptions
 
 
 @handle_custom_exceptions()

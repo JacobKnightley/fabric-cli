@@ -1,13 +1,13 @@
 import json
 
-from fabric_cli.core import fab_logger
-from fabric_cli.core import fab_constant
+from fabric_cli.core import fab_logger, fab_constant
 from fabric_cli.core.fab_hiearchy import (
     Item,
 )
-from fabric_cli.utils import fab_ui as ui
-from fabric_cli.client import fab_api_labels as api_labels
+from fabric_cli.utils import fab_ui as utils_ui
 from fabric_cli.utils.fab_custom_exception import CustomError
+
+from fabric_cli.client import fab_api_labels as api_labels
 
 
 def exec_command(args, context):
@@ -18,7 +18,7 @@ def exec_command(args, context):
 
 
 def _rm_label_item(item: Item, args):
-    if not (args.force or ui.prompt_confirm()):
+    if not (args.force or utils_ui.prompt_confirm()):
         fab_logger.log_warning(
             fab_constant.WARNING_OPERATION_CANCELLED, f"label {args.labels_command}"
         )
@@ -29,7 +29,7 @@ def _rm_label_item(item: Item, args):
 
     payload = json.dumps({"items": [{"id": item_id, "type": item_type}]})
 
-    ui.print_grey("Removing label...")
+    utils_ui.print_grey("Removing label...")
     response = api_labels.remove_sensi_labels(args, payload)
 
     if response.status_code == 403:
@@ -38,4 +38,4 @@ def _rm_label_item(item: Item, args):
             f"label {args.labels_command}",
         )
     elif response.status_code == 200:
-        ui.print_done("Label removed")
+        utils_ui.print_done("Label removed")

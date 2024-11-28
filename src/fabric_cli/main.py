@@ -7,43 +7,44 @@ from prompt_toolkit.styles import Style
 from prompt_toolkit.formatted_text import HTML
 from prompt_toolkit.cursor_shapes import CursorShape
 
+from fabric_cli import __version__
 from fabric_cli.core import fab_constant, fab_state_config, fab_logger
+from fabric_cli.core.fab_context import Context
 from fabric_cli.core.fab_commands import Command
+from fabric_cli.utils import fab_ui as utils_ui
+from fabric_cli.utils import fab_error_parser as utils_error_parser
+
+from fabric_cli.fs import fab_fs_parser as fs_parser
 from fabric_cli.jobs import fab_jobs_parser as jobs_parser
 from fabric_cli.tables import fab_tables_parser as tables_parser
 from fabric_cli.acls import fab_acls_parser as acls_parser
 from fabric_cli.labels import fab_labels_parser as labels_parser
 from fabric_cli.api import fab_api_parser as api_parser
 from fabric_cli.auth import fab_auth_parser as auth_parser
+from fabric_cli.config import fab_config_parser as config_parser
 from fabric_cli.capacities import fab_capacities_parser as capacities_parser
 from fabric_cli.describe import fab_describe_parser as describe_parser
 from fabric_cli.extension import fab_extension_parser as extension_parser
 from fabric_cli.auth import fab_auth as login
 
-from fabric_cli import __version__
-from fabric_cli.core import fab_logger
-from fabric_cli.fs import fab_fs_parser as fs_parser
-from fabric_cli.utils import fab_ui as ui
-from fabric_cli.utils import fab_error_parser as error_parser
-from fabric_cli.config import fab_config_parser as config_parser
-from fabric_cli.core.fab_context import Context
-
 
 commands = {
     "Core Commands": {
         "cd": "Change to the specified directory.",
-        ui.get_os_specific_command("cp"): "Copy an item or file to a destination.",
+        utils_ui.get_os_specific_command(
+            "cp"
+        ): "Copy an item or file to a destination.",
         "export": "Export an item.",
         "exists": "Check if a workspace, item, or file exists.",
         "get": "Get a workspace or item property.",
         "import": "Import an item to create or modify it.",
-        ui.get_os_specific_command("ls"): "List workspaces, items, and files.",
-        ui.get_os_specific_command("ln"): "Create a shortcut.",
+        utils_ui.get_os_specific_command("ls"): "List workspaces, items, and files.",
+        utils_ui.get_os_specific_command("ln"): "Create a shortcut.",
         "mkdir": "Create a new workspace, item, or directory.",
-        ui.get_os_specific_command("mv"): "Move or rename an item or file.",
+        utils_ui.get_os_specific_command("mv"): "Move or rename an item or file.",
         "open": "Open a workspace or item in the browser.",
         "pwd": "Print the current working directory.",
-        ui.get_os_specific_command(
+        utils_ui.get_os_specific_command(
             "rm"
         ): "Delete a workspace, item, or file. Use with caution.",
         "set": "Set a workspace or item property.",
@@ -148,7 +149,7 @@ class CustomArgumentParser(argparse.ArgumentParser):
             "table": lambda: tables_parser.show_help(None),
             "auth": lambda: auth_parser.show_help(None),
             "config": lambda: config_parser.show_help(None),
-            "fab": lambda: ui.display_help(commands),
+            "fab": lambda: utils_ui.display_help(commands),
         }
 
         if command_name in help_functions:
@@ -164,14 +165,14 @@ class CustomArgumentParser(argparse.ArgumentParser):
             "-c",
             "auth",
         ):
-            error_parser.invalid_for_command_line_mode()
+            utils_error_parser.invalid_for_command_line_mode()
         else:
             if "invalid choice" in message:
-                error_parser.invalid_choice(self, message)
+                utils_error_parser.invalid_choice(self, message)
             elif "unrecognized arguments" in message:
-                error_parser.unrecognized_arguments(message)
+                utils_error_parser.unrecognized_arguments(message)
             elif "the following arguments are required" in message:
-                error_parser.missing_required_arguments(message)
+                utils_error_parser.missing_required_arguments(message)
             else:
                 # Add more custom error parsers here
                 fab_logger.log_warning(message)
@@ -204,10 +205,10 @@ class InteractiveCLI:
 
         # Handle special commands first
         if command in ["quit", "q", "exit"]:
-            ui.print("Exiting interactive mode. Goodbye!")
+            utils_ui.print("Exiting interactive mode. Goodbye!")
             return True
         elif command in ["help", "h", "fab"]:
-            ui.display_help(commands, "Usage: <command> <subcommand> [flags]")
+            utils_ui.display_help(commands, "Usage: <command> <subcommand> [flags]")
             return False  # Do not exit
         elif command in ["version", "v"]:
             _print_version()
@@ -246,8 +247,8 @@ class InteractiveCLI:
 
     def start_interactive(self):
         """Start the interactive mode using prompt_toolkit for input."""
-        ui.print("\nWelcome to the Fabric CLI ⚡")
-        ui.print("Type 'help' for help. \n")
+        utils_ui.print("\nWelcome to the Fabric CLI ⚡")
+        utils_ui.print("Type 'help' for help. \n")
 
         while True:
             try:
@@ -380,35 +381,35 @@ def main():
 
                         commands_execs = commands_execs + 1
                         if not index == len(args.command) - 1:
-                            ui.print_grey("------------------------------")
+                            utils_ui.print_grey("------------------------------")
 
                     else:
-                        # ui.print_error(
+                        # utils_ui.print_error(
                         #     f"No function associated with the command, use 'fab -c'"
                         # )
                         parser.error(f"invalid choice: '{command.strip()}'")
                         return
 
                 if commands_execs > 1:
-                    ui.print("\n")
-                    ui.print_done(f"{len(args.command)} commands executed.")
+                    utils_ui.print("\n")
+                    utils_ui.print_done(f"{len(args.command)} commands executed.")
         elif args.version:
             _print_version()
         else:
             # Display help if "fab"
-            ui.display_help(commands)
+            utils_ui.display_help(commands)
 
     except KeyboardInterrupt:
-        ui.print_error("Operation cancelled")
+        utils_ui.print_error("Operation cancelled")
         return
     except Exception as e:
-        ui.print_error(str(e))
+        utils_ui.print_error(str(e))
         return
 
 
 def _print_version():
-    ui.print(f"fab version {__version__} (2024)")
-    ui.print("https://github.com/microsoft/fabric-cli/releases/tag/v0.1.3")
+    utils_ui.print(f"fab version {__version__} (2024)")
+    utils_ui.print("https://github.com/microsoft/fabric-cli/releases/tag/v0.1.3")
 
 
 def _print_log_file_path():

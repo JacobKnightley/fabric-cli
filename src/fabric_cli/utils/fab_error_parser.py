@@ -2,8 +2,7 @@ import argparse
 
 from fabric_cli.core import fab_logger
 from fabric_cli.core import fab_constant
-from fabric_cli.core.fab_commands import Command
-from fabric_cli.utils import fab_ui as ui
+from fabric_cli.utils import fab_ui as utils_ui
 from fabric_cli.utils.fab_custom_exception import CustomError
 
 
@@ -41,7 +40,7 @@ def invalid_choice(self, message=None):
         custom_message = (
             f"Usage:  {usage_format}\n\n" f"Available commands:\n  {command_list}\n"
         )
-        ui.print(custom_message)
+        utils_ui.print(custom_message)
 
     except Exception as e:
         if message:
@@ -63,7 +62,7 @@ def invalid_for_command_line_mode():
     custom_message = (
         f"Usage:  fab -c '<command> <subcommand> [flags]' or enter interactive mode\n"
     )
-    ui.print(custom_message)
+    utils_ui.print(custom_message)
 
 
 def get_usage_prog(parser):

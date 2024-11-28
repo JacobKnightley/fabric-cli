@@ -1,0 +1,108 @@
+import json
+import jmespath
+
+from fabric_cli.core import fab_logger
+
+# Redis and others built some custom functions
+# https://redis.io/docs/latest/integrate/redis-data-integration/reference/jmespath-custom-functions/
+
+
+# Search
+
+
+def search(input, expression, verbose=False):
+    if not expression:
+        max_depth = float("inf") if verbose else 4
+        paths = _get_json_paths(input, max_depth=max_depth)
+        return "\n".join(paths)
+    else:
+        try:
+            result = jmespath.search(expression, input, options=None)
+            if isinstance(result, (dict, list)):
+                return json.dumps(result, indent=2)
+            return str(result)
+        except Exception as e:
+            if "." or "*" == expression:
+                return json.dumps(input, indent=2)
+            else:
+                fab_logger.log_error(
+                    "Not a valid jmespath query (https://jmespath.org)"
+                )
+                return None
+
+
+# Replace
+
+
+def replace(input, expression, new_value):
+    """
+    Replace the value of a property or subtree in a JSON structure using JMESPath.
+
+    :param data: The JSON object (as a dictionary).
+    :param expression: A JMESPath expression for the property to replace.
+    :param new_value: The new value to set.
+    :return: Updated JSON object.
+    """
+    # Split the expression to identify parent and key
+    parts = expression.split(".")
+
+    # Handle array indices in the path (e.g., "roleAssignments[0].id")
+    for i, part in enumerate(parts):
+        if "[" in part and "]" in part:
+            key, index = part.split("[")
+            index = int(index.rstrip("]"))  # Extract and convert index
+            parts[i] = f"{key}[{index}]"
+        else:
+            parts[i] = part
+
+    # Identify the parent container and target key
+    parent_expr = ".".join(parts[:-1])  # Parent container expression
+    key = parts[-1]  # Target key or array index
+
+    # Locate the parent container using JMESPath
+    parent = jmespath.search(parent_expr, input)
+    if parent is None:
+        raise ValueError(f"Cannot locate parent for expression '{expression}'")
+
+    # Update the target key or array index
+    if "[" in key and "]" in key:  # Handle array index
+        index = int(key.strip("[]"))
+        if not isinstance(parent, list) or index >= len(parent):
+            raise IndexError(f"Index out of range for '{key}'")
+        parent[index] = new_value
+    else:  # Handle regular keys
+        if not isinstance(parent, dict):
+            raise ValueError(f"Parent for '{key}' is not a dictionary.")
+        parent[key] = new_value
+
+    return input
+
+
+def _get_json_paths(json_obj, current_path="", depth=0, max_depth=4):
+    paths = []
+
+    if isinstance(json_obj, dict):
+        # If the current object is a dictionary, traverse its keys
+        for key, value in json_obj.items():
+            new_path = f"{current_path}.{key}" if current_path else key
+            if depth < max_depth:
+                paths.extend(_get_json_paths(value, new_path, depth + 1, max_depth))
+            else:
+                # If we've reached max depth, only add the path
+                paths.append(new_path)
+
+    elif isinstance(json_obj, list):
+        # If the current object is a list, traverse its items
+        for idx, value in enumerate(json_obj):
+            new_path = f"{current_path}[{idx}]"
+            if depth < max_depth:
+                paths.extend(_get_json_paths(value, new_path, depth + 1, max_depth))
+            else:
+                # If we've reached max depth, only add the path
+                paths.append(new_path)
+
+    else:
+        # If it's neither a dictionary nor a list, it's a leaf node (a scalar value)
+        paths.append(current_path)
+
+    return paths

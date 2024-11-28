@@ -99,11 +99,7 @@ def append_file(args, content, position):
     args.uri = f"{args.to_path}?action=append&position={position}"
     args.method = "patch"
     args.audience = "storage"
-    args.headers = {
-        "Content-Length": str(len(content))
-        # "x-ms-date": str(utc_now_rfc1123),
-        # "x-ms-vsersion": "2019-12-12"
-    }
+    args.headers = {"Content-Length": str(len(content))}
 
     response = fabric_api.do_request(args, data=content)
 
@@ -114,12 +110,7 @@ def flush_file(args, position):
     args.uri = f"{args.to_path}?action=flush&position={position}"
     args.method = "patch"
     args.audience = "storage"
-    args.headers = {
-        "Content-Length": "0",
-        # 'x-ms-content-type': ""
-        # "x-ms-date": str(utc_now_rfc1123),
-        # "x-ms-vsersion": "2019-12-12"
-    }
+    args.headers = {"Content-Length": "0"}
 
     response = fabric_api.do_request(args)
 

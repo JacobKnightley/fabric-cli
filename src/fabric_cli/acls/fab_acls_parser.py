@@ -1,15 +1,15 @@
 from fabric_cli.core import fab_constant
-from fabric_cli.utils import fab_ui as ui
-from fabric_cli.utils import fab_error_parser as error_parser
+from fabric_cli.utils import fab_ui as utils_ui
+from fabric_cli.utils import fab_error_parser as utils_error_parser
 from fabric_cli.acls import fab_acls as acls
 
 
 commands = {
     "Commands": {
-        ui.get_os_specific_command(
+        utils_ui.get_os_specific_command(
             "ls"
         ): "List ACLs for a workspace, item, or OneLake.",
-        ui.get_os_specific_command("rm"): "Remove an ACL from a workspace.",
+        utils_ui.get_os_specific_command("rm"): "Remove an ACL from a workspace.",
         "set": "Set access controls on a workspace.",
         "get": "Get ACL details for a workspace, item or OneLake.",
     },
@@ -38,7 +38,7 @@ def register_parser(subparsers):
         help="Show detailed output. Optional",
     )
 
-    ls_parser.usage = f"{error_parser.get_usage_prog(ls_parser)}"
+    ls_parser.usage = f"{utils_error_parser.get_usage_prog(ls_parser)}"
     ls_parser.set_defaults(func=acls.ls_command)
 
     # Subcommand for 'rm'
@@ -62,7 +62,7 @@ def register_parser(subparsers):
     )
     rm_parser.add_argument("-f", "--force", action="store_true", help="Force. Optional")
 
-    rm_parser.usage = f"{error_parser.get_usage_prog(rm_parser)}"
+    rm_parser.usage = f"{utils_error_parser.get_usage_prog(rm_parser)}"
     rm_parser.set_defaults(func=acls.rm_command)
 
     # Subcommand for 'get'
@@ -90,7 +90,7 @@ def register_parser(subparsers):
         help="Output path for export. Optional",
     )
 
-    get_parser.usage = f"{error_parser.get_usage_prog(get_parser)}"
+    get_parser.usage = f"{utils_error_parser.get_usage_prog(get_parser)}"
     get_parser.set_defaults(func=acls.get_command)
 
     # Subcommand for 'set'
@@ -119,9 +119,9 @@ def register_parser(subparsers):
         "-f", "--force", action="store_true", help="Force. Optional"
     )
 
-    set_parser.usage = f"{error_parser.get_usage_prog(set_parser)}"
+    set_parser.usage = f"{utils_error_parser.get_usage_prog(set_parser)}"
     set_parser.set_defaults(func=acls.set_command)
 
 
 def show_help(args):
-    ui.display_help(commands, custom_header=fab_constant.COMMAND_ACLS_DESCRIPTION)
+    utils_ui.display_help(commands, custom_header=fab_constant.COMMAND_ACLS_DESCRIPTION)

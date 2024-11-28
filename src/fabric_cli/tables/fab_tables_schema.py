@@ -1,17 +1,18 @@
 import json
 
-from fabric_cli.utils import fab_util as utils
-from fabric_cli.utils import fab_ui as ui
-from fabric_cli.utils import fab_handle_context as handle_context
-from fabric_cli.client import fab_api_onelake as onelake_api
-from fabric_cli.utils.fab_custom_exception import CustomError
 from fabric_cli.core.fab_hiearchy import OneLakeItem
+from fabric_cli.utils import fab_util as utils
+from fabric_cli.utils import fab_ui as utils_ui
+from fabric_cli.utils import fab_handle_context as handle_context
+from fabric_cli.utils.fab_custom_exception import CustomError
+
+from fabric_cli.client import fab_api_onelake as onelake_api
 
 
 def exec_command(args):
     schema = _extract_schema_from_commit_logs(args)
     if schema:
-        ui.print_done("Schema extracted successfully")
+        utils_ui.print_done("Schema extracted successfully")
         _pretty_print_schema(schema)
     else:
         raise CustomError("Failed to extract schema")
@@ -19,7 +20,7 @@ def exec_command(args):
 
 def _pretty_print_schema(schema):
     _schema = json.loads(schema)["fields"]
-    ui.print_entries_unix_style(_schema, ["name", "type"], header=True)
+    utils_ui.print_entries_unix_style(_schema, ["name", "type"], header=True)
 
 
 def _get_commit_logs(args):

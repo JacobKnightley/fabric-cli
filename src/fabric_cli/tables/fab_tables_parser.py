@@ -1,6 +1,6 @@
 from fabric_cli.core import fab_constant
-from fabric_cli.utils import fab_ui as ui
-from fabric_cli.utils import fab_error_parser as error_parser
+from fabric_cli.utils import fab_ui as utils_ui
+from fabric_cli.utils import fab_error_parser as utils_error_parser
 from fabric_cli.tables import fab_tables as tables
 
 commands = {
@@ -34,7 +34,7 @@ def register_parser(subparsers):
     )
     schema_parser.add_argument("path", nargs="+", help="Path to the Delta Lake table")
 
-    schema_parser.usage = f"{error_parser.get_usage_prog(schema_parser)}"
+    schema_parser.usage = f"{utils_error_parser.get_usage_prog(schema_parser)}"
     schema_parser.set_defaults(func=tables.schema_command)
 
     # Subcommand for 'load'
@@ -82,7 +82,7 @@ def register_parser(subparsers):
     #     "-w", "--wait", action="store_true", help="Wait for the job to finish. Optional"
     # )
 
-    load_parser.usage = f"{error_parser.get_usage_prog(load_parser)}"
+    load_parser.usage = f"{utils_error_parser.get_usage_prog(load_parser)}"
     load_parser.set_defaults(func=tables.load_command)
 
     # Subcommand for 'vacuum'
@@ -108,7 +108,7 @@ def register_parser(subparsers):
     #     "-w", "--wait", help="Wait for the job to finish. Optional", action="store_true"
     # )
 
-    vacuum_parser.usage = f"{error_parser.get_usage_prog(vacuum_parser)}"
+    vacuum_parser.usage = f"{utils_error_parser.get_usage_prog(vacuum_parser)}"
     vacuum_parser.set_defaults(func=tables.vacuum_command)
 
     # Subcommand for 'optimize'
@@ -138,9 +138,11 @@ def register_parser(subparsers):
     #     "-w", "--wait", help="Wait for the job to finish. Optional", action="store_true"
     # )
 
-    optimize_parser.usage = f"{error_parser.get_usage_prog(optimize_parser)}"
+    optimize_parser.usage = f"{utils_error_parser.get_usage_prog(optimize_parser)}"
     optimize_parser.set_defaults(func=tables.optimize_command)
 
 
 def show_help(args):
-    ui.display_help(commands, custom_header=fab_constant.COMMAND_TABLES_DESCRIPTION)
+    utils_ui.display_help(
+        commands, custom_header=fab_constant.COMMAND_TABLES_DESCRIPTION
+    )

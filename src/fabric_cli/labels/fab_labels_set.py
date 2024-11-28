@@ -5,10 +5,10 @@ from fabric_cli.core.fab_hiearchy import (
     Item,
 )
 from fabric_cli.core import fab_state_config
-from fabric_cli.utils import fab_ui as ui
-from fabric_cli.client import fab_api_labels as api_labels
-from fabric_cli.core.fab_commands import Command
+from fabric_cli.utils import fab_ui as utils_ui
 from fabric_cli.utils.fab_custom_exception import CustomError
+
+from fabric_cli.client import fab_api_labels as api_labels
 
 
 def exec_command(args, context):
@@ -19,7 +19,7 @@ def exec_command(args, context):
 
 
 def _set_label_item(item: Item, args):
-    if not (args.force or ui.prompt_confirm()):
+    if not (args.force or utils_ui.prompt_confirm()):
         fab_logger.log_warning(
             fab_constant.WARNING_OPERATION_CANCELLED, args.command_path
         )
@@ -33,7 +33,7 @@ def _set_label_item(item: Item, args):
         fab_logger.log_warning(
             f"Id not found for label '{args.name}'", args.command_path
         )
-        ui.print_grey(
+        utils_ui.print_grey(
             f"Label definitions ({fab_state_config.get_config(fab_constant.FAB_DEFINITION_LABELS)})"
         )
         return
@@ -46,7 +46,7 @@ def _set_label_item(item: Item, args):
         }
     )
 
-    ui.print_grey(f"Setting '{args.name}' label...")
+    utils_ui.print_grey(f"Setting '{args.name}' label...")
     response = api_labels.set_sensi_labels(args, payload)
 
     if response.status_code == 403:
@@ -55,7 +55,7 @@ def _set_label_item(item: Item, args):
             f"label {args.labels_command}",
         )
     elif response.status_code == 200:
-        ui.print_done("Label set")
+        utils_ui.print_done("Label set")
 
 
 # Utils

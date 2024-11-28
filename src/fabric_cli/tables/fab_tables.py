@@ -1,18 +1,17 @@
 import json
 
-from fabric_cli.core import fab_logger
 from fabric_cli.core import fab_constant
+from fabric_cli.core.fab_commands import Command
+from fabric_cli.core.fab_hiearchy import OneLakeItem
+from fabric_cli.core.fab_types import OneLakeItemType
 from fabric_cli.tables import fab_tables_schema as tables_schema
 from fabric_cli.tables import fab_tables_load as tables_load
 from fabric_cli.tables import fab_tables_opt as tables_opt
-from fabric_cli.utils import fab_ui as ui
-from fabric_cli.utils import fab_json_storage as json_storage
+from fabric_cli.utils import fab_ui as utils_ui
+from fabric_cli.utils import fab_storage as utils_storage
 from fabric_cli.utils import fab_handle_context as handle_context
 from fabric_cli.utils.fab_custom_exception import CustomError
-from fabric_cli.core.fab_commands import Command
 from fabric_cli.utils.fab_error_parser import handle_custom_exceptions
-from fabric_cli.core.fab_hiearchy import OneLakeItem
-from fabric_cli.core.fab_types import OneLakeItemType
 
 
 @handle_custom_exceptions()
@@ -20,7 +19,7 @@ def schema_command(args):
     context = handle_context.get_command_context(args.path)
     context.check_command_support(Command.TABLE_SCHEMA)
     _add_table_props_to_args(args, context)
-    ui.print_grey(f"Getting schema for '{args.table_name}' table...")
+    utils_ui.print_grey(f"Getting schema for '{args.table_name}' table...")
     tables_schema.exec_command(args)
 
 
@@ -32,12 +31,14 @@ def load_command(args):
     _add_table_props_to_args(args, context)
     # TODO: Make it work with both local and remote files
     if args.input != ["{}"]:
-        configuration = json_storage.read_from_storage(args.input)
+        configuration = utils_storage.read_from_storage(args.input)
         args.configuration = json.dumps(configuration)
     else:
         args.configuration = "{}"
     args.input = None
-    ui.print_grey(f"Loading the '{args.table_name}' table. It may take some time...")
+    utils_ui.print_grey(
+        f"Loading the '{args.table_name}' table. It may take some time..."
+    )
     tables_load.exec_command(args, context)
 
 
@@ -52,7 +53,9 @@ def vacuum_command(args):
         "vacuumSettings": {"retentionPeriod": retention_period},
     }
     args.configuration = json.dumps(vacuum_config)
-    ui.print_grey(f"Vacuuming the '{args.table_name}' table. It may take some time...")
+    utils_ui.print_grey(
+        f"Vacuuming the '{args.table_name}' table. It may take some time..."
+    )
     tables_opt.exec_command(args)
 
 
@@ -72,7 +75,9 @@ def optimize_command(args):
         optimize_config["optimizeSettings"]["zOrderBy"] = zorder_list
 
     args.configuration = json.dumps(optimize_config)
-    ui.print_grey(f"Optimizing the '{args.table_name}' table. It may take some time...")
+    utils_ui.print_grey(
+        f"Optimizing the '{args.table_name}' table. It may take some time..."
+    )
     tables_opt.exec_command(args)
 
 

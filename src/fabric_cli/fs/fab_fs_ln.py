@@ -6,21 +6,18 @@ from fabric_cli.core import fab_logger
 from fabric_cli.core import fab_constant
 from fabric_cli.core.fab_hiearchy import (
     FabricElement,
-    Tenant,
-    Workspace,
-    Item,
     OneLakeItem,
 )
-from fabric_cli.core.fab_commands import Command
-from fabric_cli.utils import fab_ui as ui
-from fabric_cli.client import fab_api_shortcuts as shortcut_api
+from fabric_cli.utils import fab_ui as utils_ui
 from fabric_cli.utils import fab_handle_context as handle_context
 from fabric_cli.utils.fab_custom_exception import CustomError
+
+from fabric_cli.client import fab_api_shortcuts as shortcut_api
 
 
 def exec_command(args, context: FabricElement):
 
-    if not (args.force or ui.prompt_confirm()):
+    if not (args.force or utils_ui.prompt_confirm()):
         fab_logger.log_warning(
             fab_constant.WARNING_OPERATION_CANCELLED, args.command_path
         )
@@ -90,7 +87,7 @@ def _create_shortcut_from_json(args, target_json):
         "target": {args.type: target_json},
     }
     response = shortcut_api.create_shortcut(args, payload)
-    ui.print_done(f"{args.command_path}: shortcut created \n{response.text}")
+    utils_ui.print_done(f"{args.command_path}: shortcut created \n{response.text}")
 
 
 # Utils

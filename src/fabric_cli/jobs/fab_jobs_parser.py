@@ -1,7 +1,8 @@
 from fabric_cli.core import fab_constant
-from fabric_cli.utils import fab_ui as ui
-from fabric_cli.utils import fab_error_parser as error_parser
 from fabric_cli.jobs import fab_jobs as jobs
+from fabric_cli.utils import fab_ui as utils_ui
+from fabric_cli.utils import fab_error_parser as utils_error_parser
+
 
 commands = {
     "Commands": {
@@ -36,7 +37,7 @@ def register_parser(subparsers):
         "-i", "--input", nargs="+", help="JSON payload, inline or path. Optional"
     )
 
-    start_parser.usage = f"{error_parser.get_usage_prog(start_parser)}"
+    start_parser.usage = f"{utils_error_parser.get_usage_prog(start_parser)}"
     start_parser.set_defaults(func=jobs.run_command)
 
     # Subcommand for 'run'
@@ -54,7 +55,7 @@ def register_parser(subparsers):
         "-i", "--input", nargs="+", help="JSON payload, inline or path. Optional"
     )
 
-    run_parser.usage = f"{error_parser.get_usage_prog(run_parser)}"
+    run_parser.usage = f"{utils_error_parser.get_usage_prog(run_parser)}"
     run_parser.set_defaults(func=jobs.run_command)
 
     # Subcommand for 'run_list'
@@ -76,7 +77,7 @@ def register_parser(subparsers):
         "--schedule", help="Schedule runs. Optional", action="store_true"
     )
 
-    run_list_parser.usage = f"{error_parser.get_usage_prog(run_list_parser)}"
+    run_list_parser.usage = f"{utils_error_parser.get_usage_prog(run_list_parser)}"
     run_list_parser.set_defaults(func=jobs.run_list_command)
 
     # Subcommand for 'run_cancel'
@@ -104,7 +105,7 @@ def register_parser(subparsers):
         "-w", "--wait", action="store_true", help="Wait for the job to cancel. Optional"
     )
 
-    run_cancel_parser.usage = f"{error_parser.get_usage_prog(run_cancel_parser)}"
+    run_cancel_parser.usage = f"{utils_error_parser.get_usage_prog(run_cancel_parser)}"
     run_cancel_parser.set_defaults(func=jobs.run_cancel_command)
 
     # Subcommand for 'run_sch'
@@ -129,7 +130,7 @@ def register_parser(subparsers):
         "--enable", action="store_true", help="Enable schedule. Optional"
     )
 
-    run_sch_parser.usage = f"{error_parser.get_usage_prog(run_sch_parser)}"
+    run_sch_parser.usage = f"{utils_error_parser.get_usage_prog(run_sch_parser)}"
     run_sch_parser.set_defaults(func=jobs.run_sch_command)
 
     # Subcommand for 'run_update'
@@ -185,9 +186,9 @@ def register_parser(subparsers):
     run_status_parser.add_argument(
         "--schedule", action="store_true", help="Schedule runs. Optional"
     )
-    run_status_parser.usage = f"{error_parser.get_usage_prog(run_status_parser)}"
+    run_status_parser.usage = f"{utils_error_parser.get_usage_prog(run_status_parser)}"
     run_status_parser.set_defaults(func=jobs.run_status_command)
 
 
 def show_help(args):
-    ui.display_help(commands, custom_header=fab_constant.COMMAND_JOBS_DESCRIPTION)
+    utils_ui.display_help(commands, custom_header=fab_constant.COMMAND_JOBS_DESCRIPTION)

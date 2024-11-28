@@ -1,18 +1,12 @@
 import json
-import time
 
-from fabric_cli.core import fab_logger
 from fabric_cli.core.fab_hiearchy import (
-    FabricElement,
-    Tenant,
-    Workspace,
     Item,
-    OneLakeItem,
 )
 from fabric_cli.jobs import fab_jobs as jobs
-from fabric_cli.utils import fab_ui as ui
+from fabric_cli.utils import fab_ui as utils_ui
+
 from fabric_cli.client import fab_api_jobs as jobs_api
-from fabric_cli.core.fab_commands import Command
 
 
 def exec_command(args, item: Item):
@@ -26,7 +20,7 @@ def exec_command(args, item: Item):
 
     if response.status_code == 202:
         if args.wait:
-            ui.print_grey(f"∟ Job instance '{job_instance_id}' created")
+            utils_ui.print_grey(f"∟ Job instance '{job_instance_id}' created")
             # retry_after = int(response.headers.get("Retry-After"))
             jobs.wait_for_job_completion(
                 args.ws_id,
@@ -36,7 +30,7 @@ def exec_command(args, item: Item):
                 retry_count=50,
             )
         else:
-            ui.print_done(f"Job instance '{job_instance_id}' created")
-            ui.print_grey(
+            utils_ui.print_done(f"Job instance '{job_instance_id}' created")
+            utils_ui.print_grey(
                 f"→ See status '$job run-status {item.get_path()} --id {job_instance_id}'"
             )

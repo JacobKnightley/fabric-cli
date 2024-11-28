@@ -1,14 +1,13 @@
-from datetime import datetime
+import requests, time, json
+from requests.adapters import HTTPAdapter, Retry
+
 from fabric_cli.core import fab_logger
 from fabric_cli.core import fab_constant
 from fabric_cli.utils.fab_auth import FabAuth
 
 from fabric_cli.utils import fab_files as files_utils
 from fabric_cli.utils.fab_custom_exception import CustomError, FabricAPIError
-from fabric_cli.utils import fab_ui as ui
-
-import requests, time, json
-from requests.adapters import HTTPAdapter, Retry
+from fabric_cli.utils import fab_ui as utils_ui
 
 
 class ApiResponse:
@@ -138,7 +137,9 @@ def do_request(
             match response.status_code:
                 case 401:
                     if check_token_expired(response):
-                        ui.print_info("Access token expired. Renewing access token...")
+                        utils_ui.print_info(
+                            "Access token expired. Renewing access token..."
+                        )
                         FabAuth().refresh_token(scope)
                         continue
                     raise CustomError(
@@ -152,7 +153,7 @@ def do_request(
                     )
                 case 429:
                     retry_after = int(response.headers["Retry-After"])
-                    ui.print_info(
+                    utils_ui.print_info(
                         f"Rate limit exceeded. {attempt}º retrying attemp in {retry_after} seconds"
                     )
                     time.sleep(retry_after)
@@ -163,7 +164,7 @@ def do_request(
                         text=response.text,
                         headers=response.headers,
                     )
-                    ui.print_info(f"Operation started. Polling for result...")
+                    utils_ui.print_info(f"Operation started. Polling for result...")
                     return handle_long_running_op(args, api_response)
                 case c if c in [200, 201, 202, 204]:
                     api_response = ApiResponse(
@@ -193,7 +194,7 @@ def handle_successful_response(args, response: ApiResponse):
 
     # In ADLS Gen2 / Onelake, check for x-ms-continuation token in response headers
     if "x-ms-continuation" in response.headers:
-        ui.print_info(
+        utils_ui.print_info(
             f"Continuation token found for Onelake. Fetching next page of results..."
         )
         _continuation_token = response.headers["x-ms-continuation"]
@@ -203,7 +204,7 @@ def handle_successful_response(args, response: ApiResponse):
             _text = json.loads(response.text)
             if _text and "continuationToken" in _text:
                 _continuation_token = _text["continuationToken"]
-                ui.print_info(
+                utils_ui.print_info(
                     f"Continuation token found for Fabric. Fetching next page of results..."
                 )
 
@@ -289,9 +290,9 @@ def fetch_operation_result(args, uri, original_response):
 def log_operation_progress(result_json):
     percentage_complete = result_json.get("percentageComplete")
     if percentage_complete is None:
-        ui.print_info("Operation is running...")
+        utils_ui.print_info("Operation is running...")
     else:
-        ui.print_info(f"Operation is running... {percentage_complete}% complete")
+        utils_ui.print_info(f"Operation is running... {percentage_complete}% complete")
 
 
 def check_token_expired(response):

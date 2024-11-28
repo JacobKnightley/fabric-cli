@@ -8,8 +8,8 @@ from fabric_cli.core.fab_hiearchy import (
 )
 from fabric_cli.core.fab_types import OneLakeItemType
 from fabric_cli.utils import fab_util as utils
-from fabric_cli.utils import fab_ui as ui
-from fabric_cli.utils import fab_mem_store as mem_store
+from fabric_cli.utils import fab_ui as utils_ui
+from fabric_cli.utils import fab_mem_store as utils_mem_store
 
 from fabric_cli.client import fab_api_workspace as workspace_api
 from fabric_cli.client import fab_api_item as item_api
@@ -36,30 +36,30 @@ def _rm_workspace(workspace, args, force_delete):
     args.ws_id = workspace.get_id()
     args.name = workspace.get_name()
 
-    ws_items: list[Item] = mem_store.get_workspace_items(workspace)
+    ws_items: list[Item] = utils_mem_store.get_workspace_items(workspace)
     if force_delete:
-        ui.print_grey(f"This will delete {len(ws_items)} underlying items")
+        utils_ui.print_grey(f"This will delete {len(ws_items)} underlying items")
 
         if workspace_api.delete_workspace(args, force_delete):
             # Remove from mem_store
-            mem_store.delete_workspace_from_cache(workspace)
+            utils_mem_store.delete_workspace_from_cache(workspace)
     else:
         if ws_items:
             sorted_items = [item for item in ws_items]
             sorted_items = sorted(sorted_items, key=lambda item: item.get_name())
 
             names = [item.get_name() for item in sorted_items]
-            selected_items = ui.prompt_select_items(
+            selected_items = utils_ui.prompt_select_items(
                 "Select items you want to delete:", names
             )
             if selected_items:
                 for item in selected_items:
-                    ui.print_grey(item)
-                ui.print_grey("------------------------------")
+                    utils_ui.print_grey(item)
+                utils_ui.print_grey("------------------------------")
                 filtered_items = [
                     item for item in sorted_items if item.get_name() in selected_items
                 ]
-                if ui.prompt_confirm():
+                if utils_ui.prompt_confirm():
                     for item in filtered_items:
                         args.id = item.get_id()
                         args.name = item.get_name()
@@ -68,13 +68,17 @@ def _rm_workspace(workspace, args, force_delete):
                         if item_api.delete_item(
                             args, bypass_confirmation=True, debug=False
                         ):
-                            ui.print_done(f"'{args.name}.{args.item_type}' deleted")
+                            utils_ui.print_done(
+                                f"'{args.name}.{args.item_type}' deleted"
+                            )
 
                             # Remove from mem_store
-                            mem_store.delete_item_from_cache(item)
+                            utils_mem_store.delete_item_from_cache(item)
 
-                    ui.print("\n")
-                    ui.print_done(f"{len(selected_items)} items deleted successfully")
+                    utils_ui.print("\n")
+                    utils_ui.print_done(
+                        f"{len(selected_items)} items deleted successfully"
+                    )
         else:
             fab_logger.log_warning(
                 "Empty workspace. Use -f to remove it", args.command_path
@@ -93,7 +97,7 @@ def _rm_item(item, args, force_delete):
 
     if item_api.delete_item(args, force_delete):
         # Remove from mem_store
-        mem_store.delete_item_from_cache(item)
+        utils_mem_store.delete_item_from_cache(item)
 
 
 # OneLake - Shortcut, File and Folder

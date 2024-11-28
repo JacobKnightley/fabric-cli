@@ -1,11 +1,11 @@
 from fabric_cli.core import fab_constant, fab_logger
 from fabric_cli.core import fab_state_config
-from fabric_cli.utils import fab_ui as ui
+from fabric_cli.core.fab_commands import Command
+from fabric_cli.utils import fab_ui as utils_ui
 from fabric_cli.utils import fab_handle_context as handle_context
 from fabric_cli.utils.fab_error_parser import handle_custom_exceptions
 from fabric_cli.labels import fab_labels_set as labels_set
 from fabric_cli.labels import fab_labels_rm as labels_rm
-from fabric_cli.core.fab_commands import Command
 
 
 @handle_custom_exceptions()
@@ -33,6 +33,6 @@ def _read_labels_definition(args):
         fab_logger.log_warning(
             "Label definitions for CLI not set", f"label {args.labels_command}"
         )
-        ui.print_grey("→ Run '$config set fab_definition_labels <json_path>'")
+        utils_ui.print_grey("→ Run '$config set fab_definition_labels <json_path>'")
         return False
     return True

@@ -1,6 +1,6 @@
 from fabric_cli.core import fab_constant
-from fabric_cli.utils import fab_ui as ui
-from fabric_cli.utils import fab_error_parser as error_parser
+from fabric_cli.utils import fab_ui as utils_ui
+from fabric_cli.utils import fab_error_parser as utils_error_parser
 from fabric_cli.auth import fab_auth as auth
 
 
@@ -40,7 +40,7 @@ def register_parser(subparsers):
         "-t", "--tenant", metavar="", required=False, help="Tenant ID"
     )
 
-    login_parser.usage = f"{error_parser.get_usage_prog(login_parser)}"
+    login_parser.usage = f"{utils_error_parser.get_usage_prog(login_parser)}"
     login_parser.set_defaults(func=auth.init)
 
     # Subcommand for 'logout'
@@ -48,15 +48,15 @@ def register_parser(subparsers):
         "logout", help="Execute logout command.", examples=[]
     )
 
-    logout_parser.usage = f"{error_parser.get_usage_prog(logout_parser)}"
+    logout_parser.usage = f"{utils_error_parser.get_usage_prog(logout_parser)}"
     logout_parser.set_defaults(func=auth.logout)
 
     # Subcommand for 'status'
     status_parser = auth_subparsers.add_parser("status", examples=[])
 
-    status_parser.usage = f"{error_parser.get_usage_prog(status_parser)}"
+    status_parser.usage = f"{utils_error_parser.get_usage_prog(status_parser)}"
     status_parser.set_defaults(func=auth.status)
 
 
 def show_help(args):
-    ui.display_help(commands, custom_header=fab_constant.COMMAND_AUTH_DESCRIPTION)
+    utils_ui.display_help(commands, custom_header=fab_constant.COMMAND_AUTH_DESCRIPTION)

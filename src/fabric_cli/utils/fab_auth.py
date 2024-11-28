@@ -5,9 +5,10 @@ import os
 
 from fabric_cli.core import fab_logger
 from fabric_cli.core.fab_hiearchy import Tenant
-from fabric_cli.utils.fab_custom_exception import CustomError
-from fabric_cli.utils import fab_ui as ui
 from fabric_cli.core import fab_constant as con
+from fabric_cli.utils.fab_custom_exception import CustomError
+from fabric_cli.utils import fab_ui as utils_ui
+
 
 # https://msal-python.readthedocs.io/en/latest/
 
@@ -194,7 +195,7 @@ class FabAuth:
         )
 
     def print_auth_info(self):
-        ui.print_grey(json.dumps(self._get_auth_info(), indent=2))
+        utils_ui.print_grey(json.dumps(self._get_auth_info(), indent=2))
 
     def _is_token_defined(self, scope):
         match scope:

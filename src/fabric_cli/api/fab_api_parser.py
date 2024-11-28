@@ -1,5 +1,5 @@
 from fabric_cli.core import fab_constant
-from fabric_cli.utils import fab_error_parser as error_parser
+from fabric_cli.utils import fab_error_parser as utils_error_parser
 from fabric_cli.api import fab_api as api
 
 
@@ -56,5 +56,5 @@ def register_parser(subparsers):
         help="Include headers in output. Optional",
     )
 
-    api_parser.usage = f"{error_parser.get_usage_prog(api_parser)}"
+    api_parser.usage = f"{utils_error_parser.get_usage_prog(api_parser)}"
     api_parser.set_defaults(func=api.request_command)

@@ -11,8 +11,8 @@ from fabric_cli.core.fab_hiearchy import (
 from fabric_cli.core.fab_types import ItemType, format_mapping
 from fabric_cli.core import fab_state_config
 from fabric_cli.utils import fab_util as utils
-from fabric_cli.utils import fab_ui as ui
-from fabric_cli.utils import fab_mem_store as mem_store
+from fabric_cli.utils import fab_ui as utils_ui
+from fabric_cli.utils import fab_mem_store as utils_mem_store
 from fabric_cli.utils.fab_custom_exception import CustomError
 
 from fabric_cli.client import fab_api_workspace as workspace_api
@@ -51,7 +51,7 @@ def _mkdir_workspace(workspace: Workspace, args):
             "A workspace with the same name exists", fab_constant.ERROR_ALREADY_EXISTS
         )
 
-    ui.print_grey(fab_constant.INFO_MKDIR_CREATING_WORKSPACE)
+    utils_ui.print_grey(fab_constant.INFO_MKDIR_CREATING_WORKSPACE)
 
     payload = json.dumps(
         {
@@ -71,12 +71,12 @@ def _mkdir_workspace(workspace: Workspace, args):
 
     response = workspace_api.create_workspace(args, payload)
     if response.status_code in (200, 201):
-        ui.print_done(f"'{workspace.get_name()}' created")
+        utils_ui.print_done(f"'{workspace.get_name()}' created")
         data = json.loads(response.text)
         workspace._id = data["id"]
 
         # Add to mem_store
-        mem_store.upsert_workspace_to_cache(workspace)
+        utils_mem_store.upsert_workspace_to_cache(workspace)
 
 
 # Items
@@ -94,7 +94,7 @@ def _mkdir_item(item: Item, args):
     item_name = item.get_short_name()
     item_type = item.get_item_type()
 
-    ui.print_grey(f"Creating a new {item_type}...")
+    utils_ui.print_grey(f"Creating a new {item_type}...")
     args.item_type = str(item_type).lower()
 
     payload = json.dumps(
@@ -109,12 +109,12 @@ def _mkdir_item(item: Item, args):
 
     response = item_api.create_item(args, payload, item_uri=True)
     if response.status_code in (200, 201):
-        ui.print_done(f"'{item.get_name()}' created")
+        utils_ui.print_done(f"'{item.get_name()}' created")
         data = json.loads(response.text)
         item._id = data["id"]
 
         # Add to mem_store
-        mem_store.upsert_item_to_cache(item)
+        utils_mem_store.upsert_item_to_cache(item)
 
 
 # OneLake - Folder
@@ -141,13 +141,13 @@ def _mkdir_onelake_directory(onelake: OneLakeItem, args):
 
     if re.match(pattern, local_path):
 
-        ui.print_grey(f"Creating a new directory...")
+        utils_ui.print_grey(f"Creating a new directory...")
         args.directory = path_id
 
         response = onelake_api.create_dir(args)
 
         if response.status_code in (200, 201):
-            ui.print_done(f"'{path_name}' created")
+            utils_ui.print_done(f"'{path_name}' created")
     else:
         raise CustomError(
             fab_constant.WARNING_MKDIR_INVALID_ONELAKE, fab_constant.ERROR_NOT_SUPPORTED

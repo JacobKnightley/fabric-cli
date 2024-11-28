@@ -2,17 +2,14 @@ import json
 
 from fabric_cli.core import fab_constant
 from fabric_cli.core.fab_hiearchy import (
-    FabricElement,
-    Tenant,
-    Workspace,
-    Item,
     OneLakeItem,
 )
+from fabric_cli.utils import fab_ui as utils_ui
 from fabric_cli.utils.fab_custom_exception import CustomError
-from fabric_cli.utils import fab_ui as ui
+from fabric_cli.utils import fab_handle_context as handle_context
+
 from fabric_cli.client import fab_api_tables as tables_api
 from fabric_cli.client import fab_api_onelake as onelake_api
-from fabric_cli.utils import fab_handle_context as handle_context
 
 
 def exec_command(args, context: OneLakeItem):
@@ -59,6 +56,6 @@ def exec_command(args, context: OneLakeItem):
     response = tables_api.load_table(args, payload=json.dumps(_payload))
 
     if response.status_code == 202:
-        ui.print_done(f"Load table operation started")
+        utils_ui.print_done(f"Load table operation started")
     elif response.status_code in [200, 201]:
-        ui.print_done(f"Table '{args.table_name}' loaded successfully")
+        utils_ui.print_done(f"Table '{args.table_name}' loaded successfully")
