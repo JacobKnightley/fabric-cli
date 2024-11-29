@@ -389,6 +389,20 @@ def test_get_item_payloads():
     # Check that the payload is correct
     assert spark_job_def.get_payload(_base_payload) == _expected_payload
 
+    # Test EventHouse
+    event_house = Item(
+        name="item_name",
+        id="item_id",
+        parent=workspace,
+        item_type="EventHouse",
+    )
+
+    _expected_payload = {
+        "type": "Eventhouse",
+
+    # Check that the payload is correct
+    assert event_house.get_payload(_base_payload) == _expected_payload
+      
     # Test Report
     report = Item(
         name="item_name",

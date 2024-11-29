@@ -177,8 +177,8 @@ def print_entries_unix_style(entries, fields, header=False):
     widths = [w + 2 for w in widths]  # Adjust this value for more space if needed
     if header:
         print_grey(format_unix_style_field(fields, widths))
-        # Print a separator line
-        print_grey("-" * sum(widths))
+        # Print a separator line, offset of 1 for each field
+        print_grey("-" * (sum(widths) + len(widths)))
 
     for entry in entries:
         print_grey(format_unix_style_entry(entry, fields, widths))

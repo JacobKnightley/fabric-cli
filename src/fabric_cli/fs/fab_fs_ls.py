@@ -87,14 +87,17 @@ def _ls_virtual_workspace(virtual_workspace: VirtualWorkspace, args):
 def _ls_capacities(vws: VirtualWorkspace, args, show_details):
     capacities = utils_mem_store.get_capacities(vws.get_tenant())
     sorted_capacities = sorted(
-        [{"name": c.get_name(), "id": c.get_id()} for c in capacities],
+        [
+            {"name": c.get_name(), "id": c.get_id(), "displayName": c.get_short_name()}
+            for c in capacities
+        ],
         key=lambda item: item["name"],
     )
 
     if show_details:
-        response = capacity_api.list_capacities(args)
-        if response.status_code in {200, 201}:
-            _capacities: list = json.loads(response.text)["value"]
+        fab_response = capacity_api.list_capacities(args)
+        if fab_response.status_code in {200, 201}:
+            _capacities: list = json.loads(fab_response.text)["value"]
             for capacity in sorted_capacities:
                 capacity_details: dict[str, str] = next(
                     (c for c in _capacities if c["id"] == capacity["id"]), {}
@@ -103,7 +106,49 @@ def _ls_capacities(vws: VirtualWorkspace, args, show_details):
                 capacity["region"] = capacity_details.get("region", "Unknown")
                 capacity["state"] = capacity_details.get("state", "Unknown")
 
-    columns = ["name", "id", "sku", "region", "state"] if show_details else ["name"]
+        az_response = capacity_api.list_capacities_azure(args)
+        if az_response.status_code in {200, 201}:
+            _az_capacities: list = json.loads(az_response.text)["value"]
+            for capacity in sorted_capacities:
+                az_capacity_details: dict[str, str] = next(
+                    (c for c in _az_capacities if c["name"] == capacity["displayName"]),
+                    {},
+                )
+                # id is in the format /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-name/providers/Microsoft.Fabric/capacities/capacity-name
+                capacity["subscription_id"] = az_capacity_details.get(
+                    "id", "/subscriptions/Unknown/"
+                ).split("/")[2]
+                capacity["resource_group"] = az_capacity_details.get(
+                    "id", "/subscriptions/Unknown/resourceGroups/Unknown/"
+                ).split("/")[4]
+                _properties: dict | str = az_capacity_details.get("properties", {})
+                _administration: dict | str = (
+                    {}
+                    if isinstance(_properties, str)
+                    else _properties.get("administration", {})
+                )
+                capacity["admins"] = (
+                    {}
+                    if isinstance(_administration, str)
+                    else _administration.get("members", [])
+                )
+                capacity["tags"] = az_capacity_details.get("tags", "")
+
+    columns = (
+        [
+            "name",
+            "id",
+            "sku",
+            "region",
+            "state",
+            "subscription_id",
+            "resource_group",
+            "admins",
+            "tags",
+        ]
+        if show_details
+        else ["name"]
+    )
     utils_ui.print_entries_unix_style(sorted_capacities, columns, header=show_details)
 
 
