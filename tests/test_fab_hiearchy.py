@@ -336,3 +336,84 @@ def test_create_virtual_item_container():
     assert container.get_path() == "/My workspace.Personal/.sparkpools"
     assert container.get_path_id() == "/workspace_id"
     assert container.check_command_support(Command.FS_CD)
+
+
+def test_get_item_payloads():
+    tenant = Tenant(name="tenant_name", id="0000")
+    workspace = Workspace(
+        name="workspace_name", id="workspace_id", parent=tenant, type="Workspace"
+    )
+
+    _base_payload = {
+        "parts": {
+            "key": "value",
+        }
+    }
+
+    # Test Notebook
+    notebook = Item(
+        name="item_name",
+        id="item_id",
+        parent=workspace,
+        item_type="Notebook",
+    )
+
+    _expected_payload = {
+        "type": "Notebook",
+        "description": "Imported from fab",
+        "displayName": "item_name",
+        "definition": {"format": "ipynb", "parts": _base_payload["parts"]},
+    }
+
+    # Check that the payload is correct
+    assert notebook.get_payload(_base_payload) == _expected_payload
+
+    # Test Spark Job Definition
+    spark_job_def = Item(
+        name="item_name",
+        id="item_id",
+        parent=workspace,
+        item_type="SparkJobDefinition",
+    )
+
+    _expected_payload = {
+        "type": "SparkJobDefinition",
+        "description": "Imported from fab",
+        "displayName": "item_name",
+        "definition": {
+            "format": "SparkJobDefinitionV1",
+            "parts": _base_payload["parts"],
+        },
+    }
+
+    # Check that the payload is correct
+    assert spark_job_def.get_payload(_base_payload) == _expected_payload
+
+    # Test Report
+    report = Item(
+        name="item_name",
+        id="item_id",
+        parent=workspace,
+        item_type="Report",
+    )
+
+    _expected_payload = {
+        "type": "Report",
+        "description": "Imported from fab",
+        "displayName": "item_name",
+        "definition": _base_payload,
+    }
+
+    # Check that the payload is correct
+    assert report.get_payload(_base_payload) == _expected_payload
+
+    # Unsuported item
+    with pytest.raises(CustomError) as e:
+        unsupported_item = Item(
+            name="item_name",
+            id="item_id",
+            parent=workspace,
+            item_type="Lakehouse",
+        )
+        unsupported_item.get_payload(_base_payload)
+    assert e.value.status_code == fab_constant.WARNING_UNSUPPORTED_COMMAND

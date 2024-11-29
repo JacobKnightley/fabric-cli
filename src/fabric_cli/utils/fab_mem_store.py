@@ -41,8 +41,14 @@ def get_workspaces(tenant: Tenant) -> list[Workspace]:
     if response.status_code in (200, 201):
         data = json.loads(response.text)
         for item in data["value"]:
-            ws = Workspace(item["displayName"], item["id"], tenant, item["type"])
-            workspaces.append(ws)
+            try:
+                ws = Workspace(item["displayName"], item["id"], tenant, item["type"])
+                workspaces.append(ws)
+            except CustomError as e:
+                if e.status_code == fab_constant.WARNING_INVALID_WORKSPACE_TYPE:
+                    pass
+                else:
+                    raise e
 
     return workspaces
 
@@ -134,15 +140,22 @@ def get_capacities(tenant: Tenant) -> list[VirtualWorkspaceItem]:
     response = capacity_api.list_capacities(args)
     if response.status_code in (200, 201):
         data = json.loads(response.text)
-        capacities = [
-            VirtualWorkspaceItem(
-                item["displayName"],
-                item["id"],
-                tenant,
-                VirtualWorkspaceItemType.CAPACITY,
-            )
-            for item in data["value"]
-        ]
+        capacities = []
+        for cp in data["value"]:
+            try:
+                capacities.append(
+                    VirtualWorkspaceItem(
+                        cp["displayName"],
+                        cp["id"],
+                        tenant,
+                        VirtualWorkspaceItemType.CAPACITY,
+                    )
+                )
+            except CustomError as e:
+                if e.status_code == fab_constant.WARNING_INVALID_ITEM_TYPE:
+                    pass
+                else:
+                    raise e
 
     return capacities
 
@@ -242,15 +255,22 @@ def get_workspace_items(workspace: Workspace) -> list[Item]:
     # Seems to be a bug in the API, for which Mirrored Databases are duplicated, one as a MirroredDatabase and other as MirroredWarehouse
     if response.status_code in (200, 201):
         data = json.loads(response.text)
-        items = [
-            Item(
-                item["displayName"],
-                item["id"],
-                workspace,
-                item["type"],
-            )
-            for item in data["value"]
-        ]
+        items = []
+        for item in data["value"]:
+            try:
+                items.append(
+                    Item(
+                        item["displayName"],
+                        item["id"],
+                        workspace,
+                        item["type"],
+                    )
+                )
+            except CustomError as e:
+                if e.status_code == fab_constant.WARNING_INVALID_ITEM_TYPE:
+                    pass
+                else:
+                    raise e
 
     return items
 
@@ -338,15 +358,22 @@ def get_spark_pools(container: VirtualItemContainer) -> list[VirtualItem]:
     )
     if response.status_code in (200, 201):
         data = json.loads(response.text)
-        spark_pools = [
-            VirtualItem(
-                sp["name"],
-                sp["id"],
-                container,
-                str(VirtualItemType.SPARK_POOL),
-            )
-            for sp in data["value"]
-        ]
+        spark_pools = []
+        for sp in data["value"]:
+            try:
+                spark_pools.append(
+                    VirtualItem(
+                        sp["name"],
+                        sp["id"],
+                        container,
+                        str(VirtualItemType.SPARK_POOL),
+                    )
+                )
+            except CustomError as e:
+                if e.status_code == fab_constant.WARNING_INVALID_ITEM_TYPE:
+                    pass
+                else:
+                    raise e
 
     return spark_pools
 

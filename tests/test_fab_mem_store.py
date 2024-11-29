@@ -197,6 +197,40 @@ def test_delete_item_from_cache(monkeypatch):
     mem_store.get_workspace_items.cache.clear()
 
 
+def test_skip_unrecognized_item_type(monkeypatch):
+    mem_store.clear_caches()
+    # Mocking the get_workspaces function so that it does not make an API call
+    _items_from_api = {
+        "value": [
+            {"displayName": "itemName", "type": "Notebook", "id": "001"},
+            {"displayName": "otheritemName", "type": "Unrecognized", "id": "002"},
+        ]
+    }
+    tenant = Tenant("tenant_name", "0000")
+    workspace = Workspace("ws_name", "ws_id", tenant, "Workspace")
+    item = Item("itemName", "001", workspace, "Notebook")
+    _items_reply = [item]
+
+    # Mocking the get_workspaces function so that it does not make an API call
+    def mock_api_ls_workspaces(args, workspace_id):
+        status_code = 200
+        text = json.dumps(_items_from_api)
+        return type("", (), {"status_code": status_code, "text": text})
+
+    # Mocking the clear function
+    monkeypatch.setattr(workspace_api, "ls_workspace_items", mock_api_ls_workspaces)
+
+    # Assert that workspace cache works
+    assert mem_store.get_workspace_items(workspace) == _items_reply
+    assert mem_store.get_workspace_items.cache.currsize == 1
+    assert mem_store.get_item_id(workspace, item.get_name()) == item.get_id()
+    assert mem_store.get_item_id.cache.currsize == 1
+
+    # Clear the caches
+    mem_store.get_workspace_items.cache.clear()
+    mem_store.get_item_id.cache.clear()
+
+
 def test_clear_caches():
     mem_store.get_workspaces.cache.update({"key": "value"})
     mem_store.get_workspace_items.cache.update({"key": "value"})
