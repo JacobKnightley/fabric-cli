@@ -116,7 +116,6 @@ COMMAND_DESCRIBE_DESCRIPTION = "Show commands supported by each Fabric element o
 INFO_EXISTS_TRUE = "true"
 INFO_EXISTS_FALSE = "false"
 INFO_CP_COMPLETED = "Copy completed"
-INFO_MV_COMPLETED = "Item moved or renamed"
 INFO_MKDIR_CREATING_WORKSPACE = "Creating a new workspace..."
 INFO_FEATURE_NOT_SUPPORTED = "Feature is not supported yet"
 

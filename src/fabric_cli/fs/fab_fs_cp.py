@@ -1,4 +1,3 @@
-from fabric_cli.core import fab_logger
 from fabric_cli.core import fab_constant
 from fabric_cli.core.fab_hiearchy import (
     FabricElement,
@@ -17,18 +16,21 @@ from fabric_cli.client import fab_api_onelake as onelake_api
 def exec_command(args, from_context: FabricElement, to_context: FabricElement):
     args.from_path, args.to_path = from_context.get_path(), to_context.get_path()
 
+    # Source and target items must be same types
     if from_context.get_type() != to_context.get_type():
         raise CustomError(
             fab_constant.WARNING_INVALID_PATHS, fab_constant.ERROR_INVALID_INPUT
         )
 
-    if args.force:
-        fab_logger.log_warning("Executing with -f force. Use with caution!")
+    # Workspaces
 
     if isinstance(from_context, Workspace) and isinstance(to_context, Workspace):
-        fs_mv._move_workspace_if_types_match(
+        fs_mv._move_workspace_items_if_types_match(
             from_context, to_context, args, delete_from_item=False
         )
+
+    # Items
+
     elif isinstance(from_context, Item) and isinstance(to_context, Item):
         fs_mv._move_item_if_types_match(
             from_context,
@@ -37,6 +39,9 @@ def exec_command(args, from_context: FabricElement, to_context: FabricElement):
             delete_from_item=False,
             rename_supported=False,
         )
+
+    # OneLake - File
+
     elif isinstance(from_context, OneLakeItem) and isinstance(to_context, OneLakeItem):
         _copy_onelake(from_context, to_context, args)
     else:
@@ -46,6 +51,7 @@ def exec_command(args, from_context: FabricElement, to_context: FabricElement):
 
 
 def _copy_onelake(from_context: OneLakeItem, to_context: OneLakeItem, args):
+
     # TODO -r, maybe local must be import not cp
     from_path_id, from_path_name, to_path_id, to_path_name = (
         utils.obtain_id_names_for_onelake(from_context, to_context)

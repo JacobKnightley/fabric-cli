@@ -41,7 +41,6 @@ For a list of commands available in the CLI, see the [Commands page](cheatsheet.
 | `--file`           | Specify file path for `table load`                    |
 | `--format`         | Specify the format for `table load`                   |
 | `--id`             | Specify the ID for `job`                              |
-| `--lh_schema`      | Enable schema for `mkdir` lakehouse                   |
 | `--mode`           | Specify the operational mode for `table load`         |
 | `--retain_n_hours` | Retain specified hours for `table vacuum`             |
 | `--schedule`       | Set the job schedule for `job`                        |
@@ -49,5 +48,4 @@ For a list of commands available in the CLI, see the [Commands page](cheatsheet.
 | `--target`         | Specify the target for `ln`                           |
 | `--type`           | Specify the type  for `ln`                            |
 | `--vorder`         | Apply v-order for `table optimize`                    |
-| `--ws_capacity`    | Set the workspace capacity for `mkdir`                |
 | `--zorder`         | Apply Z-order indexing for `table optimize`           |

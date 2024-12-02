@@ -399,10 +399,14 @@ def test_get_item_payloads():
 
     _expected_payload = {
         "type": "Eventhouse",
+        "description": "Imported from fab",
+        "displayName": "item_name",
+        "definition": _base_payload,
+    }
 
     # Check that the payload is correct
     assert event_house.get_payload(_base_payload) == _expected_payload
-      
+
     # Test Report
     report = Item(
         name="item_name",

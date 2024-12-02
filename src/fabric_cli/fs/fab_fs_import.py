@@ -45,6 +45,11 @@ def _import_item(item: Item, args):
             # Get the payload
             payload = _get_payload_for_item_type(input_path, item)
 
+            if item.get_item_type() == ItemType.REPORT:
+                # Do the byPath to byConnection magic
+                # TODO talked to Rui
+                pass
+
             if item_exists:
                 fab_logger.log_warning(
                     "An item with the same name exists", args.command_path
