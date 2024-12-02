@@ -24,6 +24,10 @@ def do_delete_resource(args, debug=True):
         if debug:
             utils_ui.print_done(f"'{args.name}' deleted")
         return True
+    elif response.status_code in [201, 202]:
+        if debug:
+            utils_ui.print_done(f"'{args.name}' is being deleted")
+        return True
 
     return False
 
@@ -50,8 +54,7 @@ def do_start_resource(args, debug=True):
         if debug:
             utils_ui.print_done(f"'{args.name}' started")
         return True
-    elif response.status_code == 202:
-        # TODO: Handle Azure async response
+    elif response.status_code in [201, 202]:
         if debug:
             utils_ui.print_done(f"'{args.name}' is starting")
         return True
@@ -81,8 +84,7 @@ def do_stop_resource(args, debug=True):
         if debug:
             utils_ui.print_done(f"'{args.name}' stopped")
         return True
-    elif response.status_code == 202:
-        # TODO: Handle Azure async response
+    elif response.status_code in [201, 202]:
         if debug:
             utils_ui.print_done(f"'{args.name}' is stopping")
 
@@ -111,7 +113,7 @@ def do_assign_resource(args, payload, debug=True):
         if debug:
             utils_ui.print_done(f"'{args.name}' assigned")
         return True
-    elif response.status_code == 202:
+    elif response.status_code in [201, 202]:
         if debug:
             utils_ui.print_done(f"'{args.name}' is being assigned")
         return True
@@ -141,7 +143,7 @@ def do_unassign_resource(args, debug=True):
         if debug:
             utils_ui.print_done(f"'{args.name}' unassigned")
         return True
-    elif response.status_code == 202:
+    elif response.status_code in [201, 202]:
         if debug:
             utils_ui.print_done(f"'{args.name}' is being unassigned")
         return True
