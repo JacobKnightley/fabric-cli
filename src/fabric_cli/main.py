@@ -29,6 +29,7 @@ from fabric_cli.auth import fab_auth as login
 
 commands = {
     "Core Commands": {
+        "assign": "Assign an item to a workspace.",
         "cd": "Change to the specified directory.",
         utils_ui.get_os_specific_command(
             "cp"
@@ -49,7 +50,6 @@ commands = {
         "set": "Set a workspace or item property.",
         "start": "Start an item.",
         "stop": "Stop an item.",
-        "assign": "Assign an item to a workspace.",
         "unassign": "Unassign an item from a workspace.",
     },
     "Resource Commands": {

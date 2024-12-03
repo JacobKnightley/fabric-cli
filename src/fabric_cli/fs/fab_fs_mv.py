@@ -34,7 +34,7 @@ def exec_command(args, from_context: FabricElement, to_context: FabricElement):
         ):
             _move_onelake(from_context, to_context, args)
         else:
-            raise CustomError(fab_constant.WARNING_INVALID_PATHS)
+            raise CustomError(fab_constant.ERROR_NOT_SUPPORTED)
     else:
         raise CustomError(fab_constant.WARNING_INVALID_PATHS)
 

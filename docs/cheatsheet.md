@@ -5,6 +5,7 @@ Work seamlessly with Microsoft Fabric from the command line.
 
 ### Core commands
 
+- [fab assign](#fab-fs)
 - [fab cd](#fab-fs)
 - [fab cp (alias: copy)](#fab-fs)
 - [fab export](#fab-fs)
@@ -19,6 +20,9 @@ Work seamlessly with Microsoft Fabric from the command line.
 - [fab pwd](#fab-fs)
 - [fab rm (alias: del)](#fab-fs)
 - [fab set](#fab-fs)
+- [fab start](#fab-fs)
+- [fab stop](#fab-fs)
+- [fab unassign](#fab-fs)
 
 
 ### Resource commands
@@ -46,6 +50,7 @@ $ fab -c "[command] <args> [flags]"
 
 | Subcommand | Description | Example |
 |---------|-------------|---------|
+| `assign` | Assign an item to a workspace | `TBD` |
 | `cd` | Change to the specified directory | `cd <path>` |
 | `cp` (copy) | Copy an item or file | `cp <from_path> <to_path> [-f]` |
 | `export` | Export an item | `export <path> [-o <output_path>*] [-f] ` |
@@ -53,13 +58,16 @@ $ fab -c "[command] <args> [flags]"
 | `import` | Import an item (create/modify) | `import <path> [-i <input_path>*] [-f]` |
 | `ln` (mklink) | Create a shortcut | `ln <path> [--type <type>] [--target <target>] [-i <input>] [-f]` |
 | `ls` (dir) | List workspaces, items, and files | `ls <path> [-l]` |
-| `mkdir` (create) | Create a new workspace, item, or directory | `mkdir <ws_name>.workspace [--ws_capacity]`|
+| `mkdir` (create) | Create a new workspace, item, or directory | `mkdir <ws_name>.workspace [-P <params>]`|
 | `mv` (move) | Move or rename an item or file | `mv <from_path> <to_path> [-f]` |
 | `open` | Open a workspace or item in browser | `open <path>` |
 | `pwd` | Print the current working directory | `pwd` |
 | `rm` (del) | Delete a workspace, item, or file | `rm <path> [-f]` |
 | `set` | Set a workspace or item property | `set <path> [-q <jmespath_query>*] [-i <input_to_replace>*] [-f]` |
 | `get` | Get a workspace or item property | `get <path> [-q <jmespath_query>] [-o <output_path>] [-v]` |
+| `start` | Start an item | `TBD` |
+| `stop` | Stop an item | `TBD` |
+| `unassign` | Unassign an item from a workspace | `TBD` |
 
 Flags:
 
@@ -67,12 +75,11 @@ Flags:
 - `-i, --input` : [Optional] Input, specify input file path. *Required for `import` and `set`.
 - `-l, --long` : [Optional] List details.
 - `-o, --ouput` : [Optional] Output, specify output file path. *Required for `export`.
+- `-P, --params`: [Optional] Query parameters in key=value format, separated by commas.
 - `-q, --query` : [Optional] JMESPath query to filter. *Required for `set`.
 - `-v, --verbose` : Verbose output, all JSON properties.
-- `--lh_schema` : [Optional] Enable schema. Applies to Lakehouse only.
 - `--type`: Shortcut type (adlsGen2, amazonS3, dataverse, googleCloudStorage, oneLake, s3Compatible).
 - `--target`: [Optional] Required for external shortcuts.
-- `--ws_capacity` : [Optional] Capacity name. Applies to Workspace only.
 
 ∟ [All commands](#fab)
 
@@ -111,6 +118,7 @@ $ fab -c "label [subcommand] <path> [flags]"
 
 | Subcommand | Description | Example |
 |---------|-------------|---------|
+| `list-local` | List labels from `fab_definition_labels` setting | `label list-local` |
 | `set` |  Set a sensitivity label | `label set <path> [-n <label_name>] [-f]` |
 | `rm` (del) | Remove a sensitivity label | `label rm <path> [-f]` |
 

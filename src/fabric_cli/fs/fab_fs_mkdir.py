@@ -30,6 +30,18 @@ from fabric_cli.client import fab_api_capacity as capacity_api
 from fabric_cli.client import fab_api_sparkpool as sparkpool_api
 
 
+# Custom params - move to hierarchy
+# WORKSPACE_PARAMS = ["capacityName"]
+# ITEMS_LAKEHOUSE_PARAMS = ["enableSchemas"]
+# ITEMS_WAREHOUSE_PARAMS = ["enableCaseInsensitive"]
+# VIRTUAL_ITEMS_SPARK_POOL_PARAMS = [
+#     "nodeSize",
+#     "autoScale.minNodeCount",
+#     "autoScale.maxNodeCount",
+# ]
+# VIRTUAL_WORKSPACE_ITEMS_CAPACITIES = ["location", "sku.name"]
+
+
 def exec_command(args, context: FabricElement):
 
     args.params = utils.get_dict_from_params(args.params)
@@ -327,6 +339,12 @@ def _mkdir_onelake_directory(onelake: OneLakeItem, args):
     pattern = r"(/?Files(?:/[^/]+)*)"
 
     if re.match(pattern, local_path):
+
+        if local_path.rstrip("/").endswith("Files"):
+            raise CustomError(
+                fab_constant.WARNING_MKDIR_INVALID_ONELAKE,
+                fab_constant.ERROR_NOT_SUPPORTED,
+            )
 
         utils_ui.print_grey(f"Creating a new directory...")
         args.directory = path_id

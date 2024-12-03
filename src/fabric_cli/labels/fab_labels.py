@@ -1,3 +1,5 @@
+import json
+
 from fabric_cli.core import fab_constant, fab_logger
 from fabric_cli.core import fab_state_config
 from fabric_cli.core.fab_commands import Command
@@ -24,6 +26,16 @@ def rm_command(args):
     exists = _read_labels_definition(args)
     if exists:
         labels_rm.exec_command(args, context)
+
+
+@handle_custom_exceptions()
+def listlocal_command(args):
+    exists = _read_labels_definition(args)
+    if exists:
+        with open(args.input, "r") as file:
+            data = json.load(file)
+            columns = ["name", "id"]
+            utils_ui.print_entries_unix_style(data["labels"], columns, header=True)
 
 
 # Utils

@@ -6,6 +6,7 @@ from fabric_cli.labels import fab_labels as labels
 
 commands = {
     "Commands": {
+        "list-local": "List labels from 'fab_definition_labels' setting.",
         "set": "Set a sensitivity label.",
         utils_ui.get_os_specific_command("rm"): "Remove a sensitivity label.",
     },
@@ -51,6 +52,17 @@ def register_parser(subparsers):
 
     rm_parser.usage = f"{utils_error_parser.get_usage_prog(rm_parser)}"
     rm_parser.set_defaults(func=labels.rm_command)
+
+    # Subcommand for 'list-local'. This is temporary
+    listlocal_examples = [
+        "# list locally defined labels",
+        "$ label list-local",
+    ]
+    listlocal_parser = labels_subparsers.add_parser(
+        "list-local", examples=listlocal_examples
+    )
+    listlocal_parser.usage = f"{utils_error_parser.get_usage_prog(listlocal_parser)}"
+    listlocal_parser.set_defaults(func=labels.listlocal_command)
 
 
 def show_help(args):
