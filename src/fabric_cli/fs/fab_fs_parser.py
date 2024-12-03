@@ -48,15 +48,12 @@ def register_mkdir_parser(subparsers):
     )
     mkdir_parser.add_argument("path", nargs="+", type=str, help="Directory path")
     mkdir_parser.add_argument(
-        "--ws_capacity",
-        metavar="",
+        "-P",
+        "--params",
         required=False,
-        help="Capacity name. Optional, Workspace only",
-    )
-    mkdir_parser.add_argument(
-        "--lh_schema",
-        action="store_true",
-        help="Enable schema. Optional, Lakehouse only",
+        metavar="",
+        nargs="+",
+        help="Parameters in key=value format, separated by commas. Optional. E.g. ws_capacity=<capacity_id>, enableSchemas=True",
     )
 
     mkdir_parser.usage = f"{utils_error_parser.get_usage_prog(mkdir_parser)}"

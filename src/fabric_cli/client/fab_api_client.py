@@ -1,5 +1,8 @@
-import requests, time, json
+import requests
+import time
+import json
 from requests.adapters import HTTPAdapter, Retry
+from requests.structures import CaseInsensitiveDict
 
 from fabric_cli.core import fab_logger
 from fabric_cli.core import fab_constant
@@ -11,7 +14,7 @@ from fabric_cli.utils import fab_ui as utils_ui
 
 
 class ApiResponse:
-    def __init__(self, status_code: int, text: str, headers: dict):
+    def __init__(self, status_code: int, text: str, headers: CaseInsensitiveDict[str]):
         self.status_code = status_code
         self.text = text
         self.headers = headers
@@ -44,7 +47,7 @@ def do_request(
     files=None,
     timeout_sec=240,
     continuation_token=None,
-):
+) -> requests.Response | ApiResponse:
     json_file = getattr(args, "json_file", None)
     audience_value = getattr(args, "audience", None)
     headers_value = getattr(args, "headers", None)
@@ -192,6 +195,11 @@ def do_request(
                         response.status_code,
                     )
 
+        raise CustomError(
+            f"Max retries exceeded ({retries_count})",
+            fab_constant.ERROR_MAX_RETRIES_EXCEEDED,
+        )
+
     except requests.RequestException as ex:
         fab_logger.log_debug_http_request_exception(ex)
         raise CustomError(f"Unexpected error: {ex}")
@@ -245,20 +253,26 @@ def print_response_details(response):
     fab_logger.log_debug(json.dumps(dict(response_details), indent=4))
 
 
-def handle_fab_long_running_op(args, response, max_attempts=10):
+def handle_fab_long_running_op(
+    args, response: ApiResponse, max_attempts=10
+) -> ApiResponse:
     # Poll for the result of a long running operation
     # https://learn.microsoft.com/en-us/rest/api/fabric/articles/long-running-operation
     if response.headers.get("x-ms-operation-id") is None:
-        if not fab_constant.SCOPE_FABRIC_DEFAULT in uri:
+        if not response.headers.get("Location"):
             raise CustomError(
                 f"Unexpected response: {response.status_code} - {response.text}",
                 response.status_code,
             )
-        # Get the operation ID from the Location header
-        uri = response.headers.get("Location")
+        uri = response.headers["Location"]
+        if not fab_constant.API_ENDPOINT_FABRIC in uri:
+            raise CustomError(
+                f"Unexpected response: {response.status_code} - {response.text}",
+                response.status_code,
+            )
         uri = uri[
-            uri.find(fab_constant.SCOPE_FABRIC_DEFAULT)
-            + len(fab_constant.SCOPE_FABRIC_DEFAULT) :
+            uri.find(fab_constant.API_ENDPOINT_FABRIC)
+            + len(fab_constant.API_ENDPOINT_FABRIC) :
         ]
     else:
         uri = f"operations/{response.headers['x-ms-operation-id']}"
@@ -266,11 +280,11 @@ def handle_fab_long_running_op(args, response, max_attempts=10):
     # interval = int(response.headers.get("Retry-After", "15"))
 
     return poll_operation(
-        args, uri, response, fab_constant.SCOPE_FABRIC_DEFAULT, False, max_attempts
+        args, uri, response, fab_constant.SCOPE_FABRIC_DEFAULT, True, max_attempts
     )
 
 
-def handle_azure_async_op(args, response, max_attempts=10):
+def handle_azure_async_op(args, response: ApiResponse, max_attempts=10) -> ApiResponse:
     # First check for the Azure-AsyncOperation header
     uri = response.headers.get("Azure-AsyncOperation")
     if uri is None:
@@ -305,7 +319,9 @@ def handle_azure_async_op(args, response, max_attempts=10):
     )
 
 
-def poll_operation(args, uri, original_response, scope, check_status, max_attempts):
+def poll_operation(
+    args, uri, original_response: ApiResponse, scope, check_status, max_attempts
+) -> ApiResponse:
     attempts = 0
     args.uri = uri
     args.method = "get"
@@ -321,7 +337,8 @@ def poll_operation(args, uri, original_response, scope, check_status, max_attemp
                 status = result_json.get("status")
                 if status == "Succeeded":
                     if scope == fab_constant.SCOPE_AZURE_DEFAULT:
-                        return response
+                        original_response.status_code = 200
+                        return original_response
                     elif scope == fab_constant.SCOPE_FABRIC_DEFAULT:
                         return fetch_operation_result(args, uri, original_response)
                 elif status == "Failed":
@@ -340,7 +357,8 @@ def poll_operation(args, uri, original_response, scope, check_status, max_attemp
                     time.sleep(interval)
                     attempts += 1
             else:
-                return response
+                original_response.status_code = 200
+                return original_response
         elif not check_status and response.status_code in [202, 201]:
             time.sleep(interval)
             attempts += 1
@@ -349,6 +367,7 @@ def poll_operation(args, uri, original_response, scope, check_status, max_attemp
                 f"Unexpected error: {response.status_code} - {response.text}",
                 response.status_code,
             )
+    return original_response
 
 
 def fetch_operation_result(args, uri, original_response):

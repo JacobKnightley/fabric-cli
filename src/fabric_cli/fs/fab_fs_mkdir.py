@@ -20,6 +20,7 @@ from fabric_cli.core import fab_state_config
 from fabric_cli.utils import fab_util as utils
 from fabric_cli.utils import fab_ui as utils_ui
 from fabric_cli.utils import fab_mem_store as utils_mem_store
+from fabric_cli.utils import fab_handle_context as handle_context
 from fabric_cli.utils.fab_custom_exception import CustomError
 
 from fabric_cli.client import fab_api_workspace as workspace_api
@@ -30,6 +31,8 @@ from fabric_cli.client import fab_api_sparkpool as sparkpool_api
 
 
 def exec_command(args, context: FabricElement):
+
+    args.params = utils.get_dict_from_params(args.params)
 
     if isinstance(context, Workspace):
         _mkdir_workspace(context, args)
@@ -48,40 +51,44 @@ def exec_command(args, context: FabricElement):
 
 def _mkdir_workspace(workspace: Workspace, args):
 
-    default_capacity_id = fab_state_config.get_config(
-        fab_constant.FAB_DEFAULT_CAPACITY_ID
-    )
-    user_provided_capacity_name = args.ws_capacity
-
-    if default_capacity_id is None and user_provided_capacity_name is None:
-        raise CustomError(
-            f"'{fab_constant.FAB_DEFAULT_CAPACITY}' config is not set or use --wh_capacity"
-        )
-
     if workspace.get_id() is not None:
         raise CustomError(
             "A workspace with the same name exists", fab_constant.ERROR_ALREADY_EXISTS
         )
 
-    utils_ui.print_grey(fab_constant.INFO_MKDIR_CREATING_WORKSPACE)
-
-    payload = json.dumps(
-        {
-            "description": "Created by fab",
-            "displayName": workspace.get_short_name(),
-            "capacityId": default_capacity_id,
-        }
+    default_capacity_id = fab_state_config.get_config(
+        fab_constant.FAB_DEFAULT_CAPACITY_ID
     )
 
-    if user_provided_capacity_name:
-        exists, payload = _add_capacity_to_payload(args, payload)
-        if not exists:
-            raise CustomError(
-                "'{user_provided_capacity_name}' not a valid capacity",
-                fab_constant.ERROR_INVALID_INPUT,
-            )
+    _capacity_name = args.params.get("capacityName")
+    if _capacity_name:
+        capacity = handle_context.get_command_context(
+            f"/.capacities/{_capacity_name}.Capacity"
+        )
+        args.params["capacityId"] = capacity.get_id()
+        # Remove the capacityName from the params so it doesn't get sent to the API
+        args.params.pop("capacityName")
+    else:
+        args.params["capacityId"] = default_capacity_id
 
-    response = workspace_api.create_workspace(args, payload)
+    if not args.params.get("capacityId"):
+        raise CustomError(
+            f"'{fab_constant.FAB_DEFAULT_CAPACITY}' config is not set or use -P capacityName=<capacity_name>",
+        )
+
+    utils_ui.print_grey(fab_constant.INFO_MKDIR_CREATING_WORKSPACE)
+
+    # Remove all unwanted keys from the params
+    utils.remove_keys_from_dict(args.params, ["displayName"])
+
+    payload = {
+        "description": "Created by fab",
+        "displayName": workspace.get_short_name(),
+    }
+    payload.update(args.params)
+    json_payload = json.dumps(payload)
+
+    response = workspace_api.create_workspace(args, json_payload)
     if response.status_code in (200, 201):
         utils_ui.print_done(f"'{workspace.get_name()}' created")
         data = json.loads(response.text)
@@ -109,24 +116,29 @@ def _mkdir_item(item: Item, args):
     utils_ui.print_grey(f"Creating a new {item_type}...")
     args.item_type = str(item_type).lower()
 
-    payload = json.dumps(
-        {
-            "description": "Created by fab",
-            "displayName": item_name,
-            "type": str(item_type),
-        }
-    )
+    # Remove all unwanted keys from the params
+    utils.remove_keys_from_dict(args.params, ["displayName", "type"])
+
+    payload = {
+        "description": "Created by fab",
+        "displayName": item_name,
+        "type": str(item_type),
+    }
     payload = _add_type_specific_payload(item, args, payload)
+    json_payload = json.dumps(payload)
     args.item_uri = format_mapping.get(item.get_item_type(), "items")
 
-    response = item_api.create_item(args, payload, item_uri=True)
+    response = item_api.create_item(args, json_payload, item_uri=True)
     if response.status_code in (200, 201):
         utils_ui.print_done(f"'{item.get_name()}' created")
         data = json.loads(response.text)
-        item._id = data["id"]
-
-        # Add to mem_store
-        utils_mem_store.upsert_item_to_cache(item)
+        if data is not None and data.get("id"):
+            item._id = data["id"]
+            # Update the cache with the new item
+            utils_mem_store.upsert_item_to_cache(item)
+        else:
+            # If the response does not contain an id, invalidate the cache
+            utils_mem_store.invalidate_item_cache(item.get_workspace())
 
 
 # Virtual Items
@@ -155,23 +167,43 @@ def _mkdir_spark_pool(spark_pool: VirtualItem, args):
     args.ws_id = spark_pool.get_workspace_id()
     utils_ui.print_grey(f"Creating a new Spark Pool...")
 
-    payload = json.dumps(
-        {
-            "name": f"{spark_pool.get_short_name()}",
-            "nodeFamily": "MemoryOptimized",
-            "nodeSize": "Small",
-            "autoScale": {"enabled": True, "minNodeCount": 1, "maxNodeCount": 2},
-            "dynamicExecutorAllocation": {
-                "enabled": True,
-                "minExecutors": 1,
-                "maxExecutors": 1,
-            },
-        }
-    )
+    payload = {
+        "name": f"{spark_pool.get_short_name()}",
+        "nodeFamily": "MemoryOptimized",
+        "nodeSize": "Small",
+        "autoScale": {"enabled": True, "minNodeCount": 1, "maxNodeCount": 2},
+        "dynamicExecutorAllocation": {
+            "enabled": True,
+            "minExecutors": 1,
+            "maxExecutors": 1,
+        },
+    }
+
+    # Remove all unwanted keys from the params
+    utils.remove_keys_from_dict(args.params, ["displayName"])
+    # For autoscale, if only minNodeCount is provided, disable autoscale.
+    # If maxNodeCount is provided, enable autoscale.
+    if args.params.get("autoScale"):
+        args.params["autoScale"]["enabled"] = False
+        args.params["autoScale"]["minNodeCount"] = int(
+            args.params["autoScale"]["minNodeCount"]
+        )
+        if args.params.get("autoScale").get("maxNodeCount"):
+            args.params["autoScale"]["enabled"] = True
+            args.params["autoScale"]["maxNodeCount"] = int(
+                args.params["autoScale"]["maxNodeCount"]
+            )
+        else:
+            args.params["autoScale"]["maxNodeCount"] = args.params["autoScale"][
+                "minNodeCount"
+            ]
+
+    payload.update(args.params)
+    json_payload = json.dumps(payload)
 
     args.ws_id = spark_pool.get_workspace_id()
 
-    response = sparkpool_api.create_spark_pool(args, payload=payload)
+    response = sparkpool_api.create_spark_pool(args, payload=json_payload)
     if response.status_code in (200, 201):
         utils_ui.print_done(f"'{spark_pool.get_name()}' created")
         data = json.loads(response.text)
@@ -234,23 +266,32 @@ def _mkdir_capacity(capacity: VirtualWorkspaceItem, args):
         )
     utils_ui.print_grey(f"Creating a new Capacity...")
 
-    payload = json.dumps(
-        {
-            "properties": {
-                "administration": {
-                    "members": [
-                        f"{az_default_admin}",
-                    ]
-                }
-            },
-            "sku": {"name": "F2", "tier": "Fabric"},
-            "location": f"{az_default_location}",
-        }
-    )
+    payload = {
+        "properties": {
+            "administration": {
+                "members": [
+                    f"{az_default_admin}",
+                ]
+            }
+        },
+        "sku": {"name": "F2", "tier": "Fabric"},
+        "location": f"{az_default_location}",
+    }
+
     args.subscription_id = az_subscription_id
     args.resource_group_name = az_resource_group
     args.name = capacity.get_short_name()
-    response = capacity_api.create_capacity(args, payload=payload)
+
+    # Remove all unwanted keys from the params
+    utils.remove_keys_from_dict(args.params, ["properties"])
+    if args.params.get("sku"):
+        if not args.params.get("sku").get("tier"):
+            args.params["sku"]["tier"] = "Fabric"
+
+    payload.update(args.params)
+    json_payload = json.dumps(payload)
+
+    response = capacity_api.create_capacity(args, payload=json_payload)
     if response.status_code in (200, 201):
         utils_ui.print_done(f"'{capacity.get_name()}' created")
         data = json.loads(response.text)
@@ -302,23 +343,26 @@ def _mkdir_onelake_directory(onelake: OneLakeItem, args):
 
 # Utils
 def _add_type_specific_payload(item: Item, args, payload):
-    payload_dict = json.loads(payload)
+    payload_dict = payload
 
-    if item.get_item_type() == ItemType.LAKEHOUSE:
-        if args.lh_schema:
-            payload_dict["creationPayload"] = {"enableSchemas": True}
+    match item.get_item_type():
+        case ItemType.LAKEHOUSE:
+            if args.params.get("enableSchemas", "False").lower() == "true":
+                payload_dict["creationPayload"] = {"enableSchemas": True}
+                args.params.pop("enableSchemas")
+        case ItemType.WAREHOUSE:
+            payload_dict["creationPayload"] = {
+                "defaultCollation": "Latin1_General_100_BIN2_UTF8"
+            }
+            if args.params.get("enableCaseInsensitive", "False").lower() == "true":
+                payload_dict["creationPayload"] = {
+                    "defaultCollation": "Latin1_General_100_CI_AS_KS_WS_SC_UTF8"
+                }
+            if args.params.get("enableCaseSensitive"):
+                args.params.pop("enableCaseSensitive")
 
-    return json.dumps(payload_dict)
+    # Add the rest of the params
+    if payload_dict.get("creationPayload"):
+        payload_dict["creationPayload"].update(args.params)
 
-
-def _add_capacity_to_payload(args, payload):
-    payload_dict = json.loads(payload)
-    response = capacity_api.list_capacities(args)
-    if response.status_code in (200, 201):
-        data = json.loads(response.text)
-        for item in data.get("value", []):
-            if item.get("displayName", "").lower() == args.ws_capacity.lower():
-                payload_dict["capacityId"] = item.get("id")
-                return True, json.dumps(payload_dict)
-
-    return False, json.dumps(payload_dict)
+    return payload_dict

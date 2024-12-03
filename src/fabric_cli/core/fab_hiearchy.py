@@ -356,6 +356,9 @@ class Item(_BaseItem):
     def get_parent(self) -> Workspace:
         return super().get_parent()
 
+    def get_workspace(self) -> Workspace:
+        return super().get_parent()
+
     def get_payload(self, definition) -> dict:
         match self.get_item_type():
 

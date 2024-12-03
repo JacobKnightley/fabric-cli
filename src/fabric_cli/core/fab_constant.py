@@ -156,6 +156,7 @@ ERROR_INVALID_OPERATION = "InvalidOperation"
 ERROR_NOT_SUPPORTED = "NotSupported"
 ERROR_INVALID_INPUT = "InvalidInput"
 ERROR_ALREADY_EXISTS = "AlreadyExists"
+ERROR_MAX_RETRIES_EXCEEDED = "MaxRetriesExceeded"
 
 # Contextual commands
 OS_COMMANDS = {

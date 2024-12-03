@@ -38,6 +38,47 @@ def extract_paths(context: FabricElement):
     return path_id, path_name
 
 
+def get_dict_from_params(params):
+    """
+    Convert args to dict
+    Example:
+    args.params = "key1.key2=value2,key1.key3=value3,key4=value4" -> {"key1": {"key2": "value2", "key3": "value3"}, "key4": "value4"}
+    """
+    if not params:
+        return {}
+
+    params_dict = {}
+    if isinstance(params, list):
+        _params = " ".join(params).split(",")
+    else:
+        _params = params.split(",")
+
+    for param in _params:
+        if "=" in param:
+            key, value = param.split("=")
+            keys = key.split(".")
+            if len(keys) == 1:
+                params_dict[key] = value
+            else:
+                _dict = params_dict
+                for k in keys[:-1]:
+                    if k not in _dict:
+                        _dict[k] = {}
+                    _dict = _dict[k]
+                _dict[keys[-1]] = value
+        else:
+            params_dict[param] = True
+
+    return params_dict
+
+
+def remove_keys_from_dict(_dict, keys):
+    for key in keys:
+        if key in _dict:
+            del _dict[key]
+    return _dict
+
+
 # Item utils
 
 
