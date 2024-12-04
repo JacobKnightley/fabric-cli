@@ -1,7 +1,11 @@
+import json
+
 from fabric_cli.core import fab_constant
 from fabric_cli.core.fab_hiearchy import Item, OneLakeItem
 from fabric_cli.core.fab_commands import Command
+from fabric_cli.core.fab_context import Context
 from fabric_cli.utils import fab_handle_context as handle_context
+from fabric_cli.utils import fab_ui as utils_ui
 from fabric_cli.utils.fab_custom_exception import CustomError
 from fabric_cli.utils.fab_error_parser import handle_custom_exceptions
 
@@ -83,8 +87,9 @@ def open_command(args):
     fs_open.exec_command(args, context)
 
 
+@handle_custom_exceptions()
 def pwd_command(args):
-    handle_context.print_context()
+    _print_context()
 
 
 @handle_custom_exceptions()
@@ -181,3 +186,16 @@ def _extract_from_to_paths(args):
                 continue
         # If no valid path is found, raise an error
         raise CustomError("Invalid path", fab_constant.ERROR_INVALID_PATH)
+
+
+def _print_context():
+    context = Context().get_context()
+
+    full_name = context.get_name()
+    name = full_name.split(".")[0]
+    type_ = "." + full_name.split(".")[1] if "." in full_name else ""
+    id_ = context.get_id() if context.get_id() else ""
+
+    data = {"name": name, "type": type_, "id": id_}
+
+    utils_ui.print_grey(json.dumps(data, indent=4))

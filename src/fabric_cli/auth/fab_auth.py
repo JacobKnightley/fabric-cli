@@ -32,6 +32,7 @@ def init(args):
             FabAuth().set_spn(args.username, args.password)
             FabAuth().acquire_token_spn(scope=fab_constant.SCOPE_FABRIC_DEFAULT)
             FabAuth().acquire_token_spn(scope=fab_constant.SCOPE_ONELAKE_DEFAULT)
+            FabAuth().acquire_token_spn(scope=fab_constant.SCOPE_AZURE_DEFAULT)
             Context().set_context(FabAuth().get_tenant())
     else:
         selected_auth = utils_ui.prompt_select_item(
@@ -47,6 +48,7 @@ def init(args):
                     scope=fab_constant.SCOPE_FABRIC_DEFAULT, interactive_renew=True
                 )
                 FabAuth().get_access_token(scope=fab_constant.SCOPE_ONELAKE_DEFAULT)
+                # Token for Azure is obtained only on demand (e.g. .capacities ls -l)
                 Context().set_context(FabAuth().get_tenant())
             elif selected_auth == "Service principal authentication":
                 fab_logger.log_warning(
@@ -90,6 +92,12 @@ def logout(args):
     fab_state_config.set_config(fab_constant.FAB_DEFAULT_CAPACITY_ID, "")
     fab_state_config.set_config(fab_constant.FAB_DEFINITION_LABELS, "")
 
+    # Reset Azure settings
+    fab_state_config.set_config(fab_constant.FAB_AZ_SUBSCRIPTION_ID, "")
+    fab_state_config.set_config(fab_constant.FAB_AZ_DEFAULT_ADMIN, "")
+    fab_state_config.set_config(fab_constant.FAB_AZ_RESOURCE_GROUP, "")
+    fab_state_config.set_config(fab_constant.FAB_AZ_DEFAULT_LOCATION, "")
+
     utils_ui.print_done("Logged out of Fabric account")
 
 
@@ -100,7 +108,7 @@ def status(args):
     oid = _get_token_info_from_bearer_token(
         FabAuth()._get_token(fab_constant.SCOPE_FABRIC_DEFAULT)
     ).get("oid")
-    # auth_file_path = FabAuth()._get_auth_file()
+    auth_file_path = FabAuth()._get_auth_file()
     tenant_id = FabAuth().get_tenant_id()
     fabric_secret = (
         FabAuth()._get_token(fab_constant.SCOPE_FABRIC_DEFAULT)[:4]
@@ -111,12 +119,20 @@ def status(args):
         + "************************************"
     )
 
+    azure_secret = ""
+    if FabAuth()._get_token(fab_constant.SCOPE_AZURE_DEFAULT):
+        azure_secret = (
+            FabAuth()._get_token(fab_constant.SCOPE_AZURE_DEFAULT)[:4]
+            + "************************************"
+        )
+
     utils_ui.print_grey(
         f"""✓ Logged in to app.fabric.microsoft.com
   - Account: {upn if upn is not None else 'N/A'} ({oid})
   - Tenant ID: {tenant_id}
   - Token (fabric): {fabric_secret}
-  - Token (storage): {storage_secret} """
+  - Token (storage): {storage_secret}
+  - Token (azure): {azure_secret} """
     )
 
 

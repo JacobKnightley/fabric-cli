@@ -74,6 +74,9 @@ def _mkdir_workspace(workspace: Workspace, args):
 
     _capacity_name = args.params.get("capacityName")
     if _capacity_name:
+        _capacity_name = utils.remove_dotshortcut_from_path_for_onelake(
+            _capacity_name, ".Capacity"
+        )
         capacity = handle_context.get_command_context(
             f"/.capacities/{_capacity_name}.Capacity"
         )
