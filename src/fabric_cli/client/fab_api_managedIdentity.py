@@ -1,0 +1,20 @@
+from fabric_cli.client import fab_api_item as item_api
+
+
+def provision_managed_identity(args):
+    """https://learn.microsoft.com/en-us/rest/api/fabric/core/workspaces/provision-identity?tabs=HTTP"""
+
+    args.item_uri = "provisionIdentity"
+
+    return item_api.create_item(args, item_uri=True)
+
+
+def deprovision_managed_identity(args, bypass_confirmation=False, debug=True):
+    """https://learn.microsoft.com/en-us/rest/api/fabric/core/workspaces/deprovision-identity?tabs=HTTP"""
+
+    # Using Overrides since Deprovision API is a POST api without object id in the URI.
+    override_method = "post"
+    args.uri = f"workspaces/{args.ws_id}/deprovisionIdentity"
+    return item_api.delete_item(
+        args, bypass_confirmation=bypass_confirmation, debug=debug, override_method=override_method
+    )

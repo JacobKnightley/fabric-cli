@@ -28,6 +28,7 @@ from fabric_cli.client import fab_api_item as item_api
 from fabric_cli.client import fab_api_onelake as onelake_api
 from fabric_cli.client import fab_api_capacity as capacity_api
 from fabric_cli.client import fab_api_sparkpool as sparkpool_api
+from fabric_cli.client import fab_api_managedIdentity as managed_identity_api
 
 
 # Custom params - move to hierarchy
@@ -169,6 +170,8 @@ def _mkdir_virtual_item(virtual_item: VirtualItem, args):
     match virtual_item.get_item_type():
         case VirtualItemType.SPARK_POOL:
             _mkdir_spark_pool(virtual_item, args)
+        case VirtualItemType.MANAGED_IDENTITY:
+            _mkdir_managed_identity(virtual_item, args)
         case _ as x:
             raise CustomError(
                 f"{str(x)} not supported", fab_constant.ERROR_NOT_SUPPORTED
@@ -179,7 +182,6 @@ def _mkdir_virtual_item(virtual_item: VirtualItem, args):
 
 
 def _mkdir_spark_pool(spark_pool: VirtualItem, args):
-    args.ws_id = spark_pool.get_workspace_id()
     utils_ui.print_grey(f"Creating a new Spark Pool...")
 
     payload = {
@@ -226,6 +228,23 @@ def _mkdir_spark_pool(spark_pool: VirtualItem, args):
 
         # Add to mem_store
         utils_mem_store.upsert_spark_pool_to_cache(spark_pool)
+
+
+def _mkdir_managed_identity(managed_identity: VirtualItem, args):
+    utils_ui.print_warning("Managed Identity will use the workspace name, provided name is ignored")
+    managed_identity._name = managed_identity.get_workspace().get_short_name()
+    utils_ui.print_grey(f"Creating a new Managed Identity...")
+
+    args.ws_id = managed_identity.get_workspace_id()
+
+    response = managed_identity_api.provision_managed_identity(args)
+    if response.status_code in (200, 201):
+        utils_ui.print_done(f"'{managed_identity.get_name()}' created")
+        data = json.loads(response.text)
+        managed_identity._id = data["servicePrincipalId"]
+
+        # Add to mem_store
+        utils_mem_store.upsert_managed_identity_to_cache(managed_identity)
 
 
 # Virtual Workspace Items

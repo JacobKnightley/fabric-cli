@@ -197,8 +197,7 @@ def _get_item_id(workspace: Workspace, item_name: str, raise_error: bool = True)
 
 
 def _get_spark_pool_id(
-    container: VirtualItemContainer, spark_pool_name: str, raise_error: bool = True
-):
+    container: VirtualItemContainer, spark_pool_name: str, raise_error: bool = True):
     try:
         spark_pool_id = mem_store.get_spark_pool_id(container, spark_pool_name)
     except CustomError as e:
@@ -208,6 +207,19 @@ def _get_spark_pool_id(
             raise e
 
     return spark_pool_id
+
+
+def _get_managed_identity_id(
+    container: VirtualItemContainer, managed_identity_name: str, raise_error: bool = True):
+    try:
+        managed_identity_id = mem_store.get_managed_identity_id(container, managed_identity_name)
+    except CustomError as e:
+        if not (raise_error) and e.status_code == fab_constant.ERROR_NOT_FOUND:
+            managed_identity_id = None
+        else:
+            raise e
+
+    return managed_identity_id
 
 
 def _handle_path_in_tenant(
@@ -282,7 +294,7 @@ def _handle_path_in_ws(
             return process_path_part(path_parts, context, raise_error)
         case FabricElementType.VIRTUAL_ITEM_CONTAINER:
             (vic_name, vic_type) = VirtualItemContainer.validate_name(path_part)
-            if vic_type != VirtualItemContainerType.SPARK_POOL:
+            if vic_type not in [VirtualItemContainerType.SPARK_POOL, VirtualItemContainerType.MANAGED_IDENTITY]:
                 raise CustomError(
                     f"type {vic_type} not supported",
                     fab_constant.ERROR_INVALID_OPERATION,
@@ -385,5 +397,14 @@ def _handle_path_in_vic(
                 item_name, _spark_pool_id, cur_ctxt, str(item_type)
             )
             context.append(spark_pool)
+            return process_path_part(path_parts, context, raise_error)
+        case VirtualItemType.MANAGED_IDENTITY:
+            _managed_identity_id = _get_managed_identity_id(
+                cur_ctxt, f"{item_name}.{str(item_type)}", raise_error
+            )
+            managed_identity = VirtualItem(
+                item_name, _managed_identity_id, cur_ctxt, str(item_type)
+            )
+            context.append(managed_identity)
             return process_path_part(path_parts, context, raise_error)
         # TODO: Add support for other virtual item types

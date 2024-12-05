@@ -343,6 +343,16 @@ def build_virtual_item_cache_key(container: VirtualItemContainer):
     return keys.hashkey((container.get_tenant_id(), container.get_workspace_id()))
 
 
+# We add the explicit function to build the cache key for the item id
+# This is necessary because unnamed and named arguments generate different cache keys
+# by default, and we need to be able to generate the same cache key for the same arguments
+def build_virtual_item_id_cache_key(container: VirtualItemContainer, name: str):
+    return keys.hashkey(container.get_tenant_id(), container.get_workspace_id(), name)
+
+
+# Virtual Items - Spark Pools
+
+
 @cached(TTLCache(maxsize=1024, ttl=600), key=build_virtual_item_cache_key)
 def get_spark_pools(container: VirtualItemContainer) -> list[VirtualItem]:
     """
@@ -358,7 +368,6 @@ def get_spark_pools(container: VirtualItemContainer) -> list[VirtualItem]:
     )
     if response.status_code in (200, 201):
         data = json.loads(response.text)
-        spark_pools = []
         for sp in data["value"]:
             try:
                 spark_pools.append(
@@ -384,13 +393,6 @@ def _get_spark_pool_id(container: VirtualItemContainer, spark_pool_name: str) ->
         if sp.get_name() == spark_pool_name:
             return sp.get_id()
     return None
-
-
-# We add the explicit function to build the cache key for the item id
-# This is necessary because unnamed and named arguments generate different cache keys
-# by default, and we need to be able to generate the same cache key for the same arguments
-def build_virtual_item_id_cache_key(container: VirtualItemContainer, name: str):
-    return keys.hashkey(container.get_tenant_id(), container.get_workspace_id(), name)
 
 
 @cached(TTLCache(maxsize=1024, ttl=600), key=build_virtual_item_id_cache_key)
@@ -435,6 +437,94 @@ def delete_spark_pool_from_cache(spark_pool: VirtualItem) -> None:
     invalidate_spark_pool_cache(spark_pool.get_parent())
 
 
+# Virtual Items - Managed Identities
+
+
+@cached(TTLCache(maxsize=1024, ttl=600), key=build_virtual_item_cache_key)
+def get_managed_identities(container: VirtualItemContainer) -> list[VirtualItem]:
+    """
+    Get workspace managed identities
+    Returns:
+        list: List of workspace managed identities
+    """
+    managed_identities = []
+    args = type("", (), {})()
+    args.ws_id = container.get_workspace_id()
+    response = workspace_api.get_workspace(
+        args
+    )
+    if response.status_code in (200, 201):
+        data = json.loads(response.text)
+        try:
+            managed_identity_data = data.get("workspaceIdentity", None)
+            if managed_identity_data:
+                managed_identities.append(
+                    VirtualItem(
+                        container.get_short_name(),
+                        managed_identity_data["servicePrincipalId"], 
+                        container, 
+                        str(VirtualItemType.MANAGED_IDENTITY)
+                    )
+                )
+        except CustomError as e:
+                if e.status_code == fab_constant.WARNING_INVALID_ITEM_TYPE:
+                    pass
+                else:
+                    raise e
+
+    return managed_identities
+
+
+def _get_managed_identity_id(container: VirtualItemContainer, managed_identity_name: str) -> str:
+    ws_managed_identities = get_managed_identities(container)
+    for mi in ws_managed_identities:
+        if mi.get_name() == managed_identity_name:
+            return mi.get_id()
+    return None
+
+
+@cached(TTLCache(maxsize=1024, ttl=600), key=build_virtual_item_id_cache_key)
+def get_managed_identity_id(container: VirtualItemContainer, name) -> str:
+    """
+    Get managed_identity id from name
+
+    Returns:
+        str: Managed Identity id
+    """
+
+    managed_identity_name = name.strip("/")
+    managed_identity_id = _get_managed_identity_id(container, managed_identity_name)
+
+    # if not found, invalidate the cache and try again
+    if managed_identity_id is None:
+        get_managed_identities.cache.clear()
+        managed_identity_id = _get_managed_identity_id(container, managed_identity_name)
+
+    if managed_identity_id:
+        return managed_identity_id
+
+    raise CustomError("Managed Identity not found: %s" % name, fab_constant.ERROR_NOT_FOUND)
+
+
+def upsert_managed_identity_to_cache(managed_identity: VirtualItem) -> None:
+    # TODO: Improve logic
+    invalidate_managed_identity_cache(managed_identity.get_parent())
+
+
+def invalidate_managed_identity_cache(container: VirtualItemContainer) -> None:
+    # TODO: Improve logic
+    get_managed_identity_id.cache.clear()
+    # Invalidation of the cache for the workspace
+    cache_key = build_virtual_item_cache_key(container)
+    if get_managed_identities.cache.get(cache_key, None) is not None:
+        del get_managed_identities.cache[cache_key]
+
+
+def delete_managed_identity_from_cache(managed_identity: VirtualItem) -> None:
+    # TODO: Improve logic
+    invalidate_managed_identity_cache(managed_identity.get_parent())
+
+
 # Clear caches
 
 
@@ -447,4 +537,6 @@ def clear_caches() -> None:
     get_capacity_id.cache.clear()
     get_spark_pools.cache.clear()
     get_spark_pool_id.cache.clear()
+    get_managed_identities.cache.clear()
+    get_managed_identity_id.cache.clear()
     fab_logger.log_debug("Caches cleared")

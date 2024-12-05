@@ -76,6 +76,7 @@ commands:
           - semantic_model
           - sql_database
           - spark_pool
+          - managed_identity
       rm:
         supported_elements: 
           - workspace
@@ -84,6 +85,7 @@ commands:
         supported_items:
           - spark_pool
           - capacity
+          - managed_identity
       mv:
         supported_elements:
           - workspace
@@ -188,6 +190,7 @@ commands:
         supported_items:
           - spark_pool
           - capacity
+          - managed_identity
         unsupported_items:
           - dashboard
           - paginated_report

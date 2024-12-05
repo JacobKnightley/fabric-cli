@@ -184,6 +184,8 @@ def _ls_virtual_item_container(virtual_item_container: VirtualItemContainer, arg
     match virtual_item_container.get_vic_type():
         case VirtualItemContainerType.SPARK_POOL:
             _ls_spark_pools(virtual_item_container, args, show_details)
+        case VirtualItemContainerType.MANAGED_IDENTITY:
+            _ls_managed_identities(virtual_item_container, args, show_details)
         case _:
             utils_ui.print_grey("Not Supported")
 
@@ -225,6 +227,38 @@ def _ls_spark_pools(vic: VirtualItemContainer, args, show_details):
         columns = base_cols + sp_detail_cols if show_details else base_cols
         utils_ui.print_entries_unix_style(
             sorted_spark_pools, columns, header=show_details
+        )
+
+
+# Virtual Item - Managed Identities
+
+
+def _ls_managed_identities(vic: VirtualItemContainer, args, show_details):
+    managed_identities = utils_mem_store.get_managed_identities(vic.get_parent())
+
+    if managed_identities:
+        sorted_managed_identities = sorted(
+            [{"name": mi.get_name(), "id": mi.get_id()} for mi in managed_identities],
+            key=lambda item: item["name"],
+        )
+        base_cols = ["name"]
+        if show_details:
+            mi_detail_cols = ["servicePrincipalId", "applicationId"]
+
+            args.ws_id = vic.get_workspace_id()
+            response = workspace_api.get_workspace(args)
+            if response.status_code in {200, 201}:
+                _managed_identities: list = [json.loads(response.text)["workspaceIdentity"]]
+                for managed_identity in sorted_managed_identities:
+                    mi_details: dict[str, str] = next(
+                        (c for c in _managed_identities if c["servicePrincipalId"] == managed_identity["id"]), {}
+                    )
+                    for col in mi_detail_cols:
+                        managed_identity[col] = mi_details.get(col, "Unknown")
+
+        columns = base_cols + mi_detail_cols if show_details else base_cols
+        utils_ui.print_entries_unix_style(
+            sorted_managed_identities, columns, header=show_details
         )
 
 
