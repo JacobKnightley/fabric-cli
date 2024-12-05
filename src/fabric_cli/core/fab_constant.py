@@ -1,5 +1,6 @@
 # Endpoints
 API_ENDPOINT_FABRIC = "api.fabric.microsoft.com"
+API_VERSION_FABRIC = "v1"
 API_ENDPOINT_ONELAKE = "onelake.dfs.fabric.microsoft.com"
 API_ENDPOINT_AZURE = "management.azure.com"
 API_USER_AGENT = "ms-fabric-cli"
@@ -70,11 +71,6 @@ CONFIG_KEYS = {
     FAB_DEFAULT_CAPACITY: [],
     # FAB_OUTPUT: ["json", "markdown", "plain"],
     FAB_DEFINITION_LABELS: [],
-    # FAB_TOKEN: [],
-    # FAB_TOKEN_ONELAKE: [],
-    # FAB_SPN_CLIENT_ID: [],
-    # FAB_SPN_CLIENT_SECRET: [],
-    # FAB_TENANT_ID: [],
     FAB_DEBUG: ["0", "1"],
     FAB_SHOW_ALL: ["0", "1"],
     FAB_COMMAND_SUPPORT: [],

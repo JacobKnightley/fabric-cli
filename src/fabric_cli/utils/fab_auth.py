@@ -7,6 +7,7 @@ from fabric_cli.core import fab_logger
 from fabric_cli.core.fab_hiearchy import Tenant
 from fabric_cli.core import fab_constant as con
 from fabric_cli.utils.fab_custom_exception import CustomError
+from fabric_cli.core import fab_state_config as config
 from fabric_cli.utils import fab_ui as utils_ui
 
 
@@ -28,9 +29,7 @@ def singleton(class_):
 class FabAuth:
     def __init__(self):
         # Auth file path
-        self.auth_file = os.path.join(
-            os.path.dirname(os.path.abspath(__file__)), "auth.json"
-        )
+        self.auth_file = os.path.join(config.config_location(), "auth.json")
         # Reset the auth info
         self.app: msal.ClientApplication = None
         self._auth_info = {}

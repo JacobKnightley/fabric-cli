@@ -1,4 +1,7 @@
-import questionary, json, platform, html
+import questionary
+import json
+import platform
+import html
 
 from fabric_cli.core import fab_constant
 from questionary import Style
@@ -101,8 +104,18 @@ def print_error(text_or_exception, command=None):
 
 def print_info(text, command=None):
     # Escape the text to avoid HTML injection and parsing issues
-    escaped_text = html.escape(text)
-    # print_formatted_text(HTML(f"<ansiblue>*</ansiblue> {escaped_text}"))
+    escaped_text = html.escape(text.rstrip("."))
+    if command:
+        print_formatted_text(HTML(f"<ansiblue>*</ansiblue> {command}: {escaped_text}"))
+    else:
+        print_formatted_text(HTML(f"<ansiblue>*</ansiblue> {escaped_text}"))
+
+
+def print_progress(text, progress=None):
+    if progress:
+        print_grey(f"∟ {text}... {progress}%")
+    else:
+        print_grey(f"∟ {text}...")
 
 
 def display_help(commands, custom_header=None):
@@ -143,7 +156,8 @@ def format_unix_style_field(fields, widths):
     formatted = ""
     # Dynamically format based on the fields provided
     for i, field in enumerate(fields):
-        formatted += f"{field:<{widths[i]}} "  # Adjust spacing for better alignment
+        # Adjust spacing for better alignment
+        formatted += f"{field:<{widths[i]}} "
 
     return formatted.strip()
 
@@ -154,7 +168,8 @@ def format_unix_style_entry(entry, fields, widths):
     # Dynamically format based on the fields provided
     for i, field in enumerate(fields):
         value = str(entry.get(field, ""))
-        formatted += f"{value:<{widths[i]}} "  # Adjust spacing for better alignment
+        # Adjust spacing for better alignment
+        formatted += f"{value:<{widths[i]}} "
 
     return formatted.strip()
 
@@ -174,7 +189,8 @@ def print_entries_unix_style(entries, fields, header=False):
             max(len(str(entry.get(field, ""))) for entry in entries) for field in fields
         ]
     # Add extra space for better alignment
-    widths = [w + 2 for w in widths]  # Adjust this value for more space if needed
+    # Adjust this value for more space if needed
+    widths = [w + 2 for w in widths]
     if header:
         print_grey(format_unix_style_field(fields, widths))
         # Print a separator line, offset of 1 for each field

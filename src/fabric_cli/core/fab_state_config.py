@@ -1,15 +1,23 @@
 import json, os
+import platform
+from os.path import expanduser, exists, dirname
 
 from cryptography.fernet import Fernet
 from fabric_cli.utils.fab_files import load_json_from_path
 
+
+def config_location():
+    _location = expanduser("~/.config/fab/")
+    if not exists(_location):
+        os.makedirs(_location)
+    return _location
+
+
 # config_file = 'config.json'
-config_file = os.path.join(os.path.dirname(os.path.abspath(__file__)), "config.json")
+config_file = os.path.join(config_location(), "config.json")
 
 # auth_file = 'auth.json'
-auth_file = os.path.join(
-    os.path.dirname(os.path.abspath(__file__)), "utils", "auth.json"
-)
+auth_file = os.path.join(config_location(), "auth.json")
 
 # Store the key in memory, only valid for the current session
 _key = Fernet.generate_key()

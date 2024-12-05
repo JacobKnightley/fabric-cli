@@ -20,7 +20,6 @@ def mock_get_fabric_ids(
     capacity_id="3333",
 ):
     ctxt = Context()
-    ctxt.__del__()  # Reset the context to pick up the tenant id from the auth module which is mocked
 
     _tenant = hierarchy.Tenant(name="tenant_name", id=tenant_id)
 
@@ -662,8 +661,6 @@ def test_get_command_context_non_traversable_virtual_item(monkeypatch):
 
 
 def test_get_command_context_missing_ws(monkeypatch):
-    ctxt = Context()
-    ctxt.__del__()
     _tenant = hierarchy.Tenant(name="tenant_name", id="0000")
 
     def mock_get_tenant():
@@ -699,8 +696,6 @@ def test_get_command_context_missing_ws(monkeypatch):
 
 
 def test_get_command_context_missing_item(monkeypatch):
-    ctxt = Context()
-    ctxt.__del__()
     _tenant = hierarchy.Tenant(name="tenant_name", id="0000")
 
     def mock_get_tenant():

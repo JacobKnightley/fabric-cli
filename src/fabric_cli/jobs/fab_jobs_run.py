@@ -26,8 +26,6 @@ def exec_command(args, item: Item):
                 args.ws_id,
                 args.item_id,
                 job_instance_id,
-                retry_after=10,
-                retry_count=50,
             )
         else:
             utils_ui.print_done(f"Job instance '{job_instance_id}' created")

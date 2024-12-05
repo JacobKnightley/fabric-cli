@@ -24,7 +24,7 @@ def run_command(args):
     context = handle_context.get_command_context(args.path)
     context.check_command_support(Command.JOB_RUN)
     _add_item_props_to_args(args, context)
-    args.jobType = context.get_job_type()
+    args.jobType = context.get_job_type().value
     _parse_config_args(args)
     if args.jobs_command == "start":
         utils_ui.print_grey(f"Starting job (async) for '{args.item}'...")
@@ -130,17 +130,19 @@ def _add_item_props_to_args(args, context: Item):
     args.item = context.get_name()
 
 
-def wait_for_job_completion(ws_id, item_id, job_ins_id, retry_after, retry_count):
+def wait_for_job_completion(ws_id, item_id, job_ins_id, max_attempts=10):
 
     args = type("", (), {})()
     args.ws_id = ws_id
     args.item_id = item_id
     args.instance_id = job_ins_id
-    retry_number = 0
+    attempts = 0
+    total_wait_time = 0
 
-    while retry_number < retry_count:
-        # utils_ui.print_grey(f"Waiting {retry_after} sec. for job instance to finish...")
-        time.sleep(retry_after)
+    while attempts < max_attempts:
+        interval = (2**attempts - 1) / 2 if attempts > 0 else 0
+        total_wait_time += interval
+        time.sleep(interval)
         response = jobs_api.get_item_job_instance(args)
 
         if response.status_code == 200:
@@ -149,26 +151,35 @@ def wait_for_job_completion(ws_id, item_id, job_ins_id, retry_after, retry_count
 
             # Available statuses are: NotStarted, InProgress, Completed, Deduped, Failed, Cancelled
             if status in ["Completed", "Cancelled", "Deduped"]:
-                utils_ui.print_done(f"Job instance finished with status: {status}")
+                utils_ui.print_progress(f"Job instance status: {status}", 100)
+                if status == "Completed":
+                    utils_ui.print_done(f"Job instance '{job_ins_id}' Completed")
+                else:
+                    fab_logger.log_warning(
+                        f"Job instance {job_ins_id} finished with status: {status}"
+                    )
                 # utils_ui.print_entries_unix_style([content], content.keys(), header=True)
                 return
             elif status == "Failed":
-                fab_logger.log_error(f"Job instance finished with status: {status}")
+                fab_logger.log_error(f"Job instance '{job_ins_id}' Failed")
                 utils_ui.print_entries_unix_style(
                     [content], content.keys(), header=True
                 )
                 return
             elif status in ["NotStarted", "InProgress"]:
-                utils_ui.print_grey(f"∟ Job instance status: {status}")
+                _perc = 0 if status == "NotStarted" else 50
+                utils_ui.print_progress(f"Job instance status: {status}", _perc)
+
             else:
-                fab_logger.log_warning(f"Unknown Job instance status: {status}")
+                fab_logger.log_warning(
+                    f"Job instance '{job_ins_id}' unknown status: {status}"
+                )
                 utils_ui.print_entries_unix_style(
                     [content], content.keys(), header=True
                 )
                 return
-        retry_number += 1
+        attempts += 1
 
-    total_wait_time = retry_number * retry_after
     fab_logger.log_warning(
         f"Job {job_ins_id} timed out with status {status} after {total_wait_time} seconds"
     )

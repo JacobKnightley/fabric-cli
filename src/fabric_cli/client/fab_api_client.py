@@ -76,7 +76,7 @@ def do_request(
         url = fab_constant.API_ENDPOINT_AZURE
     else:
         scope = fab_constant.SCOPE_FABRIC_DEFAULT
-        url = f"{fab_constant.API_ENDPOINT_FABRIC}/v1"
+        url = f"{fab_constant.API_ENDPOINT_FABRIC}/{fab_constant.API_VERSION_FABRIC}"
 
     if continuation_token:
         request_params["continuationToken"] = continuation_token
@@ -163,7 +163,13 @@ def do_request(
                     )
                     time.sleep(retry_after)
                     continue
-                case 202 if wait and scope == fab_constant.SCOPE_FABRIC_DEFAULT:
+                # We handle 202 status code in a different way for Fabric and Azure APIs
+                # if the Location header is present, we ignore it if it is the Get Item Job Instance API url returned by the Run On Demand Item Job API
+                case (
+                    202
+                ) if wait and scope == fab_constant.SCOPE_FABRIC_DEFAULT and "/jobs/instances/" not in response.headers.get(
+                    "Location", ""
+                ):
                     api_response = ApiResponse(
                         status_code=response.status_code,
                         text=response.text,
@@ -265,20 +271,22 @@ def handle_fab_long_running_op(
                 response.status_code,
             )
         uri = response.headers["Location"]
-        if not fab_constant.API_ENDPOINT_FABRIC in uri:
+        # Match the URI with the fab_constant.API_ENDPOINT_FABRIC and remove it and all previous characters from the URI
+        # The default endpoint is "api.fabric.microsoft.com" but it can be different in some cases (e.g. "msit.fabric.microsoft.com")
+        _endpoint = fab_constant.API_ENDPOINT_FABRIC.replace("api.", "")
+        if not _endpoint in uri:
             raise CustomError(
                 f"Unexpected response: {response.status_code} - {response.text}",
                 response.status_code,
             )
-        uri = uri[
-            uri.find(fab_constant.API_ENDPOINT_FABRIC)
-            + len(fab_constant.API_ENDPOINT_FABRIC) :
-        ]
+        _api_version = fab_constant.API_VERSION_FABRIC
+        uri = uri[uri.find(_endpoint) + len(f"{_endpoint}/{_api_version}") :]
     else:
         uri = f"operations/{response.headers['x-ms-operation-id']}"
     # ignore Retry-After header for now and use exponential backoff
     # interval = int(response.headers.get("Retry-After", "15"))
 
+    utils_ui.print_grey(f"∟ Waiting for operation to complete...")
     return poll_operation(
         args, uri, response, fab_constant.SCOPE_FABRIC_DEFAULT, True, max_attempts
     )
@@ -309,6 +317,7 @@ def handle_azure_async_op(args, response: ApiResponse, max_attempts=10) -> ApiRe
     # ignore Retry-After header for now and use exponential backoff
     # interval = int(response.headers.get("Retry-After", "15"))
 
+    utils_ui.print_grey(f"∟ Waiting for operation to complete...")
     return poll_operation(
         args,
         uri,
@@ -335,18 +344,24 @@ def poll_operation(
             if check_status:
                 result_json = response.json()
                 status = result_json.get("status")
-                if status == "Succeeded":
+                #
+                if status == "Succeeded" or status == "Completed":
+                    utils_ui.print_progress(status, 100)
                     if scope == fab_constant.SCOPE_AZURE_DEFAULT:
                         original_response.status_code = 200
                         return original_response
                     elif scope == fab_constant.SCOPE_FABRIC_DEFAULT:
-                        return fetch_operation_result(args, uri, original_response)
+                        return fetch_operation_result(
+                            args, uri, response, original_response
+                        )
                 elif status == "Failed":
+                    utils_ui.print_progress(status)
                     raise CustomError(
                         f"Operation failed: {result_json.get('error')}",
                         fab_constant.ERROR_OPERATION_FAILED,
                     )
                 elif status == "Cancelled":
+                    utils_ui.print_progress(status)
                     raise CustomError(
                         f"Operation cancelled: {result_json.get('error')}",
                         fab_constant.ERROR_OPERATION_CANCELLED,
@@ -370,25 +385,31 @@ def poll_operation(
     return original_response
 
 
-def fetch_operation_result(args, uri, original_response):
-    try:
-        args.uri = f"{uri}/result"
-        args.method = "get"
-        return do_request(args)
-    except FabricAPIError as e:
-        if e.status_code != "OperationHasNoResult":
-            raise e
-        return original_response
+def fetch_operation_result(args, uri, response, original_response):
+    # If it is an Operation API, fetch the result
+    if "operations/" in uri:
+        try:
+            args.uri = f"{uri}/result"
+            args.method = "get"
+            return do_request(args)
+        except FabricAPIError as e:
+            if e.status_code != "OperationHasNoResult":
+                raise e
+            return original_response
+    else:
+        # If it is not an Operation API (e.g. Job Instance), return the response
+        return response
 
 
 def log_operation_progress(result_json):
     # Common behaviour for Azure and Fabric REST APIs
+    status = result_json.get("status")
     percentage_complete = result_json.get("percentageComplete")
     if percentage_complete is None:
         # But sometimes is missing in the response
-        utils_ui.print_info("Operation is running...")
+        utils_ui.print_progress(status)
     else:
-        utils_ui.print_info(f"Operation is running... {percentage_complete}% complete")
+        utils_ui.print_progress(status, percentage_complete)
 
 
 def check_token_expired(response):
