@@ -16,6 +16,7 @@ from fabric_cli.core.fab_types import (
 )
 from fabric_cli.core import fab_state_config as fab_state_config
 from fabric_cli.core import fab_constant
+from fabric_cli.core.fab_context import Context
 from fabric_cli.utils.fab_custom_exception import CustomError
 
 from fabric_cli.utils import fab_util as utils
@@ -29,6 +30,8 @@ from fabric_cli.client import fab_api_shortcuts as shortcut_api
 from fabric_cli.client import fab_api_sparkpool as sparkpool_api
 from fabric_cli.client import fab_api_managedIdentity as managed_identity_api
 from fabric_cli.client import fab_api_capacity as capacity_api
+
+from fabric_cli.fs import fab_fs_cd as fs_cd
 
 
 def exec_command(args, context):
@@ -44,6 +47,9 @@ def exec_command(args, context):
         _rm_virtual_ws_item(context, args, force_delete)
     elif isinstance(context, OneLakeItem):
         _rm_onelake(context, args, force_delete)
+
+    if Context().get_context().is_ascendent(context):
+        fs_cd.exec_command(args, context.get_parent())
 
 
 # Workspaces

@@ -53,6 +53,8 @@ class FabricElement:
         return f"[{self._type}] ({self._name}, {self._id})"
 
     def __eq__(self, value) -> bool:
+        if not isinstance(value, FabricElement):
+            return False
         _eq_id = self.get_id() == value.get_id()
         _eq_name = self.get_name() == value.get_name()
         _eq_type = self.get_type() == value.get_type()
@@ -102,6 +104,15 @@ class FabricElement:
                 fab_constant.WARNING_UNSUPPORTED_COMMAND,
             )
         return True
+
+    def is_ascendent(self, element) -> bool:
+        if not isinstance(element, FabricElement):
+            return False
+        if self == element:
+            return True
+        if self.get_parent() is None:
+            return False
+        return self.get_parent().is_ascendent(element)
 
 
 class Tenant(FabricElement):
@@ -156,6 +167,8 @@ class Workspace(_BaseWorkspace):
         self.ws_type = _type
 
     def __eq__(self, value) -> bool:
+        if not isinstance(value, Workspace):
+            return False
         _eq_ws_type = self.get_ws_type() == value.get_ws_type()
         return super().__eq__(value) and _eq_ws_type
 
@@ -186,6 +199,8 @@ class VirtualWorkspace(_BaseWorkspace):
         self.item_type = VWIMap[_type]
 
     def __eq__(self, value) -> bool:
+        if not isinstance(value, VirtualWorkspace):
+            return False
         _eq_vws_type = self.get_vws_type() == value.get_vws_type()
         _eq_item_type = self.get_item_type() == value.get_item_type()
         return super().__eq__(value) and _eq_vws_type and _eq_item_type
@@ -220,6 +235,8 @@ class VirtualItemContainer(FabricElement):
         self.item_type = VICMap[_type]
 
     def __eq__(self, value) -> bool:
+        if not isinstance(value, VirtualItemContainer):
+            return False
         _eq_vit_type = self.get_vic_type() == value.get_vic_type()
         _eq_item_type = self.get_item_type() == value.get_item_type()
         return super().__eq__(value) and _eq_vit_type and _eq_item_type
@@ -287,6 +304,8 @@ class _BaseItem(FabricElement):
         self.item_type = item_type
 
     def __eq__(self, value) -> bool:
+        if not isinstance(value, _BaseItem):
+            return False
         _eq_item_type = self.get_item_type() == value.get_item_type()
         return super().__eq__(value) and _eq_item_type
 
@@ -452,6 +471,8 @@ class _BaseSubItem(FabricElement):
         self.nested_type = nested_type
 
     def __eq__(self, value):
+        if not isinstance(value, _BaseSubItem):
+            return False
         _eq_nested_type = self.get_nested_type() == value.get_nested_type()
         return super().__eq__(value) and _eq_nested_type
 
@@ -486,6 +507,8 @@ class OneLakeItem(_BaseSubItem):
         self.local_path = local_path
 
     def __eq__(self, value):
+        if not isinstance(value, OneLakeItem):
+            return False
         _eq_local_path = self.get_path().rstrip("/") == value.get_path().rstrip("/")
         return super().__eq__(value) and _eq_local_path
 

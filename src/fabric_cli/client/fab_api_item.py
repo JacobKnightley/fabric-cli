@@ -26,7 +26,7 @@ def create_item(args, payload=None, item_uri=False):
 def delete_item(args, bypass_confirmation=False, item_uri=False, debug=True, override_method=None):
     """https://learn.microsoft.com/en-us/rest/api/fabric/core/items/delete-item?tabs=HTTP"""
 
-    if not args.uri:
+    if not hasattr(args, "uri") or not args.uri:
         if item_uri:
             args.uri = f"workspaces/{args.ws_id}/{args.item_uri}/{args.id}"
         else:
