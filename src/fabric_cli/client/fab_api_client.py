@@ -175,7 +175,7 @@ def do_request(
                         text=response.text,
                         headers=response.headers,
                     )
-                    utils_ui.print_info(f"Operation started. Polling for result...")
+                    fab_logger.log_debug(f"Operation started. Polling for result...")
                     return handle_fab_long_running_op(args, api_response)
                 case 201 | 202 if wait and scope == fab_constant.SCOPE_AZURE_DEFAULT:
                     # Track Azure API asynchronous operations
@@ -184,7 +184,7 @@ def do_request(
                         text=response.text,
                         headers=response.headers,
                     )
-                    utils_ui.print_info(f"Operation started. Polling for result...")
+                    fab_logger.log_debug(f"Operation started. Polling for result...")
                     return handle_azure_async_op(args, api_response)
                 case c if c in [200, 201, 202, 204]:
                     api_response = ApiResponse(
@@ -285,8 +285,6 @@ def handle_fab_long_running_op(
         uri = f"operations/{response.headers['x-ms-operation-id']}"
     # ignore Retry-After header for now and use exponential backoff
     # interval = int(response.headers.get("Retry-After", "15"))
-
-    utils_ui.print_grey(f"∟ Waiting for operation to complete...")
     return poll_operation(
         args, uri, response, fab_constant.SCOPE_FABRIC_DEFAULT, True, max_attempts
     )
@@ -316,8 +314,6 @@ def handle_azure_async_op(args, response: ApiResponse, max_attempts=10) -> ApiRe
     ]
     # ignore Retry-After header for now and use exponential backoff
     # interval = int(response.headers.get("Retry-After", "15"))
-
-    utils_ui.print_grey(f"∟ Waiting for operation to complete...")
     return poll_operation(
         args,
         uri,
@@ -346,7 +342,7 @@ def poll_operation(
                 status = result_json.get("status")
                 #
                 if status == "Succeeded" or status == "Completed":
-                    utils_ui.print_progress(status, 100)
+                    fab_logger.log_progress(status)
                     if scope == fab_constant.SCOPE_AZURE_DEFAULT:
                         original_response.status_code = 200
                         return original_response
@@ -355,13 +351,13 @@ def poll_operation(
                             args, uri, response, original_response
                         )
                 elif status == "Failed":
-                    utils_ui.print_progress(status)
+                    fab_logger.log_progress(status)
                     raise CustomError(
                         f"Operation failed: {result_json.get('error')}",
                         fab_constant.ERROR_OPERATION_FAILED,
                     )
                 elif status == "Cancelled":
-                    utils_ui.print_progress(status)
+                    fab_logger.log_progress(status)
                     raise CustomError(
                         f"Operation cancelled: {result_json.get('error')}",
                         fab_constant.ERROR_OPERATION_CANCELLED,
@@ -407,9 +403,9 @@ def log_operation_progress(result_json):
     percentage_complete = result_json.get("percentageComplete")
     if percentage_complete is None:
         # But sometimes is missing in the response
-        utils_ui.print_progress(status)
+        fab_logger.log_progress(status)
     else:
-        utils_ui.print_progress(status, percentage_complete)
+        fab_logger.log_progress(status, percentage_complete)
 
 
 def check_token_expired(response):

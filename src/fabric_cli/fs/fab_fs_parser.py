@@ -53,7 +53,7 @@ def register_mkdir_parser(subparsers):
         required=False,
         metavar="",
         nargs="+",
-        help="Parameters in key=value format, separated by commas. Optional. E.g. ws_capacity=<capacity_id>, enableSchemas=True",
+        help="Parameters in key=value format, separated by commas. Optional.",
     )
 
     mkdir_parser.usage = f"{utils_error_parser.get_usage_prog(mkdir_parser)}"

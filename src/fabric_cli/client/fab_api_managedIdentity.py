@@ -16,5 +16,8 @@ def deprovision_managed_identity(args, bypass_confirmation=False, debug=True):
     override_method = "post"
     args.uri = f"workspaces/{args.ws_id}/deprovisionIdentity"
     return item_api.delete_item(
-        args, bypass_confirmation=bypass_confirmation, debug=debug, override_method=override_method
+        args,
+        bypass_confirmation=bypass_confirmation,
+        debug=debug,
+        override_method=override_method,
     )

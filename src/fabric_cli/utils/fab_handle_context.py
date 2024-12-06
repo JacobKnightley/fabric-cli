@@ -203,7 +203,8 @@ def _get_item_id(workspace: Workspace, item_name: str, raise_error: bool = True)
 
 
 def _get_spark_pool_id(
-    container: VirtualItemContainer, spark_pool_name: str, raise_error: bool = True):
+    container: VirtualItemContainer, spark_pool_name: str, raise_error: bool = True
+):
     try:
         spark_pool_id = mem_store.get_spark_pool_id(container, spark_pool_name)
     except CustomError as e:
@@ -216,9 +217,14 @@ def _get_spark_pool_id(
 
 
 def _get_managed_identity_id(
-    container: VirtualItemContainer, managed_identity_name: str, raise_error: bool = True):
+    container: VirtualItemContainer,
+    managed_identity_name: str,
+    raise_error: bool = True,
+):
     try:
-        managed_identity_id = mem_store.get_managed_identity_id(container, managed_identity_name)
+        managed_identity_id = mem_store.get_managed_identity_id(
+            container, managed_identity_name
+        )
     except CustomError as e:
         if not (raise_error) and e.status_code == fab_constant.ERROR_NOT_FOUND:
             managed_identity_id = None
@@ -300,7 +306,10 @@ def _handle_path_in_ws(
             return process_path_part(path_parts, context, raise_error)
         case FabricElementType.VIRTUAL_ITEM_CONTAINER:
             (vic_name, vic_type) = VirtualItemContainer.validate_name(path_part)
-            if vic_type not in [VirtualItemContainerType.SPARK_POOL, VirtualItemContainerType.MANAGED_IDENTITY]:
+            if vic_type not in [
+                VirtualItemContainerType.SPARK_POOL,
+                VirtualItemContainerType.MANAGED_IDENTITY,
+            ]:
                 raise CustomError(
                     f"type {vic_type} not supported",
                     fab_constant.ERROR_INVALID_OPERATION,

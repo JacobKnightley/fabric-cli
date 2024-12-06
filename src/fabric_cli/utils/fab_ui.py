@@ -113,9 +113,9 @@ def print_info(text, command=None):
 
 def print_progress(text, progress=None):
     if progress:
-        print_grey(f"∟ {text}... {progress}%")
+        print_grey(f"∟ {text}: {progress}%")
     else:
-        print_grey(f"∟ {text}...")
+        print_grey(f"∟ {text}")
 
 
 def display_help(commands, custom_header=None):

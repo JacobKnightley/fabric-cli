@@ -450,9 +450,7 @@ def get_managed_identities(container: VirtualItemContainer) -> list[VirtualItem]
     managed_identities = []
     args = type("", (), {})()
     args.ws_id = container.get_workspace_id()
-    response = workspace_api.get_workspace(
-        args
-    )
+    response = workspace_api.get_workspace(args)
     if response.status_code in (200, 201):
         data = json.loads(response.text)
         try:
@@ -461,21 +459,23 @@ def get_managed_identities(container: VirtualItemContainer) -> list[VirtualItem]
                 managed_identities.append(
                     VirtualItem(
                         container.get_short_name(),
-                        managed_identity_data["servicePrincipalId"], 
-                        container, 
-                        str(VirtualItemType.MANAGED_IDENTITY)
+                        managed_identity_data["servicePrincipalId"],
+                        container,
+                        str(VirtualItemType.MANAGED_IDENTITY),
                     )
                 )
         except CustomError as e:
-                if e.status_code == fab_constant.WARNING_INVALID_ITEM_TYPE:
-                    pass
-                else:
-                    raise e
+            if e.status_code == fab_constant.WARNING_INVALID_ITEM_TYPE:
+                pass
+            else:
+                raise e
 
     return managed_identities
 
 
-def _get_managed_identity_id(container: VirtualItemContainer, managed_identity_name: str) -> str:
+def _get_managed_identity_id(
+    container: VirtualItemContainer, managed_identity_name: str
+) -> str:
     ws_managed_identities = get_managed_identities(container)
     for mi in ws_managed_identities:
         if mi.get_name() == managed_identity_name:
@@ -503,7 +503,9 @@ def get_managed_identity_id(container: VirtualItemContainer, name) -> str:
     if managed_identity_id:
         return managed_identity_id
 
-    raise CustomError("Managed Identity not found: %s" % name, fab_constant.ERROR_NOT_FOUND)
+    raise CustomError(
+        "Managed Identity not found: %s" % name, fab_constant.ERROR_NOT_FOUND
+    )
 
 
 def upsert_managed_identity_to_cache(managed_identity: VirtualItem) -> None:

@@ -23,7 +23,9 @@ def create_item(args, payload=None, item_uri=False):
     return response
 
 
-def delete_item(args, bypass_confirmation=False, item_uri=False, debug=True, override_method=None):
+def delete_item(
+    args, bypass_confirmation=False, item_uri=False, debug=True, override_method=None
+):
     """https://learn.microsoft.com/en-us/rest/api/fabric/core/items/delete-item?tabs=HTTP"""
 
     if not hasattr(args, "uri") or not args.uri:
@@ -31,7 +33,7 @@ def delete_item(args, bypass_confirmation=False, item_uri=False, debug=True, ove
             args.uri = f"workspaces/{args.ws_id}/{args.item_uri}/{args.id}"
         else:
             args.uri = f"workspaces/{args.ws_id}/items/{args.id}"
-            
+
     args.method = override_method if override_method else "delete"
 
     return api_utils.delete_resource(args, bypass_confirmation, debug)

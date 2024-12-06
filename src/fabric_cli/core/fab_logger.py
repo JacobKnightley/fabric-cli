@@ -27,13 +27,21 @@ def log_warning(message, command=None):
 
 def log_debug(message):
     """Print a debug message."""
-    formatted_message = f"[debug] {message}"
+    if fab_state_config.get_config(fab_constant.FAB_DEBUG) == "1":
+        formatted_message = f"[debug] {message}"
+        utils_ui.print_grey(formatted_message)
 
 
 def log_info(message):
     """Print an info message."""
     formatted_message = f"[info] {message}"
     utils_ui.print_info(formatted_message)
+
+
+def log_progress(message, progress=None):
+    if fab_state_config.get_config(fab_constant.FAB_DEBUG) == "1":
+        formatted_message = f"[debug] {message}"
+        utils_ui.print_progress(formatted_message, progress)
 
 
 def log_debug_http_request(

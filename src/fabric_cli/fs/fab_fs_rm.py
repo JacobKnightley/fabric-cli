@@ -149,10 +149,15 @@ def _rm_virtual_item(virtual_item: VirtualItem, args, force_delete):
             # Remove from mem_store
             utils_mem_store.delete_spark_pool_from_cache(virtual_item)
         return
-    
+
     if virtual_item.get_item_type() == VirtualItemType.MANAGED_IDENTITY:
-        if virtual_item.get_short_name() != virtual_item.get_workspace().get_short_name():
-            fab_logger.log_warning("A valid ManagedIdentity must be provided, matching the Workspace name")
+        if (
+            virtual_item.get_short_name()
+            != virtual_item.get_workspace().get_short_name()
+        ):
+            fab_logger.log_warning(
+                "A valid ManagedIdentity must be provided, matching the Workspace name"
+            )
             return
 
         args.ws_id = virtual_item.get_workspace_id()

@@ -34,6 +34,14 @@ def register_parser(subparsers):
     )
     start_parser.add_argument("path", nargs="+", help="Path to the item")
     start_parser.add_argument(
+        "-P",
+        "--params",
+        required=False,
+        metavar="",
+        nargs="+",
+        help="Parameters in name:type=value format, separated by commas. Optional.",
+    )
+    start_parser.add_argument(
         "-i", "--input", nargs="+", help="JSON payload, inline or path. Optional"
     )
 
@@ -51,6 +59,14 @@ def register_parser(subparsers):
         "run", help="Run an item", examples=run_examples
     )
     run_parser.add_argument("path", nargs="+", help="Path to the item")
+    run_parser.add_argument(
+        "-P",
+        "--params",
+        required=False,
+        metavar="",
+        nargs="+",
+        help="Parameters in name:type=value format, separated by commas. Optional.",
+    )
     run_parser.add_argument(
         "-i", "--input", nargs="+", help="JSON payload, inline or path. Optional"
     )

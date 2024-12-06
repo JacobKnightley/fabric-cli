@@ -231,7 +231,9 @@ def _mkdir_spark_pool(spark_pool: VirtualItem, args):
 
 
 def _mkdir_managed_identity(managed_identity: VirtualItem, args):
-    utils_ui.print_warning("Managed Identity will use the workspace name, provided name is ignored")
+    utils_ui.print_warning(
+        "Managed Identity will use the workspace name, provided name is ignored"
+    )
     managed_identity._name = managed_identity.get_workspace().get_short_name()
     utils_ui.print_grey(f"Creating a new Managed Identity...")
 

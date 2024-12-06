@@ -248,10 +248,17 @@ def _ls_managed_identities(vic: VirtualItemContainer, args, show_details):
             args.ws_id = vic.get_workspace_id()
             response = workspace_api.get_workspace(args)
             if response.status_code in {200, 201}:
-                _managed_identities: list = [json.loads(response.text)["workspaceIdentity"]]
+                _managed_identities: list = [
+                    json.loads(response.text)["workspaceIdentity"]
+                ]
                 for managed_identity in sorted_managed_identities:
                     mi_details: dict[str, str] = next(
-                        (c for c in _managed_identities if c["servicePrincipalId"] == managed_identity["id"]), {}
+                        (
+                            c
+                            for c in _managed_identities
+                            if c["servicePrincipalId"] == managed_identity["id"]
+                        ),
+                        {},
                     )
                     for col in mi_detail_cols:
                         managed_identity[col] = mi_details.get(col, "Unknown")
