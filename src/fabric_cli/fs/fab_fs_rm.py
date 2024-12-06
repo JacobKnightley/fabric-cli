@@ -17,7 +17,6 @@ from fabric_cli.core.fab_types import (
 from fabric_cli.core import fab_state_config as fab_state_config
 from fabric_cli.core import fab_constant
 from fabric_cli.core.fab_context import Context
-from fabric_cli.utils.fab_custom_exception import CustomError
 
 from fabric_cli.utils import fab_util as utils
 from fabric_cli.utils import fab_ui as utils_ui
@@ -68,16 +67,6 @@ def _rm_workspace(workspace: Workspace, args, force_delete):
             # Remove from mem_store
             utils_mem_store.delete_workspace_from_cache(workspace)
     else:
-
-        # Only supported in Interactive mode
-        if (
-            fab_state_config.get_config(fab_constant.FAB_MODE)
-            == fab_constant.FAB_MODE_COMMANDLINE
-        ):
-            raise CustomError(
-                f"Not supported in '{fab_constant.FAB_MODE_COMMANDLINE}' mode",
-                fab_constant.ERROR_NOT_SUPPORTED,
-            )
 
         if ws_items:
             sorted_items = [item for item in ws_items]

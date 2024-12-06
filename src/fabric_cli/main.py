@@ -163,6 +163,9 @@ class CustomArgumentParser(argparse.ArgumentParser):
     def set_mode(self, mode):
         self.mode = mode
 
+    def get_mode(self):
+        return self.mode
+
     def error(self, message):
         if self.mode == fab_constant.FAB_MODE_COMMANDLINE and sys.argv[1] not in (
             "-c",
@@ -226,6 +229,7 @@ class InteractiveCLI:
                 try:
                     subparser_args = subparser.parse_args(command_parts[1:])
                     subparser_args.command = subcommand_name
+                    subparser_args.mode = fab_constant.FAB_MODE_INTERACTIVE
                     subparser_args.command_path = Command.get_command_path(
                         subparser_args
                     )
@@ -235,7 +239,7 @@ class InteractiveCLI:
                     elif hasattr(subparser_args, "func"):
                         subparser_args.func(subparser_args)
                     else:
-                        print(
+                        utils_ui.print(
                             f"No function associated with the command: {command.strip()}"
                         )
                 except SystemExit as e:
@@ -274,7 +278,7 @@ class InteractiveCLI:
                     break
 
             except (EOFError, KeyboardInterrupt):
-                print("\nExiting interactive mode. Goodbye!")
+                utils_ui.print("\nExiting interactive mode. Goodbye!")
                 break
 
 
@@ -351,7 +355,7 @@ def main():
                     try:
                         interactive_cli.start_interactive()
                     except (KeyboardInterrupt, EOFError):
-                        print(
+                        utils_ui.print(
                             "\nInteractive mode cancelled. Returning to previous menu."
                         )
 
@@ -375,6 +379,7 @@ def main():
                         subparser = subparsers.choices[command_parts[0]]
                         subparser_args = subparser.parse_args(command_parts[1:])
                         subparser_args.command = command_parts[0]
+                        subparser_args.mode = parser.get_mode()
                         subparser_args.command_path = Command.get_command_path(
                             subparser_args
                         )

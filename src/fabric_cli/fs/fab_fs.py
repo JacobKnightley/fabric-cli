@@ -1,7 +1,11 @@
 import json
 
+from fabric_cli.core.fab_hiearchy import (
+    Workspace,
+    Item,
+    OneLakeItem,
+)
 from fabric_cli.core import fab_constant
-from fabric_cli.core.fab_hiearchy import Item, OneLakeItem
 from fabric_cli.core.fab_commands import Command
 from fabric_cli.core.fab_context import Context
 from fabric_cli.utils import fab_handle_context as handle_context
@@ -55,6 +59,7 @@ def mkdir_command(args):
 @handle_custom_exceptions()
 def rm_command(args):
     context = handle_context.get_command_context(args.path)
+    _check_command_line_support(args.mode, context, args.force)
     context.check_command_support(Command.FS_RM)
     fs_rm.exec_command(args, context)
 
@@ -62,6 +67,7 @@ def rm_command(args):
 @handle_custom_exceptions()
 def mv_command(args):
     from_context, to_context = _extract_from_to_paths(args)
+    _check_command_line_support(args.mode, from_context, False)
     from_context.check_command_support(Command.FS_MV)
     fs_mv.exec_command(args, from_context, to_context)
 
@@ -69,6 +75,7 @@ def mv_command(args):
 @handle_custom_exceptions()
 def cp_command(args):
     from_context, to_context = _extract_from_to_paths(args)
+    _check_command_line_support(args.mode, from_context, False)
     from_context.check_command_support(Command.FS_CP)
     fs_cp.exec_command(args, from_context, to_context)
 
@@ -95,6 +102,7 @@ def pwd_command(args):
 @handle_custom_exceptions()
 def export_command(args):
     context = handle_context.get_command_context(args.path)
+    _check_command_line_support(args.mode, context, False)
     context.check_command_support(Command.FS_EXPORT)
     fs_export.exec_command(args, context)
 
@@ -199,3 +207,16 @@ def _print_context():
     data = {"name": name, "type": type_, "id": id_}
 
     utils_ui.print_grey(json.dumps(data, indent=4))
+
+
+def _check_command_line_support(mode, context, force):
+    # Only supported in Interactive mode
+    if (
+        (mode == fab_constant.FAB_MODE_COMMANDLINE)
+        and isinstance(context, Workspace)
+        and not force
+    ):
+        raise CustomError(
+            f"Not supported in '{mode}' mode",
+            fab_constant.ERROR_NOT_SUPPORTED,
+        )

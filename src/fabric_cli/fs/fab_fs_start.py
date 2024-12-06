@@ -20,7 +20,7 @@ def exec_command(args, context: FabricElement):
         _start_item(context, args, force_start)
 
 
-# Virtual Workspace Item - Capacity
+# Virtual Workspace Items - Capacity
 
 
 def _start_virtual_ws_item(virtual_ws_item: VirtualWorkspaceItem, args, force_start):
@@ -39,7 +39,7 @@ def _start_virtual_ws_item(virtual_ws_item: VirtualWorkspaceItem, args, force_st
             utils_mem_store.delete_capacity_from_cache(virtual_ws_item)
 
 
-# Item - Mirrored DB
+# Items - Mirrored DB
 
 
 def _start_item(item: Item, args, force_start):

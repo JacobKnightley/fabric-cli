@@ -1,13 +1,12 @@
 import json, re
 
-from fabric_cli.core import fab_logger, fab_constant, fab_state_config
+from fabric_cli.core import fab_logger, fab_constant
 from fabric_cli.core.fab_hiearchy import (
     FabricElement,
     Workspace,
     Item,
     OneLakeItem,
 )
-from fabric_cli.core.fab_types import format_mapping
 from fabric_cli.core.fab_commands import Command
 from fabric_cli.utils import fab_util as utils
 from fabric_cli.utils import fab_ui as utils_ui
@@ -61,15 +60,6 @@ def _move_workspace_items_if_types_match(
 def _move_workspace_items(
     from_context: Workspace, to_context: Workspace, args, delete_from_item=True
 ):
-    # Only supported in Interactive mode
-    if (
-        fab_state_config.get_config(fab_constant.FAB_MODE)
-        == fab_constant.FAB_MODE_COMMANDLINE
-    ):
-        raise CustomError(
-            f"Not supported in '{fab_constant.FAB_MODE_COMMANDLINE}' mode",
-            fab_constant.ERROR_NOT_SUPPORTED,
-        )
 
     ws_items: list[Item] = utils_mem_store.get_workspace_items(from_context)
     if not ws_items:

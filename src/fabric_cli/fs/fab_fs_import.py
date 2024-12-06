@@ -56,7 +56,7 @@ def _import_item(item: Item, args):
                 )
 
                 # Update
-                if utils_ui.prompt_confirm("Do you want to update it?"):
+                if utils_ui.prompt_confirm("Overwrite?"):
                     args.id = item.get_id()
                     utils_ui.print_grey(
                         f"Importing (update) '{input_path}' → '{item.get_path()}'..."

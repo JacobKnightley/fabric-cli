@@ -1,9 +1,17 @@
 import json, os, re
 from argparse import Namespace
 
+from fabric_cli.core.fab_hiearchy import (
+    Item,
+    OneLakeItem,
+)
+from fabric_cli.core.fab_types import (
+    ItemType,
+)
 from fabric_cli.core import fab_logger
 from fabric_cli.core import fab_constant
 from fabric_cli.utils import fab_ui as utils_ui
+from fabric_cli.utils import fab_handle_context as handle_context
 from fabric_cli.utils.fab_custom_exception import CustomError
 
 from fabric_cli.client import fab_api_onelake as onelake_api
@@ -13,12 +21,13 @@ from fabric_cli.client import fab_api_onelake as onelake_api
 
 
 def read_from_storage(source_path):
-    path_type = _get_path_type(source_path)
+    # path_type = _get_path_type(source_path)
 
-    if path_type == "lakehouse":
-        _read_from_lakehouse(source_path)
-    elif path_type == "local":
-        _read_from_local(source_path)
+    # if path_type == "lakehouse":
+    #     _read_from_lakehouse(source_path)
+    # elif path_type == "local":
+    #     _read_from_local(source_path)
+    pass
 
 
 def _read_from_local(path):
@@ -46,13 +55,11 @@ def _read_from_lakehouse(path):
 # Write to local, Lakehouse/Files
 
 
-def write_to_storage(file_path, data, export=False):
-    path_type = _get_path_type(file_path)
-
-    if path_type == "lakehouse":
-        _write_to_lakehouse(file_path, data, export)
-    elif path_type == "local":
-        _write_to_local(file_path, data, export)
+def write_to_storage(export_path, data, export=False):
+    if export_path["type"] == "lakehouse":
+        _write_to_lakehouse(export_path["path"], data, export)
+    elif export_path["type"] == "local":
+        _write_to_local(export_path["path"], data, export)
 
 
 def _write_to_local(file_path, data, export):
@@ -106,20 +113,9 @@ def _write_to_lakehouse(file_path, data, export):
         if not export:
             file_path += ".json"
 
-    components = file_path.split("/")
-    workspace_id = components[1]
-    lakehouse_id = components[2]
-    relative_path = components[3]
-
-    workspace_id = workspace_id.replace(".Workspace", "").replace(".workspace", "")
-
-    if not relative_path.startswith("Files"):
-        raise CustomError(f"Write is supported to Lakehouse/Files. Use /Files")
-
+    file_path = file_path.replace(".Workspace", "", 1).replace(".workspace", "", 1)
     args = Namespace()
-    args.to_path = f"{workspace_id}/{lakehouse_id}/{relative_path}"
-
-    print(args.to_path)
+    args.to_path = file_path
 
     try:
         response = onelake_api.touch_file(args)
@@ -133,13 +129,6 @@ def _write_to_lakehouse(file_path, data, export):
 
 
 # Utils
-def _get_path_type(path):
-    if path.lower().startswith("onelake/"):
-        return "lakehouse"
-    else:
-        return "local"
-
-
 def _validate_json(data):
     try:
         if isinstance(data, str):
@@ -150,3 +139,36 @@ def _validate_json(data):
             raise ValueError("Data is not JSON-compatible.")
     except json.JSONDecodeError:
         return data, False
+
+
+def get_export_path(output_path):
+    onelake_export_path = None
+
+    try:
+        # Try to obtain a valid Fabric context
+        onelake_export_path = handle_context.get_command_context(output_path)
+    except Exception as e:
+        # Try to obtain a local path
+        if output_path:
+            raw_output = output_path
+            export_path = {"type": "local", "path": raw_output}
+
+    # Validate Fabric path if exists
+    if onelake_export_path and isinstance(onelake_export_path, OneLakeItem):
+        parent_item: Item = onelake_export_path.get_parent()
+        item_type = parent_item.get_item_type()
+
+        if (
+            item_type != ItemType.LAKEHOUSE
+            or not onelake_export_path.get_local_path().startswith("Files/")
+        ):
+            raise CustomError(
+                "Only supported for Lakehouse/Files",
+                fab_constant.ERROR_NOT_SUPPORTED,
+            )
+        export_path = {
+            "type": "lakehouse",
+            "path": onelake_export_path.get_path().strip("/"),
+        }
+
+    return export_path

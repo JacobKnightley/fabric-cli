@@ -1,7 +1,7 @@
 import json
 import re
 
-from fabric_cli.core import fab_constant
+from fabric_cli.core import fab_constant, fab_logger
 from fabric_cli.core.fab_hiearchy import (
     FabricElement,
     Workspace,
@@ -119,7 +119,6 @@ def _mkdir_workspace(workspace: Workspace, args):
 
 def _mkdir_item(item: Item, args):
 
-    # TODO support default create for SemanticModel, Report, KQLDatabase, MirroredDB)
     if item.get_id() is not None:
         raise CustomError(
             "An item with the same name exists", fab_constant.ERROR_ALREADY_EXISTS
@@ -149,12 +148,15 @@ def _mkdir_item(item: Item, args):
         utils_ui.print_done(f"'{item.get_name()}' created")
         data = json.loads(response.text)
         if data is not None and data.get("id"):
-            item._id = data["id"]
+            _item_id = data["id"]
+            item._id = _item_id
             # Update the cache with the new item
             utils_mem_store.upsert_item_to_cache(item)
+            return _item_id
         else:
             # If the response does not contain an id, invalidate the cache
             utils_mem_store.invalidate_item_cache(item.get_workspace())
+            return None
 
 
 # Virtual Items
@@ -228,6 +230,9 @@ def _mkdir_spark_pool(spark_pool: VirtualItem, args):
 
         # Add to mem_store
         utils_mem_store.upsert_spark_pool_to_cache(spark_pool)
+
+
+# Virtual Items - Managed Identity
 
 
 def _mkdir_managed_identity(managed_identity: VirtualItem, args):
@@ -402,6 +407,32 @@ def _add_type_specific_payload(item: Item, args, payload):
                 }
             if args.params.get("enableCaseSensitive"):
                 args.params.pop("enableCaseSensitive")
+
+        case ItemType.KQL_DATABASE:
+            _eventhouse_id = args.params.get("eventHouseId")
+            if _eventhouse_id:
+                payload_dict["creationPayload"] = {
+                    "databaseType": "ReadWrite",
+                    "parentEventhouseItemId": _eventhouse_id,
+                }
+            else:
+                fab_logger.log_warning(
+                    "Requires an EventHouse. Creating one, eventHouseId param not provided"
+                )
+
+                # Create a new Event House first
+                _eventhouse = Item(
+                    f"{item.get_short_name()}_auto",
+                    None,
+                    item.get_parent(),
+                    "EventHouse",
+                )
+                _eventhouse_id = _mkdir_item(_eventhouse, args)
+
+                payload_dict["creationPayload"] = {
+                    "databaseType": "ReadWrite",
+                    "parentEventhouseItemId": _eventhouse_id,
+                }
 
     # Add the rest of the params
     if payload_dict.get("creationPayload"):

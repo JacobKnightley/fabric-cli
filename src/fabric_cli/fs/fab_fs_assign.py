@@ -7,7 +7,6 @@ from fabric_cli.core.fab_hiearchy import (
     VirtualWorkspaceItem,
 )
 from fabric_cli.core.fab_types import VirtualWorkspaceItemType
-from fabric_cli.utils import fab_ui as utils_ui
 from fabric_cli.utils.fab_custom_exception import CustomError
 
 from fabric_cli.client import fab_api_workspace as workspace_api
@@ -19,7 +18,7 @@ def exec_command(args, from_context: FabricElement, to_context: FabricElement):
         _assign_virtual_ws_item(from_context, to_context, args, force_assign)
 
 
-# Virtual Workspace Item - Capacity
+# Virtual Workspace Items - Capacity
 
 
 def _assign_virtual_ws_item(
@@ -37,11 +36,6 @@ def _assign_virtual_ws_item(
             args.name = virtual_ws_item.get_name()
 
             workspace_api.assign_to_capacity(args, payload, force_assign)
-
-            # if workspace_api.assign_to_capacity(args, payload, force_assign):
-            #     utils_ui.print_done(
-            #         f"Capacity {virtual_ws_item.get_name()} is being assigned to {ws.get_name()}"
-            #     )
         else:
             raise CustomError(
                 "Cannot assign capacity in an element different than a workspace",

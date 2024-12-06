@@ -16,7 +16,7 @@ def exec_command(args, from_context: FabricElement, to_context: FabricElement):
         _unassign_virtual_ws_item(from_context, to_context, args, force_unassign)
 
 
-# Virtual Workspace Item - Capacity
+# Virtual Workspace Items - Capacity
 
 
 def _unassign_virtual_ws_item(

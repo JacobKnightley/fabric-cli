@@ -1,4 +1,5 @@
 import sys, json
+from fabric_cli.utils import fab_ui as utils_ui
 from fabric_cli.utils.fab_custom_exception import CustomError
 
 
@@ -9,9 +10,9 @@ def load_json_from_path(file_path):
             return data
 
     except FileNotFoundError:
-        print(f"The file at {file_path} was not found.")
+        utils_ui.print(f"The file at {file_path} was not found.")
         raise CustomError(f"The file at {file_path} was not found.")
 
     except json.JSONDecodeError:
-        print(f"The file at {file_path} is not a valid JSON file.")
+        utils_ui.print(f"The file at {file_path} is not a valid JSON file.")
         raise CustomError(f"The file at {file_path} is not a valid JSON file.")

@@ -1,16 +1,13 @@
 import json, base64, os
 
 from fabric_cli.core import fab_logger
-from fabric_cli.core import fab_constant, fab_state_config
+from fabric_cli.core import fab_constant
 from fabric_cli.core.fab_commands import Command
-from fabric_cli.core.fab_hiearchy import (
-    FabricElement,
-    Workspace,
-    Item,
-)
+from fabric_cli.core.fab_hiearchy import FabricElement, Workspace, Item
 from fabric_cli.core.fab_types import definition_format_mapping
 from fabric_cli.utils import fab_ui as utils_ui
 from fabric_cli.utils import fab_mem_store as utils_mem_store
+from fabric_cli.utils import fab_util as utils
 from fabric_cli.utils import fab_storage as utils_storage
 from fabric_cli.utils.fab_custom_exception import CustomError
 
@@ -18,6 +15,9 @@ from fabric_cli.client import fab_api_item as item_api
 
 
 def exec_command(args, context: FabricElement):
+
+    args.output = utils.process_nargs(args.output)
+
     if isinstance(context, Workspace):
         _export_workspace_items(context, args)
     elif isinstance(context, Item):
@@ -28,16 +28,6 @@ def exec_command(args, context: FabricElement):
 
 
 def _export_workspace_items(workspace: Workspace, args):
-
-    # Only supported in Interactive mode
-    if (
-        fab_state_config.get_config(fab_constant.FAB_MODE)
-        == fab_constant.FAB_MODE_COMMANDLINE
-    ):
-        raise CustomError(
-            f"Not supported in '{fab_constant.FAB_MODE_COMMANDLINE}' mode",
-            fab_constant.ERROR_NOT_SUPPORTED,
-        )
 
     ws_items = utils_mem_store.get_workspace_items(workspace)
 
@@ -97,7 +87,6 @@ def _export_item(item: Item, args, do_export=True, decode=True):
             f"'{item.get_name()}' not supported for import/export",
             fab_constant.ERROR_NOT_SUPPORTED,
         )
-        return
 
     if not (args.force or utils_ui.prompt_confirm()):
         fab_logger.log_warning(
@@ -105,15 +94,10 @@ def _export_item(item: Item, args, do_export=True, decode=True):
         )
         return
 
-    # Check if the path is an array, and if true join it using whitespace
-    export_path = args.output
-    if isinstance(export_path, list):
-        export_path = " ".join(export_path).strip("\"'")
-
-    args.from_path = item.get_path().strip("/")
     workspace_id = item.get_workspace_id()
     item_id = item.get_id()
     item_type = item.get_item_type()
+
     args.from_path = item.get_path().strip("/")
     args.ws_id, args.id, args.item_type = workspace_id, item_id, str(item_type)
     args.format = definition_format_mapping.get(item_type, "")
@@ -124,10 +108,19 @@ def _export_item(item: Item, args, do_export=True, decode=True):
         item_def = _decode_payload(item_def)
 
     if do_export:
-        export_path = f"{export_path}/{item.get_name()}"
-        os.makedirs(export_path, exist_ok=True)
-        utils_ui.print_grey(f"Exporting '{args.from_path}' → '{export_path}'...")
 
+        try:
+            export_path = utils_storage.get_export_path(args.output)
+        except CustomError as e:
+            raise e
+
+        original_path = export_path["path"]
+        export_path["path"] = f"{original_path}/{item.get_name()}"
+        _to_path = export_path["path"]
+
+        if export_path["type"] == "local":
+            os.makedirs(_to_path, exist_ok=True)
+        utils_ui.print_grey(f"Exporting '{args.from_path}' → '{_to_path}'...")
         _export_json_parts(item_def["definition"], export_path)
         utils_ui.print_done(f"'{item.get_full_name()}' exported")
 
@@ -166,22 +159,23 @@ def _decode_payload(item_def):
     return item_def
 
 
-def _export_json_parts(definition, export_dir):
+def _export_json_parts(definition, export_path):
     """
     Export each 'payload' in the 'parts' array to a file named based on 'path' in 'parts'.
     The 'payload' content will be saved as the file's content.
     """
 
-    if not os.path.exists(export_dir):
-        os.makedirs(export_dir)
+    original_path = export_path["path"]
+
+    if export_path["type"] == "local":
+        if not os.path.exists(original_path):
+            os.makedirs(original_path)
 
     parts = definition.get("parts", [])
-
     for part in parts:
         path = part.get("path", "").lstrip(
             "/"
         )  # Strip leading slashes to make a valid file name
         payload = part.get("payload", {})
-
-        file_path = os.path.join(export_dir, path)
-        utils_storage.write_to_storage(file_path, payload, export=True)
+        export_path["path"] = os.path.join(original_path, path)
+        utils_storage.write_to_storage(export_path, payload, export=True)

@@ -21,7 +21,7 @@ def exec_command(args, context: FabricElement):
         _stop_item(context, args, force_stop)
 
 
-# Virtual Workspace Item - Capacity
+# Virtual Workspace Items - Capacity
 
 
 def _stop_virtual_ws_item(virtual_ws_item: VirtualWorkspaceItem, args, force_stop):
@@ -41,7 +41,7 @@ def _stop_virtual_ws_item(virtual_ws_item: VirtualWorkspaceItem, args, force_sto
             utils_mem_store.delete_capacity_from_cache(virtual_ws_item)
 
 
-# Item - Mirrored DB
+# Items - Mirrored DB
 
 
 def _stop_item(item: Item, args, force_start):

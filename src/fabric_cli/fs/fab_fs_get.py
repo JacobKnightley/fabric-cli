@@ -1,5 +1,4 @@
-import json
-import os
+import json, os
 from datetime import datetime
 
 from fabric_cli.core.fab_hiearchy import (
@@ -157,6 +156,9 @@ def _get_item(item: Item, args, debug=True, decode=True):
     return item_def
 
 
+# Virtual Items
+
+
 def _get_virtual_item(virtual_item: VirtualItem, args):
 
     match virtual_item.get_item_type():
@@ -169,6 +171,9 @@ def _get_virtual_item(virtual_item: VirtualItem, args):
                 _query_and_export(virtual_item_def, args, virtual_item.get_name())
         case _:
             raise CustomError("Not supported")
+
+
+# Virtual Workspace Items
 
 
 def _get_virtual_ws_item(virtual_ws_item: VirtualWorkspaceItem, args):
@@ -234,14 +239,21 @@ def _create_get_export_file_name(path):
 
 
 def _query_and_export(data, args, file_name, debug=True):
+
     json_path_response = utils_jmespath.search(data, args.query, args.verbose)
 
-    export_path = args.output
-    if export_path:
-        export_path = f"{export_path}/{file_name}"
-        file_path = _create_get_export_file_name(export_path)
-        utils_ui.print_grey(f"Exporting result to '{file_path}'...")
-        utils_storage.write_to_storage(file_path, json_path_response)
+    if args.output:
+        try:
+            export_path = utils_storage.get_export_path(args.output)
+        except CustomError as e:
+            raise e
+
+        original_path = export_path["path"]
+        updated_path = f"{original_path}/{file_name}"
+        final_path = _create_get_export_file_name(updated_path)
+        export_path["path"] = final_path
+        utils_ui.print_grey(f"Exporting result to '{original_path}'...")
+        utils_storage.write_to_storage(export_path, json_path_response)
     else:
         if json_path_response and debug:
             utils_ui.print_grey(json_path_response)
@@ -278,6 +290,7 @@ def _get_json_paths(json_obj, current_path="", depth=0, max_depth=4):
 
 
 def _get_environment_metadata(item_def, args):
+
     # Fetch libraries for published
     args.ext_uri = "/libraries"
     try:

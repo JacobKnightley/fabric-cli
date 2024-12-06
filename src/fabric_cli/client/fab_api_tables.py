@@ -10,7 +10,6 @@ def list_tables(args):
     args.uri = f"workspaces/{args.ws_id}/lakehouses/{args.lakehouse_id}/tables"
     args.method = "get"
 
-    print(args.uri)
     response = fabric_api.do_request(args)
 
     return response

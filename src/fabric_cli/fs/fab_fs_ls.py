@@ -81,7 +81,7 @@ def _ls_virtual_workspace(virtual_workspace: VirtualWorkspace, args):
             utils_ui.print_grey("Not Supported")
 
 
-# Virtual Workspace Item - Capacities
+# Virtual Workspace Items - Capacities
 
 
 def _ls_capacities(vws: VirtualWorkspace, args, show_details):
@@ -190,7 +190,7 @@ def _ls_virtual_item_container(virtual_item_container: VirtualItemContainer, arg
             utils_ui.print_grey("Not Supported")
 
 
-# Virtual Item - Spark Pools
+# Virtual Items - Spark Pools
 
 
 def _ls_spark_pools(vic: VirtualItemContainer, args, show_details):
@@ -230,7 +230,7 @@ def _ls_spark_pools(vic: VirtualItemContainer, args, show_details):
         )
 
 
-# Virtual Item - Managed Identities
+# Virtual Items - Managed Identities
 
 
 def _ls_managed_identities(vic: VirtualItemContainer, args, show_details):
