@@ -70,7 +70,7 @@ def get_capacity(args):
     return fabric_api.do_request(args)
 
 
-def set_capacity(args, payload):
+def update_capacity(args, payload):
     """https://learn.microsoft.com/en-us/rest/api/microsoftfabric/fabric-capacities/update?view=rest-microsoftfabric-2023-11-01&tabs=HTTP"""
 
     args.audience = "azure"

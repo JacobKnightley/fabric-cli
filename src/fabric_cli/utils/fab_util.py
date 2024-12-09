@@ -1,5 +1,7 @@
 import json
 
+from fabric_cli.core import fab_constant
+from fabric_cli.core import fab_state_config
 from fabric_cli.core.fab_hiearchy import FabricElement, OneLakeItem
 from fabric_cli.core.fab_hiearchy import Item
 from fabric_cli.core.fab_types import format_mapping
@@ -130,3 +132,36 @@ def _get_json_paths(json_obj, current_path="", depth=0, max_depth=4):
         paths.append(current_path)
 
     return paths
+
+
+def get_capacity_settings():
+    az_subscription_id = fab_state_config.get_config(
+        fab_constant.FAB_AZ_SUBSCRIPTION_ID
+    )
+    az_resource_group = fab_state_config.get_config(fab_constant.FAB_AZ_RESOURCE_GROUP)
+    az_default_location = fab_state_config.get_config(
+        fab_constant.FAB_AZ_DEFAULT_LOCATION
+    )
+    az_default_admin = fab_state_config.get_config(fab_constant.FAB_AZ_DEFAULT_ADMIN)
+    if not az_subscription_id:
+        raise CustomError(
+            "Azure subscription ID is not set. Set it with 'config set fab_az_subscription_id <subscription_id>'",
+            fab_constant.ERROR_INVALID_INPUT,
+        )
+    if not az_resource_group:
+        raise CustomError(
+            "Azure resource group is not set. Set it with 'config set fab_az_resource_group <resource_group>'",
+            fab_constant.ERROR_INVALID_INPUT,
+        )
+    if not az_default_location:
+        raise CustomError(
+            "Azure default location is not set. Set it with 'config set fab_az_default_location <location>'",
+            fab_constant.ERROR_INVALID_INPUT,
+        )
+    if not az_default_admin:
+        raise CustomError(
+            "Azure default admin is not set. Set it with 'config set fab_az_default_admin <admin>'",
+            fab_constant.ERROR_INVALID_INPUT,
+        )
+
+    return az_default_admin, az_default_location, az_subscription_id, az_resource_group

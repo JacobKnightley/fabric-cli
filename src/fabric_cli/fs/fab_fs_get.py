@@ -29,7 +29,9 @@ from fabric_cli.client import fab_api_item as item_api
 from fabric_cli.client import fab_api_onelake as onelake_api
 from fabric_cli.client import fab_api_jobs as jobs_api
 from fabric_cli.client import fab_api_sparkpool as sparkpool_api
-from fabric_cli.client import fab_api_managedPrivateEndpoint as managed_private_endpoint_api
+from fabric_cli.client import (
+    fab_api_managedPrivateEndpoint as managed_private_endpoint_api,
+)
 from fabric_cli.client import fab_api_capacity as capacity_api
 
 
@@ -40,12 +42,12 @@ def exec_command(args, context: FabricElement):
 
     if isinstance(context, Workspace):
         _get_workspace(context, args)
+    elif isinstance(context, VirtualWorkspaceItem):
+        _get_virtual_ws_item(context, args)
     elif isinstance(context, Item):
         _get_item(context, args)
     elif isinstance(context, VirtualItem):
         _get_virtual_item(context, args)
-    elif isinstance(context, VirtualWorkspaceItem):
-        _get_virtual_ws_item(context, args)
     elif isinstance(context, OneLakeItem):
         if context.get_nested_type() == OneLakeItemType.SHORTCUT:
             _get_shortcut(context, args)
@@ -71,8 +73,8 @@ def _get_workspace(workspace: Workspace, args, debug=True):
 
         # Add managed private endpoints
         try:
-            managed_private_endpoints = workspace_api.ls_workspace_managed_private_endpoints(
-                args
+            managed_private_endpoints = (
+                workspace_api.ls_workspace_managed_private_endpoints(args)
             )
             if managed_private_endpoints.status_code == 200:
                 managed_private_endpoints_def = json.loads(
@@ -105,6 +107,34 @@ def _get_workspace(workspace: Workspace, args, debug=True):
         _query_and_export(workspace_def, args, workspace.get_full_name(), debug)
 
     return workspace_def
+
+
+# Virtual Workspace Items
+
+
+def _get_virtual_ws_item(virtual_ws_item: VirtualWorkspaceItem, args):
+
+    match virtual_ws_item.get_item_type():
+        case VirtualWorkspaceItemType.CAPACITY:
+            _get_capacity(virtual_ws_item, args)
+        case _:
+            raise CustomError("Not supported")
+
+
+def _get_capacity(virtual_ws_item: VirtualWorkspaceItem, args, debug=True):
+    args.subscription_id = fab_state_config.get_config(
+        fab_constant.FAB_AZ_SUBSCRIPTION_ID
+    )
+    args.resource_group_name = fab_state_config.get_config(
+        fab_constant.FAB_AZ_RESOURCE_GROUP
+    )
+    args.name = virtual_ws_item.get_short_name()
+    response = capacity_api.get_capacity(args)
+    if response.status_code == 200:
+        virtual_ws_item_def = json.loads(response.text)
+        _query_and_export(virtual_ws_item_def, args, virtual_ws_item.get_name(), debug)
+
+        return virtual_ws_item_def
 
 
 # Items
@@ -164,43 +194,31 @@ def _get_virtual_item(virtual_item: VirtualItem, args):
 
     match virtual_item.get_item_type():
         case VirtualItemType.SPARK_POOL:
-            args.ws_id = virtual_item.get_workspace_id()
-            args.id = virtual_item.get_id()
-            response = sparkpool_api.get_spark_pool(args)
-            if response.status_code == 200:
-                virtual_item_def = json.loads(response.text)
-                _query_and_export(virtual_item_def, args, virtual_item.get_name())
+            _get_spark_pool(virtual_item, args)
         case VirtualItemType.MANAGED_PRIVATE_ENDPOINT:
-            args.ws_id = virtual_item.get_workspace_id()
-            args.id = virtual_item.get_id()
-            response = managed_private_endpoint_api.get_managed_private_endpoint(args)
-            if response.status_code == 200:
-                virtual_item_def = json.loads(response.text)
-                _query_and_export(virtual_item_def, args, virtual_item.get_name())
+            _get_managed_private_endpoint(virtual_item, args)
         case _:
             raise CustomError("Not supported")
 
 
-# Virtual Workspace Items
+def _get_spark_pool(virtual_item: VirtualItem, args, debug=True):
+    args.ws_id = virtual_item.get_workspace_id()
+    args.id = virtual_item.get_id()
+    response = sparkpool_api.get_spark_pool(args)
+    if response.status_code == 200:
+        virtual_item_def = json.loads(response.text)
+        _query_and_export(virtual_item_def, args, virtual_item.get_name(), debug)
+
+        return virtual_item_def
 
 
-def _get_virtual_ws_item(virtual_ws_item: VirtualWorkspaceItem, args):
-
-    match virtual_ws_item.get_item_type():
-        case VirtualWorkspaceItemType.CAPACITY:
-            args.subscription_id = fab_state_config.get_config(
-                fab_constant.FAB_AZ_SUBSCRIPTION_ID
-            )
-            args.resource_group_name = fab_state_config.get_config(
-                fab_constant.FAB_AZ_RESOURCE_GROUP
-            )
-            args.name = virtual_ws_item.get_short_name()
-            response = capacity_api.get_capacity(args)
-            if response.status_code == 200:
-                virtual_ws_item_def = json.loads(response.text)
-                _query_and_export(virtual_ws_item_def, args, virtual_ws_item.get_name())
-        case _:
-            raise CustomError("Not supported")
+def _get_managed_private_endpoint(virtual_item: VirtualItem, args, debug=True):
+    args.ws_id = virtual_item.get_workspace_id()
+    args.id = virtual_item.get_id()
+    response = managed_private_endpoint_api.get_managed_private_endpoint(args)
+    if response.status_code == 200:
+        virtual_item_def = json.loads(response.text)
+        _query_and_export(virtual_item_def, args, virtual_item.get_name(), debug)
 
 
 # OneLake - Shortcut, File and Folder

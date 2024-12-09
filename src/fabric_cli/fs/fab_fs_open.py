@@ -37,11 +37,10 @@ def exec_command(args, context: FabricElement):
 
 def _open_workspace(workspace: Workspace):
     workspace_id = workspace.get_id()
-    workspace_name = workspace.get_name()
 
     if workspace_id:
         url = f"{fab_constant.WEB_URI}/{workspace_id}/list?experience={fab_constant.FAB_DEFAULT_EXPERIENCE}"
-        _open_in_browser(url, workspace_name)
+        _open_in_browser(url, workspace.get_name())
 
 
 # Items
@@ -54,7 +53,7 @@ def _open_item(item: Item):
 
     if workspace_id and item_id:
         url = f"{fab_constant.WEB_URI}/{workspace_id}/{uri_mapping.get(item.get_item_type(), '')}/{item_id}/?experience={fab_constant.FAB_DEFAULT_EXPERIENCE}"
-        _open_in_browser(url, item)
+        _open_in_browser(url, item.get_name())
 
 
 # Utils

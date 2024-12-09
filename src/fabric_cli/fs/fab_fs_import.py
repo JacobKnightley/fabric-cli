@@ -36,7 +36,6 @@ def _import_item(item: Item, args):
             fab_constant.ERROR_NOT_SUPPORTED,
         )
 
-    force = args.force
     args.ws_id = item.get_workspace_id()
 
     try:
@@ -44,10 +43,11 @@ def _import_item(item: Item, args):
     except CustomError as e:
         raise e
 
+    # TODO import from Lakehouse
     if input_path["type"] == "lakehouse":
         raise CustomError("Import from Lakehouse/Files not supported")
 
-    if force or utils_ui.prompt_confirm():
+    if args.force or utils_ui.prompt_confirm():
 
         # Check first if an item exists
         item_exists = item.get_id() is not None

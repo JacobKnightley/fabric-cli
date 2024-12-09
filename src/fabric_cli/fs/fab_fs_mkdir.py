@@ -313,34 +313,14 @@ def _mkdir_virtual_ws_item(virtual_ws_item: VirtualWorkspaceItem, args):
 
 
 def _mkdir_capacity(capacity: VirtualWorkspaceItem, args):
-    az_subscription_id = fab_state_config.get_config(
-        fab_constant.FAB_AZ_SUBSCRIPTION_ID
-    )
-    az_resource_group = fab_state_config.get_config(fab_constant.FAB_AZ_RESOURCE_GROUP)
-    az_default_location = fab_state_config.get_config(
-        fab_constant.FAB_AZ_DEFAULT_LOCATION
-    )
-    az_default_admin = fab_state_config.get_config(fab_constant.FAB_AZ_DEFAULT_ADMIN)
-    if az_subscription_id is None:
-        raise CustomError(
-            "Azure subscription ID is not set. Set it with 'config set fab_az_subscription_id <subscription_id>'",
-            fab_constant.ERROR_INVALID_INPUT,
+
+    try:
+        az_default_admin, az_default_location, az_subscription_id, az_resource_group = (
+            utils.get_capacity_settings()
         )
-    if az_resource_group is None:
-        raise CustomError(
-            "Azure resource group is not set. Set it with 'config set fab_az_resource_group <resource_group>'",
-            fab_constant.ERROR_INVALID_INPUT,
-        )
-    if az_default_location is None:
-        raise CustomError(
-            "Azure default location is not set. Set it with 'config set fab_az_default_location <location>'",
-            fab_constant.ERROR_INVALID_INPUT,
-        )
-    if az_default_admin is None:
-        raise CustomError(
-            "Azure default admin is not set. Set it with 'config set fab_az_default_admin <admin>'",
-            fab_constant.ERROR_INVALID_INPUT,
-        )
+    except Exception as e:
+        raise e
+
     utils_ui.print_grey(f"Creating a new Capacity...")
 
     payload = {

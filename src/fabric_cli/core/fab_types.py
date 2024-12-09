@@ -1,4 +1,6 @@
 from enum import Enum, auto
+from typing import List
+
 from fabric_cli.core import fab_constant
 from fabric_cli.utils.fab_custom_exception import CustomError
 
@@ -341,6 +343,22 @@ ITJobMap: dict[ItemType, FabricJobType] = {
     ItemType.DATA_PIPELINE: FabricJobType.PIPELINE,
     # {"tableName": "orders", "optimizeSettings": {"vOrder": true, "zOrderBy": ["account_id"]}, "vacuumSettings": {"retentionPeriod": "7.01:00:00"}}
     ItemType.LAKEHOUSE: FabricJobType.TABLE_MAINTENANCE,
+}
+
+
+###################################
+# Fabric Mutable Properties Types #
+###################################
+
+
+ITMutablePropMap: dict[ItemType, List[str]] = {
+    ItemType.NOTEBOOK: [
+        "definition.parts[0].payload.metadata.dependencies.environment.environmentId",  # Environment ID ".environment_id"
+        "definition.parts[0].payload.metadata.dependencies.lakehouse.default_lakehouse",  # Lakehouse ID ".lakehouse_id"
+    ],
+    ItemType.REPORT: [
+        "definition.parts[0].payload.datasetReference.byConnection.pbiModelDatabaseName"
+    ],
 }
 
 
