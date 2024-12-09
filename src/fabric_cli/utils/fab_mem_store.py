@@ -527,6 +527,97 @@ def delete_managed_identity_from_cache(managed_identity: VirtualItem) -> None:
     invalidate_managed_identity_cache(managed_identity.get_parent())
 
 
+# Virtual Items - Managed Private Endpoints
+
+
+@cached(TTLCache(maxsize=1024, ttl=600), key=build_virtual_item_cache_key)
+def get_managed_private_endpoints(container: VirtualItemContainer) -> list[VirtualItem]:
+    """
+    Get workspace managed private_endpoints
+    Returns:
+        list: List of workspace managed private endpoints
+    """
+    managed_private_endpoints = []
+    args = type("", (), {})()
+    args.ws_id = container.get_workspace_id()
+    response = workspace_api.ls_workspace_managed_private_endpoints(
+        args
+    )
+    if response.status_code in (200, 201):
+        data = json.loads(response.text)
+        for sp in data["value"]:
+            try:
+                managed_private_endpoints.append(
+                    VirtualItem(
+                        sp["name"],
+                        sp["id"],
+                        container,
+                        str(VirtualItemType.MANAGED_PRIVATE_ENDPOINT),
+                    )
+                )
+            except CustomError as e:
+                if e.status_code == fab_constant.WARNING_INVALID_ITEM_TYPE:
+                    pass
+                else:
+                    raise e
+
+    return managed_private_endpoints
+
+
+def _get_managed_private_endpoint_id(
+    container: VirtualItemContainer, managed_private_endpoint_name: str
+) -> str:
+    ws_managed_private_endpoints = get_managed_private_endpoints(container)
+    for mpe in ws_managed_private_endpoints:
+        if mpe.get_name() == managed_private_endpoint_name:
+            return mpe.get_id()
+    return None
+
+
+@cached(TTLCache(maxsize=1024, ttl=600), key=build_virtual_item_id_cache_key)
+def get_managed_private_endpoint_id(container: VirtualItemContainer, name) -> str:
+    """
+    Get managed_private_endpoint id from name
+
+    Returns:
+        str: Managed Private Endpoint id
+    """
+
+    managed_private_endpoint_name = name.strip("/")
+    managed_private_endpoint_id = _get_managed_private_endpoint_id(container, managed_private_endpoint_name)
+
+    # if not found, invalidate the cache and try again
+    if managed_private_endpoint_id is None:
+        get_managed_private_endpoints.cache.clear()
+        managed_private_endpoint_id = _get_managed_private_endpoint_id(container, managed_private_endpoint_name)
+
+    if managed_private_endpoint_id:
+        return managed_private_endpoint_id
+
+    raise CustomError(
+        "Managed Private Endpoint not found: %s" % name, fab_constant.ERROR_NOT_FOUND
+    )
+
+
+def upsert_managed_private_endpoint_to_cache(managed_private_endpoint: VirtualItem) -> None:
+    # TODO: Improve logic
+    invalidate_managed_private_endpoint_cache(managed_private_endpoint.get_parent())
+
+
+def invalidate_managed_private_endpoint_cache(container: VirtualItemContainer) -> None:
+    # TODO: Improve logic
+    get_managed_private_endpoint_id.cache.clear()
+    # Invalidation of the cache for the workspace
+    cache_key = build_virtual_item_cache_key(container)
+    if get_managed_private_endpoints.cache.get(cache_key, None) is not None:
+        del get_managed_private_endpoints.cache[cache_key]
+
+
+def delete_managed_private_endpoint_from_cache(managed_private_endpoint: VirtualItem) -> None:
+    # TODO: Improve logic
+    invalidate_managed_private_endpoint_cache(managed_private_endpoint.get_parent())
+
+
 # Clear caches
 
 
@@ -541,4 +632,6 @@ def clear_caches() -> None:
     get_spark_pool_id.cache.clear()
     get_managed_identities.cache.clear()
     get_managed_identity_id.cache.clear()
+    get_managed_private_endpoints.cache.clear()
+    get_managed_private_endpoint_id.cache.clear()
     fab_logger.log_debug("Caches cleared")

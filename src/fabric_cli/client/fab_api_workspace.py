@@ -147,7 +147,7 @@ def get_workspace_spark_settings(args):
 # Managed Private Endpoints
 
 
-def get_managed_private_endpoints(args):
+def ls_workspace_managed_private_endpoints(args):
     """https://learn.microsoft.com/en-us/rest/api/fabric/core/managed-private-endpoints/list-workspace-managed-private-endpoints?tabs=HTTP"""
 
     args.uri = f"workspaces/{args.ws_id}/managedPrivateEndpoints"

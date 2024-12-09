@@ -186,6 +186,8 @@ def _ls_virtual_item_container(virtual_item_container: VirtualItemContainer, arg
             _ls_spark_pools(virtual_item_container, args, show_details)
         case VirtualItemContainerType.MANAGED_IDENTITY:
             _ls_managed_identities(virtual_item_container, args, show_details)
+        case VirtualItemContainerType.MANAGED_PRIVATE_ENDPOINT:
+            _ls_managed_private_endpoints(virtual_item_container, args, show_details)
         case _:
             utils_ui.print_grey("Not Supported")
 
@@ -268,6 +270,43 @@ def _ls_managed_identities(vic: VirtualItemContainer, args, show_details):
             sorted_managed_identities, columns, header=show_details
         )
 
+
+# Virtual Item - Managed Private Endpoints
+
+
+def _ls_managed_private_endpoints(vic: VirtualItemContainer, args, show_details):
+    managed_private_endpoints = utils_mem_store.get_managed_private_endpoints(vic.get_parent())
+
+    if managed_private_endpoints:
+        sorted_managed_private_endpoints = sorted(
+            [{"name": mpe.get_name(), "id": mpe.get_id()} for mpe in managed_private_endpoints],
+            key=lambda item: item["name"],
+        )
+        base_cols = ["name"]
+        if show_details:
+            mpe_detail_cols = [
+                "id",
+                "connectionState",
+                "provisioningState",
+                "targetPrivateLinkResourceId",
+                "targetSubresourceType"
+                ]
+
+            args.ws_id = vic.get_workspace_id()
+            response = workspace_api.ls_workspace_managed_private_endpoints(args)
+            if response.status_code in {200, 201}:
+                _managed_private_endpoints: list = json.loads(response.text)["value"]
+                for managed_private_endpoint in sorted_managed_private_endpoints:
+                    mpe_details: dict[str, str] = next(
+                        (c for c in _managed_private_endpoints if c["id"] == managed_private_endpoint["id"]), {}
+                    )
+                    for col in mpe_detail_cols:
+                        managed_private_endpoint[col] = mpe_details.get(col, "Unknown")
+
+        columns = base_cols + mpe_detail_cols if show_details else base_cols
+        utils_ui.print_entries_unix_style(
+            sorted_managed_private_endpoints, columns, header=show_details
+        )
 
 # Onelake - Folders
 

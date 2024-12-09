@@ -77,6 +77,7 @@ commands:
           - sql_database
           - spark_pool
           - managed_identity
+          - managed_private_endpoint
       rm:
         supported_elements: 
           - workspace
@@ -86,6 +87,7 @@ commands:
           - spark_pool
           - capacity
           - managed_identity
+          - managed_private_endpoint
       mv:
         supported_elements:
           - workspace
@@ -167,6 +169,7 @@ commands:
         supported_items:
           - sparkpool
           - capacity
+          - managed_private_endpoint
         unsupported_items:
           - dashboard
           - paginated_report
@@ -191,6 +194,7 @@ commands:
           - spark_pool
           - capacity
           - managed_identity
+          - managed_private_endpoint
         unsupported_items:
           - dashboard
           - paginated_report

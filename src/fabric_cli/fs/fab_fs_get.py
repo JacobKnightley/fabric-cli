@@ -29,6 +29,7 @@ from fabric_cli.client import fab_api_item as item_api
 from fabric_cli.client import fab_api_onelake as onelake_api
 from fabric_cli.client import fab_api_jobs as jobs_api
 from fabric_cli.client import fab_api_sparkpool as sparkpool_api
+from fabric_cli.client import fab_api_managedPrivateEndpoint as managed_private_endpoint_api
 from fabric_cli.client import fab_api_capacity as capacity_api
 
 
@@ -70,7 +71,7 @@ def _get_workspace(workspace: Workspace, args, debug=True):
 
         # Add managed private endpoints
         try:
-            managed_private_endpoints = workspace_api.get_managed_private_endpoints(
+            managed_private_endpoints = workspace_api.ls_workspace_managed_private_endpoints(
                 args
             )
             if managed_private_endpoints.status_code == 200:
@@ -166,6 +167,13 @@ def _get_virtual_item(virtual_item: VirtualItem, args):
             args.ws_id = virtual_item.get_workspace_id()
             args.id = virtual_item.get_id()
             response = sparkpool_api.get_spark_pool(args)
+            if response.status_code == 200:
+                virtual_item_def = json.loads(response.text)
+                _query_and_export(virtual_item_def, args, virtual_item.get_name())
+        case VirtualItemType.MANAGED_PRIVATE_ENDPOINT:
+            args.ws_id = virtual_item.get_workspace_id()
+            args.id = virtual_item.get_id()
+            response = managed_private_endpoint_api.get_managed_private_endpoint(args)
             if response.status_code == 200:
                 virtual_item_def = json.loads(response.text)
                 _query_and_export(virtual_item_def, args, virtual_item.get_name())

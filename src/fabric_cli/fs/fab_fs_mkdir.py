@@ -29,6 +29,7 @@ from fabric_cli.client import fab_api_onelake as onelake_api
 from fabric_cli.client import fab_api_capacity as capacity_api
 from fabric_cli.client import fab_api_sparkpool as sparkpool_api
 from fabric_cli.client import fab_api_managedIdentity as managed_identity_api
+from fabric_cli.client import fab_api_managedPrivateEndpoint as managed_private_endpoint_api
 
 
 # Custom params - move to hierarchy
@@ -174,6 +175,8 @@ def _mkdir_virtual_item(virtual_item: VirtualItem, args):
             _mkdir_spark_pool(virtual_item, args)
         case VirtualItemType.MANAGED_IDENTITY:
             _mkdir_managed_identity(virtual_item, args)
+        case VirtualItemType.MANAGED_PRIVATE_ENDPOINT:
+            _mkdir_managed_private_endpoint(virtual_item, args)
         case _ as x:
             raise CustomError(
                 f"{str(x)} not supported", fab_constant.ERROR_NOT_SUPPORTED
@@ -252,6 +255,39 @@ def _mkdir_managed_identity(managed_identity: VirtualItem, args):
 
         # Add to mem_store
         utils_mem_store.upsert_managed_identity_to_cache(managed_identity)
+
+
+# Virtual Items - Managed Identity
+
+def _mkdir_managed_private_endpoint(managed_private_endpoint: VirtualItem, args):
+    mandatory_params = ["targetPrivateLinkResourceId", "targetSubresourceType"]
+    for mandatory_param in mandatory_params:
+        if args.params.get(mandatory_param, None) == None:
+            raise CustomError(
+                f"Missing mandatory param - '{mandatory_params}'. Please provide using -P/--params.", fab_constant.ERROR_INVALID_INPUT
+            )
+
+    utils_ui.print_grey(f"Creating a new Managed Private Endpoint...")
+
+    payload = {
+        "name": f"{managed_private_endpoint.get_short_name()}",
+        "targetPrivateLinkResourceId": args.params.get("targetPrivateLinkResourceId"),
+        "targetSubresourceType": args.params.get("targetSubresourceType"),
+        "requestMessage": "Created by fab"
+    }
+
+    json_payload = json.dumps(payload)
+
+    args.ws_id = managed_private_endpoint.get_workspace_id()
+
+    response = managed_private_endpoint_api.create_managed_private_endpoint(args, payload=json_payload)
+    if response.status_code in (200, 201):
+        utils_ui.print_done(f"'{managed_private_endpoint.get_name()}' created")
+        data = json.loads(response.text)
+        managed_private_endpoint._id = data["id"]
+
+        # Add to mem_store
+        utils_mem_store.upsert_managed_private_endpoint_to_cache(managed_private_endpoint)
 
 
 # Virtual Workspace Items

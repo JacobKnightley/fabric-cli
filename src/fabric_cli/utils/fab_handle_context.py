@@ -234,6 +234,19 @@ def _get_managed_identity_id(
     return managed_identity_id
 
 
+def _get_managed_private_endpoint_id(
+    container: VirtualItemContainer, managed_private_endpoint_name: str, raise_error: bool = True):
+    try:
+        managed_private_endpoint_id = mem_store.get_managed_private_endpoint_id(container, managed_private_endpoint_name)
+    except CustomError as e:
+        if not (raise_error) and e.status_code == fab_constant.ERROR_NOT_FOUND:
+            managed_private_endpoint_id = None
+        else:
+            raise e
+
+    return managed_private_endpoint_id
+
+
 def _handle_path_in_tenant(
     path_part: str,
     path_parts,
@@ -309,6 +322,7 @@ def _handle_path_in_ws(
             if vic_type not in [
                 VirtualItemContainerType.SPARK_POOL,
                 VirtualItemContainerType.MANAGED_IDENTITY,
+                VirtualItemContainerType.MANAGED_PRIVATE_ENDPOINT,
             ]:
                 raise CustomError(
                     f"type {vic_type} not supported",
@@ -413,6 +427,7 @@ def _handle_path_in_vic(
             )
             context.append(spark_pool)
             return process_path_part(path_parts, context, raise_error)
+        
         case VirtualItemType.MANAGED_IDENTITY:
             _managed_identity_id = _get_managed_identity_id(
                 cur_ctxt, f"{item_name}.{str(item_type)}", raise_error
@@ -422,4 +437,13 @@ def _handle_path_in_vic(
             )
             context.append(managed_identity)
             return process_path_part(path_parts, context, raise_error)
-        # TODO: Add support for other virtual item types
+        
+        case VirtualItemType.MANAGED_PRIVATE_ENDPOINT:
+            _managed_private_endpoint_id = _get_managed_private_endpoint_id(
+                cur_ctxt, f"{item_name}.{str(item_type)}", raise_error
+            )
+            managed_private_endpoint = VirtualItem(
+                item_name, _managed_private_endpoint_id, cur_ctxt, str(item_type)
+            )
+            context.append(managed_private_endpoint)
+            return process_path_part(path_parts, context, raise_error)
