@@ -172,3 +172,41 @@ def get_export_path(output_path):
         }
 
     return export_path
+
+
+def get_import_path(input_path):
+    onelake_import_path = None
+    export_path = None
+
+    try:
+        # Try to obtain a valid Fabric context
+        onelake_import_path = handle_context.get_command_context(input_path)
+    except Exception as e:
+        # Try to obtain a local path
+        if os.path.exists(input_path):
+            export_path = {"type": "local", "path": input_path}
+        else:
+            raise CustomError("Invalid_path: No such file or directory")
+
+    # Validate Fabric path if exists
+    if onelake_import_path and isinstance(onelake_import_path, OneLakeItem):
+        parent_item: Item = onelake_import_path.get_parent()
+        item_type = parent_item.get_item_type()
+
+        if (
+            item_type != ItemType.LAKEHOUSE
+            or not onelake_import_path.get_local_path().startswith("Files/")
+        ):
+            raise CustomError(
+                "Only supported for Lakehouse/Files",
+                fab_constant.ERROR_NOT_SUPPORTED,
+            )
+        export_path = {
+            "type": "lakehouse",
+            "path": onelake_import_path.get_path().strip("/"),
+        }
+
+    if export_path is None:
+        raise CustomError("Invalid_path: No such file or directory")
+
+    return export_path
