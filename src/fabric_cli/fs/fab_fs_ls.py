@@ -275,11 +275,16 @@ def _ls_managed_identities(vic: VirtualItemContainer, args, show_details):
 
 
 def _ls_managed_private_endpoints(vic: VirtualItemContainer, args, show_details):
-    managed_private_endpoints = utils_mem_store.get_managed_private_endpoints(vic.get_parent())
+    managed_private_endpoints = utils_mem_store.get_managed_private_endpoints(
+        vic.get_parent()
+    )
 
     if managed_private_endpoints:
         sorted_managed_private_endpoints = sorted(
-            [{"name": mpe.get_name(), "id": mpe.get_id()} for mpe in managed_private_endpoints],
+            [
+                {"name": mpe.get_name(), "id": mpe.get_id()}
+                for mpe in managed_private_endpoints
+            ],
             key=lambda item: item["name"],
         )
         base_cols = ["name"]
@@ -289,8 +294,8 @@ def _ls_managed_private_endpoints(vic: VirtualItemContainer, args, show_details)
                 "connectionState",
                 "provisioningState",
                 "targetPrivateLinkResourceId",
-                "targetSubresourceType"
-                ]
+                "targetSubresourceType",
+            ]
 
             args.ws_id = vic.get_workspace_id()
             response = workspace_api.ls_workspace_managed_private_endpoints(args)
@@ -298,7 +303,12 @@ def _ls_managed_private_endpoints(vic: VirtualItemContainer, args, show_details)
                 _managed_private_endpoints: list = json.loads(response.text)["value"]
                 for managed_private_endpoint in sorted_managed_private_endpoints:
                     mpe_details: dict[str, str] = next(
-                        (c for c in _managed_private_endpoints if c["id"] == managed_private_endpoint["id"]), {}
+                        (
+                            c
+                            for c in _managed_private_endpoints
+                            if c["id"] == managed_private_endpoint["id"]
+                        ),
+                        {},
                     )
                     for col in mpe_detail_cols:
                         managed_private_endpoint[col] = mpe_details.get(col, "Unknown")
@@ -307,6 +317,7 @@ def _ls_managed_private_endpoints(vic: VirtualItemContainer, args, show_details)
         utils_ui.print_entries_unix_style(
             sorted_managed_private_endpoints, columns, header=show_details
         )
+
 
 # Onelake - Folders
 

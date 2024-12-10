@@ -540,9 +540,7 @@ def get_managed_private_endpoints(container: VirtualItemContainer) -> list[Virtu
     managed_private_endpoints = []
     args = type("", (), {})()
     args.ws_id = container.get_workspace_id()
-    response = workspace_api.ls_workspace_managed_private_endpoints(
-        args
-    )
+    response = workspace_api.ls_workspace_managed_private_endpoints(args)
     if response.status_code in (200, 201):
         data = json.loads(response.text)
         for sp in data["value"]:
@@ -584,12 +582,16 @@ def get_managed_private_endpoint_id(container: VirtualItemContainer, name) -> st
     """
 
     managed_private_endpoint_name = name.strip("/")
-    managed_private_endpoint_id = _get_managed_private_endpoint_id(container, managed_private_endpoint_name)
+    managed_private_endpoint_id = _get_managed_private_endpoint_id(
+        container, managed_private_endpoint_name
+    )
 
     # if not found, invalidate the cache and try again
     if managed_private_endpoint_id is None:
         get_managed_private_endpoints.cache.clear()
-        managed_private_endpoint_id = _get_managed_private_endpoint_id(container, managed_private_endpoint_name)
+        managed_private_endpoint_id = _get_managed_private_endpoint_id(
+            container, managed_private_endpoint_name
+        )
 
     if managed_private_endpoint_id:
         return managed_private_endpoint_id
@@ -599,7 +601,9 @@ def get_managed_private_endpoint_id(container: VirtualItemContainer, name) -> st
     )
 
 
-def upsert_managed_private_endpoint_to_cache(managed_private_endpoint: VirtualItem) -> None:
+def upsert_managed_private_endpoint_to_cache(
+    managed_private_endpoint: VirtualItem,
+) -> None:
     # TODO: Improve logic
     invalidate_managed_private_endpoint_cache(managed_private_endpoint.get_parent())
 
@@ -613,7 +617,9 @@ def invalidate_managed_private_endpoint_cache(container: VirtualItemContainer) -
         del get_managed_private_endpoints.cache[cache_key]
 
 
-def delete_managed_private_endpoint_from_cache(managed_private_endpoint: VirtualItem) -> None:
+def delete_managed_private_endpoint_from_cache(
+    managed_private_endpoint: VirtualItem,
+) -> None:
     # TODO: Improve logic
     invalidate_managed_private_endpoint_cache(managed_private_endpoint.get_parent())
 

@@ -15,7 +15,7 @@ class CustomError(Exception):
             else f"{self.args[0]}"
         )
 
-    def formatted_message(self):
+    def formatted_message(self, debug=False):
         escaped_text = html.escape(self.message)
 
         return (
@@ -44,12 +44,28 @@ class FabricAPIError(CustomError):
         # Parse the response text
         response = json.loads(response_text)
         message = response.get("message")
+        self.more_details: list[dict] = response.get("moreDetails", [])
         error_code = response.get("errorCode")
         self.request_id = response.get("requestId")
 
         super().__init__(message, error_code)
 
-    def formatted_message(self):
-        base_message = super().formatted_message()
+    def formatted_message(self, debug=False):
+        base_message = super().formatted_message(debug)
 
-        return f"{base_message}\n<grey>Request Id: {self.request_id}</grey>"
+        detailed_message = html.escape(
+            "\n".join(
+                [
+                    f"∟ [{detail.get('errorCode')}] {detail.get('message')}"
+                    for detail in self.more_details
+                ]
+            )
+        )
+
+        final_message = (
+            base_message
+            if detailed_message == "" or not debug
+            else f"{base_message}\n<grey>{detailed_message}</grey>"
+        )
+
+        return f"{final_message}\n<grey>∟ Request Id: {self.request_id}</grey>"

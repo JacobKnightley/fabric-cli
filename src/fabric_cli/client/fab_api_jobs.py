@@ -53,11 +53,6 @@ def create_item_schedule(args, payload):
     )
     args.method = "post"
 
-    args.payload = {
-        "enabled": args.enable,
-        "configuration": args.configuration,
-    }
-
     response = fabric_api.do_request(args, data=payload)
 
     return response
@@ -68,11 +63,6 @@ def update_item_schedule(args, payload):
 
     args.uri = f"workspaces/{args.ws_id}/items/{args.item_id}/jobs/{args.jobType}/schedules/{args.schedule_id}"
     args.method = "patch"
-
-    args.payload = {
-        "enabled": args.enable,
-        "configuration": args.configuration,
-    }
 
     response = fabric_api.do_request(args, data=payload)
 

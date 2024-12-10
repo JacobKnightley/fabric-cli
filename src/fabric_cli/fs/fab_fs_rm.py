@@ -28,7 +28,9 @@ from fabric_cli.client import fab_api_onelake as onelake_api
 from fabric_cli.client import fab_api_shortcuts as shortcut_api
 from fabric_cli.client import fab_api_sparkpool as sparkpool_api
 from fabric_cli.client import fab_api_managedIdentity as managed_identity_api
-from fabric_cli.client import fab_api_managedPrivateEndpoint as managed_private_endpoint_api
+from fabric_cli.client import (
+    fab_api_managedPrivateEndpoint as managed_private_endpoint_api,
+)
 from fabric_cli.client import fab_api_capacity as capacity_api
 
 from fabric_cli.fs import fab_fs_cd as fs_cd
@@ -157,13 +159,15 @@ def _rm_virtual_item(virtual_item: VirtualItem, args, force_delete):
         if managed_identity_api.deprovision_managed_identity(args, force_delete):
             utils_mem_store.delete_managed_identity_from_cache(virtual_item)
         return
-    
+
     if virtual_item.get_item_type() == VirtualItemType.MANAGED_PRIVATE_ENDPOINT:
         args.ws_id = virtual_item.get_workspace_id()
         args.id = virtual_item.get_id()
         args.name = virtual_item.get_name()
 
-        if managed_private_endpoint_api.delete_managed_private_endpoint(args, force_delete):
+        if managed_private_endpoint_api.delete_managed_private_endpoint(
+            args, force_delete
+        ):
             # Remove from mem_store
             utils_mem_store.delete_managed_private_endpoint_from_cache(virtual_item)
         return

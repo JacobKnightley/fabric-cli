@@ -27,7 +27,7 @@ def run_command(args):
     context = handle_context.get_command_context(args.path)
     context.check_command_support(Command.JOB_RUN)
     _add_item_props_to_args(args, context)
-    _parse_config_args(args, context)
+    _build_config_from_args(args, context)
     if args.jobs_command == "start":
         utils_ui.print_grey(f"Starting job (async) for '{args.item}'...")
         args.wait = False
@@ -58,7 +58,7 @@ def run_sch_command(args):
     context = handle_context.get_command_context(args.path)
     context.check_command_support(Command.JOB_RUN_SCH)
     _add_item_props_to_args(args, context)
-    _parse_config_args(args, context)
+    _build_config_from_args(args, context, schedule=True)
     jobs_run_sch.exec_command(args, context)
 
 
@@ -75,35 +75,138 @@ def run_update_command(args):
     context = handle_context.get_command_context(args.path)
     context.check_command_support(Command.JOB_RUN_UPDATE)
     _add_item_props_to_args(args, context)
-    _parse_config_args(args, context)
+    _build_config_from_args(args, context, schedule=True)
     jobs_run_update.exec_command(args, context)
 
 
 # Utils
-def parse_instance_parameters(args):
-    return None
+def _extract_times(times: str) -> list[str]:
+    # Extract the times from the input string
+    time_list = times.strip("[]").split(",")
+    for time in time_list:
+        if not re.match(r"\d{2}:\d{2}", time):
+            raise CustomError(
+                f"Invalid time format: {time}. Must be in the format HH:mm",
+                fab_constant.ERROR_NOT_RUNNABLE,
+            )
+    return time_list
 
 
-def _parse_config_args(args, item: Item):
+def _extract_days(days: str) -> list[str]:
+    if not days:
+        raise CustomError(
+            "Days parameter is required for weekly schedule.",
+            fab_constant.ERROR_NOT_RUNNABLE,
+        )
+    # Extract the days from the input string
+    day_list = days.strip("[]").split(",")
+    for day in day_list:
+        if day not in [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday",
+            "Sunday",
+        ]:
+            raise CustomError(
+                f"Invalid day: {day}. Must be one of Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday",
+                fab_constant.ERROR_NOT_RUNNABLE,
+            )
+    return day_list
 
-    # If both input and params are None, skip processing
-    if getattr(args, "input", None) is None and getattr(args, "params", None) is None:
+
+def _process_schedule_args(args):
+    if getattr(args, "configuration", None):
+        if (
+            args.enable
+            or (not args.disable)
+            or args.type
+            or args.start
+            or args.end
+            or args.interval
+            or args.days
+        ):
+            raise CustomError(
+                "Cannot use input in combination with schedule parameters.",
+                fab_constant.ERROR_NOT_RUNNABLE,
+            )
+        # Do nothing else, the configuration is already set
+    elif args.type or args.start or args.end or args.interval or args.days:
+        if not (args.type and args.start and args.end and args.interval):
+            raise CustomError(
+                "`type`, `interval`, `start`, and `end` are required parameters for schedule creation.",
+                fab_constant.ERROR_NOT_RUNNABLE,
+            )
+        # Build the schedule configuration
+        schedule = {}
+        args.type = args.type.capitalize()
+        schedule["type"] = args.type
+        match args.type:
+            case "Cron":
+                if not re.match(r"\d+", args.interval):
+                    raise CustomError(
+                        f"Invalid format for interval: {args.interval}. Must be an integer.",
+                        fab_constant.ERROR_NOT_RUNNABLE,
+                    )
+                schedule["interval"] = int(args.interval)
+            case "Daily":
+                times = _extract_times(args.interval)
+                schedule["times"] = times
+            case "Weekly" if not args.days:
+                raise CustomError(
+                    "Weekly schedule requires the days parameter.",
+                    fab_constant.ERROR_NOT_RUNNABLE,
+                )
+            case "Weekly":
+                times = _extract_times(args.interval)
+                days = _extract_days(args.days)
+                schedule["times"] = times
+                schedule["weekdays"] = days
+
+        # Raise an error if the startDateTime is not in the format YYYY-MM-DDTHH:MM:SS
+        datetime_pattern = r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}"
+        if not re.match(datetime_pattern, args.start):
+            raise CustomError(
+                f"Invalid timestamp format: {args.start}. Must be in the format yyyy-MM-ddTHH:mm:ss",
+                fab_constant.ERROR_NOT_RUNNABLE,
+            )
+        schedule["startDateTime"] = args.start
+        if not re.match(datetime_pattern, args.end):
+            raise CustomError(
+                f"Invalid timestamp format: {args.end}. Must be in the format yyyy-MM-ddTHH:mm:ss",
+                fab_constant.ERROR_NOT_RUNNABLE,
+            )
+        schedule["endDateTime"] = args.end
+
+        schedule["localTimeZoneId"] = "UTC"
+
+        args.configuration = json.dumps(schedule)
+    else:
         args.configuration = None
-        return
+
+
+def _build_config_from_args(args, item: Item, schedule=False):
 
     # Input and Params cannot be used at the same time because they affect the same property
-    if args.input and args.params:
+    if getattr(args, "input", None) and (
+        getattr(args, "params", None) or getattr(args, "config", None)
+    ):
         raise CustomError(
-            f"Cannot use both input and params arguments at the same time.",
+            f"Cannot use input in combination with params or config arguments at the same time.",
             fab_constant.ERROR_NOT_RUNNABLE,
         )
 
-    process_input(args)
+    _process_input(args)
+    if schedule:
+        _process_schedule_args(args)
+    else:
+        _process_params(args, item)
+        _process_config(args, item)
 
-    process_params(args, item)
 
-
-def process_input(args):
+def _process_input(args):
     # Normalize the content array to a single string without quotes in case is an list
     if getattr(args, "input", None):
         if isinstance(args.input, list):
@@ -132,6 +235,47 @@ def process_input(args):
 
         args.configuration = json.dumps(configuration)
         args.input = None
+
+
+def _process_config(args, item: Item):
+    if getattr(args, "config", None):
+        if item.get_job_type() != FabricJobType.RUN_NOTEBOOK:
+            raise CustomError(
+                f"Configuration payload not supported for job type: {item.get_job_type().value}.",
+                fab_constant.ERROR_NOT_RUNNABLE,
+            )
+        if isinstance(args.config, list):
+            normalized_content = " ".join(args.input).strip("\"'")
+        elif isinstance(args.config, str):
+            normalized_content = args.input.strip("\"'")
+        else:
+            raise CustomError(
+                f"Invalid JSON content: {args.config}.",
+                fab_constant.ERROR_NOT_RUNNABLE,
+            )
+
+        if normalized_content.startswith("{") and normalized_content.endswith("}"):
+            # Override ' for " to make it a valid JSON
+            config = json.loads(normalized_content.replace("'", '"'))
+        else:
+            # Validate that the content is a valid file path
+            try:
+                with open(normalized_content, "r") as file:
+                    config = json.load(file)
+            except Exception as e:
+                raise CustomError(
+                    f"Invalid JSON content: {normalized_content}. Error: {str(e)}",
+                    fab_constant.ERROR_NOT_RUNNABLE,
+                )
+
+        if args.configuration is None:
+            args.configuration = json.dumps({"configuration": config})
+        else:
+            # Merge the configuration properties with the existing parameters
+            current_config = json.loads(args.configuration)
+            current_config["configuration"] = config
+            args.configuration = json.dumps(current_config)
+        args.config = None
 
 
 def _process_notebook_param(type, value):
@@ -176,12 +320,7 @@ def _process_pipeline_param(type, value):
             )
 
 
-def _process_spark_job_param(type, value):
-    # Spark Job Definition parameters are passed as command line arguments, in the format --key value, so types are ignored
-    return value
-
-
-def process_params(args, item: Item):
+def _process_params(args, item: Item):
     if getattr(args, "params", None):
         if isinstance(args.params, list):
             norm_params = " ".join(args.params)
@@ -216,12 +355,13 @@ def process_params(args, item: Item):
                         fab_constant.ERROR_NOT_RUNNABLE,
                     )
 
-        match job_type:
-            case FabricJobType.RUN_NOTEBOOK | FabricJobType.PIPELINE:
-                args.configuration = json.dumps({"parameters": params})
-            case FabricJobType.SPARK_JOB:
-                _cmdLineArgs = " ".join([f"--{k} {v}" for k, v in params.items()])
-                args.configuration = json.dumps({"commandLineArguments": _cmdLineArgs})
+        if args.configuration is None:
+            args.configuration = json.dumps({"parameters": params})
+        else:
+            # Merge the configuration properties with the existing parameters
+            current_config = json.loads(args.configuration)
+            current_config["parameters"] = params
+            args.configuration = json.dumps(current_config)
 
         args.params = None
 

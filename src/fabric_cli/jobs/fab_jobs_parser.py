@@ -42,6 +42,12 @@ def register_parser(subparsers):
         help="Parameters in name:type=value format, separated by commas. Optional.",
     )
     start_parser.add_argument(
+        "-C",
+        "--config",
+        nargs="+",
+        help="JSON payload for configuration of a Notebook, inline or path. Optional",
+    )
+    start_parser.add_argument(
         "-i", "--input", nargs="+", help="JSON payload, inline or path. Optional"
     )
 
@@ -66,6 +72,12 @@ def register_parser(subparsers):
         metavar="",
         nargs="+",
         help="Parameters in name:type=value format, separated by commas. Optional.",
+    )
+    run_parser.add_argument(
+        "-C",
+        "--config",
+        nargs="+",
+        help="JSON payload for configuration of a Notebook, inline or path. Optional",
     )
     run_parser.add_argument(
         "-i", "--input", nargs="+", help="JSON payload, inline or path. Optional"
@@ -126,10 +138,14 @@ def register_parser(subparsers):
 
     # Subcommand for 'run_sch'
     sch_examples = [
-        "# set up pipeline schedule",
-        f"$ job run-sch pip1.datapipeline --input <json_input>\n",
-        "# set up pipeline schedule and enable it",
-        "$ job run-sch pip1.datapipeline --input <json_input> --enable",
+        "# set up pipeline schedule to run every 10 minutes and enable it",
+        "$ job run-sch pip1.datapipeline --type cron --interval 10 --start 2024-11-15T09:00:00 --end 2024-12-15T10:00:00Z --enable \n",
+        "# set up pipeline schedule to run every day at 10:00 and 16:00 (disabled by default)",
+        "$ job run-update pip1.datapipeline --id <schedule_id> --type daily --interval 10:00,16:00 --start 2024-11-15T09:00:00 --end 2024-12-16T10:00:00Z \n",
+        "# set up pipeline schedule to run every Monday and Friday at 10:00 and 16:00, disabled by default",
+        "$ job run-sch pip1.datapipeline --type weekly --interval 10:00,16:00 --days Monday,Friday --start 2024-11-15T09:00:00 --end 2024-12-16T10:00:00Z \n",
+        "# set up pipeline schedule with custom input",
+        "$ job run-sch pip1.datapipeline --input {'enabled': true, 'configuration': {'startDateTime': '2024-04-28T00:00:00', 'endDateTime': '2024-04-30T23:59:00', 'localTimeZoneId': 'Central Standard Time', 'type': 'Cron', 'interval': 10}} ",
     ]
     run_sch_parser = jobs_subparsers.add_parser(
         "run-sch", help="Schedule a job for an item.", examples=sch_examples
@@ -139,22 +155,42 @@ def register_parser(subparsers):
         "-i",
         "--input",
         nargs="+",
-        required=True,
+        required=False,
         help="JSON payload, inline or path",
     )
     run_sch_parser.add_argument(
         "--enable", action="store_true", help="Enable schedule. Optional"
     )
-
+    run_sch_parser.add_argument(
+        "--type",
+        choices=["cron", "daily", "weekly"],
+        help="Type of schedule (cron, daily, weekly). Optional",
+    )
+    run_sch_parser.add_argument(
+        "--interval", metavar="", help="Interval in minutes or time list. Optional"
+    )
+    run_sch_parser.add_argument(
+        "--start", metavar="", help="Start date and time in UTC. Optional"
+    )
+    run_sch_parser.add_argument(
+        "--end", metavar="", help="End date and time in UTC. Optional"
+    )
+    run_sch_parser.add_argument("--days", metavar="", help="Days of the week. Optional")
     run_sch_parser.usage = f"{utils_error_parser.get_usage_prog(run_sch_parser)}"
     run_sch_parser.set_defaults(func=jobs.run_sch_command)
 
     # Subcommand for 'run_update'
     update_examples = [
         "# disable pipeline schedule",
-        f"$ job run-update pip1.datapipeline --id <schedule_id> --disabled \n",
-        "# update pipeline schedule and enable it",
-        "$ job run-update pip1.datapipeline --id <schedule_id> --input <json_input> --enable",
+        "$ job run-update pip1.datapipeline --id <schedule_id> --disabled \n",
+        "# update pipeline schedule to run every 10 minutes and enable it",
+        "$ job run-update pip1.datapipeline --id <schedule_id> --type cron --interval 10 --start 2024-11-15T09:00:00 --end 2024-12-15T10:00:00Z --enable \n",
+        "# update pipeline schedule to run every day at 10:00 and 16:00 (maintain the existing enabled state)",
+        "$ job run-update pip1.datapipeline --id <schedule_id> --type daily --interval 10:00,16:00 --start 2024-11-15T09:00:00 --end 2024-12-16T10:00:00Z \n",
+        "# update pipeline schedule to run every Monday and Friday at 10:00 and 16:00 and enable it",
+        "$ job run-update pip1.datapipeline --id <schedule_id> --type weekly --interval 10:00,16:00 --days Monday,Friday --start 2024-11-15T09:00:00 --end 2024-12-16T10:00:00Z --enable \n",
+        "# update pipeline schedule with custom input",
+        "$ job run-update pip1.datapipeline --id <schedule_id> --input {'enabled': true, 'configuration': {'startDateTime': '2024-04-28T00:00:00', 'endDateTime': '2024-04-30T23:59:00', 'localTimeZoneId': 'Central Standard Time', 'type': 'Cron', 'interval': 10}} ",
     ]
     run_update_parser = jobs_subparsers.add_parser(
         "run-update",
@@ -181,6 +217,23 @@ def register_parser(subparsers):
     )
     run_update_parser.add_argument(
         "--disable", action="store_false", help="Disable schedule. Optional"
+    )
+    run_update_parser.add_argument(
+        "--type",
+        choices=["cron", "daily", "weekly"],
+        help="Type of schedule (cron, daily, weekly). Optional",
+    )
+    run_update_parser.add_argument(
+        "--interval", metavar="", help="Interval in minutes or time list. Optional"
+    )
+    run_update_parser.add_argument(
+        "--start", metavar="", help="Start date and time in UTC. Optional"
+    )
+    run_update_parser.add_argument(
+        "--end", metavar="", help="End date and time in UTC. Optional"
+    )
+    run_update_parser.add_argument(
+        "--days", metavar="", help="Days of the week. Optional"
     )
     run_update_parser.set_defaults(func=jobs.run_update_command)
 

@@ -4,6 +4,7 @@ import platform
 import html
 
 from fabric_cli.core import fab_constant
+from fabric_cli.core import fab_state_config
 from questionary import Style
 from prompt_toolkit import print_formatted_text, HTML
 
@@ -89,7 +90,8 @@ def print_warning(text, command=None):
 def print_error(text_or_exception, command=None):
     escaped_text = ""
     if isinstance(text_or_exception, CustomError):
-        escaped_text = text_or_exception.formatted_message()
+        debug = fab_state_config.get_config(fab_constant.FAB_DEBUG) == "1"
+        escaped_text = text_or_exception.formatted_message(debug)
     else:
         # Escape the text to avoid HTML injection and parsing issues
         text_or_exception = text_or_exception.rstrip(".")

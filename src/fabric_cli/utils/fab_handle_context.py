@@ -235,9 +235,14 @@ def _get_managed_identity_id(
 
 
 def _get_managed_private_endpoint_id(
-    container: VirtualItemContainer, managed_private_endpoint_name: str, raise_error: bool = True):
+    container: VirtualItemContainer,
+    managed_private_endpoint_name: str,
+    raise_error: bool = True,
+):
     try:
-        managed_private_endpoint_id = mem_store.get_managed_private_endpoint_id(container, managed_private_endpoint_name)
+        managed_private_endpoint_id = mem_store.get_managed_private_endpoint_id(
+            container, managed_private_endpoint_name
+        )
     except CustomError as e:
         if not (raise_error) and e.status_code == fab_constant.ERROR_NOT_FOUND:
             managed_private_endpoint_id = None
@@ -427,7 +432,7 @@ def _handle_path_in_vic(
             )
             context.append(spark_pool)
             return process_path_part(path_parts, context, raise_error)
-        
+
         case VirtualItemType.MANAGED_IDENTITY:
             _managed_identity_id = _get_managed_identity_id(
                 cur_ctxt, f"{item_name}.{str(item_type)}", raise_error
@@ -437,7 +442,7 @@ def _handle_path_in_vic(
             )
             context.append(managed_identity)
             return process_path_part(path_parts, context, raise_error)
-        
+
         case VirtualItemType.MANAGED_PRIVATE_ENDPOINT:
             _managed_private_endpoint_id = _get_managed_private_endpoint_id(
                 cur_ctxt, f"{item_name}.{str(item_type)}", raise_error
