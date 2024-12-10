@@ -427,10 +427,7 @@ def _print_version():
 def _print_log_file_path():
     if fab_state_config.get_config(fab_constant.FAB_DEBUG) == "1":
         log_file_path = fab_logger.get_log_file_path()
-        if log_file_path:
-            fab_logger.log_warning(f"FAB_DEBUG is enabled ({log_file_path})\n")
-        else:
-            fab_logger.log_warning("FAB_DEBUG is enabled\n")
+        fab_logger.log_warning(f"FAB_DEBUG is enabled ({log_file_path})\n")
 
 
 if __name__ == "__main__":

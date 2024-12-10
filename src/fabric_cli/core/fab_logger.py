@@ -183,6 +183,8 @@ def get_logger():
 def get_log_file_path():
     """Return the current log file path."""
     global log_file_path
+    if log_file_path is None:
+        get_logger()  # Initialize the logger to set the log file path
     return log_file_path
 
 
