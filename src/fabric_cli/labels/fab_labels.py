@@ -8,6 +8,7 @@ from fabric_cli.utils import fab_handle_context as handle_context
 from fabric_cli.utils.fab_error_parser import handle_custom_exceptions
 from fabric_cli.labels import fab_labels_set as labels_set
 from fabric_cli.labels import fab_labels_rm as labels_rm
+from fabric_cli.labels import fab_labels_list_local as labels_list_local
 
 
 @handle_custom_exceptions()
@@ -32,10 +33,7 @@ def rm_command(args):
 def listlocal_command(args):
     exists = _read_labels_definition(args)
     if exists:
-        with open(args.input, "r") as file:
-            data = json.load(file)
-            columns = ["name", "id"]
-            utils_ui.print_entries_unix_style(data["labels"], columns, header=True)
+        labels_list_local.exec_command(args)
 
 
 # Utils
