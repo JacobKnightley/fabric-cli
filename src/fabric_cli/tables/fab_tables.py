@@ -4,14 +4,13 @@ from fabric_cli.core import fab_constant
 from fabric_cli.core.fab_commands import Command
 from fabric_cli.core.fab_hiearchy import OneLakeItem
 from fabric_cli.core.fab_types import OneLakeItemType
-from fabric_cli.tables import fab_tables_schema as tables_schema
-from fabric_cli.tables import fab_tables_load as tables_load
-from fabric_cli.tables import fab_tables_opt as tables_opt
 from fabric_cli.utils import fab_ui as utils_ui
-from fabric_cli.utils import fab_storage as utils_storage
 from fabric_cli.utils import fab_handle_context as handle_context
 from fabric_cli.utils.fab_custom_exception import CustomError
 from fabric_cli.utils.fab_error_parser import handle_custom_exceptions
+from fabric_cli.tables import fab_tables_schema as tables_schema
+from fabric_cli.tables import fab_tables_load as tables_load
+from fabric_cli.tables import fab_tables_opt as tables_opt
 
 
 @handle_custom_exceptions()
@@ -29,16 +28,7 @@ def load_command(args):
     context.check_command_support(Command.TABLE_LOAD)
     args.wait = True
     _add_table_props_to_args(args, context)
-    # TODO: Make it work with both local and remote files
-    if args.input != ["{}"]:
-        configuration = utils_storage.read_from_storage(args.input)
-        args.configuration = json.dumps(configuration)
-    else:
-        args.configuration = "{}"
-    args.input = None
-    utils_ui.print_grey(
-        f"Loading the '{args.table_name}' table. It may take some time..."
-    )
+    utils_ui.print_grey(f"Loading '{args.table_name}' table. It may take some time...")
     tables_load.exec_command(args, context)
 
 

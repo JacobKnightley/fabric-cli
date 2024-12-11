@@ -14,12 +14,9 @@ from fabric_cli.client import fab_api_onelake as onelake_api
 
 def exec_command(args, context: OneLakeItem):
 
-    # Using the file paramter
-    # 1. Check if the file is a single file or a directory
     file_context = handle_context.get_command_context(args.file, False)
 
     # Check if the path is a file or a folder
-    # Get the item from onelake to check if it is a file or a folder
     _args = type("", (), {})()
     _args.from_path = file_context.get_path_id().strip("/")
     response = onelake_api.get_properties(_args)
@@ -43,9 +40,31 @@ def exec_command(args, context: OneLakeItem):
     }
 
     # Set the formatOptions based on the format
-    _payload["formatOptions"] = json.loads(args.configuration)
-    args.configuration = None
-    _payload["formatOptions"]["format"] = args.format.capitalize()
+    _payload.setdefault("formatOptions", {})
+    _payload["formatOptions"]["format"] = "Csv"
+
+    if args.format:
+        format_options = _parse_format_argument(args.format)
+        format_value = format_options.get("format", "").capitalize()
+
+        if format_value not in {"Csv", "Parquet"}:
+            raise CustomError(
+                f"Invalid format: '{format_value}'. Allowed formats are: 'Csv', 'Parquet'"
+            )
+
+        # If format is 'Parquet', ignore other options (header, delimiter)
+        if format_value == "Parquet":
+            _payload["formatOptions"]["format"] = format_value
+        else:
+            # If the format is 'Csv', process additional options
+            if format_value:
+                _payload["formatOptions"]["format"] = format_value
+
+            if format_options.get("header") is not None:
+                _payload["formatOptions"]["header"] = format_options.get("header")
+
+            if format_options.get("delimiter") is not None:
+                _payload["formatOptions"]["delimiter"] = format_options.get("delimiter")
 
     # Add the file extension if it is defined
     if args.extension:
@@ -53,9 +72,41 @@ def exec_command(args, context: OneLakeItem):
     if _payload["pathType"] == "Folder":
         _payload["recursive"] = True
 
-    response = tables_api.load_table(args, payload=json.dumps(_payload))
+    table_load_payload = json.dumps(_payload)
+    response = tables_api.load_table(args, payload=table_load_payload)
 
     if response.status_code == 202:
         utils_ui.print_done(f"Load table operation started")
     elif response.status_code in [200, 201]:
         utils_ui.print_done(f"Table '{args.table_name}' loaded successfully")
+
+
+# Utils
+def _parse_format_argument(format_arg):
+    allowed_keys = {"format", "header", "delimiter"}
+    parsed_values = {}
+
+    for part in format_arg.split(","):
+        part = part.strip()
+        if not part:
+            continue  # Skip empty parts
+
+        if "=" not in part:
+            raise CustomError(f"Invalid format argument: '{part}' (missing '=')")
+
+        k, v = part.split("=", 1)
+        k, v = k.strip(), v.strip()
+
+        if k not in allowed_keys:
+            raise CustomError(f"Invalid key: '{k}'. Allowed keys are: {allowed_keys}")
+
+        # Strip quotes if present
+        if (v.startswith("'") and v.endswith("'")) or (
+            v.startswith('"') and v.endswith('"')
+        ):
+            v = v[1:-1]
+
+        # Convert 'true' and 'false' to boolean
+        parsed_values[k] = v.lower() == "true" if v.lower() in {"true", "false"} else v
+
+    return parsed_values

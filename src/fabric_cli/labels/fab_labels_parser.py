@@ -25,7 +25,7 @@ def register_parser(subparsers):
         "# configure label definitions for CLI (required)",
         "$ config set fab_definition_labels <json_path>\n",
         "# set label to an item",
-        "$ label set nb1.notebook --name Confidential",
+        "$ label set /ws1.workspace/nb1.notebook --name Confidential",
     ]
     set_parser = labels_subparsers.add_parser("set", examples=set_examples)
     set_parser.add_argument("path", nargs="+", type=str, help="Directory path")
@@ -42,7 +42,7 @@ def register_parser(subparsers):
     # Subcommand for 'rm'
     rm_examples = [
         "# remove label to an item",
-        "$ label rm nb1.notebook",
+        "$ label rm /ws1.workspace/nb1.notebook",
     ]
     rm_parser = labels_subparsers.add_parser(
         "rm", aliases=["del"], examples=rm_examples

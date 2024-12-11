@@ -17,6 +17,9 @@ def exec_command(args, context):
         raise CustomError("Only supported for Item", fab_constant.ERROR_NOT_SUPPORTED)
 
 
+# Items
+
+
 def _rm_label_item(item: Item, args):
     if not (args.force or utils_ui.prompt_confirm()):
         fab_logger.log_warning(
@@ -25,7 +28,7 @@ def _rm_label_item(item: Item, args):
         return
 
     item_id = item.get_id()
-    item_type = item.get_item_type()
+    item_type = item.get_item_type().value
 
     payload = json.dumps({"items": [{"id": item_id, "type": item_type}]})
 

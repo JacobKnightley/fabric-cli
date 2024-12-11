@@ -1,6 +1,6 @@
 import json
 
-from fabric_cli.core import fab_logger, fab_constant as constant
+from fabric_cli.core import fab_logger, fab_constant
 from fabric_cli.core.fab_hiearchy import (
     FabricElement,
     Workspace,
@@ -11,26 +11,27 @@ from fabric_cli.core.fab_types import ItemType
 from fabric_cli.utils import fab_ui as utils_ui
 from fabric_cli.utils.fab_custom_exception import CustomError, FabricAPIError
 
-from fabric_cli.client import fab_api_workspace as api_workspaces
 from fabric_cli.client import fab_api_item as api_items
 from fabric_cli.client import fab_api_onelake as api_onelake
+from fabric_cli.client import fab_api_workspace as api_workspaces
 
 
 def exec_command(args, context: FabricElement):
 
     if isinstance(context, Workspace):
-        utils_ui.print_warning("Requires Fabric admin role to view")
+        fab_logger.log_warning("Requires Fabric admin role to view")
         _ls_acls_workspace(context, args)
     elif isinstance(context, Item):
-        utils_ui.print_warning("Requires Fabric admin role to view")
+        fab_logger.log_warning("Requires Fabric admin role to view")
         _ls_acls_item(context, args)
     elif (
         isinstance(context, OneLakeItem)
         and context.get_parent().get_item_type() == ItemType.LAKEHOUSE
     ):
+        fab_logger.log_warning("Requires data access roles enabled")
         _ls_acls_onelake(context, args)
     else:
-        raise CustomError("Not supported", constant.ERROR_NOT_SUPPORTED)
+        raise CustomError("Not supported", fab_constant.ERROR_NOT_SUPPORTED)
 
 
 # Workspaces
@@ -38,48 +39,48 @@ def exec_command(args, context: FabricElement):
 
 def _ls_acls_workspace(workspace: Workspace, args):
 
-    show_details = bool(args.long)
-    workspace_id = workspace.get_id()
+    show_all = bool(args.long)
 
-    args.ws_id = workspace_id
+    args.ws_id = workspace.get_id()
     response = api_workspaces.acl_list_from_workspace(args)
 
-    data = json.loads(response.text)
-    ws_acls = data["value"]
+    if response.status_code == 200:
+        data = json.loads(response.text)
+        ws_acls = data["value"]
 
-    if ws_acls:
-        sorted_acls = []
+        if ws_acls:
+            sorted_acls = []
 
-        for acl in ws_acls:
-            principal = acl.get("principal", {})
-            user_details = principal.get("userDetails")
-            service_principal_details = principal.get("servicePrincipalDetails")
-            group_details = principal.get("groupDetails")
+            for acl in ws_acls:
+                principal = acl.get("principal", {})
+                user_details = principal.get("userDetails")
+                service_principal_details = principal.get("servicePrincipalDetails")
+                group_details = principal.get("groupDetails")
 
-            identity = None
-            if user_details:
-                identity = user_details.get("userPrincipalName")
-            elif service_principal_details:
-                identity = service_principal_details.get("aadAppId")
-            elif group_details:
-                identity = group_details.get("groupType")
+                identity = None
+                if user_details:
+                    identity = user_details.get("userPrincipalName")
+                elif service_principal_details:
+                    identity = service_principal_details.get("aadAppId")
+                elif group_details:
+                    identity = group_details.get("groupType")
 
-            sorted_acls.append(
-                {
-                    "name": principal.get("displayName", "Unknown"),
-                    "type": principal.get("type", "Unknown"),
-                    "identity": identity,
-                    "objectId": acl.get("id", "Unknown"),
-                    "acl": acl.get("role", "Unknown"),
-                }
+                sorted_acls.append(
+                    {
+                        "name": principal.get("displayName", "Unknown"),
+                        "type": principal.get("type", "Unknown"),
+                        "identity": identity,
+                        "objectId": acl.get("id", "Unknown"),
+                        "acl": acl.get("role", "Unknown"),
+                    }
+                )
+            sorted_acls = sorted(sorted_acls, key=lambda acl: acl["acl"])
+            columns = (
+                ["acl", "identity", "type", "objectId", "name"]
+                if show_all
+                else ["acl", "identity", "type"]
             )
-        sorted_acls = sorted(sorted_acls, key=lambda acl: acl["acl"])
-        columns = (
-            ["acl", "identity", "type", "objectId", "name"]
-            if show_details
-            else ["acl", "identity", "type"]
-        )
-        utils_ui.print_entries_unix_style(sorted_acls, columns, header=True)
+            utils_ui.print_entries_unix_style(sorted_acls, columns, header=True)
 
 
 # Items
@@ -87,43 +88,41 @@ def _ls_acls_workspace(workspace: Workspace, args):
 
 def _ls_acls_item(item: Item, args):
 
-    show_details = bool(args.long)
+    show_all = bool(args.long)
 
-    workspace_id = item.get_workspace_id()
-    item_id = item.get_id()
-
-    args.ws_id = workspace_id
-    args.id = item_id
+    args.ws_id = item.get_workspace_id()
+    args.id = item.get_id()
     response = api_items.acl_list_from_item(args)
 
-    data = json.loads(response.text)
-    access_details = data["accessDetails"]
+    if response.status_code == 200:
+        data = json.loads(response.text)
+        access_details = data["accessDetails"]
 
-    if access_details:
-        sorted_acls = []
+        if access_details:
+            sorted_acls = []
 
-        for acl in access_details:
-            principal = acl["principal"]
-            itemAccessDetails = acl["itemAccessDetails"]
-            sorted_acls.append(
-                {
-                    "name": principal["displayName"],
-                    "type": principal["type"],
-                    "identity": principal.get("userDetails")["userPrincipalName"]
-                    or principal.get("servicePrincipalDetails")["aadAppId"]
-                    or principal.get("groupDetails")["groupType"],
-                    "id": principal["id"],
-                    "acl": itemAccessDetails["permissions"],
-                }
+            for acl in access_details:
+                principal = acl["principal"]
+                itemAccessDetails = acl["itemAccessDetails"]
+                sorted_acls.append(
+                    {
+                        "name": principal["displayName"],
+                        "type": principal["type"],
+                        "identity": principal.get("userDetails")["userPrincipalName"]
+                        or principal.get("servicePrincipalDetails")["aadAppId"]
+                        or principal.get("groupDetails")["groupType"],
+                        "id": principal["id"],
+                        "acl": itemAccessDetails["permissions"],
+                    }
+                )
+
+            sorted_acls = sorted(sorted_acls, key=lambda acl: acl["acl"])
+            columns = (
+                ["acl", "identity", "type", "id", "name"]
+                if show_all
+                else ["acl", "identity", "type"]
             )
-
-        sorted_acls = sorted(sorted_acls, key=lambda acl: acl["acl"])
-        columns = (
-            ["acl", "identity", "type", "id", "name"]
-            if show_details
-            else ["acl", "identity", "type"]
-        )
-        utils_ui.print_entries_unix_style(sorted_acls, columns, header=True)
+            utils_ui.print_entries_unix_style(sorted_acls, columns, header=True)
 
 
 # OneLake - Lakehouse
@@ -131,9 +130,7 @@ def _ls_acls_item(item: Item, args):
 
 def _ls_acls_onelake(context: OneLakeItem, args):
 
-    fab_logger.log_warning("Requires data access roles enabled", f"{args.command_path}")
-
-    show_details = bool(args.long)
+    show_all = bool(args.long)
     workspace_name = context.get_workspace_name()
     workspace_id = context.get_workspace_id()
     item_id = context.get_item_id()
@@ -145,9 +142,8 @@ def _ls_acls_onelake(context: OneLakeItem, args):
     try:
         response = api_onelake.acl_list_data_access_roles(args)
 
-        data = json.loads(response.text)
-
         if response.status_code == 200:
+            data = json.loads(response.text)
             access_details = data["value"]
 
             if access_details:
@@ -193,7 +189,7 @@ def _ls_acls_onelake(context: OneLakeItem, args):
             sorted_acls = sorted(sorted_acls, key=lambda acl: acl["acl"])
             columns = (
                 ["acl", "identity", "type", "details"]
-                if show_details
+                if show_all
                 else ["acl", "identity", "type"]
             )
             utils_ui.print_entries_unix_style(sorted_acls, columns, header=True)

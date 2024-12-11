@@ -51,8 +51,9 @@ def register_mkdir_parser(subparsers):
         "-P",
         "--params",
         required=False,
+        default=["run"],
         metavar="",
-        nargs="+",
+        nargs="*",  # Allow zero or more arguments
         help="Parameters in key=value format, separated by commas. Optional.",
     )
 

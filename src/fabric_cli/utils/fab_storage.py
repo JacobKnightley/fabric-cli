@@ -1,5 +1,6 @@
 import json, os, re
 from argparse import Namespace
+from datetime import datetime
 
 from fabric_cli.core.fab_hiearchy import (
     Item,
@@ -17,40 +18,7 @@ from fabric_cli.utils.fab_custom_exception import CustomError
 from fabric_cli.client import fab_api_onelake as onelake_api
 
 
-# Read from local, Lakehouse/Files
-
-
-def read_from_storage(source_path):
-    # path_type = _get_path_type(source_path)
-
-    # if path_type == "lakehouse":
-    #     _read_from_lakehouse(source_path)
-    # elif path_type == "local":
-    #     _read_from_local(source_path)
-    pass
-
-
-def _read_from_local(path):
-
-    if path.startswith("{") and path.endswith("}"):
-        configuration = json.loads(path.replace("'", '"'))
-        return configuration
-    else:
-        try:
-            with open(path, "r") as file:
-                configuration = json.load(file)
-                return configuration
-        except Exception as e:
-            fab_logger.error(
-                f"Invalid JSON content: {path}. Error: {str(e)}",
-                fab_constant.ERROR_NOT_RUNNABLE,
-            )
-
-
-def _read_from_lakehouse(path):
-    print(f"Data read from Lakehouse at path: {path}")
-    return {}
-
+# TODO Read from local, Lakehouse/Files
 
 # Write to local, Lakehouse/Files
 
@@ -91,7 +59,7 @@ def _write_to_local(file_path, data, export):
             with open(file_path, "w") as f:
                 json.dump(processed_data, f, indent=4)
             if not export:
-                utils_ui.print_done("Export completed (JSON)")
+                utils_ui.print_done("Export completed")
         else:
             with open(file_path, "w") as f:
                 f.write(
@@ -100,7 +68,7 @@ def _write_to_local(file_path, data, export):
                     else str(processed_data)
                 )
             if not export:
-                utils_ui.print_done("Export completed (file)")
+                utils_ui.print_done("Export completed")
     except Exception as e:
         raise IOError(f"Failed to write to local file: {e}")
 
@@ -210,3 +178,22 @@ def get_import_path(input_path):
         raise CustomError("Invalid_path: No such file or directory")
 
     return export_path
+
+
+def do_output(data, file_name, args):
+    try:
+        export_path = get_export_path(args.output)
+    except CustomError as e:
+        raise e
+
+    export_path["path"] = _create_get_export_file_name(
+        f"{export_path['path']}/{file_name}"
+    )
+    utils_ui.print_grey(f"Exporting result to '{export_path['path']}'...")
+    write_to_storage(export_path, data)
+
+
+def _create_get_export_file_name(path):
+    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+    file_name = f"get_{timestamp}"
+    return os.path.join(path, file_name)

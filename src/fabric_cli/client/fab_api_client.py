@@ -391,6 +391,7 @@ def fetch_operation_result(args, uri, response, original_response):
         except FabricAPIError as e:
             if e.status_code != "OperationHasNoResult":
                 raise e
+            original_response.status_code = 200
             return original_response
     else:
         # If it is not an Operation API (e.g. Job Instance), return the response

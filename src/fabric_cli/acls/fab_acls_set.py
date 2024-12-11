@@ -33,7 +33,6 @@ def _set_acls_workspace(workspace: Workspace, args):
         return
 
     args.ws_id = workspace.get_id()
-
     response = api_workspaces.acl_list_from_workspace(args)
 
     if response.status_code in (200, 201):
@@ -41,10 +40,9 @@ def _set_acls_workspace(workspace: Workspace, args):
         if ws_acls:
             if args.identity in ws_acls:
                 fab_logger.log_warning(
-                    "The provided principal already has a role assigned in the workspace",
-                    args.command_path,
+                    "The provided principal already has a role assigned in the workspace"
                 )
-                if args.force or utils_ui.prompt_confirm("Do you want to update it?"):
+                if args.force or utils_ui.prompt_confirm("Overwrite?"):
                     args.id = args.identity
                     payload = json.dumps({"role": args.role})
                     response = api_workspaces.acl_update_to_workspace(args, payload)
@@ -52,7 +50,7 @@ def _set_acls_workspace(workspace: Workspace, args):
                     if response.status_code in (200, 201):
                         utils_ui.print_done("ACL updated")
 
-                    return
+                return
 
     payload = json.dumps(
         {

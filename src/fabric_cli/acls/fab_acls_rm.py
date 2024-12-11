@@ -20,6 +20,9 @@ def exec_command(args, context: FabricElement):
         raise CustomError("Only supported for workspaces", constant.ERROR_NOT_SUPPORTED)
 
 
+# Workspaces
+
+
 def _rm_acls_workspace(workspace: Workspace, args):
 
     if not (args.force or utils_ui.prompt_confirm()):

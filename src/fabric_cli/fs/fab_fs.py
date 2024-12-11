@@ -59,7 +59,7 @@ def mkdir_command(args):
 @handle_custom_exceptions()
 def rm_command(args):
     context = handle_context.get_command_context(args.path)
-    _check_command_line_support(args.mode, context, args.force)
+    _check_command_line_support(args.fab_mode, context, args.force)
     context.check_command_support(Command.FS_RM)
     fs_rm.exec_command(args, context)
 
@@ -67,7 +67,7 @@ def rm_command(args):
 @handle_custom_exceptions()
 def mv_command(args):
     from_context, to_context = _extract_from_to_paths(args)
-    _check_command_line_support(args.mode, from_context, False)
+    _check_command_line_support(args.fab_mode, from_context, False)
     from_context.check_command_support(Command.FS_MV)
     fs_mv.exec_command(args, from_context, to_context)
 
@@ -75,7 +75,7 @@ def mv_command(args):
 @handle_custom_exceptions()
 def cp_command(args):
     from_context, to_context = _extract_from_to_paths(args)
-    _check_command_line_support(args.mode, from_context, False)
+    _check_command_line_support(args.fab_mode, from_context, False)
     from_context.check_command_support(Command.FS_CP)
     fs_cp.exec_command(args, from_context, to_context)
 
@@ -102,7 +102,7 @@ def pwd_command(args):
 @handle_custom_exceptions()
 def export_command(args):
     context = handle_context.get_command_context(args.path)
-    _check_command_line_support(args.mode, context, False)
+    _check_command_line_support(args.fab_mode, context, False)
     context.check_command_support(Command.FS_EXPORT)
     fs_export.exec_command(args, context)
 

@@ -96,7 +96,7 @@ def register_parser(subparsers):
     # Subcommand for 'set'
     set_examples = [
         "# add or update a workspace role assignment",
-        "$ acl set ws1.workspace -I <objectId> -R member\n",
+        "$ acl set ws1.workspace -I <objectId> -R <member>\n",
     ]
     set_parser = acls_subparsers.add_parser("set", examples=set_examples)
     set_parser.add_argument("path", nargs="+", type=str, help="Directory path")

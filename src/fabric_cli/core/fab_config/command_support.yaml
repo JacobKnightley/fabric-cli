@@ -10,10 +10,14 @@ commands:
           - onelake
         unsupported_items:
           - semantic_model
+          - environment
       get:
         supported_elements:
           - item
           - onelake
+        unsupported_items:
+          - semantic_model
+          - environment
       set:
       rm:
   
@@ -38,7 +42,13 @@ commands:
       - item
     subcommands:
       set:
+        unsupported_items:
+          - warehouse
+          - sql_endpoint
       rm:
+        unsupported_items:
+          - warehouse
+          - sql_endpoint
   
   table:
     supported_elements:

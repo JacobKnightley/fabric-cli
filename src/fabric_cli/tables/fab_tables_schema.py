@@ -18,6 +18,7 @@ def exec_command(args):
         raise CustomError("Failed to extract schema")
 
 
+# Utils
 def _pretty_print_schema(schema):
     _schema = json.loads(schema)["fields"]
     utils_ui.print_entries_unix_style(_schema, ["name", "type"], header=True)

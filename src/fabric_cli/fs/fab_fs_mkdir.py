@@ -34,18 +34,6 @@ from fabric_cli.client import (
 )
 
 
-# Custom params - move to hierarchy
-# WORKSPACE_PARAMS = ["capacityName"]
-# ITEMS_LAKEHOUSE_PARAMS = ["enableSchemas"]
-# ITEMS_WAREHOUSE_PARAMS = ["enableCaseInsensitive"]
-# VIRTUAL_ITEMS_SPARK_POOL_PARAMS = [
-#     "nodeSize",
-#     "autoScale.minNodeCount",
-#     "autoScale.maxNodeCount",
-# ]
-# VIRTUAL_WORKSPACE_ITEMS_CAPACITIES = ["location", "sku.name"]
-
-
 def exec_command(args, context: FabricElement):
 
     args.params = utils.get_dict_from_params(args.params)
@@ -66,6 +54,13 @@ def exec_command(args, context: FabricElement):
 
 
 def _mkdir_workspace(workspace: Workspace, args):
+
+    # Params
+    optional_params = ["capacityName"]
+    if _show_params_desc(
+        args.params, workspace.get_ws_type(), optional_params=optional_params
+    ):
+        return
 
     if workspace.get_id() is not None:
         raise CustomError(
@@ -92,7 +87,8 @@ def _mkdir_workspace(workspace: Workspace, args):
 
     if not args.params.get("capacityId"):
         raise CustomError(
-            f"'{fab_constant.FAB_DEFAULT_CAPACITY}' config is not set or use -P capacityName=<capacity_name>",
+            f"Capacity not set. Set it with 'config set fab_default_capacity <capacity_name>' or use -P capacityName=<capacity_name>",
+            fab_constant.ERROR_INVALID_INPUT,
         )
 
     utils_ui.print_grey(fab_constant.INFO_MKDIR_CREATING_WORKSPACE)
@@ -117,10 +113,95 @@ def _mkdir_workspace(workspace: Workspace, args):
         utils_mem_store.upsert_workspace_to_cache(workspace)
 
 
+# Virtual Workspace Items
+
+
+def _mkdir_virtual_ws_item(virtual_ws_item: VirtualWorkspaceItem, args):
+
+    if virtual_ws_item.get_id() is not None:
+        raise CustomError(
+            "An item with the same name exists", fab_constant.ERROR_ALREADY_EXISTS
+        )
+
+    match virtual_ws_item.get_item_type():
+        case VirtualWorkspaceItemType.CAPACITY:
+            _mkdir_capacity(virtual_ws_item, args)
+        case _ as x:
+            raise CustomError(
+                f"{str(x)} not supported", fab_constant.ERROR_NOT_SUPPORTED
+            )
+
+
+# Virtual Workspace Items - Capacity
+
+
+def _mkdir_capacity(capacity: VirtualWorkspaceItem, args):
+
+    # Params
+    optional_params = ["sku"]
+    if _show_params_desc(
+        args.params, capacity.get_item_type(), optional_params=optional_params
+    ):
+        return
+
+    try:
+        az_default_admin, az_default_location, az_subscription_id, az_resource_group = (
+            utils.get_capacity_settings()
+        )
+    except Exception as e:
+        raise e
+
+    utils_ui.print_grey(f"Creating a new Capacity...")
+
+    payload = {
+        "properties": {
+            "administration": {
+                "members": [
+                    f"{az_default_admin}",
+                ]
+            }
+        },
+        "sku": {"name": "F2", "tier": "Fabric"},
+        "location": f"{az_default_location}",
+    }
+
+    args.subscription_id = az_subscription_id
+    args.resource_group_name = az_resource_group
+    args.name = capacity.get_short_name()
+
+    # Remove all unwanted keys from the params
+    utils.remove_keys_from_dict(args.params, ["properties"])
+    if args.params.get("sku"):
+        if not args.params.get("sku").get("tier"):
+            args.params["sku"]["tier"] = "Fabric"
+
+    payload.update(args.params)
+    json_payload = json.dumps(payload)
+
+    response = capacity_api.create_capacity(args, payload=json_payload)
+    if response.status_code in (200, 201):
+        utils_ui.print_done(f"'{capacity.get_name()}' created")
+        data = json.loads(response.text)
+        # In here we use a different approach since the id responded by the API is not the same as the id we use in the code
+        # The id in the response is the fully qualified azure resource ID for the resource
+        # The id in Fabric is the giud of the resource
+        # Calling the mem_store method to get the capacity id from the name invalids the cache and performs and API call to the Fabric endpoint to get the GIUD
+        capacity._id = utils_mem_store.get_capacity_id(
+            capacity.get_tenant(), capacity.get_name()
+        )
+
+
 # Items
 
 
 def _mkdir_item(item: Item, args):
+
+    # Params
+    optional_params = _get_params_per_item_type(item)
+    if _show_params_desc(
+        args.params, item.get_item_type(), optional_params=optional_params
+    ):
+        return
 
     if item.get_id() is not None:
         raise CustomError(
@@ -189,8 +270,19 @@ def _mkdir_virtual_item(virtual_item: VirtualItem, args):
 
 
 def _mkdir_spark_pool(spark_pool: VirtualItem, args):
-    utils_ui.print_grey(f"Creating a new Spark Pool...")
 
+    # Params
+    optional_params = [
+        "autoScale.maxNodeCount",
+        "autoScale.minNodeCount",
+        "nodeSize",
+    ]
+    if _show_params_desc(
+        args.params, spark_pool.get_item_type(), optional_params=optional_params
+    ):
+        return
+
+    utils_ui.print_grey(f"Creating a new Spark Pool...")
     payload = {
         "name": f"{spark_pool.get_short_name()}",
         "nodeFamily": "MemoryOptimized",
@@ -241,6 +333,11 @@ def _mkdir_spark_pool(spark_pool: VirtualItem, args):
 
 
 def _mkdir_managed_identity(managed_identity: VirtualItem, args):
+
+    # Params
+    if _show_params_desc(args.params, managed_identity.get_item_type()):
+        return
+
     utils_ui.print_warning(
         "Managed Identity will use the workspace name, provided name is ignored"
     )
@@ -259,15 +356,24 @@ def _mkdir_managed_identity(managed_identity: VirtualItem, args):
         utils_mem_store.upsert_managed_identity_to_cache(managed_identity)
 
 
-# Virtual Items - Managed Identity
+# Virtual Items - Managed Private Endpoint
 
 
 def _mkdir_managed_private_endpoint(managed_private_endpoint: VirtualItem, args):
-    mandatory_params = ["targetPrivateLinkResourceId", "targetSubresourceType"]
-    for mandatory_param in mandatory_params:
+
+    # Params
+    required_params = ["targetPrivateLinkResourceId", "targetSubresourceType"]
+    if _show_params_desc(
+        args.params,
+        managed_private_endpoint.get_item_type(),
+        required_params=required_params,
+    ):
+        return
+
+    for mandatory_param in required_params:
         if args.params.get(mandatory_param, None) == None:
             raise CustomError(
-                f"Missing mandatory param - '{mandatory_params}'. Please provide using -P/--params.",
+                f"Missing mandatory param - '{required_params}'. Please provide using -P/--params.",
                 fab_constant.ERROR_INVALID_INPUT,
             )
 
@@ -298,82 +404,15 @@ def _mkdir_managed_private_endpoint(managed_private_endpoint: VirtualItem, args)
         )
 
 
-# Virtual Workspace Items
-
-
-def _mkdir_virtual_ws_item(virtual_ws_item: VirtualWorkspaceItem, args):
-
-    if virtual_ws_item.get_id() is not None:
-        raise CustomError(
-            "An item with the same name exists", fab_constant.ERROR_ALREADY_EXISTS
-        )
-
-    match virtual_ws_item.get_item_type():
-        case VirtualWorkspaceItemType.CAPACITY:
-            _mkdir_capacity(virtual_ws_item, args)
-        case _ as x:
-            raise CustomError(
-                f"{str(x)} not supported", fab_constant.ERROR_NOT_SUPPORTED
-            )
-
-
-# Virtual Workspace Items - Capacity
-
-
-def _mkdir_capacity(capacity: VirtualWorkspaceItem, args):
-
-    try:
-        az_default_admin, az_default_location, az_subscription_id, az_resource_group = (
-            utils.get_capacity_settings()
-        )
-    except Exception as e:
-        raise e
-
-    utils_ui.print_grey(f"Creating a new Capacity...")
-
-    payload = {
-        "properties": {
-            "administration": {
-                "members": [
-                    f"{az_default_admin}",
-                ]
-            }
-        },
-        "sku": {"name": "F2", "tier": "Fabric"},
-        "location": f"{az_default_location}",
-    }
-
-    args.subscription_id = az_subscription_id
-    args.resource_group_name = az_resource_group
-    args.name = capacity.get_short_name()
-
-    # Remove all unwanted keys from the params
-    utils.remove_keys_from_dict(args.params, ["properties"])
-    if args.params.get("sku"):
-        if not args.params.get("sku").get("tier"):
-            args.params["sku"]["tier"] = "Fabric"
-
-    payload.update(args.params)
-    json_payload = json.dumps(payload)
-
-    response = capacity_api.create_capacity(args, payload=json_payload)
-    if response.status_code in (200, 201):
-        utils_ui.print_done(f"'{capacity.get_name()}' created")
-        data = json.loads(response.text)
-        # In here we use a different approach since the id responded by the API is not the same as the id we use in the code
-        # The id in the response is the fully qualified azure resource ID for the resource
-        # The id in Fabric is the giud of the resource
-        # Calling the mem_store method to get the capacity id from the name invalids the cache and performs and API call to the Fabric endpoint to get the GIUD
-        capacity._id = utils_mem_store.get_capacity_id(
-            capacity.get_tenant(), capacity.get_name()
-        )
-
-
 # OneLake - Folder
 
 
 def _mkdir_onelake_directory(onelake: OneLakeItem, args):
 
+    # Params
+    if _show_params_desc(args.params, onelake.get_type()):
+        return
+    
     item: Item = onelake.get_parent()
     item_name = item.get_short_name()
     item_type = item.get_item_type()
@@ -463,3 +502,45 @@ def _add_type_specific_payload(item: Item, args, payload):
         payload_dict["creationPayload"].update(args.params)
 
     return payload_dict
+
+
+def _get_params_per_item_type(item):
+    optional_params = None
+    match item.get_item_type():
+        case ItemType.LAKEHOUSE:
+            optional_params = ["enableSchemas"]
+        case ItemType.WAREHOUSE:
+            optional_params = ["enableCaseInsensitive"]
+        case ItemType.KQL_DATABASE:
+            optional_params = ["eventHouseId"]
+
+    return optional_params
+
+
+def _show_params_desc(params, type, required_params=None, optional_params=None):
+
+    if not params:
+        required_params_filtered = [p for p in (required_params or []) if p is not None]
+        optional_params_filtered = [p for p in (optional_params or []) if p is not None]
+
+        # Construct the parts of the message conditionally
+        required_param_list = "\n  ".join(sorted(required_params_filtered))
+        optional_param_list = "\n  ".join(sorted(optional_params_filtered))
+
+        if required_params is None and optional_params is None:
+            message_parts = [f"No params for '.{type}'."]
+        else:
+            message_parts = [
+                f"Params for '.{type}'. Use key=value separated by commas.\n"
+            ]
+
+            if required_param_list:
+                message_parts.append(f"\nRequired params:\n  {required_param_list}")
+            if optional_param_list:
+                message_parts.append(f"\nOptional params:\n  {optional_param_list}")
+
+        utils_ui.print("".join(message_parts) + "\n")
+
+        return True
+    elif params.get("run"):
+        return False

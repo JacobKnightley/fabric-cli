@@ -1,5 +1,4 @@
 import json, os
-from datetime import datetime
 
 from fabric_cli.core.fab_hiearchy import (
     FabricElement,
@@ -15,8 +14,7 @@ from fabric_cli.core.fab_types import (
     VirtualItemType,
     VirtualWorkspaceItemType,
 )
-from fabric_cli.core import fab_constant
-from fabric_cli.core import fab_state_config
+from fabric_cli.core import fab_constant, fab_state_config
 from fabric_cli.utils import fab_util as utils
 from fabric_cli.utils import fab_ui as utils_ui
 from fabric_cli.utils import fab_jmespath as utils_jmespath
@@ -106,7 +104,7 @@ def _get_workspace(workspace: Workspace, args, debug=True):
 
         _query_and_export(workspace_def, args, workspace.get_full_name(), debug)
 
-    return workspace_def
+        return workspace_def
 
 
 # Virtual Workspace Items
@@ -130,6 +128,7 @@ def _get_capacity(virtual_ws_item: VirtualWorkspaceItem, args, debug=True):
     )
     args.name = virtual_ws_item.get_short_name()
     response = capacity_api.get_capacity(args)
+
     if response.status_code == 200:
         virtual_ws_item_def = json.loads(response.text)
         _query_and_export(virtual_ws_item_def, args, virtual_ws_item.get_name(), debug)
@@ -148,8 +147,8 @@ def _get_item(item: Item, args, debug=True, decode=True):
     try:
         args.ws_id = item.get_workspace_id()
         args.id = item.get_id()
-
         connections = item_api.get_item_connections(args)
+
         connections_def = json.loads(connections.text)
         item_def["connections"] = connections_def["value"]
     except Exception as e:
@@ -162,6 +161,7 @@ def _get_item(item: Item, args, debug=True, decode=True):
 
         if args.jobType is not None:
             schedules = jobs_api.list_item_schedules(args)
+
             if schedules.status_code == 200:
                 schedules_def = json.loads(schedules.text)
                 item_def["schedules"] = schedules_def["value"]
@@ -204,6 +204,7 @@ def _get_virtual_item(virtual_item: VirtualItem, args):
 def _get_spark_pool(virtual_item: VirtualItem, args, debug=True):
     args.ws_id = virtual_item.get_workspace_id()
     args.id = virtual_item.get_id()
+
     response = sparkpool_api.get_spark_pool(args)
     if response.status_code == 200:
         virtual_item_def = json.loads(response.text)
@@ -215,10 +216,13 @@ def _get_spark_pool(virtual_item: VirtualItem, args, debug=True):
 def _get_managed_private_endpoint(virtual_item: VirtualItem, args, debug=True):
     args.ws_id = virtual_item.get_workspace_id()
     args.id = virtual_item.get_id()
+
     response = managed_private_endpoint_api.get_managed_private_endpoint(args)
     if response.status_code == 200:
         virtual_item_def = json.loads(response.text)
         _query_and_export(virtual_item_def, args, virtual_item.get_name(), debug)
+
+        return virtual_item_def
 
 
 # OneLake - Shortcut, File and Folder
@@ -258,61 +262,14 @@ def _get_shortcut(shortcut: OneLakeItem, args, debug=True):
 
 
 # Utils
-def _create_get_export_file_name(path):
-    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-    file_name = f"get_{timestamp}"
-    return os.path.join(path, file_name)
-
-
 def _query_and_export(data, args, file_name, debug=True):
 
     json_path_response = utils_jmespath.search(data, args.query, args.verbose)
 
     if args.output:
-        try:
-            export_path = utils_storage.get_export_path(args.output)
-        except CustomError as e:
-            raise e
-
-        original_path = export_path["path"]
-        updated_path = f"{original_path}/{file_name}"
-        final_path = _create_get_export_file_name(updated_path)
-        export_path["path"] = final_path
-        utils_ui.print_grey(f"Exporting result to '{original_path}'...")
-        utils_storage.write_to_storage(export_path, json_path_response)
-    else:
-        if json_path_response and debug:
-            utils_ui.print_grey(json_path_response)
-
-
-def _get_json_paths(json_obj, current_path="", depth=0, max_depth=4):
-    paths = []
-
-    if isinstance(json_obj, dict):
-        # If the current object is a dictionary, traverse its keys
-        for key, value in json_obj.items():
-            new_path = f"{current_path}.{key}" if current_path else key
-            if depth < max_depth:
-                paths.extend(_get_json_paths(value, new_path, depth + 1, max_depth))
-            else:
-                # If we've reached max depth, only add the path
-                paths.append(new_path)
-
-    elif isinstance(json_obj, list):
-        # If the current object is a list, traverse its items
-        for idx, value in enumerate(json_obj):
-            new_path = f"{current_path}[{idx}]"
-            if depth < max_depth:
-                paths.extend(_get_json_paths(value, new_path, depth + 1, max_depth))
-            else:
-                # If we've reached max depth, only add the path
-                paths.append(new_path)
-
-    else:
-        # If it's neither a dictionary nor a list, it's a leaf node (a scalar value)
-        paths.append(current_path)
-
-    return paths
+        utils_storage.do_output(data=json_path_response, file_name=file_name, args=args)
+    elif json_path_response and debug:
+        utils_ui.print_grey(json_path_response)
 
 
 def _get_environment_metadata(item_def, args):

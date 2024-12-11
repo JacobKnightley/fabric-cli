@@ -23,7 +23,7 @@ def register_parser(subparsers):
     # Subcommand for 'schema'
     schema_examples = [
         "# show Delta Lake table schema in a lakehouse",
-        "$ table schema lh1.lakehouse/Tables/tdelta\n",
+        "$ table schema /ws1.workspace/lh1.lakehouse/Tables/tdeltacsv\n",
         "# show Delta Lakehouse table schema in a warehouse",
         "$ table schema wh1.warehouse/Tables/dbo/tdelta",
     ]
@@ -40,9 +40,9 @@ def register_parser(subparsers):
     # Subcommand for 'load'
     load_examples = [
         "# load table recursively",
-        "$ table load Tables/tdeltacsv --file Files/dir1 --format csv --mode overwrite\n",
+        "$ table load Tables/tdeltacsv --file Files/csv\n",
         "# load parquet, append mode",
-        "$ table load Tables/tdeltaparquet --file Files/parquet --format parquet --mode append\n",
+        "$ table load Tables/tdeltaparquet --file Files/parquet --format format=parquet --mode append\n",
     ]
     load_parser = tables_subparsers.add_parser(
         "load", help="Load data into a new or existing table", examples=load_examples
@@ -60,28 +60,15 @@ def register_parser(subparsers):
         "--mode",
         metavar="",
         choices=["append", "overwrite"],
-        required=True,
-        help="Mode to load the data (append, overwrite)",
+        default="overwrite",
+        required=False,
+        help="Mode to load the data (append, overwrite). Optional, default: overwrite",
     )
     load_parser.add_argument(
         "--format",
         metavar="",
-        required=True,
-        help="File format (csv, parquet)",
-        choices=["csv", "parquet"],
+        help="Format options in key=value format, separated by commas. Optional, default: format=csv,header=true,delimiter=','",
     )
-    load_parser.add_argument(
-        "-i",
-        "--input",
-        metavar="",
-        nargs="+",
-        default=["{}"],
-        help="JSON path for additional format properties. Optional",
-    )
-    # load_parser.add_argument(
-    #     "-w", "--wait", action="store_true", help="Wait for the job to finish. Optional"
-    # )
-
     load_parser.usage = f"{utils_error_parser.get_usage_prog(load_parser)}"
     load_parser.set_defaults(func=tables.load_command)
 
@@ -104,9 +91,6 @@ def register_parser(subparsers):
         default="168",
         help="Retention period in hours. Optional, default: 168 (7 days)",
     )
-    # vacuum_parser.add_argument(
-    #     "-w", "--wait", help="Wait for the job to finish. Optional", action="store_true"
-    # )
 
     vacuum_parser.usage = f"{utils_error_parser.get_usage_prog(vacuum_parser)}"
     vacuum_parser.set_defaults(func=tables.vacuum_command)
@@ -134,9 +118,6 @@ def register_parser(subparsers):
         metavar="",
         help="List of columns to Z-Order by, separated by commas. Optional",
     )
-    # optimize_parser.add_argument(
-    #     "-w", "--wait", help="Wait for the job to finish. Optional", action="store_true"
-    # )
 
     optimize_parser.usage = f"{utils_error_parser.get_usage_prog(optimize_parser)}"
     optimize_parser.set_defaults(func=tables.optimize_command)

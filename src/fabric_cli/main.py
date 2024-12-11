@@ -139,7 +139,7 @@ class CustomArgumentParser(argparse.ArgumentParser):
         super().__init__(*args, **kwargs)
         # Add custom help flags
         self.add_argument("-help", action="help")
-        self.mode = fab_constant.FAB_MODE_COMMANDLINE
+        self.fab_mode = fab_constant.FAB_MODE_COMMANDLINE
         self.examples = examples or []
 
     def print_help(self, file=None):
@@ -161,13 +161,13 @@ class CustomArgumentParser(argparse.ArgumentParser):
             super().print_help(file)
 
     def set_mode(self, mode):
-        self.mode = mode
+        self.fab_mode = mode
 
     def get_mode(self):
-        return self.mode
+        return self.fab_mode
 
     def error(self, message):
-        if self.mode == fab_constant.FAB_MODE_COMMANDLINE and sys.argv[1] not in (
+        if self.fab_mode == fab_constant.FAB_MODE_COMMANDLINE and sys.argv[1] not in (
             "-c",
             "auth",
         ):
@@ -183,7 +183,7 @@ class CustomArgumentParser(argparse.ArgumentParser):
                 # Add more custom error parsers here
                 fab_logger.log_warning(message)
 
-        if self.mode == fab_constant.FAB_MODE_COMMANDLINE:
+        if self.fab_mode == fab_constant.FAB_MODE_COMMANDLINE:
             sys.exit(2)
 
 
@@ -229,7 +229,7 @@ class InteractiveCLI:
                 try:
                     subparser_args = subparser.parse_args(command_parts[1:])
                     subparser_args.command = subcommand_name
-                    subparser_args.mode = fab_constant.FAB_MODE_INTERACTIVE
+                    subparser_args.fab_mode = fab_constant.FAB_MODE_INTERACTIVE
                     subparser_args.command_path = Command.get_command_path(
                         subparser_args
                     )
@@ -379,7 +379,7 @@ def main():
                         subparser = subparsers.choices[command_parts[0]]
                         subparser_args = subparser.parse_args(command_parts[1:])
                         subparser_args.command = command_parts[0]
-                        subparser_args.mode = parser.get_mode()
+                        subparser_args.fab_mode = parser.get_mode()
                         subparser_args.command_path = Command.get_command_path(
                             subparser_args
                         )

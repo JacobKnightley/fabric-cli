@@ -87,7 +87,7 @@ Flags:
  Manage permissions.
 
 ```bash
-$ fab -c "acl [subcommand] <path> [args]"
+$ fab -c "acl [subcommand] <path> [flags]"
 ```
 
 | Subcommand | Description | Example |
@@ -95,16 +95,16 @@ $ fab -c "acl [subcommand] <path> [args]"
 | `ls` (dir) | List ACLs for a workspace, item, or OneLake. | `acl ls <path> [-l]` |
 | `rm` (del) | Remove an ACL from a workspace | `acl rm <path> [-I <identity>] [-f]` |
 | `set` | Set access controls on a workspace | `acl set <path> [-I <identity>] [-R <role>] [-f]` |
-| `get` | Get ACL details for workspace, item or file | `acl get <path> [-q <query>] [-o <output_path>]` |
+| `get` | Get ACL details for a workspace, item or OneLake | `acl get <path> [-q <query>] [-o <output_path>]` |
 
 Flags:
 
 - `-f, --force` : [Optional] Force, no confirmation. Use with caution.
 - `-I, --identity` : Entra identity.
 - `-l, --long` : [Optional] Show detailed output.
-- `-R, --role` : ACL role (admin, member, contributor, viewer).
 - `-o, --output` : [Optional] Output path for export.
 - `-q, --query` : [Optional] JMESPath query to filter.
+- `-R, --role` : ACL role (admin, member, contributor, viewer).
 
 
 ∟ [All commands](#fab)
@@ -186,7 +186,7 @@ $ fab -c "table [subcommand] <path> [flags]"
 
 | Subcommand | Description | Example |
 |---------|-------------|---------|
-| `load` | Load data into a table in the lakehouse | `table load <path> [--file <file>] [--extension <ext>] [--mode <mode>] [--format <format>] [-i <json_path>]` |
+| `load` | Load data into a table in the lakehouse | `table load <path> [--file <file>] [--extension <ext>] [--mode <mode>] [--format <format>]` |
 | `optimize` | Optimize a Delta table | `table optimize <path> [--vorder] [--zorder <columns>]` |
 | `schema` | Display the schema of a Delta table | `table schema <path>` |
 | `vacuum` | Vacuum a Delta table by removing old files | `table vacuum <path> [--retain_n_hours <hours>]` |
@@ -195,10 +195,9 @@ Flags:
 
 - `--extension` : [Optional] File extension to filter files.
 - `--file` : Path to the file or directory to load.
-- `--format` : File format (csv, parquet).
-- `-i, --input` : [Optional] JSON path for additional format properties.
-- `--mode` : Mode to load the data (append, overwrite).
-- `--retain_n_hours` : [Optional] Retention period in hours. Optional, default: 168 (7 days).
+- `--format` : [Optional] Format options in key=value format, separated by commas. Default: format=csv,header=true,delimiter=','.
+- `--mode` : [Optional] Mode to load the data (append, overwrite). Default: overwrite.
+- `--retain_n_hours` : [Optional] Retention period in hours. Default: 168 (7 days).
 - `--vorder` :  [Optional] Enable V-Order.
 - `--zorder` : [Optional] List of columns to Z-Order by, separated by commas.
 
