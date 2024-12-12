@@ -203,7 +203,7 @@ def _ls_acls_onelake(context: OneLakeItem, args):
                 f"{args.command_path}",
             )
             utils_ui.print_grey(
-                f"→ '$open /{workspace_name}/{item_name}' and enable it"
+                f"→ Run 'open /{workspace_name}/{item_name}' and enable it"
             )
         else:
             raise

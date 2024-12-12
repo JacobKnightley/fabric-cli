@@ -34,5 +34,5 @@ def exec_command(args, item: Item):
             else:
                 utils_ui.print_done(f"Job instance '{args.id}' cancelled (async)")
                 utils_ui.print_grey(
-                    f"→ See status '$job run-status {item.get_path()} --id {args.id}'"
+                    f"→ To see status run 'job run-status {item.get_path()} --id {args.id}'"
                 )
