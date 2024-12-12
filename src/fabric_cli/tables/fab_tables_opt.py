@@ -18,7 +18,7 @@ def exec_command(args):
     with tempfile.NamedTemporaryFile(delete=False) as temp_file:
         with open(temp_file.name, "w") as fp:
             json.dump(_config, fp)
-            
+
         args.configuration = None
         args.input = temp_file.name
         args.params = None

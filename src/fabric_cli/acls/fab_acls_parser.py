@@ -58,7 +58,7 @@ def register_parser(subparsers):
         "--identity",
         metavar="",
         required=True,
-        help="Entra identity for user (name) or service principal (clientId)",
+        help="Entra identity upn, clientId, objectId or groupName",
     )
     rm_parser.add_argument("-f", "--force", action="store_true", help="Force. Optional")
 
@@ -105,7 +105,7 @@ def register_parser(subparsers):
         "--identity",
         metavar="",
         required=True,
-        help="Entra identity for user (objectId) or service principal (objectId)",
+        help="Entra identity objectId",
     )
     set_parser.add_argument(
         "-R",

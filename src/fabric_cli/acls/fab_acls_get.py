@@ -121,4 +121,4 @@ def _get_acls_onelake(context: OneLakeItem, args):
                 f"→ '$open /{workspace_name}/{item_name}' and enable it"
             )
         else:
-            raise
+            raise e

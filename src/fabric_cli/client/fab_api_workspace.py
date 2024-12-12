@@ -144,6 +144,17 @@ def get_workspace_spark_settings(args):
     return response
 
 
+def update_workspace_spark_settings(args, payload):
+    """https://learn.microsoft.com/en-us/rest/api/fabric/spark/workspace-settings/update-spark-settings?tabs=HTTP"""
+
+    args.uri = f"workspaces/{args.ws_id}/spark/settings"
+    args.method = "patch"
+
+    response = fabric_api.do_request(args, data=payload)
+
+    return response
+
+
 # Managed Private Endpoints
 
 

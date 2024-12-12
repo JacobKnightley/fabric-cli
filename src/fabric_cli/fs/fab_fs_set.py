@@ -33,7 +33,7 @@ from fabric_cli.client import fab_api_capacity as capacity_api
 JMESPATH_UPDATE_WORKSPACE = [
     "description",
     "displayName",
-    "sparkSettings",  # TODO sparkSettings (provide json, inline or local)
+    "sparkSettings",
 ]
 JMESPATH_UPDATE_SHORTCUT = ["name"]
 JMESPATH_UPDATE_SPARKPOOL = [
@@ -43,7 +43,6 @@ JMESPATH_UPDATE_SPARKPOOL = [
     "autoScale.minNodeCount",
     "autoScale.maxNodeCount",
 ]
-
 JMESPATH_UPDATE_CAPACITIES = ["sku.name"]
 
 
@@ -100,7 +99,19 @@ def _set_workspace(workspace: Workspace, args):
             update_workspace_payload = json.dumps(name_description_properties)
 
             utils_ui.print_grey(f"Setting new property for '{workspace.get_name()}'...")
-            response = workspace_api.update_workspace(args, update_workspace_payload)
+
+            # Update workspace settings
+            if query.startswith("sparkSettings"):
+                spark_settings_def = updated_def["sparkSettings"]
+                updated_spark_settings_def = json.dumps(spark_settings_def)
+                response = workspace_api.update_workspace_spark_settings(
+                    args, updated_spark_settings_def
+                )
+            # Update workspace
+            else:
+                response = workspace_api.update_workspace(
+                    args, update_workspace_payload
+                )
 
             if response.status_code == 200:
                 # Update mem_store

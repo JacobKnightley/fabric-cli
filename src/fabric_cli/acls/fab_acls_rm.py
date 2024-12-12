@@ -46,20 +46,26 @@ def _rm_acls_workspace(workspace: Workspace, args):
         if response.status_code == 200:
             utils_ui.print_done(f"ACL removed")
     else:
-        raise CustomError(f"'{identity}' not found", constant.ERROR_NOT_FOUND)
+        raise CustomError(f"'{identity}' identity not found", constant.ERROR_NOT_FOUND)
 
 
 # Utils
 def _validate_identity(identity, data):
 
     for item in data["value"]:
-        user_principal_name = (
+        upn = (
             item["principal"].get("userDetails", {}).get("userPrincipalName")
         )
-        aad_app_id = (
+        spn_client_id = (
             item["principal"].get("servicePrincipalDetails", {}).get("aadAppId")
         )
+        group_name = (
+            item["principal"].get("displayName", {})
+        )
+        object_id = (
+            item["principal"].get("id", {})
+        )
 
-        if user_principal_name == identity or aad_app_id == identity:
+        if upn == identity or spn_client_id == identity or object_id == identity or group_name == identity:
             return True, item["id"]
-    return False
+    return False, None

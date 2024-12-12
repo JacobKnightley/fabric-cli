@@ -1,4 +1,4 @@
-import json
+import json, os
 
 from fabric_cli.core import fab_constant
 from fabric_cli.core import fab_state_config
@@ -29,6 +29,7 @@ def exec_command(args):
             fab_constant.ERROR_INVALID_INPUT,
         )
 
+
 # Utils
 def _can_key_contain_value(key, value):
     if key in fab_constant.CONFIG_KEYS:
@@ -40,9 +41,21 @@ def _can_key_contain_value(key, value):
 
 
 def _set_config(key, value, debug=True):
+    previous_mode = fab_state_config.get_config(key)
     fab_state_config.set_config(key, value)
     if debug:
         utils_ui.print_done(f"Configuration '{key}' set to '{value}'")
+
+    current_mode = fab_state_config.get_config(fab_constant.FAB_MODE)
+
+    # Check for Mode transition and exit
+    if (
+        key == fab_constant.FAB_MODE
+        and current_mode == fab_constant.FAB_MODE_COMMANDLINE
+        and previous_mode == fab_constant.FAB_MODE_INTERACTIVE
+    ):
+        utils_ui.print("Exiting interactive mode. Goodbye!")
+        os._exit(0)
 
 
 def _set_capacity(args, value):

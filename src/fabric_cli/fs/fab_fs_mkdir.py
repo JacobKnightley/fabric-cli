@@ -412,7 +412,7 @@ def _mkdir_onelake_directory(onelake: OneLakeItem, args):
     # Params
     if _show_params_desc(args.params, onelake.get_type()):
         return
-    
+
     item: Item = onelake.get_parent()
     item_name = item.get_short_name()
     item_type = item.get_item_type()

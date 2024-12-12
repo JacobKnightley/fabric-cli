@@ -52,8 +52,7 @@ def init(args):
                 Context().set_context(FabAuth().get_tenant())
             elif selected_auth == "Service principal authentication":
                 fab_logger.log_warning(
-                    "Ensure tenant setting is enabled for Service Principal auth",
-                    f"auth {args.auth_command}",
+                    "Ensure tenant setting is enabled for Service Principal auth"
                 )
 
                 client_id = utils_ui.prompt_ask("Enter client ID:")

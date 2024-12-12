@@ -50,8 +50,9 @@ def exec_command(args, context):
     elif isinstance(context, OneLakeItem):
         _rm_onelake(context, args, force_delete)
 
-    if Context().get_context().is_ascendent(context):
-        fs_cd.exec_command(args, context.get_parent())
+    if not isinstance(context, Workspace) and not force_delete:
+        if Context().get_context().is_ascendent(context):
+            fs_cd.exec_command(args, context.get_parent())
 
 
 # Workspaces
@@ -102,7 +103,7 @@ def _rm_workspace(workspace: Workspace, args, force_delete):
                             # Remove from mem_store
                             utils_mem_store.delete_item_from_cache(item)
 
-                    utils_ui.print("\n")
+                    utils_ui.print("")
                     utils_ui.print_done(
                         f"{len(selected_items)} items deleted successfully"
                     )

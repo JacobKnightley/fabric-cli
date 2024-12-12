@@ -32,7 +32,8 @@ def invalid_choice(self, message=None):
         # TODO for interactive mode don't print "fab"
         usage_format = (
             f"{self.prog} <subcommand> [flags]"
-            if command_name != "fab" and self.fab_mode == fab_constant.FAB_MODE_COMMANDLINE
+            if command_name != "fab"
+            and self.fab_mode == fab_constant.FAB_MODE_COMMANDLINE
             else f"{self.prog} <command> <subcommand> [flags]"
         )
 

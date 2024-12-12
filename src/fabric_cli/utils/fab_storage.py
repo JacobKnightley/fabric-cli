@@ -32,11 +32,6 @@ def write_to_storage(export_path, data, export=False):
 
 def _write_to_local(file_path, data, export):
 
-    if re.match(
-        r"^[a-zA-Z]+://", file_path
-    ):  # This matches valid URL-like paths (http://, https://, etc.)
-        raise CustomError(f"Cannot access '{file_path}'. No such file or directory")
-
     file_path = os.path.normpath(
         file_path
     )  # Convert to a standard path format (Unix/Windows)
@@ -118,8 +113,12 @@ def get_export_path(output_path):
     except Exception as e:
         # Try to obtain a local path
         if output_path:
-            raw_output = output_path
-            export_path = {"type": "local", "path": raw_output}
+            if os.path.exists(output_path):
+                return {"type": "local", "path": output_path}
+            else:
+                raise CustomError(
+                    "No such file or directory", fab_constant.ERROR_INVALID_PATH
+                )
 
     # Validate Fabric path if exists
     if onelake_export_path and isinstance(onelake_export_path, OneLakeItem):
@@ -134,12 +133,15 @@ def get_export_path(output_path):
                 "Only supported for Lakehouse/Files",
                 fab_constant.ERROR_NOT_SUPPORTED,
             )
-        export_path = {
+        return {
             "type": "lakehouse",
             "path": onelake_export_path.get_path().strip("/"),
         }
-
-    return export_path
+    else:
+        raise CustomError(
+            "Only supported for Lakehouse/Files",
+            fab_constant.ERROR_NOT_SUPPORTED,
+        )
 
 
 def get_import_path(input_path):
@@ -181,10 +183,7 @@ def get_import_path(input_path):
 
 
 def do_output(data, file_name, args):
-    try:
-        export_path = get_export_path(args.output)
-    except CustomError as e:
-        raise e
+    export_path = get_export_path(args.output)
 
     export_path["path"] = _create_get_export_file_name(
         f"{export_path['path']}/{file_name}"
