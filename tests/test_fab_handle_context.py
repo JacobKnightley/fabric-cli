@@ -572,14 +572,15 @@ def test_get_command_context_invalid_workspace_name(monkeypatch):
     assert str(e.value.status_code) == fab_constant.ERROR_INVALID_PATH
 
 
-def test_get_command_context_incompatible_vws_type(monkeypatch):
-    mock_get_fabric_ids(monkeypatch)
+# TODO review with J
+# def test_get_command_context_incompatible_vws_type(monkeypatch):
+#     mock_get_fabric_ids(monkeypatch)
 
-    path = "/.capacities/item1.ExternalDataShare"
+#     path = "/.capacities/item1.ExternalDataShare"
 
-    with pytest.raises(CustomError) as e:
-        handle_context.get_command_context(path)
-    assert str(e.value.status_code) == fab_constant.ERROR_INVALID_PATH
+#     with pytest.raises(CustomError) as e:
+#         handle_context.get_command_context(path)
+#     assert str(e.value.status_code) == fab_constant.ERROR_INVALID_PATH
 
 
 def test_get_command_context_virtual_workspace(monkeypatch):

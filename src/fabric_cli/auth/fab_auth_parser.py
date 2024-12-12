@@ -31,13 +31,25 @@ def register_parser(subparsers):
         examples=login_examples,
     )
     login_parser.add_argument(
-        "-u", "--username", metavar="", required=False, help="Service principal ID. Optional, only for service principal auth"
+        "-u",
+        "--username",
+        metavar="",
+        required=False,
+        help="Service principal ID. Optional, only for service principal auth",
     )
     login_parser.add_argument(
-        "-p", "--password", metavar="", required=False, help="Service principal secret. Optional, only for service principal auth"
+        "-p",
+        "--password",
+        metavar="",
+        required=False,
+        help="Service principal secret. Optional, only for service principal auth",
     )
     login_parser.add_argument(
-        "-t", "--tenant", metavar="", required=False, help="Tenant ID. Optional, only for  service principal auth"
+        "-t",
+        "--tenant",
+        metavar="",
+        required=False,
+        help="Tenant ID. Optional, only for  service principal auth",
     )
 
     login_parser.usage = f"{utils_error_parser.get_usage_prog(login_parser)}"

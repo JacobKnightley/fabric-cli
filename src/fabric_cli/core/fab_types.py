@@ -110,7 +110,7 @@ class VirtualWorkspaceType(Enum):
     GATEWAY = ".gateways"
     DOMAIN = ".domains"
     # DEPLOYMENT_PIPELINE = ".deployment_pipelines"
-    EXTERNAL_DATA_SHARE = ".externaldatashares"
+    # EXTERNAL_DATA_SHARE = ".externaldatashares"
     # CHILD_WORKSPACE = ".child_workspaces"
     # Add more virtual workspace item types as needed
 
@@ -152,7 +152,7 @@ class VirtualWorkspaceItemType(_BaseItemType):
     GATEWAY = auto()
     DOMAIN = auto()
     # DEPLOYMENT_PIPELINE = auto()
-    EXTERNAL_DATA_SHARE = auto()
+    # EXTERNAL_DATA_SHARE = auto()
     # CHILD_WORKSPACE = auto()
     # Add more virtual workspace item types as needed
 
@@ -178,7 +178,7 @@ VWIMap: dict[VirtualWorkspaceType, VirtualWorkspaceItemType] = {
     VirtualWorkspaceType.GATEWAY: VirtualWorkspaceItemType.GATEWAY,
     VirtualWorkspaceType.DOMAIN: VirtualWorkspaceItemType.DOMAIN,
     # VirtualWorkspaceType.DEPLOYMENT_PIPELINE: VirtualWorkspaceItemType.DEPLOYMENT_PIPELINE,
-    VirtualWorkspaceType.EXTERNAL_DATA_SHARE: VirtualWorkspaceItemType.EXTERNAL_DATA_SHARE,
+    # VirtualWorkspaceType.EXTERNAL_DATA_SHARE: VirtualWorkspaceItemType.EXTERNAL_DATA_SHARE,
     # VirtualWorkspaceType.CHILD_WORKSPACE: VirtualWorkspaceItemType.CHILD_WORKSPACE,
 }
 
@@ -192,6 +192,7 @@ class VirtualItemContainerType(Enum):
     SPARK_POOL = ".sparkpools"
     MANAGED_IDENTITY = ".managedidentities"
     MANAGED_PRIVATE_ENDPOINT = ".managedprivateendpoints"
+    EXTERNAL_DATA_SHARE = ".externaldatashares"
     # VARIABLE = ".variables"
     # FOLDER = ".folders"
     # Add more virtual workspace item types as needed
@@ -220,6 +221,7 @@ class VirtualItemType(_BaseItemType):
     SPARK_POOL = auto()
     MANAGED_IDENTITY = auto()
     MANAGED_PRIVATE_ENDPOINT = auto()
+    EXTERNAL_DATA_SHARE = auto()
     # VARIABLE = auto()
     # FOLDER = auto()
     # Add more virtual item types as needed
@@ -244,6 +246,7 @@ VICMap: dict[VirtualItemContainerType, VirtualItemType] = {
     VirtualItemContainerType.SPARK_POOL: VirtualItemType.SPARK_POOL,
     VirtualItemContainerType.MANAGED_IDENTITY: VirtualItemType.MANAGED_IDENTITY,
     VirtualItemContainerType.MANAGED_PRIVATE_ENDPOINT: VirtualItemType.MANAGED_PRIVATE_ENDPOINT,
+    VirtualItemContainerType.EXTERNAL_DATA_SHARE: VirtualItemType.EXTERNAL_DATA_SHARE,
     # VirtualItemContainerType.VARIABLE: VirtualItemType.VARIABLE,
     # VirtualItemContainerType.FOLDER: VirtualItemType.FOLDER,
 }

@@ -53,19 +53,18 @@ def _rm_acls_workspace(workspace: Workspace, args):
 def _validate_identity(identity, data):
 
     for item in data["value"]:
-        upn = (
-            item["principal"].get("userDetails", {}).get("userPrincipalName")
-        )
+        upn = item["principal"].get("userDetails", {}).get("userPrincipalName")
         spn_client_id = (
             item["principal"].get("servicePrincipalDetails", {}).get("aadAppId")
         )
-        group_name = (
-            item["principal"].get("displayName", {})
-        )
-        object_id = (
-            item["principal"].get("id", {})
-        )
+        group_name = item["principal"].get("displayName", {})
+        object_id = item["principal"].get("id", {})
 
-        if upn == identity or spn_client_id == identity or object_id == identity or group_name == identity:
+        if (
+            upn == identity
+            or spn_client_id == identity
+            or object_id == identity
+            or group_name == identity
+        ):
             return True, item["id"]
     return False, None
