@@ -27,6 +27,8 @@ from fabric_cli.client import fab_api_workspace as workspace_api
 from fabric_cli.client import fab_api_item as item_api
 from fabric_cli.client import fab_api_onelake as onelake_api
 from fabric_cli.client import fab_api_capacity as capacity_api
+from fabric_cli.client import fab_api_connection as connection_api
+from fabric_cli.client import fab_api_gateway as gateway_api
 from fabric_cli.client import fab_api_sparkpool as sparkpool_api
 from fabric_cli.client import fab_api_managedIdentity as managed_identity_api
 from fabric_cli.client import (
@@ -36,7 +38,7 @@ from fabric_cli.client import (
 
 def exec_command(args, context: FabricElement):
 
-    args.params = utils.get_dict_from_params(args.params)
+    args.params = utils.get_dict_from_params(args.params, max_depth=-1)
 
     if isinstance(context, Workspace):
         _mkdir_workspace(context, args)
@@ -126,6 +128,8 @@ def _mkdir_virtual_ws_item(virtual_ws_item: VirtualWorkspaceItem, args):
     match virtual_ws_item.get_item_type():
         case VirtualWorkspaceItemType.CAPACITY:
             _mkdir_capacity(virtual_ws_item, args)
+        case VirtualWorkspaceItemType.CONNECTION:
+            _mkdir_connection(virtual_ws_item, args)
         case _ as x:
             raise CustomError(
                 f"{str(x)} not supported", fab_constant.ERROR_NOT_SUPPORTED
@@ -189,6 +193,318 @@ def _mkdir_capacity(capacity: VirtualWorkspaceItem, args):
         capacity._id = utils_mem_store.get_capacity_id(
             capacity.get_tenant(), capacity.get_name()
         )
+
+
+def _validate_credential_params(cred_type, provided_cred_params):
+    # Documented credential types: https://learn.microsoft.com/en-us/rest/api/fabric/core/connections/create-connection?tabs=HTTP#credentialtype
+    ignored_params = []
+    params = {}
+    match cred_type:
+        case "Anonymous" | "WindowsWithoutImpersonation" | "WorkspaceIdentity":
+            param_keys = []
+        case "Basic" | "Windows":
+            param_keys = ["username", "password"]
+        case "Key":
+            param_keys = ["key"]
+        case "OAuth2":
+            raise CustomError(
+                "OAuth2 credential type is not supported.",
+                fab_constant.ERROR_NOT_SUPPORTED,
+            )
+        case "ServicePrincipal":
+            param_keys = [
+                "servicePrincipalClientId",
+                "servicePrincipalSecret",
+                "tenantId",
+            ]
+        case "SharedAccessSignature":
+            param_keys = ["token"]
+        case _:
+            utils_ui.print_warning(
+                f"Unsupported credential type {cred_type}. Skipping validation"
+            )
+
+    missing_params = [key for key in param_keys if key not in provided_cred_params]
+    if len(missing_params) > 0:
+        raise CustomError(
+            f"Missing parameters for credential type {cred_type}: {missing_params}",
+            fab_constant.ERROR_INVALID_INPUT,
+        )
+
+    ignored_params = [key for key in provided_cred_params if key not in param_keys]
+    if len(ignored_params) > 0:
+        utils_ui.print_warning(
+            f"Ignoring unsupported parameters for credential type {cred_type}: {ignored_params}"
+        )
+
+    for key in param_keys:
+        params[key] = provided_cred_params[key]
+
+    return params
+
+
+def _get_connection_config_from_params(payload, con_type, con_type_def, params):
+    connection_request = payload
+
+    # Get and set Privacy Level
+    supported_privacy_levels = ["None", "Organizational", "Private", "Public"]
+    privacy_level = params.get("privacyLevel", "None")
+    if privacy_level not in supported_privacy_levels:
+        raise CustomError(
+            f"Invalid privacy level. Supported privacy levels are {supported_privacy_levels}",
+            fab_constant.ERROR_INVALID_INPUT,
+        )
+    connection_request["privacyLevel"] = privacy_level
+
+    # Check and build the connection details
+    # "connectionDetails": {
+    #   "type": "SQL",
+    #   "creationMethod": "SQL",
+    #   "parameters": [
+    #     {
+    #       "dataType": "Text",
+    #       "name": "server",
+    #       "value": "contoso.database.windows.net"
+    #     },
+    #     {
+    #       "dataType": "Text",
+    #       "name": "database",
+    #       "value": "sales"
+    #     }
+    #   ]
+    # }
+    if not params.get("connectionDetails"):
+        raise CustomError(
+            "Connection details are required", fab_constant.ERROR_INVALID_INPUT
+        )
+    provided_params = params.get("connectionDetails").get("parameters")
+    if not params.get("connectionDetails").get("creationMethod"):
+        # We default to pick the first creation method that matches the provided parameters
+        creation_method = next(
+            (
+                item
+                for item in con_type_def["creationMethods"]
+                if all(
+                    k["name"]
+                    in params.get("connectionDetails").get("parameters").keys()
+                    for k in item["parameters"]
+                )
+            ),
+            None,
+        )
+    else:
+        provided_method = params.get("connectionDetails").get("creationMethod")
+        creation_method = next(
+            (
+                item
+                for item in con_type_def["creationMethods"]
+                if item["name"].lower() == provided_method.lower()
+            ),
+            None,
+        )
+
+    if creation_method is None:
+        supported_creation_methods = [
+            m["name"] for m in con_type_def["creationMethods"]
+        ]
+        raise CustomError(
+            f"Invalid creation method. Supported creation methods for {con_type} are {supported_creation_methods}",
+            fab_constant.ERROR_INVALID_INPUT,
+        )
+
+    parsed_params = []
+    for param in creation_method["parameters"]:
+        p_name = param["name"]
+        if p_name not in provided_params and param["required"]:
+            c_method = creation_method["name"]
+            raise CustomError(
+                f"Missing parameter {p_name} for creation method {c_method}",
+                fab_constant.ERROR_INVALID_INPUT,
+            )
+        if p_name in provided_params:
+            parsed_params.append(
+                {
+                    "dataType": param["dataType"],
+                    "name": p_name,
+                    "value": provided_params[p_name],
+                }
+            )
+    for param in provided_params:
+        if param not in [p["name"] for p in creation_method["parameters"]]:
+            c_method = creation_method["name"]
+            utils_ui.print_warning(
+                f"Parameter {param} is not used by the creation method {c_method} and will be ignored"
+            )
+
+    connection_request["connectionDetails"] = {
+        "type": con_type,
+        "creationMethod": creation_method["name"],
+        "parameters": parsed_params,
+    }
+
+    # Check that the provided credential type is supported by the connection type
+    # Format:
+    # "credentialDetails": {
+    #   "credentialType": "Basic",
+    #   "singleSignOnType": "None",
+    #   "connectionEncryption": "NotEncrypted",
+    #   "skipTestConnection": false,
+    #   "credentials": {
+    #     "credentialType": "Basic",
+    #     "username": "admin",
+    #     "password": "********"
+    #   }
+    # }
+    if not params.get("credentialDetails"):
+        raise CustomError(
+            "Credential details are required", fab_constant.ERROR_INVALID_INPUT
+        )
+    provided_cred_type = params.get("credentialDetails").get("type")
+    if not provided_cred_type:
+        raise CustomError(
+            "Credential type is required", fab_constant.ERROR_INVALID_INPUT
+        )
+    cred_type = next(
+        (
+            item
+            for item in con_type_def["supportedCredentialTypes"]
+            if item.lower() == provided_cred_type.lower()
+        ),
+        None,
+    )
+    if cred_type is None:
+        sup_cred_types = con_type_def["supportedCredentialTypes"]
+        raise CustomError(
+            f"Invalid credential type. Supoported Credentials for {con_type} are {sup_cred_types}",
+            fab_constant.ERROR_INVALID_INPUT,
+        )
+    provided_cred_params = params.get("credentialDetails", {})
+    provided_cred_params.pop("type")
+    # Get the single sign on type, use None as default
+    singleSignOnType = provided_cred_params.get("singleSignOnType", "None")
+    # Remove if present
+    if "singleSignOnType" in provided_cred_params:
+        provided_cred_params.pop("singleSignOnType")
+    # Any as default (first tries Encrypted and fallbacks to NotEncrypted)
+    encryption = provided_cred_params.get("connectionEncryption", "Any")
+    if "connectionEncryption" in provided_cred_params:
+        provided_cred_params.pop("connectionEncryption")
+    skipTestConnection = provided_cred_params.get("skipTestConnection", False)
+    if "skipTestConnection" in provided_cred_params:
+        provided_cred_params.pop("skipTestConnection")
+
+    connection_params = _validate_credential_params(cred_type, provided_cred_params)
+
+    connection_request["credentialDetails"] = {
+        "singleSignOnType": singleSignOnType,
+        "connectionEncryption": encryption,
+        "skipTestConnection": skipTestConnection,
+        "credentials": connection_params,
+    }
+    connection_request["credentialDetails"]["credentials"]["credentialType"] = cred_type
+
+    return connection_request
+
+
+def _mkdir_connection(connection: VirtualWorkspaceItem, args):
+
+    # Params
+    required_params = [
+        "connectionDetails.type",
+        "connectionDetails.parameters.*",
+        "credentialDetails.type",
+        "credentialDetails.*",
+    ]
+    optional_params = [
+        "gateway|gatewayId",
+        "privacyLevel",
+        "description",
+        "connectionDetails.creationMethod",
+        "credentialDetails.singleSignOnType",
+        "credentialDetails.connectionEncryption",
+        "credentialDetails.skipTestConnection",
+    ]
+
+    if _show_params_desc(
+        args.params,
+        connection.get_item_type(),
+        required_params=required_params,
+        optional_params=optional_params,
+    ):
+        return
+
+    # TODO: Obtain gatewayId from the gateway name
+    if args.params.get("gatewayId"):
+        gateway_id = args.params.get("gatewayId")
+        args.id = gateway_id
+        response = gateway_api.get_gateway(args)
+        if response.status_code != 200:
+            raise CustomError(
+                f"Gateway with id {gateway_id} not found",
+                fab_constant.ERROR_NOT_FOUND,
+            )
+        body = json.loads(response.text)
+        match body.get("type"):
+            case "OnPremisesGateway" | "OnPremisesGatewayPersonal":
+                connectivityType = "OnPremisesGateway"
+            case "VirtualNetwork":
+                connectivityType = "VirtualNetworkGateway"
+            case _ as x:
+                raise CustomError(
+                    f"Gateway type {x} not supported", fab_constant.ERROR_NOT_SUPPORTED
+                )
+    else:
+        gateway_id = None
+        connectivityType = "ShareableCloud"
+
+    if gateway_id:
+        # Modify params to obtain the gatewayId
+        args.request_params = {"gatewayId": gateway_id}
+
+    response = connection_api.list_supported_connection_types(args)
+    if response.status_code != 200:
+        raise CustomError(
+            "Failed to list supported connection types",
+            fab_constant.ERROR_NOT_SUPPORTED,
+        )
+    args.request_params = {}
+
+    supp_con_types = json.loads(response.text)["value"]
+    con_type = args.params.get("connectionDetails", {}).get("type")
+    if con_type is None:
+        raise CustomError(
+            "Connection type is required", fab_constant.ERROR_INVALID_INPUT
+        )
+
+    con_type_def = next(
+        (item for item in supp_con_types if item["type"].lower() == con_type.lower()),
+        None,
+    )
+
+    # Base payload
+    payload = {
+        "description": "Created by fab",
+        "displayName": connection.get_short_name(),
+        "connectivityType": connectivityType,
+    }
+    if gateway_id:
+        payload["gatewayId"] = gateway_id
+
+    payload = _get_connection_config_from_params(
+        payload, con_type, con_type_def, args.params
+    )
+
+    json_payload = json.dumps(payload)
+
+    response = connection_api.create_connection(args, payload=json_payload)
+
+    if response.status_code in (200, 201):
+        utils_ui.print_done(f"'{connection.get_name()}' created")
+        data = json.loads(response.text)
+        connection._id = data["id"]
+
+        # Add to mem_store
+        utils_mem_store.upsert_connection_to_cache(connection)
 
 
 # Items
@@ -504,7 +820,7 @@ def _add_type_specific_payload(item: Item, args, payload):
     return payload_dict
 
 
-def _get_params_per_item_type(item):
+def _get_params_per_item_type(item: Item):
     optional_params = None
     match item.get_item_type():
         case ItemType.LAKEHOUSE:

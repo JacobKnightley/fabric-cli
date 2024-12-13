@@ -190,6 +190,18 @@ def _get_capacity_id(tenant: Tenant, capacity_name: str, raise_error: bool = Tru
     return capacity_id
 
 
+def _get_connection_id(tenant: Tenant, connection_name: str, raise_error: bool = True):
+    try:
+        connection_id = mem_store.get_connection_id(tenant, connection_name)
+    except CustomError as e:
+        if not (raise_error) and e.status_code == fab_constant.ERROR_NOT_FOUND:
+            connection_id = None
+        else:
+            raise e
+
+    return connection_id
+
+
 def _get_item_id(workspace: Workspace, item_name: str, raise_error: bool = True):
     try:
         item_id = mem_store.get_item_id(workspace, item_name)
@@ -277,7 +289,10 @@ def _handle_path_in_tenant(
             return process_path_part(path_parts, context, raise_error)
         case FabricElementType.VIRTUAL_WORKSPACE:
             (vws_name, type) = VirtualWorkspace.validate_name(path_part)
-            if type != VirtualWorkspaceType.CAPACITY:
+            if type not in [
+                VirtualWorkspaceType.CAPACITY,
+                VirtualWorkspaceType.CONNECTION,
+            ]:
                 raise CustomError(
                     f"type {type} not supported",
                     fab_constant.ERROR_INVALID_OPERATION,
@@ -404,7 +419,20 @@ def _handle_path_in_vws(
             )
             context.append(capacity)
             return process_path_part(path_parts, context, raise_error)
-        # TODO: Add support for other virtual workspace item types
+        case VirtualWorkspaceItemType.CONNECTION:
+            _connection_id = _get_connection_id(
+                cur_ctxt.get_tenant(), f"{item_name}.{str(item_type)}", raise_error
+            )
+            connection = VirtualWorkspaceItem(
+                item_name, _connection_id, cur_ctxt, str(item_type)
+            )
+            context.append(connection)
+            return process_path_part(path_parts, context, raise_error)
+        case _:
+            raise CustomError(
+                f"Item {item_type} not supported yet",
+                fab_constant.ERROR_INVALID_PATH,
+            )
 
 
 def _handle_path_in_vic(

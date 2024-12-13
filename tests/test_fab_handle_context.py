@@ -599,7 +599,7 @@ def test_get_command_context_virtual_workspace(monkeypatch):
 def test_get_command_context_unsupported_virtual_workspace(monkeypatch):
     mock_get_fabric_ids(monkeypatch)
 
-    path = "/.connections"
+    path = "/.gateways"
     with pytest.raises(CustomError) as e:
         handle_context.get_command_context(path)
     assert str(e.value.status_code) == fab_constant.ERROR_INVALID_OPERATION
@@ -617,7 +617,7 @@ def test_get_command_context_invalid_virtual_workspace(monkeypatch):
 def test_get_command_context_unsupported_virtual_workspace_item(monkeypatch):
     mock_get_fabric_ids(monkeypatch)
 
-    path = "/.connections/item1.Connection"
+    path = "/.gateways/item1.Connection"
     with pytest.raises(CustomError) as e:
         handle_context.get_command_context(path)
     assert str(e.value.status_code) == fab_constant.ERROR_INVALID_OPERATION

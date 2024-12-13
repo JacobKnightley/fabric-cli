@@ -18,6 +18,7 @@ from fabric_cli.core.fab_types import (
 import fabric_cli.core.fab_commands as fab_commands
 from fabric_cli.client import fab_api_workspace as workspace_api
 from fabric_cli.client import fab_api_capacity as capacity_api
+from fabric_cli.client import fab_api_connection as connection_api
 from fabric_cli.core import fab_logger
 from cachetools import cached, TTLCache, keys
 from fabric_cli.utils.fab_custom_exception import CustomError
@@ -228,6 +229,106 @@ def delete_capacity_from_cache(capacity: VirtualWorkspaceItem) -> None:
             break
     cache_key = build_ws_cache_key(capacity.get_tenant())
     get_capacities.cache.__setitem__(cache_key, capacities)
+
+
+# Connections
+
+
+@cached(TTLCache(maxsize=1024, ttl=600), key=build_ws_cache_key)
+def get_connections(tenant: Tenant) -> list[VirtualWorkspaceItem]:
+    connections = []
+    args = type("", (), {})()
+    response = connection_api.list_connections(args)
+    if response.status_code in (200, 201):
+        data = json.loads(response.text)
+        connections = []
+        for cp in data["value"]:
+            try:
+                connections.append(
+                    VirtualWorkspaceItem(
+                        cp["displayName"],
+                        cp["id"],
+                        tenant,
+                        VirtualWorkspaceItemType.CONNECTION,
+                    )
+                )
+            except CustomError as e:
+                if e.status_code == fab_constant.WARNING_INVALID_ITEM_TYPE:
+                    pass
+                else:
+                    raise e
+
+    return connections
+
+
+def _get_connection_id(tenant: Tenant, connection_name: str) -> str:
+
+    connections = get_connections(tenant)
+
+    for c in connections:
+        if c.get_name() == connection_name:
+            return c.get_id()
+
+    return None
+
+
+@cached(TTLCache(maxsize=1024, ttl=600), key=build_ws_id_cache_key)
+def get_connection_id(tenant: Tenant, name) -> str:
+    """
+    Get connection from name
+
+    Returns:
+        VirtualWorkspaceItem: connection
+    """
+    connection_name = name.strip("/")
+    connection_id = _get_connection_id(tenant, connection_name)
+
+    # if not found, invalidate the cache and try again
+    if connection_id is None:
+        get_connections.cache.clear()
+        connection_id = _get_connection_id(tenant, connection_name)
+
+    if connection_id:
+        return connection_id
+
+    raise CustomError(f"connection not found '{name}'", fab_constant.ERROR_NOT_FOUND)
+
+
+def upsert_connection_to_cache(connection: VirtualWorkspaceItem) -> None:
+    # TODO: Improve logic to invalidate single connection cache
+    get_connection_id.cache.clear()
+    tenant = connection.get_tenant()
+    # Retrieve existing connections from the cache or API
+    _cache_key = build_ws_cache_key(tenant)
+    connections = get_connection_id.cache.get(_cache_key, get_connections(tenant))
+
+    # If there is a connection with the same id, update it
+    _update = False
+    for i, cp in enumerate(connections):
+        if cp.get_id() == connection.get_id():
+            connections[i] = connection
+            _update = True
+            break
+    # If there is no connection with the same id, add it
+    if not _update:
+        connections.append(connection)
+
+    # Update the cache with the new list of connections
+    cache_key = build_ws_cache_key(tenant)
+    get_connections.cache.__setitem__(cache_key, connections)
+
+
+def delete_connection_from_cache(connection: VirtualWorkspaceItem) -> None:
+    # TODO: Improve logic to invalidate single connection cache
+    get_connection_id.cache.clear()
+    connections = get_connections(connection.get_tenant())
+    # Look for the connection in the cache and delete it
+    for i, cp in enumerate(connections):
+        if connection.get_id() == cp.get_id():
+            connections.pop(i)
+            break
+    cache_key = build_ws_cache_key(connection.get_tenant())
+    get_connections.cache.__setitem__(cache_key, connections)
 
 
 # Items
@@ -634,6 +735,8 @@ def clear_caches() -> None:
     get_item_id.cache.clear()
     get_capacities.cache.clear()
     get_capacity_id.cache.clear()
+    get_connections.cache.clear()
+    get_connection_id.cache.clear()
     get_spark_pools.cache.clear()
     get_spark_pool_id.cache.clear()
     get_managed_identities.cache.clear()

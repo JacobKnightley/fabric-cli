@@ -98,6 +98,7 @@ commands:
           - capacity
           - managed_identity
           - managed_private_endpoint
+          - connection
       mv:
         supported_elements:
           - workspace
@@ -180,6 +181,7 @@ commands:
           - sparkpool
           - capacity
           - managed_private_endpoint
+          - connection
         unsupported_items:
           - dashboard
           - paginated_report
@@ -194,6 +196,7 @@ commands:
         supported_items:
           - sparkpool
           - capacity
+          - connection
       open:
         supported_elements: 
           - workspace
@@ -208,6 +211,7 @@ commands:
           - capacity
           - managed_identity
           - managed_private_endpoint
+          - connection
         unsupported_items:
           - dashboard
           - paginated_report

@@ -40,14 +40,12 @@ def extract_paths(context: FabricElement):
     return path_id, path_name
 
 
-def get_dict_from_params(params):
+def get_dict_from_params(params, max_depth=2):
     """
-    Convert args to dict
+    Convert args to dict with a specified max nested level.
     Example:
     args.params = "key1.key2=value2,key1.key3=value3,key4=value4" -> {"key1": {"key2": "value2", "key3": "value3"}, "key4": "value4"}
     """
-    if not params:
-        return {}
 
     params_dict = {}
     if isinstance(params, list):
@@ -55,23 +53,52 @@ def get_dict_from_params(params):
     else:
         _params = params.split(",")
 
+    _params = [param.strip() for param in _params if param.strip() != ""]
+
+    params_dict = {}
     for param in _params:
-        if "=" in param:
-            key, value = param.split("=")
-            keys = key.split(".")
-            if len(keys) == 1:
-                params_dict[key] = value
-            else:
-                _dict = params_dict
-                for k in keys[:-1]:
-                    if k not in _dict:
-                        _dict[k] = {}
-                    _dict = _dict[k]
-                _dict[keys[-1]] = value
-        else:
-            params_dict[param] = True
+        key, value = param.split("=", 1)
+        params_dict = merge_dicts(
+            params_dict, get_dict_from_parameter(key, value, max_depth)
+        )
 
     return params_dict
+
+
+def get_dict_from_parameter(param, value, max_depth=2, current_depth=1):
+    """
+    Convert args to dict with a specified max nested level.
+    Example:
+    param = key1.key2 and max_depth=2 -> {"key1": {"key2": value}}
+    param = key1.key2 and max_depth=1 -> {"key1.key2": value}
+    param = key1.key2.key3 and max_depth=2 -> {"key1": {"key2.key3": value}}
+    """
+    if max_depth != -1 and current_depth >= max_depth:
+        return {param: value}
+
+    if "." in param:
+        key, rest = param.split(".", 1)
+        return {key: get_dict_from_parameter(rest, value, max_depth, current_depth + 1)}
+    else:
+        return {param: value}
+
+
+def merge_dicts(dict1, dict2):
+    """
+    Merge two dictionaries.
+    """
+    if not dict1:
+        return dict2
+    if not dict2:
+        return dict1
+
+    for key, value in dict2.items():
+        if key in dict1 and isinstance(value, dict):
+            dict1[key] = merge_dicts(dict1[key], value)
+        else:
+            dict1[key] = value
+
+    return dict1
 
 
 def remove_keys_from_dict(_dict, keys):

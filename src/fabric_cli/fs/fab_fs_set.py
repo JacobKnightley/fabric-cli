@@ -1,4 +1,5 @@
-import json, base64
+import json
+import base64
 
 from fabric_cli.core import fab_constant
 from fabric_cli.core.fab_hiearchy import (
@@ -29,6 +30,7 @@ from fabric_cli.client import fab_api_item as item_api
 from fabric_cli.client import fab_api_shortcuts as shortcut_api
 from fabric_cli.client import fab_api_sparkpool as sparkpool_api
 from fabric_cli.client import fab_api_capacity as capacity_api
+from fabric_cli.client import fab_api_connection as connection_api
 
 JMESPATH_UPDATE_WORKSPACE = [
     "description",
@@ -44,6 +46,8 @@ JMESPATH_UPDATE_SPARKPOOL = [
     "autoScale.maxNodeCount",
 ]
 JMESPATH_UPDATE_CAPACITIES = ["sku.name"]
+
+JMESPATH_UPDATE_CONNECTIONS = ["displayName", "privacyLevel", "credentialDetails"]
 
 
 def exec_command(args, context: FabricElement):
@@ -129,6 +133,8 @@ def _set_virtual_ws_item(virtual_ws_item: VirtualWorkspaceItem, args):
     match virtual_ws_item.get_item_type():
         case VirtualWorkspaceItemType.CAPACITY:
             _set_capacity(virtual_ws_item, args)
+        case VirtualWorkspaceItemType.CONNECTION:
+            _set_connection(virtual_ws_item, args)
         case _ as x:
             raise CustomError(
                 f"{str(x)} not supported", fab_constant.ERROR_NOT_SUPPORTED
@@ -184,6 +190,49 @@ def _set_capacity(virtual_ws_item: VirtualWorkspaceItem, args):
 
             if response.status_code == 200:
                 utils_ui.print_done("Capacity updated")
+
+
+def _set_connection(connection: VirtualWorkspaceItem, args):
+    query = args.query
+
+    if _validate_expression(query, JMESPATH_UPDATE_CONNECTIONS):
+
+        fab_logger.log_warning(
+            "Modifying properties may lead to unintended consequences"
+        )
+
+        if args.force or utils_ui.prompt_confirm():
+
+            args.verbose = True
+            args.output = None
+            vwsi_connection_def = fs_get._get_connection(connection, args, debug=False)
+
+            json_payload, updated_def = _update_fabric_element(
+                vwsi_connection_def, query, args.input, decode_encode=False
+            )
+
+            def _prep_for_updated_def(data):
+                data.pop("id", None)  # Remove 'id' if it exists
+                data.pop("gatewayId", None)  # Remove 'type' if it exists
+                data.pop(
+                    "connectionDetails", None
+                )  # Remove 'connectionDetails' if it exists
+                return json.dumps(data, indent=4)
+
+            connection_update_def = _prep_for_updated_def(updated_def)
+
+            args.id = connection.get_id()
+            utils_ui.print_grey(
+                f"Setting new property for '{connection.get_name()}'..."
+            )
+            response = connection_api.update_connection(args, connection_update_def)
+
+            if response.status_code == 200:
+                # Update mem_store
+                connection._name = updated_def["displayName"]
+                utils_mem_store.upsert_connection_to_cache(connection)
+
+                utils_ui.print_done("Connection updated")
 
 
 # Items

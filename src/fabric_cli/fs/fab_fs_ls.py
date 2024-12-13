@@ -18,6 +18,7 @@ from fabric_cli.utils import fab_mem_store as utils_mem_store
 from fabric_cli.client import fab_api_onelake as onelake_api
 from fabric_cli.client import fab_api_capacity as capacity_api
 from fabric_cli.client import fab_api_workspace as workspace_api
+from fabric_cli.client import fab_api_connection as connection_api
 
 
 def exec_command(args, context: FabricElement):
@@ -77,6 +78,8 @@ def _ls_virtual_workspace(virtual_workspace: VirtualWorkspace, args):
     match virtual_workspace.get_vws_type():
         case VirtualWorkspaceType.CAPACITY:
             _ls_capacities(virtual_workspace, args, show_details)
+        case VirtualWorkspaceType.CONNECTION:
+            _ls_connections(virtual_workspace, args, show_details)
         case _:
             utils_ui.print_grey("Not Supported")
 
@@ -150,6 +153,39 @@ def _ls_capacities(vws: VirtualWorkspace, args, show_details):
         else ["name"]
     )
     utils_ui.print_entries_unix_style(sorted_capacities, columns, header=show_details)
+
+
+def _ls_connections(vws: VirtualWorkspace, args, show_details):
+    _base_cols = ["name", "id"]
+    _details_cols = [
+        # "connectionDetails",
+        "connectivityType",
+        # "credentialDetails",
+        "gatewayId",
+        "privacyLevel",
+    ]
+    connections = utils_mem_store.get_connections(vws.get_tenant())
+    sorted_connections = sorted(
+        [
+            {"name": c.get_name(), "id": c.get_id(), "displayName": c.get_short_name()}
+            for c in connections
+        ],
+        key=lambda item: item["name"],
+    )
+
+    if show_details:
+        fab_response = connection_api.list_connections(args)
+        if fab_response.status_code in {200, 201}:
+            _connections: list = json.loads(fab_response.text)["value"]
+            for connection in sorted_connections:
+                connection_details: dict[str, str] = next(
+                    (c for c in _connections if c["id"] == connection["id"]), {}
+                )
+                for col in _details_cols:
+                    connection[col] = connection_details.get(col, "Unknown")
+
+    columns = _base_cols + _details_cols if show_details else ["name"]
+    utils_ui.print_entries_unix_style(sorted_connections, columns, header=show_details)
 
 
 # Items
