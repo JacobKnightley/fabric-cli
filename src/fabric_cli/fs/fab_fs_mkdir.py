@@ -27,6 +27,7 @@ from fabric_cli.client import fab_api_workspace as workspace_api
 from fabric_cli.client import fab_api_item as item_api
 from fabric_cli.client import fab_api_onelake as onelake_api
 from fabric_cli.client import fab_api_capacity as capacity_api
+from fabric_cli.client import fab_api_domain as domain_api
 from fabric_cli.client import fab_api_connection as connection_api
 from fabric_cli.client import fab_api_gateway as gateway_api
 from fabric_cli.client import fab_api_sparkpool as sparkpool_api
@@ -130,6 +131,8 @@ def _mkdir_virtual_ws_item(virtual_ws_item: VirtualWorkspaceItem, args):
     match virtual_ws_item.get_item_type():
         case VirtualWorkspaceItemType.CAPACITY:
             _mkdir_capacity(virtual_ws_item, args)
+        case VirtualWorkspaceItemType.DOMAIN:
+            _mkdir_domain(virtual_ws_item, args)
         case VirtualWorkspaceItemType.CONNECTION:
             _mkdir_connection(virtual_ws_item, args)
         case VirtualWorkspaceItemType.GATEWAY:
@@ -518,6 +521,48 @@ def _mkdir_connection(connection: VirtualWorkspaceItem, args):
         utils_mem_store.upsert_connection_to_cache(connection)
 
 
+# Virtual Workspace Items - Domain
+
+
+def _mkdir_domain(domain: VirtualWorkspaceItem, args):
+
+    optional_params = ["description", "parentDomainId"]
+    if _show_params_desc(
+        args.params, domain.get_item_type(), optional_params=optional_params
+    ):
+        return
+
+    fab_logger.log_warning("Requires Fabric admin role to create")
+    utils_ui.print_grey(f"Creating a new Domain...")
+
+    payload = {
+        "displayName": f"{domain.get_short_name()}"
+    }
+
+    optional_payload = {}
+    for key in optional_params:
+        if args.params.get(key):
+            # Convert name to id 
+            if key == "parentDomainId":
+                value = utils_mem_store.get_domain_id(domain.get_tenant(), args.params[key])
+            else:
+                value = args.params[key]
+            optional_payload[key] = value
+    payload.update(optional_payload)
+
+    json_payload = json.dumps(payload)
+
+    response = domain_api.create_domain(args, payload=json_payload)
+    if response.status_code in (200, 201):
+        utils_ui.print_done(f"'{domain.get_name()}' created")
+        data = json.loads(response.text)
+
+        domain._id = data["id"]
+
+        # Add to mem_store
+        utils_mem_store.upsert_domain_to_cache(domain)
+
+
 def _find_vnet_subnet(vnet_name, subnet_name) -> tuple:
     args = type("", (), {})()
     subscriptions = subscriptions_api.list_subscriptions_azure(args)
@@ -644,6 +689,7 @@ def _mkdir_gateway(gateway: VirtualWorkspaceItem, args):
 
         # Add to mem_store
         utils_mem_store.upsert_gateway_to_cache(gateway)
+
 
 
 # Items
@@ -854,9 +900,7 @@ def _mkdir_managed_private_endpoint(managed_private_endpoint: VirtualItem, args)
         managed_private_endpoint._id = data["id"]
 
         # Add to mem_store
-        utils_mem_store.upsert_managed_private_endpoint_to_cache(
-            managed_private_endpoint
-        )
+        utils_mem_store.upsert_managed_private_endpoint_to_cache(managed_private_endpoint)
 
 
 # OneLake - Folder

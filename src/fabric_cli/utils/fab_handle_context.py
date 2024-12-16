@@ -190,6 +190,18 @@ def _get_capacity_id(tenant: Tenant, capacity_name: str, raise_error: bool = Tru
     return capacity_id
 
 
+def _get_domain_id(tenant: Tenant, domain_name: str, raise_error: bool = True):
+    try:
+        domain_id = mem_store.get_domain_id(tenant, domain_name)
+    except CustomError as e:
+        if not (raise_error) and e.status_code == fab_constant.ERROR_NOT_FOUND:
+            domain_id = None
+        else:
+            raise e
+
+    return domain_id
+
+
 def _get_connection_id(tenant: Tenant, connection_name: str, raise_error: bool = True):
     try:
         connection_id = mem_store.get_connection_id(tenant, connection_name)
@@ -305,6 +317,7 @@ def _handle_path_in_tenant(
                 VirtualWorkspaceType.CAPACITY,
                 VirtualWorkspaceType.CONNECTION,
                 VirtualWorkspaceType.GATEWAY,
+                VirtualWorkspaceType.DOMAIN,
             ]:
                 raise CustomError(
                     f"type {type} not supported",
@@ -431,6 +444,15 @@ def _handle_path_in_vws(
                 item_name, _capacity_id, cur_ctxt, str(item_type)
             )
             context.append(capacity)
+            return process_path_part(path_parts, context, raise_error)
+        case VirtualWorkspaceItemType.DOMAIN:
+            _domain_id = _get_domain_id(
+                cur_ctxt.get_tenant(), f"{item_name}.{str(item_type)}", raise_error
+            )
+            domain = VirtualWorkspaceItem(
+                item_name, _domain_id, cur_ctxt, str(item_type)
+            )
+            context.append(domain)
             return process_path_part(path_parts, context, raise_error)
         case VirtualWorkspaceItemType.CONNECTION:
             _connection_id = _get_connection_id(

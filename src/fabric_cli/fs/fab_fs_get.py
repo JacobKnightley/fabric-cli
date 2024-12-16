@@ -15,7 +15,7 @@ from fabric_cli.core.fab_types import (
     VirtualItemType,
     VirtualWorkspaceItemType,
 )
-from fabric_cli.core import fab_constant, fab_state_config
+from fabric_cli.core import fab_constant, fab_state_config, fab_logger
 from fabric_cli.utils import fab_util as utils
 from fabric_cli.utils import fab_ui as utils_ui
 from fabric_cli.utils import fab_jmespath as utils_jmespath
@@ -32,6 +32,7 @@ from fabric_cli.client import (
     fab_api_managedPrivateEndpoint as managed_private_endpoint_api,
 )
 from fabric_cli.client import fab_api_capacity as capacity_api
+from fabric_cli.client import fab_api_domain as domain_api
 from fabric_cli.client import fab_api_connection as connection_api
 from fabric_cli.client import fab_api_gateway as gateway_api
 
@@ -114,16 +115,20 @@ def _get_workspace(workspace: Workspace, args, debug=True):
 
 
 def _get_virtual_ws_item(virtual_ws_item: VirtualWorkspaceItem, args):
-
     match virtual_ws_item.get_item_type():
         case VirtualWorkspaceItemType.CAPACITY:
             _get_capacity(virtual_ws_item, args)
+        case VirtualWorkspaceItemType.DOMAIN:
+            _get_domain(virtual_ws_item, args)
         case VirtualWorkspaceItemType.CONNECTION:
             _get_connection(virtual_ws_item, args)
         case VirtualWorkspaceItemType.GATEWAY:
             _get_gateway(virtual_ws_item, args)
         case _:
             raise CustomError("Not supported")
+
+
+# Virtual Workspace Items - Capacity
 
 
 def _get_capacity(virtual_ws_item: VirtualWorkspaceItem, args, debug=True):
@@ -149,6 +154,31 @@ def _get_connection(virtual_ws_item: VirtualWorkspaceItem, args, debug=True):
 
     if response.status_code == 200:
         virtual_ws_item_def = json.loads(response.text)
+        _query_and_export(virtual_ws_item_def, args, virtual_ws_item.get_name(), debug)
+
+        return virtual_ws_item_def
+    
+
+# Virtual Workspace Items - Domain
+
+
+def _get_domain(virtual_ws_item: VirtualWorkspaceItem, args, debug=True):
+    fab_logger.log_warning("Requires Fabric admin role to view")
+    args.name = virtual_ws_item.get_short_name()
+    args.id = virtual_ws_item.get_id()
+    response = domain_api.get_domain(args)
+    if response.status_code == 200:
+        virtual_ws_item_def = json.loads(response.text)
+
+        # Add workspaces
+        try:
+            response = domain_api.list_domain_workspaces(args)
+            if response.status_code == 200:
+                _assigned_workspaces: list = json.loads(response.text)["value"]
+                virtual_ws_item_def["domainWorkspaces"] = _assigned_workspaces
+        except Exception as e:
+            pass
+
         _query_and_export(virtual_ws_item_def, args, virtual_ws_item.get_name(), debug)
 
         return virtual_ws_item_def

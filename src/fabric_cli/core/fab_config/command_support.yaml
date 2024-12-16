@@ -98,6 +98,7 @@ commands:
           - capacity
           - managed_identity
           - managed_private_endpoint
+          - domain
           - connection
           - gateway
       mv:
@@ -182,6 +183,7 @@ commands:
           - sparkpool
           - capacity
           - managed_private_endpoint
+          - domain
           - connection
           - gateway
         unsupported_items:
@@ -198,6 +200,7 @@ commands:
         supported_items:
           - sparkpool
           - capacity
+          - domain
           - connection
           - gateway
       open:
@@ -214,6 +217,7 @@ commands:
           - capacity
           - managed_identity
           - managed_private_endpoint
+          - domain
           - connection
           - gateway
         unsupported_items:
@@ -235,6 +239,8 @@ commands:
       assign:
         supported_items:
           - capacity
+          - domain
       unassign:
         supported_items:
           - capacity
+          - domain

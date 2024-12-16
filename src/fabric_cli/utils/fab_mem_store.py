@@ -18,6 +18,7 @@ from fabric_cli.core.fab_types import (
 import fabric_cli.core.fab_commands as fab_commands
 from fabric_cli.client import fab_api_workspace as workspace_api
 from fabric_cli.client import fab_api_capacity as capacity_api
+from fabric_cli.client import fab_api_domain as domain_api
 from fabric_cli.client import fab_api_connection as connection_api
 from fabric_cli.client import fab_api_gateway as gateway_api
 from fabric_cli.core import fab_logger
@@ -132,7 +133,7 @@ def delete_workspace_from_cache(workspace: Workspace):
     get_workspaces.cache.__setitem__(cache_key, worspaces)
 
 
-# Capacities
+# Virtual Workspace Items - Capacities
 
 
 @cached(TTLCache(maxsize=1024, ttl=600), key=build_ws_cache_key)
@@ -430,6 +431,104 @@ def delete_gateway_from_cache(gateway: VirtualWorkspaceItem) -> None:
             break
     cache_key = build_ws_cache_key(gateway.get_tenant())
     get_gateways.cache.__setitem__(cache_key, gateways)
+
+
+# Domains
+
+
+@cached(TTLCache(maxsize=1024, ttl=600), key=build_ws_cache_key)
+def get_domains(tenant: Tenant) -> list[VirtualWorkspaceItem]:
+    domains = []
+    args = type("", (), {})()
+    response = domain_api.list_domains(args)
+    if response.status_code in (200, 201):
+        data = json.loads(response.text)
+        for d in data["domains"]:
+            try:
+                domains.append(
+                    VirtualWorkspaceItem(
+                        d["displayName"],
+                        d["id"],
+                        tenant,
+                        VirtualWorkspaceItemType.DOMAIN,
+                    )
+                )
+            except CustomError as e:
+                if e.status_code == fab_constant.WARNING_INVALID_ITEM_TYPE:
+                    pass
+                else:
+                    raise e
+
+    return domains
+
+
+def _get_domain_id(tenant: Tenant, domain_name: str) -> str:
+
+    domains = get_domains(tenant)
+
+    for d in domains:
+        if d.get_name() == domain_name:
+            return d.get_id()
+
+    return None
+
+
+@cached(TTLCache(maxsize=1024, ttl=600), key=build_ws_id_cache_key)
+def get_domain_id(tenant: Tenant, name) -> str:
+    """
+    Get domain from name
+    Returns:
+        VirtualWorkspaceItem: Domain
+    """
+    domain_name = name.strip("/")
+    domain_id = _get_domain_id(tenant, domain_name)
+
+    # if not found, invalidate the cache and try again
+    if domain_id is None:
+        get_domains.cache.clear()
+        domain_id = _get_domain_id(tenant, domain_name)
+
+    if domain_id:
+        return domain_id
+
+    raise CustomError(f"Domain not found '{name}'", fab_constant.ERROR_NOT_FOUND)
+
+
+def upsert_domain_to_cache(domain: VirtualWorkspaceItem) -> None:
+    # TODO: Improve logic to invalidate single domain cache
+    get_domain_id.cache.clear()
+    tenant = domain.get_tenant()
+    # Retrieve existing domains from the cache or API
+    _cache_key = build_ws_cache_key(tenant)
+    domains = get_domain_id.cache.get(_cache_key, get_domains(tenant))
+
+    # If there is a domain with the same id, update it
+    _update = False
+    for i, d in enumerate(domains):
+        if d.get_id() == domain.get_id():
+            domains[i] = domain
+            _update = True
+            break
+    # If there is no domain with the same id, add it
+    if not _update:
+        domains.append(domain)
+
+    # Update the cache with the new list of domains
+    cache_key = build_ws_cache_key(tenant)
+    get_domains.cache.__setitem__(cache_key, domains)
+
+
+def delete_domain_from_cache(domain: VirtualWorkspaceItem) -> None:
+    # TODO: Improve logic to invalidate single domain cache
+    get_domain_id.cache.clear()
+    domains = get_domains(domain.get_tenant())
+    # Look for the domain in the cache and delete it
+    for i, d in enumerate(domains):
+        if domain.get_id() == d.get_id():
+            domains.pop(i)
+            break
+    cache_key = build_ws_cache_key(domain.get_tenant())
+    get_domains.cache.__setitem__(cache_key, domains)
 
 
 # Items
@@ -836,6 +935,8 @@ def clear_caches() -> None:
     get_item_id.cache.clear()
     get_capacities.cache.clear()
     get_capacity_id.cache.clear()
+    get_domains.cache.clear()
+    get_domain_id.cache.clear()
     get_connections.cache.clear()
     get_connection_id.cache.clear()
     get_gateways.cache.clear()

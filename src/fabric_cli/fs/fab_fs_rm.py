@@ -32,6 +32,7 @@ from fabric_cli.client import (
     fab_api_managedPrivateEndpoint as managed_private_endpoint_api,
 )
 from fabric_cli.client import fab_api_capacity as capacity_api
+from fabric_cli.client import fab_api_domain as domain_api
 from fabric_cli.client import fab_api_connection as connection_api
 from fabric_cli.client import fab_api_gateway as gateway_api
 
@@ -211,8 +212,22 @@ def _rm_virtual_ws_item(virtual_ws_item: VirtualWorkspaceItem, args, force_delet
             # Remove from mem_store
             utils_mem_store.delete_gateway_from_cache(virtual_ws_item)
 
+    elif virtual_ws_item.get_item_type() == VirtualWorkspaceItemType.DOMAIN:
+        _rm_domain(virtual_ws_item, args, force_delete)
+        return
+
     else:
         fab_logger.log_warning("Deletion is not supported", args.command_path)
+
+
+def _rm_domain(virtual_ws_item: VirtualWorkspaceItem, args, force_delete):
+    fab_logger.log_warning("Requires Fabric admin role to delete")
+    args.id = virtual_ws_item.get_id()
+    args.name = virtual_ws_item.get_short_name()
+    if domain_api.delete_domain(args, force_delete):
+        # Remove from mem_store
+        utils_mem_store.delete_domain_from_cache(virtual_ws_item)
+    return
 
 
 # OneLake - Shortcut, File and Folder

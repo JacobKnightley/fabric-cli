@@ -121,23 +121,23 @@ def do_assign_resource(args, payload, debug=True):
     return False
 
 
-def unassign_resource(args, bypass_confirmation, debug=True):
+def unassign_resource(args, bypass_confirmation, payload=None, debug=True):
     if not bypass_confirmation:
         if utils_ui.prompt_confirm():
-            return do_unassign_resource(args, debug)
+            return do_unassign_resource(args, payload, debug)
         else:
             if debug:
                 utils_ui.print_warning("Resource unassignment cancelled.")
     else:
         if debug:
             utils_ui.print_warning("Executing force unassignment...")
-        return do_unassign_resource(args, debug)
+        return do_unassign_resource(args, payload, debug)
 
 
-def do_unassign_resource(args, debug=True):
+def do_unassign_resource(args, payload=None, debug=True):
     if debug:
         utils_ui.print_grey(f"Unassigning '{args.name}'...")
-    response = fabric_api.do_request(args)
+    response = fabric_api.do_request(args, data=payload)
 
     if response.status_code == 200:
         if debug:

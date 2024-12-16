@@ -201,4 +201,4 @@ def unassign_from_capacity(args, bypass_confirmation=False, debug=True):
     args.uri = f"workspaces/{args.ws_id}/unassignFromCapacity"
     args.method = "post"
 
-    return api_utils.unassign_resource(args, bypass_confirmation, debug)
+    return api_utils.unassign_resource(args, bypass_confirmation, debug=debug)

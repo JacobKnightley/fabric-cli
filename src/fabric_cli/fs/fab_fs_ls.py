@@ -3,13 +3,14 @@ import json
 from fabric_cli.core.fab_hiearchy import (
     FabricElement,
     Tenant,
+    VirtualWorkspaceItem,
     Workspace,
     VirtualWorkspace,
     Item,
     OneLakeItem,
     VirtualItemContainer,
 )
-from fabric_cli.core import fab_constant, fab_state_config
+from fabric_cli.core import fab_constant, fab_state_config, fab_logger
 from fabric_cli.core.fab_types import VirtualWorkspaceType, VirtualItemContainerType
 from fabric_cli.utils import fab_util as utils
 from fabric_cli.utils import fab_ui as utils_ui
@@ -17,6 +18,7 @@ from fabric_cli.utils import fab_mem_store as utils_mem_store
 
 from fabric_cli.client import fab_api_onelake as onelake_api
 from fabric_cli.client import fab_api_capacity as capacity_api
+from fabric_cli.client import fab_api_domain as domain_api
 from fabric_cli.client import fab_api_workspace as workspace_api
 from fabric_cli.client import fab_api_connection as connection_api
 from fabric_cli.client import fab_api_gateway as gateway_api
@@ -79,6 +81,8 @@ def _ls_virtual_workspace(virtual_workspace: VirtualWorkspace, args):
     match virtual_workspace.get_vws_type():
         case VirtualWorkspaceType.CAPACITY:
             _ls_capacities(virtual_workspace, args, show_details)
+        case VirtualWorkspaceType.DOMAIN:
+            _ls_domains(virtual_workspace, args, show_details)
         case VirtualWorkspaceType.CONNECTION:
             _ls_connections(virtual_workspace, args, show_details)
         case VirtualWorkspaceType.GATEWAY:
@@ -183,6 +187,61 @@ def _ls_gateways(vws: VirtualWorkspace, args, show_details):
 
     columns = _base_cols + _details_cols if show_details else ["name"]
     utils_ui.print_entries_unix_style(sorted_gateways, columns, header=show_details)
+
+
+# Virtual Workspace Items - Domains
+
+
+def _ls_domains(vws: VirtualWorkspace, args, show_details):
+    fab_logger.log_warning("Requires Fabric admin role to list")
+    domains = utils_mem_store.get_domains(vws.get_tenant())
+    sorted_domains = sorted(
+        [
+            {"name": d.get_name(), "id": d.get_id()}
+            for d in domains
+        ],
+        key=lambda item: item["name"],
+    )
+
+    base_cols = ["name"]
+
+    if show_details:
+        domains_detail_cols = [
+                "id",
+                "contributorsScope",
+                "description",
+                "parentDomainId",
+            ]
+        fab_response = domain_api.list_domains(args)
+        if fab_response.status_code in {200, 201}:
+            _domains: list = json.loads(fab_response.text)["domains"]
+            for domain in sorted_domains:
+                domain_details: dict[str, str] = next(
+                    (d for d in _domains if d["id"] == domain["id"]), {}
+                )
+                for col in domains_detail_cols:
+                        domain[col] = domain_details.get(col, "Unknown")
+
+                # enrich with parentDomainName
+                domain["parentDomainName"] = _get_domain_name_by_id(domains, domain.get("parentDomainId"))
+        domains_detail_cols.insert(3, "parentDomainName")
+
+
+    columns = base_cols + domains_detail_cols if show_details else base_cols
+    utils_ui.print_entries_unix_style(sorted_domains, columns, header=show_details)
+
+
+def _get_domain_name_by_id(domains: list[VirtualWorkspaceItem], domain_id):
+    if domain_id == None:
+        return None
+    for domain in domains:
+        if domain.get_id() == domain_id:
+            return domain.get_short_name()
+    return ""
+
+
+# Virtual Workspace Items - Connections
+
 
 
 def _ls_connections(vws: VirtualWorkspace, args, show_details):

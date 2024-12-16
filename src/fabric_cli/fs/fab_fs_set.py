@@ -30,6 +30,7 @@ from fabric_cli.client import fab_api_item as item_api
 from fabric_cli.client import fab_api_shortcuts as shortcut_api
 from fabric_cli.client import fab_api_sparkpool as sparkpool_api
 from fabric_cli.client import fab_api_capacity as capacity_api
+from fabric_cli.client import fab_api_domain as domain_api
 from fabric_cli.client import fab_api_connection as connection_api
 from fabric_cli.client import fab_api_gateway as gateways_api
 
@@ -47,7 +48,7 @@ JMESPATH_UPDATE_SPARKPOOL = [
     "autoScale.maxNodeCount",
 ]
 JMESPATH_UPDATE_CAPACITIES = ["sku.name"]
-
+JMESPATH_UPDATE_DOMAINS = ["contributorsScope", "description", "displayName"]
 JMESPATH_UPDATE_CONNECTIONS = ["displayName", "privacyLevel", "credentialDetails"]
 
 JMESPATH_UPDATE_GATEWAYS = [
@@ -143,6 +144,8 @@ def _set_virtual_ws_item(virtual_ws_item: VirtualWorkspaceItem, args):
     match virtual_ws_item.get_item_type():
         case VirtualWorkspaceItemType.CAPACITY:
             _set_capacity(virtual_ws_item, args)
+        case VirtualWorkspaceItemType.DOMAIN:
+            _set_domain(virtual_ws_item, args)
         case VirtualWorkspaceItemType.CONNECTION:
             _set_connection(virtual_ws_item, args)
         case VirtualWorkspaceItemType.GATEWAY:
@@ -302,6 +305,51 @@ def _set_gateway(gateway: VirtualWorkspaceItem, args):
                 gateway._name = updated_def["displayName"]
                 utils_mem_store.upsert_gateway_to_cache(gateway)
                 utils_ui.print_done("Gateway updated")
+
+
+def _set_domain(virtual_ws_item: VirtualWorkspaceItem, args):
+    fab_logger.log_warning("Requires Fabric admin role to update")
+    query = args.query
+
+    if _validate_expression(query, JMESPATH_UPDATE_DOMAINS):
+
+        fab_logger.log_warning(
+            "Modifying properties may lead to unintended consequences"
+        )
+
+        if args.force or utils_ui.prompt_confirm():
+
+            args.verbose = True
+            args.output = None
+            vwsi_domain_def = fs_get._get_domain(virtual_ws_item, args, debug=False)
+
+            _, updated_def = _update_fabric_element(
+                vwsi_domain_def, query, args.input, decode_encode=False
+            )
+
+            def _prep_for_updated_def(data):
+                data.pop("id", None)  # Remove 'id' if it exists
+                data.pop("type", None)  # Remove 'type' if it exists
+                data.pop("name", None)  # Remove 'name' if it exists
+                data.pop("tags", None)  # Remove 'tags' if it exists
+                return json.dumps(data, indent=4)
+
+            domain_update_def = _prep_for_updated_def(updated_def)
+            args.name = virtual_ws_item.get_short_name()
+            args.id = virtual_ws_item.get_id()
+
+            utils_ui.print_grey(
+                f"Setting new property for '{virtual_ws_item.get_name()}'..."
+            )
+            response = domain_api.update_domain(args, domain_update_def)
+
+            if response.status_code == 200:
+                # Update mem_store
+                new_domain_name = updated_def["displayName"]
+                virtual_ws_item._name = new_domain_name
+                utils_mem_store.upsert_domain_to_cache(virtual_ws_item)
+
+                utils_ui.print_done("Domain updated")
 
 
 # Items
