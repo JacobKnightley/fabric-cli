@@ -1,4 +1,5 @@
 import argparse
+from functools import wraps
 
 from fabric_cli.core import fab_logger
 from fabric_cli.core import fab_constant
@@ -87,6 +88,7 @@ def get_usage_prog(parser):
 
 def handle_custom_exceptions():
     def decorator(func):
+        @wraps(func)
         def wrapper(*args, **kwargs):
             try:
                 return func(*args, **kwargs)

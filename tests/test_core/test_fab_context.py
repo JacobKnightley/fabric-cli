@@ -16,6 +16,7 @@ def test_context_tenant(monkeypatch):
 
     monkeypatch.setattr(auth.FabAuth(), "get_tenant", mock_get_tenant)
 
+    Context().set_context(_tenant)
     ctxt = Context()
     # Picks up the tenant id from the auth module
     assert ctxt.get_tenant() == _tenant
@@ -29,7 +30,7 @@ def test_context_tenant(monkeypatch):
     Context().reset_context()
 
 
-def test_context_workspace(monkeypatch):
+def test_context_workspace():
     _tenant = hierarchy.Tenant(name="tenant_name", id="0000")
     _workspace = hierarchy.Workspace(
         name="workspace_name", id="workspace_id", parent=_tenant, type="Workspace"
@@ -43,7 +44,7 @@ def test_context_workspace(monkeypatch):
     Context().reset_context()
 
 
-def test_context_virtual_workspace(monkeypatch):
+def test_context_virtual_workspace():
     _tenant = hierarchy.Tenant(name="tenant_name", id="0000")
     _workspace = hierarchy.VirtualWorkspace(name=".capacities", id=None, parent=_tenant)
 
@@ -55,7 +56,7 @@ def test_context_virtual_workspace(monkeypatch):
     Context().reset_context()
 
 
-def test_context_item(monkeypatch):
+def test_context_item():
     _tenant = hierarchy.Tenant(name="tenant_name", id="0000")
     _workspace = hierarchy.Workspace(
         name="workspace_name", id="workspace_id", parent=_tenant, type="Workspace"

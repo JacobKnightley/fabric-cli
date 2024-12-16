@@ -4,6 +4,7 @@ from fabric_cli.core import fab_logger
 from fabric_cli.core import fab_constant
 from fabric_cli.api import fab_api_request as api_request
 from fabric_cli.utils import fab_util as utils
+from fabric_cli.utils.fab_custom_exception import CustomError
 from fabric_cli.utils.fab_error_parser import handle_custom_exceptions
 
 
@@ -62,7 +63,7 @@ def _parse_config_args(args):
             with open(normalized_content, "r") as file:
                 configuration = json.load(file)
         except Exception as e:
-            fab_logger.error(
+            raise CustomError(
                 f"Invalid JSON content: {normalized_content}. Error: {str(e)}",
                 fab_constant.ERROR_INVALID_JSON,
             )

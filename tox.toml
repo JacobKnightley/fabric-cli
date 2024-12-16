@@ -6,9 +6,10 @@ description = "run unit tests"
 deps = [
     "pytest>=8",
     "pytest-sugar",
-    "pytest-cov"
+    "pytest-cov",
+    "vcrpy"
 ]
-commands = [["pytest", { replace = "posargs", default = ["tests"], extend = true }]]
+commands = [["pytest", "--playback", { replace = "posargs", default = ["tests"], extend = true }]]
 
 [env.lint]
 description = "run linters"
@@ -18,7 +19,7 @@ commands = [["black", { replace = "posargs", default = ["."], extend = true} ]]
 
 [env.type]
 description = "run type checks"
-deps = ["mypy","types-PyYAML","types-jmespath", "types-requests", "types-cachetools"]
+deps = ["mypy","types-PyYAML","types-jmespath", "types-requests", "types-cachetools", "vcrpy"]
 commands = [["mypy", { replace = "posargs", default = ["src", "tests"], extend = true} ]]
 
 [tool.black]

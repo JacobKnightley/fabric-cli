@@ -1,0 +1,259 @@
+interactions:
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test
+    method: GET
+    uri: https://api.fabric.microsoft.com/v1/workspaces/e0a675c4-4842-4e17-b529-bade83748c68/roleAssignments
+  response:
+    body:
+      string: '{"value":[{"id":"7f9309f1-4c9d-4e48-a2cf-d57917ba2ace","principal":{"id":"7f9309f1-4c9d-4e48-a2cf-d57917ba2ace","displayName":"Sabri
+        Amar","type":"User","userDetails":{"userPrincipalName":"v-sabam@pbiotest.onmicrosoft.com"}},"role":"Admin"},{"id":"f8be8215-a64c-420a-adb8-1ed2c38bd4e0","principal":{"id":"f8be8215-a64c-420a-adb8-1ed2c38bd4e0","displayName":"WestEuropeAppOnly","type":"ServicePrincipal","servicePrincipalDetails":{"aadAppId":"b9c51321-2e4d-42b7-b709-46e55c9d3953"}},"role":"Member"}]}'
+    headers:
+      Access-Control-Expose-Headers:
+      - RequestId
+      Cache-Control:
+      - no-store, must-revalidate, no-cache
+      Content-Encoding:
+      - gzip
+      Content-Length:
+      - '290'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Mon, 16 Dec 2024 12:50:24 GMT
+      Pragma:
+      - no-cache
+      RequestId:
+      - 7ee881a7-7528-4520-8b19-4d3aebe4ab01
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      home-cluster-uri:
+      - https://wabi-west-europe-redirect.analysis.windows.net/
+      request-redirected:
+      - 'true'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: '{"principal": {"id": "281fd202-542d-4817-be00-ec538946c659", "type": "User"},
+      "role": "member"}'
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '95'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test
+    method: POST
+    uri: https://api.fabric.microsoft.com/v1/workspaces/e0a675c4-4842-4e17-b529-bade83748c68/roleAssignments
+  response:
+    body:
+      string: '{"requestId":"88774a79-ce5b-4b8d-8a24-ecb8767b0fb3","errorCode":"PrincipalNotFound","moreDetails":[{"relatedResource":{"resourceId":"281fd202-542d-4817-be00-ec538946c659","resourceType":"Principal"}}],"message":"The
+        provided principal was not found","relatedResource":{"resourceId":"e0a675c4-4842-4e17-b529-bade83748c68","resourceType":"Workspace"}}'
+    headers:
+      Access-Control-Expose-Headers:
+      - RequestId
+      Cache-Control:
+      - no-store, must-revalidate, no-cache
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Mon, 16 Dec 2024 12:50:24 GMT
+      Pragma:
+      - no-cache
+      RequestId:
+      - 88774a79-ce5b-4b8d-8a24-ecb8767b0fb3
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      Transfer-Encoding:
+      - chunked
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      home-cluster-uri:
+      - https://wabi-west-europe-redirect.analysis.windows.net/
+      request-redirected:
+      - 'true'
+      x-ms-public-api-error-code:
+      - PrincipalNotFound
+    status:
+      code: 400
+      message: Bad Request
+- request:
+    body: '{"principal": {"id": "281fd202-542d-4817-be00-ec538946c659", "type": "ServicePrincipal"},
+      "role": "member"}'
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '107'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test
+    method: POST
+    uri: https://api.fabric.microsoft.com/v1/workspaces/e0a675c4-4842-4e17-b529-bade83748c68/roleAssignments
+  response:
+    body:
+      string: '{"requestId":"2a92f73b-8dbf-4279-96dc-0d0c3e191efa","errorCode":"PrincipalNotFound","moreDetails":[{"relatedResource":{"resourceId":"281fd202-542d-4817-be00-ec538946c659","resourceType":"Principal"}}],"message":"The
+        provided principal was not found","relatedResource":{"resourceId":"e0a675c4-4842-4e17-b529-bade83748c68","resourceType":"Workspace"}}'
+    headers:
+      Access-Control-Expose-Headers:
+      - RequestId
+      Cache-Control:
+      - no-store, must-revalidate, no-cache
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Mon, 16 Dec 2024 12:50:25 GMT
+      Pragma:
+      - no-cache
+      RequestId:
+      - 2a92f73b-8dbf-4279-96dc-0d0c3e191efa
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      Transfer-Encoding:
+      - chunked
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      home-cluster-uri:
+      - https://wabi-west-europe-redirect.analysis.windows.net/
+      request-redirected:
+      - 'true'
+      x-ms-public-api-error-code:
+      - PrincipalNotFound
+    status:
+      code: 400
+      message: Bad Request
+- request:
+    body: '{"principal": {"id": "281fd202-542d-4817-be00-ec538946c659", "type": "Group"},
+      "role": "member"}'
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '96'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test
+    method: POST
+    uri: https://api.fabric.microsoft.com/v1/workspaces/e0a675c4-4842-4e17-b529-bade83748c68/roleAssignments
+  response:
+    body:
+      string: '{"requestId":"72c30c08-3afc-425b-bda6-1877e813dc2a","errorCode":"PrincipalNotFound","moreDetails":[{"relatedResource":{"resourceId":"281fd202-542d-4817-be00-ec538946c659","resourceType":"Principal"}}],"message":"The
+        provided principal was not found","relatedResource":{"resourceId":"e0a675c4-4842-4e17-b529-bade83748c68","resourceType":"Workspace"}}'
+    headers:
+      Access-Control-Expose-Headers:
+      - RequestId
+      Cache-Control:
+      - no-store, must-revalidate, no-cache
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Mon, 16 Dec 2024 12:50:25 GMT
+      Pragma:
+      - no-cache
+      RequestId:
+      - 72c30c08-3afc-425b-bda6-1877e813dc2a
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      Transfer-Encoding:
+      - chunked
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      home-cluster-uri:
+      - https://wabi-west-europe-redirect.analysis.windows.net/
+      request-redirected:
+      - 'true'
+      x-ms-public-api-error-code:
+      - PrincipalNotFound
+    status:
+      code: 400
+      message: Bad Request
+- request:
+    body: '{"principal": {"id": "281fd202-542d-4817-be00-ec538946c659", "type": "ServicePrincipalProfile"},
+      "role": "member"}'
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '114'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test
+    method: POST
+    uri: https://api.fabric.microsoft.com/v1/workspaces/e0a675c4-4842-4e17-b529-bade83748c68/roleAssignments
+  response:
+    body:
+      string: '{"requestId":"1b4bce4c-15a9-435f-b782-551fde31cdc4","errorCode":"WorkspaceRoleNotAllowedForServicePrincipalProfile","moreDetails":[{"relatedResource":{"resourceId":"281fd202-542d-4817-be00-ec538946c659","resourceType":"Principal"}}],"message":"The
+        provided role cannot be assigned to the provided profile","relatedResource":{"resourceId":"e0a675c4-4842-4e17-b529-bade83748c68","resourceType":"Workspace"}}'
+    headers:
+      Access-Control-Expose-Headers:
+      - RequestId
+      Cache-Control:
+      - no-store, must-revalidate, no-cache
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Mon, 16 Dec 2024 12:50:26 GMT
+      Pragma:
+      - no-cache
+      RequestId:
+      - 1b4bce4c-15a9-435f-b782-551fde31cdc4
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      Transfer-Encoding:
+      - chunked
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      home-cluster-uri:
+      - https://wabi-west-europe-redirect.analysis.windows.net/
+      request-redirected:
+      - 'true'
+      x-ms-public-api-error-code:
+      - WorkspaceRoleNotAllowedForServicePrincipalProfile
+    status:
+      code: 400
+      message: Bad Request
+version: 1

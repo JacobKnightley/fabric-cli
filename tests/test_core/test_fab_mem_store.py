@@ -247,3 +247,12 @@ def test_clear_caches():
     assert mem_store.get_item_id.cache.currsize == 0
     assert mem_store.get_workspace_id.cache.currsize == 0
     assert mem_store.get_item_id.cache.currsize == 0
+
+
+# This overrides the disable_cachetools_mock defined in the root conftest.py. In this file's test, we want to use the cache as we are testing it.
+import pytest
+
+@pytest.fixture(scope="module", autouse=True)
+def disable_cachetools_mock():
+    # Override to do nothing in this file
+    yield

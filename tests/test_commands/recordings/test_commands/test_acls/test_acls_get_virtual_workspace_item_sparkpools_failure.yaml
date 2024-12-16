@@ -1,0 +1,269 @@
+interactions:
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test
+    method: GET
+    uri: https://api.fabric.microsoft.com/v1/workspaces/e0a675c4-4842-4e17-b529-bade83748c68/spark/pools
+  response:
+    body:
+      string: "{\r\n  \"value\": []\r\n}"
+    headers:
+      Access-Control-Expose-Headers:
+      - RequestId
+      Content-Length:
+      - '19'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Mon, 16 Dec 2024 12:49:56 GMT
+      RequestId:
+      - c7192f10-aad9-41cf-8115-3394d218a6af
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      home-cluster-uri:
+      - https://wabi-west-europe-redirect.analysis.windows.net/
+      request-redirected:
+      - 'true'
+      x-ms-current-utc-date:
+      - 12/16/2024 12:49:57 PM
+      x-ms-root-activity-id:
+      - 87d7f3e4-4f7c-43ae-9451-9eadd885ff19
+      x-ms-routing-hint:
+      - autopremiumhostwesteurope010-679
+      x-ms-workload-resource-moniker:
+      - e0a675c4-4842-4e17-b529-bade83748c68
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test
+    method: GET
+    uri: https://api.fabric.microsoft.com/v1/workspaces/e0a675c4-4842-4e17-b529-bade83748c68/spark/pools
+  response:
+    body:
+      string: "{\r\n  \"value\": []\r\n}"
+    headers:
+      Access-Control-Expose-Headers:
+      - RequestId
+      Content-Length:
+      - '19'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Mon, 16 Dec 2024 12:49:57 GMT
+      RequestId:
+      - 28afdc0e-e3fd-418f-a3f8-3146707b302c
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      home-cluster-uri:
+      - https://wabi-west-europe-redirect.analysis.windows.net/
+      request-redirected:
+      - 'true'
+      x-ms-current-utc-date:
+      - 12/16/2024 12:49:58 PM
+      x-ms-root-activity-id:
+      - aa089144-15f9-4011-95e5-1f54b548aef6
+      x-ms-routing-hint:
+      - autopremiumhostwesteurope010-679
+      x-ms-workload-resource-moniker:
+      - e0a675c4-4842-4e17-b529-bade83748c68
+    status:
+      code: 200
+      message: OK
+- request:
+    body: '{"name": "fabcli000001", "nodeFamily": "MemoryOptimized", "nodeSize": "Small",
+      "autoScale": {"enabled": true, "minNodeCount": 1, "maxNodeCount": 2}, "dynamicExecutorAllocation":
+      {"enabled": true, "minExecutors": 1, "maxExecutors": 1}, "capacityName": "Trial-v-sabam-pbiotest-onmicrosoft-com-06-04-2023-12-32-UTC"}'
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '318'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test
+    method: POST
+    uri: https://api.fabric.microsoft.com/v1/workspaces/e0a675c4-4842-4e17-b529-bade83748c68/spark/pools
+  response:
+    body:
+      string: "{\r\n  \"id\": \"a435e75a-344d-441a-b04b-8a94d1ab3628\",\r\n  \"type\":
+        \"Workspace\",\r\n  \"name\": \"fabcli000001\",\r\n  \"nodeFamily\": \"MemoryOptimized\",\r\n
+        \ \"nodeSize\": \"Small\",\r\n  \"autoScale\": {\r\n    \"enabled\": true,\r\n
+        \   \"minNodeCount\": 1,\r\n    \"maxNodeCount\": 2\r\n  },\r\n  \"dynamicExecutorAllocation\":
+        {\r\n    \"enabled\": true,\r\n    \"minExecutors\": 1,\r\n    \"maxExecutors\":
+        1\r\n  }\r\n}"
+    headers:
+      Access-Control-Expose-Headers:
+      - RequestId
+      Content-Length:
+      - '370'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Mon, 16 Dec 2024 12:49:57 GMT
+      RequestId:
+      - b505ef70-ba18-4df7-abaf-677c068da3c7
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      home-cluster-uri:
+      - https://wabi-west-europe-redirect.analysis.windows.net/
+      request-redirected:
+      - 'true'
+      x-ms-current-utc-date:
+      - 12/16/2024 12:49:58 PM
+      x-ms-root-activity-id:
+      - 9bafa5e4-d020-4d4f-b2d4-8602e06bebc8
+      x-ms-routing-hint:
+      - autopremiumhostwesteurope010-679
+      x-ms-workload-resource-moniker:
+      - e0a675c4-4842-4e17-b529-bade83748c68
+    status:
+      code: 201
+      message: Created
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test
+    method: GET
+    uri: https://api.fabric.microsoft.com/v1/workspaces/e0a675c4-4842-4e17-b529-bade83748c68/spark/pools
+  response:
+    body:
+      string: "{\r\n  \"value\": [\r\n    {\r\n      \"id\": \"a435e75a-344d-441a-b04b-8a94d1ab3628\",\r\n
+        \     \"type\": \"Workspace\",\r\n      \"name\": \"fabcli000001\",\r\n      \"nodeFamily\":
+        \"MemoryOptimized\",\r\n      \"nodeSize\": \"Small\",\r\n      \"autoScale\":
+        {\r\n        \"enabled\": true,\r\n        \"minNodeCount\": 1,\r\n        \"maxNodeCount\":
+        2\r\n      },\r\n      \"dynamicExecutorAllocation\": {\r\n        \"enabled\":
+        true,\r\n        \"minExecutors\": 1,\r\n        \"maxExecutors\": 1\r\n      }\r\n
+        \   }\r\n  ]\r\n}"
+    headers:
+      Access-Control-Expose-Headers:
+      - RequestId
+      Content-Length:
+      - '463'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Mon, 16 Dec 2024 12:49:58 GMT
+      RequestId:
+      - 297c038f-cd76-4bbd-810e-1853d2ce3659
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      home-cluster-uri:
+      - https://wabi-west-europe-redirect.analysis.windows.net/
+      request-redirected:
+      - 'true'
+      x-ms-current-utc-date:
+      - 12/16/2024 12:49:58 PM
+      x-ms-root-activity-id:
+      - eef2f4b6-4a8b-456f-96c0-b1b2bae6bc55
+      x-ms-routing-hint:
+      - autopremiumhostwesteurope010-679
+      x-ms-workload-resource-moniker:
+      - e0a675c4-4842-4e17-b529-bade83748c68
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '0'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test
+    method: DELETE
+    uri: https://api.fabric.microsoft.com/v1/workspaces/e0a675c4-4842-4e17-b529-bade83748c68/spark/pools/a435e75a-344d-441a-b04b-8a94d1ab3628
+  response:
+    body:
+      string: ''
+    headers:
+      Access-Control-Expose-Headers:
+      - RequestId
+      Content-Length:
+      - '0'
+      Content-Type:
+      - application/octet-stream
+      Date:
+      - Mon, 16 Dec 2024 12:49:58 GMT
+      RequestId:
+      - 76d6db14-9739-4e92-a636-7f27e80e7722
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      home-cluster-uri:
+      - https://wabi-west-europe-redirect.analysis.windows.net/
+      request-redirected:
+      - 'true'
+      x-ms-current-utc-date:
+      - 12/16/2024 12:49:59 PM
+      x-ms-root-activity-id:
+      - b8347fd5-f1ff-4df5-b17c-f5000423101e
+      x-ms-routing-hint:
+      - autopremiumhostwesteurope010-679
+      x-ms-workload-resource-moniker:
+      - e0a675c4-4842-4e17-b529-bade83748c68
+    status:
+      code: 200
+      message: OK
+version: 1

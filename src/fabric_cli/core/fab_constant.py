@@ -4,6 +4,7 @@ API_VERSION_FABRIC = "v1"
 API_ENDPOINT_ONELAKE = "onelake.dfs.fabric.microsoft.com"
 API_ENDPOINT_AZURE = "management.azure.com"
 API_USER_AGENT = "ms-fabric-cli"
+API_USER_AGENT_TEST = "ms-fabric-cli-test"
 WEB_URI = "https://app.powerbi.com/groups"
 
 # Scopes
@@ -67,7 +68,7 @@ FAB_AZ_DEFAULT_LOCATION = "fab_az_default_location"
 FAB_AZ_DEFAULT_ADMIN = "fab_az_default_admin"
 
 CONFIG_KEYS = {
-    FAB_MODE: ["interactive", "command_line"],
+    FAB_MODE: [FAB_MODE_INTERACTIVE, FAB_MODE_COMMANDLINE],
     FAB_DEFAULT_CAPACITY: [],
     # FAB_OUTPUT: ["json", "markdown", "plain"],
     FAB_DEFINITION_LABELS: [],

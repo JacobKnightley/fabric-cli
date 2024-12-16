@@ -1,0 +1,63 @@
+interactions:
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test
+    method: GET
+    uri: https://api.fabric.microsoft.com/v1/capacities
+  response:
+    body:
+      string: '{"value":[{"id":"fc08503d-17a3-4912-9208-63576987c8f4","displayName":"UScapfortest","sku":"P2","region":"Central
+        US","state":"Active"},{"id":"c14174ad-0d48-4a03-98e2-c27b39a688df","displayName":"nashwaregiontest","sku":"F64","region":"Germany
+        North","state":"Active"},{"id":"2897cdfb-f34b-4067-87be-2cf16230df75","displayName":"gen2acap","sku":"A3","region":"West
+        Europe","state":"Inactive"},{"id":"4115a9e7-932f-4ea9-ae0f-11abfe50691b","displayName":"capacityapitestdontdelete","sku":"A1","region":"West
+        Europe","state":"Inactive"},{"id":"66f9fc19-6efc-4068-b4b4-a6305385400e","displayName":"Trial-v-sabam-pbiotest-onmicrosoft-com-06-04-2023-12-32-UTC","sku":"FT1","region":"West
+        Europe","state":"Active"},{"id":"29952876-6983-4d7e-b390-1472fce4f14b","displayName":"yoavTest","sku":"EM2","region":"West
+        Europe","state":"Active"},{"id":"9d02df7b-8919-4833-944a-d0397628ea54","displayName":"premiumgen2cap","sku":"EM1","region":"West
+        Europe","state":"Active"},{"id":"7cef3a32-6716-49eb-8999-9cf4ce189a66","displayName":"pbieautomationdontdelelte","sku":"A1","region":"West
+        Europe","state":"Active"},{"id":"df2adc25-56bd-479e-a23d-6680cf11b3c4","displayName":"EM3Capacity","sku":"EM3","region":"West
+        Europe","state":"Active"},{"id":"cd48d744-ad5f-42e2-bf85-1cc7e4487937","displayName":"P1Capacity","sku":"P1","region":"West
+        Europe","state":"Active"},{"id":"e116fb8e-5b86-49cf-96ca-346b61c2bfc5","displayName":"e2eapitestdontdelete","sku":"A1","region":"West
+        Europe","state":"Active"},{"id":"61316673-a057-4003-95e6-2defde6f29f9","displayName":"demo","sku":"A1","region":"West
+        Europe","state":"Active"},{"id":"86ccdbfe-382d-4e58-a1d2-f2bc711ad83b","displayName":"Premium
+        Per User - Reserved","sku":"PP3","region":"West Europe","state":"Active"}]}'
+    headers:
+      Access-Control-Expose-Headers:
+      - RequestId
+      Cache-Control:
+      - no-store, must-revalidate, no-cache
+      Content-Encoding:
+      - gzip
+      Content-Length:
+      - '672'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Mon, 16 Dec 2024 12:50:49 GMT
+      Pragma:
+      - no-cache
+      RequestId:
+      - afcd7f71-f740-431e-a4cc-a8a065fdb56e
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      home-cluster-uri:
+      - https://wabi-west-europe-redirect.analysis.windows.net/
+      request-redirected:
+      - 'true'
+    status:
+      code: 200
+      message: OK
+version: 1
