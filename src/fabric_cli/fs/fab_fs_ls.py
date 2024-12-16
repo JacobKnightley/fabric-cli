@@ -19,6 +19,7 @@ from fabric_cli.client import fab_api_onelake as onelake_api
 from fabric_cli.client import fab_api_capacity as capacity_api
 from fabric_cli.client import fab_api_workspace as workspace_api
 from fabric_cli.client import fab_api_connection as connection_api
+from fabric_cli.client import fab_api_gateway as gateway_api
 
 
 def exec_command(args, context: FabricElement):
@@ -80,6 +81,8 @@ def _ls_virtual_workspace(virtual_workspace: VirtualWorkspace, args):
             _ls_capacities(virtual_workspace, args, show_details)
         case VirtualWorkspaceType.CONNECTION:
             _ls_connections(virtual_workspace, args, show_details)
+        case VirtualWorkspaceType.GATEWAY:
+            _ls_gateways(virtual_workspace, args, show_details)
         case _:
             utils_ui.print_grey("Not Supported")
 
@@ -153,6 +156,33 @@ def _ls_capacities(vws: VirtualWorkspace, args, show_details):
         else ["name"]
     )
     utils_ui.print_entries_unix_style(sorted_capacities, columns, header=show_details)
+
+
+def _ls_gateways(vws: VirtualWorkspace, args, show_details):
+    _base_cols = ["name", "id"]
+    _details_cols = ["type", "capacityId", "numberOfMemberGateways", "version"]
+    gateways = utils_mem_store.get_gateways(vws.get_tenant())
+    sorted_gateways = sorted(
+        [
+            {"name": g.get_name(), "id": g.get_id(), "displayName": g.get_short_name()}
+            for g in gateways
+        ],
+        key=lambda item: item["name"],
+    )
+
+    if show_details:
+        fab_response = gateway_api.list_gateways(args)
+        if fab_response.status_code in {200, 201}:
+            _gateways: list = json.loads(fab_response.text)["value"]
+            for gateway in sorted_gateways:
+                gateway_details: dict[str, str] = next(
+                    (c for c in _gateways if c["id"] == gateway["id"]), {}
+                )
+                for col in _details_cols:
+                    gateway[col] = gateway_details.get(col, "Unknown")
+
+    columns = _base_cols + _details_cols if show_details else ["name"]
+    utils_ui.print_entries_unix_style(sorted_gateways, columns, header=show_details)
 
 
 def _ls_connections(vws: VirtualWorkspace, args, show_details):

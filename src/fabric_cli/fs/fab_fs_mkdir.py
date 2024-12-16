@@ -34,6 +34,8 @@ from fabric_cli.client import fab_api_managedIdentity as managed_identity_api
 from fabric_cli.client import (
     fab_api_managedPrivateEndpoint as managed_private_endpoint_api,
 )
+from fabric_cli.client import fab_api_subscriptions as subscriptions_api
+from fabric_cli.client import fab_api_vnet as vnet_api
 
 
 def exec_command(args, context: FabricElement):
@@ -130,6 +132,8 @@ def _mkdir_virtual_ws_item(virtual_ws_item: VirtualWorkspaceItem, args):
             _mkdir_capacity(virtual_ws_item, args)
         case VirtualWorkspaceItemType.CONNECTION:
             _mkdir_connection(virtual_ws_item, args)
+        case VirtualWorkspaceItemType.GATEWAY:
+            _mkdir_gateway(virtual_ws_item, args)
         case _ as x:
             raise CustomError(
                 f"{str(x)} not supported", fab_constant.ERROR_NOT_SUPPORTED
@@ -433,7 +437,14 @@ def _mkdir_connection(connection: VirtualWorkspaceItem, args):
     ):
         return
 
-    # TODO: Obtain gatewayId from the gateway name
+    if args.params.get("gateway"):
+        # Get the gateway id from the gateway name
+        gateway_name = args.params.get("gateway")
+        if not gateway_name.endswith(".Gateway"):
+            gateway_name = f"{gateway_name}.Gateway"
+        gateway = handle_context.get_command_context(f"/.gateways/{gateway_name}")
+        args.params["gatewayId"] = gateway.get_id()
+
     if args.params.get("gatewayId"):
         gateway_id = args.params.get("gatewayId")
         args.id = gateway_id
@@ -505,6 +516,134 @@ def _mkdir_connection(connection: VirtualWorkspaceItem, args):
 
         # Add to mem_store
         utils_mem_store.upsert_connection_to_cache(connection)
+
+
+def _find_vnet_subnet(vnet_name, subnet_name) -> tuple:
+    args = type("", (), {})()
+    subscriptions = subscriptions_api.list_subscriptions_azure(args)
+    if subscriptions.status_code != 200:
+        raise CustomError("Failed to list subscriptions", fab_constant.ERROR_NOT_FOUND)
+    subscriptions = json.loads(subscriptions.text)["value"]
+    for sub in subscriptions:
+        sub_id = sub["id"].split("/")[-1]
+        sub_name = sub["displayName"]
+        _args = type("", (), {})()
+        _args.subscription_id = sub_id
+        vnet_req = vnet_api.list_vnets_azure(_args)
+        vnets = json.loads(vnet_req.text)["value"]
+        vnet = next(
+            (item for item in vnets if item["name"].lower() == vnet_name.lower()),
+            None,
+        )
+        if vnet:
+            # Check if the subnet exists
+            subnets = vnet["properties"]["subnets"]
+            subnet = next(
+                (
+                    item
+                    for item in subnets
+                    if item["name"].lower() == subnet_name.lower()
+                ),
+                None,
+            )
+        if vnet and subnet:
+            # TODO: Add support for adding subnet delegation to Microsoft.PowerPlatform/vnetaccesslinks if missing
+            subnet_id = subnet["id"]
+            rg_name = subnet_id.split("/")[4]
+            return sub_id, rg_name
+
+    return None, None
+
+
+def _mkdir_gateway(gateway: VirtualWorkspaceItem, args):
+
+    # Params
+    required_params = [
+        "capacity|capacityId",
+        "virtualNetworkName",
+        "subnetName",
+    ]
+    optional_params = [
+        "inactivityMinutesBeforeSleep",  # Default: 30
+        "numberOfMemberGateways",  # Default: 1
+        "subscriptionId",
+        "resourceGroupName",
+    ]
+
+    if _show_params_desc(
+        args.params,
+        gateway.get_item_type(),
+        required_params=required_params,
+        optional_params=optional_params,
+    ):
+        return
+
+    utils_ui.print_grey(f"Creating a new Gateway...")
+
+    if args.params.get("capacity"):
+        # Get the capacity id from the capacity name
+        capacity_name = args.params.get("capacity")
+        if not capacity_name.endswith(".Capacity"):
+            capacity_name = f"{capacity_name}.Capacity"
+        capacity = handle_context.get_command_context(f"/.capacities/{capacity_name}")
+        args.params["capacityId"] = capacity.get_id()
+
+    if not args.params.get("capacityId"):
+        raise CustomError(
+            "Capacity Name or ID is required", fab_constant.ERROR_INVALID_INPUT
+        )
+
+    if not args.params.get("virtualNetworkName") or not args.params.get("subnetName"):
+        raise CustomError(
+            "Virtual Network and Subnet Name is required",
+            fab_constant.ERROR_INVALID_INPUT,
+        )
+
+    if not args.params.get("subscriptionId"):
+        vnet = args.params.get("virtualNetworkName")
+        subnet = args.params.get("subnetName")
+        sub_id, rg_name = _find_vnet_subnet(vnet, subnet)
+        utils_ui.print_grey(
+            f"Found Subnet '{vnet}/{subnet}' in Subscription '{sub_id}' and Resource Group '{rg_name}'"
+        )
+        args.params["subscriptionId"] = sub_id
+        args.params["resourceGroupName"] = rg_name
+
+    if not args.params.get("subscriptionId") or not args.params.get(
+        "resourceGroupName"
+    ):
+        raise CustomError(
+            "Subscription ID and Resource Group Name is required",
+            fab_constant.ERROR_INVALID_INPUT,
+        )
+
+    vnet_res = {
+        "subscriptionId": args.params.get("subscriptionId"),
+        "resourceGroupName": args.params.get("resourceGroupName"),
+        "virtualNetworkName": args.params.get("virtualNetworkName"),
+        "subnetName": args.params.get("subnetName"),
+    }
+
+    payload = {
+        #"description": "Created by fab",
+        "displayName": gateway.get_short_name(),
+        "capacityId": args.params.get("capacityId"),
+        "inactivityMinutesBeforeSleep": args.params.get(
+            "inactivityMinutesBeforeSleep", 30
+        ),
+        "numberOfMemberGateways": args.params.get("numberOfMemberGateways", 1),
+        "type": "VirtualNetwork",
+        "virtualNetworkAzureResource": vnet_res,
+    }
+
+    response = gateway_api.create_gateway(args, payload=json.dumps(payload))
+    if response.status_code in (200, 201):
+        utils_ui.print_done(f"'{gateway.get_name()}' created")
+        data = json.loads(response.text)
+        gateway._id = data["id"]
+
+        # Add to mem_store
+        utils_mem_store.upsert_gateway_to_cache(gateway)
 
 
 # Items

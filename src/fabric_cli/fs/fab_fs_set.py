@@ -31,6 +31,7 @@ from fabric_cli.client import fab_api_shortcuts as shortcut_api
 from fabric_cli.client import fab_api_sparkpool as sparkpool_api
 from fabric_cli.client import fab_api_capacity as capacity_api
 from fabric_cli.client import fab_api_connection as connection_api
+from fabric_cli.client import fab_api_gateway as gateways_api
 
 JMESPATH_UPDATE_WORKSPACE = [
     "description",
@@ -48,6 +49,15 @@ JMESPATH_UPDATE_SPARKPOOL = [
 JMESPATH_UPDATE_CAPACITIES = ["sku.name"]
 
 JMESPATH_UPDATE_CONNECTIONS = ["displayName", "privacyLevel", "credentialDetails"]
+
+JMESPATH_UPDATE_GATEWAYS = [
+    "displayName",
+    "allowCloudConnectionRefresh",
+    "allowCustomConnectors",
+    "capacityId",
+    "inactivityMinutesBeforeSleep",
+    "numberOfMemberGateways",
+]
 
 
 def exec_command(args, context: FabricElement):
@@ -135,6 +145,8 @@ def _set_virtual_ws_item(virtual_ws_item: VirtualWorkspaceItem, args):
             _set_capacity(virtual_ws_item, args)
         case VirtualWorkspaceItemType.CONNECTION:
             _set_connection(virtual_ws_item, args)
+        case VirtualWorkspaceItemType.GATEWAY:
+            _set_gateway(virtual_ws_item, args)
         case _ as x:
             raise CustomError(
                 f"{str(x)} not supported", fab_constant.ERROR_NOT_SUPPORTED
@@ -233,6 +245,63 @@ def _set_connection(connection: VirtualWorkspaceItem, args):
                 utils_mem_store.upsert_connection_to_cache(connection)
 
                 utils_ui.print_done("Connection updated")
+
+
+def _set_gateway(gateway: VirtualWorkspaceItem, args):
+    query = args.query
+
+    if _validate_expression(query, JMESPATH_UPDATE_GATEWAYS):
+
+        fab_logger.log_warning(
+            "Modifying properties may lead to unintended consequences"
+        )
+
+        if args.force or utils_ui.prompt_confirm():
+
+            args.verbose = True
+            args.output = None
+            vwsi_gateway_def = fs_get._get_gateway(gateway, args, debug=False)
+
+            json_payload, updated_def = _update_fabric_element(
+                vwsi_gateway_def, query, args.input, decode_encode=False
+            )
+
+            def _prep_for_updated_def(data):
+                data.pop("id", None)
+                # numberOfMemberGateways is supported only for VirtualNetwork type (reason for the whole match statement)
+                match data.get("type"):
+                    case "OnPremises":
+                        data.pop("numberOfMemberGateways", None)
+                        data.pop("publicKey", None)
+                        data.pop("version", None)
+                    case "VirtualNetwork":
+                        data.pop("virtualNetworkAzureResource", None)
+                    case _:
+                        raise CustomError(
+                            f"Set Operation on Gateway type '{data.get('type')}' not supported",
+                            fab_constant.ERROR_NOT_SUPPORTED,
+                        )
+                # Casting to int if the value is a string and present
+                if isinstance(data.get("inactivityMinutesBeforeSleep", 0), str):
+                    data["inactivityMinutesBeforeSleep"] = int(
+                        data["inactivityMinutesBeforeSleep"]
+                    )
+                if isinstance(data.get("numberOfMemberGateways", 0), str):
+                    data["numberOfMemberGateways"] = int(data["numberOfMemberGateways"])
+
+                return json.dumps(data, indent=4)
+
+            gateway_update_def = _prep_for_updated_def(updated_def)
+
+            args.id = gateway.get_id()
+            utils_ui.print_grey(f"Setting new property for '{gateway.get_name()}'...")
+            response = gateways_api.update_gateway(args, gateway_update_def)
+
+            if response.status_code == 200:
+                # Update mem_store
+                gateway._name = updated_def["displayName"]
+                utils_mem_store.upsert_gateway_to_cache(gateway)
+                utils_ui.print_done("Gateway updated")
 
 
 # Items

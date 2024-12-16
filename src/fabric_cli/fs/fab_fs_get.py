@@ -33,6 +33,7 @@ from fabric_cli.client import (
 )
 from fabric_cli.client import fab_api_capacity as capacity_api
 from fabric_cli.client import fab_api_connection as connection_api
+from fabric_cli.client import fab_api_gateway as gateway_api
 
 
 def exec_command(args, context: FabricElement):
@@ -119,6 +120,8 @@ def _get_virtual_ws_item(virtual_ws_item: VirtualWorkspaceItem, args):
             _get_capacity(virtual_ws_item, args)
         case VirtualWorkspaceItemType.CONNECTION:
             _get_connection(virtual_ws_item, args)
+        case VirtualWorkspaceItemType.GATEWAY:
+            _get_gateway(virtual_ws_item, args)
         case _:
             raise CustomError("Not supported")
 
@@ -143,6 +146,17 @@ def _get_capacity(virtual_ws_item: VirtualWorkspaceItem, args, debug=True):
 def _get_connection(virtual_ws_item: VirtualWorkspaceItem, args, debug=True):
     args.id = virtual_ws_item.get_id()
     response = connection_api.get_connection(args)
+
+    if response.status_code == 200:
+        virtual_ws_item_def = json.loads(response.text)
+        _query_and_export(virtual_ws_item_def, args, virtual_ws_item.get_name(), debug)
+
+        return virtual_ws_item_def
+
+
+def _get_gateway(virtual_ws_item: VirtualWorkspaceItem, args, debug=True):
+    args.id = virtual_ws_item.get_id()
+    response = gateway_api.get_gateway(args)
 
     if response.status_code == 200:
         virtual_ws_item_def = json.loads(response.text)

@@ -202,6 +202,18 @@ def _get_connection_id(tenant: Tenant, connection_name: str, raise_error: bool =
     return connection_id
 
 
+def _get_gateway_id(tenant: Tenant, gateway_name: str, raise_error: bool = True):
+    try:
+        gateway_id = mem_store.get_gateway_id(tenant, gateway_name)
+    except CustomError as e:
+        if not (raise_error) and e.status_code == fab_constant.ERROR_NOT_FOUND:
+            gateway_id = None
+        else:
+            raise e
+
+    return gateway_id
+
+
 def _get_item_id(workspace: Workspace, item_name: str, raise_error: bool = True):
     try:
         item_id = mem_store.get_item_id(workspace, item_name)
@@ -292,6 +304,7 @@ def _handle_path_in_tenant(
             if type not in [
                 VirtualWorkspaceType.CAPACITY,
                 VirtualWorkspaceType.CONNECTION,
+                VirtualWorkspaceType.GATEWAY,
             ]:
                 raise CustomError(
                     f"type {type} not supported",
@@ -427,6 +440,15 @@ def _handle_path_in_vws(
                 item_name, _connection_id, cur_ctxt, str(item_type)
             )
             context.append(connection)
+            return process_path_part(path_parts, context, raise_error)
+        case VirtualWorkspaceItemType.GATEWAY:
+            _gateway_id = _get_gateway_id(
+                cur_ctxt.get_tenant(), f"{item_name}.{str(item_type)}", raise_error
+            )
+            gateway = VirtualWorkspaceItem(
+                item_name, _gateway_id, cur_ctxt, str(item_type)
+            )
+            context.append(gateway)
             return process_path_part(path_parts, context, raise_error)
         case _:
             raise CustomError(

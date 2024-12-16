@@ -86,7 +86,10 @@ def _add_table_props_to_args(args, context):
 
     table_path = context.get_local_path().split("/")
     # Check if the path starts with "Tables" and has exactly 2 (Tables/table) or 3 components (Tables/schema/table)
-    if context.get_nested_type() not in [OneLakeItemType.TABLE, OneLakeItemType.SHORTCUT]:
+    if context.get_nested_type() not in [
+        OneLakeItemType.TABLE,
+        OneLakeItemType.SHORTCUT,
+    ]:
         raise CustomError(
             f"Invalid path. Please provide a valid table path",
             fab_constant.ERROR_INVALID_PATH,

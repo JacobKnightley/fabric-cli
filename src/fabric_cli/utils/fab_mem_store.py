@@ -19,6 +19,7 @@ import fabric_cli.core.fab_commands as fab_commands
 from fabric_cli.client import fab_api_workspace as workspace_api
 from fabric_cli.client import fab_api_capacity as capacity_api
 from fabric_cli.client import fab_api_connection as connection_api
+from fabric_cli.client import fab_api_gateway as gateway_api
 from fabric_cli.core import fab_logger
 from cachetools import cached, TTLCache, keys
 from fabric_cli.utils.fab_custom_exception import CustomError
@@ -329,6 +330,106 @@ def delete_connection_from_cache(connection: VirtualWorkspaceItem) -> None:
             break
     cache_key = build_ws_cache_key(connection.get_tenant())
     get_connections.cache.__setitem__(cache_key, connections)
+
+
+# Gateways
+
+
+@cached(TTLCache(maxsize=1024, ttl=600), key=build_ws_cache_key)
+def get_gateways(tenant: Tenant) -> list[VirtualWorkspaceItem]:
+    gateways = []
+    args = type("", (), {})()
+    response = gateway_api.list_gateways(args)
+    if response.status_code in (200, 201):
+        data = json.loads(response.text)
+        gateways = []
+        for cp in data["value"]:
+            try:
+                gateways.append(
+                    VirtualWorkspaceItem(
+                        cp["displayName"],
+                        cp["id"],
+                        tenant,
+                        VirtualWorkspaceItemType.GATEWAY,
+                    )
+                )
+            except CustomError as e:
+                if e.status_code == fab_constant.WARNING_INVALID_ITEM_TYPE:
+                    pass
+                else:
+                    raise e
+
+    return gateways
+
+
+def _get_gateway_id(tenant: Tenant, gateway_name: str) -> str:
+
+    gateways = get_gateways(tenant)
+
+    for c in gateways:
+        if c.get_name() == gateway_name:
+            return c.get_id()
+
+    return None
+
+
+@cached(TTLCache(maxsize=1024, ttl=600), key=build_ws_id_cache_key)
+def get_gateway_id(tenant: Tenant, name) -> str:
+    """
+    Get gateway from name
+
+    Returns:
+        VirtualWorkspaceItem: gateway
+    """
+    gateway_name = name.strip("/")
+    gateway_id = _get_gateway_id(tenant, gateway_name)
+
+    # if not found, invalidate the cache and try again
+    if gateway_id is None:
+        get_gateways.cache.clear()
+        gateway_id = _get_gateway_id(tenant, gateway_name)
+
+    if gateway_id:
+        return gateway_id
+
+    raise CustomError(f"gateway not found '{name}'", fab_constant.ERROR_NOT_FOUND)
+
+
+def upsert_gateway_to_cache(gateway: VirtualWorkspaceItem) -> None:
+    # TODO: Improve logic to invalidate single gateway cache
+    get_gateway_id.cache.clear()
+    tenant = gateway.get_tenant()
+    # Retrieve existing gateways from the cache or API
+    _cache_key = build_ws_cache_key(tenant)
+    gateways = get_gateway_id.cache.get(_cache_key, get_gateways(tenant))
+
+    # If there is a gateway with the same id, update it
+    _update = False
+    for i, cp in enumerate(gateways):
+        if cp.get_id() == gateway.get_id():
+            gateways[i] = gateway
+            _update = True
+            break
+    # If there is no gateway with the same id, add it
+    if not _update:
+        gateways.append(gateway)
+
+    # Update the cache with the new list of gateways
+    cache_key = build_ws_cache_key(tenant)
+    get_gateways.cache.__setitem__(cache_key, gateways)
+
+
+def delete_gateway_from_cache(gateway: VirtualWorkspaceItem) -> None:
+    # TODO: Improve logic to invalidate single gateway cache
+    get_gateway_id.cache.clear()
+    gateways = get_gateways(gateway.get_tenant())
+    # Look for the gateway in the cache and delete it
+    for i, cp in enumerate(gateways):
+        if gateway.get_id() == cp.get_id():
+            gateways.pop(i)
+            break
+    cache_key = build_ws_cache_key(gateway.get_tenant())
+    get_gateways.cache.__setitem__(cache_key, gateways)
 
 
 # Items
@@ -737,6 +838,8 @@ def clear_caches() -> None:
     get_capacity_id.cache.clear()
     get_connections.cache.clear()
     get_connection_id.cache.clear()
+    get_gateways.cache.clear()
+    get_gateway_id.cache.clear()
     get_spark_pools.cache.clear()
     get_spark_pool_id.cache.clear()
     get_managed_identities.cache.clear()

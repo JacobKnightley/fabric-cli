@@ -33,6 +33,7 @@ from fabric_cli.client import (
 )
 from fabric_cli.client import fab_api_capacity as capacity_api
 from fabric_cli.client import fab_api_connection as connection_api
+from fabric_cli.client import fab_api_gateway as gateway_api
 
 from fabric_cli.fs import fab_fs_cd as fs_cd
 
@@ -202,6 +203,13 @@ def _rm_virtual_ws_item(virtual_ws_item: VirtualWorkspaceItem, args, force_delet
         if connection_api.delete_connection(args, force_delete):
             # Remove from mem_store
             utils_mem_store.delete_connection_from_cache(virtual_ws_item)
+    
+    elif virtual_ws_item.get_item_type() == VirtualWorkspaceItemType.GATEWAY:
+        args.id = virtual_ws_item.get_id()
+        args.name = virtual_ws_item.get_name()
+        if gateway_api.delete_gateway(args, force_delete):
+            # Remove from mem_store
+            utils_mem_store.delete_gateway_from_cache(virtual_ws_item)
 
     else:
         fab_logger.log_warning("Deletion is not supported", args.command_path)
