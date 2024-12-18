@@ -99,7 +99,7 @@ def _validate_json(data):
         elif isinstance(data, (dict, list)):
             return data, True
         else:
-            raise ValueError("Data is not JSON-compatible.")
+            return data, False
     except json.JSONDecodeError:
         return data, False
 

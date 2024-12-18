@@ -22,7 +22,7 @@ def search(data, expression, verbose=False):
                 return json.dumps(result, indent=2)
             return str(result)
         except Exception as e:
-            if "." or "*" == expression:
+            if "." == expression:
                 return json.dumps(data, indent=2)
             else:
                 fab_logger.log_error(
@@ -53,6 +53,8 @@ def replace(data, expression, new_value):
     for i, part in enumerate(parts):
         if "[" in part and "]" in part:
             key, index = part.split("[")
+            if "*" in index:
+                raise ValueError("Wildcards are not supported in array indexing.")
             index = int(index.rstrip("]"))
             parts[i] = f"{key}[{index}]"
 
@@ -64,17 +66,29 @@ def replace(data, expression, new_value):
         parent_expr = ".".join(parts[:-1])
         key = parts[-1]
 
+        if "*" in parent_expr:
+            raise ValueError("Wildcards are not supported in parent expressions.")
+
         # Locate parent container
         parent = jmespath.search(parent_expr, data)
         if parent is None:
             raise ValueError(f"Cannot locate parent for expression '{expression}'")
 
+    if "*" in key:
+        raise ValueError("Wildcards are not supported.")
+
     # Update the target key or array index
-    if "[" in key and "]" in key:  # Handle array index
+    if key.startswith("[") and key.endswith("]"):  # Handle array index
         index = int(key.strip("[]"))
         if not isinstance(parent, list) or index >= len(parent):
             raise IndexError(f"Index out of range for '{key}'")
         parent[index] = new_value
+    elif "[" in key and "]" in key:
+        key, index = key.split("[")
+        index = int(index.rstrip("]"))
+        if not isinstance(parent, dict) or key not in parent:
+            raise KeyError(f"Key '{key}' not found in parent.")
+        parent[key][index] = new_value
     else:  # Handle regular keys
         if not isinstance(parent, dict):
             raise ValueError(f"Parent for '{key}' is not a dictionary.")

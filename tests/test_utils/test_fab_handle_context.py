@@ -18,6 +18,13 @@ def mock_get_fabric_ids(
     workspace_id="1111",
     item_id="2222",
     capacity_id="3333",
+    connection_id="4444",
+    gateway_id="5555",
+    domain_id="6666",
+    sparkpool_id="7777",
+    managed_identity_id="8888",
+    managed_private_endpoint_id="9999",
+    # external_data_share_id="1010",
 ):
     ctxt = Context()
 
@@ -43,6 +50,67 @@ def mock_get_fabric_ids(
         return capacity_id
 
     monkeypatch.setattr(mem_store, "get_capacity_id", mock_get_capacity_id)
+
+    def mock_get_connection_id(workspace, connection_name):
+        return connection_id
+
+    monkeypatch.setattr(mem_store, "get_connection_id", mock_get_connection_id)
+
+    def mock_get_gateway_id(workspace, gateway_name):
+        return gateway_id
+
+    monkeypatch.setattr(mem_store, "get_gateway_id", mock_get_gateway_id)
+
+    def mock_get_domain_id(workspace, domain_name):
+        return domain_id
+
+    monkeypatch.setattr(mem_store, "get_domain_id", mock_get_domain_id)
+
+    def mock_get_sparkpool_id(virtual_item_container, sparkpool_name):
+        return sparkpool_id
+
+    monkeypatch.setattr(mem_store, "get_spark_pool_id", mock_get_sparkpool_id)
+
+    def mock_get_managed_identity_id(virtual_item_container, managed_identity_name):
+        return managed_identity_id
+
+    monkeypatch.setattr(
+        mem_store, "get_managed_identity_id", mock_get_managed_identity_id
+    )
+
+    def mock_get_managed_private_endpoint_id(
+        virtual_item_container, managed_private_endpoint_name
+    ):
+        return managed_private_endpoint_id
+
+    monkeypatch.setattr(
+        mem_store,
+        "get_managed_private_endpoint_id",
+        mock_get_managed_private_endpoint_id,
+    )
+
+    # def mock_get_external_data_share_id(virtual_item_container, external_data_share_name):
+    #    return external_data_share_id
+    #
+    # monkeypatch.setattr(mem_store, "get_external_data_share_id", mock_get_external_data_share_id)
+
+
+def test_get_command_tenant(monkeypatch):
+    mock_get_fabric_ids(monkeypatch)
+
+    path = "/"
+    local_context = handle_context.get_command_context(path)
+    expected_context = hierarchy.Tenant("tenant_name", "0000")
+    assert local_context == expected_context
+
+    path = ".."
+    local_context = handle_context.get_command_context(path)
+    assert local_context == expected_context
+
+    Context().set_context(handle_context.get_command_context("/cliws4.Workspace"))
+    path = ".."
+    local_context = handle_context.get_command_context(path)
+    assert local_context == expected_context
 
 
 def test_get_command_context_absolute_workspace(monkeypatch):
@@ -595,6 +663,33 @@ def test_get_command_context_virtual_workspace(monkeypatch):
     )
     assert local_context == expected_context
 
+    path = "/.connections"
+    local_context = handle_context.get_command_context(path)
+    expected_context = hierarchy.VirtualWorkspace(
+        name=".connections",
+        id=None,
+        parent=hierarchy.Tenant("tenant_name", "0000"),
+    )
+    assert local_context == expected_context
+
+    path = "/.gateways"
+    local_context = handle_context.get_command_context(path)
+    expected_context = hierarchy.VirtualWorkspace(
+        name=".gateways",
+        id=None,
+        parent=hierarchy.Tenant("tenant_name", "0000"),
+    )
+    assert local_context == expected_context
+
+    path = "/.domains"
+    local_context = handle_context.get_command_context(path)
+    expected_context = hierarchy.VirtualWorkspace(
+        name=".domains",
+        id=None,
+        parent=hierarchy.Tenant("tenant_name", "0000"),
+    )
+    assert local_context == expected_context
+
 
 def test_get_command_context_invalid_virtual_workspace(monkeypatch):
     mock_get_fabric_ids(monkeypatch)
@@ -621,6 +716,79 @@ def test_get_command_context_virtual_workspace_item(monkeypatch):
         item_type="Capacity",
     )
     assert local_context == expected_context
+
+    path = "/.connections/item1.Connection"
+    local_context = handle_context.get_command_context(path)
+    expected_context = hierarchy.VirtualWorkspaceItem(
+        name="item1",
+        id="4444",
+        parent=hierarchy.VirtualWorkspace(
+            name=".connections",
+            id=None,
+            parent=hierarchy.Tenant("tenant_name", "0000"),
+        ),
+        item_type="Connection",
+    )
+    assert local_context == expected_context
+
+    path = "/.gateways/item1.Gateway"
+    local_context = handle_context.get_command_context(path)
+    expected_context = hierarchy.VirtualWorkspaceItem(
+        name="item1",
+        id="5555",
+        parent=hierarchy.VirtualWorkspace(
+            name=".gateways",
+            id=None,
+            parent=hierarchy.Tenant("tenant_name", "0000"),
+        ),
+        item_type="Gateway",
+    )
+    assert local_context == expected_context
+
+    path = "/.domains/item1.Domain"
+    local_context = handle_context.get_command_context(path)
+    expected_context = hierarchy.VirtualWorkspaceItem(
+        name="item1",
+        id="6666",
+        parent=hierarchy.VirtualWorkspace(
+            name=".domains",
+            id=None,
+            parent=hierarchy.Tenant("tenant_name", "0000"),
+        ),
+        item_type="Domain",
+    )
+    assert local_context == expected_context
+
+
+def test_get_command_context_missing_virtual_workspace_item(monkeypatch):
+    mock_get_fabric_ids(monkeypatch)
+
+    def mock_get_vws_item_id(workspace, item_name):
+        raise CustomError("Item not found", fab_constant.ERROR_NOT_FOUND)
+
+    monkeypatch.setattr(mem_store, "get_capacity_id", mock_get_vws_item_id)
+    path = "/.capacities/item1.Capacity"
+    with pytest.raises(CustomError) as e:
+        handle_context.get_command_context(path)
+    assert str(e.value.status_code) == fab_constant.ERROR_NOT_FOUND
+
+    monkeypatch.setattr(mem_store, "get_connection_id", mock_get_vws_item_id)
+    path = "/.connections/item1.Connection"
+    with pytest.raises(CustomError) as e:
+        handle_context.get_command_context(path)
+    assert str(e.value.status_code) == fab_constant.ERROR_NOT_FOUND
+
+    monkeypatch.setattr(mem_store, "get_gateway_id", mock_get_vws_item_id)
+    path = "/.gateways/item1.Gateway"
+    with pytest.raises(CustomError) as e:
+        handle_context.get_command_context(path)
+    assert str(e.value.status_code) == fab_constant.ERROR_NOT_FOUND
+
+    monkeypatch.setattr(mem_store, "get_domain_id", mock_get_vws_item_id)
+    path = "/.domains/item1.Domain"
+    with pytest.raises(CustomError) as e:
+        handle_context.get_command_context(path)
+    assert str(e.value.status_code) == fab_constant.ERROR_NOT_FOUND
 
 
 def test_get_command_context_non_traversable_item(monkeypatch):
@@ -740,3 +908,125 @@ def test_virtual_item_container(monkeypatch):
     )
     local_context = handle_context.get_command_context(path)
     assert local_context == expected_context
+
+    path = "cliws4.Workspace/.managedidentities"
+    expected_context = hierarchy.VirtualItemContainer(
+        name=".managedidentities",
+        id=None,
+        parent=hierarchy.Workspace(
+            name="cliws4",
+            id="1111",
+            parent=hierarchy.Tenant("tenant_name", "0000"),
+            type="Workspace",
+        ),
+    )
+    local_context = handle_context.get_command_context(path)
+    assert local_context == expected_context
+
+    path = "cliws4.Workspace/.managedprivateendpoints"
+    expected_context = hierarchy.VirtualItemContainer(
+        name=".managedprivateendpoints",
+        id=None,
+        parent=hierarchy.Workspace(
+            name="cliws4",
+            id="1111",
+            parent=hierarchy.Tenant("tenant_name", "0000"),
+            type="Workspace",
+        ),
+    )
+    local_context = handle_context.get_command_context(path)
+    assert local_context == expected_context
+
+
+def test_virtual_items(monkeypatch):
+    mock_get_fabric_ids(monkeypatch)
+
+    Context().set_context(hierarchy.Tenant("tenant_name", "0000"))
+    path = "cliws4.Workspace/.sparkpools/item1.SparkPool"
+    expected_context = hierarchy.VirtualItem(
+        name="item1",
+        id="7777",
+        parent=hierarchy.VirtualItemContainer(
+            name=".sparkpools",
+            id=None,
+            parent=hierarchy.Workspace(
+                name="cliws4",
+                id="1111",
+                parent=hierarchy.Tenant("tenant_name", "0000"),
+                type="Workspace",
+            ),
+        ),
+        item_type="SparkPool",
+    )
+    local_context = handle_context.get_command_context(path)
+    assert local_context == expected_context
+
+    path = "cliws4.Workspace/.managedidentities/item1.ManagedIdentity"
+    expected_context = hierarchy.VirtualItem(
+        name="item1",
+        id="8888",
+        parent=hierarchy.VirtualItemContainer(
+            name=".managedidentities",
+            id=None,
+            parent=hierarchy.Workspace(
+                name="cliws4",
+                id="1111",
+                parent=hierarchy.Tenant("tenant_name", "0000"),
+                type="Workspace",
+            ),
+        ),
+        item_type="ManagedIdentity",
+    )
+    local_context = handle_context.get_command_context(path)
+    assert local_context == expected_context
+
+    path = "cliws4.Workspace/.managedprivateendpoints/item1.ManagedPrivateEndpoint"
+    expected_context = hierarchy.VirtualItem(
+        name="item1",
+        id="9999",
+        parent=hierarchy.VirtualItemContainer(
+            name=".managedprivateendpoints",
+            id=None,
+            parent=hierarchy.Workspace(
+                name="cliws4",
+                id="1111",
+                parent=hierarchy.Tenant("tenant_name", "0000"),
+                type="Workspace",
+            ),
+        ),
+        item_type="ManagedPrivateEndpoint",
+    )
+    local_context = handle_context.get_command_context(path)
+    assert local_context == expected_context
+
+
+def test_virtual_items_missing(monkeypatch):
+    mock_get_fabric_ids(monkeypatch)
+
+    def mock_get_missing_virtual_item_id(virtual_item_container, sparkpool_name):
+        raise CustomError("Sparkpool not found", fab_constant.ERROR_NOT_FOUND)
+
+    monkeypatch.setattr(
+        mem_store, "get_spark_pool_id", mock_get_missing_virtual_item_id
+    )
+    monkeypatch.setattr(
+        mem_store, "get_managed_identity_id", mock_get_missing_virtual_item_id
+    )
+    monkeypatch.setattr(
+        mem_store, "get_managed_private_endpoint_id", mock_get_missing_virtual_item_id
+    )
+
+    path = "cliws4.Workspace/.sparkpools/item1.SparkPool"
+    with pytest.raises(CustomError) as e:
+        handle_context.get_command_context(path)
+    assert str(e.value.status_code) == fab_constant.ERROR_NOT_FOUND
+
+    path = "cliws4.Workspace/.managedidentities/item1.ManagedIdentity"
+    with pytest.raises(CustomError) as e:
+        handle_context.get_command_context(path)
+    assert str(e.value.status_code) == fab_constant.ERROR_NOT_FOUND
+
+    path = "cliws4.Workspace/.managedprivateendpoints/item1.ManagedPrivateEndpoint"
+    with pytest.raises(CustomError) as e:
+        handle_context.get_command_context(path)
+    assert str(e.value.status_code) == fab_constant.ERROR_NOT_FOUND

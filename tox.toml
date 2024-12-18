@@ -9,7 +9,8 @@ deps = [
     "pytest-cov",
     "vcrpy"
 ]
-commands = [["pytest", "--playback", { replace = "posargs", default = ["tests"], extend = true }]]
+commands = [["pytest", { replace = "posargs", default = ["--cov", "--cov-append", "tests/test_core", "tests/test_utils"], extend = true }],
+            ["pytest", { replace = "posargs", default = ["tests/test_commands", "--playback"], extend = true }]]
 
 [env.lint]
 description = "run linters"

@@ -1,0 +1,162 @@
+import pytest
+import json
+
+from fabric_cli.utils import fab_jmespath as jmespath
+
+
+def test_search():
+
+    _data = [{"key": "value"}, {"key": "value2"}]
+    _expression = None
+    _result = jmespath.search(_data, _expression)
+    assert _result == "[0].key\n[1].key"
+
+    _expression = "[*].key"
+    _result = jmespath.search(_data, _expression)
+    assert _result == '[\n  "value",\n  "value2"\n]'
+
+    _data = {"key": "value"}
+    _expression = "key"
+    _result = jmespath.search(_data, _expression)
+    assert _result == "value"
+
+    _data = {"key": "value", "list": [1, 2, 3]}
+    _expression = None
+    _result = jmespath.search(_data, _expression)
+    assert _result == "key\nlist[0]\nlist[1]\nlist[2]"
+
+    _expression = "list[1]"
+    _result = jmespath.search(_data, _expression)
+    assert _result == "2"
+
+    _data = {"key": {"subkey": "value"}}
+    _expression = "key.subkey"
+    _result = jmespath.search(_data, _expression)
+    assert _result == "value"
+
+    _expression = "key"
+    _result = jmespath.search(_data, _expression)
+
+    assert _result == '{\n  "subkey": "value"\n}'
+
+    _data = {"key": {"subkey": "value", "subkey2": "value2"}}
+    _expression = "key.*"
+    _result = jmespath.search(_data, _expression)
+    assert _result == '[\n  "value",\n  "value2"\n]'
+
+    _data = {"key": "value"}
+    _expression = "."
+    _result = jmespath.search(_data, _expression)
+    assert _result == '{\n  "key": "value"\n}'
+
+    _expression = "*"
+    _result = jmespath.search(_data, _expression)
+    assert _result == '[\n  "value"\n]'
+
+    # Wildcard expression in a list
+    _data = {"list": [{"key": 1}, {"key": 2}, {"key": 3}]}
+    _expression = "list[*].key"
+    _result = jmespath.search(_data, _expression)
+    assert _result == "[\n  1,\n  2,\n  3\n]"
+
+    # Invalid expression
+    _expression = ".nonexistent"
+    _result = jmespath.search(_data, _expression)
+    assert _result == None
+
+
+def test_replace():
+
+    _data = [{"key": "value"}, {"key": "value2"}]
+    _expression = "[0].key"
+    _new_value = "new_value"
+    _result = jmespath.replace(_data, _expression, _new_value)
+    assert _result == [{"key": "new_value"}, {"key": "value2"}]
+
+    _expression = "[1]"
+    _new_value = {"key": "new_value"}
+    _result = jmespath.replace(_data, _expression, _new_value)
+    assert _result == [{"key": "new_value"}, {"key": "new_value"}]
+
+    _data = {"key": "value"}
+    _expression = "key"
+    _new_value = "new_value"
+    _result = jmespath.replace(_data, _expression, _new_value)
+    assert _result == {"key": "new_value"}
+
+    _data = {"key": "value", "list": [1, 2, 3]}
+    _expression = "list[1]"
+    _new_value = 99
+    _result = jmespath.replace(_data, _expression, _new_value)
+    assert _result == {"key": "value", "list": [1, 99, 3]}
+
+    _data = {"key": "value", "list": [1, 2, 3]}
+    _expression = "list"
+    _new_value = [99, 100]
+    _result = jmespath.replace(_data, _expression, _new_value)
+    assert _result == {"key": "value", "list": [99, 100]}
+
+    _data = {"key": "value", "list": [1, 2, 3]}
+    _expression = "list[1]"
+    _new_value = [99, 100]
+    _result = jmespath.replace(_data, _expression, _new_value)
+    assert _result == {"key": "value", "list": [1, [99, 100], 3]}
+
+    _data = {"key": "value", "list": [1, 2, 3]}
+    _expression = "key"
+    _new_value = {"subkey": "value"}
+    _result = jmespath.replace(_data, _expression, _new_value)
+    assert _result == {"key": {"subkey": "value"}, "list": [1, 2, 3]}
+
+    # Nested key with array index
+    _data = {"key": {"value": [1, 2, 3]}}
+    _expression = "key.value[1]"
+    _new_value = 99
+    _result = jmespath.replace(_data, _expression, _new_value)
+    assert _result == {"key": {"value": [1, 99, 3]}}
+
+    # Nested array index
+    _data = {"key": {"value": [{"key.value"}, {"list": [1, 2, 3]}, {}]}}
+    _expression = "key.value[1].list[1]"
+    _new_value = 99
+    _result = jmespath.replace(_data, _expression, _new_value)
+    assert _result == {"key": {"value": [{"key.value"}, {"list": [1, 99, 3]}, {}]}}
+
+    # Invalid expression
+    _data = {"key": "value", "list": [1, 2, 3]}
+    _expression = ".nonexistent"
+    _new_value = "new_value"
+    _result = jmespath.replace(_data, _expression, _new_value)
+    assert _result == {"key": "value", "list": [1, 2, 3], "nonexistent": "new_value"}
+
+    # Modify all second elements in a list of dictionaries => Unsupported
+    _data = {"list": [{"key": 1}, {"key": 2}, {"key": 3}]}
+    _expression = "list[*].key"
+    _new_value = 99
+    with pytest.raises(ValueError) as e:
+        jmespath.replace(_data, _expression, _new_value)
+    assert str(e.value) == "Wildcards are not supported in array indexing."
+
+    # Wildcard expression in a parent
+    _data = {
+        "key": {"subkey": "value", "subkey2": "value2"},
+        "key2": {"subkey": "value", "subkey2": "value2"},
+    }
+    _expression = "key.*"
+    _new_value = "new_value"
+    with pytest.raises(ValueError) as e:
+        jmespath.replace(_data, _expression, _new_value)
+    assert str(e.value) == "Wildcards are not supported."
+
+    _expression = "*.key"
+    _new_value = "new_value"
+    with pytest.raises(ValueError) as e:
+        jmespath.replace(_data, _expression, _new_value)
+    assert str(e.value) == "Wildcards are not supported in parent expressions."
+
+    # Empty expression
+    _expression = ""
+    _new_value = "new_value"
+    with pytest.raises(ValueError) as e:
+        jmespath.replace(_data, _expression, _new_value)
+    assert str(e.value) == "The JMESPath expression cannot be empty."

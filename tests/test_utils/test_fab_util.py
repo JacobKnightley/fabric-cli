@@ -1,0 +1,286 @@
+import pytest
+import json
+
+import fabric_cli.utils.fab_util as utils
+from fabric_cli.core.fab_hiearchy import Tenant, Workspace, OneLakeItem, Item
+from fabric_cli.core.fab_types import OneLakeItemType
+from fabric_cli.fs import fab_fs_export as fs_export
+from fabric_cli.client import fab_api_item as item_api
+from fabric_cli.core import fab_constant
+from fabric_cli.core import fab_state_config
+
+
+def test_process_nargs():
+    arg = "arg"
+    result = utils.process_nargs(arg)
+    assert result == arg
+
+    arg = ["arg1", "arg2"]
+    result = utils.process_nargs(arg)
+    assert result == "arg1 arg2"
+
+    arg = ["arg1", "arg2", "arg3"]
+    result = utils.process_nargs(arg)
+    assert result == "arg1 arg2 arg3"
+
+    arg = []
+    result = utils.process_nargs(arg)
+    assert result == ""
+
+
+def test_remove_dotshortcut_from_path_for_onelake():
+    path = "path.Shortcut"
+    result = utils.remove_dotshortcut_from_path_for_onelake(path)
+    assert result == "path"
+
+    path = "path.Shortcut.Shortcut"
+    result = utils.remove_dotshortcut_from_path_for_onelake(path)
+    assert result == "path"
+
+    path = "path"
+    result = utils.remove_dotshortcut_from_path_for_onelake(path)
+    assert result == "path"
+
+
+def test_extract_paths():
+    tenant = Tenant(name="tenant_name", id="0000")
+    workspace = Workspace(
+        name="workspace_name", id="workspace_id", parent=tenant, type="Workspace"
+    )
+    item = Item(
+        name="item_name",
+        id="item_id",
+        parent=workspace,
+        item_type="Lakehouse",
+    )
+    context = OneLakeItem(item, OneLakeItemType.FILE, "Files/path/to/item/")
+    path_id, path_name = utils.extract_paths(context)
+    assert path_id == "workspace_id/item_id/Files/path/to/item/"
+    assert (
+        path_name == "workspace_name.Workspace/item_name.Lakehouse/Files/path/to/item/"
+    )
+
+
+def test_obtain_id_names_for_onelake():
+    tenant = Tenant(name="tenant_name", id="0000")
+    workspace = Workspace(
+        name="workspace_name", id="workspace_id", parent=tenant, type="Workspace"
+    )
+    item = Item(
+        name="item_name",
+        id="item_id",
+        parent=workspace,
+        item_type="Lakehouse",
+    )
+    from_context = OneLakeItem(item, OneLakeItemType.FILE, "Files/path/to/item_from/")
+    to_context = OneLakeItem(item, OneLakeItemType.FILE, "Files/path/to/item_to/")
+    from_path_id, from_path_name, to_path_id, to_path_name = (
+        utils.obtain_id_names_for_onelake(from_context, to_context)
+    )
+    assert from_path_id == "workspace_id/item_id/Files/path/to/item_from/"
+    assert (
+        from_path_name
+        == "workspace_name.Workspace/item_name.Lakehouse/Files/path/to/item_from/"
+    )
+    assert to_path_id == "workspace_id/item_id/Files/path/to/item_to/"
+    assert (
+        to_path_name
+        == "workspace_name.Workspace/item_name.Lakehouse/Files/path/to/item_to/"
+    )
+
+
+def test_get_dict_from_params():
+    params = "key1.key2=value2,key1.key3=value3,key4=value4"
+    result = utils.get_dict_from_params(params)
+    assert result == {"key1": {"key2": "value2", "key3": "value3"}, "key4": "value4"}
+
+    params = "key1.key2=value2,key1.key3=value3,key4=value4,key5.key6.key7=value7"
+    result = utils.get_dict_from_params(params, max_depth=3)
+    assert result == {
+        "key1": {"key2": "value2", "key3": "value3"},
+        "key4": "value4",
+        "key5": {"key6": {"key7": "value7"}},
+    }
+
+    result = utils.get_dict_from_params(params, max_depth=2)
+    assert result == {
+        "key1": {"key2": "value2", "key3": "value3"},
+        "key4": "value4",
+        "key5": {"key6.key7": "value7"},
+    }
+
+    result = utils.get_dict_from_params(params, max_depth=1)
+    assert result == {
+        "key1.key2": "value2",
+        "key1.key3": "value3",
+        "key4": "value4",
+        "key5.key6.key7": "value7",
+    }
+
+    params = ["key1.key2=value2,key1.key3=value" "with" "spaces,key4=value4"]
+    result = utils.get_dict_from_params(params)
+    assert result == {
+        "key1": {"key2": "value2", "key3": "valuewithspaces"},
+        "key4": "value4",
+    }
+
+
+def test_merge_dicts():
+    dict1 = {"key1": "value1", "key2": {"key1": "value2"}}
+    dict2 = {"key2": {"key2": "value2"}, "key3": "value4"}
+    result = utils.merge_dicts(dict1, dict2)
+    assert result == {
+        "key1": "value1",
+        "key2": {"key1": "value2", "key2": "value2"},
+        "key3": "value4",
+    }
+
+    dict1 = {"key1": "value1", "key2": {"key1": "value2"}}
+    dict2 = {"key3": {"key2": "value2"}, "key4": "value4"}
+    result = utils.merge_dicts(dict1, dict2)
+    assert result == {
+        "key1": "value1",
+        "key2": {"key1": "value2"},
+        "key3": {"key2": "value2"},
+        "key4": "value4",
+    }
+
+    dict1 = {"key1": "value1", "key2": {"key1": "value2"}}
+    dict2 = None
+    result = utils.merge_dicts(dict1, dict2)
+    assert result == {"key1": "value1", "key2": {"key1": "value2"}}
+
+    dict1 = None
+    dict2 = {"key2": {"key2": "value2"}, "key3": "value4"}
+    result = utils.merge_dicts(dict1, dict2)
+    assert result == {"key2": {"key2": "value2"}, "key3": "value4"}
+
+    dict1 = None
+    dict2 = None
+    result = utils.merge_dicts(dict1, dict2)
+    assert result == None
+
+    dict1 = {"key1": "value1", "key2": {"key1": "value2"}}
+    dict2 = {}
+    result = utils.merge_dicts(dict1, dict2)
+    assert result == {"key1": "value1", "key2": {"key1": "value2"}}
+
+    dict1 = {}
+    dict2 = {"key2": {"key2": "value2"}, "key3": "value4"}
+    result = utils.merge_dicts(dict1, dict2)
+    assert result == {"key2": {"key2": "value2"}, "key3": "value4"}
+
+
+def test_remove_keys_from_dict():
+    _dict = {"key1": "value1", "key2": {"key1": "value2"}, "key3": "value3"}
+    keys = ["key1"]
+    result = utils.remove_keys_from_dict(_dict, keys)
+    assert result == {"key2": {"key1": "value2"}, "key3": "value3"}
+
+    _dict = {
+        "key1": "value1",
+        "key2": {"key1": "value2"},
+        "key3": "value3",
+        "key4": {"key1": "value4"},
+    }
+    keys = ["key1"]
+    result = utils.remove_keys_from_dict(_dict, keys)
+    assert result == {
+        "key2": {"key1": "value2"},
+        "key3": "value3",
+        "key4": {"key1": "value4"},
+    }
+
+    _dict = {"key1": "value1", "key2": {"key1": "value2"}}
+    keys = ["key3"]
+    result = utils.remove_keys_from_dict(_dict, keys)
+    assert result == _dict
+
+
+def test_get_item_with_definition(monkeypatch):
+    tenant = Tenant(name="tenant_name", id="0000")
+    workspace = Workspace(
+        name="workspace_name", id="workspace_id", parent=tenant, type="Workspace"
+    )
+    non_export_item = Item(
+        name="lh_name",
+        id="lh_id",
+        parent=workspace,
+        item_type="Lakehouse",
+    )
+
+    export_item = Item(
+        name="nt_name",
+        id="ntid",
+        parent=workspace,
+        item_type="Notebook",
+    )
+
+    def mock_export_item(*args, **kwargs):
+        return {"item_exported": "item"}
+
+    monkeypatch.setattr(fs_export, "_export_item", mock_export_item)
+
+    def mock_get_item(*args, **kwargs):
+        args = type("", (), {})()
+        args.text = json.dumps({"item_non_exported": "item"})
+        return args
+
+    monkeypatch.setattr(item_api, "get_item", mock_get_item)
+
+    _args = type("", (), {})()
+    item = utils.get_item_with_definition(non_export_item, _args)
+    assert item == {"item_non_exported": "item"}
+
+    item = utils.get_item_with_definition(export_item, _args)
+    assert item == {"item_exported": "item"}
+
+
+def test_get_capacity_settings(monkeypatch):
+
+    _config = {
+        fab_constant.FAB_AZ_SUBSCRIPTION_ID: None,
+        fab_constant.FAB_AZ_RESOURCE_GROUP: None,
+        fab_constant.FAB_AZ_DEFAULT_LOCATION: None,
+        fab_constant.FAB_AZ_DEFAULT_ADMIN: None,
+    }
+
+    def mock_get_config(key):
+        return _config[key]
+
+    monkeypatch.setattr(fab_state_config, "get_config", mock_get_config)
+
+    with pytest.raises(utils.CustomError) as e:
+        utils.get_capacity_settings()
+
+    assert e.value.status_code == fab_constant.ERROR_INVALID_INPUT
+    assert e.value.message.startswith("Azure subscription ID is not set")
+
+    _config[fab_constant.FAB_AZ_SUBSCRIPTION_ID] = "sub_id"
+
+    with pytest.raises(utils.CustomError) as e:
+        utils.get_capacity_settings()
+
+    assert e.value.status_code == fab_constant.ERROR_INVALID_INPUT
+    assert e.value.message.startswith("Azure resource group is not set")
+
+    _config[fab_constant.FAB_AZ_RESOURCE_GROUP] = "rg"
+
+    with pytest.raises(utils.CustomError) as e:
+        utils.get_capacity_settings()
+
+    assert e.value.status_code == fab_constant.ERROR_INVALID_INPUT
+    assert e.value.message.startswith("Azure default location is not set")
+
+    _config[fab_constant.FAB_AZ_DEFAULT_LOCATION] = "loc"
+
+    with pytest.raises(utils.CustomError) as e:
+        utils.get_capacity_settings()
+
+    assert e.value.status_code == fab_constant.ERROR_INVALID_INPUT
+    assert e.value.message.startswith("Azure default admin is not set")
+
+    _config[fab_constant.FAB_AZ_DEFAULT_ADMIN] = "admin"
+
+    result = utils.get_capacity_settings()
+    assert result == ("admin", "loc", "sub_id", "rg")

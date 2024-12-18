@@ -56,13 +56,12 @@ def get_command_context(local_path, raise_error=True):
         path = f"{Context().get_context().get_path()}/{local_path}".replace("//", "/")
 
     # Strip the / at the end of the path
-    path = path.rstrip("/")
+    if len(path) > 1:
+        path = path.rstrip("/")
 
     # Special cases for root and parent are handled here to avoid unnecessary API calls
-    if path == "/":
+    if path == "/" or path == "/..":
         local_context = Context().get_tenant()
-    elif path == "..":
-        local_context = Context().get_context().get_parent()
     else:
         local_context = process_absolute_path(path, raise_error)
 

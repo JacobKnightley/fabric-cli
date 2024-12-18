@@ -535,16 +535,16 @@ def _mkdir_domain(domain: VirtualWorkspaceItem, args):
     fab_logger.log_warning("Requires Fabric admin role to create")
     utils_ui.print_grey(f"Creating a new Domain...")
 
-    payload = {
-        "displayName": f"{domain.get_short_name()}"
-    }
+    payload = {"displayName": f"{domain.get_short_name()}"}
 
     optional_payload = {}
     for key in optional_params:
         if args.params.get(key):
-            # Convert name to id 
+            # Convert name to id
             if key == "parentDomainId":
-                value = utils_mem_store.get_domain_id(domain.get_tenant(), args.params[key])
+                value = utils_mem_store.get_domain_id(
+                    domain.get_tenant(), args.params[key]
+                )
             else:
                 value = args.params[key]
             optional_payload[key] = value
@@ -670,7 +670,7 @@ def _mkdir_gateway(gateway: VirtualWorkspaceItem, args):
     }
 
     payload = {
-        #"description": "Created by fab",
+        # "description": "Created by fab",
         "displayName": gateway.get_short_name(),
         "capacityId": args.params.get("capacityId"),
         "inactivityMinutesBeforeSleep": args.params.get(
@@ -689,7 +689,6 @@ def _mkdir_gateway(gateway: VirtualWorkspaceItem, args):
 
         # Add to mem_store
         utils_mem_store.upsert_gateway_to_cache(gateway)
-
 
 
 # Items
@@ -900,7 +899,9 @@ def _mkdir_managed_private_endpoint(managed_private_endpoint: VirtualItem, args)
         managed_private_endpoint._id = data["id"]
 
         # Add to mem_store
-        utils_mem_store.upsert_managed_private_endpoint_to_cache(managed_private_endpoint)
+        utils_mem_store.upsert_managed_private_endpoint_to_cache(
+            managed_private_endpoint
+        )
 
 
 # OneLake - Folder

@@ -34,7 +34,9 @@ def _assign_virtual_ws_item(
 # Virtual Workspace Items - Capacity
 
 
-def _assign_capacity(virtual_ws_item: VirtualWorkspaceItem, ws: FabricElement, args, force_assign):
+def _assign_capacity(
+    virtual_ws_item: VirtualWorkspaceItem, ws: FabricElement, args, force_assign
+):
     if isinstance(ws, Workspace):
         payload = json.dumps(
             {
@@ -51,12 +53,14 @@ def _assign_capacity(virtual_ws_item: VirtualWorkspaceItem, ws: FabricElement, a
             "Cannot assign capacity in an element different than a workspace",
             fab_constant.ERROR_NOT_SUPPORTED,
         )
-    
+
 
 # Virtual Workspace Items - Domain
 
 
-def _assign_domain(virtual_ws_item: VirtualWorkspaceItem, ws: FabricElement, args, force_assign):
+def _assign_domain(
+    virtual_ws_item: VirtualWorkspaceItem, ws: FabricElement, args, force_assign
+):
     fab_logger.log_warning("Requires Fabric admin role to assign")
     if isinstance(ws, Workspace):
         payload = json.dumps(

@@ -122,6 +122,9 @@ def print_progress(text, progress=None):
 
 def display_help(commands, custom_header=None):
     """Display all available commands organized by category with descriptions."""
+    if not commands or len(commands) == 0:
+        print("No commands available.")
+        return
     if custom_header:
         print(f"{custom_header} \n")
     else:
@@ -179,16 +182,26 @@ def format_unix_style_entry(entry, fields, widths):
 def print_entries_unix_style(entries, fields, header=False):
     """Prints a list of entries in Unix-like format based on specified fields."""
     if isinstance(entries, dict):
-        entries = [entries]
+        _entries = [entries]
+    elif isinstance(entries, list):
+        if len(entries) == 0:
+            # Putting an empty dictionary to avoid errors and print a blank line instead
+            # This way in case of headers, the header will be printed
+            _entries = [{}]
+        else:
+            _entries = entries
+    else:
+        raise CustomError("Invalid entries format provided.")
 
     if header:
         widths = [
-            max(len(field), max(len(str(entry.get(field, ""))) for entry in entries))
+            max(len(field), max(len(str(entry.get(field, ""))) for entry in _entries))
             for field in fields
         ]
     else:
         widths = [
-            max(len(str(entry.get(field, ""))) for entry in entries) for field in fields
+            max(len(str(entry.get(field, ""))) for entry in _entries)
+            for field in fields
         ]
     # Add extra space for better alignment
     # Adjust this value for more space if needed
@@ -198,7 +211,7 @@ def print_entries_unix_style(entries, fields, header=False):
         # Print a separator line, offset of 1 for each field
         print_grey("-" * (sum(widths) + len(widths)))
 
-    for entry in entries:
+    for entry in _entries:
         print_grey(format_unix_style_entry(entry, fields, widths))
 
 

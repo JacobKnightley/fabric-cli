@@ -204,7 +204,7 @@ def _rm_virtual_ws_item(virtual_ws_item: VirtualWorkspaceItem, args, force_delet
         if connection_api.delete_connection(args, force_delete):
             # Remove from mem_store
             utils_mem_store.delete_connection_from_cache(virtual_ws_item)
-    
+
     elif virtual_ws_item.get_item_type() == VirtualWorkspaceItemType.GATEWAY:
         args.id = virtual_ws_item.get_id()
         args.name = virtual_ws_item.get_name()

@@ -12,6 +12,7 @@ class User:
     def upn(self):
         return self._upn
 
+
 class ServicePrincipal:
     def __init__(self, sp_data: dict):
         # Expecting key: "id"
@@ -20,7 +21,8 @@ class ServicePrincipal:
     @property
     def id(self):
         return self._id
-    
+
+
 class Capacity:
     def __init__(self, capacity_data: dict):
         # Expecting key: "name"
@@ -29,7 +31,7 @@ class Capacity:
     @property
     def name(self):
         return self._name
-    
+
 
 class Label:
     def __init__(self, user_data: dict):

@@ -27,6 +27,7 @@ FAB_SPN_CLIENT_SECRET = "fab_spn_client_secret"
 FAB_TENANT_ID = "fab_tenant_id"
 FAB_AUTHORITY = "fab_authority"
 FAB_AUTH_MODE = "fab_auth_mode"
+FAB_CACHE_ENABLED = "fab_cache_enabled"
 
 AUTH_KEYS = {
     FAB_TOKEN: [],
@@ -79,6 +80,7 @@ CONFIG_KEYS = {
     FAB_AZ_RESOURCE_GROUP: [],
     FAB_AZ_DEFAULT_LOCATION: [],
     FAB_AZ_DEFAULT_ADMIN: [],
+    FAB_CACHE_ENABLED: ["0", "1"],
     # Add more keys and their respective allowed values as needed
 }
 

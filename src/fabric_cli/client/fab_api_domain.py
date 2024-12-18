@@ -62,12 +62,14 @@ def unassign_from_workspaces(args, payload, bypass_confirmation=False, debug=Tru
     args.uri = f"admin/domains/{args.id}/unassignWorkspaces"
     args.method = "post"
 
-    return api_utils.unassign_resource(args, bypass_confirmation, payload=payload, debug=debug)
+    return api_utils.unassign_resource(
+        args, bypass_confirmation, payload=payload, debug=debug
+    )
 
 
 def list_domain_workspaces(args):
     """https://learn.microsoft.com/en-us/rest/api/fabric/admin/domains/list-domain-workspaces?tabs=HTTP"""
-    
+
     args.uri = f"admin/domains/{args.id}/workspaces"
     args.method = "get"
 

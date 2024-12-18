@@ -8,6 +8,7 @@ from tests.test_commands.data.models import ServicePrincipal, User, Capacity, La
 DATA_FILE_PATH = Path(__file__).parent / "static_test_data.json"
 _static_data = None
 
+
 class StaticTestData:
     def __init__(self):
         with DATA_FILE_PATH.open("r", encoding="utf-8") as f:
@@ -25,14 +26,15 @@ class StaticTestData:
     @property
     def service_principal(self):
         return self._service_principal
-    
+
     @property
     def capacity(self):
         return self._capacity
-    
+
     @property
     def labels(self):
         return self._labels
+
 
 def get_static_data() -> StaticTestData:
     global _static_data

@@ -3,7 +3,6 @@ import platform
 from os.path import expanduser, exists, dirname
 
 from cryptography.fernet import Fernet
-from fabric_cli.utils.fab_files import load_json_from_path
 
 
 def config_location():

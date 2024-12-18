@@ -1,0 +1,207 @@
+import pytest
+import logging
+import platform
+import os
+import json
+
+from fabric_cli.core import fab_logger as logger
+from fabric_cli.utils.fab_custom_exception import CustomError
+from fabric_cli.core import fab_state_config
+from requests import RequestException
+
+
+def test_log_error():
+    logger.log_error("This is an error message")
+
+    logger.log_error("This is an error message with a command", "command")
+
+    logger.log_error(CustomError("This is a custom error message", 500))
+
+    logger.log_error(
+        CustomError("This is a custom error message with a command", 500), "command"
+    )
+
+
+def test_log_warning():
+    logger.log_warning("This is a warning message")
+
+    logger.log_warning("This is a warning message with a command", "command")
+
+
+def test_log_debug():
+    logger.log_debug("This is a debug message")
+
+
+def test_log_info():
+    logger.log_info("This is an info message")
+
+
+def test_log_progress(monkeypatch):
+    monkeypatch.setattr(fab_state_config, "get_config", lambda x: "1")
+    logger.log_progress("This is a progress message")
+
+    monkeypatch.setattr(fab_state_config, "get_config", lambda x: "0")
+    logger.log_progress("This is a progress message")
+
+
+def test_log_debug_http_request(monkeypatch):
+    monkeypatch.setattr(fab_state_config, "get_config", lambda x: "1")
+    logger.log_debug_http_request("GET", "http://example.com", {}, 10)
+
+    monkeypatch.setattr(fab_state_config, "get_config", lambda x: "0")
+    logger.log_debug_http_request("GET", "http://example.com", {}, 10)
+
+
+def test_log_debug_http_request_json(monkeypatch):
+    monkeypatch.setattr(fab_state_config, "get_config", lambda x: "1")
+    logger.log_debug_http_request(
+        "GET", "http://example.com", {}, 10, json={"key": "value"}
+    )
+
+    monkeypatch.setattr(fab_state_config, "get_config", lambda x: "0")
+    logger.log_debug_http_request(
+        "GET", "http://example.com", {}, 10, json={"key": "value"}
+    )
+
+
+def test_log_debug_http_request_data(monkeypatch):
+    monkeypatch.setattr(fab_state_config, "get_config", lambda x: "1")
+    logger.log_debug_http_request(
+        "GET", "http://example.com", {}, 10, data={"key": "value"}
+    )
+
+    monkeypatch.setattr(fab_state_config, "get_config", lambda x: "0")
+    logger.log_debug_http_request(
+        "GET", "http://example.com", {}, 10, data={"key": "value"}
+    )
+
+
+def test_log_debug_http_request_files(monkeypatch):
+    monkeypatch.setattr(fab_state_config, "get_config", lambda x: "1")
+    logger.log_debug_http_request(
+        "GET", "http://example.com", {}, 10, files={"key": "value"}
+    )
+
+    monkeypatch.setattr(fab_state_config, "get_config", lambda x: "0")
+    logger.log_debug_http_request(
+        "GET", "http://example.com", {}, 10, files={"key": "value"}
+    )
+
+
+def test_log_debug_http_request_attempt(monkeypatch):
+    monkeypatch.setattr(fab_state_config, "get_config", lambda x: "1")
+    logger.log_debug_http_request("GET", "http://example.com", {}, 10, attempt=2)
+
+    monkeypatch.setattr(fab_state_config, "get_config", lambda x: "0")
+    logger.log_debug_http_request("GET", "http://example.com", {}, 10, attempt=2)
+
+
+def test_log_debug_http_request_user_agent(monkeypatch):
+    monkeypatch.setattr(fab_state_config, "get_config", lambda x: "1")
+    logger.log_debug_http_request(
+        "GET", "http://example.com", {"User-Agent": "value"}, 10
+    )
+
+    monkeypatch.setattr(fab_state_config, "get_config", lambda x: "0")
+    logger.log_debug_http_request(
+        "GET", "http://example.com", {"User-Agent": "value"}, 10
+    )
+
+
+def test_log_debug_http_request_authorization(monkeypatch):
+    monkeypatch.setattr(fab_state_config, "get_config", lambda x: "1")
+    logger.log_debug_http_request(
+        "GET", "http://example.com", {"Authorization": "value"}, 10
+    )
+
+    monkeypatch.setattr(fab_state_config, "get_config", lambda x: "0")
+    logger.log_debug_http_request(
+        "GET", "http://example.com", {"Authorization": "value"}, 10
+    )
+
+
+def test_log_debug_http_request_sample_header(monkeypatch):
+    monkeypatch.setattr(fab_state_config, "get_config", lambda x: "1")
+    logger.log_debug_http_request(
+        "GET", "http://example.com", {"Some-Header": "value"}, 10
+    )
+
+    monkeypatch.setattr(fab_state_config, "get_config", lambda x: "0")
+    logger.log_debug_http_request(
+        "GET", "http://example.com", {"Some-Header": "value"}, 10
+    )
+
+
+def test_log_debug_http_response(monkeypatch):
+    monkeypatch.setattr(fab_state_config, "get_config", lambda x: "1")
+    logger.log_debug_http_response(200, {}, "Response text")
+
+    monkeypatch.setattr(fab_state_config, "get_config", lambda x: "0")
+    logger.log_debug_http_response(200, {}, "Response text")
+
+
+def test_log_debug_http_response_sample_header(monkeypatch):
+    monkeypatch.setattr(fab_state_config, "get_config", lambda x: "1")
+    logger.log_debug_http_response(200, {"Some-Header": "value"}, "Response text")
+
+    monkeypatch.setattr(fab_state_config, "get_config", lambda x: "0")
+    logger.log_debug_http_response(200, {"Some-Header": "value"}, "Response text")
+
+
+def test_log_debug_http_response_json(monkeypatch):
+    monkeypatch.setattr(fab_state_config, "get_config", lambda x: "1")
+    logger.log_debug_http_response(
+        200, {"Content-Type": "application/json"}, json.dumps({"key": "value"})
+    )
+
+    monkeypatch.setattr(fab_state_config, "get_config", lambda x: "0")
+    logger.log_debug_http_response(
+        200, {"Content-Type": "application/json"}, json.dumps({"key": "value"})
+    )
+
+
+def test_log_debug_http_response_bad_json(monkeypatch):
+    monkeypatch.setattr(fab_state_config, "get_config", lambda x: "1")
+    logger.log_debug_http_response(
+        200, {"Content-Type": "application/json"}, "{ bad json"
+    )
+
+
+def test_log_debug_http_request_exception(monkeypatch):
+    monkeypatch.setattr(fab_state_config, "get_config", lambda x: "1")
+    logger.log_debug_http_request_exception(RequestException("This is an exception"))
+
+    monkeypatch.setattr(fab_state_config, "get_config", lambda x: "0")
+    logger.log_debug_http_request_exception(RequestException("This is an exception"))
+
+
+def test_get_logger():
+    assert logger.get_logger() is not None
+    assert logger.get_logger().name == "FabricCLI"
+    assert logger.get_logger().level == logging.DEBUG
+    assert (
+        logger.get_logger().handlers[0].formatter._fmt
+        == "%(asctime)s - %(levelname)s - %(message)s"
+    )
+    assert logger.log_file_path is not None
+
+
+def test_get_log_file_path(monkeypatch):
+    monkeypatch.setattr(platform, "system", lambda: "Windows")
+    assert logger._get_log_file_path() is not None
+    assert "\\AppData\\Local" in logger._get_log_file_path()
+    assert logger._get_log_file_path().endswith(".log")
+
+    monkeypatch.setattr(platform, "system", lambda: "Darwin")
+    assert logger._get_log_file_path() is not None
+    assert "/Library/Logs" in logger._get_log_file_path()
+    assert logger._get_log_file_path().endswith(".log")
+
+    monkeypatch.setattr(platform, "system", lambda: "Linux")
+    monkeypatch.setattr(os, "environ", {})
+    assert logger._get_log_file_path() is not None
+    assert "/.local/state" in logger._get_log_file_path()
+
+    monkeypatch.setattr(os, "environ", {"XDG_STATE_HOME": "/tmp"})
+    assert logger._get_log_file_path() is not None
+    assert "/tmp" in logger._get_log_file_path()

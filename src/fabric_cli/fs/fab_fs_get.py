@@ -157,7 +157,7 @@ def _get_connection(virtual_ws_item: VirtualWorkspaceItem, args, debug=True):
         _query_and_export(virtual_ws_item_def, args, virtual_ws_item.get_name(), debug)
 
         return virtual_ws_item_def
-    
+
 
 # Virtual Workspace Items - Domain
 

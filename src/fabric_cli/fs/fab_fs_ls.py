@@ -196,10 +196,7 @@ def _ls_domains(vws: VirtualWorkspace, args, show_details):
     fab_logger.log_warning("Requires Fabric admin role to list")
     domains = utils_mem_store.get_domains(vws.get_tenant())
     sorted_domains = sorted(
-        [
-            {"name": d.get_name(), "id": d.get_id()}
-            for d in domains
-        ],
+        [{"name": d.get_name(), "id": d.get_id()} for d in domains],
         key=lambda item: item["name"],
     )
 
@@ -207,11 +204,11 @@ def _ls_domains(vws: VirtualWorkspace, args, show_details):
 
     if show_details:
         domains_detail_cols = [
-                "id",
-                "contributorsScope",
-                "description",
-                "parentDomainId",
-            ]
+            "id",
+            "contributorsScope",
+            "description",
+            "parentDomainId",
+        ]
         fab_response = domain_api.list_domains(args)
         if fab_response.status_code in {200, 201}:
             _domains: list = json.loads(fab_response.text)["domains"]
@@ -220,12 +217,13 @@ def _ls_domains(vws: VirtualWorkspace, args, show_details):
                     (d for d in _domains if d["id"] == domain["id"]), {}
                 )
                 for col in domains_detail_cols:
-                        domain[col] = domain_details.get(col, "Unknown")
+                    domain[col] = domain_details.get(col, "Unknown")
 
                 # enrich with parentDomainName
-                domain["parentDomainName"] = _get_domain_name_by_id(domains, domain.get("parentDomainId"))
+                domain["parentDomainName"] = _get_domain_name_by_id(
+                    domains, domain.get("parentDomainId")
+                )
         domains_detail_cols.insert(3, "parentDomainName")
-
 
     columns = base_cols + domains_detail_cols if show_details else base_cols
     utils_ui.print_entries_unix_style(sorted_domains, columns, header=show_details)
@@ -241,7 +239,6 @@ def _get_domain_name_by_id(domains: list[VirtualWorkspaceItem], domain_id):
 
 
 # Virtual Workspace Items - Connections
-
 
 
 def _ls_connections(vws: VirtualWorkspace, args, show_details):
@@ -321,7 +318,7 @@ def _ls_virtual_item_container(virtual_item_container: VirtualItemContainer, arg
 
 
 def _ls_spark_pools(vic: VirtualItemContainer, args, show_details):
-    spark_pools = utils_mem_store.get_spark_pools(vic.get_parent())
+    spark_pools = utils_mem_store.get_spark_pools(vic)
 
     if spark_pools:
         sorted_spark_pools = sorted(
@@ -361,7 +358,7 @@ def _ls_spark_pools(vic: VirtualItemContainer, args, show_details):
 
 
 def _ls_managed_identities(vic: VirtualItemContainer, args, show_details):
-    managed_identities = utils_mem_store.get_managed_identities(vic.get_parent())
+    managed_identities = utils_mem_store.get_managed_identities(vic)
 
     if managed_identities:
         sorted_managed_identities = sorted(
@@ -400,15 +397,13 @@ def _ls_managed_identities(vic: VirtualItemContainer, args, show_details):
 
 
 def _ls_managed_private_endpoints(vic: VirtualItemContainer, args, show_details):
-    managed_private_endpoints = utils_mem_store.get_managed_private_endpoints(
-        vic.get_parent()
-    )
+    mngd_pvt_endpoints = utils_mem_store.get_managed_private_endpoints(vic)
 
-    if managed_private_endpoints:
+    if mngd_pvt_endpoints:
         sorted_managed_private_endpoints = sorted(
             [
                 {"name": mpe.get_name(), "id": mpe.get_id()}
-                for mpe in managed_private_endpoints
+                for mpe in mngd_pvt_endpoints
             ],
             key=lambda item: item["name"],
         )

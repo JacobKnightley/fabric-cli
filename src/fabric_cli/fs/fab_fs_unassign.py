@@ -22,7 +22,9 @@ def exec_command(args, from_context: FabricElement, to_context: FabricElement):
 # Virtual Workspace Items
 
 
-def _unassign_virtual_ws_item(virtual_ws_item: VirtualWorkspaceItem, ws: FabricElement, args, force_unassign):
+def _unassign_virtual_ws_item(
+    virtual_ws_item: VirtualWorkspaceItem, ws: FabricElement, args, force_unassign
+):
     if virtual_ws_item.get_item_type() == VirtualWorkspaceItemType.CAPACITY:
         _unassign_capacity(virtual_ws_item, ws, args, force_unassign)
     if virtual_ws_item.get_item_type() == VirtualWorkspaceItemType.DOMAIN:
@@ -32,15 +34,17 @@ def _unassign_virtual_ws_item(virtual_ws_item: VirtualWorkspaceItem, ws: FabricE
 # Virtual Workspace Items - Capacity
 
 
-def _unassign_capacity(virtual_ws_item: VirtualWorkspaceItem, ws: FabricElement, args, force_unassign):
+def _unassign_capacity(
+    virtual_ws_item: VirtualWorkspaceItem, ws: FabricElement, args, force_unassign
+):
     if isinstance(ws, Workspace):
-                # TODO: Validate if the capacity is assigned to the workspace
-                args.ws_id = ws.get_id()
-                args.name = virtual_ws_item.get_name()
-                if workspace_api.unassign_from_capacity(args, force_unassign):
-                    utils_ui.print_done(
-                        f"Capacity {virtual_ws_item.get_name()} is unassigned from {ws.get_name()}"
-                    )
+        # TODO: Validate if the capacity is assigned to the workspace
+        args.ws_id = ws.get_id()
+        args.name = virtual_ws_item.get_name()
+        if workspace_api.unassign_from_capacity(args, force_unassign):
+            utils_ui.print_done(
+                f"Capacity {virtual_ws_item.get_name()} is unassigned from {ws.get_name()}"
+            )
     else:
         raise CustomError(
             "Cannot unassign capacity in an element different than a workspace",
@@ -51,7 +55,9 @@ def _unassign_capacity(virtual_ws_item: VirtualWorkspaceItem, ws: FabricElement,
 # Virtual Workspace Items - Domain
 
 
-def _unassign_domain(virtual_ws_item: VirtualWorkspaceItem, ws: FabricElement, args, force_unassign):
+def _unassign_domain(
+    virtual_ws_item: VirtualWorkspaceItem, ws: FabricElement, args, force_unassign
+):
     fab_logger.log_warning("Requires Fabric admin role to unassign")
     if isinstance(ws, Workspace):
         args.id = virtual_ws_item.get_id()
@@ -62,11 +68,11 @@ def _unassign_domain(virtual_ws_item: VirtualWorkspaceItem, ws: FabricElement, a
         response = domain_api.list_domain_workspaces(args)
         _assigned_workspaces: list = json.loads(response.text)["value"]
         if not ws_id in [ws["id"] for ws in _assigned_workspaces]:
-             raise CustomError(
+            raise CustomError(
                 f"Cannot unassign domain from Workspace {ws_id} because workspace is not assigned to this domain.",
                 fab_constant.ERROR_INVALID_INPUT,
-        )
-        
+            )
+
         payload = json.dumps(
             {
                 "workspacesIds": [f"{ws_id}"],
