@@ -268,11 +268,11 @@ def _process_config(args, item: Item):
                     fab_constant.ERROR_NOT_RUNNABLE,
                 )
 
-        if args.configuration is None:
+        if args.config is None:
             args.configuration = json.dumps({"configuration": config})
         else:
-            # Merge the configuration properties with the existing parameters
-            current_config = json.loads(args.configuration)
+            _config_str: str = str(args.config)
+            current_config = json.loads(_config_str)
             current_config["configuration"] = config
             args.configuration = json.dumps(current_config)
         args.config = None
@@ -355,11 +355,11 @@ def _process_params(args, item: Item):
                         fab_constant.ERROR_NOT_RUNNABLE,
                     )
 
-        if args.configuration is None:
+        if args.config is None:
             args.configuration = json.dumps({"parameters": params})
         else:
             # Merge the configuration properties with the existing parameters
-            current_config = json.loads(args.configuration)
+            current_config = json.loads(args.config)
             current_config["parameters"] = params
             args.configuration = json.dumps(current_config)
 
@@ -384,8 +384,8 @@ def wait_for_job_completion(ws_id, item_id, job_ins_id, max_attempts=10):
     attempts = 0
     total_wait_time = 0
 
-    # Wait for 1 second before the first attempt to internal bug in the API
-    time.sleep(1)
+    # Wait for 5 second before the first attempt to internal bug in the API
+    time.sleep(5)
 
     while attempts < max_attempts:
         interval = (2**attempts - 1) / 2 if attempts > 0 else 0

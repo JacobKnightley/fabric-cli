@@ -36,7 +36,7 @@ def _stop_virtual_ws_item(virtual_ws_item: VirtualWorkspaceItem, args, force_sto
         args.name = virtual_ws_item.get_short_name()
 
         if capacity_api.suspend_capacity(args, force_stop):
-            utils_ui.print_done(f"Capacity {virtual_ws_item.get_name()} is stoping")
+            # utils_ui.print_done(f"Capacity {virtual_ws_item.get_name()} is stoping")
             # TODO discuss with J
             utils_mem_store.delete_capacity_from_cache(virtual_ws_item)
 

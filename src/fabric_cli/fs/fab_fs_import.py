@@ -51,16 +51,15 @@ def _import_item(item: Item, args):
 
         # Check first if an item exists
         item_exists = item.get_id() is not None
+        _input_path = input_path["path"]
 
         # Get the payload
-        payload = _get_payload_for_item_type(input_path, item)
+        payload = _get_payload_for_item_type(_input_path, item)
 
         if item.get_item_type() == ItemType.REPORT:
             # Do the byPath to byConnection magic
             # TODO talked to Rui
             pass
-
-        _input_path = input_path["path"]
 
         if item_exists:
             fab_logger.log_warning("An item with the same name exists")
@@ -114,7 +113,7 @@ def _get_payload_for_item_type(path, item: Item):
 def _build_payload(input_path):
     """Recursively traverses the directory and builds the payload structure."""
 
-    directory = input_path["path"]
+    directory = input_path
 
     parts = []
     for root, dirs, files in os.walk(directory):

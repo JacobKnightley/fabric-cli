@@ -266,19 +266,21 @@ def handle_fab_long_running_op(
     # https://learn.microsoft.com/en-us/rest/api/fabric/articles/long-running-operation
     if response.headers.get("x-ms-operation-id") is None:
         if not response.headers.get("Location"):
-            raise CustomError(
-                f"Unexpected response: {response.status_code} - {response.text}",
-                response.status_code,
-            )
+            # raise CustomError(
+            #     f"Unexpected response: {response.status_code} - {response.text}",
+            #     response.status_code,
+            # )
+            return response
         uri = response.headers["Location"]
         # Match the URI with the fab_constant.API_ENDPOINT_FABRIC and remove it and all previous characters from the URI
         # The default endpoint is "api.fabric.microsoft.com" but it can be different in some cases (e.g. "msit.fabric.microsoft.com")
         _endpoint = fab_constant.API_ENDPOINT_FABRIC.replace("api.", "")
         if not _endpoint in uri:
-            raise CustomError(
-                f"Unexpected response: {response.status_code} - {response.text}",
-                response.status_code,
-            )
+            # raise CustomError(
+            #     f"Unexpected response: {response.status_code} - {response.text}",
+            #     response.status_code,
+            # )
+            return response
         _api_version = fab_constant.API_VERSION_FABRIC
         uri = uri[uri.find(_endpoint) + len(f"{_endpoint}/{_api_version}") :]
     else:

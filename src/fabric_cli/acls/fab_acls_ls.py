@@ -106,13 +106,20 @@ def _ls_acls_item(item: Item, args):
             for acl in access_details:
                 principal = acl["principal"]
                 itemAccessDetails = acl["itemAccessDetails"]
+
+                identity = None
+                if "userDetails" in principal:
+                    identity = principal["userDetails"].get("userPrincipalName")
+                elif "servicePrincipalDetails" in principal:
+                    identity = principal["servicePrincipalDetails"].get("aadAppId")
+                elif "groupDetails" in principal:
+                    identity = principal["groupDetails"].get("groupType")
+
                 sorted_acls.append(
                     {
                         "name": principal["displayName"],
                         "type": principal["type"],
-                        "identity": principal.get("userDetails")["userPrincipalName"]
-                        or principal.get("servicePrincipalDetails")["aadAppId"]
-                        or principal.get("groupDetails")["groupType"],
+                        "identity": identity,
                         "id": principal["id"],
                         "acl": itemAccessDetails["permissions"],
                     }
