@@ -21,24 +21,21 @@ def exec_command(args, context):
 
 
 def _rm_label_item(item: Item, args):
-    if not (args.force or utils_ui.prompt_confirm()):
-        fab_logger.log_warning(
-            fab_constant.WARNING_OPERATION_CANCELLED, f"label {args.labels_command}"
-        )
-        return
 
-    item_id = item.get_id()
-    item_type = item.get_item_type().value
+    if args.force or utils_ui.prompt_confirm():
 
-    payload = json.dumps({"items": [{"id": item_id, "type": item_type}]})
+        item_id = item.get_id()
+        item_type = item.get_item_type().value
 
-    utils_ui.print_grey("Removing label...")
-    response = api_labels.remove_sensi_labels(args, payload)
+        payload = json.dumps({"items": [{"id": item_id, "type": item_type}]})
 
-    if response.status_code == 403:
-        fab_logger.log_warning(
-            f"Not sufficient permissions to perform this operation",
-            f"label {args.labels_command}",
-        )
-    elif response.status_code == 200:
-        utils_ui.print_done("Label removed")
+        utils_ui.print_grey("Removing label...")
+        response = api_labels.remove_sensi_labels(args, payload)
+
+        if response.status_code == 403:
+            fab_logger.log_warning(
+                f"Not sufficient permissions to perform this operation",
+                f"label {args.labels_command}",
+            )
+        elif response.status_code == 200:
+            utils_ui.print_done("Label removed")

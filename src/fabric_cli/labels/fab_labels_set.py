@@ -22,36 +22,34 @@ def exec_command(args, context):
 
 
 def _set_label_item(item: Item, args):
-    if not (args.force or utils_ui.prompt_confirm()):
-        fab_logger.log_warning(
-            fab_constant.WARNING_OPERATION_CANCELLED, args.command_path
+
+    if args.force or utils_ui.prompt_confirm():
+
+        item_id = item.get_id()
+        item_type = item.get_item_type().value
+        label_id = _get_id_by_name(args)
+
+        if label_id is None:
+            raise CustomError(
+                f"Id not found for label '{args.name}'",
+                fab_constant.ERROR_INVALID_INPUT,
+            )
+
+        payload = json.dumps(
+            {
+                "items": [{"id": item_id, "type": item_type}],
+                "labelId": label_id,
+                "assignmentMethod": "Standard",
+            }
         )
-        return
 
-    item_id = item.get_id()
-    item_type = item.get_item_type().value
-    label_id = _get_id_by_name(args)
+        utils_ui.print_grey(f"Setting '{args.name}' label...")
+        response = api_labels.set_sensi_labels(args, payload)
 
-    if label_id is None:
-        raise CustomError(
-            f"Id not found for label '{args.name}'", fab_constant.ERROR_INVALID_INPUT
-        )
-
-    payload = json.dumps(
-        {
-            "items": [{"id": item_id, "type": item_type}],
-            "labelId": label_id,
-            "assignmentMethod": "Standard",
-        }
-    )
-
-    utils_ui.print_grey(f"Setting '{args.name}' label...")
-    response = api_labels.set_sensi_labels(args, payload)
-
-    if response.status_code == 403:
-        raise CustomError(f"Not sufficient permissions to perform this operation")
-    elif response.status_code == 200:
-        utils_ui.print_done("Label set")
+        if response.status_code == 403:
+            raise CustomError(f"Not sufficient permissions to perform this operation")
+        elif response.status_code == 200:
+            utils_ui.print_done("Label set")
 
 
 # Utils

@@ -41,6 +41,15 @@ def _can_key_contain_value(key, value):
 
 
 def _set_config(key, value, debug=True):
+
+    # Check if path exists
+    if key in (fab_constant.FAB_DEFINITION_LABELS, fab_constant.FAB_COMMAND_SUPPORT):
+        if value is None:
+            raise CustomError("The provided path for valueis None, which is invalid")
+
+        if not os.path.exists(value):
+            raise CustomError("Invalid_path: No such file or directory")
+
     previous_mode = fab_state_config.get_config(key)
     fab_state_config.set_config(key, value)
     if debug:

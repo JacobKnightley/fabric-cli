@@ -17,52 +17,52 @@ from fabric_cli.client import fab_api_shortcuts as shortcut_api
 
 def exec_command(args, context: FabricElement):
 
-    if not (args.force or utils_ui.prompt_confirm()):
-        fab_logger.log_warning(
-            fab_constant.WARNING_OPERATION_CANCELLED, args.command_path
-        )
-        return
+    if args.force or utils_ui.prompt_confirm():
 
-    if not isinstance(context, OneLakeItem):
-        fab_logger.log_warning("Not supported", args.command_path)
-        return
+        if not isinstance(context, OneLakeItem):
+            fab_logger.log_warning("Not supported", args.command_path)
+            return
 
-    args.directory = context.get_path()
-    args.ws_id = context.get_workspace_id()
-    args.id = context.get_item_id()
-    args.shortcutConflictPolicy = "GenerateUniqueName" if args.force else "Abort"
+        args.directory = context.get_path()
+        args.ws_id = context.get_workspace_id()
+        args.id = context.get_item_id()
+        args.shortcutConflictPolicy = "GenerateUniqueName" if args.force else "Abort"
 
-    if not context.get_local_path().endswith(".Shortcut"):
-        raise CustomError(
-            "Invalid path. The path must end with '.Shortcut'",
-            fab_constant.ERROR_INVALID_PATH,
-        )
+        if not context.get_local_path().endswith(".Shortcut"):
+            raise CustomError(
+                "Invalid path. The path must end with '.Shortcut'",
+                fab_constant.ERROR_INVALID_PATH,
+            )
 
-    full_path = context.get_local_path().replace(".Shortcut", "")
+        full_path = context.get_local_path().replace(".Shortcut", "")
 
-    if (args.target is not None and args.input is not None) or (
-        args.target is None and args.input is None
-    ):
-        raise CustomError(
-            "Invalid arguments. Exactly one of --target or --input is required"
-        )
+        if (args.target is not None and args.input is not None) or (
+            args.target is None and args.input is None
+        ):
+            raise CustomError(
+                "Invalid arguments. Exactly one of --target or --input is required"
+            )
 
-    if args.type != "oneLake" and args.target is not None:
-        raise CustomError("Invalid arguments. --target is only supported for oneLake")
+        if args.type != "oneLake" and args.target is not None:
+            raise CustomError(
+                "Invalid arguments. --target is only supported for oneLake"
+            )
 
-    args.path, args.name = os.path.split(full_path.rstrip("/"))
+        args.path, args.name = os.path.split(full_path.rstrip("/"))
 
-    _validate_shortcut_name(args.name)
+        _validate_shortcut_name(args.name)
 
-    if args.target is not None:
-        _create_shortcut_from_target(args)
-    else:
-        try:
-            _parse_json(args)
-            target_json = json.loads(args.target_json)
-        except json.JSONDecodeError:
-            raise CustomError("Invalid JSON format", fab_constant.ERROR_INVALID_JSON)
-        _create_shortcut_from_json(args, target_json)
+        if args.target is not None:
+            _create_shortcut_from_target(args)
+        else:
+            try:
+                _parse_json(args)
+                target_json = json.loads(args.target_json)
+            except json.JSONDecodeError:
+                raise CustomError(
+                    "Invalid JSON format", fab_constant.ERROR_INVALID_JSON
+                )
+            _create_shortcut_from_json(args, target_json)
 
 
 def _create_shortcut_from_target(args):

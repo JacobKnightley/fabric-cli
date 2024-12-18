@@ -23,7 +23,7 @@ class TestLabels:
 
         config_set(constant.FAB_DEFINITION_LABELS, LABELS_ABS_PATH)
         yield
-        config_set(constant.FAB_DEFINITION_LABELS, old_value)
+        #config_set(constant.FAB_DEFINITION_LABELS, old_value)
 
     # region labels SET
     def test_labels_set_lakehouse_success(self, lakehouse, mock_print_done):

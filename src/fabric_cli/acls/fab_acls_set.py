@@ -26,57 +26,54 @@ def exec_command(args, context: FabricElement):
 
 
 def _set_acls_workspace(workspace: Workspace, args):
-    if not (args.force or utils_ui.prompt_confirm()):
-        fab_logger.log_warning(
-            fab_constant.WARNING_OPERATION_CANCELLED, args.command_path
-        )
-        return
 
-    args.ws_id = workspace.get_id()
-    identity = args.identity
+    if args.force or utils_ui.prompt_confirm():
 
-    response = api_workspaces.acl_list_from_workspace(args)
+        args.ws_id = workspace.get_id()
+        identity = args.identity
 
-    if response.status_code in (200, 201):
-        ws_acls = response.text
-        if ws_acls:
-            if identity in ws_acls:
-                fab_logger.log_warning(
-                    "The provided principal already has a role assigned in the workspace"
-                )
-                if args.force or utils_ui.prompt_confirm("Overwrite?"):
-                    args.id = identity
-                    payload = json.dumps({"role": args.role})
-                    response = api_workspaces.acl_update_to_workspace(args, payload)
+        response = api_workspaces.acl_list_from_workspace(args)
 
-                    if response.status_code in (200, 201):
-                        utils_ui.print_done("ACL updated")
+        if response.status_code in (200, 201):
+            ws_acls = response.text
+            if ws_acls:
+                if identity in ws_acls:
+                    fab_logger.log_warning(
+                        "The provided principal already has a role assigned in the workspace"
+                    )
+                    if args.force or utils_ui.prompt_confirm("Overwrite?"):
+                        args.id = identity
+                        payload = json.dumps({"role": args.role})
+                        response = api_workspaces.acl_update_to_workspace(args, payload)
 
-                return
+                        if response.status_code in (200, 201):
+                            utils_ui.print_done("ACL updated")
 
-    types_to_try = ["User", "ServicePrincipal", "Group", "ServicePrincipalProfile"]
-    success = False
+                    return
 
-    utils_ui.print_grey(f"Adding ACL to '{workspace.get_name()}'...")
+        types_to_try = ["User", "ServicePrincipal", "Group", "ServicePrincipalProfile"]
+        success = False
 
-    for principal_type in types_to_try:
-        payload = json.dumps(
-            {
-                "principal": {"id": identity, "type": principal_type},
-                "role": args.role,
-            }
-        )
+        utils_ui.print_grey(f"Adding ACL to '{workspace.get_name()}'...")
 
-        try:
-            response = api_workspaces.acl_add_to_workspace(args, payload)
-            if response.status_code in (200, 201):
-                utils_ui.print_done("ACL set")
-                success = True
-                break
-        except Exception as e:
-            pass
+        for principal_type in types_to_try:
+            payload = json.dumps(
+                {
+                    "principal": {"id": identity, "type": principal_type},
+                    "role": args.role,
+                }
+            )
 
-    if not success:
-        raise CustomError(
-            f"'{identity}' identity not found", fab_constant.ERROR_NOT_FOUND
-        )
+            try:
+                response = api_workspaces.acl_add_to_workspace(args, payload)
+                if response.status_code in (200, 201):
+                    utils_ui.print_done("ACL set")
+                    success = True
+                    break
+            except Exception as e:
+                pass
+
+        if not success:
+            raise CustomError(
+                f"'{identity}' identity not found", fab_constant.ERROR_NOT_FOUND
+            )

@@ -125,7 +125,7 @@ WARNING_INVALID_WORKSPACE_TYPE = "Invalid workspace type"
 WARNING_INVALID_ITEM_NAME = "Invalid item name"
 WARNING_INVALID_ITEM_TYPE = "Invalid item type"
 
-WARNING_OPERATION_CANCELLED = "Resource deletion cancelled"
+# WARNING_OPERATION_CANCELLED = "Resource deletion cancelled"
 WARNING_NOT_SUPPORTED_ITEM = "Not supported in this item type"
 WARNING_DIFFERENT_ITEM_TYPES = "Different item types, review"
 WARNING_INVALID_PATHS = "Invalid, review from and to paths"

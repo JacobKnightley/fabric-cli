@@ -25,28 +25,26 @@ def exec_command(args, context: FabricElement):
 
 def _rm_acls_workspace(workspace: Workspace, args):
 
-    if not (args.force or utils_ui.prompt_confirm()):
-        fab_logger.log_warning(
-            fab_constant.WARNING_OPERATION_CANCELLED, args.command_path
-        )
-        return
+    if args.force or utils_ui.prompt_confirm():
 
-    identity = args.identity
-    args.ws_id = workspace.get_id()
-    response = api_workspaces.acl_list_from_workspace(args)
+        identity = args.identity
+        args.ws_id = workspace.get_id()
+        response = api_workspaces.acl_list_from_workspace(args)
 
-    data = json.loads(response.text)
-    is_valid, matching_id = _validate_identity(identity, data)
+        data = json.loads(response.text)
+        is_valid, matching_id = _validate_identity(identity, data)
 
-    if is_valid:
-        utils_ui.print_grey(f"Deleting ACL from '{workspace.get_name()}'...")
-        args.id = matching_id
-        response = api_workspaces.acl_delete_from_workspace(args)
+        if is_valid:
+            utils_ui.print_grey(f"Deleting ACL from '{workspace.get_name()}'...")
+            args.id = matching_id
+            response = api_workspaces.acl_delete_from_workspace(args)
 
-        if response.status_code == 200:
-            utils_ui.print_done(f"ACL removed")
-    else:
-        raise CustomError(f"'{identity}' identity not found", constant.ERROR_NOT_FOUND)
+            if response.status_code == 200:
+                utils_ui.print_done(f"ACL removed")
+        else:
+            raise CustomError(
+                f"'{identity}' identity not found", constant.ERROR_NOT_FOUND
+            )
 
 
 # Utils

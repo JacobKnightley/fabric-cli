@@ -61,20 +61,16 @@ def _export_workspace_items(workspace: Workspace, args):
             item for item in supported_items if item.get_name() in selected_items
         ]
 
-        if not (args.force or utils_ui.prompt_confirm()):
-            fab_logger.log_warning(
-                fab_constant.WARNING_OPERATION_CANCELLED, args.command_path
-            )
-            return
+        if args.force or utils_ui.prompt_confirm():
 
-        successful_exports = 0
+            successful_exports = 0
 
-        for item in filtered_items:
-            args.force = True  # Already confirmed for workspace
-            if _export_item(item, args):
-                successful_exports = successful_exports + 1
-        utils_ui.print("")
-        utils_ui.print_done(f"{successful_exports} items exported successfully")
+            for item in filtered_items:
+                args.force = True  # Already confirmed for workspace
+                if _export_item(item, args):
+                    successful_exports = successful_exports + 1
+            utils_ui.print("")
+            utils_ui.print_done(f"{successful_exports} items exported successfully")
 
 
 # Items
@@ -88,43 +84,39 @@ def _export_item(item: Item, args, do_export=True, decode=True):
             fab_constant.ERROR_NOT_SUPPORTED,
         )
 
-    if not (args.force or utils_ui.prompt_confirm()):
-        fab_logger.log_warning(
-            fab_constant.WARNING_OPERATION_CANCELLED, args.command_path
-        )
-        return
+    if args.force or utils_ui.prompt_confirm():
 
-    workspace_id = item.get_workspace_id()
-    item_id = item.get_id()
-    item_type = item.get_item_type()
+        workspace_id = item.get_workspace_id()
+        item_id = item.get_id()
+        item_type = item.get_item_type()
 
-    args.from_path = item.get_path().strip("/")
-    args.ws_id, args.id, args.item_type = workspace_id, item_id, str(item_type)
-    args.format = definition_format_mapping.get(item_type, "")
+        args.from_path = item.get_path().strip("/")
+        args.ws_id, args.id, args.item_type = workspace_id, item_id, str(item_type)
+        args.format = definition_format_mapping.get(item_type, "")
 
-    item_def = item_api.get_item_withdefinition(args)
+        item_def = item_api.get_item_withdefinition(args)
 
-    if decode:
-        item_def = _decode_payload(item_def)
+        if decode:
+            item_def = _decode_payload(item_def)
 
-    if do_export:
+        if do_export:
 
-        try:
-            export_path = utils_storage.get_export_path(args.output)
-        except CustomError as e:
-            raise e
+            try:
+                export_path = utils_storage.get_export_path(args.output)
+            except CustomError as e:
+                raise e
 
-        original_path = export_path["path"]
-        export_path["path"] = f"{original_path}/{item.get_name()}"
-        _to_path = export_path["path"]
+            original_path = export_path["path"]
+            export_path["path"] = f"{original_path}/{item.get_name()}"
+            _to_path = export_path["path"]
 
-        if export_path["type"] == "local":
-            os.makedirs(_to_path, exist_ok=True)
-        utils_ui.print_grey(f"Exporting '{args.from_path}' → '{_to_path}'...")
-        _export_json_parts(item_def["definition"], export_path)
-        utils_ui.print_done(f"'{item.get_full_name()}' exported")
+            if export_path["type"] == "local":
+                os.makedirs(_to_path, exist_ok=True)
+            utils_ui.print_grey(f"Exporting '{args.from_path}' → '{_to_path}'...")
+            _export_json_parts(item_def["definition"], export_path)
+            utils_ui.print_done(f"'{item.get_full_name()}' exported")
 
-    return item_def
+        return item_def
 
 
 # Utils
