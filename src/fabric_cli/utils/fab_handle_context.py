@@ -327,7 +327,7 @@ def _handle_path_in_tenant(
             return process_path_part(path_parts, context, raise_error)
 
         case _:
-            _path = tenant.get_path() + path_part
+            _path = f"{tenant.get_path}()/{path_part}"
             raise CustomError(
                 f"Invalid path '{_path}'", fab_constant.ERROR_INVALID_PATH
             )
@@ -377,7 +377,7 @@ def _handle_path_in_ws(
             context.append(vic)
             return process_path_part(path_parts, context, raise_error)
         case _:
-            _path = workspace.get_path() + path_part
+            _path = f"{workspace.get_path()}/{path_part}"
             raise CustomError(f"Invalid path: {_path}", fab_constant.ERROR_INVALID_PATH)
 
 

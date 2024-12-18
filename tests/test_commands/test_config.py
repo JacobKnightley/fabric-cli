@@ -74,10 +74,10 @@ class TestConfig:
     def test_config_get_success(self, mock_questionary_print):
         # Setup
         value = "myresourcegroup"
-        config_set(constant.FAB_AZ_RESOURCE_GROUP, value)
+        config_set(constant.FAB_DEFAULT_AZ_RESOURCE_GROUP, value)
 
         # Execute command
-        config_get(constant.FAB_AZ_RESOURCE_GROUP)
+        config_get(constant.FAB_DEFAULT_AZ_RESOURCE_GROUP)
 
         # Extract the arguments passed to the mock
         call_args, _ = mock_questionary_print.call_args
@@ -90,7 +90,7 @@ class TestConfig:
     def test_config_get_unknown_key_failure(self, mock_questionary_print):
         # Execute command
         with pytest.raises(CustomError) as excinfo:
-            config_get(constant.FAB_AZ_RESOURCE_GROUP + "?")
+            config_get(constant.FAB_DEFAULT_AZ_RESOURCE_GROUP + "?")
 
         # Assert
         mock_questionary_print.assert_not_called()

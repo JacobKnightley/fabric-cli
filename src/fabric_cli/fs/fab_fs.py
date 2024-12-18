@@ -4,8 +4,9 @@ from fabric_cli.core.fab_hiearchy import (
     Workspace,
     Item,
     OneLakeItem,
+    VirtualWorkspaceItem,
 )
-from fabric_cli.core import fab_constant
+from fabric_cli.core import fab_constant, fab_state_config as state_config
 from fabric_cli.core.fab_commands import Command
 from fabric_cli.core.fab_context import Context
 from fabric_cli.utils import fab_handle_context as handle_context
@@ -30,6 +31,10 @@ from fabric_cli.fs import fab_fs_start as fs_start
 from fabric_cli.fs import fab_fs_stop as fs_stop
 from fabric_cli.fs import fab_fs_assign as fs_assign
 from fabric_cli.fs import fab_fs_unassign as fs_unassign
+
+from fabric_cli.utils import fab_ui as utils_ui
+from fabric_cli.client import fab_api_subscriptions as subscriptions_api
+from fabric_cli.client import fab_api_capacity as capacity_api
 
 
 COMMAND_GROUP = "fs"
@@ -220,3 +225,101 @@ def _check_command_line_support(mode, context, force):
             f"Not supported in '{mode}' mode",
             fab_constant.ERROR_NOT_SUPPORTED,
         )
+
+
+# Capacity Utils
+
+
+def _search_capacity_id(capacity_name: str) -> str | None:
+    cp_name = capacity_name
+    args = type("", (), {})()
+    subscriptions = subscriptions_api.list_subscriptions_azure(args)
+    if subscriptions.status_code != 200:
+        raise CustomError("Failed to list subscriptions", fab_constant.ERROR_NOT_FOUND)
+    subscriptions = json.loads(subscriptions.text)["value"]
+    for sub in subscriptions:
+        sub_id = sub["id"].split("/")[-1]
+        sub_name = sub["displayName"]
+        _args = type("", (), {})()
+        _args.subscription_id = sub_id
+        capacities_req = capacity_api.list_capacities_azure(_args)
+        capacities = json.loads(capacities_req.text)["value"]
+        capacity = next(
+            (item for item in capacities if item["name"].lower() == cp_name.lower()),
+            None,
+        )
+        if capacity:
+            rg_name = capacity["id"].split("/")[4]
+            utils_ui.print_grey(
+                f"Found Capacity '{cp_name}' in Subscription '{sub_name}' with id '{sub_id}' and Resource Group '{rg_name}'"
+            )
+            return capacity["id"]
+
+    return None
+
+
+def _get_capacity_id(
+    capacity_name, subscription_id=None, resource_group_name=None
+) -> str | None:
+    if subscription_id and resource_group_name:
+        args = type("", (), {})()
+        args.name = capacity_name
+        args.subscription_id = subscription_id
+        args.resource_group_name = resource_group_name
+        try:
+            response = capacity_api.get_capacity(args)
+        except CustomError:
+            return _search_capacity_id(capacity_name)
+        else:
+            if response.status_code == 200:
+                return json.loads(response.text)["id"]
+            else:
+                return _search_capacity_id(capacity_name)
+    else:
+        return _search_capacity_id(capacity_name)
+
+
+def _get_all_az_capacities() -> list:
+    args = type("", (), {})()
+    subscriptions = subscriptions_api.list_subscriptions_azure(args)
+    if subscriptions.status_code != 200:
+        raise CustomError("Failed to list subscriptions", fab_constant.ERROR_NOT_FOUND)
+    subscriptions = json.loads(subscriptions.text)["value"]
+    capacities = []
+    for sub in subscriptions:
+        sub_id = sub["id"].split("/")[-1]
+        sub_name = sub["displayName"]
+        _args = type("", (), {})()
+        _args.subscription_id = sub_id
+        capacities_req = capacity_api.list_capacities_azure(_args)
+        capacities += json.loads(capacities_req.text)["value"]
+    return capacities
+
+
+def _fill_capacity_args(virtual_ws_item: VirtualWorkspaceItem, args):
+    cp_name = virtual_ws_item.get_short_name()
+
+    if hasattr(args, "subscription_id"):
+        sub_id = args.subscription_id
+    else:
+        sub_id = state_config.get_config(fab_constant.FAB_DEFAULT_AZ_SUBSCRIPTION_ID)
+
+    if hasattr(args, "resource_group_name"):
+        rg_name = args.resource_group_name
+    else:
+        rg_name = state_config.get_config(fab_constant.FAB_DEFAULT_AZ_RESOURCE_GROUP)
+
+    cp_id = _get_capacity_id(cp_name, sub_id, rg_name)
+
+    if not cp_id:
+        raise CustomError(
+            "Capacity not found or insufficient permissions. "
+            + "Try to set the Azure subscription ID and resource group name "
+            + "using 'config set fab_default_az_subscription_id <subscription_id>' "
+            + "and 'config set fab_default_az_resource_group <rg_name>'",
+            fab_constant.ERROR_NOT_FOUND,
+        )
+
+    args.subscription_id = cp_id.split("/")[2]
+    args.resource_group_name = cp_id.split("/")[4]
+    args.name = cp_name

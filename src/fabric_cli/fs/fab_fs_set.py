@@ -15,8 +15,9 @@ from fabric_cli.core.fab_types import (
     VirtualWorkspaceItemType,
 )
 from fabric_cli.core.fab_types import OneLakeItemType
-from fabric_cli.core import fab_logger
+from fabric_cli.core import fab_logger, fab_state_config
 from fabric_cli.core.fab_commands import Command
+from fabric_cli.fs import fab_fs as fs
 from fabric_cli.fs import fab_fs_get as fs_get
 from fabric_cli.fs import fab_fs_rm as fs_rm
 from fabric_cli.utils import fab_util as utils
@@ -157,6 +158,7 @@ def _set_virtual_ws_item(virtual_ws_item: VirtualWorkspaceItem, args):
 
 
 def _set_capacity(virtual_ws_item: VirtualWorkspaceItem, args):
+    fs._fill_capacity_args(virtual_ws_item, args)
 
     query = args.query
 
@@ -184,19 +186,6 @@ def _set_capacity(virtual_ws_item: VirtualWorkspaceItem, args):
                 return json.dumps(data, indent=4)
 
             capacity_update_def = _prep_for_updated_def(updated_def)
-            try:
-                (
-                    az_default_admin,
-                    az_default_location,
-                    az_subscription_id,
-                    az_resource_group,
-                ) = utils.get_capacity_settings()
-            except Exception as e:
-                raise e
-
-            args.subscription_id = az_subscription_id
-            args.resource_group_name = az_resource_group
-            args.name = virtual_ws_item.get_short_name()
 
             utils_ui.print_grey(
                 f"Setting new property for '{virtual_ws_item.get_name()}'..."

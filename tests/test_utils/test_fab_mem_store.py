@@ -25,7 +25,7 @@ from fabric_cli.utils.fab_custom_exception import CustomError
 
 def test_add_worspace_to_cache(monkeypatch):
     mem_store.clear_caches()
-    state_config.set_config(con.FAB_CACHE_ENABLED, "1")
+    state_config.set_config(con.FAB_CACHE_ENABLED, "true")
 
     # Mocking the get_workspaces function so that it does not make an API call
     def mock_api_list_workspaces(args):
@@ -60,7 +60,7 @@ def test_add_worspace_to_cache(monkeypatch):
 
 def test_update_worspace_to_cache(monkeypatch):
     mem_store.clear_caches()
-    state_config.set_config(con.FAB_CACHE_ENABLED, "1")
+    state_config.set_config(con.FAB_CACHE_ENABLED, "true")
 
     # Mocking the get_workspaces function so that it does not make an API call
     def mock_api_list_workspaces(args):
@@ -105,7 +105,7 @@ def test_update_worspace_to_cache(monkeypatch):
 
 def test_delete_workspace_from_cache(monkeypatch):
     mem_store.clear_caches()
-    state_config.set_config(con.FAB_CACHE_ENABLED, "1")
+    state_config.set_config(con.FAB_CACHE_ENABLED, "true")
 
     # Mocking the get_workspaces function so that it does not make an API call
     def mock_api_list_workspaces(args):
@@ -135,7 +135,7 @@ def test_delete_workspace_from_cache(monkeypatch):
 
 def test_add_item_to_cache(monkeypatch):
     mem_store.clear_caches()
-    state_config.set_config(con.FAB_CACHE_ENABLED, "1")
+    state_config.set_config(con.FAB_CACHE_ENABLED, "true")
     # Mocking the get_workspaces function so that it does not make an API call
     _items_from_api = {
         "value": [{"displayName": "itemName", "type": "Notebook", "id": "001"}]
@@ -167,7 +167,7 @@ def test_add_item_to_cache(monkeypatch):
 
 def test_delete_item_from_cache(monkeypatch):
     mem_store.clear_caches()
-    state_config.set_config(con.FAB_CACHE_ENABLED, "1")
+    state_config.set_config(con.FAB_CACHE_ENABLED, "true")
     # Mocking the get_workspaces function so that it does not make an API call
     _items_from_api = {
         "value": [{"displayName": "itemName", "type": "Notebook", "id": "001"}]
@@ -203,7 +203,7 @@ def test_delete_item_from_cache(monkeypatch):
 
 def test_skip_unrecognized_item_type(monkeypatch):
     mem_store.clear_caches()
-    state_config.set_config(con.FAB_CACHE_ENABLED, "1")
+    state_config.set_config(con.FAB_CACHE_ENABLED, "true")
     # Mocking the get_workspaces function so that it does not make an API call
     _items_from_api = {
         "value": [
@@ -233,7 +233,7 @@ def test_skip_unrecognized_item_type(monkeypatch):
 
 def test_add_spark_pool_to_cache(monkeypatch):
     mem_store.clear_caches()
-    state_config.set_config(con.FAB_CACHE_ENABLED, "1")
+    state_config.set_config(con.FAB_CACHE_ENABLED, "true")
     # Mocking the get_workspaces function so that it does not make an API call
     _spark_pools_from_api = {"value": [{"name": "poolName", "id": "001"}]}
     tenant = Tenant("tenant_name", "0000")
@@ -269,7 +269,7 @@ def test_add_spark_pool_to_cache(monkeypatch):
 
 def test_delete_spark_pool_from_cache(monkeypatch):
     mem_store.clear_caches()
-    state_config.set_config(con.FAB_CACHE_ENABLED, "1")
+    state_config.set_config(con.FAB_CACHE_ENABLED, "true")
     # Mocking the get_workspaces function so that it does not make an API call
     _spark_pools_from_api = {"value": [{"name": "poolName", "id": "001"}]}
     tenant = Tenant("tenant_name", "0000")
@@ -309,7 +309,7 @@ def test_delete_spark_pool_from_cache(monkeypatch):
 
 def test_add_managed_identity_to_cache(monkeypatch):
     mem_store.clear_caches()
-    state_config.set_config(con.FAB_CACHE_ENABLED, "1")
+    state_config.set_config(con.FAB_CACHE_ENABLED, "true")
 
     tenant = Tenant("tenant_name", "0000")
     workspace = Workspace("ws_name", "ws_id", tenant, "Workspace")
@@ -346,7 +346,7 @@ def test_add_managed_identity_to_cache(monkeypatch):
 
 def test_delete_managed_identity_from_cache(monkeypatch):
     mem_store.clear_caches()
-    state_config.set_config(con.FAB_CACHE_ENABLED, "1")
+    state_config.set_config(con.FAB_CACHE_ENABLED, "true")
 
     _ws_reply = '{"displayName": "ws_name", "type": "Workspace", "id": "default_id", "workspaceIdentity": {"servicePrincipalId": "principal_id"}}'
 
@@ -389,7 +389,7 @@ def test_delete_managed_identity_from_cache(monkeypatch):
 
 def test_add_managed_private_endpoint_to_cache(monkeypatch):
     mem_store.clear_caches()
-    state_config.set_config(con.FAB_CACHE_ENABLED, "1")
+    state_config.set_config(con.FAB_CACHE_ENABLED, "true")
 
     _api_reply = '{"value": [{"name": "mpe_name", "id": "mpe_id"}]}'
     tenant = Tenant("tenant_name", "0000")
@@ -435,7 +435,7 @@ def test_add_managed_private_endpoint_to_cache(monkeypatch):
 
 def test_delete_managed_private_endpoint_from_cache(monkeypatch):
     mem_store.clear_caches()
-    state_config.set_config(con.FAB_CACHE_ENABLED, "1")
+    state_config.set_config(con.FAB_CACHE_ENABLED, "true")
 
     _api_reply = '{"value": [{"name": "mpe_name", "id": "mpe_id"}]}'
     tenant = Tenant("tenant_name", "0000")
@@ -652,7 +652,7 @@ def test_capacities(monkeypatch):
 
 def test_clear_caches():
     mem_store.clear_caches()
-    state_config.set_config(con.FAB_CACHE_ENABLED, "1")
+    state_config.set_config(con.FAB_CACHE_ENABLED, "true")
     mem_store._get_workspaces_from_cache.cache.update({"key": "value"})
     mem_store._get_workspace_items_from_cache.cache.update({"key": "value"})
     mem_store._get_spark_pools_from_cache.cache.update({"key": "value"})

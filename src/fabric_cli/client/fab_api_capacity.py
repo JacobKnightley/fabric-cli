@@ -16,14 +16,9 @@ def list_capacities(args):
 def list_capacities_azure(args):
     """https://learn.microsoft.com/en-us/rest/api/microsoftfabric/fabric-capacities/list-by-subscription?view=rest-microsoftfabric-2023-11-01&tabs=HTTP"""
 
-    az_subscription_id = config.get_config(c.FAB_AZ_SUBSCRIPTION_ID)
-    if not az_subscription_id:
-        raise Exception(
-            "Azure subscription ID is not set."
-            + "Set it with 'config set fab_az_subscription_id <subscription_id>'"
-        )
+    subscription_id = args.subscription_id
     args.audience = "azure"
-    args.uri = f"subscriptions/{az_subscription_id}/providers/Microsoft.Fabric/capacities?api-version=2023-11-01"
+    args.uri = f"subscriptions/{subscription_id}/providers/Microsoft.Fabric/capacities?api-version=2023-11-01"
     args.method = "get"
 
     return fabric_api.do_request(args)

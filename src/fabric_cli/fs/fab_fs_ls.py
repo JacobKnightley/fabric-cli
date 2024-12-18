@@ -12,6 +12,7 @@ from fabric_cli.core.fab_hiearchy import (
 )
 from fabric_cli.core import fab_constant, fab_state_config, fab_logger
 from fabric_cli.core.fab_types import VirtualWorkspaceType, VirtualItemContainerType
+from fabric_cli.fs import fab_fs as fs
 from fabric_cli.utils import fab_util as utils
 from fabric_cli.utils import fab_ui as utils_ui
 from fabric_cli.utils import fab_mem_store as utils_mem_store
@@ -66,7 +67,7 @@ def _ls_workspaces(tenant: Tenant, args):
             sorted_workspaces, columns, header=show_details
         )
 
-    if show_all or fab_state_config.get_config(fab_constant.FAB_SHOW_ALL) == "1":
+    if show_all or fab_state_config.get_config(fab_constant.FAB_SHOW_HIDDEN) == "true":
         utils_ui.print_grey("------------------------------")
         sorted_vws = sorted(VirtualWorkspaceType, key=lambda vws: vws.value)
         for vws in sorted_vws:
@@ -108,41 +109,31 @@ def _ls_capacities(vws: VirtualWorkspace, args, show_details):
         fab_response = capacity_api.list_capacities(args)
         if fab_response.status_code in {200, 201}:
             _capacities: list = json.loads(fab_response.text)["value"]
-            for capacity in sorted_capacities:
+            for cap in sorted_capacities:
                 capacity_details: dict[str, str] = next(
-                    (c for c in _capacities if c["id"] == capacity["id"]), {}
+                    (c for c in _capacities if c["id"] == cap["id"]), {}
                 )
-                capacity["sku"] = capacity_details.get("sku", "Unknown")
-                capacity["region"] = capacity_details.get("region", "Unknown")
-                capacity["state"] = capacity_details.get("state", "Unknown")
+                cap["sku"] = capacity_details.get("sku", "Unknown")
+                cap["region"] = capacity_details.get("region", "Unknown")
+                cap["state"] = capacity_details.get("state", "Unknown")
 
-        az_response = capacity_api.list_capacities_azure(args)
-        if az_response.status_code in {200, 201}:
-            _az_capacities: list = json.loads(az_response.text)["value"]
-            for capacity in sorted_capacities:
-                az_capacity_details: dict[str, str] = next(
-                    (c for c in _az_capacities if c["name"] == capacity["displayName"]),
-                    {},
-                )
-                # id is in the format /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-name/providers/Microsoft.Fabric/capacities/capacity-name
-                capacity["subscription_id"] = az_capacity_details.get(
-                    "id", "/subscriptions/Unknown/"
-                ).split("/")[2]
-                capacity["resource_group"] = az_capacity_details.get(
-                    "id", "/subscriptions/Unknown/resourceGroups/Unknown/"
-                ).split("/")[4]
-                _properties: dict | str = az_capacity_details.get("properties", {})
-                _administration: dict | str = (
-                    {}
-                    if isinstance(_properties, str)
-                    else _properties.get("administration", {})
-                )
-                capacity["admins"] = (
-                    {}
-                    if isinstance(_administration, str)
-                    else _administration.get("members", [])
-                )
-                capacity["tags"] = az_capacity_details.get("tags", "")
+        # Azure details
+        _az_capacities: list = fs._get_all_az_capacities()
+        unknown_capacity = {
+            "id": "/subscriptions/Unknown/resourceGroups/Unknown/providers/Microsoft.Fabric/capacities/Unknown",
+            "properties": {"administration": {"members": []}},
+            "tags": "",
+        }
+        for cap in sorted_capacities:
+            az_cap_details: dict = next(
+                (c for c in _az_capacities if c["name"] == cap["displayName"]),
+                unknown_capacity,
+            )
+            # id is in the format /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-name/providers/Microsoft.Fabric/capacities/capacity-name
+            cap["subscription_id"] = az_cap_details["id"].split("/")[2]
+            cap["resource_group"] = az_cap_details["id"].split("/")[4]
+            cap["admins"] = az_cap_details["properties"]["administration"]["members"]
+            cap["tags"] = str(az_cap_details["tags"])
 
     columns = (
         [
@@ -247,6 +238,7 @@ def _ls_connections(vws: VirtualWorkspace, args, show_details):
         # "connectionDetails",
         "connectivityType",
         # "credentialDetails",
+        "gatewayName",
         "gatewayId",
         "privacyLevel",
     ]
@@ -270,6 +262,14 @@ def _ls_connections(vws: VirtualWorkspace, args, show_details):
                 for col in _details_cols:
                     connection[col] = connection_details.get(col, "Unknown")
 
+        _gateways = utils_mem_store.get_gateways(vws.get_tenant())
+        for connection in sorted_connections:
+            gateway_id = connection.get("gatewayId")
+            gateway_name = next(
+                (g.get_name() for g in _gateways if g.get_id() == gateway_id), "Unknown"
+            )
+            connection["gatewayName"] = gateway_name
+
     columns = _base_cols + _details_cols if show_details else ["name"]
     utils_ui.print_entries_unix_style(sorted_connections, columns, header=show_details)
 
@@ -291,7 +291,7 @@ def _ls_workspace_items(workspace: Workspace, args):
         columns = ["name", "id"] if show_details else ["name"]
         utils_ui.print_entries_unix_style(sorted_items, columns, header=show_details)
 
-    if show_all or fab_state_config.get_config(fab_constant.FAB_SHOW_ALL) == "1":
+    if show_all or fab_state_config.get_config(fab_constant.FAB_SHOW_HIDDEN) == "true":
         utils_ui.print_grey("------------------------------")
         sorted_vic = sorted(VirtualItemContainerType, key=lambda vic: vic.value)
         for vic in sorted_vic:

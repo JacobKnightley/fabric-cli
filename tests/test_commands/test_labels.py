@@ -19,11 +19,11 @@ LABELS_ABS_PATH = os.path.join(os.path.dirname(__file__), "data", "labels.json")
 class TestLabels:
     @pytest.fixture(scope="class", autouse=True)
     def setup_config_fab_definition_labels(self):
-        old_value = fab_state_config.get_config(constant.FAB_DEFINITION_LABELS)
+        old_value = fab_state_config.get_config(constant.FAB_LOCAL_DEFINITION_LABELS)
 
-        config_set(constant.FAB_DEFINITION_LABELS, LABELS_ABS_PATH)
+        config_set(constant.FAB_LOCAL_DEFINITION_LABELS, LABELS_ABS_PATH)
         yield
-        #config_set(constant.FAB_DEFINITION_LABELS, old_value)
+        # config_set(constant.FAB_LOCAL_DEFINITION_LABELS, old_value)
 
     # region labels SET
     def test_labels_set_lakehouse_success(self, lakehouse, mock_print_done):

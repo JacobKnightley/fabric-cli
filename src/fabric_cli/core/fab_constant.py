@@ -27,7 +27,6 @@ FAB_SPN_CLIENT_SECRET = "fab_spn_client_secret"
 FAB_TENANT_ID = "fab_tenant_id"
 FAB_AUTHORITY = "fab_authority"
 FAB_AUTH_MODE = "fab_auth_mode"
-FAB_CACHE_ENABLED = "fab_cache_enabled"
 
 AUTH_KEYS = {
     FAB_TOKEN: [],
@@ -49,38 +48,35 @@ FAB_MODE_COMMANDLINE = "command_line"
 
 # Settings that can be set with config set
 FAB_MODE = "fab_mode"
-FAB_DEFAULT_CAPACITY = "fab_default_capacity"
 # FAB_OUTPUT = "fab_output"
-FAB_DEFINITION_LABELS = "fab_definition_labels"
-FAB_DEBUG = "fab_debug"
-FAB_SHOW_ALL = "fab_show_all"
-FAB_COMMAND_SUPPORT = "fab_command_support"
 
-# Azure settings for the tenant
-FAB_AZ_SUBSCRIPTION_ID = "fab_az_subscription_id"
-FAB_AZ_RESOURCE_GROUP = "fab_az_resource_group"
-FAB_AZ_DEFAULT_LOCATION = "fab_az_default_location"
-FAB_AZ_DEFAULT_ADMIN = "fab_az_default_admin"
+FAB_LOCAL_DEFINITION_LABELS = "fab_local_definition_labels"
+FAB_LOCAL_COMMAND_YAML = "fab_local_command_yaml"
 
-# Azure settings for the tenant
-FAB_AZ_SUBSCRIPTION_ID = "fab_az_subscription_id"
-FAB_AZ_RESOURCE_GROUP = "fab_az_resource_group"
-FAB_AZ_DEFAULT_LOCATION = "fab_az_default_location"
-FAB_AZ_DEFAULT_ADMIN = "fab_az_default_admin"
+FAB_DEBUG_ENABLED = "fab_debug_enabled"
+FAB_CACHE_ENABLED = "fab_cache_enabled"
+
+FAB_SHOW_HIDDEN = "fab_show_hidden"
+
+FAB_DEFAULT_CAPACITY = "fab_default_capacity"
+FAB_DEFAULT_AZ_SUBSCRIPTION_ID = "fab_default_az_subscription_id"
+FAB_DEFAULT_AZ_RESOURCE_GROUP = "fab_default_az_resource_group"
+FAB_DEFAULT_AZ_LOCATION = "fab_default_az_location"
+FAB_DEFAULT_AZ_ADMIN = "fab_default_az_admin"
 
 CONFIG_KEYS = {
     FAB_MODE: [FAB_MODE_INTERACTIVE, FAB_MODE_COMMANDLINE],
-    FAB_DEFAULT_CAPACITY: [],
     # FAB_OUTPUT: ["json", "markdown", "plain"],
-    FAB_DEFINITION_LABELS: [],
-    FAB_DEBUG: ["0", "1"],
-    FAB_SHOW_ALL: ["0", "1"],
-    FAB_COMMAND_SUPPORT: [],
-    FAB_AZ_SUBSCRIPTION_ID: [],
-    FAB_AZ_RESOURCE_GROUP: [],
-    FAB_AZ_DEFAULT_LOCATION: [],
-    FAB_AZ_DEFAULT_ADMIN: [],
-    FAB_CACHE_ENABLED: ["0", "1"],
+    FAB_DEBUG_ENABLED: ["false", "true"],
+    FAB_CACHE_ENABLED: ["false", "true"],
+    FAB_SHOW_HIDDEN: ["false", "true"],
+    FAB_LOCAL_DEFINITION_LABELS: [],
+    FAB_LOCAL_COMMAND_YAML: [],
+    FAB_DEFAULT_CAPACITY: [],
+    FAB_DEFAULT_AZ_SUBSCRIPTION_ID: [],
+    FAB_DEFAULT_AZ_RESOURCE_GROUP: [],
+    FAB_DEFAULT_AZ_LOCATION: [],
+    FAB_DEFAULT_AZ_ADMIN: [],
     # Add more keys and their respective allowed values as needed
 }
 

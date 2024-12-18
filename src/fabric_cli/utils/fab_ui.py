@@ -90,7 +90,7 @@ def print_warning(text, command=None):
 def print_error(text_or_exception, command=None):
     escaped_text = ""
     if isinstance(text_or_exception, CustomError):
-        debug = fab_state_config.get_config(fab_constant.FAB_DEBUG) == "1"
+        debug = fab_state_config.get_config(fab_constant.FAB_DEBUG_ENABLED) == "true"
         escaped_text = text_or_exception.formatted_message(debug)
     else:
         # Escape the text to avoid HTML injection and parsing issues

@@ -65,7 +65,7 @@ def _get_workspaces_from_cache(tenant: Tenant) -> list[Workspace]:
 
 
 def get_workspaces(tenant: Tenant) -> list[Workspace]:
-    if state_config.get_config(fab_constant.FAB_CACHE_ENABLED) == "1":
+    if state_config.get_config(fab_constant.FAB_CACHE_ENABLED) == "true":
         return _get_workspaces_from_cache(tenant)
     return _get_workspaces_from_api(tenant)
 
@@ -121,7 +121,7 @@ def _upsert_workspace_to_cache_list(workspace: Workspace):
 
 
 def upsert_workspace_to_cache(workspace: Workspace):
-    if state_config.get_config(fab_constant.FAB_CACHE_ENABLED) == "1":
+    if state_config.get_config(fab_constant.FAB_CACHE_ENABLED) == "true":
         _upsert_workspace_to_cache_list(workspace)
 
 
@@ -137,7 +137,7 @@ def _delete_workspace_from_cache_list(workspace: Workspace):
 
 
 def delete_workspace_from_cache(workspace: Workspace):
-    if state_config.get_config(fab_constant.FAB_CACHE_ENABLED) == "1":
+    if state_config.get_config(fab_constant.FAB_CACHE_ENABLED) == "true":
         _delete_workspace_from_cache_list(workspace)
 
 
@@ -424,7 +424,7 @@ def _get_workspace_items_from_cache(workspace: Workspace) -> list[Item]:
 
 
 def get_workspace_items(workspace: Workspace) -> list[Item]:
-    if state_config.get_config(fab_constant.FAB_CACHE_ENABLED) == "1":
+    if state_config.get_config(fab_constant.FAB_CACHE_ENABLED) == "true":
         return _get_workspace_items_from_cache(workspace)
     return _get_workspace_items_from_api(workspace)
 
@@ -522,7 +522,7 @@ def _get_spark_pools_from_cache(container: VirtualItemContainer) -> list[Virtual
 
 
 def get_spark_pools(container: VirtualItemContainer) -> list[VirtualItem]:
-    if state_config.get_config(fab_constant.FAB_CACHE_ENABLED) == "1":
+    if state_config.get_config(fab_constant.FAB_CACHE_ENABLED) == "true":
         return _get_spark_pools_from_cache(container)
     return _get_spark_pools_from_api(container)
 
@@ -611,7 +611,7 @@ def _get_managed_identities_from_cache(
 
 
 def get_managed_identities(container: VirtualItemContainer) -> list[VirtualItem]:
-    if state_config.get_config(fab_constant.FAB_CACHE_ENABLED) == "1":
+    if state_config.get_config(fab_constant.FAB_CACHE_ENABLED) == "true":
         return _get_managed_identities_from_cache(container)
     return _get_managed_identities_from_api(container)
 
@@ -702,7 +702,7 @@ def _get_managed_private_endpoints_from_cache(
 
 
 def get_managed_private_endpoints(container: VirtualItemContainer) -> list[VirtualItem]:
-    if state_config.get_config(fab_constant.FAB_CACHE_ENABLED) == "1":
+    if state_config.get_config(fab_constant.FAB_CACHE_ENABLED) == "true":
         return _get_managed_private_endpoints_from_cache(container)
     return _get_managed_private_endpoints_from_api(container)
 

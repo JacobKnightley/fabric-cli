@@ -89,13 +89,13 @@ def logout(args):
     # Reset settings
     fab_state_config.set_config(fab_constant.FAB_DEFAULT_CAPACITY, "")
     fab_state_config.set_config(fab_constant.FAB_DEFAULT_CAPACITY_ID, "")
-    fab_state_config.set_config(fab_constant.FAB_DEFINITION_LABELS, "")
+    fab_state_config.set_config(fab_constant.FAB_LOCAL_DEFINITION_LABELS, "")
 
     # Reset Azure settings
-    fab_state_config.set_config(fab_constant.FAB_AZ_SUBSCRIPTION_ID, "")
-    fab_state_config.set_config(fab_constant.FAB_AZ_DEFAULT_ADMIN, "")
-    fab_state_config.set_config(fab_constant.FAB_AZ_RESOURCE_GROUP, "")
-    fab_state_config.set_config(fab_constant.FAB_AZ_DEFAULT_LOCATION, "")
+    fab_state_config.set_config(fab_constant.FAB_DEFAULT_AZ_SUBSCRIPTION_ID, "")
+    fab_state_config.set_config(fab_constant.FAB_DEFAULT_AZ_ADMIN, "")
+    fab_state_config.set_config(fab_constant.FAB_DEFAULT_AZ_RESOURCE_GROUP, "")
+    fab_state_config.set_config(fab_constant.FAB_DEFAULT_AZ_LOCATION, "")
 
     utils_ui.print_done("Logged out of Fabric account")
 

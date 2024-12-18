@@ -15,8 +15,9 @@ from fabric_cli.core.fab_types import (
     VirtualWorkspaceItemType,
 )
 from fabric_cli.core import fab_state_config as fab_state_config
-from fabric_cli.core import fab_constant
 from fabric_cli.core.fab_context import Context
+
+from fabric_cli.fs import fab_fs as fs
 
 from fabric_cli.utils import fab_util as utils
 from fabric_cli.utils import fab_ui as utils_ui
@@ -185,14 +186,7 @@ def _rm_virtual_item(virtual_item: VirtualItem, args, force_delete):
 def _rm_virtual_ws_item(virtual_ws_item: VirtualWorkspaceItem, args, force_delete):
 
     if virtual_ws_item.get_item_type() == VirtualWorkspaceItemType.CAPACITY:
-        # TODO: Obtain the subscription_id and resource_group from the item
-        args.subscription_id = fab_state_config.get_config(
-            fab_constant.FAB_AZ_SUBSCRIPTION_ID
-        )
-        args.resource_group_name = fab_state_config.get_config(
-            fab_constant.FAB_AZ_RESOURCE_GROUP
-        )
-        args.name = virtual_ws_item.get_short_name()
+        fs._fill_capacity_args(virtual_ws_item, args)
 
         if capacity_api.delete_capacity(args, force_delete):
             # Remove from mem_store

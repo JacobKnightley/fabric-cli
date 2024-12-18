@@ -15,12 +15,14 @@ from fabric_cli.core.fab_types import (
     VirtualItemType,
     VirtualWorkspaceItemType,
 )
-from fabric_cli.core import fab_constant, fab_state_config, fab_logger
+from fabric_cli.core import fab_constant, fab_logger
 from fabric_cli.utils import fab_util as utils
 from fabric_cli.utils import fab_ui as utils_ui
 from fabric_cli.utils import fab_jmespath as utils_jmespath
 from fabric_cli.utils import fab_storage as utils_storage
 from fabric_cli.utils.fab_custom_exception import CustomError
+
+from fabric_cli.fs import fab_fs as fs
 
 from fabric_cli.client import fab_api_shortcuts as shortcut_api
 from fabric_cli.client import fab_api_workspace as workspace_api
@@ -132,13 +134,7 @@ def _get_virtual_ws_item(virtual_ws_item: VirtualWorkspaceItem, args):
 
 
 def _get_capacity(virtual_ws_item: VirtualWorkspaceItem, args, debug=True):
-    args.subscription_id = fab_state_config.get_config(
-        fab_constant.FAB_AZ_SUBSCRIPTION_ID
-    )
-    args.resource_group_name = fab_state_config.get_config(
-        fab_constant.FAB_AZ_RESOURCE_GROUP
-    )
-    args.name = virtual_ws_item.get_short_name()
+    fs._fill_capacity_args(virtual_ws_item, args)
     response = capacity_api.get_capacity(args)
 
     if response.status_code == 200:

@@ -239,10 +239,10 @@ def test_get_item_with_definition(monkeypatch):
 def test_get_capacity_settings(monkeypatch):
 
     _config = {
-        fab_constant.FAB_AZ_SUBSCRIPTION_ID: None,
-        fab_constant.FAB_AZ_RESOURCE_GROUP: None,
-        fab_constant.FAB_AZ_DEFAULT_LOCATION: None,
-        fab_constant.FAB_AZ_DEFAULT_ADMIN: None,
+        fab_constant.FAB_DEFAULT_AZ_SUBSCRIPTION_ID: None,
+        fab_constant.FAB_DEFAULT_AZ_RESOURCE_GROUP: None,
+        fab_constant.FAB_DEFAULT_AZ_LOCATION: None,
+        fab_constant.FAB_DEFAULT_AZ_ADMIN: None,
     }
 
     def mock_get_config(key):
@@ -256,7 +256,7 @@ def test_get_capacity_settings(monkeypatch):
     assert e.value.status_code == fab_constant.ERROR_INVALID_INPUT
     assert e.value.message.startswith("Azure subscription ID is not set")
 
-    _config[fab_constant.FAB_AZ_SUBSCRIPTION_ID] = "sub_id"
+    _config[fab_constant.FAB_DEFAULT_AZ_SUBSCRIPTION_ID] = "sub_id"
 
     with pytest.raises(utils.CustomError) as e:
         utils.get_capacity_settings()
@@ -264,7 +264,7 @@ def test_get_capacity_settings(monkeypatch):
     assert e.value.status_code == fab_constant.ERROR_INVALID_INPUT
     assert e.value.message.startswith("Azure resource group is not set")
 
-    _config[fab_constant.FAB_AZ_RESOURCE_GROUP] = "rg"
+    _config[fab_constant.FAB_DEFAULT_AZ_RESOURCE_GROUP] = "rg"
 
     with pytest.raises(utils.CustomError) as e:
         utils.get_capacity_settings()
@@ -272,7 +272,7 @@ def test_get_capacity_settings(monkeypatch):
     assert e.value.status_code == fab_constant.ERROR_INVALID_INPUT
     assert e.value.message.startswith("Azure default location is not set")
 
-    _config[fab_constant.FAB_AZ_DEFAULT_LOCATION] = "loc"
+    _config[fab_constant.FAB_DEFAULT_AZ_LOCATION] = "loc"
 
     with pytest.raises(utils.CustomError) as e:
         utils.get_capacity_settings()
@@ -280,7 +280,7 @@ def test_get_capacity_settings(monkeypatch):
     assert e.value.status_code == fab_constant.ERROR_INVALID_INPUT
     assert e.value.message.startswith("Azure default admin is not set")
 
-    _config[fab_constant.FAB_AZ_DEFAULT_ADMIN] = "admin"
+    _config[fab_constant.FAB_DEFAULT_AZ_ADMIN] = "admin"
 
     result = utils.get_capacity_settings()
     assert result == ("admin", "loc", "sub_id", "rg")

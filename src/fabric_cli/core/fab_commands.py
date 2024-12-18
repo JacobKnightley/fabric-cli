@@ -124,7 +124,7 @@ def get_command_support_dict():
     default_yaml_file = os.path.join(
         os.path.dirname(os.path.abspath(__file__)), "fab_config", "command_support.yaml"
     )
-    yaml_file = fab_state_config.get_config(fab_constant.FAB_COMMAND_SUPPORT)
+    yaml_file = fab_state_config.get_config(fab_constant.FAB_LOCAL_COMMAND_YAML)
     if not yaml_file:
         yaml_file = default_yaml_file
 

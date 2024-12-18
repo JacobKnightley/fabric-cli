@@ -1,3 +1,4 @@
+import json
 from fabric_cli.core import fab_constant
 from fabric_cli.core import fab_state_config as state_config
 from fabric_cli.core.fab_hiearchy import (
@@ -7,6 +8,8 @@ from fabric_cli.core.fab_hiearchy import (
 )
 from fabric_cli.core.fab_types import VirtualWorkspaceItemType, ItemType
 from fabric_cli.utils import fab_mem_store as utils_mem_store
+from fabric_cli.utils.fab_custom_exception import CustomError
+from fabric_cli.fs import fab_fs as fs
 
 from fabric_cli.client import fab_api_capacity as capacity_api
 from fabric_cli.client import fab_api_mirroring as mirroring_api
@@ -23,20 +26,17 @@ def exec_command(args, context: FabricElement):
 # Virtual Workspace Items - Capacity
 
 
+def _start_capacity(virtual_ws_item: VirtualWorkspaceItem, args, force_start):
+    fs._fill_capacity_args(virtual_ws_item, args)
+
+    if capacity_api.resume_capacity(args, force_start):
+        utils_mem_store.delete_capacity_from_cache(virtual_ws_item)
+
+
 def _start_virtual_ws_item(virtual_ws_item: VirtualWorkspaceItem, args, force_start):
 
     if virtual_ws_item.get_item_type() == VirtualWorkspaceItemType.CAPACITY:
-        args.subscription_id = state_config.get_config(
-            fab_constant.FAB_AZ_SUBSCRIPTION_ID
-        )
-        args.resource_group_name = state_config.get_config(
-            fab_constant.FAB_AZ_RESOURCE_GROUP
-        )
-        args.name = virtual_ws_item.get_short_name()
-
-        if capacity_api.resume_capacity(args, force_start):
-            # TODO discuss with J
-            utils_mem_store.delete_capacity_from_cache(virtual_ws_item)
+        _start_capacity(virtual_ws_item, args, force_start)
 
 
 # Items - Mirrored DB

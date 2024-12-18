@@ -119,7 +119,7 @@ def set_test_user_agent(monkeypatch):
 
 @pytest.fixture(scope="class")
 def workspace(vcr_instance):
-    state_config.set_config(fab_constant.FAB_CACHE_ENABLED, "0")
+    state_config.set_config(fab_constant.FAB_CACHE_ENABLED, "false")
     cassette_name = "class_setup.yaml"
     delete_cassette_if_record_mode_all(vcr_instance, cassette_name)
 
@@ -135,7 +135,7 @@ def workspace(vcr_instance):
 
 @pytest.fixture()
 def lakehouse(vcr_instance, cassette_name, workspace):
-    state_config.set_config(fab_constant.FAB_CACHE_ENABLED, "0")
+    state_config.set_config(fab_constant.FAB_CACHE_ENABLED, "false")
     # For function-level fixtures, use the test's specific recording file
     lakehouse_name = f"{generate_random_string(vcr_instance, cassette_name)}.Lakehouse"
     lakehouse_path = os.path.join(workspace, lakehouse_name)
@@ -147,7 +147,7 @@ def lakehouse(vcr_instance, cassette_name, workspace):
 
 @pytest.fixture()
 def sparkpool(vcr_instance, cassette_name, workspace):
-    state_config.set_config(fab_constant.FAB_CACHE_ENABLED, "0")
+    state_config.set_config(fab_constant.FAB_CACHE_ENABLED, "false")
     # For function-level fixtures, use the test's specific recording file
     sparkpool_name = (
         f".sparkpools/{generate_random_string(vcr_instance, cassette_name)}.SparkPool"
@@ -160,7 +160,7 @@ def sparkpool(vcr_instance, cassette_name, workspace):
 
 
 def mkdir(element_full_path):
-    state_config.set_config(fab_constant.FAB_CACHE_ENABLED, "0")
+    state_config.set_config(fab_constant.FAB_CACHE_ENABLED, "false")
     args = argparse.Namespace(
         command="mkdir",
         command_path="mkdir",
@@ -173,7 +173,7 @@ def mkdir(element_full_path):
 
 
 def rm(element_full_path):
-    state_config.set_config(fab_constant.FAB_CACHE_ENABLED, "0")
+    state_config.set_config(fab_constant.FAB_CACHE_ENABLED, "false")
     args = argparse.Namespace(
         command="rm", command_path="rm", path=element_full_path, force=True
     )
@@ -198,12 +198,12 @@ def delete_cassette_if_record_mode_all(vcr_instance, cassette_name):
 # region mock fixtures
 @pytest.fixture(autouse=True)
 def disable_cache(monkeypatch):
-    state_config.set_config(fab_constant.FAB_CACHE_ENABLED, "0")
+    state_config.set_config(fab_constant.FAB_CACHE_ENABLED, "false")
 
 
 @pytest.fixture(autouse=True)
 def disable_debug(monkeypatch):
-    state_config.set_config(fab_constant.FAB_DEBUG, "0")
+    state_config.set_config(fab_constant.FAB_DEBUG_ENABLED, "false")
 
 
 @pytest.fixture

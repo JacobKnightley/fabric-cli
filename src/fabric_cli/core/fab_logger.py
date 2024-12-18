@@ -27,7 +27,7 @@ def log_warning(message, command=None):
 
 def log_debug(message):
     """Print a debug message."""
-    if fab_state_config.get_config(fab_constant.FAB_DEBUG) == "1":
+    if fab_state_config.get_config(fab_constant.FAB_DEBUG_ENABLED) == "true":
         formatted_message = f"[debug] {message}"
         utils_ui.print_grey(formatted_message)
 
@@ -39,7 +39,7 @@ def log_info(message):
 
 
 def log_progress(message, progress=None):
-    if fab_state_config.get_config(fab_constant.FAB_DEBUG) == "1":
+    if fab_state_config.get_config(fab_constant.FAB_DEBUG_ENABLED) == "true":
         formatted_message = f"[debug] {message}"
         utils_ui.print_progress(formatted_message, progress)
 
@@ -48,7 +48,7 @@ def log_debug_http_request(
     method, url, headers, timeout_sec, attempt=1, json=None, data=None, files=None
 ):
     """Logs a http request debug message if FAB_DEBUG is enabled."""
-    if fab_state_config.get_config(fab_constant.FAB_DEBUG) != "1":
+    if fab_state_config.get_config(fab_constant.FAB_DEBUG_ENABLED) != "true":
         return
 
     logger = get_logger()
@@ -93,7 +93,7 @@ def log_debug_http_request(
 
 def log_debug_http_response(status_code, headers, response_text):
     """Logs a http response debug message if FAB_DEBUG is enabled."""
-    if fab_state_config.get_config(fab_constant.FAB_DEBUG) != "1":
+    if fab_state_config.get_config(fab_constant.FAB_DEBUG_ENABLED) != "true":
         return
 
     logger = get_logger()
@@ -141,7 +141,7 @@ def log_debug_http_request_exception(e):
     This function is intended to be used when an HTTP request fails and raises a
     RequestException. It logs the exception details to help with debugging.
     """
-    if fab_state_config.get_config(fab_constant.FAB_DEBUG) != "1":
+    if fab_state_config.get_config(fab_constant.FAB_DEBUG_ENABLED) != "true":
         return
 
     logger = get_logger()
