@@ -330,7 +330,7 @@ def _process_params(args, item: Item):
         # Parameters in name:type=value format, separated by commas
         # Example: -P param1:str=hello,param2:int=123,param3:object={"key":{"key":2},"key":"value"}},param4:int=2
         # Build a regular expression to validate the format and extract the parameters
-        pattern = r"((?:\w+:\w+=.+?)(?=(?:,\w+:\w+)|$))"
+        pattern = r"((?:\w+:\w+=.+?)(?=(?:,\w+:\w+=)|$))"
         matches = re.findall(pattern, norm_params)
         if not matches:
             raise CustomError(
