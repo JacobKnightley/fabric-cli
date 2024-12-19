@@ -63,9 +63,7 @@ def _ls_acls_workspace(workspace: Workspace, args):
                 elif service_principal_details:
                     identity = service_principal_details.get("aadAppId")
                 elif group_details:
-                    identity = principal.get(
-                        "displayName"
-                    )  # group_details.get("groupType")
+                    identity = principal.get("displayName")
 
                 sorted_acls.append(
                     {

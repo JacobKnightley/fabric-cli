@@ -31,12 +31,9 @@ def exec_command(args, context: FabricElement):
 
 def _check_if_element_exists(element: FabricElement, args):
 
-    try:
-        if element.get_id():
-            utils_ui.print_done(f"{fab_constant.INFO_EXISTS_TRUE}")
-        else:
-            utils_ui.print_done(f"{fab_constant.INFO_EXISTS_FALSE}")
-    except Exception as e:
+    if element.get_id():
+        utils_ui.print_done(f"{fab_constant.INFO_EXISTS_TRUE}")
+    else:
         utils_ui.print_done(f"{fab_constant.INFO_EXISTS_FALSE}")
 
 
