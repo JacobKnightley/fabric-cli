@@ -177,26 +177,33 @@ def _rm_virtual_item(virtual_item: VirtualItem, args, force_delete):
             # Remove from mem_store
             utils_mem_store.delete_managed_private_endpoint_from_cache(virtual_item)
         return
-    
+
     if virtual_item.get_item_type() == VirtualItemType.EXTERNAL_DATA_SHARE:
-        fab_logger.log_warning("Ensure tenant setting is enabled for External data sharing")
-        
+        fab_logger.log_warning(
+            "Ensure tenant setting is enabled for External data sharing"
+        )
+
         args.ws_id = virtual_item.get_workspace_id()
         args.id = virtual_item.get_id()
         args.name = virtual_item.get_name()
 
         ws_items = utils_mem_store.get_workspace_items(virtual_item.get_workspace())
         for item in ws_items:
-            if item.get_item_type() in utils.item_types_supporting_external_data_shares():
-                _item_external_data_shares = utils_mem_store._get_external_data_shares_for_item(virtual_item.get_workspace(), item)
+            if (
+                item.get_item_type()
+                in utils.item_types_supporting_external_data_shares()
+            ):
+                _item_external_data_shares = (
+                    utils_mem_store._get_external_data_shares_for_item(
+                        virtual_item.get_workspace(), item
+                    )
+                )
                 for _item_external_data_share in _item_external_data_shares:
-                        if _item_external_data_share.get_id() == virtual_item.get_id():
-                            args.item_id = item.get_id()
-                            break
+                    if _item_external_data_share.get_id() == virtual_item.get_id():
+                        args.item_id = item.get_id()
+                        break
 
-        if item_api.revoke_item_external_data_share(
-            args, force_delete
-        ):
+        if item_api.revoke_item_external_data_share(args, force_delete):
             # Remove from mem_store
             utils_mem_store.delete_managed_private_endpoint_from_cache(virtual_item)
         return

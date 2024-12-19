@@ -494,8 +494,9 @@ def build_virtual_item_cache_key(container: VirtualItemContainer):
 # This is necessary because unnamed and named arguments generate different cache keys
 # by default, and we need to be able to generate the same cache key for the same arguments
 def build_virtual_item_id_cache_key(container: VirtualItemContainer, item: Item):
-    return keys.hashkey(container.get_tenant_id(), container.get_workspace_id(), item.get_id())
-
+    return keys.hashkey(
+        container.get_tenant_id(), container.get_workspace_id(), item.get_id()
+    )
 
 
 # Virtual Items - Spark Pools
@@ -791,10 +792,16 @@ def _get_external_data_shares(container: Workspace) -> list[VirtualItem]:
     args.ws_id = container.get_workspace_id()
 
     ws_items = get_workspace_items(container)
-    item_types_supporting_external_data_shares = [ItemType.LAKEHOUSE, ItemType.KQL_DATABASE, ItemType.WAREHOUSE]
+    item_types_supporting_external_data_shares = [
+        ItemType.LAKEHOUSE,
+        ItemType.KQL_DATABASE,
+        ItemType.WAREHOUSE,
+    ]
     for item in ws_items:
         if item.get_item_type() in item_types_supporting_external_data_shares:
-            external_data_shares_for_item = _get_external_data_shares_for_item(container, item)
+            external_data_shares_for_item = _get_external_data_shares_for_item(
+                container, item
+            )
             for eds in external_data_shares_for_item:
                 external_data_shares.append(eds)
 
@@ -802,7 +809,9 @@ def _get_external_data_shares(container: Workspace) -> list[VirtualItem]:
 
 
 @cached(TTLCache(maxsize=1024, ttl=600), key=build_virtual_item_id_cache_key)
-def _get_external_data_shares_for_item(container: Workspace, item: Item) -> list[VirtualItem]:
+def _get_external_data_shares_for_item(
+    container: Workspace, item: Item
+) -> list[VirtualItem]:
     """
     Get Item external data shares
     Returns:
@@ -867,14 +876,15 @@ def get_external_data_share_id(container: VirtualItemContainer, name) -> str:
 
 
 def upsert_external_data_share_to_cache(
-    external_data_share: VirtualItem,
-    item: Item
+    external_data_share: VirtualItem, item: Item
 ) -> None:
     # TODO: Improve logic
     invalidate_external_data_share_cache(external_data_share.get_parent(), item)
 
 
-def invalidate_external_data_share_cache(container: VirtualItemContainer, item: Item) -> None:
+def invalidate_external_data_share_cache(
+    container: VirtualItemContainer, item: Item
+) -> None:
     # TODO: Improve logic
     # Invalidation of the cache for the workspace Item
     item_cache_key = build_virtual_item_id_cache_key(container, item)

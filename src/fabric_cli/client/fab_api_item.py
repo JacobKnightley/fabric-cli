@@ -155,7 +155,9 @@ def create_item_external_data_share(args, payload=None):
 def get_item_external_data_share(args):
     """https://learn.microsoft.com/en-us/rest/api/fabric/core/external-data-shares/get-external-data-share?tabs=HTTP"""
 
-    args.uri = f"workspaces/{args.ws_id}/items/{args.item_id}/externalDataShares/{args.id}"
+    args.uri = (
+        f"workspaces/{args.ws_id}/items/{args.item_id}/externalDataShares/{args.id}"
+    )
 
     args.method = "get"
 

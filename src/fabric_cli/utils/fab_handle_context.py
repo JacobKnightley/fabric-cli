@@ -542,7 +542,7 @@ def _handle_path_in_vic(
             )
             context.append(managed_private_endpoint)
             return process_path_part(path_parts, context, raise_error)
-        
+
         case VirtualItemType.EXTERNAL_DATA_SHARE:
             _external_data_share_id = _get_external_data_share_id(
                 cur_ctxt, f"{item_name}.{str(item_type)}", raise_error

@@ -95,7 +95,7 @@ def delete_gateway_member(args, bypass_confirmation=False):
 def acl_list_from_gateway(args):
     """https://learn.microsoft.com/en-us/rest/api/fabric/core/gateways/list-gateway-role-assignments?tabs=HTTP"""
 
-    args.uri = f"gateways/{args.id}/roleAssignments"
+    args.uri = f"gateways/{args.gw_id}/roleAssignments"
     args.method = "get"
 
     response = fabric_api.do_request(args)
@@ -106,7 +106,7 @@ def acl_list_from_gateway(args):
 def acl_delete_from_gateway(args):
     """https://learn.microsoft.com/en-us/rest/api/fabric/core/gateways/delete-gateway-role-assignment?tabs=HTTP"""
 
-    args.uri = f"gateways/{args.id}/roleAssignments/{args.id}"
+    args.uri = f"gateways/{args.gw_id}/roleAssignments/{args.id}"
     args.method = "delete"
 
     response = fabric_api.do_request(args)
@@ -117,7 +117,7 @@ def acl_delete_from_gateway(args):
 def acl_add_for_gateway(args, payload):
     """https://learn.microsoft.com/en-us/rest/api/fabric/core/gateways/add-gateway-role-assignment?tabs=HTTP"""
 
-    args.uri = f"gateways/{args.id}/roleAssignments"
+    args.uri = f"gateways/{args.gw_id}/roleAssignments"
     args.method = "post"
 
     response = fabric_api.do_request(args, data=payload)
@@ -128,7 +128,7 @@ def acl_add_for_gateway(args, payload):
 def acl_update_for_gateway(args, payload):
     """https://learn.microsoft.com/en-us/rest/api/fabric/core/gateways/update-gateway-role-assignment?tabs=HTTP"""
 
-    args.uri = f"gateways/{args.id}/roleAssignments/{args.id}"
+    args.uri = f"gateways/{args.gw_id}/roleAssignments/{args.id}"
     args.method = "patch"
 
     response = fabric_api.do_request(args, data=payload)
@@ -139,7 +139,7 @@ def acl_update_for_gateway(args, payload):
 def acl_get_for_gateway(args):
     """https://learn.microsoft.com/en-us/rest/api/fabric/core/gateways/get-gateway-role-assignment?tabs=HTTP"""
 
-    args.uri = f"gateways/{args.id}/roleAssignments/{args.id}"
+    args.uri = f"gateways/{args.gw_id}/roleAssignments/{args.id}"
     args.method = "get"
 
     response = fabric_api.do_request(args)

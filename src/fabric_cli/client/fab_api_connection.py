@@ -75,7 +75,7 @@ def list_supported_connection_types(args):
 def acl_list_from_connection(args):
     """https://learn.microsoft.com/en-us/rest/api/fabric/core/connections/list-connection-role-assignments?tabs=HTTP"""
 
-    args.uri = f"connections/{args.id}/roleAssignments"
+    args.uri = f"connections/{args.con_id}/roleAssignments"
     args.method = "get"
 
     response = fabric_api.do_request(args)
@@ -86,7 +86,7 @@ def acl_list_from_connection(args):
 def acl_delete_from_connection(args):
     """https://learn.microsoft.com/en-us/rest/api/fabric/core/connections/delete-connection-role-assignment?tabs=HTTP"""
 
-    args.uri = f"connections/{args.id}/roleAssignments/{args.id}"
+    args.uri = f"connections/{args.con_id}/roleAssignments/{args.id}"
     args.method = "delete"
 
     response = fabric_api.do_request(args)
@@ -97,7 +97,7 @@ def acl_delete_from_connection(args):
 def acl_add_for_connection(args, payload):
     """https://learn.microsoft.com/en-us/rest/api/fabric/core/connections/add-connection-role-assignment?tabs=HTTP"""
 
-    args.uri = f"connections/{args.id}/roleAssignments"
+    args.uri = f"connections/{args.con_id}/roleAssignments"
     args.method = "post"
 
     response = fabric_api.do_request(args, data=payload)
@@ -108,7 +108,7 @@ def acl_add_for_connection(args, payload):
 def acl_update_for_connection(args, payload):
     """https://learn.microsoft.com/en-us/rest/api/fabric/core/connections/update-connection-role-assignment?tabs=HTTP"""
 
-    args.uri = f"connections/{args.id}/roleAssignments/{args.id}"
+    args.uri = f"connections/{args.con_id}/roleAssignments/{args.id}"
     args.method = "patch"
 
     response = fabric_api.do_request(args, data=payload)
@@ -119,7 +119,7 @@ def acl_update_for_connection(args, payload):
 def acl_get_for_connection(args):
     """https://learn.microsoft.com/en-us/rest/api/fabric/core/connections/get-connection-role-assignment?tabs=HTTP"""
 
-    args.uri = f"connections/{args.id}/roleAssignments/{args.id}"
+    args.uri = f"connections/{args.con_id}/roleAssignments/{args.id}"
     args.method = "get"
 
     response = fabric_api.do_request(args)

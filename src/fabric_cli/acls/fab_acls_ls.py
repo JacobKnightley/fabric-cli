@@ -6,14 +6,17 @@ from fabric_cli.core.fab_hiearchy import (
     Workspace,
     Item,
     OneLakeItem,
+    VirtualWorkspaceItem,
 )
-from fabric_cli.core.fab_types import ItemType
+from fabric_cli.core.fab_types import ItemType, VirtualWorkspaceItemType
 from fabric_cli.utils import fab_ui as utils_ui
 from fabric_cli.utils.fab_custom_exception import CustomError, FabricAPIError
 
 from fabric_cli.client import fab_api_item as api_items
 from fabric_cli.client import fab_api_onelake as api_onelake
 from fabric_cli.client import fab_api_workspace as api_workspaces
+from fabric_cli.client import fab_api_gateway as api_gateways
+from fabric_cli.client import fab_api_connection as api_connections
 
 
 def exec_command(args, context: FabricElement):
@@ -24,6 +27,9 @@ def exec_command(args, context: FabricElement):
     elif isinstance(context, Item):
         fab_logger.log_warning("Requires Fabric admin role to view")
         _ls_acls_item(context, args)
+    elif isinstance(context, VirtualWorkspaceItem):
+        fab_logger.log_warning("Requires Fabric admin role to view")
+        _ls_acls_vwitem(context, args)
     elif (
         isinstance(context, OneLakeItem)
         and context.get_parent().get_item_type() == ItemType.LAKEHOUSE
@@ -212,3 +218,79 @@ def _ls_acls_onelake(context: OneLakeItem, args):
             )
         else:
             raise
+
+
+# Virtual Workspace Items
+
+
+def _ls_acls_vwitem(item: VirtualWorkspaceItem, args):
+
+    match item.get_item_type():
+        case VirtualWorkspaceItemType.GATEWAY:
+            _ls_acls_gateway(item, args)
+        case VirtualWorkspaceItemType.CONNECTION:
+            _ls_acls_connection(item, args)
+        case _:
+            raise CustomError("Not supported", fab_constant.ERROR_NOT_SUPPORTED)
+
+
+def _ls_acls_gateway(gateway: VirtualWorkspaceItem, args):
+    show_all = bool(args.long)
+    args.gw_id = gateway.get_id()
+    response = api_gateways.acl_list_from_gateway(args)
+
+    if response.status_code == 200:
+        data = json.loads(response.text)
+        access_details = data["value"]
+
+        if access_details:
+            sorted_acls = []
+
+            for acl in access_details:
+                sorted_acls.append(
+                    {
+                        "id": acl["id"],
+                        "role": acl["role"],
+                        "principalId": acl["principal"]["id"],
+                        "principalType": acl["principal"]["type"],
+                    }
+                )
+
+            sorted_acls = sorted(sorted_acls, key=lambda acl: acl["role"])
+            columns = (
+                ["id", "role", "principalId", "principalType"]
+                if show_all
+                else ["role", "principalId", "principalType"]
+            )
+            utils_ui.print_entries_unix_style(sorted_acls, columns, header=True)
+
+
+def _ls_acls_connection(connection: VirtualWorkspaceItem, args):
+    show_all = bool(args.long)
+    args.con_id = connection.get_id()
+    response = api_connections.acl_list_from_connection(args)
+
+    if response.status_code == 200:
+        data = json.loads(response.text)
+        access_details = data["value"]
+
+        if access_details:
+            sorted_acls = []
+
+            for acl in access_details:
+                sorted_acls.append(
+                    {
+                        "id": acl["id"],
+                        "role": acl["role"],
+                        "principalId": acl["principal"]["id"],
+                        "principalType": acl["principal"]["type"],
+                    }
+                )
+
+            sorted_acls = sorted(sorted_acls, key=lambda acl: acl["role"])
+            columns = (
+                ["id", "role", "principalId", "principalType"]
+                if show_all
+                else ["role", "principalId", "principalType"]
+            )
+            utils_ui.print_entries_unix_style(sorted_acls, columns, header=True)

@@ -6,8 +6,9 @@ from fabric_cli.core.fab_hiearchy import (
     Workspace,
     Item,
     OneLakeItem,
+    VirtualWorkspaceItem,
 )
-from fabric_cli.core.fab_types import ItemType
+from fabric_cli.core.fab_types import ItemType, VirtualWorkspaceItemType
 from fabric_cli.utils import fab_util as utils
 from fabric_cli.utils import fab_ui as utils_ui
 from fabric_cli.utils import fab_storage as utils_storage
@@ -17,6 +18,8 @@ from fabric_cli.utils.fab_custom_exception import CustomError, FabricAPIError
 from fabric_cli.client import fab_api_item as api_items
 from fabric_cli.client import fab_api_workspace as api_workspaces
 from fabric_cli.client import fab_api_onelake as api_onelake
+from fabric_cli.client import fab_api_gateway as api_gateway
+from fabric_cli.client import fab_api_connection as api_connection
 
 
 def exec_command(args, context: FabricElement):
@@ -30,6 +33,9 @@ def exec_command(args, context: FabricElement):
     elif isinstance(context, Item):
         fab_logger.log_warning("Requires Fabric admin role to view")
         _get_acls_item(context, args)
+    elif isinstance(context, VirtualWorkspaceItem):
+        fab_logger.log_warning("Requires Fabric admin role to view")
+        _get_acls_virtual_ws_item(context, args)
     elif (
         isinstance(context, OneLakeItem)
         and context.get_parent().get_item_type() == ItemType.LAKEHOUSE
@@ -122,3 +128,50 @@ def _get_acls_onelake(context: OneLakeItem, args):
             )
         else:
             raise e
+
+
+def _get_acls_virtual_ws_item(item: VirtualWorkspaceItem, args):
+
+    match item.get_item_type():
+        case VirtualWorkspaceItemType.GATEWAY:
+            _get_acls_gateway(item, args)
+        case VirtualWorkspaceItemType.CONNECTION:
+            _get_acls_connection(item, args)
+        case _:
+            raise CustomError("Not supported", fab_constant.ERROR_NOT_SUPPORTED)
+
+
+def _get_acls_gateway(gateway: VirtualWorkspaceItem, args):
+    gw_id = gateway.get_id()
+
+    args.gw_id = gw_id
+    response = api_gateway.acl_list_from_gateway(args)
+
+    if response.status_code == 200:
+        data = json.loads(response.text)
+        json_path_response = utils_jmespath.search(data["value"], args.query)
+
+    if args.output:
+        utils_storage.do_output(
+            data=json_path_response, file_name=gateway.get_name(), args=args
+        )
+    elif json_path_response:
+        utils_ui.print_grey(json_path_response)
+
+
+def _get_acls_connection(connection: VirtualWorkspaceItem, args):
+    con_id = connection.get_id()
+
+    args.con_id = con_id
+    response = api_connection.acl_list_from_connection(args)
+
+    if response.status_code == 200:
+        data = json.loads(response.text)
+        json_path_response = utils_jmespath.search(data["value"], args.query)
+
+    if args.output:
+        utils_storage.do_output(
+            data=json_path_response, file_name=connection.get_name(), args=args
+        )
+    elif json_path_response:
+        utils_ui.print_grey(json_path_response)

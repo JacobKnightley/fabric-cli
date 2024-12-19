@@ -11,7 +11,11 @@ from fabric_cli.core.fab_hiearchy import (
     VirtualItemContainer,
 )
 from fabric_cli.core import fab_constant, fab_state_config, fab_logger
-from fabric_cli.core.fab_types import ItemType, VirtualWorkspaceType, VirtualItemContainerType
+from fabric_cli.core.fab_types import (
+    ItemType,
+    VirtualWorkspaceType,
+    VirtualItemContainerType,
+)
 from fabric_cli.fs import fab_fs as fs
 from fabric_cli.utils import fab_util as utils
 from fabric_cli.utils import fab_ui as utils_ui
@@ -448,9 +452,7 @@ def _ls_managed_private_endpoints(vic: VirtualItemContainer, args, show_details)
 def _ls_external_data_shares(vic: VirtualItemContainer, args, show_details):
     fab_logger.log_warning("Ensure tenant setting is enabled for External data sharing")
 
-    external_data_shares = utils_mem_store._get_external_data_shares(
-        vic.get_parent()
-    )
+    external_data_shares = utils_mem_store._get_external_data_shares(vic.get_parent())
 
     if external_data_shares:
         sorted_external_data_shares = sorted(
@@ -469,31 +471,49 @@ def _ls_external_data_shares(vic: VirtualItemContainer, args, show_details):
                 "id",
                 "status",
                 "itemId",
-                #"creatorPrincipal",
-                #"expirationTimeUtc",
-                #"invitationUrl",
-                #"paths",
-                #"recipient",
-                #"workspaceId",
+                # "creatorPrincipal",
+                # "expirationTimeUtc",
+                # "invitationUrl",
+                # "paths",
+                # "recipient",
+                # "workspaceId",
             ]
             eds_detail_col_enrich = "itemName"
 
             args.ws_id = vic.get_workspace_id()
             ws_items = utils_mem_store.get_workspace_items(vic.get_parent())
             for item in ws_items:
-                if item.get_item_type() in utils.item_types_supporting_external_data_shares():
+                if (
+                    item.get_item_type()
+                    in utils.item_types_supporting_external_data_shares()
+                ):
                     args.item_id = item.get_id()
                     response = item_api.list_item_external_data_shares(args)
                     if response.status_code in {200, 201}:
-                        _item_external_data_shares: list = json.loads(response.text)["value"]
+                        _item_external_data_shares: list = json.loads(response.text)[
+                            "value"
+                        ]
                         for _item_external_data_share in _item_external_data_shares:
                             for external_data_share in sorted_external_data_shares:
-                                if _item_external_data_share["id"] == external_data_share["id"]:
+                                if (
+                                    _item_external_data_share["id"]
+                                    == external_data_share["id"]
+                                ):
                                     for col in eds_detail_cols:
-                                        external_data_share[col] = _item_external_data_share.get(col, "Unknown")
-                                    external_data_share[eds_detail_col_enrich] = item.get_full_name()
+                                        external_data_share[col] = (
+                                            _item_external_data_share.get(
+                                                col, "Unknown"
+                                            )
+                                        )
+                                    external_data_share[eds_detail_col_enrich] = (
+                                        item.get_full_name()
+                                    )
 
-        columns = base_cols + eds_detail_cols + [eds_detail_col_enrich] if show_details else base_cols
+        columns = (
+            base_cols + eds_detail_cols + [eds_detail_col_enrich]
+            if show_details
+            else base_cols
+        )
         utils_ui.print_entries_unix_style(
             sorted_external_data_shares, columns, header=show_details
         )
