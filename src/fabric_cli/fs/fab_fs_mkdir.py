@@ -43,7 +43,10 @@ from fabric_cli.client import fab_api_vnet as vnet_api
 
 def exec_command(args, context: FabricElement):
 
-    args.params = utils.get_dict_from_params(args.params, max_depth=1)
+    if isinstance(context, VirtualWorkspaceItem) and context.get_item_type() == VirtualItemType.SPARK_POOL:
+        args.params = utils.get_dict_from_params(args.params, max_depth=1)
+    else:
+        args.params = utils.get_dict_from_params(args.params)
 
     if isinstance(context, Workspace):
         _mkdir_workspace(context, args)
@@ -563,6 +566,8 @@ def _mkdir_virtual_item(virtual_item: VirtualItem, args):
             _mkdir_managed_identity(virtual_item, args)
         case VirtualItemType.MANAGED_PRIVATE_ENDPOINT:
             _mkdir_managed_private_endpoint(virtual_item, args)
+        case VirtualItemType.EXTERNAL_DATA_SHARE:
+            _mkdir_external_data_share(virtual_item, args)
         case _ as x:
             raise CustomError(
                 f"{str(x)} not supported", fab_constant.ERROR_NOT_SUPPORTED
@@ -704,6 +709,72 @@ def _mkdir_managed_private_endpoint(managed_private_endpoint: VirtualItem, args)
         # Add to mem_store
         utils_mem_store.upsert_managed_private_endpoint_to_cache(
             managed_private_endpoint
+        )
+
+
+# Virtual Items - External Data Share
+
+
+def _mkdir_external_data_share(external_data_share: VirtualItem, args):
+    fab_logger.log_warning("Ensure tenant setting is enabled for External data sharing")
+
+    # Params
+    required_params = ["paths", "recipient.userPrincipalName", "recipient.tenantId", "item"]
+    if mkdir_utils.show_params_desc(
+        args.params,
+        external_data_share.get_item_type(),
+        required_params=required_params,
+    ):
+        return
+
+    for mandatory_param in required_params:
+        if "." in mandatory_param:
+            a,b = mandatory_param.split(".")
+            if args.params.get(a, None) == None or args.params.get(a).get(b) == None:
+                raise CustomError(
+                    f"Missing mandatory param - '{required_params}'. Please provide using -P/--params.",
+                    fab_constant.ERROR_INVALID_INPUT,
+            )
+        elif args.params.get(mandatory_param, None) == None:
+            raise CustomError(
+                f"Missing mandatory param - '{required_params}'. Please provide using -P/--params.",
+                fab_constant.ERROR_INVALID_INPUT,
+            )
+
+    utils_ui.print_warning(
+        "External Data Share will use the Item name and the ExternalDataShare id - provided name is ignored"
+    )
+    utils_ui.print_grey(f"Creating a new External Data Share...")
+
+
+    item_path = handle_context.get_command_context(args.params.get("item"))
+
+    raw_paths = args.params.get("paths")
+    cleaned_paths = raw_paths.strip("[]")
+    paths = cleaned_paths.split(",")
+
+    payload = {
+        "paths": paths,
+        "recipient": args.params.get("recipient"),
+    }
+
+    json_payload = json.dumps(payload)
+    args.ws_id = external_data_share.get_workspace_id()
+    args.item_id = item_path.get_id()
+
+    response = item_api.create_item_external_data_share(
+        args, payload=json_payload
+    )
+    if response.status_code in (200, 201):
+        data = json.loads(response.text)
+        external_data_share._id = data["id"]
+        external_data_share._name = utils.get_external_data_share_name(item_path.get_name(), external_data_share.get_id())
+        utils_ui.print_done(f"'{external_data_share.get_name()}' created")
+ 
+
+        # Add to mem_store
+        utils_mem_store.upsert_external_data_share_to_cache(
+            external_data_share, item_path
         )
 
 

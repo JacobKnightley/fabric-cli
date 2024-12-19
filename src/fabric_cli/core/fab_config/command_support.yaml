@@ -88,6 +88,7 @@ commands:
           - spark_pool
           - managed_identity
           - managed_private_endpoint
+          - external_data_share
       rm:
         supported_elements: 
           - workspace
@@ -101,6 +102,7 @@ commands:
           - domain
           - connection
           - gateway
+          - external_data_share
       mv:
         supported_elements:
           - workspace
@@ -186,6 +188,7 @@ commands:
           - domain
           - connection
           - gateway
+          - external_data_share
         unsupported_items:
           - dashboard
           - paginated_report
@@ -220,6 +223,7 @@ commands:
           - domain
           - connection
           - gateway
+          - external_data_share
         unsupported_items:
           - dashboard
           - paginated_report

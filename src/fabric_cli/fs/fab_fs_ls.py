@@ -11,7 +11,7 @@ from fabric_cli.core.fab_hiearchy import (
     VirtualItemContainer,
 )
 from fabric_cli.core import fab_constant, fab_state_config, fab_logger
-from fabric_cli.core.fab_types import VirtualWorkspaceType, VirtualItemContainerType
+from fabric_cli.core.fab_types import ItemType, VirtualWorkspaceType, VirtualItemContainerType
 from fabric_cli.fs import fab_fs as fs
 from fabric_cli.utils import fab_util as utils
 from fabric_cli.utils import fab_ui as utils_ui
@@ -23,6 +23,7 @@ from fabric_cli.client import fab_api_domain as domain_api
 from fabric_cli.client import fab_api_workspace as workspace_api
 from fabric_cli.client import fab_api_connection as connection_api
 from fabric_cli.client import fab_api_gateway as gateway_api
+from fabric_cli.client import fab_api_item as item_api
 
 
 def exec_command(args, context: FabricElement):
@@ -310,6 +311,8 @@ def _ls_virtual_item_container(virtual_item_container: VirtualItemContainer, arg
             _ls_managed_identities(virtual_item_container, args, show_details)
         case VirtualItemContainerType.MANAGED_PRIVATE_ENDPOINT:
             _ls_managed_private_endpoints(virtual_item_container, args, show_details)
+        case VirtualItemContainerType.EXTERNAL_DATA_SHARE:
+            _ls_external_data_shares(virtual_item_container, args, show_details)
         case _:
             utils_ui.print_grey("Not Supported")
 
@@ -436,6 +439,63 @@ def _ls_managed_private_endpoints(vic: VirtualItemContainer, args, show_details)
         columns = base_cols + mpe_detail_cols if show_details else base_cols
         utils_ui.print_entries_unix_style(
             sorted_managed_private_endpoints, columns, header=show_details
+        )
+
+
+# Virtual Item - External Data Shares
+
+
+def _ls_external_data_shares(vic: VirtualItemContainer, args, show_details):
+    fab_logger.log_warning("Ensure tenant setting is enabled for External data sharing")
+
+    external_data_shares = utils_mem_store._get_external_data_shares(
+        vic.get_parent()
+    )
+
+    if external_data_shares:
+        sorted_external_data_shares = sorted(
+            [
+                # ExternalDataShare objects does not have a name, using id as name
+                {"name": eds.get_name(), "id": eds.get_id()}
+                for eds in external_data_shares
+            ],
+            key=lambda item: item["name"],
+        )
+
+        base_cols = ["name"]
+
+        if show_details:
+            eds_detail_cols = [
+                "id",
+                "status",
+                "itemId",
+                #"creatorPrincipal",
+                #"expirationTimeUtc",
+                #"invitationUrl",
+                #"paths",
+                #"recipient",
+                #"workspaceId",
+            ]
+            eds_detail_col_enrich = "itemName"
+
+            args.ws_id = vic.get_workspace_id()
+            ws_items = utils_mem_store.get_workspace_items(vic.get_parent())
+            for item in ws_items:
+                if item.get_item_type() in utils.item_types_supporting_external_data_shares():
+                    args.item_id = item.get_id()
+                    response = item_api.list_item_external_data_shares(args)
+                    if response.status_code in {200, 201}:
+                        _item_external_data_shares: list = json.loads(response.text)["value"]
+                        for _item_external_data_share in _item_external_data_shares:
+                            for external_data_share in sorted_external_data_shares:
+                                if _item_external_data_share["id"] == external_data_share["id"]:
+                                    for col in eds_detail_cols:
+                                        external_data_share[col] = _item_external_data_share.get(col, "Unknown")
+                                    external_data_share[eds_detail_col_enrich] = item.get_full_name()
+
+        columns = base_cols + eds_detail_cols + [eds_detail_col_enrich] if show_details else base_cols
+        utils_ui.print_entries_unix_style(
+            sorted_external_data_shares, columns, header=show_details
         )
 
 

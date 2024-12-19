@@ -1,10 +1,11 @@
 import json
+import re
 
 from fabric_cli.core import fab_constant
 from fabric_cli.core import fab_state_config
 from fabric_cli.core.fab_hiearchy import FabricElement, OneLakeItem
 from fabric_cli.core.fab_hiearchy import Item
-from fabric_cli.core.fab_types import format_mapping
+from fabric_cli.core.fab_types import ItemType, format_mapping
 from fabric_cli.core.fab_commands import Command
 from fabric_cli.fs import fab_fs_export as fs_export
 from fabric_cli.utils.fab_custom_exception import CustomError
@@ -48,19 +49,32 @@ def get_dict_from_params(params, max_depth=2):
     """
 
     params_dict = {}
-    if isinstance(params, list):
-        _params = " ".join(params).split(",")
-    else:
-        _params = params.split(",")
+    # Split the params using a regular expression that matches a comma that is not inside a pair of quotes, brackets or braces
+    # Example key1.key2=hello,key2={"hello":"testing","bye":2},key3=[1,2,3],key4={"key5":"value5"}
+    # Result ['key1.key2=hello', 'key2={"hello":"testing","bye":2}', 'key3=[1,2,3]', 'key4={"key5":"value5"}']
+    # Example key1.key2=hello
+    # Result ['key1.key=hello']
+    pattern = r"((?:[\w\.]+=.+?)(?=(?:,[\w\.]+=)|$))"
 
-    _params = [param.strip() for param in _params if param.strip() != ""]
+    if params:
+        if isinstance(params, list):
+            norm_params = " ".join(params)
+        else:
+            norm_params = params
 
-    params_dict = {}
-    for param in _params:
-        key, value = param.split("=", 1)
-        params_dict = merge_dicts(
-            params_dict, get_dict_from_parameter(key, value, max_depth)
-        )
+        matches = re.findall(pattern, norm_params)
+        if not matches:
+            raise CustomError(
+                f"Invalid parameter format: {norm_params}.",
+                fab_constant.ERROR_INVALID_INPUT,
+            )
+
+        params_dict = {}
+        for param in matches:
+            key, value = param.split("=", 1)
+            params_dict = merge_dicts(
+                params_dict, get_dict_from_parameter(key, value, max_depth)
+            )
 
     return params_dict
 
@@ -167,3 +181,10 @@ def get_capacity_settings():
         )
 
     return az_default_admin, az_default_location, az_subscription_id, az_resource_group
+
+
+def get_external_data_share_name(item_name, eds_id):
+    return item_name + "_" + eds_id.split("-")[0]
+
+def item_types_supporting_external_data_shares():
+    return [ItemType.LAKEHOUSE, ItemType.KQL_DATABASE, ItemType.WAREHOUSE]

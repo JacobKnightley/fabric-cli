@@ -90,6 +90,11 @@ def test_obtain_id_names_for_onelake():
 
 
 def test_get_dict_from_params():
+
+    params = []
+    result = utils.get_dict_from_params(params)
+    assert result == {}
+
     params = "key1.key2=value2,key1.key3=value3,key4=value4"
     result = utils.get_dict_from_params(params)
     assert result == {"key1": {"key2": "value2", "key3": "value3"}, "key4": "value4"}
@@ -122,6 +127,13 @@ def test_get_dict_from_params():
     assert result == {
         "key1": {"key2": "value2", "key3": "valuewithspaces"},
         "key4": "value4",
+    }
+
+    params = """key1.key1=[1,2,3],key1.key2=["1","2","3"],key1.key3={"key":"value","key2":"value"},key1.key4=value3,key5=value5"""
+    result = utils.get_dict_from_params(params)
+    assert result == {
+        "key1": {"key1": '[1,2,3]', "key2": '["1","2","3"]', "key3": '{"key":"value","key2":"value"}', "key4":"value3"},
+        "key5": "value5"
     }
 
 

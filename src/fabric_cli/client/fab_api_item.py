@@ -136,3 +136,50 @@ def get_item_connections(args):
 
     if response.status_code == 200:
         return response
+
+
+# External Data Share
+
+
+def create_item_external_data_share(args, payload=None):
+    """https://learn.microsoft.com/en-us/rest/api/fabric/core/external-data-shares/create-external-data-share?tabs=HTTP"""
+
+    args.uri = f"workspaces/{args.ws_id}/items/{args.item_id}/externalDataShares"
+
+    args.method = "post"
+    args.wait = True  # Wait for the item to be created in order to get the details
+
+    return fabric_api.do_request(args, data=payload)
+
+
+def get_item_external_data_share(args):
+    """https://learn.microsoft.com/en-us/rest/api/fabric/core/external-data-shares/get-external-data-share?tabs=HTTP"""
+
+    args.uri = f"workspaces/{args.ws_id}/items/{args.item_id}/externalDataShares/{args.id}"
+
+    args.method = "get"
+
+    return fabric_api.do_request(args)
+
+
+def list_item_external_data_shares(args):
+    """https://learn.microsoft.com/en-us/rest/api/fabric/core/external-data-shares/list-external-data-shares-in-item?tabs=HTTP"""
+
+    args.uri = f"workspaces/{args.ws_id}/items/{args.item_id}/externalDataShares"
+    args.method = "get"
+
+    return fabric_api.do_request(args)
+
+
+def revoke_item_external_data_share(args, bypass_confirmation=False, debug=True):
+    """https://learn.microsoft.com/en-us/rest/api/fabric/core/external-data-shares/revoke-external-data-share?tabs=HTTP"""
+
+    args.uri = f"workspaces/{args.ws_id}/items/{args.item_id}/externalDataShares/{args.id}/revoke"
+    # Using Overrides since Revoke API is a POST api without object id in the URI.
+    override_method = "post"
+    return delete_item(
+        args,
+        bypass_confirmation=bypass_confirmation,
+        debug=debug,
+        override_method=override_method,
+    )

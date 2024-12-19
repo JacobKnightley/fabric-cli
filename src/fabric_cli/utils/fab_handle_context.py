@@ -287,6 +287,24 @@ def _get_managed_private_endpoint_id(
     return managed_private_endpoint_id
 
 
+def _get_external_data_share_id(
+    container: VirtualItemContainer,
+    external_data_share_name: str,
+    raise_error: bool = True,
+):
+    try:
+        external_data_share_id = mem_store.get_external_data_share_id(
+            container, external_data_share_name
+        )
+    except CustomError as e:
+        if not (raise_error) and e.status_code == fab_constant.ERROR_NOT_FOUND:
+            external_data_share_id = None
+        else:
+            raise e
+
+    return external_data_share_id
+
+
 def _handle_path_in_tenant(
     path_part: str,
     path_parts,
@@ -368,6 +386,7 @@ def _handle_path_in_ws(
                 VirtualItemContainerType.SPARK_POOL,
                 VirtualItemContainerType.MANAGED_IDENTITY,
                 VirtualItemContainerType.MANAGED_PRIVATE_ENDPOINT,
+                VirtualItemContainerType.EXTERNAL_DATA_SHARE,
             ]:
                 raise CustomError(
                     f"type {vic_type} not supported",
@@ -522,4 +541,14 @@ def _handle_path_in_vic(
                 item_name, _managed_private_endpoint_id, cur_ctxt, str(item_type)
             )
             context.append(managed_private_endpoint)
+            return process_path_part(path_parts, context, raise_error)
+        
+        case VirtualItemType.EXTERNAL_DATA_SHARE:
+            _external_data_share_id = _get_external_data_share_id(
+                cur_ctxt, f"{item_name}.{str(item_type)}", raise_error
+            )
+            external_data_share = VirtualItem(
+                item_name, _external_data_share_id, cur_ctxt, str(item_type)
+            )
+            context.append(external_data_share)
             return process_path_part(path_parts, context, raise_error)

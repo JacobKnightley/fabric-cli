@@ -309,6 +309,7 @@ class ItemType(_BaseItemType):
             f"{item_type_str} is not a valid FabricItemType.",
             fab_constant.WARNING_INVALID_ITEM_TYPE,
         )
+    
 
 
 #################

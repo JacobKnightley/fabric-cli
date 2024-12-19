@@ -20,6 +20,7 @@ from fabric_cli.utils import fab_util as utils
 from fabric_cli.utils import fab_ui as utils_ui
 from fabric_cli.utils import fab_jmespath as utils_jmespath
 from fabric_cli.utils import fab_storage as utils_storage
+from fabric_cli.utils import fab_mem_store as utils_mem_store
 from fabric_cli.utils.fab_custom_exception import CustomError
 
 from fabric_cli.fs import fab_fs as fs
@@ -252,6 +253,8 @@ def _get_virtual_item(virtual_item: VirtualItem, args):
             _get_spark_pool(virtual_item, args)
         case VirtualItemType.MANAGED_PRIVATE_ENDPOINT:
             _get_managed_private_endpoint(virtual_item, args)
+        case VirtualItemType.EXTERNAL_DATA_SHARE:
+            _get_external_data_share(virtual_item, args)
         case _:
             raise CustomError("Not supported")
 
@@ -273,6 +276,29 @@ def _get_managed_private_endpoint(virtual_item: VirtualItem, args, debug=True):
     args.id = virtual_item.get_id()
 
     response = managed_private_endpoint_api.get_managed_private_endpoint(args)
+    if response.status_code == 200:
+        virtual_item_def = json.loads(response.text)
+        _query_and_export(virtual_item_def, args, virtual_item.get_name(), debug)
+
+        return virtual_item_def
+    
+
+def _get_external_data_share(virtual_item: VirtualItem, args, debug=True):
+    fab_logger.log_warning("Ensure tenant setting is enabled for External data sharing")
+    
+    ws_items = utils_mem_store.get_workspace_items(virtual_item.get_workspace())
+    for item in ws_items:
+        if item.get_item_type() in utils.item_types_supporting_external_data_shares():
+            _item_external_data_shares = utils_mem_store._get_external_data_shares_for_item(virtual_item.get_workspace(), item)
+            for _item_external_data_share in _item_external_data_shares:
+                if _item_external_data_share.get_id() == virtual_item.get_id():
+                    args.item_id = item.get_id()
+                    break
+
+    args.ws_id = virtual_item.get_workspace_id()
+    args.id = virtual_item.get_id()
+
+    response = item_api.get_item_external_data_share(args)
     if response.status_code == 200:
         virtual_item_def = json.loads(response.text)
         _query_and_export(virtual_item_def, args, virtual_item.get_name(), debug)

@@ -13,6 +13,7 @@ from fabric_cli.core.fab_hiearchy import (
     VirtualWorkspaceItem,
     VirtualItem,
     VirtualItemContainer,
+    ItemType,
 )
 from fabric_cli.core.fab_types import (
     VirtualWorkspaceItemType,
@@ -24,7 +25,9 @@ from fabric_cli.client import fab_api_capacity as capacity_api
 from fabric_cli.client import fab_api_domain as domain_api
 from fabric_cli.client import fab_api_connection as connection_api
 from fabric_cli.client import fab_api_gateway as gateway_api
+from fabric_cli.client import fab_api_item as item_api
 from fabric_cli.utils.fab_custom_exception import CustomError
+from fabric_cli.utils import fab_util as utils
 
 
 # region Workspaces
@@ -487,6 +490,14 @@ def build_virtual_item_cache_key(container: VirtualItemContainer):
     return keys.hashkey((container.get_tenant_id(), container.get_workspace_id()))
 
 
+# We add the explicit function to build the cache key for the item id
+# This is necessary because unnamed and named arguments generate different cache keys
+# by default, and we need to be able to generate the same cache key for the same arguments
+def build_virtual_item_id_cache_key(container: VirtualItemContainer, item: Item):
+    return keys.hashkey(container.get_tenant_id(), container.get_workspace_id(), item.get_id())
+
+
+
 # Virtual Items - Spark Pools
 
 
@@ -765,6 +776,119 @@ def delete_managed_private_endpoint_from_cache(
     invalidate_managed_private_endpoint_cache(managed_private_endpoint.get_parent())
 
 
+# Virtual Items - External Data Shares
+
+
+def _get_external_data_shares(container: Workspace) -> list[VirtualItem]:
+    """
+    Get workspace external data shares
+    Returns:
+        list: List of workspace external data shares
+    """
+    external_data_shares = []
+    external_data_shares_for_item = []
+    args = type("", (), {})()
+    args.ws_id = container.get_workspace_id()
+
+    ws_items = get_workspace_items(container)
+    item_types_supporting_external_data_shares = [ItemType.LAKEHOUSE, ItemType.KQL_DATABASE, ItemType.WAREHOUSE]
+    for item in ws_items:
+        if item.get_item_type() in item_types_supporting_external_data_shares:
+            external_data_shares_for_item = _get_external_data_shares_for_item(container, item)
+            for eds in external_data_shares_for_item:
+                external_data_shares.append(eds)
+
+    return external_data_shares
+
+
+@cached(TTLCache(maxsize=1024, ttl=600), key=build_virtual_item_id_cache_key)
+def _get_external_data_shares_for_item(container: Workspace, item: Item) -> list[VirtualItem]:
+    """
+    Get Item external data shares
+    Returns:
+        list: List of Item external data shares
+    """
+    external_data_shares_for_item = []
+    args = type("", (), {})()
+    args.ws_id = container.get_workspace_id()
+    args.item_id = item.get_id()
+
+    response = item_api.list_item_external_data_shares(args)
+    if response.status_code in (200, 201):
+        data = json.loads(response.text)
+        for eds in data["value"]:
+            try:
+                external_data_shares_for_item.append(
+                    VirtualItem(
+                        utils.get_external_data_share_name(item.get_name(), eds["id"]),
+                        eds["id"],
+                        container,
+                        str(VirtualItemType.EXTERNAL_DATA_SHARE),
+                    )
+                )
+            except CustomError as e:
+                if e.status_code == fab_constant.WARNING_INVALID_ITEM_TYPE:
+                    pass
+                else:
+                    raise e
+
+    return external_data_shares_for_item
+
+
+def _get_external_data_share_id(
+    container: VirtualItemContainer, external_data_share_name: str
+) -> str:
+    ws_external_data_shares = _get_external_data_shares(container)
+    for eds in ws_external_data_shares:
+        if eds.get_name() == external_data_share_name:
+            return eds.get_id()
+    return None
+
+
+def get_external_data_share_id(container: VirtualItemContainer, name) -> str:
+    """
+    Get external_data_share id from name
+    Returns:
+        str: external data share id
+    """
+
+    external_data_share_name = name.strip("/")
+    ws_container = container.get_parent()
+    external_data_share_id = _get_external_data_share_id(
+        ws_container, external_data_share_name
+    )
+
+    if external_data_share_id:
+        return external_data_share_id
+
+    raise CustomError(
+        "External Data Share not found: %s" % name, fab_constant.ERROR_NOT_FOUND
+    )
+
+
+def upsert_external_data_share_to_cache(
+    external_data_share: VirtualItem,
+    item: Item
+) -> None:
+    # TODO: Improve logic
+    invalidate_external_data_share_cache(external_data_share.get_parent(), item)
+
+
+def invalidate_external_data_share_cache(container: VirtualItemContainer, item: Item) -> None:
+    # TODO: Improve logic
+    # Invalidation of the cache for the workspace Item
+    item_cache_key = build_virtual_item_id_cache_key(container, item)
+    if _get_external_data_shares_for_item.cache.get(item_cache_key, None) is not None:
+        del _get_external_data_shares_for_item.cache[item_cache_key]
+
+
+def delete_external_data_share_from_cache(
+    external_data_share: VirtualItem,
+) -> None:
+    # TODO: Improve logic
+    invalidate_external_data_share_cache(external_data_share.get_parent())
+
+
 # Clear caches
 
 
@@ -774,4 +898,5 @@ def clear_caches() -> None:
     _get_spark_pools_from_cache.cache.clear()
     _get_managed_identities_from_cache.cache.clear()
     _get_managed_private_endpoints_from_cache.cache.clear()
+    _get_external_data_shares_for_item.cache.clear()
     fab_logger.log_debug("Caches cleared")
