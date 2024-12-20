@@ -322,4 +322,4 @@ def _fill_capacity_args(virtual_ws_item: VirtualWorkspaceItem, args):
 
     args.subscription_id = cp_id.split("/")[2]
     args.resource_group_name = cp_id.split("/")[4]
-    args.name = cp_name
+    args.name = virtual_ws_item.get_name()

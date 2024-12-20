@@ -157,18 +157,15 @@ def _mkdir_virtual_ws_item(virtual_ws_item: VirtualWorkspaceItem, args):
 def _mkdir_capacity(capacity: VirtualWorkspaceItem, args):
 
     # Params
-    optional_params = ["sku"]
+    optional_params = ["subscriptionId", "resourceGroup", "location", "admin", "sku"]
     if mkdir_utils.show_params_desc(
         args.params, capacity.get_item_type(), optional_params=optional_params
     ):
         return
 
-    try:
-        az_default_admin, az_default_location, az_subscription_id, az_resource_group = (
-            utils.get_capacity_settings()
-        )
-    except Exception as e:
-        raise e
+    az_default_admin, az_default_location, az_subscription_id, az_resource_group = (
+        utils.get_capacity_settings(args.params)
+    )
 
     utils_ui.print_grey(f"Creating a new Capacity...")
 

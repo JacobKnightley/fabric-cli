@@ -27,7 +27,8 @@ def list_capacities_azure(args):
 def _get_capacity_uri(args):
     subscription_id = args.subscription_id
     resource_group_name = args.resource_group_name
-    name = args.name
+    # Remove the .capacity suffix if it exists
+    name = args.name[:-9] if args.name.lower().endswith(".capacity") else args.name
     return f"subscriptions/{subscription_id}/resourceGroups/{resource_group_name}/providers/Microsoft.Fabric/capacities/{name}"
 
 

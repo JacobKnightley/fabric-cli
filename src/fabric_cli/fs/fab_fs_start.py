@@ -27,7 +27,18 @@ def exec_command(args, context: FabricElement):
 
 
 def _start_capacity(virtual_ws_item: VirtualWorkspaceItem, args, force_start):
+
     fs._fill_capacity_args(virtual_ws_item, args)
+
+    # Only start if the capacity is in an acceptable state
+    response = capacity_api.get_capacity(args)
+    if response.status_code == 200:
+        state = json.loads(response.text)["properties"]["state"]
+        if state not in ("Paused", "Suspended"):
+            raise CustomError(
+                f"Capacity {args.name} is not in a valid state to start. State: {state}",
+                fab_constant.ERROR_ALREADY_RUNNING,
+            )
 
     if capacity_api.resume_capacity(args, force_start):
         utils_mem_store.delete_capacity_from_cache(virtual_ws_item)

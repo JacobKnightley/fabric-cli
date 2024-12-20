@@ -46,7 +46,6 @@ def _assign_capacity(
 
         args.ws_id = ws.get_id()
         args.name = virtual_ws_item.get_name()
-
         workspace_api.assign_to_capacity(args, payload, force_assign)
     else:
         raise CustomError(

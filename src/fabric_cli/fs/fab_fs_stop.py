@@ -1,3 +1,5 @@
+import json
+
 from fabric_cli.core import fab_constant
 from fabric_cli.core import fab_state_config as state_config
 from fabric_cli.core.fab_hiearchy import (
@@ -27,6 +29,16 @@ def exec_command(args, context: FabricElement):
 
 def _stop_capacity(virtual_ws_item: VirtualWorkspaceItem, args, force_stop):
     fs._fill_capacity_args(virtual_ws_item, args)
+
+    # Only stop if the capacity is in an acceptable state
+    response = capacity_api.get_capacity(args)
+    if response.status_code == 200:
+        state = json.loads(response.text)["properties"]["state"]
+        if state not in ("Active"):
+            raise CustomError(
+                f"Capacity {args.name} is not in a valid state to stop. State: {state}",
+                fab_constant.ERROR_NOT_RUNNING,
+            )
 
     if capacity_api.suspend_capacity(args, force_stop):
         utils_mem_store.delete_capacity_from_cache(virtual_ws_item)

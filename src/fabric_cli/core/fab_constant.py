@@ -152,6 +152,8 @@ ERROR_NOT_SUPPORTED = "NotSupported"
 ERROR_INVALID_INPUT = "InvalidInput"
 ERROR_ALREADY_EXISTS = "AlreadyExists"
 ERROR_MAX_RETRIES_EXCEEDED = "MaxRetriesExceeded"
+ERROR_ALREADY_RUNNING = "AlreadyRunning"
+ERROR_NOT_RUNNING = "NotRunning"
 
 # Contextual commands
 OS_COMMANDS = {
