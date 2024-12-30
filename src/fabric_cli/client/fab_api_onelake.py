@@ -43,6 +43,9 @@ def create_dir(args):
     args.method = "put"
     args.audience = "storage"
 
+    headers = {"If-None-Match": "*"}
+    args.headers = headers
+
     response = fabric_api.do_request(args)
 
     return response

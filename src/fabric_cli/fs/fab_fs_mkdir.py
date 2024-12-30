@@ -801,7 +801,7 @@ def _mkdir_onelake_directory(onelake: OneLakeItem, args):
 
     path_name = onelake.get_path().strip("/")
     path_id = onelake.get_path_id().strip("/")
-    pattern = r"(/?Files(?:/[^/]+)*)"
+    pattern = r"^/?Files(?:/[^/]+)*$"
 
     if re.match(pattern, local_path):
 

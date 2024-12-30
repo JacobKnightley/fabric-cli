@@ -29,7 +29,7 @@ def add_type_specific_payload(item: Item, args, payload):
                 args.params.pop("enableCaseSensitive")
 
         case ItemType.KQL_DATABASE:
-            _eventhouse_id = args.params.get("eventHouseId")
+            _eventhouse_id = args.params.get("eventhouseId")
             if _eventhouse_id:
                 payload_dict["creationPayload"] = {
                     "databaseType": "ReadWrite",
@@ -37,7 +37,7 @@ def add_type_specific_payload(item: Item, args, payload):
                 }
             else:
                 fab_logger.log_warning(
-                    "Requires an EventHouse. Creating one, eventHouseId param not provided"
+                    "Requires an EventHouse. Creating one, eventhouseId param not provided"
                 )
 
                 # Create a new Event House first
@@ -141,7 +141,7 @@ def get_params_per_item_type(item: Item):
         case ItemType.WAREHOUSE:
             optional_params = ["enableCaseInsensitive"]
         case ItemType.KQL_DATABASE:
-            optional_params = ["eventHouseId"]
+            optional_params = ["eventhouseId"]
         case ItemType.MIRRORED_DATABASE:
             optional_params = ["mirrorType", "connectionId"]
 
