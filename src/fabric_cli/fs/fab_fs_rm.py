@@ -179,10 +179,6 @@ def _rm_virtual_item(virtual_item: VirtualItem, args, force_delete):
         return
 
     if virtual_item.get_item_type() == VirtualItemType.EXTERNAL_DATA_SHARE:
-        fab_logger.log_warning(
-            "Ensure tenant setting is enabled for External data sharing"
-        )
-
         args.ws_id = virtual_item.get_workspace_id()
         args.id = virtual_item.get_id()
         args.name = virtual_item.get_name()

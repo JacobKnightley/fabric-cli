@@ -284,8 +284,6 @@ def _get_managed_private_endpoint(virtual_item: VirtualItem, args, debug=True):
 
 
 def _get_external_data_share(virtual_item: VirtualItem, args, debug=True):
-    fab_logger.log_warning("Ensure tenant setting is enabled for External data sharing")
-
     ws_items = utils_mem_store.get_workspace_items(virtual_item.get_workspace())
     for item in ws_items:
         if item.get_item_type() in utils.item_types_supporting_external_data_shares():

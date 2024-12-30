@@ -716,8 +716,6 @@ def _mkdir_managed_private_endpoint(managed_private_endpoint: VirtualItem, args)
 
 
 def _mkdir_external_data_share(external_data_share: VirtualItem, args):
-    fab_logger.log_warning("Ensure tenant setting is enabled for External data sharing")
-
     # Params
     required_params = [
         "paths",

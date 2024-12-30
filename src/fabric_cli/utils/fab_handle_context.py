@@ -22,7 +22,7 @@ from fabric_cli.core.fab_types import (
     VirtualItemType,
 )
 from fabric_cli.core.fab_commands import Command
-from fabric_cli.core import fab_commands as cmd
+from fabric_cli.core import fab_commands as cmd, fab_logger
 from fabric_cli.core import fab_constant
 
 from fabric_cli.utils import fab_mem_store as mem_store
@@ -394,6 +394,10 @@ def _handle_path_in_ws(
                 )
             vic = VirtualItemContainer(vic_name, None, workspace)
             context.append(vic)
+
+            if vic_type == VirtualItemContainerType.EXTERNAL_DATA_SHARE:
+                fab_logger.log_warning("Ensure tenant setting is enabled for External data sharing")
+
             return process_path_part(path_parts, context, raise_error)
         case _:
             _path = f"{workspace.get_path()}/{path_part}"

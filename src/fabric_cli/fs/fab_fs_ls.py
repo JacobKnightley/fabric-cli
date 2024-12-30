@@ -450,8 +450,6 @@ def _ls_managed_private_endpoints(vic: VirtualItemContainer, args, show_details)
 
 
 def _ls_external_data_shares(vic: VirtualItemContainer, args, show_details):
-    fab_logger.log_warning("Ensure tenant setting is enabled for External data sharing")
-
     external_data_shares = utils_mem_store._get_external_data_shares(vic.get_parent())
 
     if external_data_shares:
