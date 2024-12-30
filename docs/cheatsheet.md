@@ -26,6 +26,7 @@ Work seamlessly with Microsoft Fabric from the command line.
 
 
 ### Resource commands
+
 - [fab acl [admin]](#fab-acl) 
 - [fab label [admin]](#fab-label) 
 - [fab job](#fab-job)

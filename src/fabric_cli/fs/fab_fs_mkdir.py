@@ -86,9 +86,9 @@ def _mkdir_workspace(workspace: Workspace, args):
 
     _capacity_name = args.params.get("capacityName")
     if _capacity_name:
-        _capacity_name = utils.remove_dotshortcut_from_path_for_onelake(
-            _capacity_name, ".Capacity"
-        )
+
+        # In case .Capacity is provided, remove it
+        _capacity_name = utils.remove_dot_suffix(_capacity_name, ".Capacity")
         capacity = handle_context.get_command_context(
             f"/.capacities/{_capacity_name}.Capacity"
         )
@@ -104,7 +104,7 @@ def _mkdir_workspace(workspace: Workspace, args):
             fab_constant.ERROR_INVALID_INPUT,
         )
 
-    utils_ui.print_grey(fab_constant.INFO_MKDIR_CREATING_WORKSPACE)
+    utils_ui.print_grey("Creating a new Workspace...")
 
     # Remove all unwanted keys from the params
     utils.remove_keys_from_dict(args.params, ["displayName"])
@@ -595,9 +595,9 @@ def _mkdir_spark_pool(spark_pool: VirtualItem, args):
         "name": f"{spark_pool.get_short_name()}",
         "nodeFamily": "MemoryOptimized",
         "nodeSize": "Small",
-        "autoScale": {"enabled": True, "minNodeCount": 1, "maxNodeCount": 2},
+        "autoScale": {"enabled": True, "minNodeCount": 1, "maxNodeCount": 1},
         "dynamicExecutorAllocation": {
-            "enabled": True,
+            "enabled": False,
             "minExecutors": 1,
             "maxExecutors": 1,
         },
@@ -797,9 +797,7 @@ def _mkdir_onelake_directory(onelake: OneLakeItem, args):
             fab_constant.WARNING_MKDIR_INVALID_ONELAKE, fab_constant.ERROR_NOT_SUPPORTED
         )
 
-    local_path = utils.remove_dotshortcut_from_path_for_onelake(
-        onelake.get_local_path()
-    )
+    local_path = utils.remove_dot_suffix(onelake.get_local_path())
 
     path_name = onelake.get_path().strip("/")
     path_id = onelake.get_path_id().strip("/")
@@ -813,7 +811,7 @@ def _mkdir_onelake_directory(onelake: OneLakeItem, args):
                 fab_constant.ERROR_NOT_SUPPORTED,
             )
 
-        utils_ui.print_grey(f"Creating a new directory...")
+        utils_ui.print_grey(f"Creating a new Directory...")
         args.directory = path_id
 
         response = onelake_api.create_dir(args)

@@ -22,8 +22,12 @@ def process_nargs(arg):
     return arg
 
 
-def remove_dotshortcut_from_path_for_onelake(path, dot_string_to_rm=".Shortcut"):
-    return path.replace(dot_string_to_rm, "")
+# def remove_dotshortcut_from_path_for_onelake(path, dot_string_to_rm=".Shortcut"):
+#     return path.replace(dot_string_to_rm, "").replace(dot_string_to_rm.lower(), "")
+
+
+def remove_dot_suffix(path, dot_string_to_rm=".Shortcut"):
+    return path.replace(dot_string_to_rm, "").replace(dot_string_to_rm.lower(), "")
 
 
 def obtain_id_names_for_onelake(from_context: OneLakeItem, to_context: OneLakeItem):

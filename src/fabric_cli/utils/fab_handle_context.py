@@ -345,7 +345,7 @@ def _handle_path_in_tenant(
             return process_path_part(path_parts, context, raise_error)
 
         case _:
-            _path = f"{tenant.get_path}()/{path_part}"
+            _path = f"/{path_part}"
             raise CustomError(
                 f"Invalid path '{_path}'", fab_constant.ERROR_INVALID_PATH
             )
@@ -396,7 +396,9 @@ def _handle_path_in_ws(
             context.append(vic)
 
             if vic_type == VirtualItemContainerType.EXTERNAL_DATA_SHARE:
-                fab_logger.log_warning("Ensure tenant setting is enabled for External data sharing")
+                fab_logger.log_warning(
+                    "Ensure tenant setting is enabled for External data sharing"
+                )
 
             return process_path_part(path_parts, context, raise_error)
         case _:

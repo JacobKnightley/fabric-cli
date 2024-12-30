@@ -1,7 +1,6 @@
 import json
 
-from fabric_cli.core import fab_logger, fab_constant as constant
-from fabric_cli.core import fab_constant
+from fabric_cli.core import fab_constant as constant
 from fabric_cli.core.fab_hiearchy import (
     FabricElement,
     Workspace,

@@ -30,15 +30,15 @@ def test_process_nargs():
 
 def test_remove_dotshortcut_from_path_for_onelake():
     path = "path.Shortcut"
-    result = utils.remove_dotshortcut_from_path_for_onelake(path)
+    result = utils.remove_dot_suffix(path)
     assert result == "path"
 
     path = "path.Shortcut.Shortcut"
-    result = utils.remove_dotshortcut_from_path_for_onelake(path)
+    result = utils.remove_dot_suffix(path)
     assert result == "path"
 
     path = "path"
-    result = utils.remove_dotshortcut_from_path_for_onelake(path)
+    result = utils.remove_dot_suffix(path)
     assert result == "path"
 
 
@@ -303,20 +303,18 @@ def test_get_capacity_settings(monkeypatch):
     assert result == ("admin", "loc", "sub_id", "rg")
 
     # Params take precendece over config
-    _params = {
-        "subscriptionId": "new_sub_id"
-    }
+    _params = {"subscriptionId": "new_sub_id"}
     result = utils.get_capacity_settings(_params)
     assert result == ("admin", "loc", "new_sub_id", "rg")
 
-    _params['resourceGroup'] = 'new_rg'
+    _params["resourceGroup"] = "new_rg"
     result = utils.get_capacity_settings(_params)
     assert result == ("admin", "loc", "new_sub_id", "new_rg")
 
-    _params['location'] = 'new_loc'
+    _params["location"] = "new_loc"
     result = utils.get_capacity_settings(_params)
     assert result == ("admin", "new_loc", "new_sub_id", "new_rg")
 
-    _params['admin'] = 'new_admin'
+    _params["admin"] = "new_admin"
     result = utils.get_capacity_settings(_params)
     assert result == ("new_admin", "new_loc", "new_sub_id", "new_rg")

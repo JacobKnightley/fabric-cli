@@ -2,6 +2,7 @@ import json, os
 
 from fabric_cli.core import fab_constant
 from fabric_cli.core import fab_state_config
+from fabric_cli.utils import fab_util as utils
 from fabric_cli.utils import fab_ui as utils_ui
 from fabric_cli.utils.fab_custom_exception import CustomError
 from fabric_cli.client import fab_api_capacity as capacity_api
@@ -71,6 +72,9 @@ def _set_config(key, value, debug=True):
 
 
 def _set_capacity(args, value):
+    # Remove .Capacity from name if provided
+    value = utils.remove_dot_suffix(value, ".Capacity")
+
     response = capacity_api.list_capacities(args)
     if response.status_code in (200, 201):
         data = json.loads(response.text)

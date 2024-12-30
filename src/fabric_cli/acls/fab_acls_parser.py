@@ -70,7 +70,7 @@ def register_parser(subparsers):
         "# get workspace acl details",
         f"$ acl get ws1.workspace\n",
         "# run JMESPath query",
-        "$ acl get ws1.workspace --query [*].principal",
+        "$ acl get ws1.workspace -q [*].principal -o /ws1.workspace/lh1.lakehouse/Files",
     ]
     get_parser = acls_subparsers.add_parser("get", examples=get_examples)
     get_parser.add_argument("path", nargs="+", type=str, help="Directory path")

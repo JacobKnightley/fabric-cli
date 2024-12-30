@@ -260,7 +260,7 @@ def _rm_onelake(onelake: OneLakeItem, args, force_delete):
         args.ws_id = onelake.get_workspace_id()
         args.id = onelake.get_item_id()
         args.path, name = os.path.split(onelake.get_local_path().rstrip("/"))
-        args.name = utils.remove_dotshortcut_from_path_for_onelake(name)
+        args.name = utils.remove_dot_suffix(name)
 
         shortcut_api.delete_shortcut(args, force_delete)
         return

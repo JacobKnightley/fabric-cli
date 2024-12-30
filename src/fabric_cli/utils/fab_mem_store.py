@@ -252,7 +252,7 @@ def get_connection_id(tenant: Tenant, name) -> str:
     if connection_id:
         return connection_id
 
-    raise CustomError(f"connection not found '{name}'", fab_constant.ERROR_NOT_FOUND)
+    raise CustomError(f"Connection not found '{name}'", fab_constant.ERROR_NOT_FOUND)
 
 
 def upsert_connection_to_cache(connection: VirtualWorkspaceItem) -> None:
@@ -309,7 +309,7 @@ def get_gateway_id(tenant: Tenant, name) -> str:
     if gateway_id:
         return gateway_id
 
-    raise CustomError(f"gateway not found '{name}'", fab_constant.ERROR_NOT_FOUND)
+    raise CustomError(f"Gateway not found '{name}'", fab_constant.ERROR_NOT_FOUND)
 
 
 def upsert_gateway_to_cache(gateway: VirtualWorkspaceItem) -> None:
@@ -566,7 +566,7 @@ def get_spark_pool_id(container: VirtualItemContainer, name) -> str:
     if spark_pool_id:
         return spark_pool_id
 
-    raise CustomError("Spark Pool not found: %s" % name, fab_constant.ERROR_NOT_FOUND)
+    raise CustomError(f"Spark Pool not found '{name}'", fab_constant.ERROR_NOT_FOUND)
 
 
 def upsert_spark_pool_to_cache(spark_pool: VirtualItem) -> None:
@@ -658,7 +658,7 @@ def get_managed_identity_id(container: VirtualItemContainer, name) -> str:
         return managed_identity_id
 
     raise CustomError(
-        "Managed Identity not found: %s" % name, fab_constant.ERROR_NOT_FOUND
+        f"Managed Identity not found '{name}'", fab_constant.ERROR_NOT_FOUND
     )
 
 
@@ -753,7 +753,7 @@ def get_managed_private_endpoint_id(container: VirtualItemContainer, name) -> st
         return managed_private_endpoint_id
 
     raise CustomError(
-        "Managed Private Endpoint not found: %s" % name, fab_constant.ERROR_NOT_FOUND
+        f"Managed Private Endpoint not found '{name}'", fab_constant.ERROR_NOT_FOUND
     )
 
 
@@ -871,7 +871,7 @@ def get_external_data_share_id(container: VirtualItemContainer, name) -> str:
         return external_data_share_id
 
     raise CustomError(
-        "External Data Share not found: %s" % name, fab_constant.ERROR_NOT_FOUND
+        f"External Data Share not found '{name}'", fab_constant.ERROR_NOT_FOUND
     )
 
 

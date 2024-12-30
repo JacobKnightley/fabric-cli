@@ -1,77 +1,170 @@
 # usage examples
 
-NOTE: THIS IS WORK IN PROGRESS. DON'T USE IT.
+Usage examples demonstrating the use of Fabric CLI commands.
 
-In this section you can find out examples on the different Core and Resource commands. 
+### Tenants
 
-## Example on Jobs
-
-### Run a table optimization job from a local json file
-
-In this example we synchronously (wait until it finishes) execute a maintenace job using a local json file for the configuration.
-When the job type isn't specified, it is inferred using the item type. In this case, Lakehouses only support the `TableMaintenance` job type. 
-
-```
-fab(#)> job run /ExampleWs.workspace/ExampleLh.Lakehouse --json my_local_definition.json
-Waiting 60 sec. for job instance to finish...
-Job instance status: InProgress
-Waiting 60 sec. for job instance to finish...
-* Job instance finished with status: Completed
-id             itemId         jobType            invokeType   status      failureReason   rootActivityId startTimeUtc                  endTimeUtc
-------------------------------------------------------------------------------------------------------------------------------------------------------------------
-4bcf0e30-...   59612e74-...   TableMaintenance   Manual       Completed   None            3e2e6d9f-...   2024-10-31T10:14:32.9220262   2024-10-31T10:17:26.6028162
-```
-
-> :bulb: **Tip:** For more information on the supported job types, check out the [Cheatsheet for fab job command flags](./cheatsheet.md#fab-job)
-
-> :bulb: **Tip:** For examples on the json payload for other job types, check [RunNotebook](./json_examples/jobtype_RunNotebook.json), [Pipeline](./json_examples/jobtype_Pipeline.json), [TableMaintenance](./json_examples/jobtype_TableMaintenance.json) or [sparkjob](./json_examples/jobtype_sparkjob.json).
-
-### Start a table optimization job, query it's progress and cancel it
-
-In this example we asynchronously execute a maintenance table job over the orders table in the ExampleLh lakehouse in the ExampleWs workspace, using an inline json in order to apply vOrder and zOrder over the account_id column, and vacuum all files over 7 days.
-
-```
-fab(#My workspace.Personal)> job start MyLakehouse.Lakehouse --jobType TableMaintenance --json {'tableName': 'orders', 'optimizeSettings': {'vOrder': true, 'zOrderBy': ['account_id']}, 'vacuumSettings': {'retentionPeriod': '7.01:00:00'}}
-* Job execution with instance id 52c78bde-5ce7-4bfc-a518-ed4be9394855 in progress...
-
-fab(#My workspace.Personal)> job run-status MyLakehouse.Lakehouse --id 52c78bde-5ce7-4bfc-a518-ed4be9394855
-* Job instance 52c78bde-5ce7-4bfc-a518-ed4be9394855 status:
-id              itemId               jobType            invokeType   status       failureReason   rootActivityId  startTimeUtc                  endTimeUtc
-----------------------------------------------------------------------------------------------------------------------------------------------------------
-52c78bde-....   59612e74-4e33-....   TableMaintenance   Manual       InProgress   None            e3e034bd-....   2024-10-31T10:24:47.2256827   None
-
-fab(#My workspace.Personal)> job run-cancel MyLakehouse.Lakehouse --id 52c78bde-5ce7-4bfc-a518-ed4be9394855
-* Request accepted. Job instance 52c78bde-5ce7-4bfc-a518-ed4be9394855 is being cancelled...
-
-fab(#My workspace.Personal)> job run-status MyLakehouse.Lakehouse --id 52c78bde-5ce7-4bfc-a518-ed4be9394855
-* Job instance 52c78bde-5ce7-4bfc-a518-ed4be9394855 status:
-id              itemId               jobType            invokeType   status       failureReason   rootActivityId                         startTimeUtc                  endTimeUtc
---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-52c78bde-....   59612e74-4e33-....   TableMaintenance   Manual       Cancelled    None            e3e034bd-98d3-4ade-9d80-478c1d6febfa   2024-10-31T10:24:47.2256827   2024-10-31T10:26:05.2565546
-```
-
-### Schedule a Notebook job and enable it
-
-In this example we schedule a Notebook run inside the personal workspace (disabled by default unless the parameter --enabled is specified), we check its status and enable it.
-
-```
-fab(#)> cd ~
-* Switched to: 'My workspace.Personal'
-
-fab(#My workspace.Personal)> job run-sch My Notebook.notebook --json {'startDateTime': '2024-04-28T00:00:00', 'endDateTime': '2024-04-30T23:59:00', 'localTimeZoneId': 'Central Standard Time', 'type': 'Cron', 'interval': 10}
-* Job schedule 14278645-4f82-4e59-936d-d81e77023964 created
-
-fab(#My workspace.Personal)> job run-status My Notebook.notebook --schedule --id 14278645-4f82-4e59-936d-d81e77023964
-id             enabled   createdDateTime          configuration                                                                                                                                                owner
-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-14278645....   False     2024-10-31T10:38:48.41   {'type': 'Cron', 'startDateTime': '2024-04-28T00:00:00', 'endDateTime': '2024-04-30T23:59:00', 'localTimeZoneId': 'Central Standard Time', 'interval': 10}   {'id': 'abc0e434-....', 'type': 'User'}
+- [Managing Capacities](#managing-capacities)
+- [Managing Connections](#managing-connections)
+- [Managing Gateways](#managing-gateways)
+- [Managing Domains](#managing-domains)
 
 
-fab(#My workspace.Personal)> job run-update My Notebook.notebook --id 14278645-4f82-4e59-936d-d81e77023964 --enabled
-* Job schedule 14278645-4f82-4e59-936d-d81e77023964 updated
+### Workspaces
 
-fab(#My workspace.Personal)> job run-status My Notebook.notebook --schedule --id 14278645-4f82-4e59-936d-d81e77023964
-id             enabled   createdDateTime          configuration                                                                                                                                                owner
-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-14278645....   True     2024-10-31T10:38:48.41   {'type': 'Cron', 'startDateTime': '2024-04-28T00:00:00', 'endDateTime': '2024-04-30T23:59:00', 'localTimeZoneId': 'Central Standard Time', 'interval': 10}   {'id': 'abc0e434-....', 'type': 'User'}
-```
+- [Managing Workspaces](#managing-workspaces)
+- [Managing External Data Shares](#managing-external-data-shares)
+- [Managing Managed Identities](#managing-gateways)
+- [Managing Managed Private Endpoints](#managing-managed-private-endpoints)
+- [Managing Spark Pools](#managing-spark-pools)
+
+
+### Items
+
+- [Managing Items](#managing-items)
+- [Managing Labels](#managing-labels)
+- [Managing Jobs](#managing-jobs)
+
+### OneLake
+
+- [Managing OneLake](#managing-onelake)
+- [Managing Shortcuts](#managing-shorcuts)
+- [Managing Tables](#managing-tables)
+
+### Utils
+
+- [Using API](#using-api) 
+- [Using Auth](#using-auth) 
+- [Using Config](#using-config)
+- [Using Desc](#using-desc)
+
+
+### Managing Permissions (ACLs) [admin]
+
+- [Listing workspace permissions](./examples/acl_examples.md#listing-workspace-permissions)
+- [Listing item permissions](./examples/acl_examples.md#listing-item-permissions)
+- [Listing OneLake permissions for Lakehouse](./examples/acl_examples.md#listing-onelake-permissions-for-lakehouse)
+- [Getting and querying workspace permission details](./examples/acl_examples.md#getting-workspace-permission-details)
+- [Getting and querying item permission details](./examples/acl_examples.md#getting-item-permission-details)
+- [Getting and querying OneLake permissions details for Lakehouse](./examples/acl_examples.md#getting-onelake-permissions-details-for-lakehouse)
+- [Removing workpace permissions](./examples/acl_examples.md#removing-workpace-permissions)
+- [Adding workspace permission](./examples/acl_examples.md#adding-workspace-permission)
+- [Exporting get result/query to Local](./examples/acl_examples.md#exporting-get-resultquery-to-local)
+- [Exporting get result/query to Lakehouse](./examples/acl_examples.md#exporting-get-resultquery-to-lakehouse)
+
+### Managing Tenants
+
+#### Managing Capacities
+
+- [Navigating to a capacity](./examples/capacity_examples.md#navigating-to-a-capacity)
+- [Checking if a capacity exists](./examples/capacity_examples.md#checking-if-a-capacity-exists)
+- [Getting and querying capacity details](./examples/capacity_examples.md#getting-capacity-details)
+- [Listing capacities](./examples/capacity_examples.md#listing-capacities)
+- [Creating a capacity](./examples/capacity_examples.md#creating-a-capacity)
+- [Removing a capacity](./examples/capacity_examples.md#removing-a-capacity)
+- [Scaling up/down a capacity](./examples/capacity_examples.md#scaling-updown-a-capacity)
+- [Starting a capacity](./examples/capacity_examples.md#starting-a-capacity)
+- [Stopping a capacity](./examples/capacity_examples.md#stopping-a-capacity)
+- [Assigning a capacity to a workspace](./examples/capacity_examples.md#assigning-a-capacity-to-a-workspace)
+- [Unassigning a capacity from a workspace](./examples/capacity_examples.md#unassigning-a-capacity-from-a-workspace)
+
+#### Managing Connections
+
+- TBD
+
+####  Managing Gateways
+- TBD
+
+####  Managing Domains
+
+- TBD
+
+### Managing Workspaces
+
+- [Navigating to a workspace](./examples/workspace_examples.md#navigating-to-a-workspace)
+- [Copying workspace items to another one](./examples/workspace_examples.md#copying-workspace-items-to-another-one)
+- [Checking if a workspace exists](./examples/workspace_examples.md#checking-if-a-workspace-exists)
+- [Exporting workspace items to Local](./examples/workspace_examples.md#exporting-workspace-items-to-local)
+- [Exporting workspace items to Lakehouse](./examples/workspace_examples.md#exporting-workspace-items-to-lakehouse)
+- [Getting and querying workspace details](./examples/workspace_examples.md#getting-and-querying-workspace-details)
+- [Listing workspaces and items](./examples/workspace_examples.md#listing-workspaces-and-items)
+- [Creating a workspace](./examples/workspace_examples.md#creating-a-workspace)
+- [Moving workspace items to another one](./examples/workspace_examples.md#moving-workspace-items-to-another-one)
+- [Opening a workspace in the web browser](./examples/workspace_examples.md#opening-a-workspace-in-the-web-browser)
+- [Remove a workspace and underlying items](./examples/workspace_examples.md#remove-a-workspace-and-underlying-items)
+- [Setting and updating workspace properties](./examples/workspace_examples.md#setting-and-updating-workspace-properties)
+
+####  Managing External Data Shares
+- TBD
+
+####  Managing Managed Identities
+- [Navigating to a managed identity]()
+- [Checking if a managed identity exists]()
+- [Listing managed identities]()
+- [Creating a managed identity]()
+- [Removing a managed identity]()
+
+####  Managing Managed Private Endpoints
+- TBD
+
+####  Managing Spark Pools
+- [Navigating to a Spark pool](./examples/sparkpool_examples.md#navigating-to-a-spark-pool)
+- [Checking if a Spark pool exists](./examples/sparkpool_examples.md#checking-if-a-spark-pool-exists)
+- [Getting and querying Spark pool details](./examples/sparkpool_examples.md#getting-and-querying-spark-pool-details)
+- [Listing Spark pools](./examples/sparkpool_examples.md#listing-spark-pools)
+- [Creating a Spark pool](./examples/sparkpool_examples.md#creating-a-spark-pool)
+- [Removing a Spark pool](./examples/sparkpool_examples.md#removing-a-spark-pool)
+- [Setting and updating Spark pool properties](./examples/sparkpool_examples.md#setting-and-updating-spark-pool-properties)
+
+### Managing Items
+
+- [Navigating to an item]()
+- [Copying an item to a workspace]()
+- [Checking if an item exists]()
+- [Exporting an item to Local]()
+- [Exporting an item to Lakehouse]()
+- [Getting and querying item details]()
+- [Importing an item (from Local) to a workspace]()
+- [Listing item folders, shortcuts, tables, files and underlying elements]()
+- [Creating items]()
+    - TBD
+- [Moving an item to a workspace]()
+- [Opening an item in the web browser]()
+- [Removing an item]()
+- [Setting item properties]()
+    - TBD
+
+#### Managing Labels [admin]
+- [Setting up labels local definition for CLI](./examples/label_examples.md#setting-up-labels-local-definition-for-cli)
+- [Adding a sensitivity label to an item](./examples/label_examples.md#adding-a-sensitivity-label-to-an-item)
+- [Removing a sensitivity label from an item](./examples/label_examples.md#removing-a-sensitivity-label-from-an-item)
+
+#### Managing Jobs
+- TBD (Jorge)
+
+
+### Managing OneLake
+- TBD
+
+#### Managing Shorcuts
+- TBD
+
+#### Managing Tables
+- [Checking Delta table schema]()
+- [Loading parquet/csv data into a Lakehouse Delta table]()
+- [Optimizing Lakehouse Delta tables]()
+- [Vacuuming Lakehouse Delta tables]()
+
+### CLI Utils
+
+####  Using API
+- TBD
+
+####  Using Auth
+- TBD
+
+####  Using Config
+- TBD
+
+####  Using Desc
+- TBD

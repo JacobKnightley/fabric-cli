@@ -2,7 +2,6 @@ import argparse
 from functools import wraps
 
 from fabric_cli.core import fab_logger
-from fabric_cli.core import fab_constant
 from fabric_cli.utils import fab_ui as utils_ui
 from fabric_cli.utils.fab_custom_exception import CustomError
 
@@ -29,13 +28,11 @@ def invalid_choice(self, message=None):
         # Format the list of available commands
         command_list = "\n  ".join(sorted(available_commands))
 
-        # Create a custom error message
-        # TODO for interactive mode don't print "fab"
+        self.prog = self.prog.replace("fab ", "")
         usage_format = (
             f"{self.prog} <subcommand> [flags]"
             if command_name != "fab"
-            and self.fab_mode == fab_constant.FAB_MODE_COMMANDLINE
-            else f"{self.prog} <command> <subcommand> [flags]"
+            else f"<command> <subcommand> [flags]"
         )
 
         fab_logger.log_warning(f'unknown command for "{command_name}"\n')

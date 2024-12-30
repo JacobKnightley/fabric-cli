@@ -321,6 +321,7 @@ def _get_onelake_resource(context: OneLakeItem, args, debug=True):
     response = onelake_api.list_tables_files_recursive(args)
 
     onelake_def = json.loads(response.text)
+    onelake_def.pop('ContinuationToken', None)
     _query_and_export(onelake_def, args, third_part, debug)
 
     return onelake_def
@@ -333,7 +334,7 @@ def _get_shortcut(shortcut: OneLakeItem, args, debug=True):
     args.path, name = os.path.split(shortcut.get_local_path().rstrip("/"))
 
     # Get rid of the .Shortcut extension
-    args.name = utils.remove_dotshortcut_from_path_for_onelake(name)
+    args.name = utils.remove_dot_suffix(name)
 
     # Obtain shortcut metadata
     response = shortcut_api.get_shortcut(args)

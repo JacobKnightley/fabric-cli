@@ -162,13 +162,13 @@ def show_params_desc(params, type, required_params=None, optional_params=None):
             message_parts = [f"No params for '.{type}'."]
         else:
             message_parts = [
-                f"Params for '.{type}'. Use key=value separated by commas.\n"
+                f"Params for '.{type}'. Use key=value separated by commas."
             ]
 
             if required_param_list:
-                message_parts.append(f"\nRequired params:\n  {required_param_list}")
+                message_parts.append(f"\n\nRequired params:\n  {required_param_list}")
             if optional_param_list:
-                message_parts.append(f"\nOptional params:\n  {optional_param_list}")
+                message_parts.append(f"\n\nOptional params:\n  {optional_param_list}")
 
         utils_ui.print("".join(message_parts) + "\n")
 

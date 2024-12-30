@@ -44,9 +44,7 @@ def _check_if_onelake_file_or_directory_exists(context: OneLakeItem, args):
 
     workspace_id = context.get_workspace_id()
     item_id = context.get_item_id()
-    local_path = utils.remove_dotshortcut_from_path_for_onelake(
-        context.get_local_path()
-    )
+    local_path = utils.remove_dot_suffix(context.get_local_path())
 
     args.directory = f"{workspace_id}/?recursive=false&resource=filesystem&directory={item_id}/{local_path}&getShortcutMetadata=true"
     try:

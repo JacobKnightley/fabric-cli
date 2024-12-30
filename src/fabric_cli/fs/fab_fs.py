@@ -250,9 +250,9 @@ def _search_capacity_id(capacity_name: str) -> str | None:
         )
         if capacity:
             rg_name = capacity["id"].split("/")[4]
-            utils_ui.print_grey(
-                f"Found Capacity '{cp_name}' in Subscription '{sub_name}' with id '{sub_id}' and Resource Group '{rg_name}'"
-            )
+            # utils_ui.print_grey(
+            #     f"Found Capacity '{cp_name}' in Subscription '{sub_name}' with id '{sub_id}' and Resource Group '{rg_name}'"
+            # )
             return capacity["id"]
 
     return None

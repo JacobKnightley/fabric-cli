@@ -547,9 +547,7 @@ def _ls_onelake(onelake: OneLakeItem, args):
 
     show_details = bool(args.long)
 
-    local_path = utils.remove_dotshortcut_from_path_for_onelake(
-        onelake.get_local_path()
-    )
+    local_path = utils.remove_dot_suffix(onelake.get_local_path())
     workspace_id = onelake.get_workspace_id()
     item_id = onelake.get_item_id()
 

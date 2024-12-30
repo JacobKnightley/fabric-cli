@@ -63,7 +63,7 @@ commands = {
         "auth": fab_constant.COMMAND_AUTH_DESCRIPTION,
         "config": fab_constant.COMMAND_CONFIG_DESCRIPTION,
         "desc": fab_constant.COMMAND_DESCRIBE_DESCRIPTION,
-        "extension": fab_constant.COMMAND_EXTENSIONS_DESCRIPTION,
+        # "extension": fab_constant.COMMAND_EXTENSIONS_DESCRIPTION,
     },
 }
 
@@ -220,6 +220,9 @@ class InteractiveCLI:
             _print_version()
             return False
 
+        # Interactive mode
+        self.parser.set_mode(fab_constant.FAB_MODE_INTERACTIVE)
+
         # Now check for subcommands
         if command_parts:  # Only if there's something to process
             subcommand_name = command_parts[0]
@@ -361,6 +364,10 @@ def main():
 
         if args.command == "auth" and args.auth_command == "logout":
             login.logout(args)
+            return
+
+        if args.command == "auth" and args.auth_command == "status":
+            login.status(args)
             return
 
         if args.command:
