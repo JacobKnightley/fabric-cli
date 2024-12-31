@@ -45,12 +45,18 @@ fab:/ws1.Workspace/.sparkpools$ ls -l
 ```
 
 ### Creating a Spark pool
-Create a Spark pool. Use `nodeSize`, `autoScale.maxNodeCount` and `autoScale.minNodeCount` to configure the pool (default: Small single node).
+Create a Spark pool. Use optional parameters as needed; defaults apply if unspecified — see [config set]().
+
+- Optional params: `nodeSize` (default: Small), `autoScale.maxNodeCount` (default: 1), `autoScale.minNodeCount` (default: 1).
+
 
 ```
 fab:/ws1.Workspace/.sparkpools$ create pool2.SparkPool
 
-fab:/ws1.Workspace/.sparkpools$ create pool3.SparkPool -P nodeSize=Medium,autoScale.minNodeCount=1,autoScale.maxNodeCount=3
+fab:/ws1.Workspace/.sparkpools$ create pool3.SparkPool \
+-P nodeSize=Medium, \
+autoScale.minNodeCount=1, \
+autoScale.maxNodeCount=3
 ```
 
 ### Removing a Spark pool
@@ -63,8 +69,26 @@ fab:/ws1.Workspace/.sparkpools$ rm pool3.SparkPool -f
 ```
 
 ### Setting and updating Spark pool properties
-Set Spark pool `name`, `nodeSize`, `autoScale.enabled`, `autoScale.minNodeCount` or `autoScale.maxNodeCount`. Use `-f` to force.
+Set Spark pool properties. Use `-f` to force.
+
+- Supported properties: `name`, `nodeSize`, `autoScale.enabled`, `autoScale.minNodeCount` and `autoScale.maxNodeCount`. 
 
 ```
-TBD
+# rename pool
+fab:/ws1.Workspace/.sparkpools$ set pool1.SparkPool -q name -i pool1ren
+! Modifying properties may lead to unintended consequences
+? Are you sure? Yes
+Setting new property for 'pool1.SparkPool'...
+* Spark Pool updated
+
+# change node size
+fab:/ws1.Workspace/.sparkpools$ set pool1ren.SparkPool -q nodeSize -i Medium -f
+
+# enable auto-scale
+fab:/ws1.Workspace/.sparkpools$ set pool1ren.SparkPool -q autoScale.enabled -i True -f
+
+# change min/max nodes
+fab:/ws1.Workspace/.sparkpools$ set pool1ren.SparkPool -q autoScale.maxNodeCount -i 3 -f
+fab:/ws1.Workspace/.sparkpools$ set pool1ren.SparkPool -q autoScale.minNodeCount -i 2 -f
+
 ```

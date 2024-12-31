@@ -36,7 +36,7 @@ def _stop_capacity(virtual_ws_item: VirtualWorkspaceItem, args, force_stop):
         state = json.loads(response.text)["properties"]["state"]
         if state not in ("Active"):
             raise CustomError(
-                f"Capacity {args.name} is not in a valid state to stop. State: {state}",
+                f"'{args.name}' is not in a valid state to stop. State: {state}",
                 fab_constant.ERROR_NOT_RUNNING,
             )
 

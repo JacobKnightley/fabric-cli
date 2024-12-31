@@ -10,7 +10,6 @@ from fabric_cli.core.fab_hiearchy import (
     VirtualWorkspaceItem,
 )
 from fabric_cli.core.fab_types import (
-    ItemType,
     OneLakeItemType,
     VirtualItemType,
     VirtualWorkspaceItemType,

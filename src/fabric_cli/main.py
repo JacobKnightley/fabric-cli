@@ -1,11 +1,11 @@
 import argparse, sys, re
-import textwrap
 
 from prompt_toolkit import PromptSession
 from prompt_toolkit.history import InMemoryHistory
 from prompt_toolkit.styles import Style
 from prompt_toolkit.formatted_text import HTML
 from prompt_toolkit.cursor_shapes import CursorShape
+from prompt_toolkit.key_binding import KeyBindings
 
 from fabric_cli import __version__
 from fabric_cli.core import fab_constant, fab_state_config, fab_logger
@@ -260,6 +260,22 @@ class InteractiveCLI:
         utils_ui.print("\nWelcome to the Fabric CLI ⚡")
         utils_ui.print("Type 'help' for help. \n")
 
+        kb = KeyBindings()
+
+        @kb.add("enter")
+        def _(event):
+            buffer = event.app.current_buffer
+            text = buffer.text
+
+            if text.endswith("\\"):  # If line ends with "\", continue input
+                buffer.insert_text("\n")  # Add a newline for multiline input
+            else:
+                if buffer.validate():  # Finalize input
+                    # Clean up the input text: Remove backslashes, leading/trailing spaces, and commas
+                    formatted_text = text.rstrip("\\").rstrip(",").strip()
+                    buffer.append_to_history()
+                    event.app.exit(result=formatted_text)
+
         while True:
             try:
                 context = Context().get_context()
@@ -273,6 +289,8 @@ class InteractiveCLI:
                     style=self.custom_style,
                     cursor=CursorShape.BLINKING_BEAM,
                     enable_history_search=True,
+                    # multiline=True,
+                    # key_bindings=kb
                 )
                 # TODO review history fab > help > quit > fab
                 # self.history.append_string(user_input)  # Explicitly add the command to history

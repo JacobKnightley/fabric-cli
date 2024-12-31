@@ -291,7 +291,7 @@ class _BaseItem(FabricElement):
                 and item_type in unsupported_types
             ):
                 raise CustomError(
-                    f"{item_type} name '{match.group(1)}' contains unsupported special characters.",
+                    f"{item_type} name '{match.group(1)}' contains unsupported special characters",
                     fab_constant.WARNING_INVALID_SPECIAL_CHARACTERS,
                 )
             return (match.group(1), item_type)

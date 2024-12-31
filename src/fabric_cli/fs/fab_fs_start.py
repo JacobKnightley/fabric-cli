@@ -36,7 +36,7 @@ def _start_capacity(virtual_ws_item: VirtualWorkspaceItem, args, force_start):
         state = json.loads(response.text)["properties"]["state"]
         if state not in ("Paused", "Suspended"):
             raise CustomError(
-                f"Capacity {args.name} is not in a valid state to start. State: {state}",
+                f"'{args.name}' is not in a valid state to start. State: {state}",
                 fab_constant.ERROR_ALREADY_RUNNING,
             )
 

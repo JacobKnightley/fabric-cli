@@ -609,9 +609,14 @@ def _mkdir_spark_pool(spark_pool: VirtualItem, args):
     # If maxNodeCount is provided, enable autoscale.
     if args.params.get("autoScale"):
         args.params["autoScale"]["enabled"] = False
-        args.params["autoScale"]["minNodeCount"] = int(
-            args.params["autoScale"]["minNodeCount"]
-        )
+
+        if args.params.get("autoScale").get("minNodeCount"):
+            args.params["autoScale"]["minNodeCount"] = int(
+                args.params["autoScale"]["minNodeCount"]
+            )
+        else:
+            args.params["autoScale"]["minNodeCount"] = 1
+
         if args.params.get("autoScale").get("maxNodeCount"):
             args.params["autoScale"]["enabled"] = True
             args.params["autoScale"]["maxNodeCount"] = int(

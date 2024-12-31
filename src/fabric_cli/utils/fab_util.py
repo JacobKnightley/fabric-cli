@@ -58,6 +58,7 @@ def get_dict_from_params(params, max_depth=2):
     # Result ['key1.key2=hello', 'key2={"hello":"testing","bye":2}', 'key3=[1,2,3]', 'key4={"key5":"value5"}']
     # Example key1.key2=hello
     # Result ['key1.key=hello']
+    # TODO fix this to support key=value, key=value with spaces
     pattern = r"((?:[\w\.]+=.+?)(?=(?:,[\w\.]+=)|$))"
 
     if params:
@@ -65,6 +66,9 @@ def get_dict_from_params(params, max_depth=2):
             norm_params = " ".join(params)
         else:
             norm_params = params
+
+        # Remove from multiline
+        norm_params = norm_params.replace("\\", "").strip()
 
         matches = re.findall(pattern, norm_params)
         if not matches:

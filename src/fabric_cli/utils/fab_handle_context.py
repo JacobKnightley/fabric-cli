@@ -59,6 +59,9 @@ def get_command_context(local_path, raise_error=True):
     if len(path) > 1:
         path = path.rstrip("/")
 
+        # Remove from multiline support
+        path = path.replace("\\", "").strip()
+
     # Special cases for root and parent are handled here to avoid unnecessary API calls
     if path == "/" or path == "/..":
         local_context = Context().get_tenant()

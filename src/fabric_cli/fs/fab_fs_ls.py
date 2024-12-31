@@ -12,7 +12,6 @@ from fabric_cli.core.fab_hiearchy import (
 )
 from fabric_cli.core import fab_constant, fab_state_config, fab_logger
 from fabric_cli.core.fab_types import (
-    ItemType,
     VirtualWorkspaceType,
     VirtualItemContainerType,
 )
@@ -135,8 +134,8 @@ def _ls_capacities(vws: VirtualWorkspace, args, show_details):
                 unknown_capacity,
             )
             # id is in the format /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-name/providers/Microsoft.Fabric/capacities/capacity-name
-            cap["subscription_id"] = az_cap_details["id"].split("/")[2]
-            cap["resource_group"] = az_cap_details["id"].split("/")[4]
+            cap["subscriptionId"] = az_cap_details["id"].split("/")[2]
+            cap["resourceGroup"] = az_cap_details["id"].split("/")[4]
             cap["admins"] = az_cap_details["properties"]["administration"]["members"]
             cap["tags"] = str(az_cap_details["tags"])
 
@@ -147,8 +146,8 @@ def _ls_capacities(vws: VirtualWorkspace, args, show_details):
             "sku",
             "region",
             "state",
-            "subscription_id",
-            "resource_group",
+            "subscriptionId",
+            "resourceGroup",
             "admins",
             "tags",
         ]

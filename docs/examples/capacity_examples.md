@@ -45,12 +45,24 @@ fab:/$ ls .capacities -l
 ```
 
 ### Creating a capacity
-Create a capacity synchronously. Use `sku` to select the SKU (default: F2).
+Create a capacity synchronously. Use optional parameters as needed; defaults apply if unspecified — see [config set]().
+
+- Optional params: `sku` (default: F2), `admin`, `location`, `resourceGroup`, `subscriptionId`.
 
 ```
+# using default configs
 fab:/$ create .capacities/capac2.Capacity
 
+# specify sku
 fab:/$ create .capacities/capac3.Capacity -P sku=F4
+
+# inline params
+fab:/$ create .capacities/capac4.Capacity \
+-P sku=F2, \
+admin=john@contoso.com, \
+location=westeurope, \
+resourceGroup=rg-fab-cli, \
+subscriptionId=b1cd297b-e573-483f-ae53-1b8a08014120
 ```
 
 ### Removing a capacity
