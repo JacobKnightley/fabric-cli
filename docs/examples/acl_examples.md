@@ -1,5 +1,18 @@
 # acl examples
 
+Supported commands: `acl -h`
+
+- [Listing workspace permissions](#listing-workspace-permissions)
+- [Listing item permissions](#listing-item-permissions)
+- [Listing OneLake permissions for Lakehouse](#listing-onelake-permissions-for-lakehouse)
+- [Getting and querying workspace permission details](#getting-workspace-permission-details)
+- [Getting and querying item permission details](#getting-item-permission-details)
+- [Getting and querying OneLake permissions details for Lakehouse](#getting-onelake-permissions-details-for-lakehouse)
+- [Removing workpace permissions](#removing-workpace-permissions)
+- [Adding workspace permission](#adding-workspace-permission)
+- [Exporting get result/query to Local](#exporting-get-resultquery-to-local)
+- [Exporting get result/query to Lakehouse](#exporting-get-resultquery-to-lakehouse)
+
 ### Listing workspace permissions
 List workspace permissions, including details with `-l`.
 

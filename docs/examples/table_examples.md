@@ -1,5 +1,12 @@
 # table examples
 
+Supported commands: `table -h`
+
+- [Checking Delta table schema]()
+- [Loading parquet/csv data into a Lakehouse Delta table]()
+- [Optimizing Lakehouse Delta tables]()
+- [Vacuuming Lakehouse Delta tables]()
+
 ### Checking Delta table schema
 Display the schema of a Delta table in `.Lakehouse`, `.Warehouse`, `.MirroredDatabase`, `.SQLDatabase`, `.SemanticModel` (requires enable), and `.KQLDatabase` (requires enable).
 

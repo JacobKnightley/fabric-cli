@@ -1,0 +1,1 @@
+# managed private endpoint examples

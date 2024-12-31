@@ -1,5 +1,21 @@
 # workspace examples
 
+Type: `.Workspace`
+Supported commands: `desc .Workspace`
+
+- [Navigating to a workspace](#navigating-to-a-workspace)
+- [Copying workspace items to another one](#copying-workspace-items-to-another-one)
+- [Checking if a workspace exists](#checking-if-a-workspace-exists)
+- [Exporting workspace items to Local](#exporting-workspace-items-to-local)
+- [Exporting workspace items to Lakehouse](#exporting-workspace-items-to-lakehouse)
+- [Getting and querying workspace details](#getting-and-querying-workspace-details)
+- [Listing workspaces and items](#listing-workspaces-and-items)
+- [Creating a workspace](#creating-a-workspace)
+- [Moving workspace items to another one](#moving-workspace-items-to-another-one)
+- [Opening a workspace in the web browser](#opening-a-workspace-in-the-web-browser)
+- [Remove a workspace and underlying items](#remove-a-workspace-and-underlying-items)
+- [Setting and updating workspace properties](#setting-and-updating-workspace-properties)
+
 ### Navigating to a workspace
 Navigate to a workspace using the `cd` command. You can use relative or absolute paths based on current context.
 

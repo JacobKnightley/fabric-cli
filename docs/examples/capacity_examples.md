@@ -1,6 +1,19 @@
 # capacity examples
 
-Dot element: `.capacities`
+Type: `.Capacity`
+Supported commands: `desc .Capacity`
+
+- [Navigating to a capacity](#navigating-to-a-capacity)
+- [Checking if a capacity exists](#checking-if-a-capacity-exists)
+- [Getting and querying capacity details](#getting-capacity-details)
+- [Listing capacities](#listing-capacities)
+- [Creating a capacity](#creating-a-capacity)
+- [Removing a capacity](#removing-a-capacity)
+- [Scaling up/down a capacity](#scaling-updown-a-capacity)
+- [Starting a capacity](#starting-a-capacity)
+- [Stopping a capacity](#stopping-a-capacity)
+- [Assigning a capacity to a workspace](#assigning-a-capacity-to-a-workspace)
+- [Unassigning a capacity from a workspace](#unassigning-a-capacity-from-a-workspace)
 
 ### Navigating to a capacity
 Navigate to a capacity using `cd` command. Capacities are included in `.capacities`. You can use relative and absolute paths based on current context.

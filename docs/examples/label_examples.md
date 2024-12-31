@@ -1,5 +1,11 @@
 # label examples
 
+Supported commands: `label -h`
+
+- [Setting up labels local definition for CLI](#setting-up-labels-local-definition-for-cli)
+- [Adding a sensitivity label to an item](#adding-a-sensitivity-label-to-an-item)
+- [Removing a sensitivity label from an item](#removing-a-sensitivity-label-from-an-item)
+
 ### Setting up labels local definition for CLI
 
 To use labels seamlessly, the CLI needs a local `labels.json` mapping label IDs to names. Use the structure below to include your sensitivity labels.

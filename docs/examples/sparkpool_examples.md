@@ -1,6 +1,15 @@
 # Spark pool examples
 
+Type: `.SparkPool`
 Dot element: `.sparkpools`
+
+- [Navigating to a Spark pool](#navigating-to-a-spark-pool)
+- [Checking if a Spark pool exists](#checking-if-a-spark-pool-exists)
+- [Getting and querying Spark pool details](#getting-and-querying-spark-pool-details)
+- [Listing Spark pools](#listing-spark-pools)
+- [Creating a Spark pool](#creating-a-spark-pool)
+- [Removing a Spark pool](#removing-a-spark-pool)
+- [Setting and updating Spark pool properties](#setting-and-updating-spark-pool-properties)
 
 ### Navigating to a Spark pool
 Navigate to a Spark pool using `cd` command. Spark pools are included in `.sparkpools` within a workspace. You can use relative and absolute paths based on current context.
