@@ -1,0 +1,296 @@
+interactions:
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test
+    method: GET
+    uri: https://api.fabric.microsoft.com/v1/admin/domains
+  response:
+    body:
+      string: '{"domains":[{"id":"9217cbbe-fa77-49d3-a236-c0132a18253b","displayName":"aasa","description":"","parentDomainId":null,"contributorsScope":"AllTenant"}]}'
+    headers:
+      Access-Control-Expose-Headers:
+      - RequestId
+      Cache-Control:
+      - no-store, must-revalidate, no-cache
+      Content-Encoding:
+      - gzip
+      Content-Length:
+      - '151'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Sun, 22 Dec 2024 16:37:17 GMT
+      Pragma:
+      - no-cache
+      RequestId:
+      - fdd676c8-a107-4c3f-9ba1-a1f151620e38
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      home-cluster-uri:
+      - https://wabi-west-europe-redirect.analysis.windows.net/
+      request-redirected:
+      - 'true'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: '{"displayName": "fabcli000001"}'
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '36'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test
+    method: POST
+    uri: https://api.fabric.microsoft.com/v1/admin/domains
+  response:
+    body:
+      string: '{"id":"af19bdc1-d0eb-489c-b0d4-f0b36d8744e2","displayName":"fabcli000001","description":"","parentDomainId":null,"contributorsScope":"AllTenant"}'
+    headers:
+      Access-Control-Expose-Headers:
+      - RequestId,Location
+      Cache-Control:
+      - no-store, must-revalidate, no-cache
+      Content-Encoding:
+      - gzip
+      Content-Length:
+      - '153'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Sun, 22 Dec 2024 16:37:18 GMT
+      Location:
+      - https://api.fabric.microsoft.com/v1/admin/domains/af19bdc1-d0eb-489c-b0d4-f0b36d8744e2
+      Pragma:
+      - no-cache
+      RequestId:
+      - e642bb21-aff4-4211-89db-8b092df4cce7
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      home-cluster-uri:
+      - https://wabi-west-europe-redirect.analysis.windows.net/
+      request-redirected:
+      - 'true'
+    status:
+      code: 201
+      message: Created
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test
+    method: GET
+    uri: https://api.fabric.microsoft.com/v1/admin/domains
+  response:
+    body:
+      string: '{"domains":[{"id":"9217cbbe-fa77-49d3-a236-c0132a18253b","displayName":"aasa","description":"","parentDomainId":null,"contributorsScope":"AllTenant"},{"id":"af19bdc1-d0eb-489c-b0d4-f0b36d8744e2","displayName":"fabcli000001","description":"","parentDomainId":null,"contributorsScope":"AllTenant"}]}'
+    headers:
+      Access-Control-Expose-Headers:
+      - RequestId
+      Cache-Control:
+      - no-store, must-revalidate, no-cache
+      Content-Encoding:
+      - gzip
+      Content-Length:
+      - '203'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Sun, 22 Dec 2024 16:37:18 GMT
+      Pragma:
+      - no-cache
+      RequestId:
+      - 4e259448-d06a-4941-bf09-902db3c3c3ca
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      home-cluster-uri:
+      - https://wabi-west-europe-redirect.analysis.windows.net/
+      request-redirected:
+      - 'true'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test
+    method: GET
+    uri: https://api.fabric.microsoft.com/v1/admin/domains
+  response:
+    body:
+      string: '{"domains":[{"id":"9217cbbe-fa77-49d3-a236-c0132a18253b","displayName":"aasa","description":"","parentDomainId":null,"contributorsScope":"AllTenant"},{"id":"af19bdc1-d0eb-489c-b0d4-f0b36d8744e2","displayName":"fabcli000001","description":"","parentDomainId":null,"contributorsScope":"AllTenant"}]}'
+    headers:
+      Access-Control-Expose-Headers:
+      - RequestId
+      Cache-Control:
+      - no-store, must-revalidate, no-cache
+      Content-Encoding:
+      - gzip
+      Content-Length:
+      - '203'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Sun, 22 Dec 2024 16:37:18 GMT
+      Pragma:
+      - no-cache
+      RequestId:
+      - d9100527-6d26-47e5-ba94-79a8c6e1e5d0
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      home-cluster-uri:
+      - https://wabi-west-europe-redirect.analysis.windows.net/
+      request-redirected:
+      - 'true'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test
+    method: GET
+    uri: https://api.fabric.microsoft.com/v1/admin/domains
+  response:
+    body:
+      string: '{"domains":[{"id":"9217cbbe-fa77-49d3-a236-c0132a18253b","displayName":"aasa","description":"","parentDomainId":null,"contributorsScope":"AllTenant"},{"id":"af19bdc1-d0eb-489c-b0d4-f0b36d8744e2","displayName":"fabcli000001","description":"","parentDomainId":null,"contributorsScope":"AllTenant"}]}'
+    headers:
+      Access-Control-Expose-Headers:
+      - RequestId
+      Cache-Control:
+      - no-store, must-revalidate, no-cache
+      Content-Encoding:
+      - gzip
+      Content-Length:
+      - '203'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Sun, 22 Dec 2024 16:37:18 GMT
+      Pragma:
+      - no-cache
+      RequestId:
+      - 3aeee2c3-ad86-49f3-ace6-14775a8c7ea8
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      home-cluster-uri:
+      - https://wabi-west-europe-redirect.analysis.windows.net/
+      request-redirected:
+      - 'true'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '0'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test
+    method: DELETE
+    uri: https://api.fabric.microsoft.com/v1/admin/domains/af19bdc1-d0eb-489c-b0d4-f0b36d8744e2
+  response:
+    body:
+      string: ''
+    headers:
+      Access-Control-Expose-Headers:
+      - RequestId
+      Cache-Control:
+      - no-store, must-revalidate, no-cache
+      Content-Encoding:
+      - gzip
+      Content-Length:
+      - '0'
+      Content-Type:
+      - application/octet-stream
+      Date:
+      - Sun, 22 Dec 2024 16:37:18 GMT
+      Pragma:
+      - no-cache
+      RequestId:
+      - b59d6117-31bc-4e2e-ae50-e653a53cedfe
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      home-cluster-uri:
+      - https://wabi-west-europe-redirect.analysis.windows.net/
+      request-redirected:
+      - 'true'
+    status:
+      code: 200
+      message: OK
+version: 1

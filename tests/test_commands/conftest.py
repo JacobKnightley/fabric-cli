@@ -1,17 +1,24 @@
 import argparse
+import logging
 import os
+import re
 import pytest
 import requests
 import vcr  # type: ignore
 from unittest.mock import patch
 
 
+from fabric_cli import utils
+from fabric_cli.utils import fab_util as fab_util
+from fabric_cli.config import fab_config_set
 from fabric_cli.core import fab_constant
 import fabric_cli.core.fab_state_config as state_config
+from fabric_cli.core.fab_types import ItemType, VirtualItemContainerType, VICMap, VirtualWorkspaceType, VWIMap
 import fabric_cli.fs.fab_fs_mkdir as fab_fs_mkdir
 import fabric_cli.fs.fab_fs_rm as fab_fs_rm
 from fabric_cli.utils import fab_handle_context as handle_context
 from fabric_cli.utils.fab_auth import FabAuth
+from tests.test_commands.data.models import EntityMetadata
 from tests.test_commands.data.static_test_data import get_static_data
 from tests.test_commands.processors import (
     generate_random_string,
@@ -78,6 +85,7 @@ def vcr_instance(vcr_mode, request):
         before_record_response=replace_names_in_response,
         path_transformer=vcr.VCR.ensure_suffix(".yaml"),
         match_on=["method", "uri"],
+        ignore_hosts=['login.microsoftonline.com']
     )
     return vcr_instance
 
@@ -124,48 +132,172 @@ def workspace(vcr_instance):
     delete_cassette_if_record_mode_all(vcr_instance, cassette_name)
 
     with vcr_instance.use_cassette(cassette_name):
+        display_name = generate_random_string(vcr_instance, cassette_name, prefix="fabriccli_defaultworkspacepertestclass_")
         workspace_path = (
-            f"{generate_random_string(vcr_instance, cassette_name)}.Workspace"
+            f"{display_name}.Workspace"
         )
 
-        mkdir(workspace_path)
-        yield workspace_path
+        mkdir(workspace_path, params=[f"capacityName={get_static_data().capacity.name}"])
+        yield EntityMetadata(display_name, workspace_path)
         rm(workspace_path)
 
+@pytest.fixture
+def item_factory(vcr_instance, cassette_name, workspace):
+    # Keep track of all items created during this test
+    created_items = []
 
-@pytest.fixture()
-def lakehouse(vcr_instance, cassette_name, workspace):
-    state_config.set_config(fab_constant.FAB_CACHE_ENABLED, "false")
-    # For function-level fixtures, use the test's specific recording file
-    lakehouse_name = f"{generate_random_string(vcr_instance, cassette_name)}.Lakehouse"
-    lakehouse_path = os.path.join(workspace, lakehouse_name)
+    def _create_item(type: ItemType, workspace_path=workspace.full_path):
+        """
+        Actually creates the item resource and returns an EntityMetadata object.
+        """
+        # Use the test's specific recording file
+        generated_name = generate_random_string(vcr_instance, cassette_name)
+        item_path = os.path.join(
+            workspace_path, 
+            f"{generated_name}.{type}"
+        )
 
-    mkdir(lakehouse_path)
-    yield lakehouse_path
-    rm(lakehouse_path)
+        mkdir(item_path)
+        
+        # Build the metadata for the created resource
+        metadata = EntityMetadata(generated_name, item_path)
+        created_items.append(metadata)
+        return metadata
+
+    yield _create_item
+
+    # Teardown: remove everything we created during the test
+    for metadata in created_items:
+        rm(metadata.full_path)
+
+@pytest.fixture
+def virtual_item_factory(vcr_instance, cassette_name, workspace, item_factory, mock_print_done):
+    # Keep track of all virtual items created during this test
+    created_virtual_items = []
+
+    def _create_virtual_item(type: VirtualItemContainerType, workspace_path=workspace.full_path, params=None):
+        """
+        Actually creates the virtual item resource and returns an EntityMetadata object.
+        """
+        generated_name = generate_random_string(vcr_instance, cassette_name)
+        virtual_item_path = os.path.join(
+            workspace_path,
+            str(type),
+            f"{generated_name}.{str(VICMap[type])}"
+        )
+
+        match type:
+
+            case VirtualItemContainerType.EXTERNAL_DATA_SHARE:
+                lakehouse = item_factory(ItemType.LAKEHOUSE)
+
+                if params is None:
+                    params = f"paths=[Files/images/taxi_zone_map_bronx.jpg],recipient.userPrincipalName=lisa@fabrikam.com,recipient.tenantId=c51dc03f-268a-4da0-a879-25f24947ab8b,item={lakehouse.full_path}"
+                mkdir(virtual_item_path, params)
+
+                # Get eds_name from print: 
+                # utils_ui.print_done(f"'{external_data_share.get_name()}' created")
+                created_print = mock_print_done.call_args[0][0]
+                match = re.search(r"'(.*?)'", created_print)
+                if match:
+                    eds_long_name = match.group(1)
+                else:
+                    raise Exception("Unexpected error: could not find external data share name in print output")
+                parts = eds_long_name.split(".")
+
+                # Override name and path to contain actual name 
+                generated_name = ".".join(parts[:2])
+                virtual_item_path = os.path.join(workspace.full_path, str(type), f"{generated_name}.{str(VICMap[type])}")
+            
+            case VirtualItemContainerType.MANAGED_PRIVATE_ENDPOINT:
+                if params is None:
+                    params = f"targetPrivateLinkResourceId=/subscriptions/2374e587-d28b-4898-a39c-6070e078ae32/resourceGroups/testrg/providers/Microsoft.Sql/servers/testsql1,targetSubresourceType=sqlServer"
+                mkdir(virtual_item_path, params)
+
+            case VirtualItemContainerType.MANAGED_IDENTITY:
+                generated_name = workspace.display_name
+                virtual_item_path = os.path.join(workspace.full_path, str(type), f"{generated_name}.{str(VICMap[type])}")
+                mkdir(virtual_item_path)
+
+            case _:
+                mkdir(virtual_item_path) 
+        
+        # Build the metadata for the created resource
+        metadata = EntityMetadata(generated_name, virtual_item_path)
+        created_virtual_items.append(metadata)
+        return metadata
+        
+
+    yield _create_virtual_item
+
+    # Teardown: remove everything we created during the test
+    for metadata in created_virtual_items:
+        rm(metadata.full_path)
 
 
-@pytest.fixture()
-def sparkpool(vcr_instance, cassette_name, workspace):
-    state_config.set_config(fab_constant.FAB_CACHE_ENABLED, "false")
-    # For function-level fixtures, use the test's specific recording file
-    sparkpool_name = (
-        f".sparkpools/{generate_random_string(vcr_instance, cassette_name)}.SparkPool"
-    )
-    sparkpool_path = os.path.join(workspace, sparkpool_name)
+@pytest.fixture
+def workspace_factory(vcr_instance, cassette_name):
+    # Keep track of all workspaces created during this test
+    created_workspaces = []
 
-    mkdir(sparkpool_path)
-    yield sparkpool_path
-    rm(sparkpool_path)
+    def _create_workspace():
+        """
+        Actually creates the workspace resource and returns an EntityMetadata object.
+        """
+        # Use the test's specific recording file
+        generated_name = generate_random_string(vcr_instance, cassette_name)
+        workspace_path = f"{generated_name}.Workspace"
+
+        
+        mkdir(workspace_path, params=[f"capacityName={get_static_data().capacity.name}"])
+        
+        # Build the metadata for the created resource
+        metadata = EntityMetadata(generated_name, workspace_path)
+        created_workspaces.append(metadata)
+        return metadata
+
+    yield _create_workspace
+
+    # Teardown: remove everything we created during the test
+    for metadata in created_workspaces:
+        rm(metadata.full_path)
+
+@pytest.fixture
+def virtual_workspace_item_factory(vcr_instance, cassette_name):
+    # Keep track of all workspaces created during this test
+    created_virtual_workspace_items = []
+
+    def _create_virtual_workspace_item(type: VirtualWorkspaceType):
+        """
+        Actually creates the workspace virtual item resource and returns an EntityMetadata object.
+        """
+        # Use the test's specific recording file
+        generated_name = generate_random_string(vcr_instance, cassette_name)
+        virtual_workspace_item_path = os.path.join(
+            str(type),
+            f"{generated_name}.{str(VWIMap[type])}")
+
+        mkdir(virtual_workspace_item_path)
+        
+        # Build the metadata for the created resource
+        metadata = EntityMetadata(generated_name, virtual_workspace_item_path)
+        created_virtual_workspace_items.append(metadata)
+        return metadata
+
+    yield _create_virtual_workspace_item
+
+    # Teardown: remove everything we created during the test
+    for metadata in created_virtual_workspace_items:
+        rm(metadata.full_path)
 
 
-def mkdir(element_full_path):
+def mkdir(element_full_path, params=None):
     state_config.set_config(fab_constant.FAB_CACHE_ENABLED, "false")
     args = argparse.Namespace(
         command="mkdir",
         command_path="mkdir",
         path=element_full_path,
-        params=f"capacityName={get_static_data().capacity.name}",
+        params=params if params else ["run=true"],
     )
 
     context = handle_context.get_command_context(args.path, False)
@@ -178,7 +310,7 @@ def rm(element_full_path):
         command="rm", command_path="rm", path=element_full_path, force=True
     )
 
-    context = handle_context.get_command_context(args.path, False)
+    context = handle_context.get_command_context(args.path)
     fab_fs_rm.exec_command(args, context)
 
 
@@ -197,12 +329,12 @@ def delete_cassette_if_record_mode_all(vcr_instance, cassette_name):
 
 # region mock fixtures
 @pytest.fixture(autouse=True)
-def disable_cache(monkeypatch):
+def disable_cache():
     state_config.set_config(fab_constant.FAB_CACHE_ENABLED, "false")
 
 
-@pytest.fixture(autouse=True)
-def disable_debug(monkeypatch):
+@pytest.fixture(autouse=True, scope="class")
+def disable_debug():
     state_config.set_config(fab_constant.FAB_DEBUG_ENABLED, "false")
 
 
@@ -223,12 +355,20 @@ def mock_print_done():
     with patch("fabric_cli.utils.fab_ui.print_done") as mock:
         yield mock
 
+@pytest.fixture
+def mock_print_warning():
+    with patch("fabric_cli.utils.fab_ui.print_warning") as mock:
+        yield mock
 
 @pytest.fixture
 def mock_fab_logger_log_error():
     with patch("fabric_cli.core.fab_logger.log_error") as mock:
         yield mock
 
+@pytest.fixture
+def mock_fab_logger_log_warning():
+    with patch("fabric_cli.core.fab_logger.log_warning") as mock:
+        yield mock
 
 @pytest.fixture(scope="class", autouse=True)
 def mock_get_access_token(vcr_mode):
@@ -242,4 +382,39 @@ def mock_get_access_token(vcr_mode):
         yield
 
 
+@pytest.fixture(scope="class", autouse=True)
+def mock_time_sleep(vcr_mode):
+    """
+    This fixture intercepts time.sleep calls to skip real delays when running in playback mode (vcr_mode="none"),
+    thereby avoiding redundant exponential waits for long-running operations and improving test execution speed.
+    """
+    if vcr_mode == "none":
+        with patch("time.sleep", return_value="None"):
+            yield
+    else:
+        yield
+# endregion
+
+# region test util fixtures
+@pytest.fixture
+def setup_config_values_for_capacity():
+    # Store existing values
+    fab_default_az_subscription_id = state_config.get_config(fab_constant.FAB_DEFAULT_AZ_SUBSCRIPTION_ID)
+    fab_default_az_resource_group = state_config.get_config(fab_constant.FAB_DEFAULT_AZ_RESOURCE_GROUP)
+    fab_default_az_location = state_config.get_config(fab_constant.FAB_DEFAULT_AZ_LOCATION)
+    fab_default_az_admin = state_config.get_config(fab_constant.FAB_DEFAULT_AZ_ADMIN)
+
+    # Setup new values
+    state_config.set_config(fab_constant.FAB_DEFAULT_AZ_SUBSCRIPTION_ID, get_static_data().azure_subscription_id)
+    state_config.set_config(fab_constant.FAB_DEFAULT_AZ_RESOURCE_GROUP, get_static_data().azure_resource_group)
+    state_config.set_config(fab_constant.FAB_DEFAULT_AZ_LOCATION, get_static_data().azure_location)
+    state_config.set_config(fab_constant.FAB_DEFAULT_AZ_ADMIN, get_static_data().admin.upn)
+    
+    yield
+    
+    # Reset values
+    state_config.set_config(fab_constant.FAB_DEFAULT_AZ_SUBSCRIPTION_ID, fab_default_az_subscription_id)
+    state_config.set_config(fab_constant.FAB_DEFAULT_AZ_RESOURCE_GROUP, fab_default_az_resource_group)
+    state_config.set_config(fab_constant.FAB_DEFAULT_AZ_LOCATION, fab_default_az_location)
+    state_config.set_config(fab_constant.FAB_DEFAULT_AZ_ADMIN, fab_default_az_admin)
 # endregion

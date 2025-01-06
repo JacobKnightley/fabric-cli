@@ -1,0 +1,2029 @@
+interactions:
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test
+    method: GET
+    uri: https://api.fabric.microsoft.com/v1/workspaces
+  response:
+    body:
+      string: '{"value":[{"id":"f5f8bdef-feb5-4f58-8eed-53ba4ad5e3b9","displayName":"TestFolder","description":"","type":"Workspace"},{"id":"ded17e7a-3d23-43c9-a7d8-64e40c0800a0","displayName":"stream_analytics_test_msi","description":"","type":"Workspace"},{"id":"f93809ca-0c7b-4723-85ba-7514b3620e1e","displayName":"HeadWS","description":"","type":"Workspace"},{"id":"f1f50722-56e7-4bd4-b93e-69c7c8be7544","displayName":"SPO
+        Embedding","description":"","type":"Workspace"},{"id":"94da8ea5-0bd6-4a9e-b717-5fdb482f4c71","displayName":"My
+        workspace","description":"","type":"Personal"},{"id":"fda55039-0477-438d-af3b-ca32ff2c7778","displayName":"random","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"8761f1c2-f887-4720-ab26-ff38a410400c","displayName":"fabcli_iTrMYgqAhS","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"7f2fb467-4644-4dd3-842f-72cb63527fef","displayName":"fabcli_CYT1FgbxW7","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"88beb0bf-fd1a-48f1-8840-60425f94cd54","displayName":"fabcli_I5RXaPiZsp","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"448b644e-82e3-4bb9-bf8e-a49d1b882733","displayName":"fabriccli_defaultworkspacepertestclass__CmJntReYCw","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"8e834a69-7025-4e53-bf03-01c10976fed8","displayName":"fabriccli_defaultworkspacepertestclass__XuvEqwzqKo","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"f7e325d8-835c-433d-898c-7bb5b34d310c","displayName":"fabriccli_defaultworkspacepertestclass__QXOnghFjZ5","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"e9aa55c4-43b5-4cd2-8aa5-d56d987d14dc","displayName":"fabriccli_defaultworkspacepertestclass__caYMoaV2A7","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"cc8a33fd-1961-4267-a73d-f2b7d5f5081f","displayName":"fabriccli_defaultworkspacepertestclass__pUaY0l05jB","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"4b5e7ddd-0c12-4e26-a00f-72e575091869","displayName":"fabriccli_defaultworkspacepertestclass__PRluk1LoW1","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"57e92f67-6767-4c91-909e-d24d2d4af2f5","displayName":"fabriccli_defaultworkspacepertestclass__eUaYmYuvhK","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"24103991-40db-4341-9551-56d0f409aed3","displayName":"fabriccli_defaultworkspacepertestclass__uVTfQ9XdKt","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"03ae8573-30e6-4fd4-bb0d-709eeb52e5fd","displayName":"fabriccli_defaultworkspacepertestclass__VLFnh0VLOb","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"57b9e9a8-4de5-4596-ae44-22bbb732a363","displayName":"fabriccli_defaultworkspacepertestclass__rtymXJpmev","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"647e29a7-cf30-4775-be5f-84b1ffef2894","displayName":"fabriccli_defaultworkspacepertestclass__wEdiDCEt46","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"2f642333-0624-4093-b8cc-d2fe6a0ec3a5","displayName":"fabriccli_defaultworkspacepertestclass__Papqh9D6wD","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"b605b368-2bb5-49cc-a016-8ab9fd053e0e","displayName":"fabriccli_defaultworkspacepertestclass__ptMEqSji5X","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"6984fc3d-6ca8-4873-81e8-fc3f0044bfaf","displayName":"fabriccli_defaultworkspacepertestclass__mum0haEJSW","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"70314d49-49a5-4115-ac49-b435556be0bc","displayName":"fabriccli_defaultworkspacepertestclass__V089H85HkO","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"a0b54d83-bf0f-4ea5-859c-9e5d269b96b4","displayName":"fabriccli_defaultworkspacepertestclass__MqNDqOFMs9","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"33b2fdbf-4b12-40c1-98e1-ee27e20a78b3","displayName":"fabriccli_defaultworkspacepertestclass__8OAt70sHyS","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"f6762825-4c1b-4fb8-893d-bc2a4ca35599","displayName":"fabriccli_defaultworkspacepertestclass__ITgv2KMvi0","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"7840ca1e-8dd4-467f-864b-ea45f1464b20","displayName":"fabriccli_defaultworkspacepertestclass__sxpOm9uo8m","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"e15601ef-7812-4722-8b2b-2d662f5dc2ec","displayName":"fabriccli_defaultworkspacepertestclass__ot6Jmv4uQx","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"068905a4-52f9-4193-a3d4-cbd93e177d74","displayName":"random2","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"f88cb735-38b4-494c-8bd1-00e7e7b4b92e","displayName":"fabriccli_defaultworkspacepertestclass_000001","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"}]}'
+    headers:
+      Access-Control-Expose-Headers:
+      - RequestId
+      Cache-Control:
+      - no-store, must-revalidate, no-cache
+      Content-Encoding:
+      - gzip
+      Content-Length:
+      - '1327'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Mon, 06 Jan 2025 14:20:15 GMT
+      Pragma:
+      - no-cache
+      RequestId:
+      - 36970299-e5de-4c6a-a462-3daf2b9649c9
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      home-cluster-uri:
+      - https://wabi-west-europe-redirect.analysis.windows.net/
+      request-redirected:
+      - 'true'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test
+    method: GET
+    uri: https://api.fabric.microsoft.com/v1/workspaces/f88cb735-38b4-494c-8bd1-00e7e7b4b92e/items
+  response:
+    body:
+      string: '{"value":[]}'
+    headers:
+      Access-Control-Expose-Headers:
+      - RequestId
+      Cache-Control:
+      - no-store, must-revalidate, no-cache
+      Content-Encoding:
+      - gzip
+      Content-Length:
+      - '32'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Mon, 06 Jan 2025 14:20:16 GMT
+      Pragma:
+      - no-cache
+      RequestId:
+      - 90f18470-f260-46f6-9d5f-48b1fcfab199
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      home-cluster-uri:
+      - https://wabi-west-europe-redirect.analysis.windows.net/
+      request-redirected:
+      - 'true'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test
+    method: GET
+    uri: https://api.fabric.microsoft.com/v1/workspaces/f88cb735-38b4-494c-8bd1-00e7e7b4b92e/items
+  response:
+    body:
+      string: '{"value":[]}'
+    headers:
+      Access-Control-Expose-Headers:
+      - RequestId
+      Cache-Control:
+      - no-store, must-revalidate, no-cache
+      Content-Encoding:
+      - gzip
+      Content-Length:
+      - '32'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Mon, 06 Jan 2025 14:20:15 GMT
+      Pragma:
+      - no-cache
+      RequestId:
+      - 4d9568cb-b748-4796-b8f0-bc4326dd068f
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      home-cluster-uri:
+      - https://wabi-west-europe-redirect.analysis.windows.net/
+      request-redirected:
+      - 'true'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: '{"description": "Created by fab", "displayName": "fabcli000001_auto", "type":
+      "Eventhouse"}'
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '95'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test
+    method: POST
+    uri: https://api.fabric.microsoft.com/v1/workspaces/f88cb735-38b4-494c-8bd1-00e7e7b4b92e/eventhouses
+  response:
+    body:
+      string: '{"id":"a351cb1b-5c73-4c08-b171-e89efd2c3ea0","type":"Eventhouse","displayName":"fabcli000001_auto","description":"Created
+        by fab","workspaceId":"f88cb735-38b4-494c-8bd1-00e7e7b4b92e"}'
+    headers:
+      Access-Control-Expose-Headers:
+      - RequestId,ETag
+      Cache-Control:
+      - no-store, must-revalidate, no-cache
+      Content-Encoding:
+      - gzip
+      Content-Length:
+      - '172'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Mon, 06 Jan 2025 14:20:19 GMT
+      ETag:
+      - '""'
+      Pragma:
+      - no-cache
+      RequestId:
+      - da7f1938-3b43-4f5f-9f48-5bde5e1ed9ec
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      home-cluster-uri:
+      - https://wabi-west-europe-redirect.analysis.windows.net/
+      request-redirected:
+      - 'true'
+    status:
+      code: 201
+      message: Created
+- request:
+    body: '{"description": "Created by fab", "displayName": "fabcli000001", "type":
+      "KQLDatabase", "creationPayload": {"databaseType": "ReadWrite", "parentEventhouseItemId":
+      "a351cb1b-5c73-4c08-b171-e89efd2c3ea0", "run": "true"}}'
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '222'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test
+    method: POST
+    uri: https://api.fabric.microsoft.com/v1/workspaces/f88cb735-38b4-494c-8bd1-00e7e7b4b92e/kqlDatabases
+  response:
+    body:
+      string: 'null'
+    headers:
+      Access-Control-Expose-Headers:
+      - RequestId,Location,Retry-After,ETag,x-ms-operation-id
+      Cache-Control:
+      - no-store, must-revalidate, no-cache
+      Content-Encoding:
+      - gzip
+      Content-Length:
+      - '24'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Mon, 06 Jan 2025 14:20:20 GMT
+      ETag:
+      - '""'
+      Location:
+      - https://wabi-west-europe-redirect.analysis.windows.net/v1/operations/84ed5865-4ba4-4522-bdbc-7964dc983619
+      Pragma:
+      - no-cache
+      RequestId:
+      - bfecfb33-a5ef-45e5-b293-1b9a1323bcd6
+      Retry-After:
+      - '20'
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      home-cluster-uri:
+      - https://wabi-west-europe-redirect.analysis.windows.net/
+      request-redirected:
+      - 'true'
+      x-ms-operation-id:
+      - 84ed5865-4ba4-4522-bdbc-7964dc983619
+    status:
+      code: 202
+      message: Accepted
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test
+    method: GET
+    uri: https://api.fabric.microsoft.com/v1/operations/84ed5865-4ba4-4522-bdbc-7964dc983619
+  response:
+    body:
+      string: '{"status":"Running","createdTimeUtc":"2025-01-06T14:20:20.2795696","lastUpdatedTimeUtc":"2025-01-06T14:20:20.2795696","percentComplete":null,"error":null}'
+    headers:
+      Access-Control-Expose-Headers:
+      - RequestId,Location,Retry-After,x-ms-operation-id
+      Cache-Control:
+      - no-store, must-revalidate, no-cache
+      Content-Encoding:
+      - gzip
+      Content-Length:
+      - '122'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Mon, 06 Jan 2025 14:20:19 GMT
+      Location:
+      - https://wabi-west-europe-redirect.analysis.windows.net/v1/operations/84ed5865-4ba4-4522-bdbc-7964dc983619
+      Pragma:
+      - no-cache
+      RequestId:
+      - 1bf8700e-dde2-4d8f-97be-cc7f044e26dd
+      Retry-After:
+      - '20'
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      home-cluster-uri:
+      - https://wabi-west-europe-redirect.analysis.windows.net/
+      request-redirected:
+      - 'true'
+      x-ms-operation-id:
+      - 84ed5865-4ba4-4522-bdbc-7964dc983619
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test
+    method: GET
+    uri: https://api.fabric.microsoft.com/v1/operations/84ed5865-4ba4-4522-bdbc-7964dc983619
+  response:
+    body:
+      string: '{"status":"Running","createdTimeUtc":"2025-01-06T14:20:20.2795696","lastUpdatedTimeUtc":"2025-01-06T14:20:20.2795696","percentComplete":null,"error":null}'
+    headers:
+      Access-Control-Expose-Headers:
+      - RequestId,Location,Retry-After,x-ms-operation-id
+      Cache-Control:
+      - no-store, must-revalidate, no-cache
+      Content-Encoding:
+      - gzip
+      Content-Length:
+      - '122'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Mon, 06 Jan 2025 14:20:20 GMT
+      Location:
+      - https://wabi-west-europe-redirect.analysis.windows.net/v1/operations/84ed5865-4ba4-4522-bdbc-7964dc983619
+      Pragma:
+      - no-cache
+      RequestId:
+      - 1db46cad-0b7f-4ec7-9f6d-5522ddc50a7a
+      Retry-After:
+      - '20'
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      home-cluster-uri:
+      - https://wabi-west-europe-redirect.analysis.windows.net/
+      request-redirected:
+      - 'true'
+      x-ms-operation-id:
+      - 84ed5865-4ba4-4522-bdbc-7964dc983619
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test
+    method: GET
+    uri: https://api.fabric.microsoft.com/v1/operations/84ed5865-4ba4-4522-bdbc-7964dc983619
+  response:
+    body:
+      string: '{"status":"Running","createdTimeUtc":"2025-01-06T14:20:20.2795696","lastUpdatedTimeUtc":"2025-01-06T14:20:20.2795696","percentComplete":null,"error":null}'
+    headers:
+      Access-Control-Expose-Headers:
+      - RequestId,Location,Retry-After,x-ms-operation-id
+      Cache-Control:
+      - no-store, must-revalidate, no-cache
+      Content-Encoding:
+      - gzip
+      Content-Length:
+      - '122'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Mon, 06 Jan 2025 14:20:20 GMT
+      Location:
+      - https://wabi-west-europe-redirect.analysis.windows.net/v1/operations/84ed5865-4ba4-4522-bdbc-7964dc983619
+      Pragma:
+      - no-cache
+      RequestId:
+      - cb2c73aa-30ab-4ff9-ab56-4f1cc646e175
+      Retry-After:
+      - '20'
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      home-cluster-uri:
+      - https://wabi-west-europe-redirect.analysis.windows.net/
+      request-redirected:
+      - 'true'
+      x-ms-operation-id:
+      - 84ed5865-4ba4-4522-bdbc-7964dc983619
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test
+    method: GET
+    uri: https://api.fabric.microsoft.com/v1/operations/84ed5865-4ba4-4522-bdbc-7964dc983619
+  response:
+    body:
+      string: '{"status":"Running","createdTimeUtc":"2025-01-06T14:20:20.2795696","lastUpdatedTimeUtc":"2025-01-06T14:20:20.2795696","percentComplete":null,"error":null}'
+    headers:
+      Access-Control-Expose-Headers:
+      - RequestId,Location,Retry-After,x-ms-operation-id
+      Cache-Control:
+      - no-store, must-revalidate, no-cache
+      Content-Encoding:
+      - gzip
+      Content-Length:
+      - '122'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Mon, 06 Jan 2025 14:20:22 GMT
+      Location:
+      - https://wabi-west-europe-redirect.analysis.windows.net/v1/operations/84ed5865-4ba4-4522-bdbc-7964dc983619
+      Pragma:
+      - no-cache
+      RequestId:
+      - c548f035-8c1e-4779-84e4-235b37aa413d
+      Retry-After:
+      - '20'
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      home-cluster-uri:
+      - https://wabi-west-europe-redirect.analysis.windows.net/
+      request-redirected:
+      - 'true'
+      x-ms-operation-id:
+      - 84ed5865-4ba4-4522-bdbc-7964dc983619
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test
+    method: GET
+    uri: https://api.fabric.microsoft.com/v1/operations/84ed5865-4ba4-4522-bdbc-7964dc983619
+  response:
+    body:
+      string: '{"status":"Running","createdTimeUtc":"2025-01-06T14:20:20.2795696","lastUpdatedTimeUtc":"2025-01-06T14:20:20.2795696","percentComplete":null,"error":null}'
+    headers:
+      Access-Control-Expose-Headers:
+      - RequestId,Location,Retry-After,x-ms-operation-id
+      Cache-Control:
+      - no-store, must-revalidate, no-cache
+      Content-Encoding:
+      - gzip
+      Content-Length:
+      - '122'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Mon, 06 Jan 2025 14:20:25 GMT
+      Location:
+      - https://wabi-west-europe-redirect.analysis.windows.net/v1/operations/84ed5865-4ba4-4522-bdbc-7964dc983619
+      Pragma:
+      - no-cache
+      RequestId:
+      - ed43671d-ce3c-4660-a261-7265928ef8fb
+      Retry-After:
+      - '20'
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      home-cluster-uri:
+      - https://wabi-west-europe-redirect.analysis.windows.net/
+      request-redirected:
+      - 'true'
+      x-ms-operation-id:
+      - 84ed5865-4ba4-4522-bdbc-7964dc983619
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test
+    method: GET
+    uri: https://api.fabric.microsoft.com/v1/operations/84ed5865-4ba4-4522-bdbc-7964dc983619
+  response:
+    body:
+      string: '{"status":"Succeeded","createdTimeUtc":"2025-01-06T14:20:20.2795696","lastUpdatedTimeUtc":"2025-01-06T14:20:27.1545912","percentComplete":100,"error":null}'
+    headers:
+      Access-Control-Expose-Headers:
+      - RequestId,Location,x-ms-operation-id
+      Cache-Control:
+      - no-store, must-revalidate, no-cache
+      Content-Encoding:
+      - gzip
+      Content-Length:
+      - '130'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Mon, 06 Jan 2025 14:20:33 GMT
+      Location:
+      - https://wabi-west-europe-redirect.analysis.windows.net/v1/operations/84ed5865-4ba4-4522-bdbc-7964dc983619/result
+      Pragma:
+      - no-cache
+      RequestId:
+      - 52610173-1249-4aa5-89cd-c164e8ed1f7f
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      home-cluster-uri:
+      - https://wabi-west-europe-redirect.analysis.windows.net/
+      request-redirected:
+      - 'true'
+      x-ms-operation-id:
+      - 84ed5865-4ba4-4522-bdbc-7964dc983619
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test
+    method: GET
+    uri: https://api.fabric.microsoft.com/v1/operations/84ed5865-4ba4-4522-bdbc-7964dc983619/result
+  response:
+    body:
+      string: '{"id":"dcc0c27a-9155-4084-ba44-3c74430d2d1a","type":"KQLDatabase","displayName":"fabcli000001","description":"Created
+        by fab","workspaceId":"f88cb735-38b4-494c-8bd1-00e7e7b4b92e"}'
+    headers:
+      Access-Control-Expose-Headers:
+      - RequestId
+      Cache-Control:
+      - no-store, must-revalidate, no-cache
+      Content-Encoding:
+      - gzip
+      Content-Type:
+      - application/json
+      Date:
+      - Mon, 06 Jan 2025 14:20:34 GMT
+      Pragma:
+      - no-cache
+      RequestId:
+      - f0c48255-5a5e-4391-ad35-3d4066ef1b1c
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      Transfer-Encoding:
+      - chunked
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      home-cluster-uri:
+      - https://wabi-west-europe-redirect.analysis.windows.net/
+      request-redirected:
+      - 'true'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test
+    method: GET
+    uri: https://api.fabric.microsoft.com/v1/workspaces
+  response:
+    body:
+      string: '{"value":[{"id":"f5f8bdef-feb5-4f58-8eed-53ba4ad5e3b9","displayName":"TestFolder","description":"","type":"Workspace"},{"id":"ded17e7a-3d23-43c9-a7d8-64e40c0800a0","displayName":"stream_analytics_test_msi","description":"","type":"Workspace"},{"id":"f93809ca-0c7b-4723-85ba-7514b3620e1e","displayName":"HeadWS","description":"","type":"Workspace"},{"id":"f1f50722-56e7-4bd4-b93e-69c7c8be7544","displayName":"SPO
+        Embedding","description":"","type":"Workspace"},{"id":"94da8ea5-0bd6-4a9e-b717-5fdb482f4c71","displayName":"My
+        workspace","description":"","type":"Personal"},{"id":"fda55039-0477-438d-af3b-ca32ff2c7778","displayName":"random","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"8761f1c2-f887-4720-ab26-ff38a410400c","displayName":"fabcli_iTrMYgqAhS","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"7f2fb467-4644-4dd3-842f-72cb63527fef","displayName":"fabcli_CYT1FgbxW7","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"88beb0bf-fd1a-48f1-8840-60425f94cd54","displayName":"fabcli_I5RXaPiZsp","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"448b644e-82e3-4bb9-bf8e-a49d1b882733","displayName":"fabriccli_defaultworkspacepertestclass__CmJntReYCw","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"8e834a69-7025-4e53-bf03-01c10976fed8","displayName":"fabriccli_defaultworkspacepertestclass__XuvEqwzqKo","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"f7e325d8-835c-433d-898c-7bb5b34d310c","displayName":"fabriccli_defaultworkspacepertestclass__QXOnghFjZ5","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"e9aa55c4-43b5-4cd2-8aa5-d56d987d14dc","displayName":"fabriccli_defaultworkspacepertestclass__caYMoaV2A7","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"cc8a33fd-1961-4267-a73d-f2b7d5f5081f","displayName":"fabriccli_defaultworkspacepertestclass__pUaY0l05jB","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"4b5e7ddd-0c12-4e26-a00f-72e575091869","displayName":"fabriccli_defaultworkspacepertestclass__PRluk1LoW1","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"57e92f67-6767-4c91-909e-d24d2d4af2f5","displayName":"fabriccli_defaultworkspacepertestclass__eUaYmYuvhK","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"24103991-40db-4341-9551-56d0f409aed3","displayName":"fabriccli_defaultworkspacepertestclass__uVTfQ9XdKt","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"03ae8573-30e6-4fd4-bb0d-709eeb52e5fd","displayName":"fabriccli_defaultworkspacepertestclass__VLFnh0VLOb","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"57b9e9a8-4de5-4596-ae44-22bbb732a363","displayName":"fabriccli_defaultworkspacepertestclass__rtymXJpmev","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"647e29a7-cf30-4775-be5f-84b1ffef2894","displayName":"fabriccli_defaultworkspacepertestclass__wEdiDCEt46","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"2f642333-0624-4093-b8cc-d2fe6a0ec3a5","displayName":"fabriccli_defaultworkspacepertestclass__Papqh9D6wD","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"b605b368-2bb5-49cc-a016-8ab9fd053e0e","displayName":"fabriccli_defaultworkspacepertestclass__ptMEqSji5X","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"6984fc3d-6ca8-4873-81e8-fc3f0044bfaf","displayName":"fabriccli_defaultworkspacepertestclass__mum0haEJSW","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"70314d49-49a5-4115-ac49-b435556be0bc","displayName":"fabriccli_defaultworkspacepertestclass__V089H85HkO","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"a0b54d83-bf0f-4ea5-859c-9e5d269b96b4","displayName":"fabriccli_defaultworkspacepertestclass__MqNDqOFMs9","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"33b2fdbf-4b12-40c1-98e1-ee27e20a78b3","displayName":"fabriccli_defaultworkspacepertestclass__8OAt70sHyS","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"f6762825-4c1b-4fb8-893d-bc2a4ca35599","displayName":"fabriccli_defaultworkspacepertestclass__ITgv2KMvi0","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"7840ca1e-8dd4-467f-864b-ea45f1464b20","displayName":"fabriccli_defaultworkspacepertestclass__sxpOm9uo8m","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"e15601ef-7812-4722-8b2b-2d662f5dc2ec","displayName":"fabriccli_defaultworkspacepertestclass__ot6Jmv4uQx","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"068905a4-52f9-4193-a3d4-cbd93e177d74","displayName":"random2","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"f88cb735-38b4-494c-8bd1-00e7e7b4b92e","displayName":"fabriccli_defaultworkspacepertestclass_000001","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"}]}'
+    headers:
+      Access-Control-Expose-Headers:
+      - RequestId
+      Cache-Control:
+      - no-store, must-revalidate, no-cache
+      Content-Encoding:
+      - gzip
+      Content-Length:
+      - '1327'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Mon, 06 Jan 2025 14:20:34 GMT
+      Pragma:
+      - no-cache
+      RequestId:
+      - f20d66ea-5376-4f3d-b3e3-a59912957456
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      home-cluster-uri:
+      - https://wabi-west-europe-redirect.analysis.windows.net/
+      request-redirected:
+      - 'true'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test
+    method: GET
+    uri: https://api.fabric.microsoft.com/v1/workspaces/f88cb735-38b4-494c-8bd1-00e7e7b4b92e/items
+  response:
+    body:
+      string: '{"value":[{"id":"a351cb1b-5c73-4c08-b171-e89efd2c3ea0","type":"Eventhouse","displayName":"fabcli000001_auto","description":"Created
+        by fab","workspaceId":"f88cb735-38b4-494c-8bd1-00e7e7b4b92e"},{"id":"6660e83f-0837-4200-ae3f-4bec65c151a0","type":"KQLDatabase","displayName":"fabcli000001_auto","description":"fabcli000001_auto","workspaceId":"f88cb735-38b4-494c-8bd1-00e7e7b4b92e"},{"id":"dcc0c27a-9155-4084-ba44-3c74430d2d1a","type":"KQLDatabase","displayName":"fabcli000001","description":"Created
+        by fab","workspaceId":"f88cb735-38b4-494c-8bd1-00e7e7b4b92e"}]}'
+    headers:
+      Access-Control-Expose-Headers:
+      - RequestId
+      Cache-Control:
+      - no-store, must-revalidate, no-cache
+      Content-Encoding:
+      - gzip
+      Content-Length:
+      - '262'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Mon, 06 Jan 2025 14:20:34 GMT
+      Pragma:
+      - no-cache
+      RequestId:
+      - 073c384f-d0d7-4d54-8c3b-2a55f4d4de32
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      home-cluster-uri:
+      - https://wabi-west-europe-redirect.analysis.windows.net/
+      request-redirected:
+      - 'true'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test
+    method: GET
+    uri: https://api.fabric.microsoft.com/v1/workspaces/f88cb735-38b4-494c-8bd1-00e7e7b4b92e/items/a351cb1b-5c73-4c08-b171-e89efd2c3ea0
+  response:
+    body:
+      string: '{"id":"a351cb1b-5c73-4c08-b171-e89efd2c3ea0","type":"Eventhouse","displayName":"fabcli000001_auto","description":"Created
+        by fab","workspaceId":"f88cb735-38b4-494c-8bd1-00e7e7b4b92e"}'
+    headers:
+      Access-Control-Expose-Headers:
+      - RequestId,ETag
+      Cache-Control:
+      - no-store, must-revalidate, no-cache
+      Content-Encoding:
+      - gzip
+      Content-Length:
+      - '172'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Mon, 06 Jan 2025 14:20:34 GMT
+      ETag:
+      - '""'
+      Pragma:
+      - no-cache
+      RequestId:
+      - ae6a5e6c-2b98-438c-9d3e-db80599afb96
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      home-cluster-uri:
+      - https://wabi-west-europe-redirect.analysis.windows.net/
+      request-redirected:
+      - 'true'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '0'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test
+    method: POST
+    uri: https://api.fabric.microsoft.com/v1/workspaces/f88cb735-38b4-494c-8bd1-00e7e7b4b92e/items/a351cb1b-5c73-4c08-b171-e89efd2c3ea0/getDefinition
+  response:
+    body:
+      string: 'null'
+    headers:
+      Access-Control-Expose-Headers:
+      - RequestId,Location,Retry-After,x-ms-operation-id
+      Cache-Control:
+      - no-store, must-revalidate, no-cache
+      Content-Encoding:
+      - gzip
+      Content-Length:
+      - '24'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Mon, 06 Jan 2025 14:20:35 GMT
+      Location:
+      - https://wabi-west-europe-redirect.analysis.windows.net/v1/operations/93a3e7f3-4604-4b5e-beb3-e659f8fe6354
+      Pragma:
+      - no-cache
+      RequestId:
+      - b8ea0c89-aa73-4897-858a-2d8e697ab785
+      Retry-After:
+      - '20'
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      home-cluster-uri:
+      - https://wabi-west-europe-redirect.analysis.windows.net/
+      request-redirected:
+      - 'true'
+      x-ms-operation-id:
+      - 93a3e7f3-4604-4b5e-beb3-e659f8fe6354
+    status:
+      code: 202
+      message: Accepted
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test
+    method: GET
+    uri: https://api.fabric.microsoft.com/v1/operations/93a3e7f3-4604-4b5e-beb3-e659f8fe6354
+  response:
+    body:
+      string: '{"status":"Running","createdTimeUtc":"2025-01-06T14:20:35.4827451","lastUpdatedTimeUtc":"2025-01-06T14:20:35.4827451","percentComplete":null,"error":null}'
+    headers:
+      Access-Control-Expose-Headers:
+      - RequestId,Location,Retry-After,x-ms-operation-id
+      Cache-Control:
+      - no-store, must-revalidate, no-cache
+      Content-Encoding:
+      - gzip
+      Content-Length:
+      - '123'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Mon, 06 Jan 2025 14:20:35 GMT
+      Location:
+      - https://wabi-west-europe-redirect.analysis.windows.net/v1/operations/93a3e7f3-4604-4b5e-beb3-e659f8fe6354
+      Pragma:
+      - no-cache
+      RequestId:
+      - 850d82b9-a5eb-486d-9041-75042fab58f0
+      Retry-After:
+      - '20'
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      home-cluster-uri:
+      - https://wabi-west-europe-redirect.analysis.windows.net/
+      request-redirected:
+      - 'true'
+      x-ms-operation-id:
+      - 93a3e7f3-4604-4b5e-beb3-e659f8fe6354
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test
+    method: GET
+    uri: https://api.fabric.microsoft.com/v1/operations/93a3e7f3-4604-4b5e-beb3-e659f8fe6354
+  response:
+    body:
+      string: '{"status":"Running","createdTimeUtc":"2025-01-06T14:20:35.4827451","lastUpdatedTimeUtc":"2025-01-06T14:20:35.4827451","percentComplete":null,"error":null}'
+    headers:
+      Access-Control-Expose-Headers:
+      - RequestId,Location,Retry-After,x-ms-operation-id
+      Cache-Control:
+      - no-store, must-revalidate, no-cache
+      Content-Encoding:
+      - gzip
+      Content-Length:
+      - '123'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Mon, 06 Jan 2025 14:20:35 GMT
+      Location:
+      - https://wabi-west-europe-redirect.analysis.windows.net/v1/operations/93a3e7f3-4604-4b5e-beb3-e659f8fe6354
+      Pragma:
+      - no-cache
+      RequestId:
+      - 8cbb8131-e4e1-4e68-b541-c4339ebfd3e7
+      Retry-After:
+      - '20'
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      home-cluster-uri:
+      - https://wabi-west-europe-redirect.analysis.windows.net/
+      request-redirected:
+      - 'true'
+      x-ms-operation-id:
+      - 93a3e7f3-4604-4b5e-beb3-e659f8fe6354
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test
+    method: GET
+    uri: https://api.fabric.microsoft.com/v1/operations/93a3e7f3-4604-4b5e-beb3-e659f8fe6354
+  response:
+    body:
+      string: '{"status":"Running","createdTimeUtc":"2025-01-06T14:20:35.4827451","lastUpdatedTimeUtc":"2025-01-06T14:20:35.4827451","percentComplete":null,"error":null}'
+    headers:
+      Access-Control-Expose-Headers:
+      - RequestId,Location,Retry-After,x-ms-operation-id
+      Cache-Control:
+      - no-store, must-revalidate, no-cache
+      Content-Encoding:
+      - gzip
+      Content-Length:
+      - '123'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Mon, 06 Jan 2025 14:20:35 GMT
+      Location:
+      - https://wabi-west-europe-redirect.analysis.windows.net/v1/operations/93a3e7f3-4604-4b5e-beb3-e659f8fe6354
+      Pragma:
+      - no-cache
+      RequestId:
+      - 08212090-6e22-4a36-8dd1-81045ccf873b
+      Retry-After:
+      - '20'
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      home-cluster-uri:
+      - https://wabi-west-europe-redirect.analysis.windows.net/
+      request-redirected:
+      - 'true'
+      x-ms-operation-id:
+      - 93a3e7f3-4604-4b5e-beb3-e659f8fe6354
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test
+    method: GET
+    uri: https://api.fabric.microsoft.com/v1/operations/93a3e7f3-4604-4b5e-beb3-e659f8fe6354
+  response:
+    body:
+      string: '{"status":"Running","createdTimeUtc":"2025-01-06T14:20:35.4827451","lastUpdatedTimeUtc":"2025-01-06T14:20:35.4827451","percentComplete":null,"error":null}'
+    headers:
+      Access-Control-Expose-Headers:
+      - RequestId,Location,Retry-After,x-ms-operation-id
+      Cache-Control:
+      - no-store, must-revalidate, no-cache
+      Content-Encoding:
+      - gzip
+      Content-Length:
+      - '123'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Mon, 06 Jan 2025 14:20:37 GMT
+      Location:
+      - https://wabi-west-europe-redirect.analysis.windows.net/v1/operations/93a3e7f3-4604-4b5e-beb3-e659f8fe6354
+      Pragma:
+      - no-cache
+      RequestId:
+      - 2221deaf-fd50-46de-8359-3fea91bfa741
+      Retry-After:
+      - '20'
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      home-cluster-uri:
+      - https://wabi-west-europe-redirect.analysis.windows.net/
+      request-redirected:
+      - 'true'
+      x-ms-operation-id:
+      - 93a3e7f3-4604-4b5e-beb3-e659f8fe6354
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test
+    method: GET
+    uri: https://api.fabric.microsoft.com/v1/operations/93a3e7f3-4604-4b5e-beb3-e659f8fe6354
+  response:
+    body:
+      string: '{"status":"Running","createdTimeUtc":"2025-01-06T14:20:35.4827451","lastUpdatedTimeUtc":"2025-01-06T14:20:35.4827451","percentComplete":null,"error":null}'
+    headers:
+      Access-Control-Expose-Headers:
+      - RequestId,Location,Retry-After,x-ms-operation-id
+      Cache-Control:
+      - no-store, must-revalidate, no-cache
+      Content-Encoding:
+      - gzip
+      Content-Length:
+      - '123'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Mon, 06 Jan 2025 14:20:40 GMT
+      Location:
+      - https://wabi-west-europe-redirect.analysis.windows.net/v1/operations/93a3e7f3-4604-4b5e-beb3-e659f8fe6354
+      Pragma:
+      - no-cache
+      RequestId:
+      - f0e6e01e-c1f6-4112-bc44-34b6ad42c9eb
+      Retry-After:
+      - '20'
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      home-cluster-uri:
+      - https://wabi-west-europe-redirect.analysis.windows.net/
+      request-redirected:
+      - 'true'
+      x-ms-operation-id:
+      - 93a3e7f3-4604-4b5e-beb3-e659f8fe6354
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test
+    method: GET
+    uri: https://api.fabric.microsoft.com/v1/operations/93a3e7f3-4604-4b5e-beb3-e659f8fe6354
+  response:
+    body:
+      string: '{"status":"Succeeded","createdTimeUtc":"2025-01-06T14:20:35.4827451","lastUpdatedTimeUtc":"2025-01-06T14:20:44.826532","percentComplete":100,"error":null}'
+    headers:
+      Access-Control-Expose-Headers:
+      - RequestId,Location,x-ms-operation-id
+      Cache-Control:
+      - no-store, must-revalidate, no-cache
+      Content-Encoding:
+      - gzip
+      Content-Length:
+      - '131'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Mon, 06 Jan 2025 14:20:49 GMT
+      Location:
+      - https://wabi-west-europe-redirect.analysis.windows.net/v1/operations/93a3e7f3-4604-4b5e-beb3-e659f8fe6354/result
+      Pragma:
+      - no-cache
+      RequestId:
+      - 883c698c-9a3d-4fa7-8195-ef554b5b260b
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      home-cluster-uri:
+      - https://wabi-west-europe-redirect.analysis.windows.net/
+      request-redirected:
+      - 'true'
+      x-ms-operation-id:
+      - 93a3e7f3-4604-4b5e-beb3-e659f8fe6354
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test
+    method: GET
+    uri: https://api.fabric.microsoft.com/v1/operations/93a3e7f3-4604-4b5e-beb3-e659f8fe6354/result
+  response:
+    body:
+      string: '{"definition":{"parts":[{"path":"EventhouseProperties.json","payload":"e30=","payloadType":"InlineBase64"},{"path":".platform","payload":"ewogICIkc2NoZW1hIjogImh0dHBzOi8vZGV2ZWxvcGVyLm1pY3Jvc29mdC5jb20vanNvbi1zY2hlbWFzL2ZhYnJpYy9naXRJbnRlZ3JhdGlvbi9wbGF0Zm9ybVByb3BlcnRpZXMvMi4wLjAvc2NoZW1hLmpzb24iLAogICJtZXRhZGF0YSI6IHsKICAgICJ0eXBlIjogIkV2ZW50aG91c2UiLAogICAgImRpc3BsYXlOYW1lIjogImZhYmNsaW91bm5wbWY0Z2NfYXV0byIsCiAgICAiZGVzY3JpcHRpb24iOiAiQ3JlYXRlZCBieSBmYWIiCiAgfSwKICAiY29uZmlnIjogewogICAgInZlcnNpb24iOiAiMi4wIiwKICAgICJsb2dpY2FsSWQiOiAiMDAwMDAwMDAtMDAwMC0wMDAwLTAwMDAtMDAwMDAwMDAwMDAwIgogIH0KfQ==","payloadType":"InlineBase64"}]}}'
+    headers:
+      Access-Control-Expose-Headers:
+      - RequestId
+      Cache-Control:
+      - no-store, must-revalidate, no-cache
+      Content-Encoding:
+      - gzip
+      Content-Type:
+      - application/json
+      Date:
+      - Mon, 06 Jan 2025 14:20:49 GMT
+      Pragma:
+      - no-cache
+      RequestId:
+      - 83cc490d-1981-40c9-ad39-9ac6502aac04
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      Transfer-Encoding:
+      - chunked
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      home-cluster-uri:
+      - https://wabi-west-europe-redirect.analysis.windows.net/
+      request-redirected:
+      - 'true'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test
+    method: GET
+    uri: https://api.fabric.microsoft.com/v1/workspaces/f88cb735-38b4-494c-8bd1-00e7e7b4b92e/items/a351cb1b-5c73-4c08-b171-e89efd2c3ea0/connections
+  response:
+    body:
+      string: '{"value":[]}'
+    headers:
+      Access-Control-Expose-Headers:
+      - RequestId
+      Cache-Control:
+      - no-store, must-revalidate, no-cache
+      Content-Encoding:
+      - gzip
+      Content-Length:
+      - '32'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Mon, 06 Jan 2025 14:20:49 GMT
+      Pragma:
+      - no-cache
+      RequestId:
+      - dbc45e8b-3a67-471f-bd37-56bcab0a45e3
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      home-cluster-uri:
+      - https://wabi-west-europe-redirect.analysis.windows.net/
+      request-redirected:
+      - 'true'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test
+    method: GET
+    uri: https://api.fabric.microsoft.com/v1/workspaces
+  response:
+    body:
+      string: '{"value":[{"id":"f5f8bdef-feb5-4f58-8eed-53ba4ad5e3b9","displayName":"TestFolder","description":"","type":"Workspace"},{"id":"ded17e7a-3d23-43c9-a7d8-64e40c0800a0","displayName":"stream_analytics_test_msi","description":"","type":"Workspace"},{"id":"f93809ca-0c7b-4723-85ba-7514b3620e1e","displayName":"HeadWS","description":"","type":"Workspace"},{"id":"f1f50722-56e7-4bd4-b93e-69c7c8be7544","displayName":"SPO
+        Embedding","description":"","type":"Workspace"},{"id":"94da8ea5-0bd6-4a9e-b717-5fdb482f4c71","displayName":"My
+        workspace","description":"","type":"Personal"},{"id":"fda55039-0477-438d-af3b-ca32ff2c7778","displayName":"random","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"8761f1c2-f887-4720-ab26-ff38a410400c","displayName":"fabcli_iTrMYgqAhS","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"7f2fb467-4644-4dd3-842f-72cb63527fef","displayName":"fabcli_CYT1FgbxW7","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"88beb0bf-fd1a-48f1-8840-60425f94cd54","displayName":"fabcli_I5RXaPiZsp","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"448b644e-82e3-4bb9-bf8e-a49d1b882733","displayName":"fabriccli_defaultworkspacepertestclass__CmJntReYCw","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"8e834a69-7025-4e53-bf03-01c10976fed8","displayName":"fabriccli_defaultworkspacepertestclass__XuvEqwzqKo","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"f7e325d8-835c-433d-898c-7bb5b34d310c","displayName":"fabriccli_defaultworkspacepertestclass__QXOnghFjZ5","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"e9aa55c4-43b5-4cd2-8aa5-d56d987d14dc","displayName":"fabriccli_defaultworkspacepertestclass__caYMoaV2A7","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"cc8a33fd-1961-4267-a73d-f2b7d5f5081f","displayName":"fabriccli_defaultworkspacepertestclass__pUaY0l05jB","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"4b5e7ddd-0c12-4e26-a00f-72e575091869","displayName":"fabriccli_defaultworkspacepertestclass__PRluk1LoW1","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"57e92f67-6767-4c91-909e-d24d2d4af2f5","displayName":"fabriccli_defaultworkspacepertestclass__eUaYmYuvhK","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"24103991-40db-4341-9551-56d0f409aed3","displayName":"fabriccli_defaultworkspacepertestclass__uVTfQ9XdKt","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"03ae8573-30e6-4fd4-bb0d-709eeb52e5fd","displayName":"fabriccli_defaultworkspacepertestclass__VLFnh0VLOb","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"57b9e9a8-4de5-4596-ae44-22bbb732a363","displayName":"fabriccli_defaultworkspacepertestclass__rtymXJpmev","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"647e29a7-cf30-4775-be5f-84b1ffef2894","displayName":"fabriccli_defaultworkspacepertestclass__wEdiDCEt46","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"2f642333-0624-4093-b8cc-d2fe6a0ec3a5","displayName":"fabriccli_defaultworkspacepertestclass__Papqh9D6wD","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"b605b368-2bb5-49cc-a016-8ab9fd053e0e","displayName":"fabriccli_defaultworkspacepertestclass__ptMEqSji5X","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"6984fc3d-6ca8-4873-81e8-fc3f0044bfaf","displayName":"fabriccli_defaultworkspacepertestclass__mum0haEJSW","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"70314d49-49a5-4115-ac49-b435556be0bc","displayName":"fabriccli_defaultworkspacepertestclass__V089H85HkO","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"a0b54d83-bf0f-4ea5-859c-9e5d269b96b4","displayName":"fabriccli_defaultworkspacepertestclass__MqNDqOFMs9","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"33b2fdbf-4b12-40c1-98e1-ee27e20a78b3","displayName":"fabriccli_defaultworkspacepertestclass__8OAt70sHyS","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"f6762825-4c1b-4fb8-893d-bc2a4ca35599","displayName":"fabriccli_defaultworkspacepertestclass__ITgv2KMvi0","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"7840ca1e-8dd4-467f-864b-ea45f1464b20","displayName":"fabriccli_defaultworkspacepertestclass__sxpOm9uo8m","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"e15601ef-7812-4722-8b2b-2d662f5dc2ec","displayName":"fabriccli_defaultworkspacepertestclass__ot6Jmv4uQx","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"068905a4-52f9-4193-a3d4-cbd93e177d74","displayName":"random2","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"f88cb735-38b4-494c-8bd1-00e7e7b4b92e","displayName":"fabriccli_defaultworkspacepertestclass_000001","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"}]}'
+    headers:
+      Access-Control-Expose-Headers:
+      - RequestId
+      Cache-Control:
+      - no-store, must-revalidate, no-cache
+      Content-Encoding:
+      - gzip
+      Content-Length:
+      - '1327'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Mon, 06 Jan 2025 14:20:49 GMT
+      Pragma:
+      - no-cache
+      RequestId:
+      - 9fa9647a-f7f4-478d-8e25-e4832ba09694
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      home-cluster-uri:
+      - https://wabi-west-europe-redirect.analysis.windows.net/
+      request-redirected:
+      - 'true'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test
+    method: GET
+    uri: https://api.fabric.microsoft.com/v1/workspaces/f88cb735-38b4-494c-8bd1-00e7e7b4b92e/items
+  response:
+    body:
+      string: '{"value":[{"id":"a351cb1b-5c73-4c08-b171-e89efd2c3ea0","type":"Eventhouse","displayName":"fabcli000001_auto","description":"Created
+        by fab","workspaceId":"f88cb735-38b4-494c-8bd1-00e7e7b4b92e"},{"id":"6660e83f-0837-4200-ae3f-4bec65c151a0","type":"KQLDatabase","displayName":"fabcli000001_auto","description":"fabcli000001_auto","workspaceId":"f88cb735-38b4-494c-8bd1-00e7e7b4b92e"},{"id":"dcc0c27a-9155-4084-ba44-3c74430d2d1a","type":"KQLDatabase","displayName":"fabcli000001","description":"Created
+        by fab","workspaceId":"f88cb735-38b4-494c-8bd1-00e7e7b4b92e"}]}'
+    headers:
+      Access-Control-Expose-Headers:
+      - RequestId
+      Cache-Control:
+      - no-store, must-revalidate, no-cache
+      Content-Encoding:
+      - gzip
+      Content-Length:
+      - '262'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Mon, 06 Jan 2025 14:20:50 GMT
+      Pragma:
+      - no-cache
+      RequestId:
+      - fb9a3e3a-561a-41c6-9f41-20f865659bba
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      home-cluster-uri:
+      - https://wabi-west-europe-redirect.analysis.windows.net/
+      request-redirected:
+      - 'true'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test
+    method: GET
+    uri: https://api.fabric.microsoft.com/v1/workspaces/f88cb735-38b4-494c-8bd1-00e7e7b4b92e/items/dcc0c27a-9155-4084-ba44-3c74430d2d1a
+  response:
+    body:
+      string: '{"id":"dcc0c27a-9155-4084-ba44-3c74430d2d1a","type":"KQLDatabase","displayName":"fabcli000001","description":"Created
+        by fab","workspaceId":"f88cb735-38b4-494c-8bd1-00e7e7b4b92e"}'
+    headers:
+      Access-Control-Expose-Headers:
+      - RequestId,ETag
+      Cache-Control:
+      - no-store, must-revalidate, no-cache
+      Content-Encoding:
+      - gzip
+      Content-Length:
+      - '170'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Mon, 06 Jan 2025 14:20:50 GMT
+      ETag:
+      - '""'
+      Pragma:
+      - no-cache
+      RequestId:
+      - ee77d55c-bf93-468b-9267-768bec79b045
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      home-cluster-uri:
+      - https://wabi-west-europe-redirect.analysis.windows.net/
+      request-redirected:
+      - 'true'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '0'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test
+    method: POST
+    uri: https://api.fabric.microsoft.com/v1/workspaces/f88cb735-38b4-494c-8bd1-00e7e7b4b92e/items/dcc0c27a-9155-4084-ba44-3c74430d2d1a/getDefinition
+  response:
+    body:
+      string: 'null'
+    headers:
+      Access-Control-Expose-Headers:
+      - RequestId,Location,Retry-After,x-ms-operation-id
+      Cache-Control:
+      - no-store, must-revalidate, no-cache
+      Content-Encoding:
+      - gzip
+      Content-Length:
+      - '24'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Mon, 06 Jan 2025 14:20:49 GMT
+      Location:
+      - https://wabi-west-europe-redirect.analysis.windows.net/v1/operations/c61d1cd8-80fd-45d2-8101-80a59dd4b8e9
+      Pragma:
+      - no-cache
+      RequestId:
+      - eb25a806-e644-41ad-84c3-6dd8fecf8693
+      Retry-After:
+      - '20'
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      home-cluster-uri:
+      - https://wabi-west-europe-redirect.analysis.windows.net/
+      request-redirected:
+      - 'true'
+      x-ms-operation-id:
+      - c61d1cd8-80fd-45d2-8101-80a59dd4b8e9
+    status:
+      code: 202
+      message: Accepted
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test
+    method: GET
+    uri: https://api.fabric.microsoft.com/v1/operations/c61d1cd8-80fd-45d2-8101-80a59dd4b8e9
+  response:
+    body:
+      string: '{"status":"Running","createdTimeUtc":"2025-01-06T14:20:50.7796788","lastUpdatedTimeUtc":"2025-01-06T14:20:50.7796788","percentComplete":null,"error":null}'
+    headers:
+      Access-Control-Expose-Headers:
+      - RequestId,Location,Retry-After,x-ms-operation-id
+      Cache-Control:
+      - no-store, must-revalidate, no-cache
+      Content-Encoding:
+      - gzip
+      Content-Length:
+      - '123'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Mon, 06 Jan 2025 14:20:50 GMT
+      Location:
+      - https://wabi-west-europe-redirect.analysis.windows.net/v1/operations/c61d1cd8-80fd-45d2-8101-80a59dd4b8e9
+      Pragma:
+      - no-cache
+      RequestId:
+      - 9ec198db-f4c7-41fd-bed3-920cbe679f4b
+      Retry-After:
+      - '20'
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      home-cluster-uri:
+      - https://wabi-west-europe-redirect.analysis.windows.net/
+      request-redirected:
+      - 'true'
+      x-ms-operation-id:
+      - c61d1cd8-80fd-45d2-8101-80a59dd4b8e9
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test
+    method: GET
+    uri: https://api.fabric.microsoft.com/v1/operations/c61d1cd8-80fd-45d2-8101-80a59dd4b8e9
+  response:
+    body:
+      string: '{"status":"Running","createdTimeUtc":"2025-01-06T14:20:50.7796788","lastUpdatedTimeUtc":"2025-01-06T14:20:50.7796788","percentComplete":null,"error":null}'
+    headers:
+      Access-Control-Expose-Headers:
+      - RequestId,Location,Retry-After,x-ms-operation-id
+      Cache-Control:
+      - no-store, must-revalidate, no-cache
+      Content-Encoding:
+      - gzip
+      Content-Length:
+      - '123'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Mon, 06 Jan 2025 14:20:51 GMT
+      Location:
+      - https://wabi-west-europe-redirect.analysis.windows.net/v1/operations/c61d1cd8-80fd-45d2-8101-80a59dd4b8e9
+      Pragma:
+      - no-cache
+      RequestId:
+      - b7bc77d2-7150-477d-910d-5ab6f5b5c1e1
+      Retry-After:
+      - '20'
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      home-cluster-uri:
+      - https://wabi-west-europe-redirect.analysis.windows.net/
+      request-redirected:
+      - 'true'
+      x-ms-operation-id:
+      - c61d1cd8-80fd-45d2-8101-80a59dd4b8e9
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test
+    method: GET
+    uri: https://api.fabric.microsoft.com/v1/operations/c61d1cd8-80fd-45d2-8101-80a59dd4b8e9
+  response:
+    body:
+      string: '{"status":"Running","createdTimeUtc":"2025-01-06T14:20:50.7796788","lastUpdatedTimeUtc":"2025-01-06T14:20:50.7796788","percentComplete":null,"error":null}'
+    headers:
+      Access-Control-Expose-Headers:
+      - RequestId,Location,Retry-After,x-ms-operation-id
+      Cache-Control:
+      - no-store, must-revalidate, no-cache
+      Content-Encoding:
+      - gzip
+      Content-Length:
+      - '123'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Mon, 06 Jan 2025 14:20:51 GMT
+      Location:
+      - https://wabi-west-europe-redirect.analysis.windows.net/v1/operations/c61d1cd8-80fd-45d2-8101-80a59dd4b8e9
+      Pragma:
+      - no-cache
+      RequestId:
+      - a8c549ad-c3b9-43e6-a8bb-be121c890fd2
+      Retry-After:
+      - '20'
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      home-cluster-uri:
+      - https://wabi-west-europe-redirect.analysis.windows.net/
+      request-redirected:
+      - 'true'
+      x-ms-operation-id:
+      - c61d1cd8-80fd-45d2-8101-80a59dd4b8e9
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test
+    method: GET
+    uri: https://api.fabric.microsoft.com/v1/operations/c61d1cd8-80fd-45d2-8101-80a59dd4b8e9
+  response:
+    body:
+      string: '{"status":"Succeeded","createdTimeUtc":"2025-01-06T14:20:50.7796788","lastUpdatedTimeUtc":"2025-01-06T14:20:53.1234223","percentComplete":100,"error":null}'
+    headers:
+      Access-Control-Expose-Headers:
+      - RequestId,Location,x-ms-operation-id
+      Cache-Control:
+      - no-store, must-revalidate, no-cache
+      Content-Encoding:
+      - gzip
+      Content-Length:
+      - '131'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Mon, 06 Jan 2025 14:20:52 GMT
+      Location:
+      - https://wabi-west-europe-redirect.analysis.windows.net/v1/operations/c61d1cd8-80fd-45d2-8101-80a59dd4b8e9/result
+      Pragma:
+      - no-cache
+      RequestId:
+      - 0337f94b-4fb0-4fc5-8c34-d360b626c756
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      home-cluster-uri:
+      - https://wabi-west-europe-redirect.analysis.windows.net/
+      request-redirected:
+      - 'true'
+      x-ms-operation-id:
+      - c61d1cd8-80fd-45d2-8101-80a59dd4b8e9
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test
+    method: GET
+    uri: https://api.fabric.microsoft.com/v1/operations/c61d1cd8-80fd-45d2-8101-80a59dd4b8e9/result
+  response:
+    body:
+      string: '{"definition":{"parts":[{"path":"DatabaseProperties.json","payload":"ew0KICAiZGF0YWJhc2VUeXBlIjogIlJlYWRXcml0ZSIsDQogICJwYXJlbnRFdmVudGhvdXNlSXRlbUlkIjogImEzNTFjYjFiLTVjNzMtNGMwOC1iMTcxLWU4OWVmZDJjM2VhMCIsDQogICJvbmVMYWtlQ2FjaGluZ1BlcmlvZCI6ICJQMzY1MDBEIiwNCiAgIm9uZUxha2VTdGFuZGFyZFN0b3JhZ2VQZXJpb2QiOiAiUDM2NTAwRCINCn0=","payloadType":"InlineBase64"},{"path":"DatabaseSchema.kql","payload":"Ly8gS1FMIHNjcmlwdA0KLy8gVXNlIG1hbmFnZW1lbnQgY29tbWFuZHMgaW4gdGhpcyBzY3JpcHQgdG8gY29uZmlndXJlIHlvdXIgZGF0YWJhc2UgaXRlbXMsIHN1Y2ggYXMgdGFibGVzLCBmdW5jdGlvbnMsIG1hdGVyaWFsaXplZCB2aWV3cywgYW5kIG1vcmUuDQoNCg0K","payloadType":"InlineBase64"},{"path":".platform","payload":"ewogICIkc2NoZW1hIjogImh0dHBzOi8vZGV2ZWxvcGVyLm1pY3Jvc29mdC5jb20vanNvbi1zY2hlbWFzL2ZhYnJpYy9naXRJbnRlZ3JhdGlvbi9wbGF0Zm9ybVByb3BlcnRpZXMvMi4wLjAvc2NoZW1hLmpzb24iLAogICJtZXRhZGF0YSI6IHsKICAgICJ0eXBlIjogIktRTERhdGFiYXNlIiwKICAgICJkaXNwbGF5TmFtZSI6ICJmYWJjbGlvdW5ucG1mNGdjIiwKICAgICJkZXNjcmlwdGlvbiI6ICJDcmVhdGVkIGJ5IGZhYiIKICB9LAogICJjb25maWciOiB7CiAgICAidmVyc2lvbiI6ICIyLjAiLAogICAgImxvZ2ljYWxJZCI6ICIwMDAwMDAwMC0wMDAwLTAwMDAtMDAwMC0wMDAwMDAwMDAwMDAiCiAgfQp9","payloadType":"InlineBase64"}]}}'
+    headers:
+      Access-Control-Expose-Headers:
+      - RequestId
+      Cache-Control:
+      - no-store, must-revalidate, no-cache
+      Content-Encoding:
+      - gzip
+      Content-Type:
+      - application/json
+      Date:
+      - Mon, 06 Jan 2025 14:20:53 GMT
+      Pragma:
+      - no-cache
+      RequestId:
+      - 738b7e4f-6804-4255-b277-88aed5e33f7c
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      Transfer-Encoding:
+      - chunked
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      home-cluster-uri:
+      - https://wabi-west-europe-redirect.analysis.windows.net/
+      request-redirected:
+      - 'true'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test
+    method: GET
+    uri: https://api.fabric.microsoft.com/v1/workspaces/f88cb735-38b4-494c-8bd1-00e7e7b4b92e/items/dcc0c27a-9155-4084-ba44-3c74430d2d1a/connections
+  response:
+    body:
+      string: '{"value":[]}'
+    headers:
+      Access-Control-Expose-Headers:
+      - RequestId
+      Cache-Control:
+      - no-store, must-revalidate, no-cache
+      Content-Encoding:
+      - gzip
+      Content-Length:
+      - '32'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Mon, 06 Jan 2025 14:20:53 GMT
+      Pragma:
+      - no-cache
+      RequestId:
+      - f9e3b940-e2f3-4631-9acd-ba255c2fce00
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      home-cluster-uri:
+      - https://wabi-west-europe-redirect.analysis.windows.net/
+      request-redirected:
+      - 'true'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test
+    method: GET
+    uri: https://api.fabric.microsoft.com/v1/workspaces
+  response:
+    body:
+      string: '{"value":[{"id":"f5f8bdef-feb5-4f58-8eed-53ba4ad5e3b9","displayName":"TestFolder","description":"","type":"Workspace"},{"id":"ded17e7a-3d23-43c9-a7d8-64e40c0800a0","displayName":"stream_analytics_test_msi","description":"","type":"Workspace"},{"id":"f93809ca-0c7b-4723-85ba-7514b3620e1e","displayName":"HeadWS","description":"","type":"Workspace"},{"id":"f1f50722-56e7-4bd4-b93e-69c7c8be7544","displayName":"SPO
+        Embedding","description":"","type":"Workspace"},{"id":"94da8ea5-0bd6-4a9e-b717-5fdb482f4c71","displayName":"My
+        workspace","description":"","type":"Personal"},{"id":"fda55039-0477-438d-af3b-ca32ff2c7778","displayName":"random","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"8761f1c2-f887-4720-ab26-ff38a410400c","displayName":"fabcli_iTrMYgqAhS","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"7f2fb467-4644-4dd3-842f-72cb63527fef","displayName":"fabcli_CYT1FgbxW7","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"88beb0bf-fd1a-48f1-8840-60425f94cd54","displayName":"fabcli_I5RXaPiZsp","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"448b644e-82e3-4bb9-bf8e-a49d1b882733","displayName":"fabriccli_defaultworkspacepertestclass__CmJntReYCw","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"8e834a69-7025-4e53-bf03-01c10976fed8","displayName":"fabriccli_defaultworkspacepertestclass__XuvEqwzqKo","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"f7e325d8-835c-433d-898c-7bb5b34d310c","displayName":"fabriccli_defaultworkspacepertestclass__QXOnghFjZ5","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"e9aa55c4-43b5-4cd2-8aa5-d56d987d14dc","displayName":"fabriccli_defaultworkspacepertestclass__caYMoaV2A7","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"cc8a33fd-1961-4267-a73d-f2b7d5f5081f","displayName":"fabriccli_defaultworkspacepertestclass__pUaY0l05jB","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"4b5e7ddd-0c12-4e26-a00f-72e575091869","displayName":"fabriccli_defaultworkspacepertestclass__PRluk1LoW1","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"57e92f67-6767-4c91-909e-d24d2d4af2f5","displayName":"fabriccli_defaultworkspacepertestclass__eUaYmYuvhK","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"24103991-40db-4341-9551-56d0f409aed3","displayName":"fabriccli_defaultworkspacepertestclass__uVTfQ9XdKt","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"03ae8573-30e6-4fd4-bb0d-709eeb52e5fd","displayName":"fabriccli_defaultworkspacepertestclass__VLFnh0VLOb","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"57b9e9a8-4de5-4596-ae44-22bbb732a363","displayName":"fabriccli_defaultworkspacepertestclass__rtymXJpmev","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"647e29a7-cf30-4775-be5f-84b1ffef2894","displayName":"fabriccli_defaultworkspacepertestclass__wEdiDCEt46","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"2f642333-0624-4093-b8cc-d2fe6a0ec3a5","displayName":"fabriccli_defaultworkspacepertestclass__Papqh9D6wD","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"b605b368-2bb5-49cc-a016-8ab9fd053e0e","displayName":"fabriccli_defaultworkspacepertestclass__ptMEqSji5X","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"6984fc3d-6ca8-4873-81e8-fc3f0044bfaf","displayName":"fabriccli_defaultworkspacepertestclass__mum0haEJSW","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"70314d49-49a5-4115-ac49-b435556be0bc","displayName":"fabriccli_defaultworkspacepertestclass__V089H85HkO","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"a0b54d83-bf0f-4ea5-859c-9e5d269b96b4","displayName":"fabriccli_defaultworkspacepertestclass__MqNDqOFMs9","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"33b2fdbf-4b12-40c1-98e1-ee27e20a78b3","displayName":"fabriccli_defaultworkspacepertestclass__8OAt70sHyS","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"f6762825-4c1b-4fb8-893d-bc2a4ca35599","displayName":"fabriccli_defaultworkspacepertestclass__ITgv2KMvi0","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"7840ca1e-8dd4-467f-864b-ea45f1464b20","displayName":"fabriccli_defaultworkspacepertestclass__sxpOm9uo8m","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"e15601ef-7812-4722-8b2b-2d662f5dc2ec","displayName":"fabriccli_defaultworkspacepertestclass__ot6Jmv4uQx","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"068905a4-52f9-4193-a3d4-cbd93e177d74","displayName":"random2","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"f88cb735-38b4-494c-8bd1-00e7e7b4b92e","displayName":"fabriccli_defaultworkspacepertestclass_000001","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"}]}'
+    headers:
+      Access-Control-Expose-Headers:
+      - RequestId
+      Cache-Control:
+      - no-store, must-revalidate, no-cache
+      Content-Encoding:
+      - gzip
+      Content-Length:
+      - '1327'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Mon, 06 Jan 2025 14:20:53 GMT
+      Pragma:
+      - no-cache
+      RequestId:
+      - aca64b58-730e-45f8-a86c-5ee65304380b
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      home-cluster-uri:
+      - https://wabi-west-europe-redirect.analysis.windows.net/
+      request-redirected:
+      - 'true'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test
+    method: GET
+    uri: https://api.fabric.microsoft.com/v1/workspaces/f88cb735-38b4-494c-8bd1-00e7e7b4b92e/items
+  response:
+    body:
+      string: '{"value":[{"id":"a351cb1b-5c73-4c08-b171-e89efd2c3ea0","type":"Eventhouse","displayName":"fabcli000001_auto","description":"Created
+        by fab","workspaceId":"f88cb735-38b4-494c-8bd1-00e7e7b4b92e"},{"id":"6660e83f-0837-4200-ae3f-4bec65c151a0","type":"KQLDatabase","displayName":"fabcli000001_auto","description":"fabcli000001_auto","workspaceId":"f88cb735-38b4-494c-8bd1-00e7e7b4b92e"},{"id":"dcc0c27a-9155-4084-ba44-3c74430d2d1a","type":"KQLDatabase","displayName":"fabcli000001","description":"Created
+        by fab","workspaceId":"f88cb735-38b4-494c-8bd1-00e7e7b4b92e"}]}'
+    headers:
+      Access-Control-Expose-Headers:
+      - RequestId
+      Cache-Control:
+      - no-store, must-revalidate, no-cache
+      Content-Encoding:
+      - gzip
+      Content-Length:
+      - '262'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Mon, 06 Jan 2025 14:20:54 GMT
+      Pragma:
+      - no-cache
+      RequestId:
+      - 0a296c97-f571-466b-85a6-687a82b14589
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      home-cluster-uri:
+      - https://wabi-west-europe-redirect.analysis.windows.net/
+      request-redirected:
+      - 'true'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '0'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test
+    method: DELETE
+    uri: https://api.fabric.microsoft.com/v1/workspaces/f88cb735-38b4-494c-8bd1-00e7e7b4b92e/items/a351cb1b-5c73-4c08-b171-e89efd2c3ea0
+  response:
+    body:
+      string: ''
+    headers:
+      Access-Control-Expose-Headers:
+      - RequestId
+      Cache-Control:
+      - no-store, must-revalidate, no-cache
+      Content-Encoding:
+      - gzip
+      Content-Length:
+      - '0'
+      Content-Type:
+      - application/octet-stream
+      Date:
+      - Mon, 06 Jan 2025 14:20:53 GMT
+      Pragma:
+      - no-cache
+      RequestId:
+      - aba3a8c4-2fa3-4703-9801-2c7bcd2f34b4
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      home-cluster-uri:
+      - https://wabi-west-europe-redirect.analysis.windows.net/
+      request-redirected:
+      - 'true'
+    status:
+      code: 200
+      message: OK
+version: 1

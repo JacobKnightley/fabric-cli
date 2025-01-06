@@ -38,10 +38,7 @@ def _import_item(item: Item, args):
 
     args.ws_id = item.get_workspace_id()
 
-    try:
-        input_path = utils_storage.get_import_path(args.input)
-    except CustomError as e:
-        raise e
+    input_path = utils_storage.get_import_path(args.input)
 
     # TODO import from Lakehouse
     if input_path["type"] == "lakehouse":

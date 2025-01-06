@@ -71,7 +71,7 @@ def rm_command(args):
 
 @handle_custom_exceptions()
 def mv_command(args):
-    from_context, to_context = _extract_from_to_paths(args)
+    from_context, to_context = extract_from_to_paths(args)
     _check_command_line_support(args.fab_mode, from_context, False)
     from_context.check_command_support(Command.FS_MV)
     fs_mv.exec_command(args, from_context, to_context)
@@ -79,7 +79,7 @@ def mv_command(args):
 
 @handle_custom_exceptions()
 def cp_command(args):
-    from_context, to_context = _extract_from_to_paths(args)
+    from_context, to_context = extract_from_to_paths(args)
     _check_command_line_support(args.fab_mode, from_context, False)
     from_context.check_command_support(Command.FS_CP)
     fs_cp.exec_command(args, from_context, to_context)
@@ -171,7 +171,7 @@ def unassign_command(args):
 
 
 # Utils
-def _extract_from_to_paths(args):
+def extract_from_to_paths(args):
     if len(args.from_path) == len(args.to_path) == 1:
         args.path = args.from_path
         from_context = handle_context.get_command_context(args.path)

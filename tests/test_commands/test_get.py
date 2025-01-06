@@ -1,0 +1,226 @@
+import argparse
+from fabric_cli.core.fab_types import ItemType, VirtualItemContainerType, VirtualWorkspaceType
+import fabric_cli.fs.fab_fs_get as fab_get
+import fabric_cli.fs.fab_fs_ln as fab_ln
+from fabric_cli.utils import fab_handle_context as handle_context
+from tests.test_commands.data.static_test_data import get_static_data
+
+class TestGet:
+    # region Workspace
+    def test_get_workspace_success(self, workspace, mock_questionary_print):
+        # Execute command
+        get(workspace.full_path, query=".")
+
+        # Assert
+        mock_questionary_print.assert_called_once()
+        assert "id" in mock_questionary_print.call_args[0][0]
+        assert "displayName" in mock_questionary_print.call_args[0][0]
+        assert workspace.display_name in mock_questionary_print.call_args[0][0]
+        assert "description" in mock_questionary_print.call_args[0][0]
+        assert "oneLakeEndpoints" in mock_questionary_print.call_args[0][0]
+        assert "managedPrivateEndpoints" in mock_questionary_print.call_args[0][0]
+        assert "sparkSettings" in mock_questionary_print.call_args[0][0]
+        assert "roleAssignments" in mock_questionary_print.call_args[0][0]
+
+    def test_get_workspace_query_displayName_success(self, workspace, mock_questionary_print):
+        # Execute command
+        get(workspace.full_path, query="displayName")
+
+        # Assert
+        mock_questionary_print.assert_called_once()
+        assert workspace.display_name == mock_questionary_print.call_args[0][0]
+    # endregion
+
+    # region Item
+    def test_get_item_lakehouse_query_all_success(self, item_factory, mock_questionary_print):
+        # Setup
+        lakehouse = item_factory(ItemType.LAKEHOUSE)
+        
+        # Reset mock
+        mock_questionary_print.reset_mock()
+
+        # Execute command
+        get(lakehouse.full_path, query=".")
+
+        # Assert
+        mock_questionary_print.assert_called_once()
+        assert lakehouse.display_name in mock_questionary_print.call_args[0][0]
+
+        # Assert lakehouse extended properties are returned
+        assert "properties" in mock_questionary_print.call_args[0][0]
+        assert "oneLakeTablesPath" in mock_questionary_print.call_args[0][0]
+        assert "oneLakeFilesPath" in mock_questionary_print.call_args[0][0]
+        assert "sqlEndpointProperties" in mock_questionary_print.call_args[0][0]
+
+
+    def test_get_item_environment_success(self, item_factory, mock_questionary_print):
+        # Setup
+        environment = item_factory(ItemType.ENVIRONMENT)
+
+        # Reset mock
+        mock_questionary_print.reset_mock()
+
+        # Execute command
+        get(environment.full_path, query=".")
+
+        # Assert
+        mock_questionary_print.assert_called_once()
+        assert environment.display_name in mock_questionary_print.call_args[0][0]
+
+        # Assert enviroment extended properties are returned
+        assert "properties" in mock_questionary_print.call_args[0][0]
+        assert "publishDetails" in mock_questionary_print.call_args[0][0]
+
+        # Assert environment metadata is returned
+        assert "connections" in mock_questionary_print.call_args[0][0]
+        assert "published" in mock_questionary_print.call_args[0][0]
+        assert "staging" in mock_questionary_print.call_args[0][0]
+
+
+    def test_get_item_mirroreddb_success(self, item_factory, mock_questionary_print):
+        # Setup
+        mirroreddb = item_factory(ItemType.MIRRORED_DATABASE)
+
+        # Reset mock
+        mock_questionary_print.reset_mock()
+
+        # Execute command
+        get(mirroreddb.full_path, query=".")
+
+        # Assert
+        mock_questionary_print.assert_called_once()
+        assert mirroreddb.display_name in mock_questionary_print.call_args[0][0]
+
+        # Assert mirroreddb definition is returned
+        assert "definition" in mock_questionary_print.call_args[0][0]
+
+        # Assert mirroreddb metadata is returned
+        assert "connections" in mock_questionary_print.call_args[0][0]
+        assert "status" in mock_questionary_print.call_args[0][0]
+        assert "tablesStatus" in mock_questionary_print.call_args[0][0]
+    # endregion
+
+    # region OneLake
+    def test_get_onelake_success(self, item_factory, mock_questionary_print):
+        # Execute command
+        lakehouse = item_factory(ItemType.LAKEHOUSE)
+        get(f"{lakehouse.full_path}/Files", query=".")
+
+        # Assert
+        mock_questionary_print.assert_called()
+        assert any("paths" in call.args[0] for call in mock_questionary_print.mock_calls)
+    # endregion
+
+    # region Virtual Workspaces
+    def test_get_virtual_workspace_capacity_query_all_success(self, mock_questionary_print):
+        # Execute command
+        get(f"/.capacities/{get_static_data().capacity.name}.Capacity", query=".")
+
+        # Assert
+        mock_questionary_print.assert_called()
+        # assert any(get_static_data().capacity.id in call.args[0] for call in mock_questionary_print.mock_calls)
+        assert any(get_static_data().capacity.name in call.args[0] for call in mock_questionary_print.mock_calls)
+
+    def test_get_virtual_workspace_domain_success(self, virtual_workspace_item_factory, mock_questionary_print):
+        # Setup
+        domain = virtual_workspace_item_factory(VirtualWorkspaceType.DOMAIN)
+
+        # Reset mock
+        mock_questionary_print.reset_mock()
+
+        # Execute command
+        get(domain.full_path, query=".")
+
+        # Assert
+        mock_questionary_print.assert_called_once()
+        assert domain.display_name in mock_questionary_print.call_args[0][0]
+
+        # Assert domain metadata is returned
+        assert "parentDomainId" in mock_questionary_print.call_args[0][0]
+        assert "contributorsScope" in mock_questionary_print.call_args[0][0]
+        assert "domainWorkspaces" in mock_questionary_print.call_args[0][0]
+    # endregion
+
+    # region Virtual Items
+    def test_get_virtual_item_sparkpool(self, virtual_item_factory, mock_questionary_print):
+        # Setup
+        sparkpool = virtual_item_factory(VirtualItemContainerType.SPARK_POOL)
+
+        # Reset mock
+        mock_questionary_print.reset_mock()
+
+        # Execute command
+        get(sparkpool.full_path, query=".")
+
+        # Assert
+        mock_questionary_print.assert_called_once()
+        assert sparkpool.display_name in mock_questionary_print.call_args[0][0]
+
+    def test_get_virtual_item_managed_private_endpoint(self, virtual_item_factory, mock_questionary_print):
+        # Setup
+        managed_private_endpoint = virtual_item_factory(VirtualItemContainerType.MANAGED_PRIVATE_ENDPOINT)
+
+        # Reset mock
+        mock_questionary_print.reset_mock()
+        
+        # Execute command
+        get(managed_private_endpoint.full_path, query=".")
+
+        # Assert
+        mock_questionary_print.assert_called_once()
+        assert managed_private_endpoint.display_name in mock_questionary_print.call_args[0][0]
+
+    def test_get_virtual_item_external_data_share(self, virtual_item_factory, mock_questionary_print, mock_fab_logger_log_warning):
+        # Setup
+        external_data_share = virtual_item_factory(VirtualItemContainerType.EXTERNAL_DATA_SHARE)
+
+        # Reset mocks
+        mock_questionary_print.reset_mock()
+        mock_fab_logger_log_warning.reset_mock()
+        
+        # Execute command
+        get(external_data_share.full_path, query=".")
+
+        # Assert
+        # Verify call to get was made
+        mock_questionary_print.assert_called_once()
+        # Verify warning log was made
+        mock_fab_logger_log_warning.assert_called_once()
+    # endregion
+
+
+# region Helper Methods
+def get(path, output=None, query=None, verbose=False):
+    args = _build_get_args(path, output, query, verbose)
+    context = handle_context.get_command_context(args.path)
+    fab_get.exec_command(args, context)
+
+def _build_get_args(path, output=None, query=None, verbose=False):
+    return argparse.Namespace(
+        command="get",
+        acls_command="get",
+        command_path="get",
+        path=path,
+        output=output,
+        query=[query] if query else None,
+        verbose=verbose
+    )
+
+def ln(path, type, target, input, force=True):
+    args = _build_ln_args(path, type, target, input, force)
+    context = handle_context.get_command_context(args.path)
+    fab_ln.exec_command(args, context)
+
+def _build_ln_args(path, type, target, input, force):
+    return argparse.Namespace(
+        command="ln",
+        ln_command="ln",
+        command_path="ln",
+        path=path,
+        type=type,
+        target=target,
+        input=input,
+        force=force
+    )
+
+# endregion

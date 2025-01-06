@@ -26,11 +26,7 @@ def generate_random_string(vcr_instance, cassette_name, prefix="fabcli", length=
     moniker = "{}{:06}".format(prefix, cassette_resource_counters[cassette_path])
 
     if vcr_instance.record_mode == "all":
-        name = (
-            prefix
-            + "_"
-            + f"".join(random.choices(string.ascii_letters + string.digits, k=length))
-        )
+        name = prefix + "".join(random.choices(string.ascii_lowercase + string.digits, k=length))
         generated_name_mapping[name] = moniker
         return name
 
@@ -38,10 +34,10 @@ def generate_random_string(vcr_instance, cassette_name, prefix="fabcli", length=
 
 
 def replace_names_in_request(request):
-    # Replace names in the request body using the mapping
+    # Replace names in the request body and URI using the mapping
     global generated_name_mapping
     for old, new in generated_name_mapping.items():
-
+        # Replace in request body
         if _is_text_payload(request) and request.body:
             body = (
                 str(request.body, "utf-8")
@@ -50,6 +46,10 @@ def replace_names_in_request(request):
             )
             if old in body:
                 request.body = body.replace(old, new)
+
+        # Replace in request URI
+        if request.uri and old in request.uri:
+            request.uri = request.uri.replace(old, new)
 
     return request
 

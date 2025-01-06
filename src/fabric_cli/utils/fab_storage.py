@@ -156,7 +156,7 @@ def get_import_path(input_path):
         if os.path.exists(input_path):
             export_path = {"type": "local", "path": input_path}
         else:
-            raise CustomError("Invalid_path: No such file or directory")
+            raise CustomError("No such file or directory", fab_constant.ERROR_INVALID_PATH)
 
     # Validate Fabric path if exists
     if onelake_import_path and isinstance(onelake_import_path, OneLakeItem):

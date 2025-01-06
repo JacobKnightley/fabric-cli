@@ -5,6 +5,7 @@ import argparse
 
 from fabric_cli.api import fab_api as fab_api
 from fabric_cli.core import fab_constant as constant
+from fabric_cli.core.fab_types import ItemType
 from fabric_cli.utils import fab_handle_context as handle_context
 from fabric_cli.utils.fab_custom_exception import CustomError
 from tests.test_commands.data.static_test_data import get_static_data
@@ -16,9 +17,6 @@ class TestAPI:
         # Execute command
         api("/workspaces", "get")
 
-        # Extract the arguments passed to the mock
-        workspace_display_name = workspace.removesuffix(".Workspace")
-
         # # Assert
         mock_questionary_print.assert_called()
         assert any(
@@ -26,7 +24,7 @@ class TestAPI:
             for call in mock_questionary_print.mock_calls
         )
         assert any(
-            workspace_display_name in call.args[0]
+            workspace.display_name in call.args[0]
             for call in mock_questionary_print.mock_calls
         )
         assert all(
@@ -37,7 +35,7 @@ class TestAPI:
         self, workspace, mock_questionary_print
     ):
         # Setup
-        workspace_id = get_workspace_id(workspace, mock_questionary_print)
+        workspace_id = get_workspace_id(workspace.full_path, mock_questionary_print)
 
         # Execute command
         input = json.dumps(
@@ -75,7 +73,7 @@ class TestAPI:
         self, workspace, mock_questionary_print, tmp_path
     ):
         # Setup
-        workspace_id = get_workspace_id(workspace, mock_questionary_print)
+        workspace_id = get_workspace_id(workspace.full_path, mock_questionary_print)
         input = {
             "principal": {
                 "id": get_static_data().service_principal.id,
@@ -108,7 +106,7 @@ class TestAPI:
         self, workspace, mock_questionary_print, tmp_path
     ):
         # Setup
-        workspace_id = get_workspace_id(workspace, mock_questionary_print)
+        workspace_id = get_workspace_id(workspace.full_path, mock_questionary_print)
         invalid_json = "random,  string"
         # Create a temporary JSON file
         temp_file = tmp_path / "temp.json"
@@ -127,11 +125,11 @@ class TestAPI:
         assert excinfo.value.status_code == constant.ERROR_INVALID_JSON
 
     def test_api_list_items_with_params_success(
-        self, workspace, lakehouse, mock_questionary_print
+        self, workspace, item_factory, mock_questionary_print
     ):
         # Setup
-        lakehouse_display_name = lakehouse.removesuffix(".Lakehouse")
-        workspace_id = get_workspace_id(workspace, mock_questionary_print)
+        lakehouse = item_factory(ItemType.LAKEHOUSE)
+        workspace_id = get_workspace_id(workspace.full_path, mock_questionary_print)
 
         # Execute command
         api(f"/workspaces/{workspace_id}/items", "get", params="type=report")
@@ -143,7 +141,7 @@ class TestAPI:
             for call in mock_questionary_print.mock_calls
         )
         assert any(
-            lakehouse_display_name not in call.args[0]
+            lakehouse.display_name not in call.args[0]
             for call in mock_questionary_print.mock_calls
         )
 

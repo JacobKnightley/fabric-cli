@@ -100,11 +100,7 @@ def _export_item(item: Item, args, do_export=True, decode=True):
             item_def = _decode_payload(item_def)
 
         if do_export:
-
-            try:
-                export_path = utils_storage.get_export_path(args.output)
-            except CustomError as e:
-                raise e
+            export_path = utils_storage.get_export_path(args.output)
 
             original_path = export_path["path"]
             export_path["path"] = f"{original_path}/{item.get_name()}"

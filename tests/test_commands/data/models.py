@@ -26,7 +26,12 @@ class ServicePrincipal:
 class Capacity:
     def __init__(self, capacity_data: dict):
         # Expecting key: "name"
+        self._id = capacity_data.get("id")
         self._name = capacity_data.get("name")
+
+    @property
+    def id(self):
+        return self._id
 
     @property
     def name(self):
@@ -46,3 +51,18 @@ class Label:
     @property
     def name(self):
         return self._name
+
+
+
+class EntityMetadata:
+    def __init__(self, display_name, full_path):
+        self._display_name = display_name
+        self._full_path = full_path
+
+    @property
+    def display_name(self):
+        return self._display_name
+    
+    @property
+    def full_path(self):
+        return self._full_path

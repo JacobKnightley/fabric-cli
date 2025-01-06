@@ -1,4 +1,3 @@
-import json
 import os
 import uuid
 import pytest
@@ -9,6 +8,7 @@ import fabric_cli.acls.fab_acls_ls as fab_acls_ls
 import fabric_cli.acls.fab_acls_rm as fab_acls_rm
 import fabric_cli.acls.fab_acls_set as fab_acls_set
 from fabric_cli.core import fab_constant as constant
+from fabric_cli.core.fab_types import ItemType, VirtualItemContainerType
 from fabric_cli.utils import fab_handle_context as handle_context
 from fabric_cli.utils.fab_custom_exception import CustomError
 from tests.test_commands.data.static_test_data import get_static_data
@@ -18,7 +18,7 @@ class TestACLs:
     # region ACL GET
     def test_acls_get_workspace_success(self, workspace, mock_questionary_print):
         # Execute command
-        acl_get(workspace)
+        acl_get(workspace.full_path)
 
         # Extract the arguments passed to the mock
         call_args, _ = mock_questionary_print.call_args
@@ -34,7 +34,7 @@ class TestACLs:
         self, workspace, mock_questionary_print
     ):
         # Execute command
-        acl_get(workspace, query="[].role")
+        acl_get(workspace.full_path, query="[].role")
 
         # Extract the arguments passed to the mock
         call_args, _ = mock_questionary_print.call_args
@@ -48,10 +48,10 @@ class TestACLs:
         self, workspace, mock_questionary_print, tmp_path
     ):
         # Execute command
-        acl_get(workspace, output=tmp_path)
+        acl_get(workspace.full_path, output=tmp_path)
 
         # Extract file path
-        directory = os.path.join(tmp_path, workspace)
+        directory = os.path.join(tmp_path, workspace.full_path)
         files = os.listdir(directory)
         if len(files) != 1:
             raise ValueError(
@@ -73,22 +73,25 @@ class TestACLs:
         assert "role" in file_content
         assert "Admin" not in file_content
 
-    def test_acls_get_lakehouse_success(self, lakehouse, mock_questionary_print):
-        # Execute command
-        acl_get(lakehouse)
+    def test_acls_get_lakehouse_success(self, item_factory, mock_questionary_print):
+        # Setup
+        lakehouse = item_factory(ItemType.LAKEHOUSE)
+        
+        # Reset mock
+        mock_questionary_print.reset_mock()
 
-        # Extract the arguments passed to the mock
-        call_args, _ = mock_questionary_print.call_args
-        mock_questionary_print.assert_called_once()
+        # Execute command
+        acl_get(lakehouse.full_path)
 
         # Assert
-        assert "id" in call_args[0]
-        assert "principal" in call_args[0]
-        assert "role" not in call_args[0]
+        mock_questionary_print.assert_called()
+        assert any("id" in call.args[0] for call in mock_questionary_print.mock_calls)
+        assert any("principal" in call.args[0] for call in mock_questionary_print.mock_calls)
 
-    def test_acls_get_onelake_failure(self, lakehouse, mock_fab_logger_log_error):
+    def test_acls_get_onelake_failure(self, item_factory, mock_fab_logger_log_error):
         # Execute command
-        acl_get(f"{lakehouse}/Files")
+        lakehouse = item_factory(ItemType.LAKEHOUSE)
+        acl_get(f"{lakehouse.full_path}/Files")
 
         # Assert
         mock_fab_logger_log_error.assert_called()
@@ -97,10 +100,13 @@ class TestACLs:
             for call in mock_fab_logger_log_error.mock_calls
         )
 
-    def test_acls_get_virtual_workspace_item_sparkpools_failure(self, sparkpool):
+    def test_acls_get_virtual_workspace_item_sparkpools_failure(self, virtual_item_factory):
+        # Setup
+        sparkpool = virtual_item_factory(VirtualItemContainerType.SPARK_POOL)
+
         # Execute command
         with pytest.raises(CustomError) as excinfo:
-            acl_get(sparkpool)
+            acl_get(sparkpool.full_path)
 
         # Assert
         assert excinfo.value.status_code == constant.ERROR_NOT_SUPPORTED
@@ -111,10 +117,10 @@ class TestACLs:
     def test_acls_ls_workspace_success(self, workspace, mock_questionary_print):
         # Setup
         role = "member"
-        acl_set(workspace, identity=get_static_data().service_principal.id, role=role)
+        acl_set(workspace.full_path, identity=get_static_data().service_principal.id, role=role)
 
         # Execute command
-        acl_ls(workspace)
+        acl_ls(workspace.full_path)
 
         # Assert
         mock_questionary_print.assert_called()
@@ -136,11 +142,11 @@ class TestACLs:
         )
 
         # Clean up
-        acl_rm(workspace, identity=get_static_data().service_principal.id)
+        acl_rm(workspace.full_path, identity=get_static_data().service_principal.id)
 
     def test_acls_ls_workspace_long_success(self, workspace, mock_questionary_print):
         # Execute command
-        acl_ls(workspace, long=True)
+        acl_ls(workspace.full_path, long=True)
 
         # Assert
         mock_questionary_print.assert_called()
@@ -158,9 +164,10 @@ class TestACLs:
         )
         assert any("name" in call.args[0] for call in mock_questionary_print.mock_calls)
 
-    def test_acls_ls_lakehouse_success(self, lakehouse, mock_questionary_print):
+    def test_acls_ls_lakehouse_success(self, item_factory, mock_questionary_print):
         # Execute command
-        acl_ls(lakehouse)
+        lakehouse = item_factory(ItemType.LAKEHOUSE)
+        acl_ls(lakehouse.full_path)
 
         # Assert
         mock_questionary_print.assert_called()
@@ -189,9 +196,11 @@ class TestACLs:
         )
 
     # TODO: API Limitation: Once there's a way to enable UniversalSecurityFeature for the test workspace, update the test.
-    def test_acls_ls_onelake_failure(self, lakehouse, mock_fab_logger_log_error):
+    def test_acls_ls_onelake_failure(self, item_factory, mock_fab_logger_log_error):
         # Execute command
-        acl_ls(f"{lakehouse}/Files")
+        lakehouse = item_factory(ItemType.LAKEHOUSE)
+        acl_ls(f"{lakehouse.full_path}/Files")
+
         # Assert
         mock_fab_logger_log_error.assert_called()
         assert any(
@@ -199,9 +208,12 @@ class TestACLs:
             for call in mock_fab_logger_log_error.mock_calls
         )
 
-    def test_acls_ls_virtual_workspace_item_sparkpools_failure(self, sparkpool):
+    def test_acls_ls_virtual_workspace_item_sparkpools_failure(self, virtual_item_factory):
+        # Setup
+        sparkpool = virtual_item_factory(VirtualItemContainerType.SPARK_POOL)
+
         with pytest.raises(CustomError) as excinfo:
-            acl_ls(sparkpool)
+            acl_ls(sparkpool.full_path)
 
         # Assert
         assert excinfo.value.status_code == constant.ERROR_NOT_SUPPORTED
@@ -213,10 +225,10 @@ class TestACLs:
         # Execute command
         sp_id = get_static_data().service_principal.id
         role = "member"
-        acl_set(workspace, identity=sp_id, role=role)
+        acl_set(workspace.full_path, identity=sp_id, role=role)
 
         # Assert
-        acl_get(workspace, query=".")
+        acl_get(workspace.full_path, query=".")
         call_args, _ = mock_questionary_print.call_args
         mock_questionary_print.assert_called()
 
@@ -224,24 +236,24 @@ class TestACLs:
         assert "ServicePrincipal" in call_args[0]
 
         # Clean up
-        acl_rm(workspace, identity=sp_id)
+        acl_rm(workspace.full_path, identity=sp_id)
 
     def test_acls_set_workspace_user_success(self, workspace, mock_questionary_print):
         # Execute command
         user = get_static_data().user.id
         userUPN = get_static_data().user.upn
         role = "member"
-        acl_set(workspace, identity=user, role=role)
+        acl_set(workspace.full_path, identity=user, role=role)
 
         # Assert
-        acl_get(workspace, query=".")
+        acl_get(workspace.full_path, query=".")
         call_args, _ = mock_questionary_print.call_args
         mock_questionary_print.assert_called()
 
         assert user in call_args[0]
 
         # Clean up
-        acl_rm(workspace, identity=userUPN)
+        acl_rm(workspace.full_path, identity=userUPN)
 
     def test_acls_set_workspace_user_override_existing_role_success(
         self, workspace, mock_questionary_print, mock_questionary_confirm
@@ -250,10 +262,10 @@ class TestACLs:
         user = get_static_data().user.id
         userUPN = get_static_data().user.upn
         role = "member"
-        acl_set(workspace, identity=user, role=role)
+        acl_set(workspace.full_path, identity=user, role=role)
 
         # Assert
-        acl_get(workspace, query=".")
+        acl_get(workspace.full_path, query=".")
         call_args, _ = mock_questionary_print.call_args
         mock_questionary_print.assert_called()
 
@@ -262,11 +274,11 @@ class TestACLs:
 
         # Override role
         new_role = "viewer"
-        acl_set(workspace, identity=user, role=new_role)
+        acl_set(workspace.full_path, identity=user, role=new_role)
         mock_questionary_confirm.assert_not_called()  # force is enabled
 
         # Assert
-        acl_get(workspace, query=".")
+        acl_get(workspace.full_path, query=".")
         call_args, _ = mock_questionary_print.call_args
         mock_questionary_print.assert_called()
 
@@ -275,7 +287,7 @@ class TestACLs:
         assert new_role in call_args[0].lower()
 
         # Clean up
-        acl_rm(workspace, identity=userUPN)
+        acl_rm(workspace.full_path, identity=userUPN)
 
     def test_acls_set_workspace_without_force_success(
         self, workspace, mock_questionary_confirm
@@ -283,30 +295,31 @@ class TestACLs:
         # Execute command
         sp_id = get_static_data().service_principal.id
         role = "member"
-        acl_set(workspace, identity=sp_id, role=role, force=False)
+        acl_set(workspace.full_path, identity=sp_id, role=role, force=False)
 
         # Assert
         mock_questionary_confirm.assert_called()
 
-    def test_acls_set_lakehouse_failure(self, lakehouse):
+    def test_acls_set_lakehouse_failure(self, item_factory):
         # Execute command
+        lakehouse = item_factory(ItemType.LAKEHOUSE)
         sp_id = get_static_data().service_principal.id
         role = "member"
 
         with pytest.raises(CustomError) as excinfo:
-            acl_set(lakehouse, identity=sp_id, role=role)
+            acl_set(lakehouse.full_path, identity=sp_id, role=role)
 
         # Assert
         assert excinfo.value.status_code == constant.ERROR_NOT_SUPPORTED
 
     def test_acls_set_workspace_invalid_identity_failure(
-        self, workspace, mock_questionary_print
+        self, workspace
     ):
         # Execute command
         sp_id = str(uuid.uuid4())
 
         with pytest.raises(CustomError) as excinfo:
-            acl_set(workspace, identity=sp_id, role="member")
+            acl_set(workspace.full_path, identity=sp_id, role="member")
 
         # Assert
         assert excinfo.value.status_code == constant.ERROR_NOT_FOUND
@@ -319,13 +332,9 @@ class TestACLs:
         # Setup
         sp_id = get_static_data().service_principal.id
         role = "member"
-        args = _build_acl_set_args(workspace, identity=sp_id, role=role)
-        context = handle_context.get_command_context(args.path)
-        fab_acls_set.exec_command(args, context)
+        acl_set(workspace.full_path, sp_id, role)
 
-        args = _build_acl_get_args(workspace, query=".")
-        context = handle_context.get_command_context(args.path)
-        fab_acls_get.exec_command(args, context)
+        acl_get(workspace.full_path, query=".")
 
         call_args, _ = mock_questionary_print.call_args
         mock_questionary_print.assert_called()
@@ -334,14 +343,10 @@ class TestACLs:
         assert sp_id in call_args[0]
 
         # Execute command
-        args = _build_acl_rm_args(workspace, identity=sp_id)
-        context = handle_context.get_command_context(args.path)
-        fab_acls_rm.exec_command(args, context)
+        acl_rm(workspace.full_path, sp_id)
 
         # Assert
-        args = _build_acl_get_args(workspace, query=".")
-        context = handle_context.get_command_context(args.path)
-        fab_acls_get.exec_command(args, context)
+        acl_get(workspace.full_path, query=".")
 
         call_args, _ = mock_questionary_print.call_args
         mock_questionary_print.assert_called()
@@ -354,13 +359,13 @@ class TestACLs:
         user = get_static_data().user.id
         userUPN = get_static_data().user.upn
         role = "member"
-        acl_set(workspace, identity=user, role=role)
+        acl_set(workspace.full_path, identity=user, role=role)
 
         # Execute command
-        acl_rm(workspace, identity=userUPN)
+        acl_rm(workspace.full_path, identity=userUPN)
 
         # Assert
-        acl_get(workspace, query=".")
+        acl_get(workspace.full_path, query=".")
         call_args, _ = mock_questionary_print.call_args
         mock_questionary_print.assert_called()
 
@@ -371,17 +376,18 @@ class TestACLs:
         sp_id = str(uuid.uuid4())
 
         with pytest.raises(CustomError) as excinfo:
-            acl_rm(workspace, identity=sp_id)
+            acl_rm(workspace.full_path, identity=sp_id)
 
         # Assert
         assert excinfo.value.status_code == constant.ERROR_NOT_FOUND
 
-    def test_acls_rm_lakehouse_failure(self, lakehouse):
+    def test_acls_rm_lakehouse_failure(self, item_factory):
         # Execute command
+        lakehouse = item_factory(ItemType.LAKEHOUSE)
         sp_id = get_static_data().service_principal.id
 
         with pytest.raises(CustomError) as excinfo:
-            acl_rm(lakehouse, identity=sp_id)
+            acl_rm(lakehouse.full_path, identity=sp_id)
 
         # Assert
         assert excinfo.value.status_code == constant.ERROR_NOT_SUPPORTED

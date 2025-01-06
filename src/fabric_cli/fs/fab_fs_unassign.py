@@ -41,6 +41,10 @@ def _unassign_capacity(
         # TODO: Validate if the capacity is assigned to the workspace
         args.ws_id = ws.get_id()
         args.name = virtual_ws_item.get_name()
+        if workspace_api.unassign_from_capacity(args, force_unassign):
+            utils_ui.print_done(
+                f"Capacity {virtual_ws_item.get_name()} is unassigned from {ws.get_name()}"
+            )
     else:
         raise CustomError(
             "Cannot unassign capacity in an element different than a workspace",

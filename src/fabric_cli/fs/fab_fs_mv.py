@@ -75,7 +75,6 @@ def _move_workspace_items(
         except Exception:
             False
 
-    supported_items = sorted(supported_items, key=lambda item: item.get_full_name())
     if not supported_items:
         raise CustomError(
             "Move not possible. Your workspace items don't support definition",
@@ -84,7 +83,7 @@ def _move_workspace_items(
 
     selected_items = utils_ui.prompt_select_items(
         "Select items you want to move:",
-        [item.get_name() for item in supported_items],
+        [item.get_name() for item in sorted(supported_items, key=lambda item: item.get_full_name())],
     )
 
     if selected_items:
