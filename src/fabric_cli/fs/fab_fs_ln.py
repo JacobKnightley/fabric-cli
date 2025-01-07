@@ -15,37 +15,35 @@ from fabric_cli.utils.fab_custom_exception import CustomError
 from fabric_cli.client import fab_api_shortcuts as shortcut_api
 
 
-def exec_command(args, context: FabricElement):
+def exec_command(args, context: OneLakeItem):
 
     if args.force or utils_ui.prompt_confirm():
-
-        if not isinstance(context, OneLakeItem):
-            fab_logger.log_warning("Not supported", args.command_path)
-            return
 
         args.directory = context.get_path()
         args.ws_id = context.get_workspace_id()
         args.id = context.get_item_id()
         args.shortcutConflictPolicy = "GenerateUniqueName" if args.force else "Abort"
 
-        if not context.get_local_path().endswith(".Shortcut"):
+        if not context.get_local_path().lower().endswith(".shortcut"):
             raise CustomError(
                 "Invalid path. The path must end with '.Shortcut'",
                 fab_constant.ERROR_INVALID_PATH,
             )
 
-        full_path = context.get_local_path().replace(".Shortcut", "")
+        full_path, _ = os.path.splitext(context.get_local_path())
 
         if (args.target is not None and args.input is not None) or (
             args.target is None and args.input is None
         ):
             raise CustomError(
-                "Invalid arguments. Exactly one of --target or --input is required"
+                "Invalid arguments. Exactly one of --target or --input is required",
+                fab_constant.ERROR_INVALID_INPUT,
             )
 
         if args.type != "oneLake" and args.target is not None:
             raise CustomError(
-                "Invalid arguments. --target is only supported for oneLake"
+                "Invalid arguments. --target is only supported for oneLake",
+                fab_constant.ERROR_INVALID_INPUT,
             )
 
         args.path, args.name = os.path.split(full_path.rstrip("/"))
@@ -60,16 +58,14 @@ def exec_command(args, context: FabricElement):
                 target_json = json.loads(args.target_json)
             except json.JSONDecodeError:
                 raise CustomError(
-                    "Invalid JSON format", fab_constant.ERROR_INVALID_JSON
+                    "Invalid JSON format",
+                    fab_constant.ERROR_INVALID_JSON
                 )
             _create_shortcut_from_json(args, target_json)
 
 
 def _create_shortcut_from_target(args):
     target_context = handle_context.get_command_context(args.target)
-
-    if not isinstance(target_context, OneLakeItem):
-        raise CustomError("Invalid target path", fab_constant.ERROR_INVALID_PATH)
 
     workspace_id = target_context.get_workspace_id()
     item_id = target_context.get_item_id()
@@ -92,9 +88,7 @@ def _create_shortcut_from_json(args, target_json):
 
 # Utils
 def _parse_json(args):
-    # Helper function to parse the --input argument into a correct json format
-    if not args.input:
-        return
+    """ Helper function to parse the --input argument into a correct json format """
 
     # Normalize the content array to a single string without quotes
     normalized_content = " ".join(args.input).strip("\"'")
@@ -111,5 +105,6 @@ def _validate_shortcut_name(name):
     invalid_chars = r"[\"\\:|<>*?.%+]"
     if re.search(invalid_chars, name):
         raise CustomError(
-            f"Invalid shortcut name. The name should not include any of the following characters: {escape(invalid_chars)}"
+            f"Invalid shortcut name. The name should not include any of the following characters: {escape(invalid_chars)}",
+            fab_constant.ERROR_INVALID_PATH,
         )

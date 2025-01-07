@@ -299,7 +299,7 @@ def register_ln_parser(subparsers):
         required=False,
         metavar="",
         type=str,
-        help="OneLake target. Optinal for internal (OneLake) shortcut",
+        help="OneLake target. Optional for internal (OneLake) shortcut",
     )
     ln_parser.add_argument(
         "-i", "--input", nargs="+", required=False, help="JSON path. Optional"
