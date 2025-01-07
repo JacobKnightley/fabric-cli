@@ -288,7 +288,7 @@ def _get_external_data_share(virtual_item: VirtualItem, args, debug=True):
     for item in ws_items:
         if item.get_item_type() in utils.item_types_supporting_external_data_shares():
             _item_external_data_shares = (
-                utils_mem_store._get_external_data_shares_for_item(
+                utils_mem_store.get_external_data_shares_for_item(
                     virtual_item.get_workspace(), item
                 )
             )

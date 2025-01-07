@@ -2,6 +2,7 @@ import questionary
 import json
 import platform
 import html
+import unicodedata
 
 from fabric_cli.core import fab_constant
 from fabric_cli.core import fab_state_config
@@ -174,9 +175,29 @@ def format_unix_style_entry(entry, fields, widths):
     for i, field in enumerate(fields):
         value = str(entry.get(field, ""))
         # Adjust spacing for better alignment
-        formatted += f"{value:<{widths[i]}} "
+        length = len(value)
+        visual_length = _get_visual_length(value)
+        if visual_length > length:
+            formatted += f"{value:<{widths[i] - (visual_length - length) + 2 }} "
+        else:
+            formatted += f"{value:<{widths[i]}} "
 
     return formatted.strip()
+
+
+def get_visual_length(entry, field):
+    return _get_visual_length(str(entry.get(field, "")))
+
+
+def _get_visual_length(string):
+    length = 0
+    for char in string:
+        # Check if the character is wide or normal
+        if unicodedata.east_asian_width(char) in ['F', 'W']:  # Fullwidth or Wide characters
+            length += 2
+        else:
+            length += 1
+    return length
 
 
 def print_entries_unix_style(entries, fields, header=False):
@@ -195,9 +216,10 @@ def print_entries_unix_style(entries, fields, header=False):
 
     if header:
         widths = [
-            max(len(field), max(len(str(entry.get(field, ""))) for entry in _entries))
+            max(len(field), max(get_visual_length(entry, field) for entry in _entries))
             for field in fields
         ]
+
     else:
         widths = [
             max(len(str(entry.get(field, ""))) for entry in _entries)

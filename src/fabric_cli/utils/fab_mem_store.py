@@ -780,7 +780,7 @@ def delete_managed_private_endpoint_from_cache(
 # Virtual Items - External Data Shares
 
 
-def _get_external_data_shares(container: Workspace) -> list[VirtualItem]:
+def get_external_data_shares(container: Workspace) -> list[VirtualItem]:
     """
     Get workspace external data shares
     Returns:
@@ -792,14 +792,10 @@ def _get_external_data_shares(container: Workspace) -> list[VirtualItem]:
     args.ws_id = container.get_workspace_id()
 
     ws_items = get_workspace_items(container)
-    item_types_supporting_external_data_shares = [
-        ItemType.LAKEHOUSE,
-        ItemType.KQL_DATABASE,
-        ItemType.WAREHOUSE,
-    ]
+    
     for item in ws_items:
-        if item.get_item_type() in item_types_supporting_external_data_shares:
-            external_data_shares_for_item = _get_external_data_shares_for_item(
+        if item.get_item_type() in utils.item_types_supporting_external_data_shares():
+            external_data_shares_for_item = get_external_data_shares_for_item(
                 container, item
             )
             for eds in external_data_shares_for_item:
@@ -808,8 +804,20 @@ def _get_external_data_shares(container: Workspace) -> list[VirtualItem]:
     return external_data_shares
 
 
+def get_external_data_shares_for_item(container: Workspace, item: Item) -> list[VirtualItem]:
+    if state_config.get_config(fab_constant.FAB_CACHE_ENABLED) == "true":
+        return _get_external_data_shares_for_item_from_cache(container, item)
+    return _get_external_data_shares_for_item_from_api(container, item)
+
+
 @cached(TTLCache(maxsize=1024, ttl=600), key=build_virtual_item_id_cache_key)
-def _get_external_data_shares_for_item(
+def _get_external_data_shares_for_item_from_cache(
+    container: Workspace, item: Item
+) -> list[VirtualItem]:
+    return _get_external_data_shares_for_item_from_api(container, item)
+
+
+def _get_external_data_shares_for_item_from_api(
     container: Workspace, item: Item
 ) -> list[VirtualItem]:
     """
@@ -847,7 +855,7 @@ def _get_external_data_shares_for_item(
 def _get_external_data_share_id(
     container: VirtualItemContainer, external_data_share_name: str
 ) -> str:
-    ws_external_data_shares = _get_external_data_shares(container)
+    ws_external_data_shares = get_external_data_shares(container)
     for eds in ws_external_data_shares:
         if eds.get_name() == external_data_share_name:
             return eds.get_id()
@@ -879,24 +887,26 @@ def upsert_external_data_share_to_cache(
     external_data_share: VirtualItem, item: Item
 ) -> None:
     # TODO: Improve logic
-    invalidate_external_data_share_cache(external_data_share.get_parent(), item)
+    if state_config.get_config(fab_constant.FAB_CACHE_ENABLED) == "true":
+        _invalidate_external_data_share_cache(external_data_share.get_parent(), item)
 
 
-def invalidate_external_data_share_cache(
+def _invalidate_external_data_share_cache(
     container: VirtualItemContainer, item: Item
 ) -> None:
     # TODO: Improve logic
     # Invalidation of the cache for the workspace Item
     item_cache_key = build_virtual_item_id_cache_key(container, item)
-    if _get_external_data_shares_for_item.cache.get(item_cache_key, None) is not None:
-        del _get_external_data_shares_for_item.cache[item_cache_key]
+    if _get_external_data_shares_for_item_from_cache.cache.get(item_cache_key, None) is not None:
+        del _get_external_data_shares_for_item_from_api.cache[item_cache_key]
 
 
 def delete_external_data_share_from_cache(
     external_data_share: VirtualItem,
 ) -> None:
     # TODO: Improve logic
-    invalidate_external_data_share_cache(external_data_share.get_parent())
+    if state_config.get_config(fab_constant.FAB_CACHE_ENABLED) == "true":
+        _invalidate_external_data_share_cache(external_data_share.get_parent())
 
 
 # Clear caches
@@ -908,5 +918,5 @@ def clear_caches() -> None:
     _get_spark_pools_from_cache.cache.clear()
     _get_managed_identities_from_cache.cache.clear()
     _get_managed_private_endpoints_from_cache.cache.clear()
-    _get_external_data_shares_for_item.cache.clear()
+    _get_external_data_shares_for_item_from_cache.cache.clear()
     fab_logger.log_debug("Caches cleared")
