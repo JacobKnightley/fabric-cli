@@ -82,8 +82,6 @@ Flags:
 - `--type`: Shortcut type (adlsGen2, amazonS3, dataverse, googleCloudStorage, oneLake, s3Compatible).
 - `--target`: [Optional] Required for external shortcuts.
 
-∟ [All commands](#fab)
-
 ### fab acl
  Manage permissions.
 
@@ -106,9 +104,6 @@ Flags:
 - `-o, --output` : [Optional] Output path for export.
 - `-q, --query` : [Optional] JMESPath query to filter.
 - `-R, --role` : ACL role (admin, member, contributor, viewer).
-
-
-∟ [All commands](#fab)
 
 ### fab label
 Manage sensitivity labels.
@@ -150,8 +145,6 @@ Flags:
 
 ```
 
-∟ [All commands](#fab)
-
 ### fab job
 Manage tasks and jobs.
 
@@ -175,8 +168,6 @@ Flags:
 - `--id` : Job Schedule or Execution ID.
 - `-i, --input` : [Optional] JSON payload, inline or path. *Required for `run-sch`.
 - `--schedule` : [Optional] Schedule runs.
-
-∟ [All commands](#fab)
 
 ### fab table
 Manage tables.
@@ -202,8 +193,6 @@ Flags:
 - `--vorder` :  [Optional] Enable V-Order.
 - `--zorder` : [Optional] List of columns to Z-Order by, separated by commas.
 
-∟ [All commands](#fab)
-
 ### fab api
 Make an authenticated API request.
 
@@ -227,8 +216,6 @@ Examples:
 $ api -X get workspaces --show_headers
 ```
 
-∟ [All commands](#fab)
-
 ### fab auth
 Authenticate fab with Microsoft Fabric.
 
@@ -244,15 +231,25 @@ $ fab -c "auth [subcommand] [flags]"
 
 The default authentication mode is a web-based browser flow (interactive). After completion, an authentication token will be stored in a plain text file in the package's installation directory. This token can be used for future requests, so it's crucial to set proper permissions on the file to prevent unauthorized access.
 
-Alternatively, fab can use the authentication token found in environment variables. This method is most suitable for "headless" use of fab such as in automation. Set `FAB_TOKEN`, `FAB_TOKEN_ONELAKE` and `FAB_TENANT_ID` environment variables.
+Alternatively, fab can use the authentication token found in environment variables. This method is most suitable for "headless" use of fab such as in automation. Set `FAB_TOKEN`, `FAB_TOKEN_ONELAKE` and `FAB_TENANT_ID` [environment variables] - see all [environment variables](environment.md#environment-variables).
 
-To authenticate using a service principal, select the service principal option or run:
+Examples:
 
-`fab auth login [-u <client_id>] [-p <client_secret>] [--tenant <tenant_id>]`
+```
+# interactive mode
+$ auth login
 
-Ensure the following tenant settings are enabled: *"Allow service principals to use Power BI APIs"* and *"Users can access data stored in OneLake with external apps"*. The service principal must also have access to at least one workspace with an assigned role.
+# command_line mode
+$ fab auth login
 
-∟ [All commands](#fab)
+# command_line mode using service principal auth
+$ fab -c 'auth login -u <client_id> -p <client_secret> --tenant <tenant_id>'
+```
+
+See [more usage examples](./examples/auth_examples.md).
+
+Note: For Service Principal auth, ensure the following tenant settings are enabled: *"Allow service principals to use Power BI APIs"* and *"Users can access data stored in OneLake with external apps"*. The service principal must also have access to at least one workspace with an assigned role.
+
 
 ### fab config
 Manage configuration settings.
@@ -268,25 +265,36 @@ $ fab -c "config [subcommand] [args]"
 | `ls` (dir) | Print a list of configuration keys and values | `config ls` |
 | `set` | Update configuration with a value for the given key | `config set <key> <value>` |
 
-See [environment variables and settings](./environment.md).
+Examples:
 
-∟ [All commands](#fab)
+```
+# get current CLI mode
+$ config get fab_mode
+
+# switch to command line mode
+$ config set fab_mode command_line
+
+# clear cache
+$ config clear-cache
+```
+
+See [more usage examples](./examples/config_examples.md). See also [environment variables and settings](./environment.md).
 
 
 ### fab desc
 Show commands supported by each Fabric element or path.
 
 ```bash
-$ fab -c "desc <args> [flags]"
+$ fab -c "desc <args>"
 ```
-
-Flags:
-
-- `-c, --command`: [Optional] fab command.
 
 Examples:
 
 ```
+$ desc .capacity
+$ desc .capacities/capac1.Capacity
 $ desc .workspace
-$ desc fab.workspace/fab.lakehouse
+$ desc /ws1.Workspace/nb1.Notebook
 ```
+
+See [more usage examples](./examples/desc_examples.md).

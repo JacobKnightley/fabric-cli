@@ -1,7 +1,11 @@
 import argparse
 import os
 import pytest
-from fabric_cli.core.fab_types import ItemType, VirtualItemContainerType, VirtualWorkspaceType
+from fabric_cli.core.fab_types import (
+    ItemType,
+    VirtualItemContainerType,
+    VirtualWorkspaceType,
+)
 import fabric_cli.fs.fab_fs_stop as fab_stop
 import fabric_cli.fs.fab_fs_start as fab_start
 import fabric_cli.fs.fab_fs_get as fab_get
@@ -16,7 +20,14 @@ import time
 
 class TestStop:
     # region Capacity
-    def test_stop_capacity_success(self, virtual_workspace_item_factory, setup_config_values_for_capacity, mock_print_done, mock_questionary_print, mock_questionary_confirm):
+    def test_stop_capacity_success(
+        self,
+        virtual_workspace_item_factory,
+        setup_config_values_for_capacity,
+        mock_print_done,
+        mock_questionary_print,
+        mock_questionary_confirm,
+    ):
         # Setup
         capacity = virtual_workspace_item_factory(VirtualWorkspaceType.CAPACITY)
         mock_print_done.reset_mock()
@@ -28,14 +39,16 @@ class TestStop:
         mock_print_done.assert_called_once()
         assert capacity.display_name in mock_print_done.call_args[0][0]
 
-        mock_questionary_confirm.assert_not_called() # force is enabled
+        mock_questionary_confirm.assert_not_called()  # force is enabled
 
-        mock_questionary_print.reset_mock()   
+        mock_questionary_print.reset_mock()
         get(capacity.full_path, query=".")
         mock_questionary_print.assert_called_once()
         assert '"state": "Paused"' in mock_questionary_print.call_args[0][0]
 
-    def test_stop_capacity_already_paused_failure(self, virtual_workspace_item_factory, setup_config_values_for_capacity):
+    def test_stop_capacity_already_paused_failure(
+        self, virtual_workspace_item_factory, setup_config_values_for_capacity
+    ):
         # Setup
         capacity = virtual_workspace_item_factory(VirtualWorkspaceType.CAPACITY)
         stop(capacity.full_path)
@@ -46,10 +59,13 @@ class TestStop:
 
         # Assert
         assert e.value.status_code == constant.ERROR_NOT_RUNNING
+
     # endregion
 
     # region Mirrored DB
-    def test_stop_mirrored_db_success(self, item_factory, mock_print_done, mock_questionary_confirm):
+    def test_stop_mirrored_db_success(
+        self, item_factory, mock_print_done, mock_questionary_confirm
+    ):
         # Setup
         mirrored_db = item_factory(ItemType.MIRRORED_DATABASE)
         # TODO: delete this line after mirrored db fix the API GAP for Create
@@ -67,7 +83,7 @@ class TestStop:
         mock_questionary_confirm.assert_not_called()
 
         # TODO: https://github.com/microsoft/fabric-cli/issues/327
-        # mock_questionary_print.reset_mock()   
+        # mock_questionary_print.reset_mock()
         # get(mirrored_db.full_path, query=".")
         # mock_questionary_print.assert_called_once()
         # assert '<expected paused status output>' in mock_questionary_print.call_args[0][0]
@@ -93,31 +109,30 @@ def stop(path, force=True):
     context = handle_context.get_command_context(args.path)
     fab_stop.exec_command(args, context)
 
+
 def _build_stop_args(path, force):
     return argparse.Namespace(
-        command="stop",
-        command_path="stop",
-        path=path,
-        force=force
+        command="stop", command_path="stop", path=path, force=force
     )
+
 
 def start(path, force=True):
     args = _build_start_args(path, force)
     context = handle_context.get_command_context(args.path)
     fab_start.exec_command(args, context)
 
+
 def _build_start_args(path, force):
     return argparse.Namespace(
-        command="start",
-        command_path="start",
-        path=path,
-        force=force
+        command="start", command_path="start", path=path, force=force
     )
+
 
 def get(path, output=None, query=None, verbose=False):
     args = _build_get_args(path, output, query, verbose)
     context = handle_context.get_command_context(args.path)
     fab_get.exec_command(args, context)
+
 
 def _build_get_args(path, output=None, query=None, verbose=False):
     return argparse.Namespace(
@@ -127,6 +142,8 @@ def _build_get_args(path, output=None, query=None, verbose=False):
         path=path,
         output=output,
         query=[query] if query else None,
-        verbose=verbose
+        verbose=verbose,
     )
+
+
 # endregion

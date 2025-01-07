@@ -259,16 +259,16 @@ VICMap: dict[VirtualItemContainerType, VirtualItemType] = {
 
 class ItemType(_BaseItemType):
     # Portal only
-    AISKILL = "AISkill"
-    APACHE_AIRFLOW_PROJECT = "ApacheAirflowProject"
-    COPYJOB = "CopyJob"
-    EXPLORATION = "Exploration"
-    GRAPHQLAPI = "GraphQLApi"
-    MOUNTED_DATA_FACTORY = "MountedDataFactory"
+    # AISKILL = "AISkill"
+    # APACHE_AIRFLOW_PROJECT = "ApacheAirflowProject"
+    # COPYJOB = "CopyJob"
+    # EXPLORATION = "Exploration"
+    # GRAPHQLAPI = "GraphQLApi"
+    # MOUNTED_DATA_FACTORY = "MountedDataFactory"
     SQL_DATABASE = "SQLDatabase"
-    RETAIL_DATA_MANAGER = "RetailDataManager"
-    HEALTHCARE_DATA_SOLUTION = "Healthcaredatasolution"
-    SUSTAINABILITY_DATA_SOLUTION = "SustainabilityDataSolution"
+    # RETAIL_DATA_MANAGER = "RetailDataManager"
+    # HEALTHCARE_DATA_SOLUTION = "Healthcaredatasolution"
+    # SUSTAINABILITY_DATA_SOLUTION = "SustainabilityDataSolution"
 
     # API
     DASHBOARD = "Dashboard"
@@ -281,9 +281,7 @@ class ItemType(_BaseItemType):
     KQL_DATABASE = "KQLDatabase"
     KQL_QUERYSET = "KQLQueryset"
     LAKEHOUSE = "Lakehouse"
-    # "MirroredDatabase" > seems a bug in the API docs TODO: Check with Aitor
     MIRRORED_WAREHOUSE = "MirroredWarehouse"
-    # "MirroredWarehouse" > seems a bug in the API docs TODO: Check with Aitor
     MIRRORED_DATABASE = "MirroredDatabase"
     ML_EXPERIMENT = "MLExperiment"
     ML_MODEL = "MLModel"
@@ -411,15 +409,15 @@ class MirroredDatabaseFolders(Enum):
 
 format_mapping = {
     # Portal only
-    ItemType.AISKILL: "aiskills",
-    ItemType.APACHE_AIRFLOW_PROJECT: "apacheairflowprojects",
-    ItemType.COPYJOB: "copyjobs",
-    ItemType.EXPLORATION: "explorations",
-    ItemType.GRAPHQLAPI: "graphqlapis",
-    ItemType.MOUNTED_DATA_FACTORY: "mounteddatafactory",
-    ItemType.RETAIL_DATA_MANAGER: "retaildatamanagers",
-    ItemType.HEALTHCARE_DATA_SOLUTION: "healthcaredatasolutions",
-    ItemType.SUSTAINABILITY_DATA_SOLUTION: "sustainabilitydatasolutions",
+    # ItemType.AISKILL: "aiskills",
+    # ItemType.APACHE_AIRFLOW_PROJECT: "apacheairflowprojects",
+    # ItemType.COPYJOB: "copyjobs",
+    # ItemType.EXPLORATION: "explorations",
+    # ItemType.GRAPHQLAPI: "graphqlapis",
+    # ItemType.MOUNTED_DATA_FACTORY: "mounteddatafactory",
+    # ItemType.RETAIL_DATA_MANAGER: "retaildatamanagers",
+    # ItemType.HEALTHCARE_DATA_SOLUTION: "healthcaredatasolutions",
+    # ItemType.SUSTAINABILITY_DATA_SOLUTION: "sustainabilitydatasolutions",
     # API
     ItemType.DASHBOARD: "dashboards",
     ItemType.DATA_PIPELINE: "dataPipelines",
@@ -450,15 +448,15 @@ format_mapping = {
 
 uri_mapping = {
     # Portal only
-    ItemType.AISKILL: "aiskills",
-    ItemType.APACHE_AIRFLOW_PROJECT: "apacheairflowprojects",
-    ItemType.COPYJOB: "copyjobs",
-    ItemType.EXPLORATION: "explorations",
-    ItemType.GRAPHQLAPI: "graphql",
-    ItemType.MOUNTED_DATA_FACTORY: "mounteddatafactories",
-    ItemType.RETAIL_DATA_MANAGER: "retail-data-manager",
-    ItemType.HEALTHCARE_DATA_SOLUTION: "health-data-manager",
-    ItemType.SUSTAINABILITY_DATA_SOLUTION: "sustainability-data-manager",
+    # ItemType.AISKILL: "aiskills",
+    # ItemType.APACHE_AIRFLOW_PROJECT: "apacheairflowprojects",
+    # ItemType.COPYJOB: "copyjobs",
+    # ItemType.EXPLORATION: "explorations",
+    # ItemType.GRAPHQLAPI: "graphql",
+    # ItemType.MOUNTED_DATA_FACTORY: "mounteddatafactories",
+    # ItemType.RETAIL_DATA_MANAGER: "retail-data-manager",
+    # ItemType.HEALTHCARE_DATA_SOLUTION: "health-data-manager",
+    # ItemType.SUSTAINABILITY_DATA_SOLUTION: "sustainability-data-manager",
     # API
     ItemType.DASHBOARD: "dashboards",
     ItemType.DATAMART: "datamarts",

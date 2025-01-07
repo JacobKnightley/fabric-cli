@@ -27,7 +27,7 @@ class TestLabels:
         # config_set(constant.FAB_LOCAL_DEFINITION_LABELS, old_value)
 
     # region labels SET
-    #TODO: Figure out how to create labels in the Purview Hub and then enable the following tests
+    # TODO: Figure out how to create labels in the Purview Hub and then enable the following tests
     # def test_labels_set_lakehouse_success(self, lakehouse, mock_print_done):
     #     # Execute command
     #     labels_set(lakehouse.full_path, get_static_data().labels[0].name)
@@ -68,7 +68,7 @@ class TestLabels:
     def test_labels_rm_lakehouse_success(self, item_factory, mock_print_done):
         # Setup
         lakehouse = item_factory(ItemType.LAKEHOUSE)
-        
+
         # Reset mock
         mock_print_done.reset_mock()
 

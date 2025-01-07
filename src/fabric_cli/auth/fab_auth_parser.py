@@ -20,9 +20,11 @@ def register_parser(subparsers):
 
     # Subcommand for 'login'
     login_examples = [
-        "# login",
+        "# interactive mode",
+        "$ auth login\n",
+        "# command_line mode",
         "$ fab auth login\n",
-        "# service principal auth (command line mode)",
+        "# command_line mode using service principal auth",
         "$ fab -c 'auth login -u <client_id> -p <client_secret> --tenant <tenant_id>'",
     ]
     login_parser = auth_subparsers.add_parser(
@@ -56,15 +58,27 @@ def register_parser(subparsers):
     login_parser.set_defaults(func=auth.init)
 
     # Subcommand for 'logout'
+    logout_examples = [
+        "# interactive mode",
+        "$ auth logout\n",
+        "# command_line mode",
+        "$ fab -c 'auth logout'",
+    ]
     logout_parser = auth_subparsers.add_parser(
-        "logout", help="Execute logout command.", examples=[]
+        "logout", help="Execute logout command.", examples=logout_examples
     )
 
     logout_parser.usage = f"{utils_error_parser.get_usage_prog(logout_parser)}"
     logout_parser.set_defaults(func=auth.logout)
 
     # Subcommand for 'status'
-    status_parser = auth_subparsers.add_parser("status", examples=[])
+    status_examples = [
+        "# interactive mode",
+        "$ auth status\n",
+        "# command_line mode",
+        "$ fab -c 'auth status'",
+    ]
+    status_parser = auth_subparsers.add_parser("status", examples=status_examples)
 
     status_parser.usage = f"{utils_error_parser.get_usage_prog(status_parser)}"
     status_parser.set_defaults(func=auth.status)

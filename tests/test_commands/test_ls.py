@@ -1,13 +1,23 @@
 import argparse
 import os
-from fabric_cli.core.fab_types import ItemType, VirtualItemContainerType, VirtualWorkspaceType
+from fabric_cli.core.fab_types import (
+    ItemType,
+    VirtualItemContainerType,
+    VirtualWorkspaceType,
+)
 import fabric_cli.fs.fab_fs_ls as fab_ls
 from fabric_cli.utils import fab_handle_context as handle_context
 from tests.test_commands.data.static_test_data import get_static_data
 
 
 class TestLS:
-    _workspace_long_columns = ["name", "id", "capacityName", "capacityId", "capacityRegion"]
+    _workspace_long_columns = [
+        "name",
+        "id",
+        "capacityName",
+        "capacityId",
+        "capacityRegion",
+    ]
     _virtual_workspaces = [vws.value for vws in VirtualWorkspaceType]
 
     _workspace_items_long_columns = ["name", "id"]
@@ -15,14 +25,33 @@ class TestLS:
 
     _item_folders_long_columns = ["permissions", "lastModified", "name"]
 
-    _capacity_long_columns = ["name","id","sku","region","state","subscriptionId","resourceGroup","admins","tags"]
+    _capacity_long_columns = [
+        "name",
+        "id",
+        "sku",
+        "region",
+        "state",
+        "subscriptionId",
+        "resourceGroup",
+        "admins",
+        "tags",
+    ]
 
-    _domain_long_columns = ["id","contributorsScope","description","parentDomainId"]
+    _domain_long_columns = ["id", "contributorsScope", "description", "parentDomainId"]
 
-    _sparkpools_long_columns = ["id","nodeFamily","nodeSize","type","autoScale","dynamicExecutorAllocation"]
+    _sparkpools_long_columns = [
+        "id",
+        "nodeFamily",
+        "nodeSize",
+        "type",
+        "autoScale",
+        "dynamicExecutorAllocation",
+    ]
 
     # region ITEM
-    def test_ls_workspace_items_success(self, workspace, item_factory, mock_questionary_print):
+    def test_ls_workspace_items_success(
+        self, workspace, item_factory, mock_questionary_print
+    ):
         # Setup 3 items
         notebook = item_factory(ItemType.NOTEBOOK)
         lakehouse = item_factory(ItemType.LAKEHOUSE)
@@ -32,9 +61,17 @@ class TestLS:
         ls(workspace.full_path)
         # Assert
         mock_questionary_print.assert_called()
-        _assert_strings_in_mock_calls([notebook.display_name, lakehouse.display_name, data_pipeline.display_name], True, mock_questionary_print.mock_calls)
-        _assert_strings_in_mock_calls(self._workspace_items_long_columns, False, mock_questionary_print.mock_calls)
-        _assert_strings_in_mock_calls(self._virtual_workspace_items, False, mock_questionary_print.mock_calls)
+        _assert_strings_in_mock_calls(
+            [notebook.display_name, lakehouse.display_name, data_pipeline.display_name],
+            True,
+            mock_questionary_print.mock_calls,
+        )
+        _assert_strings_in_mock_calls(
+            self._workspace_items_long_columns, False, mock_questionary_print.mock_calls
+        )
+        _assert_strings_in_mock_calls(
+            self._virtual_workspace_items, False, mock_questionary_print.mock_calls
+        )
 
         mock_questionary_print.reset_mock()
 
@@ -42,9 +79,20 @@ class TestLS:
         ls(workspace.full_path, long=True)
         # Assert
         mock_questionary_print.assert_called()
-        _assert_strings_in_mock_calls([notebook.display_name, lakehouse.display_name, data_pipeline.display_name], True, mock_questionary_print.mock_calls)
-        _assert_strings_in_mock_calls(self._workspace_items_long_columns, True, mock_questionary_print.mock_calls, require_all_in_same_args=True)
-        _assert_strings_in_mock_calls(self._virtual_workspace_items, False, mock_questionary_print.mock_calls)
+        _assert_strings_in_mock_calls(
+            [notebook.display_name, lakehouse.display_name, data_pipeline.display_name],
+            True,
+            mock_questionary_print.mock_calls,
+        )
+        _assert_strings_in_mock_calls(
+            self._workspace_items_long_columns,
+            True,
+            mock_questionary_print.mock_calls,
+            require_all_in_same_args=True,
+        )
+        _assert_strings_in_mock_calls(
+            self._virtual_workspace_items, False, mock_questionary_print.mock_calls
+        )
 
         mock_questionary_print.reset_mock()
 
@@ -52,9 +100,17 @@ class TestLS:
         ls(workspace.full_path, all=True)
         # Assert
         mock_questionary_print.assert_called()
-        _assert_strings_in_mock_calls([notebook.display_name, lakehouse.display_name, data_pipeline.display_name], True, mock_questionary_print.mock_calls)
-        _assert_strings_in_mock_calls(self._workspace_items_long_columns, False, mock_questionary_print.mock_calls)
-        _assert_strings_in_mock_calls(self._virtual_workspace_items, True, mock_questionary_print.mock_calls)
+        _assert_strings_in_mock_calls(
+            [notebook.display_name, lakehouse.display_name, data_pipeline.display_name],
+            True,
+            mock_questionary_print.mock_calls,
+        )
+        _assert_strings_in_mock_calls(
+            self._workspace_items_long_columns, False, mock_questionary_print.mock_calls
+        )
+        _assert_strings_in_mock_calls(
+            self._virtual_workspace_items, True, mock_questionary_print.mock_calls
+        )
 
         mock_questionary_print.reset_mock()
 
@@ -62,9 +118,21 @@ class TestLS:
         ls(workspace.full_path, long=True, all=True)
         # Assert
         mock_questionary_print.assert_called()
-        _assert_strings_in_mock_calls([notebook.display_name, lakehouse.display_name, data_pipeline.display_name], True, mock_questionary_print.mock_calls)
-        _assert_strings_in_mock_calls(self._workspace_items_long_columns, True, mock_questionary_print.mock_calls, require_all_in_same_args=True)
-        _assert_strings_in_mock_calls(self._virtual_workspace_items, True, mock_questionary_print.mock_calls)
+        _assert_strings_in_mock_calls(
+            [notebook.display_name, lakehouse.display_name, data_pipeline.display_name],
+            True,
+            mock_questionary_print.mock_calls,
+        )
+        _assert_strings_in_mock_calls(
+            self._workspace_items_long_columns,
+            True,
+            mock_questionary_print.mock_calls,
+            require_all_in_same_args=True,
+        )
+        _assert_strings_in_mock_calls(
+            self._virtual_workspace_items, True, mock_questionary_print.mock_calls
+        )
+
     # endregion
 
     # region WORKSPACE
@@ -73,19 +141,44 @@ class TestLS:
         ls()
         # Assert
         mock_questionary_print.assert_called()
-        _assert_strings_in_mock_calls([workspace.display_name], True, mock_questionary_print.mock_calls, require_all_in_same_args=True)
-        _assert_strings_in_mock_calls(self._workspace_long_columns, False, mock_questionary_print.mock_calls)
-        _assert_strings_in_mock_calls(self._virtual_workspaces, False, mock_questionary_print.mock_calls)
-        
+        _assert_strings_in_mock_calls(
+            [workspace.display_name],
+            True,
+            mock_questionary_print.mock_calls,
+            require_all_in_same_args=True,
+        )
+        _assert_strings_in_mock_calls(
+            self._workspace_long_columns, False, mock_questionary_print.mock_calls
+        )
+        _assert_strings_in_mock_calls(
+            self._virtual_workspaces, False, mock_questionary_print.mock_calls
+        )
+
         mock_questionary_print.reset_mock()
 
         # Test 2: with long
         ls(long=True)
         # Assert
         mock_questionary_print.assert_called()
-        _assert_strings_in_mock_calls([workspace.display_name, get_static_data().capacity.id, get_static_data().capacity.name], True, mock_questionary_print.mock_calls, require_all_in_same_args=True)
-        _assert_strings_in_mock_calls(self._workspace_long_columns, True, mock_questionary_print.mock_calls, require_all_in_same_args=True)
-        _assert_strings_in_mock_calls(self._virtual_workspaces, False, mock_questionary_print.mock_calls)
+        _assert_strings_in_mock_calls(
+            [
+                workspace.display_name,
+                get_static_data().capacity.id,
+                get_static_data().capacity.name,
+            ],
+            True,
+            mock_questionary_print.mock_calls,
+            require_all_in_same_args=True,
+        )
+        _assert_strings_in_mock_calls(
+            self._workspace_long_columns,
+            True,
+            mock_questionary_print.mock_calls,
+            require_all_in_same_args=True,
+        )
+        _assert_strings_in_mock_calls(
+            self._virtual_workspaces, False, mock_questionary_print.mock_calls
+        )
 
         mock_questionary_print.reset_mock()
 
@@ -93,9 +186,18 @@ class TestLS:
         ls(all=True)
         # Assert
         mock_questionary_print.assert_called()
-        _assert_strings_in_mock_calls([workspace.display_name], True, mock_questionary_print.mock_calls, require_all_in_same_args=True)
-        _assert_strings_in_mock_calls(self._workspace_long_columns, False, mock_questionary_print.mock_calls)
-        _assert_strings_in_mock_calls(self._virtual_workspaces, True, mock_questionary_print.mock_calls)
+        _assert_strings_in_mock_calls(
+            [workspace.display_name],
+            True,
+            mock_questionary_print.mock_calls,
+            require_all_in_same_args=True,
+        )
+        _assert_strings_in_mock_calls(
+            self._workspace_long_columns, False, mock_questionary_print.mock_calls
+        )
+        _assert_strings_in_mock_calls(
+            self._virtual_workspaces, True, mock_questionary_print.mock_calls
+        )
 
         mock_questionary_print.reset_mock()
 
@@ -103,17 +205,46 @@ class TestLS:
         ls(long=True, all=True)
         # Assert
         mock_questionary_print.assert_called()
-        _assert_strings_in_mock_calls([workspace.display_name, get_static_data().capacity.id, get_static_data().capacity.name], True, mock_questionary_print.mock_calls, require_all_in_same_args=True)
-        _assert_strings_in_mock_calls(self._workspace_long_columns, True, mock_questionary_print.mock_calls, require_all_in_same_args=True)
-        _assert_strings_in_mock_calls(self._virtual_workspaces, True, mock_questionary_print.mock_calls)
+        _assert_strings_in_mock_calls(
+            [
+                workspace.display_name,
+                get_static_data().capacity.id,
+                get_static_data().capacity.name,
+            ],
+            True,
+            mock_questionary_print.mock_calls,
+            require_all_in_same_args=True,
+        )
+        _assert_strings_in_mock_calls(
+            self._workspace_long_columns,
+            True,
+            mock_questionary_print.mock_calls,
+            require_all_in_same_args=True,
+        )
+        _assert_strings_in_mock_calls(
+            self._virtual_workspaces, True, mock_questionary_print.mock_calls
+        )
         # Execute command
         ls(all=True)
 
         # Assert
         mock_questionary_print.assert_called()
-        _assert_strings_in_mock_calls(self._workspace_long_columns, True, mock_questionary_print.mock_calls)
-        _assert_strings_in_mock_calls([workspace.display_name, get_static_data().capacity.id, get_static_data().capacity.name], True, mock_questionary_print.mock_calls)
-        _assert_strings_in_mock_calls(self._virtual_workspaces, True, mock_questionary_print.mock_calls)
+        _assert_strings_in_mock_calls(
+            self._workspace_long_columns, True, mock_questionary_print.mock_calls
+        )
+        _assert_strings_in_mock_calls(
+            [
+                workspace.display_name,
+                get_static_data().capacity.id,
+                get_static_data().capacity.name,
+            ],
+            True,
+            mock_questionary_print.mock_calls,
+        )
+        _assert_strings_in_mock_calls(
+            self._virtual_workspaces, True, mock_questionary_print.mock_calls
+        )
+
     # endregion
 
     # region ITEM FOLDERS
@@ -126,8 +257,12 @@ class TestLS:
         ls(lakehouse.full_path)
         # Assert
         mock_questionary_print.assert_called()
-        _assert_strings_in_mock_calls(expected_output, True, mock_questionary_print.mock_calls)
-        _assert_strings_in_mock_calls(self._item_folders_long_columns, False, mock_questionary_print.mock_calls)
+        _assert_strings_in_mock_calls(
+            expected_output, True, mock_questionary_print.mock_calls
+        )
+        _assert_strings_in_mock_calls(
+            self._item_folders_long_columns, False, mock_questionary_print.mock_calls
+        )
 
         mock_questionary_print.reset_mock()
 
@@ -135,22 +270,35 @@ class TestLS:
         ls(lakehouse.full_path, long=True)
         # Assert
         mock_questionary_print.assert_called()
-        _assert_strings_in_mock_calls(expected_output, True, mock_questionary_print.mock_calls)
-        _assert_strings_in_mock_calls(self._item_folders_long_columns, True, mock_questionary_print.mock_calls)
+        _assert_strings_in_mock_calls(
+            expected_output, True, mock_questionary_print.mock_calls
+        )
+        _assert_strings_in_mock_calls(
+            self._item_folders_long_columns, True, mock_questionary_print.mock_calls
+        )
+
     # endregion
 
     # region SparkPool
-    def test_ls_spark_pool_success(self, workspace, virtual_item_factory, mock_questionary_print):
+    def test_ls_spark_pool_success(
+        self, workspace, virtual_item_factory, mock_questionary_print
+    ):
         # Setup
         sparkpool = virtual_item_factory(VirtualItemContainerType.SPARK_POOL)
-        sparkpools_path = os.path.join(workspace.full_path, str(VirtualItemContainerType.SPARK_POOL))
+        sparkpools_path = os.path.join(
+            workspace.full_path, str(VirtualItemContainerType.SPARK_POOL)
+        )
 
         # Test 1: without args
         ls(sparkpools_path)
         # Assert
         mock_questionary_print.assert_called()
-        _assert_strings_in_mock_calls([sparkpool.display_name], True, mock_questionary_print.mock_calls)
-        _assert_strings_in_mock_calls(self._sparkpools_long_columns, False, mock_questionary_print.mock_calls)
+        _assert_strings_in_mock_calls(
+            [sparkpool.display_name], True, mock_questionary_print.mock_calls
+        )
+        _assert_strings_in_mock_calls(
+            self._sparkpools_long_columns, False, mock_questionary_print.mock_calls
+        )
 
         mock_questionary_print.reset_mock()
 
@@ -158,12 +306,25 @@ class TestLS:
         ls(sparkpools_path, long=True)
         # Assert
         mock_questionary_print.assert_called()
-        _assert_strings_in_mock_calls([sparkpool.display_name], True, mock_questionary_print.mock_calls)
-        _assert_strings_in_mock_calls(self._sparkpools_long_columns, True, mock_questionary_print.mock_calls, require_all_in_same_args=True)
+        _assert_strings_in_mock_calls(
+            [sparkpool.display_name], True, mock_questionary_print.mock_calls
+        )
+        _assert_strings_in_mock_calls(
+            self._sparkpools_long_columns,
+            True,
+            mock_questionary_print.mock_calls,
+            require_all_in_same_args=True,
+        )
+
     # endregion
 
     # region Capacity
-    def test_ls_capacity_success(self, virtual_workspace_item_factory, mock_questionary_print, setup_config_values_for_capacity):
+    def test_ls_capacity_success(
+        self,
+        virtual_workspace_item_factory,
+        mock_questionary_print,
+        setup_config_values_for_capacity,
+    ):
         # Setup
         capacity = virtual_workspace_item_factory(VirtualWorkspaceType.CAPACITY)
 
@@ -171,8 +332,12 @@ class TestLS:
         ls(str(VirtualWorkspaceType.CAPACITY))
         # Assert
         mock_questionary_print.assert_called()
-        _assert_strings_in_mock_calls([capacity.display_name], True, mock_questionary_print.mock_calls)
-        _assert_strings_in_mock_calls(self._capacity_long_columns, False, mock_questionary_print.mock_calls)
+        _assert_strings_in_mock_calls(
+            [capacity.display_name], True, mock_questionary_print.mock_calls
+        )
+        _assert_strings_in_mock_calls(
+            self._capacity_long_columns, False, mock_questionary_print.mock_calls
+        )
 
         mock_questionary_print.reset_mock()
 
@@ -180,12 +345,29 @@ class TestLS:
         ls(str(VirtualWorkspaceType.CAPACITY), long=True)
         # Assert
         mock_questionary_print.assert_called()
-        _assert_strings_in_mock_calls([capacity.display_name, get_static_data().azure_resource_group, get_static_data().admin.upn], True, mock_questionary_print.mock_calls, require_all_in_same_args=True)
-        _assert_strings_in_mock_calls(self._capacity_long_columns, True, mock_questionary_print.mock_calls, require_all_in_same_args=True)
+        _assert_strings_in_mock_calls(
+            [
+                capacity.display_name,
+                get_static_data().azure_resource_group,
+                get_static_data().admin.upn,
+            ],
+            True,
+            mock_questionary_print.mock_calls,
+            require_all_in_same_args=True,
+        )
+        _assert_strings_in_mock_calls(
+            self._capacity_long_columns,
+            True,
+            mock_questionary_print.mock_calls,
+            require_all_in_same_args=True,
+        )
+
     # endregion
 
     # region Domain
-    def test_ls_domain_success(self, virtual_workspace_item_factory, mock_questionary_print):
+    def test_ls_domain_success(
+        self, virtual_workspace_item_factory, mock_questionary_print
+    ):
         # Setup
         domain = virtual_workspace_item_factory(VirtualWorkspaceType.DOMAIN)
 
@@ -193,8 +375,12 @@ class TestLS:
         ls(str(VirtualWorkspaceType.DOMAIN))
         # Assert
         mock_questionary_print.assert_called()
-        _assert_strings_in_mock_calls([domain.display_name], True, mock_questionary_print.mock_calls)
-        _assert_strings_in_mock_calls(self._domain_long_columns, False, mock_questionary_print.mock_calls)
+        _assert_strings_in_mock_calls(
+            [domain.display_name], True, mock_questionary_print.mock_calls
+        )
+        _assert_strings_in_mock_calls(
+            self._domain_long_columns, False, mock_questionary_print.mock_calls
+        )
 
         mock_questionary_print.reset_mock()
 
@@ -202,10 +388,21 @@ class TestLS:
         ls(str(VirtualWorkspaceType.DOMAIN), long=True)
         # Assert
         mock_questionary_print.assert_called()
-        _assert_strings_in_mock_calls([domain.display_name], True, mock_questionary_print.mock_calls, require_all_in_same_args=True)
-        _assert_strings_in_mock_calls(self._domain_long_columns, True, mock_questionary_print.mock_calls, require_all_in_same_args=True)
+        _assert_strings_in_mock_calls(
+            [domain.display_name],
+            True,
+            mock_questionary_print.mock_calls,
+            require_all_in_same_args=True,
+        )
+        _assert_strings_in_mock_calls(
+            self._domain_long_columns,
+            True,
+            mock_questionary_print.mock_calls,
+            require_all_in_same_args=True,
+        )
 
     # endregion
+
 
 # region Helper Methods
 def ls(path=[], long=False, all=False):
@@ -213,16 +410,19 @@ def ls(path=[], long=False, all=False):
     context = handle_context.get_command_context(args.path)
     fab_ls.exec_command(args, context)
 
+
 def _build_ls_args(path, long, all):
     return argparse.Namespace(
-        command="ls",
-        command_path="ls",
-        path=path,
-        long=long,
-        all=all
+        command="ls", command_path="ls", path=path, long=long, all=all
     )
 
-def _assert_strings_in_mock_calls(strings: list[str], should_exist: bool, mock_calls, require_all_in_same_args: bool = False):
+
+def _assert_strings_in_mock_calls(
+    strings: list[str],
+    should_exist: bool,
+    mock_calls,
+    require_all_in_same_args: bool = False,
+):
     """
     Assert that specified strings are present or absent in the mock calls based on flags.
 
@@ -237,13 +437,23 @@ def _assert_strings_in_mock_calls(strings: list[str], should_exist: bool, mock_c
     """
     if require_all_in_same_args:
         # Check if all strings exist together in the same call.args[0]
-        match_found = any(all(string in call.args[0] for string in strings) for call in mock_calls)
+        match_found = any(
+            all(string in call.args[0] for string in strings) for call in mock_calls
+        )
     else:
         # Check if each string exists independently across the mock calls
-        match_found = all(any(string in call.args[0] for call in mock_calls) for string in strings)
+        match_found = all(
+            any(string in call.args[0] for call in mock_calls) for string in strings
+        )
 
     if should_exist:
-        assert match_found, f"Expected strings {strings} to {'all be present together' if require_all_in_same_args else 'be present'} in the mock calls, but they were not found."
+        assert (
+            match_found
+        ), f"Expected strings {strings} to {'all be present together' if require_all_in_same_args else 'be present'} in the mock calls, but they were not found."
     else:
-        assert not match_found, f"Expected strings {strings} to {'not all be present together' if require_all_in_same_args else 'not be present'} in the mock calls, but they were found."
+        assert (
+            not match_found
+        ), f"Expected strings {strings} to {'not all be present together' if require_all_in_same_args else 'not be present'} in the mock calls, but they were found."
+
+
 # endregion

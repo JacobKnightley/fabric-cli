@@ -6,7 +6,11 @@ import pytest
 
 from fabric_cli.core.fab_context import Context
 from fabric_cli.core.fab_hiearchy import Item, Tenant, Workspace
-from fabric_cli.core.fab_types import ItemType, VirtualWorkspaceItemType, VirtualWorkspaceType
+from fabric_cli.core.fab_types import (
+    ItemType,
+    VirtualWorkspaceItemType,
+    VirtualWorkspaceType,
+)
 from fabric_cli.fs.fab_fs import extract_from_to_paths
 import fabric_cli.fs.fab_fs_cp as fab_cp
 import fabric_cli.fs.fab_fs_ls as fab_ls
@@ -22,8 +26,11 @@ from fabric_cli.core.fab_context import Context
 from fabric_cli.core.fab_hiearchy import Item, Tenant, Workspace, OneLakeItem
 from fabric_cli.fs.fab_fs import extract_from_to_paths
 
+
 class TestCP:
-    def test_cp_workspace_to_workspace_success(self, workspace_factory, item_factory, mock_print_done, mock_questionary_print):
+    def test_cp_workspace_to_workspace_success(
+        self, workspace_factory, item_factory, mock_print_done, mock_questionary_print
+    ):
         # Setup
         ws1 = workspace_factory()
         ws2 = workspace_factory()
@@ -34,10 +41,14 @@ class TestCP:
         # Reset mock
         mock_print_done.reset_mock()
 
-        with patch("questionary.checkbox") as mock_checkbox, \
-            patch("questionary.confirm") as mock_confirm:
+        with patch("questionary.checkbox") as mock_checkbox, patch(
+            "questionary.confirm"
+        ) as mock_confirm:
 
-            mock_checkbox.return_value.ask.return_value = [notebook.display_name + ".Notebook", eventhouse.display_name + ".Eventhouse"]
+            mock_checkbox.return_value.ask.return_value = [
+                notebook.display_name + ".Notebook",
+                eventhouse.display_name + ".Eventhouse",
+            ]
             mock_confirm.return_value.ask.return_value = True
 
             # Execute command
@@ -45,19 +56,36 @@ class TestCP:
 
             # Assert
             mock_print_done.assert_called()
-            assert any(call.args[0].startswith("2 items") for call in mock_print_done.mock_calls)
+            assert any(
+                call.args[0].startswith("2 items")
+                for call in mock_print_done.mock_calls
+            )
 
             mock_questionary_print.reset_mock()
             ls(ws1.full_path)
-            assert any(notebook.display_name in call.args[0] for call in mock_questionary_print.mock_calls)
-            assert any(eventhouse.display_name in call.args[0] for call in mock_questionary_print.mock_calls)
+            assert any(
+                notebook.display_name in call.args[0]
+                for call in mock_questionary_print.mock_calls
+            )
+            assert any(
+                eventhouse.display_name in call.args[0]
+                for call in mock_questionary_print.mock_calls
+            )
 
             mock_questionary_print.reset_mock()
             ls(ws2.full_path)
-            assert any(notebook.display_name in call.args[0] for call in mock_questionary_print.mock_calls)
-            assert any(eventhouse.display_name in call.args[0] for call in mock_questionary_print.mock_calls)
+            assert any(
+                notebook.display_name in call.args[0]
+                for call in mock_questionary_print.mock_calls
+            )
+            assert any(
+                eventhouse.display_name in call.args[0]
+                for call in mock_questionary_print.mock_calls
+            )
 
-    def test_cp_item_to_item_success(self, workspace_factory, item_factory, mock_print_done, mock_questionary_print):
+    def test_cp_item_to_item_success(
+        self, workspace_factory, item_factory, mock_print_done, mock_questionary_print
+    ):
         # Setup
         ws1 = workspace_factory()
         ws2 = workspace_factory()
@@ -72,18 +100,27 @@ class TestCP:
             mock_confirm.return_value.ask.return_value = True
 
             # Execute command
-            cp(notebook.full_path, os.path.join(ws2.full_path, notebook.display_name + ".Notebook"))
+            cp(
+                notebook.full_path,
+                os.path.join(ws2.full_path, notebook.display_name + ".Notebook"),
+            )
 
             # Assert
             mock_print_done.assert_called()
 
             mock_questionary_print.reset_mock()
             ls(ws1.full_path)
-            assert any(notebook.display_name in call.args[0] for call in mock_questionary_print.mock_calls)
+            assert any(
+                notebook.display_name in call.args[0]
+                for call in mock_questionary_print.mock_calls
+            )
 
             mock_questionary_print.reset_mock()
             ls(ws2.full_path)
-            assert any(notebook.display_name in call.args[0] for call in mock_questionary_print.mock_calls)
+            assert any(
+                notebook.display_name in call.args[0]
+                for call in mock_questionary_print.mock_calls
+            )
 
     # TODO: https://github.com/microsoft/fabric-cli/issues/337
     # def test_cp_onelake_to_onelake_success(self, item_factory, mock_print_done, mock_questionary_print):
@@ -138,7 +175,9 @@ class TestCP:
         # Assert
         assert excinfo.value.status_code == constant.ERROR_INVALID_INPUT
 
-    def test_cp_virtual_workspace_item_domain_not_supported_failure(self, virtual_workspace_item_factory):
+    def test_cp_virtual_workspace_item_domain_not_supported_failure(
+        self, virtual_workspace_item_factory
+    ):
         # Setup
         domain = virtual_workspace_item_factory(VirtualWorkspaceType.DOMAIN)
 
@@ -149,11 +188,13 @@ class TestCP:
         # TODO: fix code to ERROR_NOT_SUPPORTED when underlying code is fixed
         assert excinfo.value.status_code == constant.ERROR_INVALID_INPUT
 
+
 # region Helper Methods
 def cp(from_path, to_path, force=True):
     args = _build_cp_args(from_path, to_path, force)
     from_context, to_context = extract_from_to_paths(args)
     fab_cp.exec_command(args, from_context, to_context)
+
 
 def _build_cp_args(from_path, to_path, force):
     return argparse.Namespace(
@@ -164,17 +205,17 @@ def _build_cp_args(from_path, to_path, force):
         force=force,
     )
 
+
 def ls(path, long=False, all=False):
     args = _build_ls_args(path, long, all)
     context = handle_context.get_command_context(args.path)
     fab_ls.exec_command(args, context)
 
+
 def _build_ls_args(path, long, all):
     return argparse.Namespace(
-        command="ls",
-        command_path="ls",
-        path=path,
-        long=long,
-        all=all
+        command="ls", command_path="ls", path=path, long=long, all=all
     )
+
+
 # endregion

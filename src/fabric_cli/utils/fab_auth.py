@@ -61,7 +61,7 @@ class FabAuth:
             )
         elif "FAB_TOKEN" in os.environ or "FAB_TOKEN_ONELAKE" in os.environ:
             raise CustomError(
-                "Both FAB_TOKEN and FAB_TOKEN_ONELAKE should be set.",
+                "Both FAB_TOKEN and FAB_TOKEN_ONELAKE should be set",
                 status_code=con.ERROR_AUTHENTICATION_FAILED,
             )
 
@@ -75,7 +75,7 @@ class FabAuth:
             )
         elif "FAB_SPN_CLIENT_ID" in os.environ or "FAB_SPN_CLIENT_SECRET" in os.environ:
             raise CustomError(
-                "Both FAB_SPN_CLIENT_ID and FAB_SPN_CLIENT_SECRET should be set.",
+                "Both FAB_SPN_CLIENT_ID and FAB_SPN_CLIENT_SECRET should be set",
                 status_code=con.ERROR_AUTHENTICATION_FAILED,
             )
 

@@ -58,8 +58,7 @@ def exec_command(args, context: OneLakeItem):
                 target_json = json.loads(args.target_json)
             except json.JSONDecodeError:
                 raise CustomError(
-                    "Invalid JSON format",
-                    fab_constant.ERROR_INVALID_JSON
+                    "Invalid JSON format", fab_constant.ERROR_INVALID_JSON
                 )
             _create_shortcut_from_json(args, target_json)
 
@@ -88,7 +87,7 @@ def _create_shortcut_from_json(args, target_json):
 
 # Utils
 def _parse_json(args):
-    """ Helper function to parse the --input argument into a correct json format """
+    """Helper function to parse the --input argument into a correct json format"""
 
     # Normalize the content array to a single string without quotes
     normalized_content = " ".join(args.input).strip("\"'")

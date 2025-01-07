@@ -1,6 +1,7 @@
 # capacity examples
 
 Type: `.Capacity`
+
 Supported commands: `desc .Capacity`
 
 - [Navigating to a capacity](#navigating-to-a-capacity)
@@ -40,7 +41,7 @@ fab:/$ exists .capacities/capac1_.Capacity
 ```
 
 ### Getting and querying capacity details
-Retrieve and query capacity details with `-q` (JMESPath query).
+Retrieve and query capacity details with `-q` ([JMESPath](https://jmespath.org/) query).
 
 ```
 fab:/$ get .capacities/capac1.Capacity
@@ -58,7 +59,7 @@ fab:/$ ls .capacities -l
 ```
 
 ### Creating a capacity
-Create a capacity synchronously. Use optional parameters as needed; defaults apply if unspecified — see [config set]().
+Create a capacity synchronously. Use optional parameters as needed; defaults apply if unspecified — see [config set](./config_examples.md#setting-a-configuration-setting).
 
 - Optional params: `sku` (default: F2), `admin`, `location`, `resourceGroup`, `subscriptionId`.
 

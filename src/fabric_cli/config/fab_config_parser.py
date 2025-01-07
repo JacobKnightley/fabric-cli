@@ -28,7 +28,8 @@ def register_parser(subparsers):
         "# switch to command line mode",
         "$ config set fab_mode command_line\n",
         "# set default capacity",
-        "$ config set fab_default_capacity Trial-20240216T095351Z-a7dhjdf6\n",
+        "$ config set fab_default_capacity Trial-0000\n",
+        "→ For all configs, see https://aka.ms/fabric-cli",
     ]
     parser_set = config_subparsers.add_parser(
         "set",
@@ -47,6 +48,7 @@ def register_parser(subparsers):
         "$ config get fab_mode\n",
         "# get default capacity",
         "$ config get fab_default_capacity\n",
+        "→ For all configs, see https://aka.ms/fabric-cli",
     ]
     parser_get = config_subparsers.add_parser(
         "get",

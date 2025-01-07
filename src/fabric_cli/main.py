@@ -445,7 +445,7 @@ def main():
 
 
 def _print_version():
-    utils_ui.print(f"fab version {__version__} (2024)")
+    utils_ui.print(f"fab version {__version__} (2025)")
     utils_ui.print("https://github.com/microsoft/fabric-cli/releases/tag/v0.1.4")
 
 

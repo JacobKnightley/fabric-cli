@@ -2,7 +2,11 @@ import argparse
 import os
 from unittest.mock import patch
 import pytest
-from fabric_cli.core.fab_types import ItemType, VirtualItemContainerType, VirtualWorkspaceType
+from fabric_cli.core.fab_types import (
+    ItemType,
+    VirtualItemContainerType,
+    VirtualWorkspaceType,
+)
 import fabric_cli.fs.fab_fs_mkdir as fab_mkdir
 import fabric_cli.fs.fab_fs_rm as fab_fs_rm
 import fabric_cli.fs.fab_fs_get as fab_get
@@ -26,11 +30,18 @@ class TestMkdir:
         # Assert
         assert ex.value.status_code == constant.ERROR_ALREADY_EXISTS
 
-    def test_mkdir_lakehouse_with_creation_payload_success(self, workspace, mock_print_done, mock_questionary_print, vcr_instance, cassette_name, upsert_item_to_cache):
+    def test_mkdir_lakehouse_with_creation_payload_success(
+        self,
+        workspace,
+        mock_print_done,
+        mock_questionary_print,
+        vcr_instance,
+        cassette_name,
+        upsert_item_to_cache,
+    ):
         lakehouse_display_name = generate_random_string(vcr_instance, cassette_name)
         lakehouse_full_path = os.path.join(
-            workspace.full_path,
-            f"{lakehouse_display_name}.{ItemType.LAKEHOUSE}"
+            workspace.full_path, f"{lakehouse_display_name}.{ItemType.LAKEHOUSE}"
         )
         mkdir(lakehouse_full_path, params=["enableSchemas=true"])
         upsert_item_to_cache.assert_called_once()
@@ -48,7 +59,16 @@ class TestMkdir:
         # Cleanup
         rm(lakehouse_full_path)
 
-    def test_mkdir_kqldatabase_with_creation_payload_success(self, workspace, item_factory, mock_print_done, mock_questionary_print, vcr_instance, cassette_name, upsert_item_to_cache):
+    def test_mkdir_kqldatabase_with_creation_payload_success(
+        self,
+        workspace,
+        item_factory,
+        mock_print_done,
+        mock_questionary_print,
+        vcr_instance,
+        cassette_name,
+        upsert_item_to_cache,
+    ):
         # Setup
         # Create parent eventhouse
         eventhouse = item_factory(ItemType.EVENTHOUSE)
@@ -60,8 +80,7 @@ class TestMkdir:
         # Execute command
         kqldatabase_display_name = generate_random_string(vcr_instance, cassette_name)
         kqldatabase_full_path = os.path.join(
-            workspace.full_path,
-            f"{kqldatabase_display_name}.{ItemType.KQL_DATABASE}"
+            workspace.full_path, f"{kqldatabase_display_name}.{ItemType.KQL_DATABASE}"
         )
         mkdir(kqldatabase_full_path, params=[f"eventhouseId={eventhouse_id}"])
 
@@ -79,12 +98,19 @@ class TestMkdir:
         # Cleanup
         rm(kqldatabase_full_path)
 
-    def test_mkdir_kqldatabase_without_creation_payload_success(self, workspace, mock_print_done, mock_questionary_print, vcr_instance, cassette_name, upsert_item_to_cache):
+    def test_mkdir_kqldatabase_without_creation_payload_success(
+        self,
+        workspace,
+        mock_print_done,
+        mock_questionary_print,
+        vcr_instance,
+        cassette_name,
+        upsert_item_to_cache,
+    ):
         # Execute command
         kqldatabase_display_name = generate_random_string(vcr_instance, cassette_name)
         kqldatabase_full_path = os.path.join(
-            workspace.full_path,
-            f"{kqldatabase_display_name}.{ItemType.KQL_DATABASE}"
+            workspace.full_path, f"{kqldatabase_display_name}.{ItemType.KQL_DATABASE}"
         )
         mkdir(kqldatabase_full_path)
 
@@ -92,10 +118,15 @@ class TestMkdir:
         # call_count is 2 because the first call is for the parent eventhouse and the second call is for the kqldatabase
         assert upsert_item_to_cache.call_count == 2
         assert mock_print_done.call_count == 2
-        assert any(kqldatabase_display_name in call.args[0] for call in mock_print_done.mock_calls)
+        assert any(
+            kqldatabase_display_name in call.args[0]
+            for call in mock_print_done.mock_calls
+        )
 
         mock_questionary_print.reset_mock()
-        eventhouse_full_path = kqldatabase_full_path.removesuffix(".KQLDatabase") + "_auto.Eventhouse"
+        eventhouse_full_path = (
+            kqldatabase_full_path.removesuffix(".KQLDatabase") + "_auto.Eventhouse"
+        )
         get(eventhouse_full_path, query="id")
         eventhouse_id = mock_questionary_print.call_args[0][0]
 
@@ -107,6 +138,7 @@ class TestMkdir:
 
         # Cleanup - removing parent eventhouse removes the kqldatabase as well
         rm(eventhouse_full_path)
+
     # endregion
 
     # region WORKSPACE
@@ -116,10 +148,14 @@ class TestMkdir:
 
         assert ex.value.status_code == constant.ERROR_ALREADY_EXISTS
 
-    def test_mkdir_workspace_capacity_not_set_failure(self, vcr_instance, cassette_name):
+    def test_mkdir_workspace_capacity_not_set_failure(
+        self, vcr_instance, cassette_name
+    ):
         # Setup
         fab_default_capacity = state_config.get_config(constant.FAB_DEFAULT_CAPACITY)
-        fab_default_capacity_id = state_config.get_config(constant.FAB_DEFAULT_CAPACITY_ID)
+        fab_default_capacity_id = state_config.get_config(
+            constant.FAB_DEFAULT_CAPACITY_ID
+        )
         state_config.set_config(constant.FAB_DEFAULT_CAPACITY, "")
         state_config.set_config(constant.FAB_DEFAULT_CAPACITY_ID, "")
 
@@ -133,12 +169,24 @@ class TestMkdir:
 
         # Cleanup
         state_config.set_config(constant.FAB_DEFAULT_CAPACITY, fab_default_capacity)
-        state_config.set_config(constant.FAB_DEFAULT_CAPACITY_ID, fab_default_capacity_id)
+        state_config.set_config(
+            constant.FAB_DEFAULT_CAPACITY_ID, fab_default_capacity_id
+        )
 
-    def test_mkdir_workspace_success(self, mock_print_done, mock_questionary_print, vcr_instance, cassette_name, upsert_workspace_to_cache):
+    def test_mkdir_workspace_success(
+        self,
+        mock_print_done,
+        mock_questionary_print,
+        vcr_instance,
+        cassette_name,
+        upsert_workspace_to_cache,
+    ):
         workspace_display_name = generate_random_string(vcr_instance, cassette_name)
         workspace_full_path = f"/{workspace_display_name}.Workspace"
-        mkdir(workspace_full_path, params=[f"capacityName={get_static_data().capacity.name}"])
+        mkdir(
+            workspace_full_path,
+            params=[f"capacityName={get_static_data().capacity.name}"],
+        )
 
         # Assert
         upsert_workspace_to_cache.assert_called_once()
@@ -151,10 +199,13 @@ class TestMkdir:
 
         # Cleanup
         rm(workspace_full_path)
+
     # endregion
 
     # region OneLake
-    def test_mkdir_onelake_success(self, item_factory, mock_print_done, vcr_instance, cassette_name):
+    def test_mkdir_onelake_success(
+        self, item_factory, mock_print_done, vcr_instance, cassette_name
+    ):
         # Setup
         lakehouse = item_factory(ItemType.LAKEHOUSE)
         mock_print_done.reset_mock()
@@ -162,9 +213,7 @@ class TestMkdir:
         # Execute command
         onelake_display_name = generate_random_string(vcr_instance, cassette_name)
         onelake_full_path = os.path.join(
-            lakehouse.full_path,
-            "Files",
-            f"{onelake_display_name}"
+            lakehouse.full_path, "Files", f"{onelake_display_name}"
         )
         mkdir(onelake_full_path)
 
@@ -184,9 +233,7 @@ class TestMkdir:
 
         # Execute command
         onelake_full_path = os.path.join(
-            lakehouse.full_path,
-            "Tables",
-            "InvalidOnelake"
+            lakehouse.full_path, "Tables", "InvalidOnelake"
         )
         with pytest.raises(CustomError) as ex:
             mkdir(onelake_full_path)
@@ -198,11 +245,7 @@ class TestMkdir:
         warehouse = item_factory(ItemType.WAREHOUSE)
 
         # Execute command
-        onelake_full_path = os.path.join(
-            warehouse.full_path,
-            "Files",
-            "InvalidOnelake"
-        )
+        onelake_full_path = os.path.join(warehouse.full_path, "Files", "InvalidOnelake")
         with pytest.raises(CustomError) as ex:
             mkdir(onelake_full_path)
 
@@ -236,18 +279,30 @@ class TestMkdir:
             mkdir(onelake_full_path)
 
         assert ex.value.status_code == constant.ERROR_NOT_SUPPORTED
+
     # endregion
 
     # region SparkPool
-    def test_mkdir_sparkpool_with_params_success(self, workspace, mock_questionary_print, mock_print_done, vcr_instance, cassette_name, upsert_spark_pool_to_cache):
+    def test_mkdir_sparkpool_with_params_success(
+        self,
+        workspace,
+        mock_questionary_print,
+        mock_print_done,
+        vcr_instance,
+        cassette_name,
+        upsert_spark_pool_to_cache,
+    ):
         # Execute command
         sparkpool_display_name = generate_random_string(vcr_instance, cassette_name)
         sparkpool_full_path = os.path.join(
-            workspace.full_path,
-            ".sparkpools",
-            sparkpool_display_name + ".SparkPool"
+            workspace.full_path, ".sparkpools", sparkpool_display_name + ".SparkPool"
         )
-        mkdir(sparkpool_full_path, params=["nodeSize=Medium,autoScale.minNodeCount=2,autoScale.maxNodeCount=5"])
+        mkdir(
+            sparkpool_full_path,
+            params=[
+                "nodeSize=Medium,autoScale.minNodeCount=2,autoScale.maxNodeCount=5"
+            ],
+        )
 
         # Assert
         upsert_spark_pool_to_cache.assert_called_once()
@@ -256,21 +311,30 @@ class TestMkdir:
 
         mock_questionary_print.reset_mock()
         get(sparkpool_full_path, query=".")
-        assert f'"name": "{sparkpool_display_name}"' in mock_questionary_print.call_args[0][0]
-        assert '"nodeSize": "Medium"'in mock_questionary_print.call_args[0][0]
+        assert (
+            f'"name": "{sparkpool_display_name}"'
+            in mock_questionary_print.call_args[0][0]
+        )
+        assert '"nodeSize": "Medium"' in mock_questionary_print.call_args[0][0]
         assert '"minNodeCount": 2' in mock_questionary_print.call_args[0][0]
         assert '"maxNodeCount": 5' in mock_questionary_print.call_args[0][0]
 
         # Cleanup
         rm(sparkpool_full_path)
 
-    def test_mkdir_sparkpool_without_params_success(self, workspace, mock_questionary_print, mock_print_done, vcr_instance, cassette_name, upsert_spark_pool_to_cache):
+    def test_mkdir_sparkpool_without_params_success(
+        self,
+        workspace,
+        mock_questionary_print,
+        mock_print_done,
+        vcr_instance,
+        cassette_name,
+        upsert_spark_pool_to_cache,
+    ):
         # Execute command
         sparkpool_display_name = generate_random_string(vcr_instance, cassette_name)
         sparkpool_full_path = os.path.join(
-            workspace.full_path,
-            ".sparkpools",
-            sparkpool_display_name + ".SparkPool"
+            workspace.full_path, ".sparkpools", sparkpool_display_name + ".SparkPool"
         )
         mkdir(sparkpool_full_path)
 
@@ -281,21 +345,30 @@ class TestMkdir:
 
         mock_questionary_print.reset_mock()
         get(sparkpool_full_path, query=".")
-        assert f'"name": "{sparkpool_display_name}"' in mock_questionary_print.call_args[0][0]
-        assert '"nodeSize": "Small"'in mock_questionary_print.call_args[0][0]
+        assert (
+            f'"name": "{sparkpool_display_name}"'
+            in mock_questionary_print.call_args[0][0]
+        )
+        assert '"nodeSize": "Small"' in mock_questionary_print.call_args[0][0]
         assert '"minNodeCount": 1' in mock_questionary_print.call_args[0][0]
         assert '"maxNodeCount": 1' in mock_questionary_print.call_args[0][0]
 
         # Cleanup
         rm(sparkpool_full_path)
 
-    def test_mkdir_sparkpool_with_params_without_maxNodeCount_success(self, workspace, mock_questionary_print, mock_print_done, vcr_instance, cassette_name, upsert_spark_pool_to_cache):
+    def test_mkdir_sparkpool_with_params_without_maxNodeCount_success(
+        self,
+        workspace,
+        mock_questionary_print,
+        mock_print_done,
+        vcr_instance,
+        cassette_name,
+        upsert_spark_pool_to_cache,
+    ):
         # Execute command
         sparkpool_display_name = generate_random_string(vcr_instance, cassette_name)
         sparkpool_full_path = os.path.join(
-            workspace.full_path,
-            ".sparkpools",
-            sparkpool_display_name + ".SparkPool"
+            workspace.full_path, ".sparkpools", sparkpool_display_name + ".SparkPool"
         )
         mkdir(sparkpool_full_path, params=["autoScale.minNodeCount=3"])
 
@@ -306,22 +379,33 @@ class TestMkdir:
 
         mock_questionary_print.reset_mock()
         get(sparkpool_full_path, query=".")
-        assert f'"name": "{sparkpool_display_name}"' in mock_questionary_print.call_args[0][0]
-        assert '"nodeSize": "Small"'in mock_questionary_print.call_args[0][0]
+        assert (
+            f'"name": "{sparkpool_display_name}"'
+            in mock_questionary_print.call_args[0][0]
+        )
+        assert '"nodeSize": "Small"' in mock_questionary_print.call_args[0][0]
         assert '"minNodeCount": 3' in mock_questionary_print.call_args[0][0]
-        assert '"maxNodeCount": 3' in mock_questionary_print.call_args[0][0] # maxNodeCount should be equal to minNodeCount
+        assert (
+            '"maxNodeCount": 3' in mock_questionary_print.call_args[0][0]
+        )  # maxNodeCount should be equal to minNodeCount
 
         # Cleanup
         rm(sparkpool_full_path)
 
     # TODO: https://github.com/microsoft/fabric-cli/issues/313
-    def test_mkdir_sparkpool_with_params_without_minNodeCount_success(self, workspace, mock_questionary_print, mock_print_done, vcr_instance, cassette_name, upsert_spark_pool_to_cache):
+    def test_mkdir_sparkpool_with_params_without_minNodeCount_success(
+        self,
+        workspace,
+        mock_questionary_print,
+        mock_print_done,
+        vcr_instance,
+        cassette_name,
+        upsert_spark_pool_to_cache,
+    ):
         # Execute command
         sparkpool_display_name = generate_random_string(vcr_instance, cassette_name)
         sparkpool_full_path = os.path.join(
-            workspace.full_path,
-            ".sparkpools",
-            sparkpool_display_name + ".SparkPool"
+            workspace.full_path, ".sparkpools", sparkpool_display_name + ".SparkPool"
         )
         mkdir(sparkpool_full_path, params=["autoScale.maxNodeCount=3"])
 
@@ -332,10 +416,15 @@ class TestMkdir:
 
         mock_questionary_print.reset_mock()
         get(sparkpool_full_path, query=".")
-        assert f'"name": "{sparkpool_display_name}"' in mock_questionary_print.call_args[0][0]
-        assert '"nodeSize": "Small"'in mock_questionary_print.call_args[0][0]
+        assert (
+            f'"name": "{sparkpool_display_name}"'
+            in mock_questionary_print.call_args[0][0]
+        )
+        assert '"nodeSize": "Small"' in mock_questionary_print.call_args[0][0]
         assert '"minNodeCount": 1' in mock_questionary_print.call_args[0][0]
-        assert '"maxNodeCount": 3' in mock_questionary_print.call_args[0][0] # maxNodeCount should be equal to minNodeCount
+        assert (
+            '"maxNodeCount": 3' in mock_questionary_print.call_args[0][0]
+        )  # maxNodeCount should be equal to minNodeCount
 
         # Cleanup
         rm(sparkpool_full_path)
@@ -365,14 +454,15 @@ class TestMkdir:
     # region Capacity
     def test_mkdir_capacity_missing_az_values_failure(self):
         # Setup
-        fab_default_az_subscription_id = state_config.get_config(constant.FAB_DEFAULT_AZ_SUBSCRIPTION_ID)
+        fab_default_az_subscription_id = state_config.get_config(
+            constant.FAB_DEFAULT_AZ_SUBSCRIPTION_ID
+        )
         state_config.set_config(constant.FAB_DEFAULT_AZ_SUBSCRIPTION_ID, "")
 
         # Execute command
         capacity_display_name = "invalidcapacity"
         capacity_full_path = os.path.join(
-            ".capacities",
-            capacity_display_name + ".Capacity"
+            ".capacities", capacity_display_name + ".Capacity"
         )
         with pytest.raises(CustomError) as ex:
             mkdir(capacity_full_path)
@@ -380,20 +470,25 @@ class TestMkdir:
         assert ex.value.status_code == constant.ERROR_INVALID_INPUT
 
         # Cleanup
-        state_config.set_config(constant.FAB_DEFAULT_AZ_SUBSCRIPTION_ID, fab_default_az_subscription_id)
+        state_config.set_config(
+            constant.FAB_DEFAULT_AZ_SUBSCRIPTION_ID, fab_default_az_subscription_id
+        )
 
     def test_mkdir_capacity_missing_resource_group_failure(self):
         # Setup
-        fab_default_az_subscription_id = state_config.get_config(constant.FAB_DEFAULT_AZ_SUBSCRIPTION_ID)
-        fab_default_az_resource_group = state_config.get_config(constant.FAB_DEFAULT_AZ_RESOURCE_GROUP)
+        fab_default_az_subscription_id = state_config.get_config(
+            constant.FAB_DEFAULT_AZ_SUBSCRIPTION_ID
+        )
+        fab_default_az_resource_group = state_config.get_config(
+            constant.FAB_DEFAULT_AZ_RESOURCE_GROUP
+        )
         state_config.set_config(constant.FAB_DEFAULT_AZ_SUBSCRIPTION_ID, "placeholder")
         state_config.set_config(constant.FAB_DEFAULT_AZ_RESOURCE_GROUP, "")
 
         # Execute command
         capacity_display_name = "invalidcapacity"
         capacity_full_path = os.path.join(
-            ".capacities",
-            capacity_display_name + ".Capacity"
+            ".capacities", capacity_display_name + ".Capacity"
         )
         with pytest.raises(CustomError) as ex:
             mkdir(capacity_full_path)
@@ -401,14 +496,24 @@ class TestMkdir:
         assert ex.value.status_code == constant.ERROR_INVALID_INPUT
 
         # Cleanup
-        state_config.set_config(constant.FAB_DEFAULT_AZ_SUBSCRIPTION_ID, fab_default_az_subscription_id)
-        state_config.set_config(constant.FAB_DEFAULT_AZ_RESOURCE_GROUP, fab_default_az_resource_group)
+        state_config.set_config(
+            constant.FAB_DEFAULT_AZ_SUBSCRIPTION_ID, fab_default_az_subscription_id
+        )
+        state_config.set_config(
+            constant.FAB_DEFAULT_AZ_RESOURCE_GROUP, fab_default_az_resource_group
+        )
 
     def test_mkdir_capacity_missing_location_failure(self):
         # Setup
-        fab_default_az_subscription_id = state_config.get_config(constant.FAB_DEFAULT_AZ_SUBSCRIPTION_ID)
-        fab_default_az_resource_group = state_config.get_config(constant.FAB_DEFAULT_AZ_RESOURCE_GROUP)
-        fab_default_az_location = state_config.get_config(constant.FAB_DEFAULT_AZ_LOCATION)
+        fab_default_az_subscription_id = state_config.get_config(
+            constant.FAB_DEFAULT_AZ_SUBSCRIPTION_ID
+        )
+        fab_default_az_resource_group = state_config.get_config(
+            constant.FAB_DEFAULT_AZ_RESOURCE_GROUP
+        )
+        fab_default_az_location = state_config.get_config(
+            constant.FAB_DEFAULT_AZ_LOCATION
+        )
         state_config.set_config(constant.FAB_DEFAULT_AZ_SUBSCRIPTION_ID, "placeholder")
         state_config.set_config(constant.FAB_DEFAULT_AZ_RESOURCE_GROUP, "placeholder")
         state_config.set_config(constant.FAB_DEFAULT_AZ_LOCATION, "")
@@ -416,8 +521,7 @@ class TestMkdir:
         # Execute command
         capacity_display_name = "invalidcapacity"
         capacity_full_path = os.path.join(
-            ".capacities",
-            capacity_display_name + ".Capacity"
+            ".capacities", capacity_display_name + ".Capacity"
         )
         with pytest.raises(CustomError) as ex:
             mkdir(capacity_full_path)
@@ -425,15 +529,27 @@ class TestMkdir:
         assert ex.value.status_code == constant.ERROR_INVALID_INPUT
 
         # Cleanup
-        state_config.set_config(constant.FAB_DEFAULT_AZ_SUBSCRIPTION_ID, fab_default_az_subscription_id)
-        state_config.set_config(constant.FAB_DEFAULT_AZ_RESOURCE_GROUP, fab_default_az_resource_group)
-        state_config.set_config(constant.FAB_DEFAULT_AZ_LOCATION, fab_default_az_location)
+        state_config.set_config(
+            constant.FAB_DEFAULT_AZ_SUBSCRIPTION_ID, fab_default_az_subscription_id
+        )
+        state_config.set_config(
+            constant.FAB_DEFAULT_AZ_RESOURCE_GROUP, fab_default_az_resource_group
+        )
+        state_config.set_config(
+            constant.FAB_DEFAULT_AZ_LOCATION, fab_default_az_location
+        )
 
     def test_mkdir_capacity_missing_admin_failure(self):
         # Setup
-        fab_default_az_subscription_id = state_config.get_config(constant.FAB_DEFAULT_AZ_SUBSCRIPTION_ID)
-        fab_default_az_resource_group = state_config.get_config(constant.FAB_DEFAULT_AZ_RESOURCE_GROUP)
-        fab_default_az_location = state_config.get_config(constant.FAB_DEFAULT_AZ_LOCATION)
+        fab_default_az_subscription_id = state_config.get_config(
+            constant.FAB_DEFAULT_AZ_SUBSCRIPTION_ID
+        )
+        fab_default_az_resource_group = state_config.get_config(
+            constant.FAB_DEFAULT_AZ_RESOURCE_GROUP
+        )
+        fab_default_az_location = state_config.get_config(
+            constant.FAB_DEFAULT_AZ_LOCATION
+        )
         fab_default_az_admin = state_config.get_config(constant.FAB_DEFAULT_AZ_ADMIN)
         state_config.set_config(constant.FAB_DEFAULT_AZ_SUBSCRIPTION_ID, "placeholder")
         state_config.set_config(constant.FAB_DEFAULT_AZ_RESOURCE_GROUP, "placeholder")
@@ -443,8 +559,7 @@ class TestMkdir:
         # Execute command
         capacity_display_name = "invalidcapacity"
         capacity_full_path = os.path.join(
-            ".capacities",
-            capacity_display_name + ".Capacity"
+            ".capacities", capacity_display_name + ".Capacity"
         )
         with pytest.raises(CustomError) as ex:
             mkdir(capacity_full_path)
@@ -452,62 +567,97 @@ class TestMkdir:
         assert ex.value.status_code == constant.ERROR_INVALID_INPUT
 
         # Cleanup
-        state_config.set_config(constant.FAB_DEFAULT_AZ_SUBSCRIPTION_ID, fab_default_az_subscription_id)
-        state_config.set_config(constant.FAB_DEFAULT_AZ_RESOURCE_GROUP, fab_default_az_resource_group)
-        state_config.set_config(constant.FAB_DEFAULT_AZ_LOCATION, fab_default_az_location)
+        state_config.set_config(
+            constant.FAB_DEFAULT_AZ_SUBSCRIPTION_ID, fab_default_az_subscription_id
+        )
+        state_config.set_config(
+            constant.FAB_DEFAULT_AZ_RESOURCE_GROUP, fab_default_az_resource_group
+        )
+        state_config.set_config(
+            constant.FAB_DEFAULT_AZ_LOCATION, fab_default_az_location
+        )
         state_config.set_config(constant.FAB_DEFAULT_AZ_ADMIN, fab_default_az_admin)
 
-    def test_mkdir_capacity_with_params_success(self, mock_print_done, mock_questionary_print, setup_config_values_for_capacity, vcr_instance, cassette_name):
+    def test_mkdir_capacity_with_params_success(
+        self,
+        mock_print_done,
+        mock_questionary_print,
+        setup_config_values_for_capacity,
+        vcr_instance,
+        cassette_name,
+    ):
         # Execute command
         capacity_display_name = generate_random_string(vcr_instance, cassette_name)
         capacity_full_path = os.path.join(
-            ".capacities",
-            capacity_display_name + ".Capacity"
+            ".capacities", capacity_display_name + ".Capacity"
         )
-        mkdir(capacity_full_path, params=["sku=F4"])   
+        mkdir(capacity_full_path, params=["sku=F4"])
 
         # Assert
         mock_print_done.assert_called_once()
         assert capacity_display_name in mock_print_done.call_args[0][0]
 
         get(capacity_full_path, query=".")
-        assert f'"name": "{capacity_display_name}"' in mock_questionary_print.call_args[0][0]
+        assert (
+            f'"name": "{capacity_display_name}"'
+            in mock_questionary_print.call_args[0][0]
+        )
         assert get_static_data().admin.upn in mock_questionary_print.call_args[0][0]
-        assert f'"id": "/subscriptions/{get_static_data().azure_subscription_id}/resourceGroups/{get_static_data().azure_resource_group}/providers/Microsoft.Fabric/capacities/{capacity_display_name}"' in mock_questionary_print.call_args[0][0]
+        assert (
+            f'"id": "/subscriptions/{get_static_data().azure_subscription_id}/resourceGroups/{get_static_data().azure_resource_group}/providers/Microsoft.Fabric/capacities/{capacity_display_name}"'
+            in mock_questionary_print.call_args[0][0]
+        )
         assert f'"name": "F4"' in mock_questionary_print.call_args[0][0]
         # Cleanup
         rm(capacity_full_path)
 
-    def test_mkdir_capacity_success(self, mock_print_done, mock_questionary_print, setup_config_values_for_capacity, vcr_instance, cassette_name):
+    def test_mkdir_capacity_success(
+        self,
+        mock_print_done,
+        mock_questionary_print,
+        setup_config_values_for_capacity,
+        vcr_instance,
+        cassette_name,
+    ):
         # Execute command
         capacity_display_name = generate_random_string(vcr_instance, cassette_name)
         capacity_full_path = os.path.join(
-            ".capacities",
-            capacity_display_name + ".Capacity"
+            ".capacities", capacity_display_name + ".Capacity"
         )
-        mkdir(capacity_full_path)   
+        mkdir(capacity_full_path)
 
         # Assert
         mock_print_done.assert_called_once()
         assert capacity_display_name in mock_print_done.call_args[0][0]
 
         get(capacity_full_path, query=".")
-        assert f'"name": "{capacity_display_name}"' in mock_questionary_print.call_args[0][0]
+        assert (
+            f'"name": "{capacity_display_name}"'
+            in mock_questionary_print.call_args[0][0]
+        )
         assert get_static_data().admin.upn in mock_questionary_print.call_args[0][0]
-        assert f'"id": "/subscriptions/{get_static_data().azure_subscription_id}/resourceGroups/{get_static_data().azure_resource_group}/providers/Microsoft.Fabric/capacities/{capacity_display_name}"' in mock_questionary_print.call_args[0][0]
+        assert (
+            f'"id": "/subscriptions/{get_static_data().azure_subscription_id}/resourceGroups/{get_static_data().azure_resource_group}/providers/Microsoft.Fabric/capacities/{capacity_display_name}"'
+            in mock_questionary_print.call_args[0][0]
+        )
 
         # Cleanup
         rm(capacity_full_path)
+
     # endregion
 
     # region Domain
-    def test_mkdir_domain_without_params_success(self, mock_print_done, mock_questionary_print, vcr_instance, cassette_name, upsert_domain_to_cache):
+    def test_mkdir_domain_without_params_success(
+        self,
+        mock_print_done,
+        mock_questionary_print,
+        vcr_instance,
+        cassette_name,
+        upsert_domain_to_cache,
+    ):
         # Execute command
         domain_display_name = generate_random_string(vcr_instance, cassette_name)
-        domain_full_path = os.path.join(
-            ".domains",
-            domain_display_name + ".Domain"
-        )
+        domain_full_path = os.path.join(".domains", domain_display_name + ".Domain")
         mkdir(domain_full_path)
 
         # Assert
@@ -522,7 +672,15 @@ class TestMkdir:
         # Cleanup
         rm(domain_full_path)
 
-    def test_mkdir_domain_with_params_success(self, virtual_workspace_item_factory, mock_print_done, mock_questionary_print, vcr_instance, cassette_name, upsert_domain_to_cache):
+    def test_mkdir_domain_with_params_success(
+        self,
+        virtual_workspace_item_factory,
+        mock_print_done,
+        mock_questionary_print,
+        vcr_instance,
+        cassette_name,
+        upsert_domain_to_cache,
+    ):
         # Setup
         parent_domain = virtual_workspace_item_factory(VirtualWorkspaceType.DOMAIN)
         get(parent_domain.full_path, query="id")
@@ -532,11 +690,13 @@ class TestMkdir:
 
         # Execute command
         domain_display_name = generate_random_string(vcr_instance, cassette_name)
-        domain_full_path = os.path.join(
-            ".domains",
-            domain_display_name + ".Domain"
+        domain_full_path = os.path.join(".domains", domain_display_name + ".Domain")
+        mkdir(
+            domain_full_path,
+            params=[
+                f"description=test child domain,parentDomainId={parent_domain.display_name}.Domain"
+            ],
         )
-        mkdir(domain_full_path, params=[f"description=test child domain,parentDomainId={parent_domain.display_name}.Domain"])
 
         # Assert
         upsert_domain_to_cache.assert_called_once()
@@ -545,13 +705,21 @@ class TestMkdir:
 
         get(domain_full_path, query=".")
         assert domain_display_name in mock_questionary_print.call_args[0][0]
-        assert '"description": "test child domain"' in mock_questionary_print.call_args[0][0]
-        assert f'"parentDomainId": "{parent_domain_id}"' in mock_questionary_print.call_args[0][0]
+        assert (
+            '"description": "test child domain"'
+            in mock_questionary_print.call_args[0][0]
+        )
+        assert (
+            f'"parentDomainId": "{parent_domain_id}"'
+            in mock_questionary_print.call_args[0][0]
+        )
 
         # Cleanup
         rm(domain_full_path)
-        
-    def test_mkdir_domain_name_already_exists_failure(self, virtual_workspace_item_factory):
+
+    def test_mkdir_domain_name_already_exists_failure(
+        self, virtual_workspace_item_factory
+    ):
         # Setup
         domain = virtual_workspace_item_factory(VirtualWorkspaceType.DOMAIN)
 
@@ -560,7 +728,9 @@ class TestMkdir:
             mkdir(domain.full_path)
 
         assert ex.value.status_code == constant.ERROR_ALREADY_EXISTS
+
     # endregion
+
 
 # region Helper Methods
 def mkdir(path, params=["run=true"]):
@@ -569,12 +739,10 @@ def mkdir(path, params=["run=true"]):
     context = handle_context.get_command_context(args.path, False)
     fab_mkdir.exec_command(args, context)
 
+
 def _build_mkdir_args(path, params):
     return argparse.Namespace(
-        command="mkdir",
-        command_path="mkdir",
-        path=path,
-        params=params
+        command="mkdir", command_path="mkdir", path=path, params=params
     )
 
 
@@ -584,18 +752,16 @@ def rm(path):
     context = handle_context.get_command_context(args.path)
     fab_fs_rm.exec_command(args, context)
 
+
 def _build_rm_args(path):
-    return argparse.Namespace(
-        command="rm",
-        command_path="rm",
-        path=path,
-        force=True
-    )
+    return argparse.Namespace(command="rm", command_path="rm", path=path, force=True)
+
 
 def get(path, output=None, query=None, verbose=False):
     args = _build_get_args(path, output, query, verbose)
     context = handle_context.get_command_context(args.path)
     fab_get.exec_command(args, context)
+
 
 def _build_get_args(path, output=None, query=None, verbose=False):
     return argparse.Namespace(
@@ -605,8 +771,9 @@ def _build_get_args(path, output=None, query=None, verbose=False):
         path=path,
         output=output,
         query=[query] if query else None,
-        verbose=verbose
+        verbose=verbose,
     )
+
 
 # region fixtures
 @pytest.fixture()
@@ -614,19 +781,24 @@ def upsert_workspace_to_cache():
     with patch("fabric_cli.utils.fab_mem_store.upsert_workspace_to_cache") as mock:
         yield mock
 
+
 @pytest.fixture()
 def upsert_domain_to_cache():
     with patch("fabric_cli.utils.fab_mem_store.upsert_domain_to_cache") as mock:
         yield mock
+
 
 @pytest.fixture()
 def upsert_spark_pool_to_cache():
     with patch("fabric_cli.utils.fab_mem_store.upsert_spark_pool_to_cache") as mock:
         yield mock
 
+
 @pytest.fixture()
 def upsert_item_to_cache():
     with patch("fabric_cli.utils.fab_mem_store.upsert_item_to_cache") as mock:
         yield mock
+
+
 # endregion
 # endregion

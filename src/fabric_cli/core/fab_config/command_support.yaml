@@ -149,13 +149,17 @@ commands:
       exists:
         supported_elements:
           - workspace
-          - virtual_workspace
           - item
-          - virtual_item
           - onelake
         supported_items:
+          - spark_pool
           - capacity
-          - spark_pools
+          - managed_identity
+          - managed_private_endpoint
+          - domain
+          - connection
+          - gateway
+          - external_data_share
       export:
         supported_elements:
           - workspace

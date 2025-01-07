@@ -76,7 +76,7 @@ class TestACLs:
     def test_acls_get_lakehouse_success(self, item_factory, mock_questionary_print):
         # Setup
         lakehouse = item_factory(ItemType.LAKEHOUSE)
-        
+
         # Reset mock
         mock_questionary_print.reset_mock()
 
@@ -86,7 +86,9 @@ class TestACLs:
         # Assert
         mock_questionary_print.assert_called()
         assert any("id" in call.args[0] for call in mock_questionary_print.mock_calls)
-        assert any("principal" in call.args[0] for call in mock_questionary_print.mock_calls)
+        assert any(
+            "principal" in call.args[0] for call in mock_questionary_print.mock_calls
+        )
 
     def test_acls_get_onelake_failure(self, item_factory, mock_fab_logger_log_error):
         # Execute command
@@ -100,7 +102,9 @@ class TestACLs:
             for call in mock_fab_logger_log_error.mock_calls
         )
 
-    def test_acls_get_virtual_workspace_item_sparkpools_failure(self, virtual_item_factory):
+    def test_acls_get_virtual_workspace_item_sparkpools_failure(
+        self, virtual_item_factory
+    ):
         # Setup
         sparkpool = virtual_item_factory(VirtualItemContainerType.SPARK_POOL)
 
@@ -117,7 +121,11 @@ class TestACLs:
     def test_acls_ls_workspace_success(self, workspace, mock_questionary_print):
         # Setup
         role = "member"
-        acl_set(workspace.full_path, identity=get_static_data().service_principal.id, role=role)
+        acl_set(
+            workspace.full_path,
+            identity=get_static_data().service_principal.id,
+            role=role,
+        )
 
         # Execute command
         acl_ls(workspace.full_path)
@@ -208,7 +216,9 @@ class TestACLs:
             for call in mock_fab_logger_log_error.mock_calls
         )
 
-    def test_acls_ls_virtual_workspace_item_sparkpools_failure(self, virtual_item_factory):
+    def test_acls_ls_virtual_workspace_item_sparkpools_failure(
+        self, virtual_item_factory
+    ):
         # Setup
         sparkpool = virtual_item_factory(VirtualItemContainerType.SPARK_POOL)
 
@@ -312,9 +322,7 @@ class TestACLs:
         # Assert
         assert excinfo.value.status_code == constant.ERROR_NOT_SUPPORTED
 
-    def test_acls_set_workspace_invalid_identity_failure(
-        self, workspace
-    ):
+    def test_acls_set_workspace_invalid_identity_failure(self, workspace):
         # Execute command
         sp_id = str(uuid.uuid4())
 

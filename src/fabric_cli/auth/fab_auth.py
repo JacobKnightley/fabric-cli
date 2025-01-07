@@ -101,37 +101,49 @@ def logout(args):
 
 
 def status(args):
-    upn = _get_token_info_from_bearer_token(
-        FabAuth()._get_token(fab_constant.SCOPE_FABRIC_DEFAULT)
-    ).get("upn")
-    oid = _get_token_info_from_bearer_token(
-        FabAuth()._get_token(fab_constant.SCOPE_FABRIC_DEFAULT)
-    ).get("oid")
-    auth_file_path = FabAuth()._get_auth_file()
-    tenant_id = FabAuth().get_tenant_id()
-    fabric_secret = (
-        FabAuth()._get_token(fab_constant.SCOPE_FABRIC_DEFAULT)[:4]
-        + "************************************"
-    )
-    storage_secret = (
-        FabAuth()._get_token(fab_constant.SCOPE_ONELAKE_DEFAULT)[:4]
-        + "************************************"
-    )
+    auth = FabAuth()
+    tenant_id = auth.get_tenant_id()
+    auth_file_path = auth._get_auth_file()
 
-    azure_secret = ""
-    if FabAuth()._get_token(fab_constant.SCOPE_AZURE_DEFAULT):
-        azure_secret = (
-            FabAuth()._get_token(fab_constant.SCOPE_AZURE_DEFAULT)[:4]
-            + "************************************"
+    def __get_token_info(scope):
+        token = auth._get_token(scope)
+        if isinstance(token, str):
+            token = token.encode()  # Ensure bytes type
+        return _get_token_info_from_bearer_token(token) if token else {}
+
+    token_info = __get_token_info(fab_constant.SCOPE_FABRIC_DEFAULT)
+
+    upn = token_info.get("upn") or "N/A"
+    oid = token_info.get("oid") or "N/A"
+
+    def __mask_token(scope):
+        token = auth._get_token(scope)
+        if isinstance(token, str):
+            token = token.encode()  # Ensure bytes type
+        return (
+            token[:4].decode() + "************************************"
+            if token
+            else "N/A"
         )
 
+    fabric_secret = __mask_token(fab_constant.SCOPE_FABRIC_DEFAULT)
+    storage_secret = __mask_token(fab_constant.SCOPE_ONELAKE_DEFAULT)
+    azure_secret = __mask_token(fab_constant.SCOPE_AZURE_DEFAULT)
+
+    # Check login status
+    login_status = (
+        "✓ Logged in to app.fabric.microsoft.com"
+        if fabric_secret != "N/A"
+        else "✗ Not logged in to app.fabric.microsoft.com"
+    )
+
     utils_ui.print_grey(
-        f"""✓ Logged in to app.fabric.microsoft.com
-  - Account: {upn if upn is not None else 'N/A'} ({oid})
+        f"""{login_status}
+  - Account: {upn} ({oid})
   - Tenant ID: {tenant_id}
   - Token (fabric): {fabric_secret}
   - Token (storage): {storage_secret}
-  - Token (azure): {azure_secret} """
+  - Token (azure): {azure_secret}"""
     )
 
 

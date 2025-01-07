@@ -18,7 +18,20 @@ from fabric_cli.utils import fab_ui as utils_ui
 
 
 def register_parser(subparsers):
-    describe_parser = subparsers.add_parser("desc")
+    desc_examples = [
+        "# check command support for .Capacity (using extension)",
+        "$ desc .capacity\n",
+        "# check command support for an existing capacity (using path)",
+        "$ desc .capacities/capac1.Capacity\n",
+        "# check command support for .Notebook (using extension)",
+        "$ desc .notebook\n",
+        "# check command support for an existing notebook (using path)",
+        "$ desc /ws1.Workspace/nb1.Notebook\n",
+        "# check all Dot extensions",
+        "$ desc all\n",
+        "→ For more examples, see https://aka.ms/fabric-cli",
+    ]
+    describe_parser = subparsers.add_parser("desc", examples=desc_examples)
     describe_parser.add_argument(
         "path", nargs="*", type=str, default=None, help="Directory path"
     )
@@ -48,7 +61,7 @@ def _show_commands_supported(args):
         context = handle_context.get_command_context(args.path)
         commands = cmd.get_all_supported_commands()
         available_commands = _get_available_commands(context, commands)
-        _print_available_commands(f".{context.get_type()}", available_commands)
+        _print_available_commands(f"{context.get_name()}", available_commands)
     except Exception as e:
         element_or_path = utils.process_nargs(args.path)
         available_elements = _get_available_elements()

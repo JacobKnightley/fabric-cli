@@ -20,6 +20,7 @@ import argparse
 import pytest
 from fabric_cli.fs.fab_fs import extract_from_to_paths
 
+
 class TestMV:
     # TODO: https://github.com/microsoft/fabric-cli/issues/339
     # def test_mv_workspace_to_workspace_success(self, workspace_factory, item_factory, mock_print_done, mock_questionary_print):
@@ -148,11 +149,13 @@ class TestMV:
     #     # TODO: fix code to ERROR_NOT_SUPPORTED when underlying code is fixed
     #     assert excinfo.value.status_code == constant.ERROR_INVALID_INPUT
 
+
 # region Helper Methods
 def mv(from_path, to_path, force=True):
     args = _build_mv_args(from_path, to_path, force)
     from_context, to_context = extract_from_to_paths(args)
     fab_mv.exec_command(args, from_context, to_context)
+
 
 def _build_mv_args(from_path, to_path, force):
     return argparse.Namespace(
@@ -163,17 +166,17 @@ def _build_mv_args(from_path, to_path, force):
         force=force,
     )
 
+
 def ls(path, long=False, all=False):
     args = _build_ls_args(path, long, all)
     context = handle_context.get_command_context(args.path)
     fab_ls.exec_command(args, context)
 
+
 def _build_ls_args(path, long, all):
     return argparse.Namespace(
-        command="ls",
-        command_path="ls",
-        path=path,
-        long=long,
-        all=all
+        command="ls", command_path="ls", path=path, long=long, all=all
     )
+
+
 # endregion

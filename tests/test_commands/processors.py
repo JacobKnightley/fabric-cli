@@ -26,7 +26,9 @@ def generate_random_string(vcr_instance, cassette_name, prefix="fabcli", length=
     moniker = "{}{:06}".format(prefix, cassette_resource_counters[cassette_path])
 
     if vcr_instance.record_mode == "all":
-        name = prefix + "".join(random.choices(string.ascii_lowercase + string.digits, k=length))
+        name = prefix + "".join(
+            random.choices(string.ascii_lowercase + string.digits, k=length)
+        )
         generated_name_mapping[name] = moniker
         return name
 

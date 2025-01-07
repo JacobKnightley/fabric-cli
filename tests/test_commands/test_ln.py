@@ -11,16 +11,20 @@ from fabric_cli.core import fab_constant as constant
 
 
 class TestLN:
-    def test_ln_onelake_target_success(self, workspace, item_factory, mock_print_done, mock_questionary_print):
+    def test_ln_onelake_target_success(
+        self, workspace, item_factory, mock_print_done, mock_questionary_print
+    ):
         # Setup
         lakehouse1 = item_factory(ItemType.LAKEHOUSE)
         lakehouse2 = item_factory(ItemType.LAKEHOUSE)
         workspace_id = _get_id(workspace.full_path, mock_questionary_print)
         lakehouse_2_id = _get_id(lakehouse2.full_path, mock_questionary_print)
         mock_print_done.reset_mock()
-        
+
         # Act
-        shortcut_path = os.path.join(lakehouse1.full_path, "Files", "testShortcut.Shortcut")
+        shortcut_path = os.path.join(
+            lakehouse1.full_path, "Files", "testShortcut.Shortcut"
+        )
         target_path = os.path.join(lakehouse2.full_path, "Files")
         ln(shortcut_path, target=target_path)
 
@@ -35,17 +39,25 @@ class TestLN:
         assert '"path": "Files"' in mock_print_done.call_args.args[0]
         assert f'"workspaceId": "{workspace_id}"' in mock_print_done.call_args.args[0]
 
-    def test_ln_onelake_input_success(self, workspace, item_factory, mock_print_done, mock_questionary_print):
+    def test_ln_onelake_input_success(
+        self, workspace, item_factory, mock_print_done, mock_questionary_print
+    ):
         # Setup
         lakehouse1 = item_factory(ItemType.LAKEHOUSE)
         lakehouse2 = item_factory(ItemType.LAKEHOUSE)
         workspace_id = _get_id(workspace.full_path, mock_questionary_print)
         lakehouse_2_id = _get_id(lakehouse2.full_path, mock_questionary_print)
         mock_print_done.reset_mock()
-        
+
         # Act
-        shortcut_path = os.path.join(lakehouse1.full_path, "Files", "testShortcut.Shortcut")
-        input = "{" + f'"workspaceId":"{workspace_id}","itemId":"{lakehouse_2_id}","path":"Tables"' + "}"
+        shortcut_path = os.path.join(
+            lakehouse1.full_path, "Files", "testShortcut.Shortcut"
+        )
+        input = (
+            "{"
+            + f'"workspaceId":"{workspace_id}","itemId":"{lakehouse_2_id}","path":"Tables"'
+            + "}"
+        )
         ln(shortcut_path, input=input)
 
         # Assert
@@ -53,7 +65,7 @@ class TestLN:
         assert '"name": "testShortcut"' in mock_print_done.call_args.args[0]
         assert '"type": "OneLake"' in mock_print_done.call_args.args[0]
         assert '"path": "Files"' in mock_print_done.call_args.args[0]
-        
+
         # Assert target
         assert f'"itemId": "{lakehouse_2_id}"' in mock_print_done.call_args.args[0]
         assert '"path": "Tables"' in mock_print_done.call_args.args[0]
@@ -70,11 +82,13 @@ class TestLN:
 
         # Assert
         assert e.value.status_code == constant.ERROR_INVALID_PATH
-        
+
     def test_ln_invalid_shortcut_name_failure(self, item_factory):
         # Setup
         lakehouse1 = item_factory(ItemType.LAKEHOUSE)
-        shortcut_path = os.path.join(lakehouse1.full_path, "Files", "shortcut<.Shortcut")
+        shortcut_path = os.path.join(
+            lakehouse1.full_path, "Files", "shortcut<.Shortcut"
+        )
 
         # Act
         with pytest.raises(CustomError) as e:
@@ -82,7 +96,6 @@ class TestLN:
 
         # Assert
         assert e.value.status_code == constant.ERROR_INVALID_PATH
-
 
     def test_ln_input_and_target_specified_failure(self, item_factory):
         # Setup
@@ -115,7 +128,7 @@ class TestLN:
 
         # Act
         with pytest.raises(CustomError) as e:
-            ln(shortcut_path, type = "amazonS3", target="target")
+            ln(shortcut_path, type="amazonS3", target="target")
 
         # Assert
         assert e.value.status_code == constant.ERROR_INVALID_INPUT
@@ -133,11 +146,13 @@ class TestLN:
     #     # Assert
     #     assert e.value.status_code == constant.ERROR_INVALID_JSON
 
+
 # region Helper Methods
 def ln(path, type="oneLake", target=None, input=None, force=True):
     args = _build_ln_args(path, type, target, input, force)
     context = handle_context.get_command_context(args.path, False)
     fab_ln.exec_command(args, context)
+
 
 def _build_ln_args(path, type, target, input, force):
     return argparse.Namespace(
@@ -147,13 +162,15 @@ def _build_ln_args(path, type, target, input, force):
         target=target,
         input=[input] if input else None,
         type=type,
-        force=force
+        force=force,
     )
+
 
 def get(path, output=None, query=None, verbose=False):
     args = _build_get_args(path, output, query, verbose)
     context = handle_context.get_command_context(args.path)
     fab_get.exec_command(args, context)
+
 
 def _build_get_args(path, output=None, query=None, verbose=False):
     return argparse.Namespace(
@@ -163,10 +180,13 @@ def _build_get_args(path, output=None, query=None, verbose=False):
         path=path,
         output=output,
         query=[query] if query else None,
-        verbose=verbose
+        verbose=verbose,
     )
+
 
 def _get_id(path, mock_questionary_print):
     get(path, query="id")
     return mock_questionary_print.call_args[0][0]
+
+
 # endregion
