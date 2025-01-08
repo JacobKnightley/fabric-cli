@@ -426,7 +426,7 @@ def _handle_path_in_item(
                 f"Item not found '{item.get_name()}'",
                 fab_constant.ERROR_NOT_FOUND,
             )
-        one_lake_path = f"{path_part}/" + "/".join(path_parts)
+        one_lake_path = f"{path_part}/" + "/".join(path_parts) if path_parts else f"{path_part}"
         match path_part.capitalize():
             case _ if one_lake_path.lower().endswith(
                 f".{OneLakeItemType.SHORTCUT.name}".lower()
