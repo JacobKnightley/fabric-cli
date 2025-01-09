@@ -29,8 +29,9 @@ def register_parser(subparsers):
         "# run a notebook async",
         "$ job start nb1.notebook --input <json_path>",
     ]
+
     start_parser = jobs_subparsers.add_parser(
-        "start", help="Start an item", examples=start_examples
+        "start", help="Start an item", fab_examples=start_examples
     )
     start_parser.add_argument("path", nargs="+", help="Path to the item")
     start_parser.add_argument(
@@ -61,8 +62,9 @@ def register_parser(subparsers):
         "# run a notebook async",
         "$ job run nb1.notebook --input <json_path>",
     ]
+
     run_parser = jobs_subparsers.add_parser(
-        "run", help="Run an item", examples=run_examples
+        "run", help="Run an item", fab_examples=run_examples
     )
     run_parser.add_argument("path", nargs="+", help="Path to the item")
     run_parser.add_argument(
@@ -93,8 +95,9 @@ def register_parser(subparsers):
         "# list pipeline schedule runs",
         "$ job run-list pip1.datapipeline --schedule",
     ]
+
     run_list_parser = jobs_subparsers.add_parser(
-        "run-list", help="List job runs", examples=list_examples
+        "run-list", help="List job runs", fab_examples=list_examples
     )
     run_list_parser.add_argument(
         "path",
@@ -115,8 +118,11 @@ def register_parser(subparsers):
         "# cancel (disable) pipeline schedule",
         "$ job run-cancel pip1.datapipeline --id <schedule_id> --schedule",
     ]
+
     run_cancel_parser = jobs_subparsers.add_parser(
-        "run-cancel", help="Cancel an item or scheduled run", examples=cancel_examples
+        "run-cancel",
+        help="Cancel an item or scheduled run",
+        fab_examples=cancel_examples,
     )
     run_cancel_parser.add_argument("path", nargs="+", help="Path to the item")
     run_cancel_parser.add_argument(
@@ -147,8 +153,9 @@ def register_parser(subparsers):
         "# set up pipeline schedule with custom input",
         "$ job run-sch pip1.datapipeline --input {'enabled': true, 'configuration': {'startDateTime': '2024-04-28T00:00:00', 'endDateTime': '2024-04-30T23:59:00', 'localTimeZoneId': 'Central Standard Time', 'type': 'Cron', 'interval': 10}} ",
     ]
+
     run_sch_parser = jobs_subparsers.add_parser(
-        "run-sch", help="Schedule a job for an item.", examples=sch_examples
+        "run-sch", help="Schedule a job for an item.", fab_examples=sch_examples
     )
     run_sch_parser.add_argument("path", nargs="+", help="Path to the item")
     run_sch_parser.add_argument(
@@ -192,10 +199,11 @@ def register_parser(subparsers):
         "# update pipeline schedule with custom input",
         "$ job run-update pip1.datapipeline --id <schedule_id> --input {'enabled': true, 'configuration': {'startDateTime': '2024-04-28T00:00:00', 'endDateTime': '2024-04-30T23:59:00', 'localTimeZoneId': 'Central Standard Time', 'type': 'Cron', 'interval': 10}} ",
     ]
+
     run_update_parser = jobs_subparsers.add_parser(
         "run-update",
         help="Updated the schedule of an item job.",
-        examples=update_examples,
+        fab_examples=update_examples,
     )
     run_update_parser.add_argument("path", nargs="+", help="Path to the item")
     run_update_parser.add_argument(
@@ -241,8 +249,9 @@ def register_parser(subparsers):
     status_examples = [
         "# TODO",
     ]
+
     run_status_parser = jobs_subparsers.add_parser(
-        "run-status", help="List job runs", examples=status_examples
+        "run-status", help="List job runs", fab_examples=status_examples
     )
     run_status_parser.add_argument("path", nargs="+", help="Path to the item")
     run_status_parser.add_argument(

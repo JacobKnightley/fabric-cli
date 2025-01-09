@@ -82,7 +82,7 @@ def _move_workspace_items(
         )
 
     selected_items = utils_ui.prompt_select_items(
-        "Select items you want to move:",
+        "Select items:",
         [
             item.get_name()
             for item in sorted(supported_items, key=lambda item: item.get_full_name())
@@ -194,26 +194,28 @@ def _move_item(
                     args, from_context, to_context, delete_from_item
                 )
     except CustomError as e:
-        utils_ui.print(e)
-        if rename_supported:
-            # Rename only within the same workspace
-            if from_context.get_workspace_id() == to_context.get_workspace_id():
-                if _confirm_move(args.force):
-                    utils_ui.print_grey(
-                        f"Renaming '{args.from_path}' → '{args.to_path}'..."
-                    )
-                    _move_item_with_definition(
-                        args,
-                        from_context,
-                        to_context,
-                        delete_from_item,
-                        definition=False,
-                    )
-            else:
-                raise CustomError(
-                    "Rename not supported across workspaces. Use the same workspace",
-                    fab_constant.ERROR_NOT_SUPPORTED,
-                )
+        raise e
+        # Rename should be done through set
+        # if rename_supported:
+        #     # Rename only within the same workspace
+        #     if from_context.get_workspace_id() == to_context.get_workspace_id():
+        #         if _confirm_move(args.force):
+        #             utils_ui.print_grey(
+        #                 f"Renaming '{args.from_path}' → '{args.to_path}'..."
+        #             )
+        #             _move_item_with_definition(
+        #                 args,
+        #                 from_context,
+        #                 to_context,
+        #                 delete_from_item,
+        #                 definition=False,
+        #             )
+        #     else:
+        #         raise CustomError(
+        #             "Rename not supported across workspaces. Use the same workspace",
+        #             fab_constant.ERROR_NOT_SUPPORTED,
+        #         )
+        # else:
 
     return True
 
@@ -247,7 +249,7 @@ def _move_onelake(from_context: OneLakeItem, to_context: OneLakeItem, args):
                 response = onelake_api.move_rename(args)
 
                 if response.status_code in (200, 201):
-                    utils_ui.print_done("Renamed")
+                    utils_ui.print_done("Completed")
         else:
             raise CustomError(
                 "Both paths start with the same category but different prefixes.",

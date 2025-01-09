@@ -22,13 +22,17 @@ def register_parser(subparsers):
     acls_subparsers = parser.add_subparsers(dest="acls_command")
 
     # Subcommand for 'ls'
+    ls_aliases = ["dir"]
     ls_examples = [
         "# list acl entries for a workspace",
         f"$ acl ls ws1.workspace\n",
         "# list acl entries for an item",
         "$ acl ls ws1.workspace/lh1.lakehouse -l",
     ]
-    ls_parser = acls_subparsers.add_parser("ls", aliases=["dir"], examples=ls_examples)
+
+    ls_parser = acls_subparsers.add_parser(
+        "ls", aliases=ls_aliases, fab_examples=ls_examples, fab_aliases=ls_aliases
+    )
     ls_parser.add_argument("path", nargs="+", type=str, help="Directory path")
     ls_parser.add_argument(
         "-l",
@@ -42,15 +46,14 @@ def register_parser(subparsers):
     ls_parser.set_defaults(func=acls.ls_command)
 
     # Subcommand for 'rm'
+    rm_aliases = ["del"]
     rm_examples = [
         "# remove permissions for an identity in a workspace",
         "$ acl rm ws1.workspace -I <upn | clientId>\n",
     ]
 
     rm_parser = acls_subparsers.add_parser(
-        "rm",
-        aliases=["del"],
-        examples=rm_examples,
+        "rm", aliases=rm_aliases, fab_examples=rm_examples, fab_aliases=rm_aliases
     )
     rm_parser.add_argument("path", nargs="+", type=str, help="Directory path")
     rm_parser.add_argument(
@@ -72,7 +75,8 @@ def register_parser(subparsers):
         "# run JMESPath query",
         "$ acl get ws1.workspace -q [*].principal -o /ws1.workspace/lh1.lakehouse/Files",
     ]
-    get_parser = acls_subparsers.add_parser("get", examples=get_examples)
+
+    get_parser = acls_subparsers.add_parser("get", fab_examples=get_examples)
     get_parser.add_argument("path", nargs="+", type=str, help="Directory path")
     get_parser.add_argument(
         "-q",
@@ -98,7 +102,8 @@ def register_parser(subparsers):
         "# add or update a workspace role assignment",
         "$ acl set ws1.workspace -I <objectId> -R <member>\n",
     ]
-    set_parser = acls_subparsers.add_parser("set", examples=set_examples)
+
+    set_parser = acls_subparsers.add_parser("set", fab_examples=set_examples)
     set_parser.add_argument("path", nargs="+", type=str, help="Directory path")
     set_parser.add_argument(
         "-I",

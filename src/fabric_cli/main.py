@@ -41,15 +41,15 @@ commands = {
         utils_ui.get_os_specific_command("ls"): "List workspaces, items, and files.",
         utils_ui.get_os_specific_command("ln"): "Create a shortcut.",
         "mkdir": "Create a new workspace, item, or directory.",
-        utils_ui.get_os_specific_command("mv"): "Move or rename an item or file.",
+        utils_ui.get_os_specific_command("mv"): "Move an item or file.",
         "open": "Open a workspace or item in the browser.",
         "pwd": "Print the current working directory.",
         utils_ui.get_os_specific_command(
             "rm"
         ): "Delete a workspace, item, or file. Use with caution.",
         "set": "Set a workspace or item property.",
-        "start": "Start an item.",
-        "stop": "Stop an item.",
+        "start": "Start a resource.",
+        "stop": "Stop a resource.",
         "unassign": "Unassign a resource from a workspace.",
     },
     "Resource Commands": {
@@ -70,9 +70,10 @@ commands = {
 
 class CustomHelpFormatter(argparse.HelpFormatter):
 
-    def __init__(self, prog, examples=None, *args, **kwargs):
+    def __init__(self, prog, fab_examples=None, fab_aliases=None, *args, **kwargs):
         super().__init__(prog, *args, **kwargs)
-        self.examples = examples or []
+        self.fab_examples = fab_examples or []
+        self.fab_aliases = fab_aliases or []
 
     def _format_args(self, action, default_metavar):
         # For nargs='*' or '+', show only the metavar without '[...]'
@@ -119,10 +120,16 @@ class CustomHelpFormatter(argparse.HelpFormatter):
             if not flags_section:  # If no flags follow the "Flags:" line, remove it
                 help_message = help_message.replace("\nFlags:\n", "")
 
+        # Add aliases
+        if self.fab_aliases:
+            help_message += "\nAliases:\n"
+            for alias in self.fab_aliases:
+                help_message += f"  {alias}\n"
+
         # Add examples
-        if self.examples:
+        if self.fab_examples:
             help_message += "\nExamples:\n"
-            for example in self.examples:
+            for example in self.fab_examples:
                 if "#" in example:
                     help_message += f"  \033[38;5;243m{example}\033[0m\n"  # Grey color
                 else:
@@ -132,15 +139,16 @@ class CustomHelpFormatter(argparse.HelpFormatter):
 
 
 class CustomArgumentParser(argparse.ArgumentParser):
-    def __init__(self, *args, examples=None, **kwargs):
+    def __init__(self, *args, fab_examples=None, fab_aliases=None, **kwargs):
         kwargs["formatter_class"] = lambda prog: CustomHelpFormatter(
-            prog, examples=examples
+            prog, fab_examples=fab_examples, fab_aliases=fab_aliases
         )
         super().__init__(*args, **kwargs)
         # Add custom help flags
         self.add_argument("-help", action="help")
         self.fab_mode = fab_constant.FAB_MODE_COMMANDLINE
-        self.examples = examples or []
+        self.fab_examples = fab_examples or []
+        self.fab_aliases = fab_aliases or []
 
     def print_help(self, file=None):
         command_name = self.prog.split()[-1]

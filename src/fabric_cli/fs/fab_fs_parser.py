@@ -6,13 +6,17 @@ from fabric_cli.utils import fab_error_parser as utils_error_parser
 
 # Command for 'ls' ('dir')
 def register_ls_parser(subparsers):
+    ls_aliases = ["dir"]
     ls_examples = [
         "# list all workspaces with details",
         "$ ls -l\n",
         "# list lakehouse tables",
         "$ ls ws1.workspace/lh1.lakehouse/Tables",
     ]
-    ls_parser = subparsers.add_parser("ls", aliases=["dir"], examples=ls_examples)
+
+    ls_parser = subparsers.add_parser(
+        "ls", aliases=ls_aliases, fab_examples=ls_examples, fab_aliases=ls_aliases
+    )
     ls_parser.add_argument(
         "path", nargs="*", type=str, default=None, help="Directory path"
     )
@@ -37,14 +41,19 @@ def register_ls_parser(subparsers):
 
 # Command for 'mkdir'
 def register_mkdir_parser(subparsers):
+    mkdir_aliases = ["create"]
     mkdir_examples = [
         "# create an empty notebook",
         "$ mkdir ws1.workspace/nb1.notebook\n",
         "# create a directory (Lakehouse only)",
         "$ mkdir ws1.workspace/lh1.lakehouse/Files/fabdir",
     ]
+
     mkdir_parser = subparsers.add_parser(
-        "mkdir", aliases=["create"], examples=mkdir_examples
+        "mkdir",
+        aliases=mkdir_aliases,
+        fab_examples=mkdir_examples,
+        fab_aliases=mkdir_aliases,
     )
     mkdir_parser.add_argument("path", nargs="+", type=str, help="Directory path")
     mkdir_parser.add_argument(
@@ -69,8 +78,9 @@ def register_cd_parser(subparsers):
         "# using relative path",
         "$ cd ../../ws2.workspace",
     ]
+
     cd_parser = subparsers.add_parser(
-        "cd", help="Change directory", examples=cd_examples
+        "cd", help="Change directory", fab_examples=cd_examples
     )
     cd_parser.add_argument("path", nargs="+", type=str, help="Directory path")
 
@@ -80,13 +90,17 @@ def register_cd_parser(subparsers):
 
 # Command for 'rm' ('del')
 def register_rm_parser(subparsers):
+    rm_aliases = ["del"]
     rm_examples = [
         "# remove selected items from a workspace (selective)",
         "$ rm ws1.workspace\n",
         "# remove a table",
         "$ rm lh1.lakehouse/Tables/fabtbl",
     ]
-    rm_parser = subparsers.add_parser("rm", aliases=["del"], examples=rm_examples)
+
+    rm_parser = subparsers.add_parser(
+        "rm", aliases=rm_aliases, fab_examples=rm_examples, fab_aliases=rm_aliases
+    )
     rm_parser.add_argument("path", nargs="+", type=str, help="Directory path")
     rm_parser.add_argument(
         "-f", "--force", required=False, action="store_true", help="Force. Optional"
@@ -98,7 +112,9 @@ def register_rm_parser(subparsers):
 
 # Command for 'mv' ('move')
 def register_mv_parser(subparsers):
-    mv_parser = subparsers.add_parser("mv", aliases=["move"])
+    mv_aliases = ["move"]
+
+    mv_parser = subparsers.add_parser("mv", aliases=mv_aliases, fab_aliases=mv_aliases)
     mv_parser.add_argument("from_path", nargs="+", type=str, help="Source path")
     mv_parser.add_argument("to_path", nargs="+", type=str, help="Target path")
     mv_parser.add_argument(
@@ -111,13 +127,17 @@ def register_mv_parser(subparsers):
 
 # Command for 'cp' ('copy')
 def register_cp_parser(subparsers):
-    examples = [
+    cp_aliases = ["copy"]
+    cp_examples = [
         "# copy a notebook",
         "$ cp nb1.notebook nb2.notebook\n",
         "# this is a comment",
         "$ cp <second example>",
     ]
-    cp_parser = subparsers.add_parser("cp", aliases=["copy"], examples=examples)
+
+    cp_parser = subparsers.add_parser(
+        "cp", aliases=cp_aliases, fab_examples=cp_examples, fab_aliases=cp_aliases
+    )
 
     cp_parser.add_argument("from_path", nargs="+", type=str, help="Source path")
     cp_parser.add_argument("to_path", nargs="+", type=str, help="Target path")
@@ -137,7 +157,8 @@ def register_exists_parser(subparsers):
         "# check if an item exists",
         "$ exists /ws1.workspace/lh1.lakehouse",
     ]
-    exists_parser = subparsers.add_parser("exists", examples=exists_examples)
+
+    exists_parser = subparsers.add_parser("exists", fab_examples=exists_examples)
     exists_parser.add_argument("path", nargs="+", type=str, help="Directory path")
 
     exists_parser.usage = f"{utils_error_parser.get_usage_prog(exists_parser)}"
@@ -160,7 +181,8 @@ def register_open_parser(subparsers):
         "# open a Power BI report in the browser",
         "$ open ws1.workspace/rep1.report",
     ]
-    open_parser = subparsers.add_parser("open", examples=open_examples)
+
+    open_parser = subparsers.add_parser("open", fab_examples=open_examples)
     open_parser.add_argument("path", nargs="+", type=str, help="Directory path")
 
     open_parser.usage = f"{utils_error_parser.get_usage_prog(open_parser)}"
@@ -175,7 +197,8 @@ def register_export_parser(subparsers):
         "# export a single item",
         "$ export ws1.workspace/rep1.report -o <export_path> -f",
     ]
-    export_parser = subparsers.add_parser("export", examples=export_examples)
+
+    export_parser = subparsers.add_parser("export", fab_examples=export_examples)
     export_parser.add_argument("path", nargs="+", type=str, help="Directory path")
     export_parser.add_argument(
         "-o",
@@ -201,7 +224,8 @@ def register_get_parser(subparsers):
         "# get report properties and output",
         "$ get ws1.workspace/rep1.report -q <jmespath> -o <export_path>",
     ]
-    get_parser = subparsers.add_parser("get", examples=get_examples)
+
+    get_parser = subparsers.add_parser("get", fab_examples=get_examples)
     get_parser.add_argument("path", nargs="+", type=str, help="Directory path")
     get_parser.add_argument(
         "-q",
@@ -233,7 +257,9 @@ def register_get_parser(subparsers):
 
 # Command for 'import'
 def register_import_parser(subparsers):
-    import_parser = subparsers.add_parser("import")
+    import_examples = []
+
+    import_parser = subparsers.add_parser("import", fab_examples=import_examples)
     import_parser.add_argument("path", nargs="+", type=str, help="Directory path")
     import_parser.add_argument(
         "-i", "--input", nargs="+", required=True, help="Input JSON path for import"
@@ -248,7 +274,9 @@ def register_import_parser(subparsers):
 
 # Command for 'set'
 def register_set_parser(subparsers):
-    set_parser = subparsers.add_parser("set")
+    set_examples = []
+
+    set_parser = subparsers.add_parser("set", fab_examples=set_examples)
     set_parser.add_argument("path", nargs="+", type=str, help="Directory path")
     set_parser.add_argument(
         "-q",
@@ -278,7 +306,12 @@ def register_clear_parser(subparsers):
 
 # Command for 'ln' ('mklink')
 def register_ln_parser(subparsers):
-    ln_parser = subparsers.add_parser("ln", aliases=["mklink"])
+    ln_aliases = ["mklink"]
+    ln_examples = []
+
+    ln_parser = subparsers.add_parser(
+        "ln", aliases=ln_aliases, fab_examples=ln_examples, fab_aliases=ln_aliases
+    )
     ln_parser.add_argument("path", nargs="+", type=str, help="Directory path")
     ln_parser.add_argument(
         "--type",
@@ -314,7 +347,9 @@ def register_ln_parser(subparsers):
 
 # Command for 'start'
 def register_start_parser(subparsers):
-    start_parser = subparsers.add_parser("start")
+    start_examples = []
+
+    start_parser = subparsers.add_parser("start", fab_examples=start_examples)
     start_parser.add_argument("path", nargs="+", type=str, help="Directory path")
     start_parser.add_argument(
         "-f", "--force", required=False, action="store_true", help="Force. Optional"
@@ -326,7 +361,9 @@ def register_start_parser(subparsers):
 
 # Command for 'stop'
 def register_stop_parser(subparsers):
-    stop_parser = subparsers.add_parser("stop")
+    stop_examples = []
+
+    stop_parser = subparsers.add_parser("stop", fab_examples=stop_examples)
     stop_parser.add_argument("path", nargs="+", type=str, help="Directory path")
     stop_parser.add_argument(
         "-f", "--force", required=False, action="store_true", help="Force. Optional"
@@ -338,7 +375,9 @@ def register_stop_parser(subparsers):
 
 # Command for 'assign'
 def register_assign_parser(subparsers):
-    assign_parser = subparsers.add_parser("assign")
+    assign_examples = []
+
+    assign_parser = subparsers.add_parser("assign", fab_examples=assign_examples)
     assign_parser.add_argument("path", nargs="+", type=str, help="Directory path")
     assign_parser.add_argument(
         "-W",
@@ -357,7 +396,9 @@ def register_assign_parser(subparsers):
 
 # Command for 'unassign'
 def register_unassign_parser(subparsers):
-    unassign_parser = subparsers.add_parser("unassign")
+    unassign_examples = []
+
+    unassign_parser = subparsers.add_parser("unassign", fab_examples=unassign_examples)
     unassign_parser.add_argument("path", nargs="+", type=str, help="Directory path")
     unassign_parser.add_argument(
         "-W",

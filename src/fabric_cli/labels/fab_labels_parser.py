@@ -27,7 +27,8 @@ def register_parser(subparsers):
         "# set label to an item",
         "$ label set /ws1.workspace/nb1.notebook --name Confidential",
     ]
-    set_parser = labels_subparsers.add_parser("set", examples=set_examples)
+
+    set_parser = labels_subparsers.add_parser("set", fab_examples=set_examples)
     set_parser.add_argument("path", nargs="+", type=str, help="Directory path")
     set_parser.add_argument(
         "-n", "--name", metavar="", required=True, help="Label name"
@@ -40,12 +41,14 @@ def register_parser(subparsers):
     set_parser.set_defaults(func=labels.set_command)
 
     # Subcommand for 'rm'
+    rm_aliases = ["del"]
     rm_examples = [
         "# remove label to an item",
         "$ label rm /ws1.workspace/nb1.notebook",
     ]
+
     rm_parser = labels_subparsers.add_parser(
-        "rm", aliases=["del"], examples=rm_examples
+        "rm", aliases=rm_aliases, fab_examples=rm_examples, fab_aliases=rm_aliases
     )
     rm_parser.add_argument("path", nargs="+", type=str, help="Directory path")
     rm_parser.add_argument("-f", "--force", action="store_true", help="Force. Optional")
@@ -58,8 +61,9 @@ def register_parser(subparsers):
         "# list locally defined labels",
         "$ label list-local",
     ]
+
     listlocal_parser = labels_subparsers.add_parser(
-        "list-local", examples=listlocal_examples
+        "list-local", fab_examples=listlocal_examples
     )
     listlocal_parser.usage = f"{utils_error_parser.get_usage_prog(listlocal_parser)}"
     listlocal_parser.set_defaults(func=labels.listlocal_command)

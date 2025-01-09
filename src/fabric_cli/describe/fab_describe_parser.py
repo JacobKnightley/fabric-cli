@@ -31,7 +31,8 @@ def register_parser(subparsers):
         "$ desc all\n",
         "→ For more examples, see https://aka.ms/fabric-cli",
     ]
-    describe_parser = subparsers.add_parser("desc", examples=desc_examples)
+
+    describe_parser = subparsers.add_parser("desc", fab_examples=desc_examples)
     describe_parser.add_argument(
         "path", nargs="*", type=str, default=None, help="Directory path"
     )

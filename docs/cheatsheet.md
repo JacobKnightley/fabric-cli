@@ -39,7 +39,6 @@ Work seamlessly with Microsoft Fabric from the command line.
 - [fab auth](#fab-auth)
 - [fab config](#fab-config)
 - [fab desc](#fab-desc)
-- fab extension
 
 
 ### fab fs
@@ -51,7 +50,7 @@ $ fab -c "[command] <args> [flags]"
 
 | Subcommand | Description | Example |
 |---------|-------------|---------|
-| `assign` | Assign an item to a workspace | `TBD` |
+| `assign` | Assign a resource to a workspace | `assign <path> [-W] [-f]` |
 | `cd` | Change to the specified directory | `cd <path>` |
 | `cp` (copy) | Copy an item or file | `cp <from_path> <to_path> [-f]` |
 | `export` | Export an item | `export <path> [-o <output_path>*] [-f] ` |
@@ -60,15 +59,15 @@ $ fab -c "[command] <args> [flags]"
 | `ln` (mklink) | Create a shortcut | `ln <path> [--type <type>] [--target <target>] [-i <input>] [-f]` |
 | `ls` (dir) | List workspaces, items, and files | `ls <path> [-l]` |
 | `mkdir` (create) | Create a new workspace, item, or directory | `mkdir <ws_name>.workspace [-P <params>]`|
-| `mv` (move) | Move or rename an item or file | `mv <from_path> <to_path> [-f]` |
+| `mv` (move) | Move an item or file | `mv <from_path> <to_path> [-f]` |
 | `open` | Open a workspace or item in browser | `open <path>` |
 | `pwd` | Print the current working directory | `pwd` |
 | `rm` (del) | Delete a workspace, item, or file | `rm <path> [-f]` |
 | `set` | Set a workspace or item property | `set <path> [-q <jmespath_query>*] [-i <input_to_replace>*] [-f]` |
 | `get` | Get a workspace or item property | `get <path> [-q <jmespath_query>] [-o <output_path>] [-v]` |
-| `start` | Start an item | `TBD` |
-| `stop` | Stop an item | `TBD` |
-| `unassign` | Unassign an item from a workspace | `TBD` |
+| `start` | Start a resource | `start <path> [-f]` |
+| `stop` | Stop a resource | `stop <path> [-f]` |
+| `unassign` | Unassign a resource from a workspace | `unassign <path> [-W] [-f]` |
 
 Flags:
 
@@ -81,6 +80,27 @@ Flags:
 - `-v, --verbose` : Verbose output, all JSON properties.
 - `--type`: Shortcut type (adlsGen2, amazonS3, dataverse, googleCloudStorage, oneLake, s3Compatible).
 - `--target`: [Optional] Required for external shortcuts.
+
+Examples:
+
+```
+TBD Aitor
+```
+
+See more usage examples:
+- [Managing Capacities](./examples/capacity_examples.md)
+- [Managing Connections](./examples/connection_examples.md)
+- [Managing Gateways](./examples/gateway_examples.md)
+- [Managing Domains](./examples/domain_examples.md)
+- [Managing Workspaces](./examples/workspace_examples.md)
+- [Managing External Data Shares](./examples/externaldatashare_examples.md)
+- [Managing Managed Identities](./examples/managedidentity_examples.md)
+- [Managing Managed Private Endpoints](./examples/managedprivateendpoint_examples.md)
+- [Managing Spark Pools](./examples/sparkpool_examples.md)
+- [Managing Items](./examples/item_examples.md)
+- [Managing OneLake](./examples/onelake_examples.md)
+- [Managing Shortcuts](./examples/shortcut_examples.md)
+
 
 ### fab acl
  Manage permissions.
@@ -105,6 +125,24 @@ Flags:
 - `-q, --query` : [Optional] JMESPath query to filter.
 - `-R, --role` : ACL role (admin, member, contributor, viewer).
 
+Examples:
+
+```
+# list workspace permissions
+$ acl ls ws1.workspace -l
+
+# query lakehouse permission details
+$ acl get ws1.workspace/lh1.lakehouse -q [*].principal
+
+# remove security group from a workspace
+$ acl rm ws1.workspace -I fabgroup1 -f
+
+# set permissions to a workspace (using objectId)
+$ acl set ws1.workspace -I 45376d08-6d94-4875-89e9-ec4020ee4830 -R contributor -f
+```
+
+See [more usage examples](./examples/acl_examples.md).
+
 ### fab label
 Manage sensitivity labels.
 
@@ -123,27 +161,19 @@ Flags:
 - `-f, --force` : [Optional] Force, no confirmation. Use with caution.
 - `-n, --name` : Sensitivity label name.
 
-**Note**: To use labels seamlessly, the CLI requires a local JSON file mapping label IDs to names. Set its path with: `config set fab_definition_labels <json_path>`
+**Note**: To use labels seamlessly, the CLI requires a local JSON file mapping label IDs to names. Set its path with: `config set fab_definition_labels <json_path>`.
 
-```json
-{
-    "labels": [
-        {
-            "name": "Non-Business",
-            "id": "9a03958b-0a8f-0000-0000-a005f622ae0b"
-        },
-        {
-            "name": "Confidential",
-            "id": "04ca0624-03b4-0000-8600-9ba7dca60862"
-        },
-        {
-            "name": "Highly Confidential/Everyone",
-            "id": "04ca0600-03b4-46c5-86fd-9ba7dca60862"
-        }
-    ]
-}
+Examples:
 
 ```
+# set label
+$ label set /ws1.workspace/nb1.notebook -n Non-Business -f
+
+# remove label
+$ label rm /ws1.workspace/nb1.notebook
+```
+
+See [more usage examples](./examples/label_examples.md).
 
 ### fab job
 Manage tasks and jobs.
@@ -169,6 +199,15 @@ Flags:
 - `-i, --input` : [Optional] JSON payload, inline or path. *Required for `run-sch`.
 - `--schedule` : [Optional] Schedule runs.
 
+Examples:
+
+```
+TBD Jorge
+```
+
+See [more usage examples](./examples/job_examples.md).
+
+
 ### fab table
 Manage tables.
 
@@ -193,6 +232,28 @@ Flags:
 - `--vorder` :  [Optional] Enable V-Order.
 - `--zorder` : [Optional] List of columns to Z-Order by, separated by commas.
 
+Examples:
+
+```
+# check Delta table schema
+$ table schema lh1.Lakehouse/Tables/dbo/tdelta
+
+# load csv to table
+$ table load Tables/tdeltacsv --file Files/csv/employees.csv --mode append
+
+# load parquet to table
+$ table load Tables/tdeltaparquet --file Files/parquet --format format=parquet --mode append
+
+# run table optimize with vorder and zorder
+$ table optimize Tables/tdelta --vorder --zorder col1,
+
+# vacuum a table (defaul 7 days)
+$ table vacuum Tables/tdelta
+```
+
+See [more usage examples](./examples/table_examples.md).
+
+
 ### fab api
 Make an authenticated API request.
 
@@ -215,6 +276,8 @@ Examples:
 ```
 $ api -X get workspaces --show_headers
 ```
+
+See [more usage examples](./examples/api_examples.md).
 
 ### fab auth
 Authenticate fab with Microsoft Fabric.
@@ -248,14 +311,14 @@ $ fab -c 'auth login -u <client_id> -p <client_secret> --tenant <tenant_id>'
 
 See [more usage examples](./examples/auth_examples.md).
 
-Note: For Service Principal auth, ensure the following tenant settings are enabled: *"Allow service principals to use Power BI APIs"* and *"Users can access data stored in OneLake with external apps"*. The service principal must also have access to at least one workspace with an assigned role.
+**Note**: For Service Principal auth, ensure the following tenant settings are enabled: *"Allow service principals to use Power BI APIs"* and *"Users can access data stored in OneLake with external apps"*. The service principal must also have access to at least one workspace with an assigned role.
 
 
 ### fab config
 Manage configuration settings.
 
 ```bash
-$ fab -c "config [subcommand] [args]"
+$ fab -c "config [subcommand] <args>"
 ```
 
 | Subcommand | Description | Example |

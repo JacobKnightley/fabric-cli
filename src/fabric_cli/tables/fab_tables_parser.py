@@ -22,15 +22,16 @@ def register_parser(subparsers):
 
     # Subcommand for 'schema'
     schema_examples = [
-        "# show Delta Lake table schema in a lakehouse",
+        "# show Delta Lake table schema (lakehouse)",
         "$ table schema /ws1.workspace/lh1.lakehouse/Tables/tdeltacsv\n",
-        "# show Delta Lakehouse table schema in a warehouse",
+        "# show Delta Lake table schema (warehouse)",
         "$ table schema wh1.warehouse/Tables/dbo/tdelta",
     ]
+
     schema_parser = tables_subparsers.add_parser(
         "schema",
         help="Shows the schema of a Delta Lake table",
-        examples=schema_examples,
+        fab_examples=schema_examples,
     )
     schema_parser.add_argument("path", nargs="+", help="Path to the Delta Lake table")
 
@@ -44,8 +45,11 @@ def register_parser(subparsers):
         "# load parquet, append mode",
         "$ table load Tables/tdeltaparquet --file Files/parquet --format format=parquet --mode append\n",
     ]
+
     load_parser = tables_subparsers.add_parser(
-        "load", help="Load data into a new or existing table", examples=load_examples
+        "load",
+        help="Load data into a new or existing table",
+        fab_examples=load_examples,
     )
     load_parser.add_argument(
         "path", nargs="+", help="Path to the Delta Lake table (Lakehouse only)"
@@ -79,8 +83,9 @@ def register_parser(subparsers):
         "# vacuum a table, custom retention period in hours",
         "$ table vacuum Tables/tdelta --retain_n_hours 182\n",
     ]
+
     vacuum_parser = tables_subparsers.add_parser(
-        "vacuum", help="Vacuum a Delta Lake table", examples=vacuum_examples
+        "vacuum", help="Vacuum a Delta Lake table", fab_examples=vacuum_examples
     )
     vacuum_parser.add_argument(
         "path", nargs="+", help="Path to the Delta Lake table (Lakehouse only)"
@@ -102,8 +107,9 @@ def register_parser(subparsers):
         "# run table optimize with vorder and zorder",
         "$ table optimize Tables/tdelta --vorder --zorder col1,col2\n",
     ]
+
     optimize_parser = tables_subparsers.add_parser(
-        "optimize", help="Optimize a Delta Lake table", examples=optimize_examples
+        "optimize", help="Optimize a Delta Lake table", fab_examples=optimize_examples
     )
     optimize_parser.add_argument(
         "path", nargs="+", help="Path to the Delta Lake table (Lakehouse only)"

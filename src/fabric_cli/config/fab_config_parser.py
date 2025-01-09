@@ -31,10 +31,11 @@ def register_parser(subparsers):
         "$ config set fab_default_capacity Trial-0000\n",
         "→ For all configs, see https://aka.ms/fabric-cli",
     ]
+
     parser_set = config_subparsers.add_parser(
         "set",
         help="Set a configuration value",
-        examples=set_examples,
+        fab_examples=set_examples,
     )
     parser_set.add_argument("key", metavar="<key>", help="Configuration key")
     parser_set.add_argument("value", metavar="<value>", help="Configuration value")
@@ -50,10 +51,11 @@ def register_parser(subparsers):
         "$ config get fab_default_capacity\n",
         "→ For all configs, see https://aka.ms/fabric-cli",
     ]
+
     parser_get = config_subparsers.add_parser(
         "get",
         help="Get a configuration value",
-        examples=get_examples,
+        fab_examples=get_examples,
     )
     parser_get.add_argument("key", metavar="<key>", help="Configuration key")
 
@@ -62,11 +64,12 @@ def register_parser(subparsers):
 
     # Subcommand for 'ls'
     ls_examples = []
+
     parser_ls = config_subparsers.add_parser(
         "ls",
         help="List all configuration values",
         aliases=["dir"],
-        examples=ls_examples,
+        fab_examples=ls_examples,
     )
 
     parser_ls.usage = f"{utils_error_parser.get_usage_prog(parser_ls)}"
@@ -74,10 +77,11 @@ def register_parser(subparsers):
 
     # Subcommand for 'clear-cache'
     clearcache_examples = []
+
     parser_clear_cache = config_subparsers.add_parser(
         "clear-cache",
         help="Clear the configuration cache",
-        examples=clearcache_examples,
+        fab_examples=clearcache_examples,
     )
 
     parser_clear_cache.usage = (

@@ -111,6 +111,8 @@ def _get_json_paths(json_obj, current_path="", depth=0, max_depth=4):
                 paths.append(new_path)
 
     elif isinstance(json_obj, list):
+        if not json_obj:  # Explicitly handle empty lists
+            paths.append(current_path)
         # If the current object is a list, traverse its items
         for idx, value in enumerate(json_obj):
             new_path = f"{current_path}[{idx}]"

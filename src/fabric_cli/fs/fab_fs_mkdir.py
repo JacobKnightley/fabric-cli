@@ -133,7 +133,7 @@ def _mkdir_virtual_ws_item(virtual_ws_item: VirtualWorkspaceItem, args):
 
     if virtual_ws_item.get_id() is not None:
         raise CustomError(
-            "An item with the same name exists", fab_constant.ERROR_ALREADY_EXISTS
+            "An element with the same name exists", fab_constant.ERROR_ALREADY_EXISTS
         )
 
     match virtual_ws_item.get_item_type():
@@ -556,7 +556,7 @@ def _mkdir_virtual_item(virtual_item: VirtualItem, args):
 
     if virtual_item.get_id() is not None:
         raise CustomError(
-            "An item with the same name exists", fab_constant.ERROR_ALREADY_EXISTS
+            "An element with the same name exists", fab_constant.ERROR_ALREADY_EXISTS
         )
 
     match virtual_item.get_item_type():

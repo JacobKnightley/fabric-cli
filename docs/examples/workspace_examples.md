@@ -1,6 +1,7 @@
 # workspace examples
 
 Type: `.Workspace`
+
 Supported commands: `desc .Workspace`
 
 - [Navigating to a workspace](#navigating-to-a-workspace)

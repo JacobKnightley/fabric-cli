@@ -10,8 +10,9 @@ def register_parser(subparsers):
         "# show workspaces with headers",
         "$ api -X get workspaces --show_headers",
     ]
+
     api_parser = subparsers.add_parser(
-        "api", help=fab_constant.COMMAND_API_DESCRIPTION, examples=api_examples
+        "api", help=fab_constant.COMMAND_API_DESCRIPTION, fab_examples=api_examples
     )
     api_parser.add_argument("endpoint", metavar="<endpoint>", help="API endpoint URI")
     api_parser.add_argument(
