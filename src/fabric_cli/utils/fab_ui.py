@@ -193,7 +193,10 @@ def _get_visual_length(string):
     length = 0
     for char in string:
         # Check if the character is wide or normal
-        if unicodedata.east_asian_width(char) in ['F', 'W']:  # Fullwidth or Wide characters
+        if unicodedata.east_asian_width(char) in [
+            "F",
+            "W",
+        ]:  # Fullwidth or Wide characters
             length += 2
         else:
             length += 1

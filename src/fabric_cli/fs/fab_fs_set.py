@@ -158,6 +158,9 @@ def _set_virtual_ws_item(virtual_ws_item: VirtualWorkspaceItem, args):
 
 
 def _set_capacity(virtual_ws_item: VirtualWorkspaceItem, args):
+
+    fs._check_fabric_capacity(virtual_ws_item)
+
     fs._fill_capacity_args(virtual_ws_item, args)
 
     query = args.query

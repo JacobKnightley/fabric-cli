@@ -1,4 +1,5 @@
 import json
+import re
 
 from fabric_cli.core.fab_hiearchy import (
     Workspace,
@@ -323,3 +324,32 @@ def _fill_capacity_args(virtual_ws_item: VirtualWorkspaceItem, args):
     args.subscription_id = cp_id.split("/")[2]
     args.resource_group_name = cp_id.split("/")[4]
     args.name = virtual_ws_item.get_name()
+
+
+def _find_capacity(virtual_ws_item: VirtualWorkspaceItem, capacities: list) -> dict:
+    for capacity in capacities:
+        if capacity["id"] == virtual_ws_item.get_id():
+            return capacity
+    raise CustomError(
+        f"Capacity {virtual_ws_item.get_name()} not found",
+        fab_constant.ERROR_NOT_FOUND,
+    )
+
+
+def _check_fabric_capacity(virtual_ws_item: VirtualWorkspaceItem):
+    _args = type("", (), {})()
+    fab_response = capacity_api.list_capacities(_args)
+    if fab_response.status_code in {200, 201}:
+        _capacities: list = json.loads(fab_response.text)["value"]
+        _capacity = _find_capacity(virtual_ws_item, _capacities)
+        # Chek that the capacity sku matches the expression F\d+
+        if not re.match(r"F\d+", _capacity.get("sku", "Unknown")):
+            raise CustomError(
+                f"Capacity {virtual_ws_item.get_name()} is not a valid Fabric capacity. Only Fabric capacities are supported.",
+                fab_constant.WARNING_NON_FABRIC_CAPACITY,
+            )
+    else:
+        raise CustomError(
+            "Failed to list capacities",
+            fab_constant.ERROR_NOT_FOUND,
+        )

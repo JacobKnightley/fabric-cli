@@ -51,19 +51,19 @@ class TestLS:
     _managed_identities_long_columns = ["name", "servicePrincipalId", "applicationId"]
 
     _managed_private_endpoints_long_columns = [
-                "name",
-                "id",
-                "connectionState",
-                "provisioningState",
-                "targetPrivateLinkResourceId",
-                "targetSubresourceType",
-            ]
+        "name",
+        "id",
+        "connectionState",
+        "provisioningState",
+        "targetPrivateLinkResourceId",
+        "targetSubresourceType",
+    ]
 
     _external_data_shares_long_columns = [
-                "name",
-                "id",
-                "status",
-                "itemId",
+        "name",
+        "id",
+        "status",
+        "itemId",
     ]
 
     # region ITEM
@@ -341,7 +341,9 @@ class TestLS:
         self, workspace, virtual_item_factory, mock_questionary_print
     ):
         # Setup
-        managed_identity = virtual_item_factory(VirtualItemContainerType.MANAGED_IDENTITY)
+        managed_identity = virtual_item_factory(
+            VirtualItemContainerType.MANAGED_IDENTITY
+        )
         managed_identities_path = os.path.join(
             workspace.full_path, str(VirtualItemContainerType.MANAGED_IDENTITY)
         )
@@ -353,7 +355,9 @@ class TestLS:
             [managed_identity.display_name], True, mock_questionary_print.mock_calls
         )
         _assert_strings_in_mock_calls(
-            self._managed_identities_long_columns, False, mock_questionary_print.mock_calls
+            self._managed_identities_long_columns,
+            False,
+            mock_questionary_print.mock_calls,
         )
 
         mock_questionary_print.reset_mock()
@@ -379,7 +383,9 @@ class TestLS:
         self, workspace, virtual_item_factory, mock_questionary_print
     ):
         # Setup
-        managed_private_endpoint = virtual_item_factory(VirtualItemContainerType.MANAGED_PRIVATE_ENDPOINT)
+        managed_private_endpoint = virtual_item_factory(
+            VirtualItemContainerType.MANAGED_PRIVATE_ENDPOINT
+        )
         managed_private_endpoints_path = os.path.join(
             workspace.full_path, str(VirtualItemContainerType.MANAGED_PRIVATE_ENDPOINT)
         )
@@ -388,10 +394,14 @@ class TestLS:
         # Assert
         mock_questionary_print.assert_called()
         _assert_strings_in_mock_calls(
-            [managed_private_endpoint.display_name], True, mock_questionary_print.mock_calls
+            [managed_private_endpoint.display_name],
+            True,
+            mock_questionary_print.mock_calls,
         )
         _assert_strings_in_mock_calls(
-            self._managed_private_endpoints_long_columns, False, mock_questionary_print.mock_calls
+            self._managed_private_endpoints_long_columns,
+            False,
+            mock_questionary_print.mock_calls,
         )
 
         mock_questionary_print.reset_mock()
@@ -401,10 +411,15 @@ class TestLS:
         # Assert
         mock_questionary_print.assert_called()
         _assert_strings_in_mock_calls(
-            [managed_private_endpoint.display_name], True, mock_questionary_print.mock_calls
+            [managed_private_endpoint.display_name],
+            True,
+            mock_questionary_print.mock_calls,
         )
         _assert_strings_in_mock_calls(
-            self._managed_private_endpoints_long_columns, True, mock_questionary_print.mock_calls, require_all_in_same_args=True,
+            self._managed_private_endpoints_long_columns,
+            True,
+            mock_questionary_print.mock_calls,
+            require_all_in_same_args=True,
         )
 
     # endregion
@@ -414,7 +429,9 @@ class TestLS:
         self, workspace, virtual_item_factory, mock_questionary_print
     ):
         # Setup
-        external_data_share = virtual_item_factory(VirtualItemContainerType.EXTERNAL_DATA_SHARE)
+        external_data_share = virtual_item_factory(
+            VirtualItemContainerType.EXTERNAL_DATA_SHARE
+        )
         external_data_shares_path = os.path.join(
             workspace.full_path, str(VirtualItemContainerType.EXTERNAL_DATA_SHARE)
         )
@@ -426,7 +443,9 @@ class TestLS:
             [external_data_share.display_name], True, mock_questionary_print.mock_calls
         )
         _assert_strings_in_mock_calls(
-            self._external_data_shares_long_columns, False, mock_questionary_print.mock_calls
+            self._external_data_shares_long_columns,
+            False,
+            mock_questionary_print.mock_calls,
         )
 
         mock_questionary_print.reset_mock()

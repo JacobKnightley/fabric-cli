@@ -31,11 +31,61 @@ interactions:
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Mon, 06 Jan 2025 17:38:56 GMT
+      - Thu, 09 Jan 2025 15:12:12 GMT
       Pragma:
       - no-cache
       RequestId:
-      - c002672c-be08-4eba-9a81-7da68ee96687
+      - 4216c817-22de-4d7e-8d30-b6d46e1cfddc
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      home-cluster-uri:
+      - https://wabi-west-europe-redirect.analysis.windows.net/
+      request-redirected:
+      - 'true'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test
+    method: GET
+    uri: https://api.fabric.microsoft.com/v1/capacities
+  response:
+    body:
+      string: '{"value":[{"id":"584ed24c-e53c-445d-a4b5-d1fc23d7268b","displayName":"testcap","sku":"F2","region":"West
+        Europe","state":"Inactive"},{"id":"64793b60-b7d2-470e-b35e-8c29a2434af9","displayName":"fabriccli","sku":"F16","region":"West
+        Europe","state":"Active"}]}'
+    headers:
+      Access-Control-Expose-Headers:
+      - RequestId
+      Cache-Control:
+      - no-store, must-revalidate, no-cache
+      Content-Encoding:
+      - gzip
+      Content-Length:
+      - '188'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Thu, 09 Jan 2025 15:12:15 GMT
+      Pragma:
+      - no-cache
+      RequestId:
+      - 04a68b0e-20de-4ab7-953a-707345f31e56
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -75,7 +125,7 @@ interactions:
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Mon, 06 Jan 2025 17:38:57 GMT
+      - Thu, 09 Jan 2025 15:12:16 GMT
       Expires:
       - '-1'
       Pragma:
@@ -87,15 +137,15 @@ interactions:
       X-Content-Type-Options:
       - nosniff
       X-MSEdge-Ref:
-      - 'Ref A: 46FCEDB793564B0D8503C4B17B131B42 Ref B: AMS231032607033 Ref C: 2025-01-06T17:38:57Z'
+      - 'Ref A: 7B6BBB5300E84ABE9B32847750427640 Ref B: MRS211050619017 Ref C: 2025-01-09T15:12:17Z'
       x-ms-correlation-request-id:
-      - d43a640b-b882-403e-91a1-5d03fa3eb71b
+      - a79a290d-ff7f-423a-843a-b566ea6c7e3e
       x-ms-ratelimit-remaining-tenant-reads:
       - '249'
       x-ms-request-id:
-      - d43a640b-b882-403e-91a1-5d03fa3eb71b
+      - a79a290d-ff7f-423a-843a-b566ea6c7e3e
       x-ms-routing-request-id:
-      - UKSOUTH:20250106T173857Z:d43a640b-b882-403e-91a1-5d03fa3eb71b
+      - FRANCESOUTH:20250109T151217Z:a79a290d-ff7f-423a-843a-b566ea6c7e3e
     status:
       code: 200
       message: OK
@@ -129,7 +179,7 @@ interactions:
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Mon, 06 Jan 2025 17:38:57 GMT
+      - Thu, 09 Jan 2025 15:12:18 GMT
       Expires:
       - '-1'
       Pragma:
@@ -143,21 +193,21 @@ interactions:
       X-Frame-Options:
       - deny
       X-MSEdge-Ref:
-      - 'Ref A: E3F54D596B86485C91B7E6131BC7C480 Ref B: AMS231032607049 Ref C: 2025-01-06T17:38:57Z'
+      - 'Ref A: 1F7336770002477C97CD25F67BF329E1 Ref B: MRS211050619027 Ref C: 2025-01-09T15:12:17Z'
       X-XSS-Protection:
       - 1; mode=block
       x-ms-correlation-request-id:
-      - d8713bb7-fda6-4089-bb9c-4539b75c9a31
+      - c14d8d15-d7f4-4997-9861-6c273496127f
       x-ms-current-utc-date:
-      - 1/6/2025 5:38:58 PM
+      - 1/9/2025 3:12:18 PM
       x-ms-ratelimit-remaining-subscription-global-reads:
       - '3749'
       x-ms-ratelimit-remaining-subscription-reads:
       - '249'
       x-ms-request-id:
-      - 1956a149-622e-487a-87ba-8a3018124639
+      - bbe4c6e6-f2c0-4125-b56c-aa1a570ec210
       x-ms-routing-request-id:
-      - UKSOUTH:20250106T173858Z:d8713bb7-fda6-4089-bb9c-4539b75c9a31
+      - SWITZERLANDWEST:20250109T151218Z:c14d8d15-d7f4-4997-9861-6c273496127f
     status:
       code: 200
       message: OK
@@ -190,7 +240,7 @@ interactions:
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Mon, 06 Jan 2025 17:38:57 GMT
+      - Thu, 09 Jan 2025 15:12:18 GMT
       Expires:
       - '-1'
       Pragma:
@@ -204,21 +254,21 @@ interactions:
       X-Frame-Options:
       - deny
       X-MSEdge-Ref:
-      - 'Ref A: CE3E7619960447A88334E0F660D15B16 Ref B: AMS231032609045 Ref C: 2025-01-06T17:38:58Z'
+      - 'Ref A: BE206808B78544D687559ECC93F6A84C Ref B: MRS211050619009 Ref C: 2025-01-09T15:12:18Z'
       X-XSS-Protection:
       - 1; mode=block
       x-ms-correlation-request-id:
-      - 095f5fe1-6e8a-4e18-bc26-93622cce7827
+      - b704345d-3602-40eb-9847-c784fc11363b
       x-ms-current-utc-date:
-      - 1/6/2025 5:38:58 PM
+      - 1/9/2025 3:12:18 PM
       x-ms-ratelimit-remaining-subscription-global-reads:
       - '3749'
       x-ms-ratelimit-remaining-subscription-reads:
       - '249'
       x-ms-request-id:
-      - a755238d-c023-46ab-b24f-c57d33531e6a
+      - f5f4c25e-3952-4d4e-8a9c-04b162991970
       x-ms-routing-request-id:
-      - UKSOUTH:20250106T173858Z:095f5fe1-6e8a-4e18-bc26-93622cce7827
+      - FRANCESOUTH:20250109T151218Z:b704345d-3602-40eb-9847-c784fc11363b
     status:
       code: 200
       message: OK

@@ -3,8 +3,17 @@ import os
 import re
 from unittest.mock import patch
 import pytest
-from fabric_cli.client import fab_api_item, fab_api_managedIdentity, fab_api_managedPrivateEndpoint
-from fabric_cli.core.fab_types import ItemType, VirtualItemContainerType, VirtualWorkspaceType, VICMap
+from fabric_cli.client import (
+    fab_api_item,
+    fab_api_managedIdentity,
+    fab_api_managedPrivateEndpoint,
+)
+from fabric_cli.core.fab_types import (
+    ItemType,
+    VirtualItemContainerType,
+    VirtualWorkspaceType,
+    VICMap,
+)
 import fabric_cli.fs.fab_fs_mkdir as fab_mkdir
 import fabric_cli.fs.fab_fs_rm as fab_fs_rm
 import fabric_cli.fs.fab_fs_get as fab_get
@@ -730,14 +739,25 @@ class TestMkdir:
     # endregion
 
     # region ManagedIdentity
-    def test_mkdir_managed_identity_success(self, workspace, mock_print_warning, mock_print_done, vcr_instance, cassette_name, upsert_managed_identity_to_cache, spy_provision_managed_identity):
+    def test_mkdir_managed_identity_success(
+        self,
+        workspace,
+        mock_print_warning,
+        mock_print_done,
+        vcr_instance,
+        cassette_name,
+        upsert_managed_identity_to_cache,
+        spy_provision_managed_identity,
+    ):
         # Execute command
-        managed_identity_display_name = generate_random_string(vcr_instance, cassette_name)
+        managed_identity_display_name = generate_random_string(
+            vcr_instance, cassette_name
+        )
         type = VirtualItemContainerType.MANAGED_IDENTITY
         managed_identity_full_path = os.path.join(
             workspace.full_path,
             str(type),
-            f"{managed_identity_display_name}.{str(VICMap[type])}"
+            f"{managed_identity_display_name}.{str(VICMap[type])}",
         )
         mkdir(managed_identity_full_path)
 
@@ -753,22 +773,38 @@ class TestMkdir:
         managed_identity_full_path = os.path.join(
             workspace.full_path,
             str(type),
-            f"{workspace.display_name}.{str(VICMap[type])}"
+            f"{workspace.display_name}.{str(VICMap[type])}",
         )
         rm(managed_identity_full_path)
+
     # endregion
 
     # region ManagedPrivateEndpoint
-    def test_mkdir_managed_private_endpoint_with_params_success(self, workspace, mock_print_done, vcr_instance, cassette_name, upsert_managed_private_endpoint_to_cache, spy_create_managed_private_endpoint):
+    def test_mkdir_managed_private_endpoint_with_params_success(
+        self,
+        workspace,
+        mock_print_done,
+        vcr_instance,
+        cassette_name,
+        upsert_managed_private_endpoint_to_cache,
+        spy_create_managed_private_endpoint,
+    ):
         # Execute command
-        managed_private_endpoint_display_name = generate_random_string(vcr_instance, cassette_name)
+        managed_private_endpoint_display_name = generate_random_string(
+            vcr_instance, cassette_name
+        )
         type = VirtualItemContainerType.MANAGED_PRIVATE_ENDPOINT
         managed_private_endpoint_full_path = os.path.join(
             workspace.full_path,
             str(type),
-            f"{managed_private_endpoint_display_name}.{str(VICMap[type])}"
+            f"{managed_private_endpoint_display_name}.{str(VICMap[type])}",
         )
-        mkdir(managed_private_endpoint_full_path, params=["targetPrivateLinkResourceId=/subscriptions/2374e587-d28b-4898-a39c-6070e078ae32/resourceGroups/testrg/providers/Microsoft.Sql/servers/testsql1,targetSubresourceType=sqlServer"])
+        mkdir(
+            managed_private_endpoint_full_path,
+            params=[
+                "targetPrivateLinkResourceId=/subscriptions/2374e587-d28b-4898-a39c-6070e078ae32/resourceGroups/testrg/providers/Microsoft.Sql/servers/testsql1,targetSubresourceType=sqlServer"
+            ],
+        )
 
         # Assert
         spy_create_managed_private_endpoint.assert_called_once()
@@ -779,14 +815,24 @@ class TestMkdir:
         # Cleanup
         rm(managed_private_endpoint_full_path)
 
-    def test_mkdir_managed_private_endpoint_without_params_fail(self, workspace, mock_print_done, vcr_instance, cassette_name, upsert_managed_private_endpoint_to_cache, spy_create_managed_private_endpoint):
+    def test_mkdir_managed_private_endpoint_without_params_fail(
+        self,
+        workspace,
+        mock_print_done,
+        vcr_instance,
+        cassette_name,
+        upsert_managed_private_endpoint_to_cache,
+        spy_create_managed_private_endpoint,
+    ):
         # Execute command
-        managed_private_endpoint_display_name = generate_random_string(vcr_instance, cassette_name)
+        managed_private_endpoint_display_name = generate_random_string(
+            vcr_instance, cassette_name
+        )
         type = VirtualItemContainerType.MANAGED_PRIVATE_ENDPOINT
         managed_private_endpoint_full_path = os.path.join(
             workspace.full_path,
             str(type),
-            f"{managed_private_endpoint_display_name}.{str(VICMap[type])}"
+            f"{managed_private_endpoint_display_name}.{str(VICMap[type])}",
         )
 
         with pytest.raises(CustomError) as ex:
@@ -797,10 +843,20 @@ class TestMkdir:
         mock_print_done.assert_not_called()
         upsert_managed_private_endpoint_to_cache.assert_not_called()
         spy_create_managed_private_endpoint.assert_not_called()
+
     # endregion
 
     # region ExternalDataShare
-    def test_mkdir_external_data_share_with_params_success(self, workspace, item_factory, mock_print_done, vcr_instance, cassette_name, upsert_external_data_share_to_cache, spy_create_item_external_data_share):
+    def test_mkdir_external_data_share_with_params_success(
+        self,
+        workspace,
+        item_factory,
+        mock_print_done,
+        vcr_instance,
+        cassette_name,
+        upsert_external_data_share_to_cache,
+        spy_create_item_external_data_share,
+    ):
         # Setup
         lakehouse = item_factory(ItemType.LAKEHOUSE)
         mock_print_done.reset_mock()
@@ -809,45 +865,55 @@ class TestMkdir:
         eds_display_name = generate_random_string(vcr_instance, cassette_name)
         type = VirtualItemContainerType.EXTERNAL_DATA_SHARE
         eds_full_path = os.path.join(
-            workspace.full_path,
-            str(type),
-            f"{eds_display_name}.{str(VICMap[type])}"
+            workspace.full_path, str(type), f"{eds_display_name}.{str(VICMap[type])}"
         )
-        mkdir(eds_full_path, params=[f"paths=[Files/images/taxi_zone_map_bronx.jpg],recipient.userPrincipalName=lisa@fabrikam.com,recipient.tenantId=c51dc03f-268a-4da0-a879-25f24947ab8b,item={lakehouse.full_path}"])
+        mkdir(
+            eds_full_path,
+            params=[
+                f"paths=[Files/images/taxi_zone_map_bronx.jpg],recipient.userPrincipalName=lisa@fabrikam.com,recipient.tenantId=c51dc03f-268a-4da0-a879-25f24947ab8b,item={lakehouse.full_path}"
+            ],
+        )
 
         # Assert
         spy_create_item_external_data_share.assert_called_once()
         mock_print_done.assert_called_once()
         upsert_external_data_share_to_cache.assert_called_once()
-        
-        # Get eds_name from print: 
+
+        # Get eds_name from print:
         # utils_ui.print_done(f"'{external_data_share.get_name()}' created")
         created_print = mock_print_done.call_args[0][0]
         match = re.search(r"'(.*?)'", created_print)
         if match:
             eds_long_name = match.group(1)
         else:
-            raise Exception("Unexpected error: could not find external data share name in print output")
+            raise Exception(
+                "Unexpected error: could not find external data share name in print output"
+            )
         parts = eds_long_name.split(".")
 
         generated_name = ".".join(parts[:2])
         eds_full_path = os.path.join(
-            workspace.full_path,
-            str(type),
-            f"{generated_name}.{str(VICMap[type])}"
+            workspace.full_path, str(type), f"{generated_name}.{str(VICMap[type])}"
         )
 
         # Cleanup
         rm(eds_full_path)
 
-    def test_mkdir_external_data_share_without_params_fail(self, workspace, item_factory, mock_print_done, vcr_instance, cassette_name, upsert_external_data_share_to_cache, spy_create_item_external_data_share):
+    def test_mkdir_external_data_share_without_params_fail(
+        self,
+        workspace,
+        item_factory,
+        mock_print_done,
+        vcr_instance,
+        cassette_name,
+        upsert_external_data_share_to_cache,
+        spy_create_item_external_data_share,
+    ):
         # Execute command
         eds_display_name = generate_random_string(vcr_instance, cassette_name)
         type = VirtualItemContainerType.EXTERNAL_DATA_SHARE
         eds_full_path = os.path.join(
-            workspace.full_path,
-            str(type),
-            f"{eds_display_name}.{str(VICMap[type])}"
+            workspace.full_path, str(type), f"{eds_display_name}.{str(VICMap[type])}"
         )
 
         with pytest.raises(CustomError) as ex:
@@ -858,7 +924,9 @@ class TestMkdir:
         spy_create_item_external_data_share.assert_not_called()
         mock_print_done.assert_not_called()
         upsert_external_data_share_to_cache.assert_not_called()
+
     # endregion
+
 
 # region Helper Methods
 def mkdir(path, params=["run=true"]):
@@ -927,35 +995,57 @@ def upsert_item_to_cache():
     with patch("fabric_cli.utils.fab_mem_store.upsert_item_to_cache") as mock:
         yield mock
 
+
 @pytest.fixture()
 def upsert_managed_identity_to_cache():
-    with patch("fabric_cli.utils.fab_mem_store.upsert_managed_identity_to_cache") as mock:
+    with patch(
+        "fabric_cli.utils.fab_mem_store.upsert_managed_identity_to_cache"
+    ) as mock:
         yield mock
+
 
 @pytest.fixture()
 def upsert_managed_private_endpoint_to_cache():
-    with patch("fabric_cli.utils.fab_mem_store.upsert_managed_private_endpoint_to_cache") as mock:
+    with patch(
+        "fabric_cli.utils.fab_mem_store.upsert_managed_private_endpoint_to_cache"
+    ) as mock:
         yield mock
+
 
 @pytest.fixture()
 def upsert_external_data_share_to_cache():
-    with patch("fabric_cli.utils.fab_mem_store.upsert_external_data_share_to_cache") as mock:
+    with patch(
+        "fabric_cli.utils.fab_mem_store.upsert_external_data_share_to_cache"
+    ) as mock:
         yield mock
+
 
 @pytest.fixture()
 def spy_provision_managed_identity():
-    with patch("fabric_cli.client.fab_api_managedIdentity.provision_managed_identity", side_effect=fab_api_managedIdentity.provision_managed_identity) as mock:
+    with patch(
+        "fabric_cli.client.fab_api_managedIdentity.provision_managed_identity",
+        side_effect=fab_api_managedIdentity.provision_managed_identity,
+    ) as mock:
         yield mock
+
 
 @pytest.fixture()
 def spy_create_managed_private_endpoint():
-    with patch("fabric_cli.client.fab_api_managedPrivateEndpoint.create_managed_private_endpoint", side_effect=fab_api_managedPrivateEndpoint.create_managed_private_endpoint) as mock:
+    with patch(
+        "fabric_cli.client.fab_api_managedPrivateEndpoint.create_managed_private_endpoint",
+        side_effect=fab_api_managedPrivateEndpoint.create_managed_private_endpoint,
+    ) as mock:
         yield mock
+
 
 @pytest.fixture()
 def spy_create_item_external_data_share():
-    with patch("fabric_cli.client.fab_api_item.create_item_external_data_share", side_effect=fab_api_item.create_item_external_data_share) as mock:
+    with patch(
+        "fabric_cli.client.fab_api_item.create_item_external_data_share",
+        side_effect=fab_api_item.create_item_external_data_share,
+    ) as mock:
         yield mock
+
 
 # endregion
 # endregion

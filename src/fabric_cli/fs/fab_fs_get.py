@@ -135,6 +135,9 @@ def _get_virtual_ws_item(virtual_ws_item: VirtualWorkspaceItem, args):
 
 
 def _get_capacity(virtual_ws_item: VirtualWorkspaceItem, args, debug=True):
+
+    fs._check_fabric_capacity(virtual_ws_item)
+
     fs._fill_capacity_args(virtual_ws_item, args)
     response = capacity_api.get_capacity(args)
 

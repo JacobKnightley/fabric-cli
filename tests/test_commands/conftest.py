@@ -187,7 +187,10 @@ def virtual_item_factory(
     created_virtual_items = []
 
     def _create_virtual_item(
-        type: VirtualItemContainerType, workspace_path=workspace.full_path, params=None, should_clean = True
+        type: VirtualItemContainerType,
+        workspace_path=workspace.full_path,
+        params=None,
+        should_clean=True,
     ):
         """
         Actually creates the virtual item resource and returns an EntityMetadata object.

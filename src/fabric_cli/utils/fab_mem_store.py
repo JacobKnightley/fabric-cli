@@ -792,7 +792,7 @@ def get_external_data_shares(container: Workspace) -> list[VirtualItem]:
     args.ws_id = container.get_workspace_id()
 
     ws_items = get_workspace_items(container)
-    
+
     for item in ws_items:
         if item.get_item_type() in utils.item_types_supporting_external_data_shares():
             external_data_shares_for_item = get_external_data_shares_for_item(
@@ -804,7 +804,9 @@ def get_external_data_shares(container: Workspace) -> list[VirtualItem]:
     return external_data_shares
 
 
-def get_external_data_shares_for_item(container: Workspace, item: Item) -> list[VirtualItem]:
+def get_external_data_shares_for_item(
+    container: Workspace, item: Item
+) -> list[VirtualItem]:
     if state_config.get_config(fab_constant.FAB_CACHE_ENABLED) == "true":
         return _get_external_data_shares_for_item_from_cache(container, item)
     return _get_external_data_shares_for_item_from_api(container, item)
@@ -897,7 +899,10 @@ def _invalidate_external_data_share_cache(
     # TODO: Improve logic
     # Invalidation of the cache for the workspace Item
     item_cache_key = build_virtual_item_id_cache_key(container, item)
-    if _get_external_data_shares_for_item_from_cache.cache.get(item_cache_key, None) is not None:
+    if (
+        _get_external_data_shares_for_item_from_cache.cache.get(item_cache_key, None)
+        is not None
+    ):
         del _get_external_data_shares_for_item_from_api.cache[item_cache_key]
 
 

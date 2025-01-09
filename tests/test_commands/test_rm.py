@@ -2,7 +2,11 @@ import argparse
 import os
 from unittest.mock import patch
 import pytest
-from fabric_cli.client import fab_api_item, fab_api_managedIdentity, fab_api_managedPrivateEndpoint
+from fabric_cli.client import (
+    fab_api_item,
+    fab_api_managedIdentity,
+    fab_api_managedPrivateEndpoint,
+)
 from fabric_cli.core.fab_types import ItemType, VirtualItemContainerType
 import fabric_cli.fs.fab_fs_rm as fab_rm
 import fabric_cli.fs.fab_fs_mkdir as fab_mkdir
@@ -242,7 +246,9 @@ class TestRM:
         mock_print_done,
     ):
         # Setup
-        managed_identity = virtual_item_factory(VirtualItemContainerType.MANAGED_IDENTITY, should_clean=False)
+        managed_identity = virtual_item_factory(
+            VirtualItemContainerType.MANAGED_IDENTITY, should_clean=False
+        )
         mock_print_done.reset_mock()
 
         # Execute command
@@ -277,7 +283,9 @@ class TestRM:
         mock_print_done,
     ):
         # Setup
-        managed_private_endpoint = virtual_item_factory(VirtualItemContainerType.MANAGED_PRIVATE_ENDPOINT, should_clean=False)
+        managed_private_endpoint = virtual_item_factory(
+            VirtualItemContainerType.MANAGED_PRIVATE_ENDPOINT, should_clean=False
+        )
         mock_print_done.reset_mock()
 
         # Execute command
@@ -291,7 +299,9 @@ class TestRM:
         delete_managed_private_endpoint_from_cache.assert_called_once()
 
         _assert_strings_in_mock_calls(
-            [managed_private_endpoint.display_name], True, mock_questionary_print.mock_calls
+            [managed_private_endpoint.display_name],
+            True,
+            mock_questionary_print.mock_calls,
         )
         _assert_strings_in_mock_calls(
             [managed_private_endpoint.display_name], True, mock_print_done.mock_calls
@@ -312,7 +322,9 @@ class TestRM:
         mock_print_done,
     ):
         # Setup
-        external_data_share = virtual_item_factory(VirtualItemContainerType.EXTERNAL_DATA_SHARE, should_clean=False)
+        external_data_share = virtual_item_factory(
+            VirtualItemContainerType.EXTERNAL_DATA_SHARE, should_clean=False
+        )
         mock_print_done.reset_mock()
 
         # Execute command
@@ -506,32 +518,53 @@ def _assert_strings_in_mock_calls(
 
 @pytest.fixture()
 def delete_managed_identity_from_cache():
-    with patch("fabric_cli.utils.fab_mem_store.delete_managed_identity_from_cache") as mock:
+    with patch(
+        "fabric_cli.utils.fab_mem_store.delete_managed_identity_from_cache"
+    ) as mock:
         yield mock
+
 
 @pytest.fixture()
 def spy_deprovision_managed_identity():
-    with patch("fabric_cli.client.fab_api_managedIdentity.deprovision_managed_identity", side_effect=fab_api_managedIdentity.deprovision_managed_identity) as mock:
+    with patch(
+        "fabric_cli.client.fab_api_managedIdentity.deprovision_managed_identity",
+        side_effect=fab_api_managedIdentity.deprovision_managed_identity,
+    ) as mock:
         yield mock
+
 
 @pytest.fixture()
 def delete_managed_private_endpoint_from_cache():
-    with patch("fabric_cli.utils.fab_mem_store.delete_managed_private_endpoint_from_cache") as mock:
+    with patch(
+        "fabric_cli.utils.fab_mem_store.delete_managed_private_endpoint_from_cache"
+    ) as mock:
         yield mock
+
 
 @pytest.fixture()
 def spy_delete_managed_private_endpoint():
-    with patch("fabric_cli.client.fab_api_managedPrivateEndpoint.delete_managed_private_endpoint", side_effect=fab_api_managedPrivateEndpoint.delete_managed_private_endpoint) as mock:
+    with patch(
+        "fabric_cli.client.fab_api_managedPrivateEndpoint.delete_managed_private_endpoint",
+        side_effect=fab_api_managedPrivateEndpoint.delete_managed_private_endpoint,
+    ) as mock:
         yield mock
+
 
 @pytest.fixture()
 def delete_external_data_share_from_cache():
-    with patch("fabric_cli.utils.fab_mem_store.delete_external_data_share_from_cache") as mock:
+    with patch(
+        "fabric_cli.utils.fab_mem_store.delete_external_data_share_from_cache"
+    ) as mock:
         yield mock
+
 
 @pytest.fixture()
 def spy_revoke_item_external_data_share():
-    with patch("fabric_cli.client.fab_api_item.revoke_item_external_data_share", side_effect=fab_api_item.revoke_item_external_data_share) as mock:
+    with patch(
+        "fabric_cli.client.fab_api_item.revoke_item_external_data_share",
+        side_effect=fab_api_item.revoke_item_external_data_share,
+    ) as mock:
         yield mock
+
 
 # endregion
