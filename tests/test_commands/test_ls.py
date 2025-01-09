@@ -48,6 +48,24 @@ class TestLS:
         "dynamicExecutorAllocation",
     ]
 
+    _managed_identities_long_columns = ["name", "servicePrincipalId", "applicationId"]
+
+    _managed_private_endpoints_long_columns = [
+                "name",
+                "id",
+                "connectionState",
+                "provisioningState",
+                "targetPrivateLinkResourceId",
+                "targetSubresourceType",
+            ]
+
+    _external_data_shares_long_columns = [
+                "name",
+                "id",
+                "status",
+                "itemId",
+    ]
+
     # region ITEM
     def test_ls_workspace_items_success(
         self, workspace, item_factory, mock_questionary_print
@@ -311,6 +329,117 @@ class TestLS:
         )
         _assert_strings_in_mock_calls(
             self._sparkpools_long_columns,
+            True,
+            mock_questionary_print.mock_calls,
+            require_all_in_same_args=True,
+        )
+
+    # endregion
+
+    # region ManagedIdentities
+    def test_ls_managed_identities_success(
+        self, workspace, virtual_item_factory, mock_questionary_print
+    ):
+        # Setup
+        managed_identity = virtual_item_factory(VirtualItemContainerType.MANAGED_IDENTITY)
+        managed_identities_path = os.path.join(
+            workspace.full_path, str(VirtualItemContainerType.MANAGED_IDENTITY)
+        )
+        # Test 1: without args
+        ls(managed_identities_path)
+        # Assert
+        mock_questionary_print.assert_called()
+        _assert_strings_in_mock_calls(
+            [managed_identity.display_name], True, mock_questionary_print.mock_calls
+        )
+        _assert_strings_in_mock_calls(
+            self._managed_identities_long_columns, False, mock_questionary_print.mock_calls
+        )
+
+        mock_questionary_print.reset_mock()
+
+        # Test 2: with long
+        ls(managed_identities_path, long=True)
+        # Assert
+        mock_questionary_print.assert_called()
+        _assert_strings_in_mock_calls(
+            [managed_identity.display_name], True, mock_questionary_print.mock_calls
+        )
+        _assert_strings_in_mock_calls(
+            self._managed_identities_long_columns,
+            True,
+            mock_questionary_print.mock_calls,
+            require_all_in_same_args=True,
+        )
+
+    # endregion
+
+    # region ManagedPrivateEndpoints
+    def test_ls_managed_private_endpoints_success(
+        self, workspace, virtual_item_factory, mock_questionary_print
+    ):
+        # Setup
+        managed_private_endpoint = virtual_item_factory(VirtualItemContainerType.MANAGED_PRIVATE_ENDPOINT)
+        managed_private_endpoints_path = os.path.join(
+            workspace.full_path, str(VirtualItemContainerType.MANAGED_PRIVATE_ENDPOINT)
+        )
+        # Test 1: without args
+        ls(managed_private_endpoints_path)
+        # Assert
+        mock_questionary_print.assert_called()
+        _assert_strings_in_mock_calls(
+            [managed_private_endpoint.display_name], True, mock_questionary_print.mock_calls
+        )
+        _assert_strings_in_mock_calls(
+            self._managed_private_endpoints_long_columns, False, mock_questionary_print.mock_calls
+        )
+
+        mock_questionary_print.reset_mock()
+
+        # Test 2: with long
+        ls(managed_private_endpoints_path, long=True)
+        # Assert
+        mock_questionary_print.assert_called()
+        _assert_strings_in_mock_calls(
+            [managed_private_endpoint.display_name], True, mock_questionary_print.mock_calls
+        )
+        _assert_strings_in_mock_calls(
+            self._managed_private_endpoints_long_columns, True, mock_questionary_print.mock_calls, require_all_in_same_args=True,
+        )
+
+    # endregion
+
+    # region ExternalDataShares
+    def test_ls_external_data_shares_success(
+        self, workspace, virtual_item_factory, mock_questionary_print
+    ):
+        # Setup
+        external_data_share = virtual_item_factory(VirtualItemContainerType.EXTERNAL_DATA_SHARE)
+        external_data_shares_path = os.path.join(
+            workspace.full_path, str(VirtualItemContainerType.EXTERNAL_DATA_SHARE)
+        )
+        # Test 1: without args
+        ls(external_data_shares_path)
+        # Assert
+        mock_questionary_print.assert_called()
+        _assert_strings_in_mock_calls(
+            [external_data_share.display_name], True, mock_questionary_print.mock_calls
+        )
+        _assert_strings_in_mock_calls(
+            self._external_data_shares_long_columns, False, mock_questionary_print.mock_calls
+        )
+
+        mock_questionary_print.reset_mock()
+
+        # Test 2: with long
+        ls(external_data_shares_path, long=True)
+        # Assert
+        mock_questionary_print.assert_called()
+        _assert_strings_in_mock_calls(
+            [external_data_share.display_name], True, mock_questionary_print.mock_calls
+        )
+        _assert_strings_in_mock_calls(
+            self._external_data_shares_long_columns,
             True,
             mock_questionary_print.mock_calls,
             require_all_in_same_args=True,

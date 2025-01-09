@@ -200,7 +200,7 @@ def _rm_virtual_item(virtual_item: VirtualItem, args, force_delete):
 
         if item_api.revoke_item_external_data_share(args, force_delete):
             # Remove from mem_store
-            utils_mem_store.delete_managed_private_endpoint_from_cache(virtual_item)
+            utils_mem_store.delete_external_data_share_from_cache(virtual_item)
         return
 
     fab_logger.log_warning("Deletion is not supported", args.command_path)

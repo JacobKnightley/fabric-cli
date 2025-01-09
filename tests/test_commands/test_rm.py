@@ -2,7 +2,8 @@ import argparse
 import os
 from unittest.mock import patch
 import pytest
-from fabric_cli.core.fab_types import ItemType
+from fabric_cli.client import fab_api_item, fab_api_managedIdentity, fab_api_managedPrivateEndpoint
+from fabric_cli.core.fab_types import ItemType, VirtualItemContainerType
 import fabric_cli.fs.fab_fs_rm as fab_rm
 import fabric_cli.fs.fab_fs_mkdir as fab_mkdir
 import fabric_cli.fs.fab_fs_get as fab_get
@@ -230,6 +231,109 @@ class TestRM:
 
     # endregion
 
+    # region ManagedIdentity
+    def test_rm_managed_identity_success(
+        self,
+        virtual_item_factory,
+        delete_managed_identity_from_cache,
+        spy_deprovision_managed_identity,
+        mock_questionary_print,
+        mock_print_warning,
+        mock_print_done,
+    ):
+        # Setup
+        managed_identity = virtual_item_factory(VirtualItemContainerType.MANAGED_IDENTITY, should_clean=False)
+        mock_print_done.reset_mock()
+
+        # Execute command
+        rm(managed_identity.full_path)
+
+        # Assert
+        mock_print_warning.assert_called()
+        mock_questionary_print.assert_called()
+        mock_print_done.assert_called_once()
+        spy_deprovision_managed_identity.assert_called_once()
+        delete_managed_identity_from_cache.assert_called_once()
+
+        _assert_strings_in_mock_calls(
+            [managed_identity.display_name], True, mock_questionary_print.mock_calls
+        )
+        _assert_strings_in_mock_calls(
+            [managed_identity.display_name], True, mock_print_done.mock_calls
+        )
+
+        _assert_not_found(managed_identity.full_path)
+
+    # endregion
+
+    # region ManagedPrivateEndpoint
+    def test_rm_managed_private_endpoint_success(
+        self,
+        virtual_item_factory,
+        delete_managed_private_endpoint_from_cache,
+        spy_delete_managed_private_endpoint,
+        mock_questionary_print,
+        mock_print_warning,
+        mock_print_done,
+    ):
+        # Setup
+        managed_private_endpoint = virtual_item_factory(VirtualItemContainerType.MANAGED_PRIVATE_ENDPOINT, should_clean=False)
+        mock_print_done.reset_mock()
+
+        # Execute command
+        rm(managed_private_endpoint.full_path)
+
+        # Assert
+        mock_print_warning.assert_called()
+        mock_questionary_print.assert_called()
+        mock_print_done.assert_called_once()
+        spy_delete_managed_private_endpoint.assert_called_once()
+        delete_managed_private_endpoint_from_cache.assert_called_once()
+
+        _assert_strings_in_mock_calls(
+            [managed_private_endpoint.display_name], True, mock_questionary_print.mock_calls
+        )
+        _assert_strings_in_mock_calls(
+            [managed_private_endpoint.display_name], True, mock_print_done.mock_calls
+        )
+
+        _assert_not_found(managed_private_endpoint.full_path)
+
+    # endregion
+
+    # region ExternalDataShare
+    def test_rm_external_data_share_success(
+        self,
+        virtual_item_factory,
+        delete_external_data_share_from_cache,
+        spy_revoke_item_external_data_share,
+        mock_questionary_print,
+        mock_print_warning,
+        mock_print_done,
+    ):
+        # Setup
+        external_data_share = virtual_item_factory(VirtualItemContainerType.EXTERNAL_DATA_SHARE, should_clean=False)
+        mock_print_done.reset_mock()
+
+        # Execute command
+        rm(external_data_share.full_path)
+
+        # Assert
+        mock_print_warning.assert_called()
+        mock_questionary_print.assert_called()
+        mock_print_done.assert_called_once()
+        spy_revoke_item_external_data_share.assert_called_once()
+        delete_external_data_share_from_cache.assert_called_once()
+
+        _assert_strings_in_mock_calls(
+            [external_data_share.display_name], True, mock_questionary_print.mock_calls
+        )
+        _assert_strings_in_mock_calls(
+            [external_data_share.display_name], True, mock_print_done.mock_calls
+        )
+
+    # endregion
+
     # region Capacity
     def test_rm_capacity_success(
         self,
@@ -399,5 +503,35 @@ def _assert_strings_in_mock_calls(
             not match_found
         ), f"Expected strings {strings} to {'not all be present together' if require_all_in_same_args else 'not be present'} in the mock calls, but they were found."
 
+
+@pytest.fixture()
+def delete_managed_identity_from_cache():
+    with patch("fabric_cli.utils.fab_mem_store.delete_managed_identity_from_cache") as mock:
+        yield mock
+
+@pytest.fixture()
+def spy_deprovision_managed_identity():
+    with patch("fabric_cli.client.fab_api_managedIdentity.deprovision_managed_identity", side_effect=fab_api_managedIdentity.deprovision_managed_identity) as mock:
+        yield mock
+
+@pytest.fixture()
+def delete_managed_private_endpoint_from_cache():
+    with patch("fabric_cli.utils.fab_mem_store.delete_managed_private_endpoint_from_cache") as mock:
+        yield mock
+
+@pytest.fixture()
+def spy_delete_managed_private_endpoint():
+    with patch("fabric_cli.client.fab_api_managedPrivateEndpoint.delete_managed_private_endpoint", side_effect=fab_api_managedPrivateEndpoint.delete_managed_private_endpoint) as mock:
+        yield mock
+
+@pytest.fixture()
+def delete_external_data_share_from_cache():
+    with patch("fabric_cli.utils.fab_mem_store.delete_external_data_share_from_cache") as mock:
+        yield mock
+
+@pytest.fixture()
+def spy_revoke_item_external_data_share():
+    with patch("fabric_cli.client.fab_api_item.revoke_item_external_data_share", side_effect=fab_api_item.revoke_item_external_data_share) as mock:
+        yield mock
 
 # endregion
