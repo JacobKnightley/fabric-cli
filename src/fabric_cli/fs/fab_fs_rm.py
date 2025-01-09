@@ -243,7 +243,7 @@ def _rm_virtual_ws_item(virtual_ws_item: VirtualWorkspaceItem, args, force_delet
 def _rm_domain(virtual_ws_item: VirtualWorkspaceItem, args, force_delete):
     fab_logger.log_warning("Requires Fabric admin role to delete")
     args.id = virtual_ws_item.get_id()
-    args.name = virtual_ws_item.get_short_name()
+    args.name = virtual_ws_item.get_name()
     if domain_api.delete_domain(args, force_delete):
         # Remove from mem_store
         utils_mem_store.delete_domain_from_cache(virtual_ws_item)

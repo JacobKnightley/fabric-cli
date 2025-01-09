@@ -328,7 +328,7 @@ def _mkdir_connection(connection: VirtualWorkspaceItem, args):
 
 def _mkdir_domain(domain: VirtualWorkspaceItem, args):
 
-    optional_params = ["description", "parentDomainId"]
+    optional_params = ["description", "parentDomainName"]
     if mkdir_utils.show_params_desc(
         args.params, domain.get_item_type(), optional_params=optional_params
     ):
@@ -343,15 +343,20 @@ def _mkdir_domain(domain: VirtualWorkspaceItem, args):
     for key in optional_params:
         if args.params.get(key):
             # Convert name to id
-            if key == "parentDomainId":
-                value = utils_mem_store.get_domain_id(
-                    domain.get_tenant(), args.params[key]
+            if key == "parentDomainName":
+                domain_name = args.params[key]
+                domain_name = domain_name.removesuffix(".domain").removesuffix(
+                    ".Domain"
                 )
+                domain_name += ".Domain"
+
+                value = utils_mem_store.get_domain_id(domain.get_tenant(), domain_name)
+                optional_payload["parentDomainId"] = value
             else:
                 value = args.params[key]
-            optional_payload[key] = value
-    payload.update(optional_payload)
+                optional_payload[key] = value
 
+    payload.update(optional_payload)
     json_payload = json.dumps(payload)
 
     response = domain_api.create_domain(args, payload=json_payload)

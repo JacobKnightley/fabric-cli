@@ -127,7 +127,7 @@ def unassign_resource(args, bypass_confirmation, payload=None, debug=True):
             return do_unassign_resource(args, payload, debug)
         else:
             if debug:
-                utils_ui.print_warning("Resource unassignment cancelled.")
+                utils_ui.print_warning("Resource unassignment cancelled")
     else:
         if debug:
             utils_ui.print_warning("Executing force unassignment...")

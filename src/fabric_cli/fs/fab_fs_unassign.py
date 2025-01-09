@@ -69,7 +69,7 @@ def _unassign_domain(
         _assigned_workspaces: list = json.loads(response.text)["value"]
         if not ws_id in [ws["id"] for ws in _assigned_workspaces]:
             raise CustomError(
-                f"Cannot unassign domain from Workspace {ws_id} because workspace is not assigned to this domain.",
+                f"Cannot unassign domain. Workspace not linked to this domain",
                 fab_constant.ERROR_INVALID_INPUT,
             )
 
@@ -78,10 +78,9 @@ def _unassign_domain(
                 "workspacesIds": [f"{ws_id}"],
             }
         )
-        if domain_api.unassign_from_workspaces(args, payload, force_unassign):
-            utils_ui.print_done(
-                f"Domain {virtual_ws_item.get_name()} is unassigned from {ws.get_name()}"
-            )
+
+        domain_api.unassign_from_workspaces(args, payload, force_unassign)
+
     else:
         raise CustomError(
             "Cannot unassign domain in an element different than a workspace",

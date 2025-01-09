@@ -1,1 +1,96 @@
 # domain examples
+
+Type: `.Domain`
+
+Supported commands: `desc .Domain`
+
+- [Navigating to a domain](#navigating-to-a-domain)
+- [Checking if a domain exists](#checking-if-a-domain-exists)
+- [Getting and querying domain details](#getting-and-querying-domain-details)
+- [Listing domains](#listing-domains)
+- [Creating a domain](#creating-a-domain)
+- [Removing a domain](#removing-a-domain)
+- [Assigning a domain to a workspace](#assigning-a-domain-to-a-workspace)
+- [Unassigning a domain from a workspace](#unassigning-a-domain-from-a-workspace)
+
+
+### Navigating to a domain
+Navigate to a domain using `cd` command. Domains are included in `.domains`. You can use relative and absolute paths based on current context.
+
+```
+# use absolute path
+fab:/ws1.Workspace$ cd /.domains
+* Switched to '.domains'
+
+# use relative path
+fab:/ws1.Workspace$ cd ../.domains/domain1.Domain
+* Switched to 'domain1.Domain'
+```
+
+### Checking if a domain exists
+Check if domain exists. Using exists on `.domains` has no effect.
+
+```
+fab:/$ exists .domains/domain1.Domain
+* true
+
+fab:/$ exists .domains/domain1_.Domain
+* false
+```
+
+### Getting and querying domain details
+Retrieve and query domain details with `-q` ([JMESPath](https://jmespath.org/) query).
+
+```
+fab:/$ get .domains/domain1.Domain
+
+fab:/$ get .domains/domain1.Domain -q . -o /tmp
+```
+
+### Listing domains
+List existing domains, including details with `-l`.
+
+```
+fab:/$ ls .domains
+
+fab:/$ ls .domains -l
+```
+
+### Creating a domain
+Create a domain. Use optional parameters as needed.
+
+- Optional params: `description`, `parentDomainName`.
+
+```
+# using default configs
+fab:/$ create .domains/domain1.Domain
+
+# specify parent and description
+fab:/$ create .domains/domain2.Domain -P parentDomainName=domain1,description=domain 2
+
+# specify parent
+fab:/$ create .domains/domain3.Domain -P parentDomainName=domain2.Domain
+```
+
+### Removing a domain
+Remove a domain. Use `-f` to force.
+
+```
+fab:/$ rm .domains/domain2.Domain
+
+fab:/$ rm .domains/domain3.Domain -f
+```
+
+### Assigning a domain to a workspace
+Assign a domain to a workspace with `-W`. Use `-f` to force.
+
+```
+fab:/$ assign .domains/domain1.Domain -W ws1.workspace -f
+```
+
+### Unassigning a domain from a workspace
+Unassign a domain from a workspace with `-W`. Use `-f` to force.
+
+```
+fab:/$ unassign .domains/domain1.Domain -W ws1.workspace -f
+```

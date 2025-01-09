@@ -701,7 +701,7 @@ class TestMkdir:
         mkdir(
             domain_full_path,
             params=[
-                f"description=test child domain,parentDomainId={parent_domain.display_name}.Domain"
+                f"description=test child domain,parentDomainName={parent_domain.display_name}.Domain"
             ],
         )
 
