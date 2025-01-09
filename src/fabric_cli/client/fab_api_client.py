@@ -141,12 +141,6 @@ def do_request(
 
             match response.status_code:
                 case 401:
-                    if check_token_expired(response):
-                        utils_ui.print_info(
-                            "Access token expired. Renewing access token..."
-                        )
-                        FabAuth().refresh_token(scope)
-                        continue
                     raise CustomError(
                         "Unauthorized access - please check your credentials",
                         fab_constant.ERROR_UNAUTHORIZED,

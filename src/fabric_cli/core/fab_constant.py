@@ -29,12 +29,6 @@ FAB_AUTHORITY = "fab_authority"
 FAB_AUTH_MODE = "fab_auth_mode"
 
 AUTH_KEYS = {
-    FAB_TOKEN: [],
-    FAB_TOKEN_ONELAKE: [],
-    FAB_TOKEN_AZURE: [],
-    FAB_REFRESH_TOKEN: [],
-    FAB_SPN_CLIENT_ID: [],
-    FAB_SPN_CLIENT_SECRET: [],
     FAB_TENANT_ID: [],
     FAB_AUTHORITY: [],
     FAB_AUTH_MODE: ["user", "service_principal"],

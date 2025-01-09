@@ -17,6 +17,7 @@ setup(
     },
     install_requires=[
         "msal",
+        "msal_extensions",
         "questionary",
         "prompt_toolkit>=3.0.41",
         "cachetools>=5.5.0",

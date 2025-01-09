@@ -30,9 +30,9 @@ def init(args):
             FabAuth().set_access_mode("service_principal")
             FabAuth().set_tenant(args.tenant)
             FabAuth().set_spn(args.username, args.password)
-            FabAuth().acquire_token_spn(scope=fab_constant.SCOPE_FABRIC_DEFAULT)
-            FabAuth().acquire_token_spn(scope=fab_constant.SCOPE_ONELAKE_DEFAULT)
-            FabAuth().acquire_token_spn(scope=fab_constant.SCOPE_AZURE_DEFAULT)
+            FabAuth().get_access_token(scope=fab_constant.SCOPE_FABRIC_DEFAULT)
+            FabAuth().get_access_token(scope=fab_constant.SCOPE_ONELAKE_DEFAULT)
+            FabAuth().get_access_token(scope=fab_constant.SCOPE_AZURE_DEFAULT)
             Context().set_context(FabAuth().get_tenant())
     else:
         selected_auth = utils_ui.prompt_select_item(
@@ -44,9 +44,7 @@ def init(args):
                 if getattr(args, "tenant", None) is not None:
                     FabAuth().set_tenant(args.tenant)
                 FabAuth().set_access_mode("user")
-                FabAuth().get_access_token(
-                    scope=fab_constant.SCOPE_FABRIC_DEFAULT, interactive_renew=True
-                )
+                FabAuth().get_access_token(scope=fab_constant.SCOPE_FABRIC_DEFAULT)
                 FabAuth().get_access_token(scope=fab_constant.SCOPE_ONELAKE_DEFAULT)
                 # Token for Azure is obtained only on demand (e.g. .capacities ls -l)
                 Context().set_context(FabAuth().get_tenant())
@@ -70,8 +68,8 @@ def init(args):
                 FabAuth().set_access_mode("service_principal")
                 FabAuth().set_tenant(tenant_id)
                 FabAuth().set_spn(client_id, client_secret)
-                FabAuth().acquire_token_spn(scope=fab_constant.SCOPE_FABRIC_DEFAULT)
-                FabAuth().acquire_token_spn(scope=fab_constant.SCOPE_ONELAKE_DEFAULT)
+                FabAuth().get_access_token(scope=fab_constant.SCOPE_FABRIC_DEFAULT)
+                FabAuth().get_access_token(scope=fab_constant.SCOPE_ONELAKE_DEFAULT)
                 Context().set_context(FabAuth().get_tenant())
 
         except KeyboardInterrupt:
@@ -99,14 +97,13 @@ def logout(args):
 
     utils_ui.print_done("Logged out of Fabric account")
 
-
 def status(args):
     auth = FabAuth()
     tenant_id = auth.get_tenant_id()
     auth_file_path = auth._get_auth_file()
 
     def __get_token_info(scope):
-        token = auth._get_token(scope)
+        token = auth.get_access_token(scope)
         if isinstance(token, str):
             token = token.encode()  # Ensure bytes type
         return _get_token_info_from_bearer_token(token) if token else {}

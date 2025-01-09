@@ -9,6 +9,7 @@ from fabric_cli.core import fab_constant as con
 from fabric_cli.utils.fab_custom_exception import CustomError
 from fabric_cli.core import fab_state_config as config
 from fabric_cli.utils import fab_ui as utils_ui
+from msal_extensions import  PersistedTokenCache, build_encrypted_persistence, FilePersistence
 
 
 # https://msal-python.readthedocs.io/en/latest/
@@ -30,6 +31,8 @@ class FabAuth:
     def __init__(self):
         # Auth file path
         self.auth_file = os.path.join(config.config_location(), "auth.json")
+        self.cache_file = os.path.join(config.config_location(), "cache.bin")
+
         # Reset the auth info
         self.app: msal.ClientApplication = None
         self._auth_info = {}
@@ -52,19 +55,7 @@ class FabAuth:
 
     def _load_env(self):
         # Check if the environment variables are set
-        if "FAB_TOKEN" in os.environ and "FAB_TOKEN_ONELAKE" in os.environ:
-            self._set_auth_properties(
-                {
-                    con.FAB_TOKEN: os.environ["FAB_TOKEN"],
-                    con.FAB_TOKEN_ONELAKE: os.environ["FAB_TOKEN_ONELAKE"],
-                }
-            )
-        elif "FAB_TOKEN" in os.environ or "FAB_TOKEN_ONELAKE" in os.environ:
-            raise CustomError(
-                "Both FAB_TOKEN and FAB_TOKEN_ONELAKE should be set",
-                status_code=con.ERROR_AUTHENTICATION_FAILED,
-            )
-
+        # Removed usage of user tokens, need to see if this is still needed and if so, how to implement it
         if "FAB_TENANT_ID" in os.environ:
             self.set_tenant(os.environ["FAB_TENANT_ID"])
 
@@ -85,9 +76,6 @@ class FabAuth:
     def _get_auth_info(self):
         return self._auth_info
 
-    def _get_auth_file(self):
-        return self.auth_file
-
     def _set_auth_property(self, key, value):
         self._auth_info[key] = value
         self._save_auth()
@@ -96,37 +84,77 @@ class FabAuth:
         self._auth_info.update(properties)
         self._save_auth()
 
-    def _rm_auth_properties(self, keys: list):
-        for key in keys:
-            self._auth_info.pop(key, None)
-        self._save_auth()
+    def _get_persistence(self):
+        persistence = None
+        try:
+            persistence = build_encrypted_persistence(self.cache_file)
+            
+            # fab_logger.log_info("Using encrypted cache ")
+        except Exception as e:
+            fab_logger.log_debug(f"Error using encrypted cache: {e}")
+            fab_logger.log_warning("Fallback to plain text cache file")
+            # Fallback to non-encrypted file-based token cache
+            persistence = FilePersistence(self.cache_file)
+
+            # fab_logger.log_info("Fallback using non-encrypted cache ")
+        
+        return persistence
 
     def _get_app(self) -> msal.ClientApplication:
-        if self.app is None:
-            self.app = msal.PublicClientApplication(
-                client_id=con.AUTH_DEFAULT_CLIENT_ID,
-                authority=self._get_auth_property(con.FAB_AUTHORITY),
-            )
-            self._set_auth_properties(
-                {
-                    con.FAB_AUTH_MODE: "user",
-                }
-            )
+        if self.app is None:         
+            persistence = self._get_persistence()
+            self.cache = PersistedTokenCache(persistence)
+            
+            if (self.get_auth_mode() == "service_principal"):
+                # fab_logger.log_info("Creating app with SPN ")
+
+                self.app = msal.ConfidentialClientApplication(
+                    client_id=self._get_auth_property(con.FAB_SPN_CLIENT_ID),
+                    authority=self._get_auth_property(con.FAB_AUTHORITY),
+                    token_cache = self.cache
+                )
+                self._set_auth_properties(
+                    {
+                        con.FAB_AUTH_MODE: "service_principal",
+                    }
+                )
+            else:
+                # Load the cache into the MSAL application
+                # fab_logger.log_info("Creating app with UPN ")
+                self.app = msal.PublicClientApplication(
+                    client_id=con.AUTH_DEFAULT_CLIENT_ID,
+                    authority=self._get_auth_property(con.FAB_AUTHORITY),
+                    token_cache=self.cache
+                )
+                self._set_auth_properties(
+                    {
+                        con.FAB_AUTH_MODE: "user",
+                    }
+                )
         return self.app
 
-    def _get_token(self, scope):
-        match scope:
-            case con.SCOPE_FABRIC_DEFAULT:
-                return self._get_auth_property(con.FAB_TOKEN)
-            case con.SCOPE_ONELAKE_DEFAULT:
-                return self._get_auth_property(con.FAB_TOKEN_ONELAKE)
-            case con.SCOPE_AZURE_DEFAULT:
-                return self._get_auth_property(con.FAB_TOKEN_AZURE)
-            case _:
-                raise CustomError(
-                    f"Invalid scope: {scope}",
-                    status_code=con.ERROR_AUTHENTICATION_FAILED,
-                )
+    def _get_access_token_from_env_vars_if_exist(self, scope):
+        if "FAB_TOKEN" in os.environ and "FAB_TOKEN_ONELAKE" in os.environ:
+            match scope:
+                case con.SCOPE_FABRIC_DEFAULT:
+                    return os.environ["FAB_TOKEN"]
+                case con.SCOPE_ONELAKE_DEFAULT:
+                    return os.environ["FAB_TOKEN_ONELAKE"]
+                case con.SCOPE_AZURE_DEFAULT:
+                    return os.environ["FAB_TOKEN_AZURE"]
+                case _:
+                    raise CustomError(
+                        f"Invalid scope: {scope}",
+                        status_code=con.ERROR_AUTHENTICATION_FAILED,
+                    )
+
+        elif "FAB_TOKEN" in os.environ or "FAB_TOKEN_ONELAKE" in os.environ:
+            raise CustomError(
+                "Both FAB_TOKEN and FAB_TOKEN_ONELAKE should be set.",
+                status_code=con.ERROR_AUTHENTICATION_FAILED,
+            )
+        
+        return None
 
     def get_tenant(self):
         return Tenant(
@@ -173,11 +201,16 @@ class FabAuth:
             )
 
     def set_spn(self, client_id, client_credential):
+        # fab_logger.log_info("Set SPN App ")
+        persistence = self._get_persistence()
+        self.cache = PersistedTokenCache(persistence)
+
         self.app = msal.ConfidentialClientApplication(
             client_id=client_id,
             client_credential=client_credential,
             authority=self._get_auth_property(con.FAB_AUTHORITY),
-        )
+            token_cache = self.cache
+        )        
         # if the client ID and secret are set and are different, then clear the existing tokens
         if (
             self._get_auth_property(con.FAB_SPN_CLIENT_ID) is not None
@@ -213,110 +246,41 @@ class FabAuth:
                 )
 
     def get_access_token(self, scope, interactive_renew=False) -> str:
-        if self._is_token_defined(scope) and not self.is_token_expired(scope):
-            return self._get_token(scope)
+        if (self._get_auth_property(con.FAB_AUTH_MODE) == "service_principal"):
+            # logger.log_info("Get SPN token silently ")
+            token = self._get_app().acquire_token_silent(scopes=scope, account=None)
 
-        if con.FAB_REFRESH_TOKEN in self._get_auth_info():
-            self.refresh_token(scope)
-        else:
-            # If the refresh token is not available, then interactive or SPN login is required
-            if interactive_renew:
-                self.acquire_token_interactive(scope)
-            else:
-                raise CustomError(
-                    "Authentication token expired. Please logout and login again",
-                    status_code=con.ERROR_AUTHENTICATION_FAILED,
-                )
+            if token is None:
+                # logger.log_info("Get SPN token for client ")
+                token = self._get_app().acquire_token_for_client(scopes=scope)
+            
+            return token.get("access_token")
 
-        return self._get_token(scope)
+        # try to get the token from the environment variable
+        env_var_token = self._get_access_token_from_env_vars_if_exist(scope)
+        if env_var_token:
+            return env_var_token
+        
+        accounts = self._get_app().get_accounts()
+        account = None
+        if accounts:
+            account = accounts[0]
+        # logger.log_info("Get UPN token silent ")
+        token = self._get_app().acquire_token_silent(scopes=scope, account=account)
 
-    def acquire_token_spn(self, scope):
-        _request = self._get_app().acquire_token_for_client(scopes=scope)
-        self._process_token_request(scope, _request)
-
-    def acquire_token_interactive(self, scope):
-        _request = self._get_app().acquire_token_interactive(
-            scopes=scope, prompt="select_account"
-        )
-        self._process_token_request(scope, _request)
-
-    def refresh_token(self, scope):
-        try:
-            _request = self._get_app().acquire_token_by_refresh_token(
-                self._get_auth_property(con.FAB_REFRESH_TOKEN), scopes=scope
-            )
-            self._process_token_request(scope, _request)
-        except Exception as e:
-            # Remove the refresh token if it's invalid or expired
-            self._rm_auth_properties([con.FAB_REFRESH_TOKEN])
-            raise CustomError(
-                f"Error while refreshing token for scope {scope}: {e}. Please logout and login again",
-                status_code=con.ERROR_AUTHENTICATION_FAILED,
-            )
-
-    def _process_token_request(self, scope, _request):
-        if "error" in _request:
-            raise CustomError(
-                f"Error processing auth token: {_request['error']}. Please logout and login again",
-                status_code=con.ERROR_AUTHENTICATION_FAILED,
-            )
-        if "refresh_token" in _request:
-            self._set_auth_property(con.FAB_REFRESH_TOKEN, _request["refresh_token"])
-        _expires_at = time.time() + _request["expires_in"]
-        match scope:
-            case con.SCOPE_FABRIC_DEFAULT:
-                self._set_auth_properties(
-                    {
-                        con.FAB_TOKEN: _request["access_token"],
-                        f"{con.FAB_TOKEN}_expires_at": _expires_at,
-                    }
-                )
-            case con.SCOPE_ONELAKE_DEFAULT:
-                self._set_auth_properties(
-                    {
-                        con.FAB_TOKEN_ONELAKE: _request["access_token"],
-                        f"{con.FAB_TOKEN_ONELAKE}_expires_at": _expires_at,
-                    }
-                )
-            case con.SCOPE_AZURE_DEFAULT:
-                self._set_auth_properties(
-                    {
-                        con.FAB_TOKEN_AZURE: _request["access_token"],
-                        f"{con.FAB_TOKEN_AZURE}_expires_at": _expires_at,
-                    }
-                )
-            case _:
-                raise CustomError(
-                    f"Invalid scope: {scope}",
-                    status_code=con.ERROR_AUTHENTICATION_FAILED,
-                )
-
-        if "id_token_claims" in _request:
-            self.set_tenant(_request["id_token_claims"]["tid"])
-
-    def is_token_expired(self, scope):
-        match scope:
-            case con.SCOPE_FABRIC_DEFAULT:
-                _key = f"{con.FAB_TOKEN}_expires_at"
-            case con.SCOPE_ONELAKE_DEFAULT:
-                _key = f"{con.FAB_TOKEN_ONELAKE}_expires_at"
-            case con.SCOPE_AZURE_DEFAULT:
-                _key = f"{con.FAB_TOKEN_AZURE}_expires_at"
-            case _:
-                raise CustomError(
-                    f"Invalid scope: {scope}",
-                    status_code=con.ERROR_AUTHENTICATION_FAILED,
-                )
-        # If the expiry time is not set, assume it hasn't expired
-        if _key not in self._get_auth_info():
-            return False
-        return time.time() > self._get_auth_info().get(
-            _key,
-        )
-
+        if token is None:
+            # logger.log_info("Get UPN token interactive ")
+            token = self._get_app().acquire_token_interactive(scopes=scope, prompt="select_account")
+            self.set_tenant(token.get("id_token_claims")["tid"])
+        return token.get("access_token")
+    
     def logout(self):
         self._auth_info = {
             con.FAB_AUTHORITY: con.AUTH_DEFAULT_AUTHORITY,
         }
         self.app = None
+        
+        if os.path.exists(self.cache_file):
+            os.remove(self.cache_file)
+        
         self._save_auth()
