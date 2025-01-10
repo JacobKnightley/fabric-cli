@@ -1,7 +1,8 @@
 # Spark pool examples
 
 Type: `.SparkPool`
-Dot element: `.sparkpools`
+
+Supported commands: `desc .SparkPool`
 
 - [Navigating to a Spark pool](#navigating-to-a-spark-pool)
 - [Checking if a Spark pool exists](#checking-if-a-spark-pool-exists)
@@ -36,7 +37,7 @@ fab:/ws1.Workspace/.sparkpools$ exists pool1_.SparkPool
 ```
 
 ### Getting and querying Spark pool details
-Retrieve and query Spark pool details with `-q` (JMESPath query).
+Retrieve and query Spark pool details with `-q` ([JMESPath](https://jmespath.org/) query).
 
 ```
 fab:/ws1.Workspace/.sparkpools$ get pool1.SparkPool
@@ -54,7 +55,7 @@ fab:/ws1.Workspace/.sparkpools$ ls -l
 ```
 
 ### Creating a Spark pool
-Create a Spark pool. Use optional parameters as needed; defaults apply if unspecified — see [config set]().
+Create a Spark pool. Use optional parameters as needed; defaults apply if unspecified.
 
 - Optional params: `nodeSize` (default: Small), `autoScale.maxNodeCount` (default: 1), `autoScale.minNodeCount` (default: 1).
 
@@ -62,10 +63,7 @@ Create a Spark pool. Use optional parameters as needed; defaults apply if unspec
 ```
 fab:/ws1.Workspace/.sparkpools$ create pool2.SparkPool
 
-fab:/ws1.Workspace/.sparkpools$ create pool3.SparkPool \
--P nodeSize=Medium, \
-autoScale.minNodeCount=1, \
-autoScale.maxNodeCount=3
+fab:/ws1.Workspace/.sparkpools$ create pool3.SparkPool -P nodeSize=Medium,autoScale.minNodeCount=1,autoScale.maxNodeCount=3
 ```
 
 ### Removing a Spark pool

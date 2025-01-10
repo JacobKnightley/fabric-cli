@@ -22,7 +22,7 @@ Usage examples demonstrating the use of Fabric CLI commands.
 ### Items
 
 - [Managing Items](./examples/item_examples.md)
-- [Managing Labels [admin]](./examples/label_examples.md)
+- [Managing Labels](./examples/label_examples.md)
 - [Managing Jobs](./examples/job_examples.md)
 
 ### OneLake

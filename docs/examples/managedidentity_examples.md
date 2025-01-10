@@ -11,7 +11,7 @@ Supported commands: `desc .ManagedIdentity`
 - [Removing a managed identity](#removing-a-managed-identity)  
 
 ### Navigating to a managed identity
-Navigate to a managed identity using `cd` command. Managed identities are included in `.managedidentities`. You can use relative and absolute paths based on current context.
+Navigate to a managed identity using `cd` command. Managed identities are included in `.managedidentities` within a workspace. You can use relative and absolute paths based on current context.
 
 ```
 # use absolute path
