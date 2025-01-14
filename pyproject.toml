@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=65.5.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name="fabric-cli"
+authors = [
+    { name = "Microsoft Corporation" },
+]
+version="0.1.4"
+description="Command-line tool for Microsoft Fabric"
+readme="README.md"
+requires-python=">=3.10"
+license= { text = "MIT License" }
+
+dependencies = [
+    "msal",
+    "msal_extensions",
+    "questionary",
+    "prompt_toolkit>=3.0.41",
+    "cachetools>=5.5.0",
+    "jmespath",
+    "pyyaml==6.0.2",
+]
+
+[project.scripts]
+fab = "fabric_cli.main:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"fabric_cli.core.fab_config" = ["command_support.yaml"]
+"fabric_cli.fs" = ["payloads/*"]
+
+[project.optional-dependencies]
+test = [
+    "pytest>=8.2.1",
+]
+
+[project.urls]
+Repository = "https://github.com/microsoft/fabric-cli"

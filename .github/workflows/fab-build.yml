@@ -130,24 +130,24 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Create and Activate Virtual Environment
+      - name: Create and activate Virtual Environment
         run: |
           python -m venv venv
           source venv/bin/activate
-          python -m pip install --upgrade pip 'setuptools>=65.5.1' wheel
+          pip install -r requirements.txt
 
       - name: Build package
         run: |
           source venv/bin/activate
-          python setup.py sdist
+          python -m build
 
       - name: Move built package to build folder
         run: |
           mkdir -p build
-          mv dist/fabric-cli-*.tar.gz build/
+          mv dist/fabric_cli-*.whl build/
 
       - name: Upload built package
         uses: actions/upload-artifact@v4
         with:
           name: fabric-cli-package
-          path: build/fabric-cli-*.tar.gz
+          path: build/fabric_cli-*.whl
