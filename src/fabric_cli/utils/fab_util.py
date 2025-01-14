@@ -102,7 +102,8 @@ def get_dict_from_parameter(param, value, max_depth=2, current_depth=1):
         key, rest = param.split(".", 1)
         return {key: get_dict_from_parameter(rest, value, max_depth, current_depth + 1)}
     else:
-        return {param: value}
+        clean_value = value.replace("'", "").replace('"', "")
+        return {param: clean_value}
 
 
 def merge_dicts(dict1, dict2):

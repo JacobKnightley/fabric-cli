@@ -141,6 +141,14 @@ def test_get_dict_from_params():
         "key5": "value5",
     }
 
+    params = "desc1=hi,desc2='hi',desc3=\"hi\""
+    result = utils.get_dict_from_params(params)
+    assert result == {
+        "desc1":"hi",
+        "desc2":"hi",
+        "desc3":"hi",
+    }
+
 
 def test_merge_dicts():
     dict1 = {"key1": "value1", "key2": {"key1": "value2"}}
