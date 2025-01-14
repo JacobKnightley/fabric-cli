@@ -94,3 +94,5 @@ Unassign a domain from a workspace with `-W`. Use `-f` to force.
 ```
 fab:/$ unassign .domains/domain1.Domain -W ws1.workspace -f
 ```
+
+>[See all examples](../examples.md)

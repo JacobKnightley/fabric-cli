@@ -114,25 +114,37 @@ commands:
       mv:
         supported_elements:
           - workspace
-          - item
           - onelake
-        unsupported_items:
-          - dashboard
-          - paginated_report
-          - sql_endpoint
-          - datamart
-          #- semantic_model - Commented since you can create with defintion
-          #- report         - Commented since you can create with defintion
+        supported_items: # same as export
+          - report
+          - spark_job_definition
+          - semantic_model
+          - notebook
+          - kql_dashboard
+          - data_pipeline
+          - kql_queryset
+          - eventhouse
+          - kql_database
+          - mirrored_database
+          - reflex
+          - lakehouse
       cp:
         supported_elements:
           - workspace
-          - item
           - onelake
-        unsupported_items:
-          - dashboard
-          - paginated_report
-          - sql_endpoint
-          - datamart
+        supported_items: # same as export
+          - report
+          - spark_job_definition
+          - semantic_model
+          - notebook
+          - kql_dashboard
+          - data_pipeline
+          - kql_queryset
+          - eventhouse
+          - kql_database
+          - mirrored_database
+          - reflex
+          - lakehouse
       ln:
         supported_elements:
           - onelake
@@ -175,8 +187,6 @@ commands:
           - mirrored_database
           - reflex
       import:
-        supported_elements:
-          # - workspace
         supported_items:
           - report
           - spark_job_definition
@@ -185,6 +195,10 @@ commands:
           - kql_dashboard
           - data_pipeline
           - kql_queryset
+          - eventhouse
+          - kql_database
+          - mirrored_database
+          - reflex
           # - environment TODO import -r > read a directory and import all the underlying items to a workspace.
       get:
         supported_elements:

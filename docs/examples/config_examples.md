@@ -65,3 +65,5 @@ fab:/$ config set fab_default_az_location westeurope
 # set Fabric admin 
 fab:/$ config set fab_default_az_admin fab@microsoft.com
 ```
+
+>[See all examples](../examples.md)

@@ -6,6 +6,7 @@ from fabric_cli.core.fab_hiearchy import (
     Workspace,
     Item,
     OneLakeItem,
+    ItemType,
 )
 from fabric_cli.core.fab_commands import Command
 from fabric_cli.utils import fab_util as utils
@@ -77,7 +78,7 @@ def _move_workspace_items(
 
     if not supported_items:
         raise CustomError(
-            "Move not possible. Your workspace items don't support definition",
+            "Not possible. Your workspace items don't support definition",
             fab_constant.ERROR_NOT_SUPPORTED,
         )
 
@@ -110,13 +111,7 @@ def _move_workspace_items(
                 args.from_path = f"{from_workspace_path}/{item.get_name()}"
                 args.to_path = f"{to_workspace_path}/{item.get_name()}"
 
-                if _move_item(
-                    item,
-                    new_item,
-                    args,
-                    delete_from_item=delete_from_item,
-                    rename_supported=False,
-                ):
+                if _move_item(item, new_item, args, delete_from_item=delete_from_item):
                     successful_moves = successful_moves + 1
 
             utils_ui.print("")
@@ -129,36 +124,23 @@ def _move_workspace_items(
 
 
 def _move_item_if_types_match(
-    from_context: Item,
-    to_context: Item,
-    args,
-    delete_from_item=True,
-    rename_supported=True,
+    from_context: Item, to_context: Item, args, delete_from_item=True
 ):
 
     if from_context.get_item_type() == to_context.get_item_type():
-        _move_item(
-            from_context,
-            to_context,
-            args,
-            delete_from_item=delete_from_item,
-            rename_supported=rename_supported,
-        )
+        _move_item(from_context, to_context, args, delete_from_item=delete_from_item)
     else:
         raise CustomError(
             fab_constant.WARNING_DIFFERENT_ITEM_TYPES, fab_constant.ERROR_INVALID_INPUT
         )
 
 
-def _move_item(
-    from_context: Item,
-    to_context: Item,
-    args,
-    delete_from_item=True,
-    rename_supported=True,
-):
-    # Check supported for mv
-    if not from_context.check_command_support(Command.FS_MV):
+def _move_item(from_context: Item, to_context: Item, args, delete_from_item=True):
+    # Check supported for mv or if it's a Lakehouse. A Lakehouse is whitelisted to support underlying OneLake move and copy operations
+    if (
+        not from_context.check_command_support(Command.FS_MV)
+        or from_context.get_item_type() == ItemType.LAKEHOUSE
+    ):
         raise CustomError(
             fab_constant.WARNING_NOT_SUPPORTED_ITEM, fab_constant.ERROR_NOT_SUPPORTED
         )
@@ -174,48 +156,24 @@ def _move_item(
 
     # Move with definition (across workspaces supported)
     try:
-        if from_context.check_command_support(Command.FS_EXPORT):
-            if _confirm_move(args.force):
-                utils_ui.print_grey(
-                    f"{'Moving' if delete_from_item else 'Copying'} '{args.from_path}' → '{args.to_path}'..."
+        if _confirm_move(args.force):
+            utils_ui.print_grey(
+                f"{'Moving' if delete_from_item else 'Copying'} '{args.from_path}' → '{args.to_path}'..."
+            )
+            if any(
+                target_item.get_name() == to_context.get_name()
+                for target_item in ws_items_target
+            ):
+                fab_logger.log_error(
+                    f"Item already exists: '{to_context.get_name()}'",
+                    fab_constant.ERROR_ALREADY_EXISTS,
                 )
-                if any(
-                    target_item.get_name() == to_context.get_name()
-                    for target_item in ws_items_target
-                ):
-                    fab_logger.log_error(
-                        f"Item already exists: '{to_context.get_name()}'",
-                        fab_constant.ERROR_ALREADY_EXISTS,
-                    )
-                    return False
+                return False
 
-                # Move including definition, cross ws
-                _move_item_with_definition(
-                    args, from_context, to_context, delete_from_item
-                )
+            # Move including definition, cross ws
+            _move_item_with_definition(args, from_context, to_context, delete_from_item)
     except CustomError as e:
         raise e
-        # Rename should be done through set
-        # if rename_supported:
-        #     # Rename only within the same workspace
-        #     if from_context.get_workspace_id() == to_context.get_workspace_id():
-        #         if _confirm_move(args.force):
-        #             utils_ui.print_grey(
-        #                 f"Renaming '{args.from_path}' → '{args.to_path}'..."
-        #             )
-        #             _move_item_with_definition(
-        #                 args,
-        #                 from_context,
-        #                 to_context,
-        #                 delete_from_item,
-        #                 definition=False,
-        #             )
-        #     else:
-        #         raise CustomError(
-        #             "Rename not supported across workspaces. Use the same workspace",
-        #             fab_constant.ERROR_NOT_SUPPORTED,
-        #         )
-        # else:
 
     return True
 
@@ -225,6 +183,15 @@ def _move_item(
 
 def _move_onelake(from_context: OneLakeItem, to_context: OneLakeItem, args):
 
+    # Only supported in Lakehouse
+    item: Item = from_context.get_parent()
+    item_type = item.get_item_type()
+
+    if item_type != ItemType.LAKEHOUSE:
+        raise CustomError(
+            fab_constant.WARNING_MKDIR_INVALID_ONELAKE, fab_constant.ERROR_NOT_SUPPORTED
+        )
+    
     # Extract IDs
     from_path_id, from_path_name, to_path_id, to_path_name = (
         utils.obtain_id_names_for_onelake(from_context, to_context)
@@ -294,17 +261,6 @@ def _move_item_with_definition(
                 "definition": item["definition"],
             }
         )
-    else:
-        # Obtain get the description, no definition (simple rename)
-        response = item_api.get_item(args)
-        item = json.loads(response.text)
-        payload = json.dumps(
-            {
-                "type": str(to_item.get_item_type()),
-                "description": item["description"],
-                "displayName": to_item.get_short_name(),
-            }
-        )
 
     # Create in target
     args.method = "post"
@@ -316,6 +272,7 @@ def _move_item_with_definition(
         args.ws_id = from_item.get_workspace_id()
 
         if delete_from_item:
+            args.uri = None  # empty URI to delete item since it can be completed by a LRO response
             item_api.delete_item(args, bypass_confirmation=True, debug=False)
             # Remove from mem_store
             utils_mem_store.delete_item_from_cache(from_item)
@@ -328,5 +285,3 @@ def _move_item_with_definition(
 
         if definition:
             utils_ui.print_done(f"{'Move' if delete_from_item else 'Copy'} completed")
-        else:
-            utils_ui.print_done("Rename completed")

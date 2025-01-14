@@ -58,3 +58,5 @@ fab:/$ label rm /ws1.workspace/nb1.notebook
 
 fab:/$ label rm /ws1.workspace/nb1.notebook -f
 ```
+
+>[See all examples](../examples.md)

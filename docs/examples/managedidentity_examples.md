@@ -62,3 +62,5 @@ fab:/ws1.Workspace$ rm .managedidentities/ws1.ManagedIdentity
 
 fab:/ws1.Workspace$ rm .managedidentities/ws1.ManagedIdentity -f
 ```
+
+>[See all examples](../examples.md)

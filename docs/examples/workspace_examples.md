@@ -16,6 +16,7 @@ Supported commands: `desc .Workspace`
 - [Opening a workspace in the web browser](#opening-a-workspace-in-the-web-browser)
 - [Remove a workspace and underlying items](#remove-a-workspace-and-underlying-items)
 - [Setting and updating workspace properties](#setting-and-updating-workspace-properties)
+- [Managing workspace permissions](#managing-workspace-permissions)
 
 ### Navigating to a workspace
 Navigate to a workspace using the `cd` command. You can use relative or absolute paths based on current context.
@@ -26,14 +27,17 @@ fab:/ws1.Workspace/lh1.Lakehouse$ cd /ws1.workspace
 * Switched to 'ws1.Workspace'
 
 # use relative path
-fab:/ws1.Workspace/lh1.Lakehouse$ cd ../../ws1.workspace
+fab:/ws1.Workspace/lh1.Lakehouse$ cd ../../ws1.Workspace
 * Switched to 'ws1.Workspace'
 ```
 
 ### Copying workspace items to another one
-Copy items from one workspace to another. Only items supporting definitions are included. Only works in `fab_mode = interactive`. Use `-f` to force.
+Copy items from one workspace to another. Only [items supported by export](./item_examples.md#exporting-an-item-to-local) (incl definition) are included. Only works in `fab_mode = interactive`. Use `-f` to force.
 
-TBD 
+```
+# copy items from one workspace to another one
+fab:/$ cp ws1.Workspace ws2.Workspace
+```
 
 ### Checking if a workspace exists
 Check if workspace exists.
@@ -47,14 +51,14 @@ fab:/$ exists ws1_.Workspace
 ```
 
 ### Exporting workspace items to Local
-Export items from a workspace to local. Only items with supporting definitions are included. Only works in `fab_mode = interactive`. Use `-f` to force.
+Export items from a workspace to local. Only items with supporting definitions are included. See [items supported by export](./item_examples.md#exporting-an-item-to-local). Only works in `fab_mode = interactive`. Use `-f` to force.
 
 ```
 fab:/$ export ws1.Workspace -o /tmp
 ```
 
 ### Exporting workspace items to Lakehouse
-Export items from a workspace to local. Only items with supporting definitions are included. Only works in `fab_mode = interactive`. Use `-f` to force.
+Export items from a workspace to local. Only items with supporting definitions are included. See [items supported by export](./item_examples.md#exporting-an-item-to-lakehouse). Only works in `fab_mode = interactive`. Use `-f` to force.
 
 ```
 fab:/$ export ws1.Workspace -o /ws1.Workspace/lh1.Lakehouse/Files
@@ -71,15 +75,34 @@ fab:/$ get ws1.Workspace -q sparkSettings
 fab:/$ get ws1.Workspace -q sparkSettings -o /tmp
 ```
 ### Listing workspaces and items
-List workspace items. Use `-l` for details and `-a` to include hidden elements like external data shares, managed identities, managed private endpoints, and Spark pools.
+List workspaces and workspace items. Use `-l` for details and `-a` to include hidden elements.
+
+At tenant level `-a` shows:
+
+-  [`.capacities`](./capacity_examples.md) 
+-  [`.connections`](./connection_examples.md) 
+-  [`.domains`](./domain_examples.md) 
+-  [`.gateways`](./gateway_examples.md) 
+
+At the workspace level `-a` exposes:
+
+-  [`.externaldatashares`](./externaldatashare_examples.md) 
+-  [`.managedidentities`](./managedidentity_examples.md) 
+-  [`.managedprivateendpoints`](./managedprivateendpoint_examples.md) 
+-  [`.sparkpools`](./sparkpool_examples.md)
 
 ```
+# listing workspaces
+fab:/$ ls 
+fab:/$ ls -l
+fab:/$ ls -l -a
+
+# listing workspace items
 fab:/$ ls ws1.Workspace
-
 fab:/$ ls ws1.Workspace -l
-
 fab:/$ ls ws1.Workspace -l -a
 ```
+Note: to keep those elements always visible, set `config set fab_show_hidden true`, eliminating the need for `-a`.
 
 ### Creating a workspace
 Create a workspace. Use `capacityName` to specify capacity (default: CLI-configured capacity).
@@ -91,9 +114,12 @@ fab:/$ create ws3.workspace -P capacityName=capac1
 ```
 
 ### Moving workspace items to another one
-Move items from one workspace to another. Only items supporting definitions are included. Only works in `fab_mode = interactive`. Use `-f` to force.
+Move items from one workspace to another. Only [items supported by export]() (incl definition) are included. Only works in `fab_mode = interactive`. Use `-f` to force.
 
-TBD
+```
+# move items from one workspace to another one
+fab:/$ mv ws1.Workspace ws2.Workspace
+```
 
 ### Opening a workspace in the web browser
 Open a workspace in the web browser.
@@ -125,3 +151,8 @@ fab:/$ set ws2r.Workspace -q description -i "New description"
 # update sparkSettings - runtime version
 fab:/$ set ws2r.Workspace -q sparkSettings.environment.runtimeVersion -i 1.2 -f
 ```
+
+### Managing workspace permissions
+For workspace permissions, see [using ACL for permission management](../examples/acl_examples.md).
+
+>[See all examples](../examples.md)

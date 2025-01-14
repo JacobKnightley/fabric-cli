@@ -72,7 +72,8 @@ Available items:
 ### Checking commands supported for an item (using existing item path)
 Checking command support for an existing element. Use relative or absolute paths.
 
-
 ```
 fab:/$ desc /ws1.Workspace/nb1.Notebook
 ```
+
+>[See all examples](../examples.md)

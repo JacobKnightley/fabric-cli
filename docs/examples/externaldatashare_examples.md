@@ -42,8 +42,6 @@ Retrieve and query external data share details with `-q` ([JMESPath](https://jme
 fab:/ws1.Workspace$ get .externaldatashares/lh1.Lakehouse_f9e2dd00.ExternalDataShare -q .
 ```
 
-
-
 ### Listing external data shares
 List existing external data shares, including details with `-l`.
 
@@ -61,6 +59,10 @@ Create an external data share with required parameters. Note that "External data
 ```
 # create an external data share
 fab:/ws1.Workspace$ create .externaldatashares/eds1.ExternalDataShare -P item=lh1.lakehouse,paths=[Files/csv],recipient.tenantId=00000000-0000-0000-0000-000000000000,recipient.userPrincipalName=fab@microsoft.com
+! Ensure tenant setting is enabled for External data sharing
+! External Data Share will use the Item name and the ExternalDataShare id - provided name is ignored
+Creating a new External Data Share...
+* 'lh1.Lakehouse_dbf43094.ExternalDataShare' created
 ```
 
 ### Removing an external data share
@@ -71,3 +73,5 @@ fab:/ws1.Workspace$ rm .externaldatashares/lh1.Lakehouse_f9e2dd00.ExternalDataSh
 
 fab:/ws1.Workspace$ rm .externaldatashares/lh1.Lakehouse_f9e2dd00.ExternalDataShare -f
 ```
+
+>[See all examples](../examples.md)

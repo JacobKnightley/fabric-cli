@@ -57,7 +57,7 @@ fab:/ws1.Workspace$ ls .managedprivateendpoints -l
 ### Creating a managed private endpoint
 Create a managed private endpoint (MPE) with required parameters. Note that MPEs are not auto-approved for now. Check [supported endpoints](https://learn.microsoft.com/fabric/security/security-managed-private-endpoints-create), [resource ID formats](https://learn.microsoft.com/fabric/security/security-managed-private-endpoints-create), and [subresource types](https://learn.microsoft.com/azure/private-link/private-endpoint-overview#private-link-resource).
 
-- Required params: `targetPrivateLinkResourceId`, `targetSubresourceType`.
+- Required params: `targetPrivateLinkResourceId`, and `targetSubresourceType`.
   
 ```
 # create a managed private endpoint to ADLS Gen2
@@ -73,3 +73,5 @@ fab:/ws1.Workspace$ rm .managedprivateendpoints/mpe1.ManagedPrivateEndpoint
 
 fab:/ws1.Workspace$ rm .managedprivateendpoints/mpe1.ManagedPrivateEndpoint -f
 ```
+
+>[See all examples](../examples.md)

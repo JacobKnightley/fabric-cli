@@ -24,7 +24,7 @@ $ pip install dist/fabric-cli-0.1.4.tar.gz
 $ pipx install dist/fabric-cli-0.1.4.tar.gz
 ```
 
-TODO brew, container, installers.
+TODO container. Change to from tar.gz to whl.
 
 ## Configuration
 
@@ -34,7 +34,7 @@ TODO brew, container, installers.
 
 ## Authentication
 
-Fabric CLI supports interactive and service principal authentication. To authenticate using user identity, run:
+Fabric CLI supports interactive and service principal [authentication](./docs/examples/auth_examples.md). To authenticate using user identity, run:
 
 ```bash
 $ fab auth login (command line mode) or auth login (interactive mode)

@@ -1,6 +1,6 @@
 # flags
 
-The table below summarizes Fabric's command line options. To list all comand line options, use the command:
+The table below summarizes Fabric's command line options. To list all options, use the command:
 
 ```bash
 $ fab -help 
@@ -19,17 +19,17 @@ For a list of commands available in the CLI, see the [Commands page](cheatsheet.
 | `-h, --help`        | Show help message                                     |
 | `-H, --headers`     | Set HTTP headers for `api` in key=value format        |
 | `-i, --input`       | JSON input path or inline                             |
-| `-I, --identity`    | Entra identity (UPN or SPN clientId) for `auth`       |
+| `-I, --identity`    | Entra identity       |
 | `-l, --long`        | Display details in `ls` or `dir`                      |
 | `-n, --name`        | Specify a name                                        |
 | `-o, --output`      | Specify output path                                   |
-| `-P, --params`      | Set parameters for `api` in key=value format          |
+| `-P, --params`      | Set parameters for `api` and `mkdir` in key=value format          |
 | `-p, --password`    | Service principal `clientSecret` for `auth`           |
 | `-q, --query`       | Filter JSON output with JMESPath                      |
 | `-R, --role`        | Access control role for `acl`                         |
 | `-t, --tenant`      | Tenant ID for `auth`                                  |
 | `-u, --username`    | Service principal `clientId` for `auth`               |
-| `-v, --version`     | Show fab version                                      |
+| `-v, --version`     | fab version                                      |
 | `-X, --method`      | HTTP method for `api` request                         |
 
 ###  Long-only flags

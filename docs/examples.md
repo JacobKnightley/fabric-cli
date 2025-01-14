@@ -2,6 +2,8 @@
 
 Usage examples demonstrating the use of Fabric CLI commands.
 
+For a list of commands available in the CLI, see the [Commands page](cheatsheet.md).
+
 ### Tenants
 
 - [Managing Capacities](./examples/capacity_examples.md)

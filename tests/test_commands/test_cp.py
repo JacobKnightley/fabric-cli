@@ -185,8 +185,7 @@ class TestCP:
             cp(domain.full_path, domain.full_path)
 
         # Assert
-        # TODO: fix code to ERROR_NOT_SUPPORTED when underlying code is fixed
-        assert excinfo.value.status_code == constant.ERROR_INVALID_INPUT
+        assert excinfo.value.status_code == constant.ERROR_NOT_SUPPORTED
 
 
 # region Helper Methods

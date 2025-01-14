@@ -2,6 +2,7 @@
 
 Work seamlessly with Microsoft Fabric from the command line.
 
+For a list of flags available in the CLI, see the [Flags page](flags.md).
 
 ### Core commands
 
@@ -48,7 +49,7 @@ Workspace, item and file system operations.
 $ fab -c "[command] <args> [flags]"
 ```
 
-| Subcommand | Description | Example |
+| Command | Description | Example |
 |---------|-------------|---------|
 | `assign` | Assign a resource to a workspace | `assign <path> [-W] [-f]` |
 | `cd` | Change to the specified directory | `cd <path>` |
@@ -75,7 +76,7 @@ Flags:
 - `-i, --input` : [Optional] Input, specify input file path. *Required for `import` and `set`.
 - `-l, --long` : [Optional] List details.
 - `-o, --ouput` : [Optional] Output, specify output file path. *Required for `export`.
-- `-P, --params`: [Optional] Query parameters in key=value format, separated by commas.
+- `-P, --params`: [Optional] Parameters in key=value format, separated by commas. Using `-P` only shows required and optional parameters.
 - `-q, --query` : [Optional] JMESPath query to filter. *Required for `set`.
 - `-v, --verbose` : Verbose output, all JSON properties.
 - `--type`: Shortcut type (adlsGen2, amazonS3, dataverse, googleCloudStorage, oneLake, s3Compatible).
@@ -152,7 +153,7 @@ $ fab -c "label [subcommand] <path> [flags]"
 
 | Subcommand | Description | Example |
 |---------|-------------|---------|
-| `list-local` | List labels from `fab_definition_labels` setting | `label list-local` |
+| `list-local` | List labels from `fab_local_definition_labels` setting | `label list-local` |
 | `set` |  Set a sensitivity label | `label set <path> [-n <label_name>] [-f]` |
 | `rm` (del) | Remove a sensitivity label | `label rm <path> [-f]` |
 
@@ -160,8 +161,6 @@ Flags:
 
 - `-f, --force` : [Optional] Force, no confirmation. Use with caution.
 - `-n, --name` : Sensitivity label name.
-
-**Note**: To use labels seamlessly, the CLI requires a local JSON file mapping label IDs to names. Set its path with: `config set fab_definition_labels <json_path>`.
 
 Examples:
 
@@ -172,6 +171,7 @@ $ label set /ws1.workspace/nb1.notebook -n Non-Business -f
 # remove label
 $ label rm /ws1.workspace/nb1.notebook
 ```
+**Note**: To use labels seamlessly, the CLI requires a local JSON file mapping label IDs to names. Set its path with: `config set fab_local_definition_labels <json_path>`.
 
 See [more usage examples](./examples/label_examples.md).
 
@@ -308,11 +308,9 @@ $ fab auth login
 # command_line mode using service principal auth
 $ fab -c 'auth login -u <client_id> -p <client_secret> --tenant <tenant_id>'
 ```
-
-See [more usage examples](./examples/auth_examples.md).
-
 **Note**: For Service Principal auth, ensure the following tenant settings are enabled: *"Allow service principals to use Power BI APIs"* and *"Users can access data stored in OneLake with external apps"*. The service principal must also have access to at least one workspace with an assigned role.
 
+See [more usage examples](./examples/auth_examples.md).
 
 ### fab config
 Manage configuration settings.
@@ -341,8 +339,7 @@ $ config set fab_mode command_line
 $ config clear-cache
 ```
 
-See [more usage examples](./examples/config_examples.md). See also [environment variables and settings](./environment.md).
-
+See [more usage examples](./examples/config_examples.md). See also respected [environment variables and settings](./environment.md).
 
 ### fab desc
 Show commands supported by each Fabric element or path.

@@ -142,3 +142,5 @@ Unassign a capacity from a workspace with `-W`. Use `-f` to force. You will get 
 ```
 fab:/$ unassign .capacities/capac1.Capacity -W ws1.workspace -f
 ```
+
+>[See all examples](../examples.md)

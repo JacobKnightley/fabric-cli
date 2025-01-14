@@ -67,3 +67,5 @@ fab:/ws1.Workspace/lh1.Lakehouse$ table vacuum Tables/tdelta
 # vacuum a table, custom retention period in hours
 fab:/ws1.Workspace/lh1.Lakehouse$ table vacuum Tables/tdelta --retain_n_hours 182
 ```
+
+>[See all examples](../examples.md)

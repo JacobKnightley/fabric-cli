@@ -107,3 +107,5 @@ fab:/$ cd ws1.workspace
 * Switched to 'ws1.Workspace'
 fab:/ws1.Workspace$ acl get . -q [*].principal -o lh1.lakehouse/Files
 ```
+
+>[See all examples](../examples.md)

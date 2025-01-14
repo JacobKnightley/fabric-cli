@@ -70,3 +70,5 @@ fab:/$ auth status
 # using -c
 ~$ fab -c "auth status"
 ```
+
+>[See all examples](../examples.md)

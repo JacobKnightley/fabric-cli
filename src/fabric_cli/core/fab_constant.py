@@ -17,14 +17,15 @@ AUTH_DEFAULT_AUTHORITY = "https://login.microsoftonline.com/common"
 AUTH_DEFAULT_CLIENT_ID = "1950a258-227b-4e31-a9cf-717495945fc2"
 AUTH_TENANT_AUTHORITY = "https://login.microsoftonline.com/"
 
-# Env variables, always FAB_
+# Env variables
 FAB_TOKEN = "fab_token"
 FAB_TOKEN_ONELAKE = "fab_token_onelake"
 FAB_TOKEN_AZURE = "fab_token_azure"
-FAB_REFRESH_TOKEN = "fab_refresh_token"
 FAB_SPN_CLIENT_ID = "fab_spn_client_id"
 FAB_SPN_CLIENT_SECRET = "fab_spn_client_secret"
 FAB_TENANT_ID = "fab_tenant_id"
+
+FAB_REFRESH_TOKEN = "fab_refresh_token"
 FAB_AUTHORITY = "fab_authority"
 FAB_AUTH_MODE = "fab_auth_mode"
 
@@ -40,23 +41,19 @@ FAB_DEFAULT_CAPACITY_ID = "fab_default_capacity_id"
 FAB_MODE_INTERACTIVE = "interactive"
 FAB_MODE_COMMANDLINE = "command_line"
 
-# Settings that can be set with config set
+# CLI settings
 FAB_MODE = "fab_mode"
-# FAB_OUTPUT = "fab_output"
-
-FAB_LOCAL_DEFINITION_LABELS = "fab_local_definition_labels"
-FAB_LOCAL_COMMAND_YAML = "fab_local_command_yaml"
-
 FAB_DEBUG_ENABLED = "fab_debug_enabled"
 FAB_CACHE_ENABLED = "fab_cache_enabled"
-
 FAB_SHOW_HIDDEN = "fab_show_hidden"
-
+FAB_LOCAL_DEFINITION_LABELS = "fab_local_definition_labels"
+FAB_LOCAL_COMMAND_YAML = "fab_local_command_yaml"
 FAB_DEFAULT_CAPACITY = "fab_default_capacity"
 FAB_DEFAULT_AZ_SUBSCRIPTION_ID = "fab_default_az_subscription_id"
 FAB_DEFAULT_AZ_RESOURCE_GROUP = "fab_default_az_resource_group"
 FAB_DEFAULT_AZ_LOCATION = "fab_default_az_location"
 FAB_DEFAULT_AZ_ADMIN = "fab_default_az_admin"
+# FAB_OUTPUT = "fab_output"
 
 CONFIG_KEYS = {
     FAB_MODE: [FAB_MODE_INTERACTIVE, FAB_MODE_COMMANDLINE],
@@ -112,24 +109,20 @@ WARNING_INVALID_WORKSPACE_NAME = "Invalid workspace name"
 WARNING_INVALID_WORKSPACE_TYPE = "Invalid workspace type"
 WARNING_INVALID_ITEM_NAME = "Invalid item name"
 WARNING_INVALID_ITEM_TYPE = "Invalid item type"
-
-# WARNING_OPERATION_CANCELLED = "Resource deletion cancelled"
 WARNING_NOT_SUPPORTED_ITEM = "Not supported in this item type"
 WARNING_DIFFERENT_ITEM_TYPES = "Different item types, review"
-WARNING_INVALID_PATHS = "Invalid, review from and to paths"
+WARNING_INVALID_PATHS = (
+    "Source and destination must be of the same type. Check your paths"
+)
 WARNING_INVALID_SPECIAL_CHARACTERS = (
     "Special caracters not supported for this item type"
 )
-
 WARNING_INVALID_LS_ONELAKE = "No more subdirectories supported for this item"
 WARNING_MKDIR_INVALID_ONELAKE = "Only supported within Lakehouse/Files/"
 WARNING_OPERATION_NO_RESULT = "Long Running Operation returned no result"
-
 WARNING_FABRIC_ADMIN_ROLE = "Requires Fabric admin role"
 WARNING_UNSUPPORTED_COMMAND = "Unsupported command"
-
 WARNING_NON_FABRIC_CAPACITY = "Not a Fabric capacity"
-
 
 # Error codes
 ERROR_NOT_FOUND = "NotFound"
@@ -156,7 +149,7 @@ OS_COMMANDS = {
     "mv": {"windows": "move", "unix": "mv"},
     "cp": {"windows": "copy", "unix": "cp"},
     "ln": {
-        "windows": "mklink",  # 'mklink' is used for symbolic links in Windows
+        "windows": "mklink",
         "unix": "ln",
     },
     "clear": {

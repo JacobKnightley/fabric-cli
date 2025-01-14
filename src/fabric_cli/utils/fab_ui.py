@@ -151,10 +151,13 @@ def print_api_response(response, headers=False):
         print_grey("Headers:")
         pretty_headers = json.dumps(dict(response.headers), indent=2)
         print_grey(pretty_headers)
-    data = json.loads(response.text)
-    pretty_json = json.dumps(data, indent=2)
-    print_grey("Response:")
-    print_grey(pretty_json)
+    if response.text.strip():  # Ensure it's not empty or just whitespace
+        data = json.loads(response.text)
+        pretty_json = json.dumps(data, indent=2)
+        print_grey("Response:")
+        print_grey(pretty_json)
+    else:
+        print_grey("Response: (Empty)")
 
 
 def format_unix_style_field(fields, widths):
