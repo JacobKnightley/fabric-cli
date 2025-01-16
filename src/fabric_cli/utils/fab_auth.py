@@ -9,12 +9,12 @@ from fabric_cli.core import fab_constant as con
 from fabric_cli.utils.fab_custom_exception import CustomError
 from fabric_cli.core import fab_state_config as config
 from fabric_cli.utils import fab_ui as utils_ui
+from fabric_cli.core import fab_state_config
 from msal_extensions import (
     PersistedTokenCache,
     build_encrypted_persistence,
     FilePersistence,
 )
-
 
 # https://msal-python.readthedocs.io/en/latest/
 
@@ -94,14 +94,20 @@ class FabAuth:
             persistence = build_encrypted_persistence(self.cache_file)
 
             # fab_logger.log_info("Using encrypted cache ")
+
         except Exception as e:
             fab_logger.log_debug(f"Error using encrypted cache: {e}")
-            fab_logger.log_warning("Fallback to plain text cache file")
-            # Fallback to non-encrypted file-based token cache
-            persistence = FilePersistence(self.cache_file)
 
-            # fab_logger.log_info("Fallback using non-encrypted cache ")
-
+            if fab_state_config.get_config(con.FAB_ENCRYPTION_FALLBACK_ENABLED) == "true":
+                fab_logger.log_warning("Using plain text auth tokens storage")
+                # Fallback to non-encrypted file-based token cache
+                persistence = FilePersistence(self.cache_file)
+            else:
+                raise CustomError(
+                    "Error using encrypted cache. Run 'config set fab_encryption_fallback_enabled true' to allow plain text auth tokens storage fallback",
+                    status_code=con.ERROR_AUTHENTICATION_FAILED,
+                )
+        
         return persistence
 
     def _get_app(self) -> msal.ClientApplication:
@@ -249,14 +255,14 @@ class FabAuth:
                     status_code=con.ERROR_AUTHENTICATION_FAILED,
                 )
 
-    def get_access_token(self, scope, interactive_renew=False) -> str:
-        if self._get_auth_property(con.FAB_AUTH_MODE) == "service_principal":
-            # logger.log_info("Get SPN token silently ")
-            token = self._get_app().acquire_token_silent(scopes=scope, account=None)
+    def get_access_token(self, scope, interactive_renew=True) -> str:
+        if (self._get_auth_property(con.FAB_AUTH_MODE) == "service_principal"):
+
+            # logger.log_info("Get SPN token for client ")
+            token = self._get_app().acquire_token_for_client(scopes=scope)
 
             if token is None:
-                # logger.log_info("Get SPN token for client ")
-                token = self._get_app().acquire_token_for_client(scopes=scope)
+                return ""
 
             return token.get("access_token")
 
@@ -272,12 +278,16 @@ class FabAuth:
         # logger.log_info("Get UPN token silent ")
         token = self._get_app().acquire_token_silent(scopes=scope, account=account)
 
-        if token is None:
+        if token is None and interactive_renew:
             # logger.log_info("Get UPN token interactive ")
             token = self._get_app().acquire_token_interactive(
                 scopes=scope, prompt="select_account"
             )
             self.set_tenant(token.get("id_token_claims")["tid"])
+
+        if token is None:
+            return ""
+
         return token.get("access_token")
 
     def logout(self):

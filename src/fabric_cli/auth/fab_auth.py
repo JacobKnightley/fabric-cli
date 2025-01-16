@@ -101,10 +101,9 @@ def logout(args):
 def status(args):
     auth = FabAuth()
     tenant_id = auth.get_tenant_id()
-    auth_file_path = auth._get_auth_file()
 
     def __get_token_info(scope):
-        token = auth.get_access_token(scope)
+        token = auth.get_access_token(scope, interactive_renew=False)
         if isinstance(token, str):
             token = token.encode()  # Ensure bytes type
         return _get_token_info_from_bearer_token(token) if token else {}
@@ -115,7 +114,7 @@ def status(args):
     oid = token_info.get("oid") or "N/A"
 
     def __mask_token(scope):
-        token = auth._get_token(scope)
+        token = auth.get_access_token(scope, interactive_renew=False)
         if isinstance(token, str):
             token = token.encode()  # Ensure bytes type
         return (

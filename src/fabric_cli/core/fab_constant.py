@@ -46,6 +46,7 @@ FAB_MODE = "fab_mode"
 FAB_DEBUG_ENABLED = "fab_debug_enabled"
 FAB_CACHE_ENABLED = "fab_cache_enabled"
 FAB_SHOW_HIDDEN = "fab_show_hidden"
+FAB_ENCRYPTION_FALLBACK_ENABLED = "fab_encryption_fallback_enabled"
 FAB_LOCAL_DEFINITION_LABELS = "fab_local_definition_labels"
 FAB_LOCAL_COMMAND_YAML = "fab_local_command_yaml"
 FAB_DEFAULT_CAPACITY = "fab_default_capacity"
@@ -61,6 +62,7 @@ CONFIG_KEYS = {
     FAB_DEBUG_ENABLED: ["false", "true"],
     FAB_CACHE_ENABLED: ["false", "true"],
     FAB_SHOW_HIDDEN: ["false", "true"],
+    FAB_ENCRYPTION_FALLBACK_ENABLED: ["false", "true"],
     FAB_LOCAL_DEFINITION_LABELS: [],
     FAB_LOCAL_COMMAND_YAML: [],
     FAB_DEFAULT_CAPACITY: [],

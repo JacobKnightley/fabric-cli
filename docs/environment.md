@@ -24,3 +24,4 @@ Current respected settings:
 | `fab_default_az_resource_group`  | Azure resource group for capacities         | `VARCHAR`  |         |
 | `fab_default_az_location`       | Azure location for capacities                | `VARCHAR`  |         |
 | `fab_default_az_admin`          | Fabric admin email for capacities            | `VARCHAR`  |         |
+| `fab_encryption_fallback_enabled` | Enable fallback to plain text tokens storage | `BOOLEAN`  | `false` |
