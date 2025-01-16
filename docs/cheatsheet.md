@@ -188,8 +188,8 @@ $ fab -c "job [subcommand] <path> [flags]"
 | `run` | Run an item (sync) | `job run <path> [-i <json_path>]` |
 | `run-cancel` | Cancel an item or scheduled run | `job run-cancel <path> [--id <id>] [--schedule]` |
 | `run-list` | Retrieve the status of an item or sheduled job run | `job run-list <path> [--schedule]` |
-| `run-update` | Update a scheduled job | `job run-update <path> [--id <id>] [-i <json_path>] [--enable] [--disable]` |
-| `run-sch` | Schedule a job for an item | `job run-sch <path> [-i <json_path>*] [--enable]` |
+| `run-update` | Update a scheduled job | `job run-update <path> [--id <id>] [-i <json_path>] [--type <type>] [--interval <interval>] [--start <utc_timestamp>] [--end <utc_timestamp>] [--days <days>] [--enable] [--disable]` |
+| `run-sch` | Schedule a job for an item | `job run-sch <path> [-i <json_path>*] [--type <type>] [--interval <interval>] [--start <utc_timestamp>] [--end <utc_timestamp>] [--days <days>] [--enable]` |
 | `run-status` | Get details of an item or sheduled job run |  `job run-status <path> [--id <id>] [--schedule]` |
 
 Flags:
@@ -198,11 +198,32 @@ Flags:
 - `--id` : Job Schedule or Execution ID.
 - `-i, --input` : [Optional] JSON payload, inline or path. *Required for `run-sch`.
 - `--schedule` : [Optional] Schedule runs.
+- `--type`: [Optional] Type of schedule (cron, daily, weekly) *Required for `run-sch` if input missing.
+- `--interval`: [Optional] Interval in minutes or time list.
+- `--start`: [Optional] Start date and time in UTC.
+- `--end`: [Optional] End date and time in UTC
+- `--days`: [Optional] Days of the week.
 
 Examples:
 
 ```
-TBD Jorge
+# Run a pipeline async",
+$ job start pip1.datapipeline
+
+# run a notebook sync with parameters
+$ job run nb1.notebook -P string_param:string=new_value,int_param:int=10,float_param:float=0.1234,bool_param:bool=true
+
+# Get the list of instance runs of a notebook
+$ job run-list nb1.notebook 
+
+# Check the status of an instance job
+$ job run-status nb1.notebook --id 45376d08-6d94-4875-89e9-ec4020ee4830
+
+# Cancel an instance job
+$ job run-cancel nb1.notebook --id 45376d08-6d94-4875-89e9-ec4020ee4830
+
+# Schedule and enable a notebook job
+$ job run-sch nb1.notebook --type weekly --interval 19:43,22:00 --days Monday,Tuesday --start 2024-12-15T09:00:00 --end 2025-12-15T09:00:00 --enable
 ```
 
 See [more usage examples](./examples/job_examples.md).

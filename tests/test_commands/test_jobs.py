@@ -1,0 +1,837 @@
+import json
+import os
+import uuid
+import pytest
+import argparse
+import re
+from time import sleep
+
+import fabric_cli.jobs.fab_jobs_run as fab_jobs_run
+import fabric_cli.jobs.fab_jobs_run_status as fab_jobs_run_status
+import fabric_cli.jobs.fab_jobs_run_list as fab_jobs_run_list
+import fabric_cli.jobs.fab_jobs_run_cancel as fab_jobs_run_cancel
+import fabric_cli.jobs.fab_jobs_run_sch as fab_jobs_run_sch
+import fabric_cli.jobs.fab_jobs_run_update as fab_jobs_run_update
+import fabric_cli.jobs.fab_jobs as fab_jobs
+from fabric_cli.core import fab_constant as constant
+from fabric_cli.utils import fab_handle_context as handle_context
+from fabric_cli.core.fab_types import (
+    ItemType,
+    VirtualItemType,
+    VirtualItemContainerType,
+)
+import fabric_cli.core.fab_state_config as state_config
+from fabric_cli.utils.fab_custom_exception import CustomError
+import fabric_cli.fs.fab_fs_set as fab_fs_set
+from fabric_cli.utils import fab_storage as utils_storage
+
+
+class TestJobs:
+    # region JOB RUN
+    def test_run_job_notebook_empty_failure(self, item_factory, mock_questionary_print):
+        # Create an empty Notebook
+        notebook = item_factory(ItemType.NOTEBOOK)
+        # Execute command
+        job_run(notebook.full_path)
+
+        # Extract the arguments passed to the mock
+        calls = mock_questionary_print.call_args_list
+        mock_questionary_print.assert_called()
+
+        # Assert that the first call to the mock was to create the Notebook
+        assert calls[0].args[0] == f"Creating a new Notebook..."
+
+        # Assert taht the second call to the mock was to run the Notebook
+        regex = r"∟ Job instance '(.*)' created"
+        assert re.match(regex, calls[1].args[0])
+
+        # The third and forth call are columns headers and separator
+
+        # Assert that the fifth call to the mock was the completition message
+        assert calls[4].args[0].split()[2] == "RunNotebook"
+        assert calls[4].args[0].split()[3] == "Manual"
+        assert calls[4].args[0].split()[4] == "Failed"
+        assert "Notebook content is empty" in calls[4].args[0]
+
+    def test_run_job_notebook(self, item_factory, mock_questionary_print):
+        # Get the current path of the notebook
+        nb_path = os.path.join(
+            os.path.dirname(os.path.realpath(__file__)),
+            "data/sample_items/example.Notebook",
+        )
+        notebook = item_factory(ItemType.NOTEBOOK, content_path=nb_path)
+        # Execute command
+        job_run(notebook.full_path)
+
+        # Extract the arguments passed to the mock
+        calls = mock_questionary_print.call_args_list
+        mock_questionary_print.assert_called()
+
+        # Assert that the first call to the mock was to create the Notebook
+        assert calls[0].args[0] == f"Importing '{nb_path}' → '{notebook.full_path}'..."
+
+        # Assert that the second call to the mock was to run the Notebook
+        regex = r"∟ Job instance '(.*)' created"
+        assert re.match(regex, calls[1].args[0])
+        job_instance_id = re.match(regex, calls[1].args[0]).group(1)
+
+        # All the calls in between are NotStarted or Running status
+
+        # Assert that the last call to the mock was the completition message
+        assert calls[-1].args[0].split()[4] == "Completed"
+
+        # Get the job runs
+        job_run_status(notebook.full_path, job_instance_id)
+
+        calls = mock_questionary_print.call_args_list
+
+        # Assert that the last call to the mock was the completition message
+        assert calls[-1].args[0].split()[2] == "RunNotebook"
+        assert calls[-1].args[0].split()[3] == "Manual"
+        assert calls[-1].args[0].split()[4] == "Completed"
+
+    def test_start_job_notebook_and_cancel(self, item_factory, mock_questionary_print):
+        # Get the current path of the notebook
+        nb_path = os.path.join(
+            os.path.dirname(os.path.realpath(__file__)),
+            "data/sample_items/example.Notebook",
+        )
+        notebook = item_factory(ItemType.NOTEBOOK, content_path=nb_path)
+        # Execute command
+        job_start(notebook.full_path)
+
+        # Extract the arguments passed to the mock
+        calls = mock_questionary_print.call_args_list
+        mock_questionary_print.assert_called()
+
+        # Assert that the first call to the mock was to create the Notebook
+        assert calls[0].args[0] == f"Importing '{nb_path}' → '{notebook.full_path}'..."
+
+        # Assert that the second call to the mock was to run the Notebook
+        regex = r"→ To see status run 'job run-status (.+) --id (.+)'"
+        assert re.match(regex, calls[1].args[0])
+        job_instance_id = re.match(regex, calls[1].args[0]).group(2)
+
+        # Get the job status
+        sleep(
+            2
+        )  # Sleep to avoid rely => No notebook execution state found in database for the runId ...
+        job_run_status(notebook.full_path, job_instance_id)
+        # Assert that the last call to the mock was the completition message
+        calls = mock_questionary_print.call_args_list
+        assert calls[-1].args[0].split()[2] == "RunNotebook"
+        assert calls[-1].args[0].split()[3] == "Manual"
+        assert (
+            calls[-1].args[0].split()[4] == "NotStarted"
+            or calls[-1].args[0].split()[4] == "Running"
+        )
+
+        # Cancel the job
+        job_run_cancel(notebook.full_path, job_instance_id)
+        # Assert that the last call to the mock was the completition message
+        calls = mock_questionary_print.call_args_list
+        assert calls[-1].args[0].split()[4] == "Cancelled"
+
+        # Get the job status
+        sleep(
+            2
+        )  # Sleep to avoid rely => No notebook execution state found in database for the runId ...
+        job_run_status(notebook.full_path, job_instance_id)
+        # Assert that the last call to the mock was the completition message
+        calls = mock_questionary_print.call_args_list
+        assert calls[-1].args[0].split()[2] == "RunNotebook"
+        assert calls[-1].args[0].split()[3] == "Manual"
+        assert calls[-1].args[0].split()[4] == "Cancelled"
+
+    def test_run_sch_notebook_no_params_failure(
+        self, item_factory, mock_questionary_print
+    ):
+        # Get the current path of the notebook
+        nb_path = os.path.join(
+            os.path.dirname(os.path.realpath(__file__)),
+            "data/sample_items/example.Notebook",
+        )
+        notebook = item_factory(ItemType.NOTEBOOK, content_path=nb_path)
+        # Execute command
+        with pytest.raises(CustomError) as excinfo:
+            job_sch(notebook.full_path)
+        assert "Schedule configuration is required for schedule creation" in str(
+            excinfo.value
+        )
+
+    def test_run_sch_notebook(self, item_factory, mock_questionary_print):
+        # Get the current path of the notebook
+        nb_path = os.path.join(
+            os.path.dirname(os.path.realpath(__file__)),
+            "data/sample_items/example.Notebook",
+        )
+        notebook = item_factory(ItemType.NOTEBOOK, content_path=nb_path)
+        # Execute command
+        config = "{'type': 'Cron', 'startDateTime': '2024-04-28T00:00:00', 'endDateTime': '2024-04-30T23:59:00', 'localTimeZoneId': 'Central Standard Time', 'interval': 10}"
+        job_sch(
+            notebook.full_path,
+            input="{'enabled': true, 'configuration': " + config + "}",
+        )
+
+        # List the job runs
+        sleep(2)
+        job_run_list(notebook.full_path, schedule=True)
+
+        calls = mock_questionary_print.call_args_list
+        mock_questionary_print.assert_called()
+        assert config in calls[-1].args[0]
+        assert calls[-1].args[0].split()[1] == "True"
+
+        # Disable the schedule
+        schedule_id = calls[-1].args[0].split()[0]
+        job_update(notebook.full_path, schedule_id, disable=False)
+        sleep(2)
+        job_run_list(notebook.full_path, schedule=True)
+
+        calls = mock_questionary_print.call_args_list
+        assert calls[-1].args[0].split()[1] == "False"
+
+        # Change the schedule
+        # --type weekly --interval 19:43,22:00 --days Monday,Tuesday --start 2024-12-15T09:00:00 --end 2024-12-16T09:00:00 --enable
+        new_config = "{'type': 'Weekly', 'startDateTime': '2024-12-15T09:00:00', 'endDateTime': '2024-12-16T09:00:00', 'localTimeZoneId': 'UTC', 'times': ['19:43', '22:00'], 'weekdays': ['Monday', 'Tuesday']}"
+        job_update(
+            notebook.full_path,
+            schedule_id,
+            type="Weekly",
+            interval="19:43,22:00",
+            days="Monday,Tuesday",
+            start="2024-12-15T09:00:00",
+            end="2024-12-16T09:00:00",
+            enable=True,
+        )
+        sleep(2)
+        job_run_list(notebook.full_path, schedule=True)
+
+        calls = mock_questionary_print.call_args_list
+        assert calls[-1].args[0].split()[1] == "True"
+        assert new_config in calls[-1].args[0]
+
+    def test_run_schedule_notebook_wrong_params_failure(
+        self, item_factory, mock_questionary_print
+    ):
+        # Get the current path of the notebook
+        nb_path = os.path.join(
+            os.path.dirname(os.path.realpath(__file__)),
+            "data/sample_items/example.Notebook",
+        )
+        notebook = item_factory(ItemType.NOTEBOOK, content_path=nb_path)
+
+        # Execute command
+        config = "{'type': 'Cron', 'startDateTime': '2024-04-28T00:00:00', 'endDateTime': '2024-04-30T23:59:00', 'localTimeZoneId': 'Central Standard Time', 'interval': 10}"
+        with pytest.raises(CustomError) as excinfo:
+            job_sch(
+                notebook.full_path,
+                input="{'enabled': true, 'configuration': " + config + "}",
+                type="Weekly",
+            )
+        assert "Cannot use input in combination with schedule parameters" in str(
+            excinfo.value
+        )
+
+        with pytest.raises(CustomError) as excinfo:
+            job_sch(notebook.full_path, type="Weekly", interval="19:43,22:00")
+        assert (
+            "`type`, `interval`, `start`, and `end` are required parameters for schedule creation"
+            in str(excinfo.value)
+        )
+
+        with pytest.raises(CustomError) as excinfo:
+            job_sch(
+                notebook.full_path,
+                type="Cron",
+                interval="19:43,22:00",
+                start="2024-12-15T09:00:00",
+                end="2024-12-16T09:00:00",
+            )
+        assert "Invalid format for interval: 19:43,22:00. Must be an integer" in str(
+            excinfo.value
+        )
+
+        with pytest.raises(CustomError) as excinfo:
+            job_sch(
+                notebook.full_path,
+                type="Cron",
+                interval="10",
+                start="2024-12-15 09:00",
+                end="2024-12-16T09:00:00",
+            )
+        assert (
+            "Invalid timestamp format: 2024-12-15 09:00. Must be in the format yyyy-MM-ddTHH:mm:ss"
+            in str(excinfo.value)
+        )
+
+        with pytest.raises(CustomError) as excinfo:
+            job_sch(
+                notebook.full_path,
+                type="Cron",
+                interval="10",
+                start="15/12/2024 09:00:00",
+                end="2024-12-16T09:00:00",
+            )
+        assert (
+            "Invalid timestamp format: 15/12/2024 09:00:00. Must be in the format yyyy-MM-ddTHH:mm:ss"
+            in str(excinfo.value)
+        )
+
+    def test_run_schedule_update_notebook_wrong_params_failure(
+        self, item_factory, mock_questionary_print
+    ):
+        # Get the current path of the notebook
+        nb_path = os.path.join(
+            os.path.dirname(os.path.realpath(__file__)),
+            "data/sample_items/example.Notebook",
+        )
+        notebook = item_factory(ItemType.NOTEBOOK, content_path=nb_path)
+
+        config = "{'type': 'Cron', 'startDateTime': '2024-04-28T00:00:00', 'endDateTime': '2024-04-30T23:59:00', 'localTimeZoneId': 'Central Standard Time', 'interval': 10}"
+        job_sch(
+            notebook.full_path,
+            input="{'enabled': true, 'configuration': " + config + "}",
+        )
+
+        # List the job runs
+        job_run_list(notebook.full_path, schedule=True)
+
+        calls = mock_questionary_print.call_args_list
+        mock_questionary_print.assert_called()
+        assert config in calls[-1].args[0]
+        assert calls[-1].args[0].split()[1] == "True"
+
+        # Disable the schedule
+        schedule_id = calls[-1].args[0].split()[0]
+
+        # Execute command
+        config = "{'type': 'Cron', 'startDateTime': '2024-04-28T00:00:00', 'endDateTime': '2024-04-30T23:59:00', 'localTimeZoneId': 'Central Standard Time', 'interval': 10}"
+        with pytest.raises(CustomError) as excinfo:
+            job_update(
+                notebook.full_path,
+                schedule_id,
+                input="{'enabled': true, 'configuration': " + config + "}",
+                type="Weekly",
+            )
+        assert "Cannot use input in combination with schedule parameters" in str(
+            excinfo.value
+        )
+
+        with pytest.raises(CustomError) as excinfo:
+            job_update(
+                notebook.full_path, schedule_id, type="Weekly", interval="19:43,22:00"
+            )
+        assert (
+            "`type`, `interval`, `start`, and `end` are required parameters for schedule creation"
+            in str(excinfo.value)
+        )
+
+        with pytest.raises(CustomError) as excinfo:
+            job_update(
+                notebook.full_path,
+                schedule_id,
+                type="Cron",
+                interval="19:43,22:00",
+                start="2024-12-15T09:00:00",
+                end="2024-12-16T09:00:00",
+            )
+        assert "Invalid format for interval: 19:43,22:00. Must be an integer" in str(
+            excinfo.value
+        )
+
+        with pytest.raises(CustomError) as excinfo:
+            job_update(
+                notebook.full_path,
+                schedule_id,
+                type="Cron",
+                interval="10",
+                start="2024-12-15 09:00",
+                end="2024-12-16T09:00:00",
+            )
+        assert (
+            "Invalid timestamp format: 2024-12-15 09:00. Must be in the format yyyy-MM-ddTHH:mm:ss"
+            in str(excinfo.value)
+        )
+
+        with pytest.raises(CustomError) as excinfo:
+            job_update(
+                notebook.full_path,
+                schedule_id,
+                type="Cron",
+                interval="10",
+                start="15/12/2024 09:00:00",
+                end="2024-12-16T09:00:00",
+            )
+        assert (
+            "Invalid timestamp format: 15/12/2024 09:00:00. Must be in the format yyyy-MM-ddTHH:mm:ss"
+            in str(excinfo.value)
+        )
+
+    def test_run_spark_job(self, item_factory, mock_questionary_print):
+        data_path = os.path.join(os.path.dirname(os.path.realpath(__file__)), "data")
+        sj_path = os.path.join(
+            data_path, "sample_items", "Param_Test_SparkJob.SparkJobDefinition"
+        )
+        spark_jd = item_factory(ItemType.SPARK_JOB_DEFINITION, content_path=sj_path)
+        fb_sjd = handle_context.get_command_context(spark_jd.full_path)
+        fb_workspace = fb_sjd.get_parent()
+
+        lakehouse = item_factory(ItemType.LAKEHOUSE)
+        lakehouse_id = handle_context.get_command_context(lakehouse.full_path).get_id()
+        set_cmd(
+            spark_jd.full_path,
+            "definition.parts[0].payload.defaultLakehouseArtifactId",
+            lakehouse_id,
+        )
+        # Upload the main executable file to the Lakehouse
+        exec_file_path = os.path.join(data_path, "sample_code", "spark_job_simple.py")
+        # Load the content of the file
+        # Ref: https://learn.microsoft.com/en-us/fabric/data-engineering/spark-job-definition-api#upload-the-main-definition-file-and-other-lib-files
+        with open(exec_file_path, "r") as file:
+            payload = file.read()
+            export_path = {
+                "type": "sparkJobDefinition",
+                "path": f"{fb_sjd.get_path_id()}/Main/{os.path.basename(exec_file_path)}",
+            }
+            utils_storage.write_to_storage(export_path, payload, export=False)
+        # Ref: https://learn.microsoft.com/en-us/fabric/data-engineering/spark-job-definition-api#update-the-spark-job-definition-item-with-the-onelake-url-of-the-main-definition-file-and-other-lib-files
+        abfss_path = f"abfss://{fb_workspace.get_id()}@onelake.dfs.fabric.microsoft.com/{fb_sjd.get_id()}/Main/{os.path.basename(exec_file_path)}"
+        set_cmd(
+            spark_jd.full_path, "definition.parts[0].payload.executableFile", abfss_path
+        )
+
+        job_run(spark_jd.full_path)
+
+        # Extract the arguments passed to the mock
+        calls = mock_questionary_print.call_args_list
+        mock_questionary_print.assert_called()
+        assert calls[-1].args[0] == "∟ Job instance status: Completed"
+
+    def test_run_pipeline(self, item_factory, mock_questionary_print):
+        lakehouse = item_factory(ItemType.LAKEHOUSE)
+        fb_lakehouse = handle_context.get_command_context(lakehouse.full_path)
+        lakehouse_id = fb_lakehouse.get_id()
+        workspace_id = fb_lakehouse.get_parent().get_id()
+
+        items_path = os.path.join(
+            os.path.dirname(os.path.realpath(__file__)),
+            "data/sample_items",
+        )
+
+        lakehouse_dependency = {
+            "default_lakehouse": lakehouse_id,
+            "default_lakehouse_name": lakehouse.display_name,
+            "default_lakehouse_workspace_id": workspace_id,
+        }
+        nb_path = os.path.join(items_path, "Param_Test_Notebook.Notebook")
+        nb_content_path = os.path.join(nb_path, "notebook-content.ipynb")
+        nb_json = json.loads(open(nb_content_path).read())
+        nb_json["metadata"]["dependencies"]["lakehouse"] = lakehouse_dependency
+        json.dump(nb_json, open(nb_content_path, "w"))
+
+        notebook = item_factory(ItemType.NOTEBOOK, content_path=nb_path)
+
+        fb_notebook = handle_context.get_command_context(notebook.full_path)
+        notebook_id = fb_notebook.get_id()
+        ws_id = fb_notebook.get_parent().get_id()
+
+        pipeline_path = os.path.join(items_path, "Param_Test_Pipeline.DataPipeline")
+        pipeline_content_path = os.path.join(pipeline_path, "pipeline-content.json")
+
+        # Load the pipeline json file, and update the notebookId and workspace
+        pipeline_json = json.loads(open(pipeline_content_path).read())
+        pipeline_json["properties"]["activities"][0]["typeProperties"][
+            "notebookId"
+        ] = notebook_id
+        pipeline_json["properties"]["activities"][0]["typeProperties"][
+            "workspaceId"
+        ] = ws_id
+        json.dump(pipeline_json, open(pipeline_content_path, "w"))
+
+        pipeline = item_factory(ItemType.DATA_PIPELINE, content_path=pipeline_path)
+
+        job_run(pipeline.full_path)
+
+        # Extract the arguments passed to the mock
+        calls = mock_questionary_print.call_args_list
+        mock_questionary_print.assert_called()
+        assert calls[-1].args[0] == "∟ Job instance status: Completed"
+
+    def test_run_param_job(self, item_factory, mock_questionary_print):
+        lakehouse = item_factory(ItemType.LAKEHOUSE)
+        fb_lakehouse = handle_context.get_command_context(lakehouse.full_path)
+        lakehouse_id = fb_lakehouse.get_id()
+        workspace_id = fb_lakehouse.get_parent().get_id()
+
+        # Configure and run the notebook
+
+        lakehouse_dependency = {
+            "default_lakehouse": lakehouse_id,
+            "default_lakehouse_name": lakehouse.display_name,
+            "default_lakehouse_workspace_id": workspace_id,
+        }
+        nb_path = os.path.join(
+            os.path.dirname(os.path.realpath(__file__)),
+            "data/sample_items/Param_Test_Notebook.Notebook",
+        )
+        nb_content_path = os.path.join(nb_path, "notebook-content.ipynb")
+        nb_json = json.loads(open(nb_content_path).read())
+        nb_json["metadata"]["dependencies"]["lakehouse"] = lakehouse_dependency
+        json.dump(nb_json, open(nb_content_path, "w"))
+
+        notebook = item_factory(ItemType.NOTEBOOK, content_path=nb_path)
+
+        _params = [
+            "string_param:string=new_value",
+            "int_param:int=10",
+            "float_param:float=0.1234",
+            "bool_param:bool=true",
+        ]
+        job_run(notebook.full_path, params=",".join(_params))
+
+        # TODO: How we can check the output of the notebook??
+
+        # Extract the arguments passed to the mock
+        calls = mock_questionary_print.call_args_list
+        mock_questionary_print.assert_called()
+        assert calls[-1].args[0] == "∟ Job instance status: Completed"
+
+        # Configure and run the pipeline
+
+        fb_notebook = handle_context.get_command_context(notebook.full_path)
+        notebook_id = fb_notebook.get_id()
+        ws_id = fb_notebook.get_parent().get_id()
+
+        pipeline_path = os.path.join(
+            os.path.dirname(os.path.realpath(__file__)),
+            "data/sample_items/Param_Test_Pipeline.DataPipeline",
+        )
+        pipeline_content_path = os.path.join(pipeline_path, "pipeline-content.json")
+
+        # Load the pipeline json file, and update the notebookId and workspace
+        pipeline_json = json.loads(open(pipeline_content_path).read())
+        pipeline_json["properties"]["activities"][0]["typeProperties"][
+            "notebookId"
+        ] = notebook_id
+        pipeline_json["properties"]["activities"][0]["typeProperties"][
+            "workspaceId"
+        ] = ws_id
+        json.dump(pipeline_json, open(pipeline_content_path, "w"))
+
+        pipeline = item_factory(ItemType.DATA_PIPELINE, content_path=pipeline_path)
+
+        _params = [
+            "string_param:string=new_value",
+            "int_param:int=10",
+            "float_param:float=0.1234",
+            "bool_param:bool=true",
+            'obj_param:object={"key":{"key":2},"key":"value"}',
+            "array_param:array=[1,2,3]",
+            "secstr_param:secureString=secret",
+        ]
+        job_run(pipeline.full_path, params=",".join(_params))
+
+        # Check the output with a get command??
+
+        # Extract the arguments passed to the mock
+        calls = mock_questionary_print.call_args_list
+        mock_questionary_print.assert_called()
+        assert calls[-1].args[0] == "∟ Job instance status: Completed"
+
+    def test_run_invalid_param_types_failure(
+        self, item_factory, mock_questionary_print
+    ):
+        lakehouse = item_factory(ItemType.LAKEHOUSE)
+        fb_lakehouse = handle_context.get_command_context(lakehouse.full_path)
+        lakehouse_id = fb_lakehouse.get_id()
+        workspace_id = fb_lakehouse.get_parent().get_id()
+
+        # Configure and run the notebook
+
+        lakehouse_dependency = {
+            "default_lakehouse": lakehouse_id,
+            "default_lakehouse_name": lakehouse.display_name,
+            "default_lakehouse_workspace_id": workspace_id,
+        }
+        nb_path = os.path.join(
+            os.path.dirname(os.path.realpath(__file__)),
+            "data/sample_items/Param_Test_Notebook.Notebook",
+        )
+        nb_content_path = os.path.join(nb_path, "notebook-content.ipynb")
+        nb_json = json.loads(open(nb_content_path).read())
+        nb_json["metadata"]["dependencies"]["lakehouse"] = lakehouse_dependency
+        json.dump(nb_json, open(nb_content_path, "w"))
+
+        notebook = item_factory(ItemType.NOTEBOOK, content_path=nb_path)
+
+        _params = ["string_param:string=new_value", "wrong_param:nonvalid=10"]
+        with pytest.raises(CustomError) as excinfo:
+            job_run(notebook.full_path, params=",".join(_params))
+        assert "Invalid parameter type: nonvalid" in str(excinfo.value)
+
+        _params = ["int_param:int=string_value"]
+        with pytest.raises(CustomError) as excinfo:
+            job_run(notebook.full_path, params=",".join(_params))
+        assert "Invalid value for parameter int_param of type int: string_value" in str(
+            excinfo.value
+        )
+
+        # Configure and run the pipeline
+
+        fb_notebook = handle_context.get_command_context(notebook.full_path)
+        notebook_id = fb_notebook.get_id()
+        ws_id = fb_notebook.get_parent().get_id()
+
+        pipeline_path = os.path.join(
+            os.path.dirname(os.path.realpath(__file__)),
+            "data/sample_items/Param_Test_Pipeline.DataPipeline",
+        )
+        pipeline_content_path = os.path.join(pipeline_path, "pipeline-content.json")
+
+        # Load the pipeline json file, and update the notebookId and workspace
+        pipeline_json = json.loads(open(pipeline_content_path).read())
+        pipeline_json["properties"]["activities"][0]["typeProperties"][
+            "notebookId"
+        ] = notebook_id
+        pipeline_json["properties"]["activities"][0]["typeProperties"][
+            "workspaceId"
+        ] = ws_id
+        json.dump(pipeline_json, open(pipeline_content_path, "w"))
+
+        pipeline = item_factory(ItemType.DATA_PIPELINE, content_path=pipeline_path)
+
+        _params = ["string_param:string=new_value", "wrong_param:nonvalid=10"]
+        with pytest.raises(CustomError) as excinfo:
+            job_run(pipeline.full_path, params=",".join(_params))
+        assert "Invalid parameter type: nonvalid" in str(excinfo.value)
+
+        # Unformatted json object
+        _params = ['obj_param:object={"key":{"key":2},"key":"value"']
+        with pytest.raises(CustomError) as excinfo:
+            job_run(pipeline.full_path, params=",".join(_params))
+        assert (
+            'Invalid value for parameter obj_param of type object: {"key":{"key":2},"key":"value"'
+            in str(excinfo.value)
+        )
+
+    def test_run_table_maintenance(
+        self, item_factory, virtual_item_factory, mock_questionary_print
+    ):
+        lakehouse = item_factory(ItemType.LAKEHOUSE)
+        fb_lakehouse = handle_context.get_command_context(lakehouse.full_path)
+        lakehouse_id = fb_lakehouse.get_id()
+        workspace_id = fb_lakehouse.get_parent().get_id()
+        environment = item_factory(ItemType.ENVIRONMENT)
+        fb_environment = handle_context.get_command_context(environment.full_path)
+        environment_id = fb_environment.get_id()
+        spark_pool = virtual_item_factory(VirtualItemContainerType.SPARK_POOL)
+
+        nb_path = os.path.join(
+            os.path.dirname(os.path.realpath(__file__)),
+            "data/sample_items/CreateTables.Notebook",
+        )
+        notebook = item_factory(ItemType.NOTEBOOK, content_path=nb_path)
+
+        # Reset the mock to avoid the previous calls
+        mock_questionary_print.reset_mock()
+        conf = {
+            "conf": {
+                "spark.conf1": "value",
+            },
+            "defaultLakehouse": {
+                "name": lakehouse.display_name,
+                "id": lakehouse_id,
+                "workspaceId": workspace_id,
+            },
+            "useStarterPool": False,
+            "useWorkspacePool": spark_pool.display_name,
+            "environment": {
+                "name": environment.display_name,
+                "id": environment_id,
+            },
+        }
+        job_run(
+            notebook.full_path,
+            config=json.dumps(conf),
+            params="string_param:string=new_value",
+        )
+
+        # Extract the arguments passed to the mock
+        calls = mock_questionary_print.call_args_list
+
+        # Assert that the last call to the mock was the completition message
+        assert calls[-1].args[0].split()[4] == "Completed"
+
+        # Reset the mock to avoid the previous calls
+        mock_questionary_print.reset_mock()
+        maintenance_job_input = {
+            "tableName": "customers",
+            "optimizeSettings": {"vOrder": True, "zOrderBy": ["account_id"]},
+            "vacuumSettings": {"retentionPeriod": "7.01:00:00"},
+        }
+        job_run(
+            lakehouse.full_path,
+            input=json.dumps(maintenance_job_input),
+        )
+
+        calls = mock_questionary_print.call_args_list
+        assert calls[-1].args[0] == "∟ Job instance status: Completed"
+
+
+# region Helper Methods
+def job_run(path, params=None, config=None, input=None):
+    job_exec(path, params, config, input, wait=True)
+
+
+def job_start(path, params=None, config=None, input=None):
+    job_exec(path, params, config, input, wait=False)
+
+
+def job_exec(path, params=None, config=None, input=None, wait=False):
+    state_config.set_config(constant.FAB_CACHE_ENABLED, "false")
+    args = _build_job_run_args(path, params, config, input, wait)
+    context = handle_context.get_command_context(args.path)
+    fab_jobs._add_item_props_to_args(args, context)
+    fab_jobs._build_config_from_args(args, context)
+    fab_jobs_run.exec_command(args, context)
+
+
+def _build_job_run_args(path, params, config, input, wait=False):
+    command = "run" if wait else "start"
+    return argparse.Namespace(
+        command="job",
+        jobs_command=command,
+        command_path=f"job {command}",
+        path=path,
+        params=params,
+        config=config,
+        input=input,
+        wait=wait,
+    )
+
+
+def job_run_list(path, schedule=False):
+    state_config.set_config(constant.FAB_CACHE_ENABLED, "false")
+    args = argparse.Namespace(
+        command="job",
+        jobs_command="list",
+        command_path=f"job list",
+        path=path,
+        schedule=schedule,
+    )
+    context = handle_context.get_command_context(args.path)
+    fab_jobs._add_item_props_to_args(args, context)
+    fab_jobs_run_list.exec_command(args, context)
+
+
+def job_run_status(path, job_instance_id, schedule=False):
+    state_config.set_config(constant.FAB_CACHE_ENABLED, "false")
+    args = argparse.Namespace(
+        command="job",
+        jobs_command="status",
+        command_path=f"job status",
+        path=path,
+        id=job_instance_id,
+        schedule=schedule,
+    )
+    context = handle_context.get_command_context(args.path)
+    fab_jobs._add_item_props_to_args(args, context)
+    fab_jobs_run_status.exec_command(args, context)
+
+
+def job_run_cancel(path, job_instance_id, schedule=False, wait=True):
+    state_config.set_config(constant.FAB_CACHE_ENABLED, "false")
+    args = argparse.Namespace(
+        command="job",
+        jobs_command="cancel",
+        command_path=f"job cancel",
+        path=path,
+        id=job_instance_id,
+        wait=wait,
+        schedule=schedule,
+    )
+    context = handle_context.get_command_context(args.path)
+    fab_jobs._add_item_props_to_args(args, context)
+    fab_jobs_run_cancel.exec_command(args, context)
+
+
+def job_sch(
+    path,
+    input=None,
+    enable=False,
+    type=None,
+    interval=None,
+    start=None,
+    end=None,
+    days=None,
+):
+    state_config.set_config(constant.FAB_CACHE_ENABLED, "false")
+    args = argparse.Namespace(
+        command="job",
+        jobs_command="sch",
+        command_path="job sch",
+        path=path,
+        input=input,
+        enable=enable,
+        type=type,
+        interval=interval,
+        start=start,
+        end=end,
+        days=days,
+    )
+    context = handle_context.get_command_context(args.path)
+    fab_jobs._add_item_props_to_args(args, context)
+    fab_jobs._build_config_from_args(args, context, schedule=True)
+    fab_jobs_run_sch.exec_command(args, context)
+
+
+def job_update(
+    path,
+    id,
+    input=None,
+    enable=False,
+    disable=True,
+    type=None,
+    interval=None,
+    start=None,
+    end=None,
+    days=None,
+):
+    state_config.set_config(constant.FAB_CACHE_ENABLED, "false")
+    args = argparse.Namespace(
+        command="job",
+        jobs_command="update",
+        command_path="job update",
+        path=path,
+        schedule_id=id,
+        input=input,
+        enable=enable,
+        disable=disable,
+        type=type,
+        interval=interval,
+        start=start,
+        end=end,
+        days=days,
+    )
+    context = handle_context.get_command_context(args.path)
+    fab_jobs._add_item_props_to_args(args, context)
+    fab_jobs._build_config_from_args(args, context, schedule=True)
+    fab_jobs_run_update.exec_command(args, context)
+
+
+def set_cmd(path, query, input, force=True):
+    state_config.set_config(constant.FAB_CACHE_ENABLED, "false")
+    args = argparse.Namespace(
+        command="set",
+        command_path="set",
+        path=path,
+        query=query,
+        input=input,
+        force=force,
+    )
+    context = handle_context.get_command_context(args.path)
+    fab_fs_set.exec_command(args, context)
+
+
+# endregion Helper Methods

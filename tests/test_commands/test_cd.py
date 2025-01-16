@@ -29,7 +29,7 @@ class TestCD:
         # Assert
         mock_print_done.assert_called_once()
         assert isinstance(Context().get_context(), Workspace)
-        assert Context().get_context().get_name() == workspace.full_path
+        assert Context().get_context().get_name() == workspace.name
 
         # Reset context
         context = handle_context.get_command_context("/")
@@ -46,9 +46,7 @@ class TestCD:
         # Assert
         mock_print_done.assert_called_once()
         assert isinstance(Context().get_context(), Item)
-        assert (
-            Context().get_context().get_name() == lakehouse.display_name + ".Lakehouse"
-        )
+        assert Context().get_context().get_name() == lakehouse.name
 
         # Reset context
         context = handle_context.get_command_context("/")

@@ -1,5 +1,6 @@
 import json
 import re
+from argparse import Namespace
 
 from fabric_cli.core.fab_hiearchy import (
     Workspace,
@@ -233,7 +234,7 @@ def _check_command_line_support(mode, context, force):
 
 def _search_capacity_id(capacity_name: str) -> str | None:
     cp_name = capacity_name
-    args = type("", (), {})()
+    args = Namespace()
     subscriptions = subscriptions_api.list_subscriptions_azure(args)
     if subscriptions.status_code != 200:
         raise CustomError("Failed to list subscriptions", fab_constant.ERROR_NOT_FOUND)
@@ -241,7 +242,7 @@ def _search_capacity_id(capacity_name: str) -> str | None:
     for sub in subscriptions:
         sub_id = sub["id"].split("/")[-1]
         sub_name = sub["displayName"]
-        _args = type("", (), {})()
+        _args = Namespace()
         _args.subscription_id = sub_id
         capacities_req = capacity_api.list_capacities_azure(_args)
         capacities = json.loads(capacities_req.text)["value"]
@@ -263,7 +264,7 @@ def _get_capacity_id(
     capacity_name, subscription_id=None, resource_group_name=None
 ) -> str | None:
     if subscription_id and resource_group_name:
-        args = type("", (), {})()
+        args = Namespace()
         args.name = capacity_name
         args.subscription_id = subscription_id
         args.resource_group_name = resource_group_name
@@ -281,7 +282,7 @@ def _get_capacity_id(
 
 
 def _get_all_az_capacities() -> list:
-    args = type("", (), {})()
+    args = Namespace()
     subscriptions = subscriptions_api.list_subscriptions_azure(args)
     if subscriptions.status_code != 200:
         raise CustomError("Failed to list subscriptions", fab_constant.ERROR_NOT_FOUND)
@@ -290,7 +291,7 @@ def _get_all_az_capacities() -> list:
     for sub in subscriptions:
         sub_id = sub["id"].split("/")[-1]
         sub_name = sub["displayName"]
-        _args = type("", (), {})()
+        _args = Namespace()
         _args.subscription_id = sub_id
         capacities_req = capacity_api.list_capacities_azure(_args)
         capacities += json.loads(capacities_req.text)["value"]
@@ -337,7 +338,7 @@ def _find_capacity(virtual_ws_item: VirtualWorkspaceItem, capacities: list) -> d
 
 
 def _check_fabric_capacity(virtual_ws_item: VirtualWorkspaceItem):
-    _args = type("", (), {})()
+    _args = Namespace()
     fab_response = capacity_api.list_capacities(_args)
     if fab_response.status_code in {200, 201}:
         _capacities: list = json.loads(fab_response.text)["value"]

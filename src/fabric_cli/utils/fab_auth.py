@@ -9,7 +9,11 @@ from fabric_cli.core import fab_constant as con
 from fabric_cli.utils.fab_custom_exception import CustomError
 from fabric_cli.core import fab_state_config as config
 from fabric_cli.utils import fab_ui as utils_ui
-from msal_extensions import  PersistedTokenCache, build_encrypted_persistence, FilePersistence
+from msal_extensions import (
+    PersistedTokenCache,
+    build_encrypted_persistence,
+    FilePersistence,
+)
 
 
 # https://msal-python.readthedocs.io/en/latest/
@@ -88,7 +92,7 @@ class FabAuth:
         persistence = None
         try:
             persistence = build_encrypted_persistence(self.cache_file)
-            
+
             # fab_logger.log_info("Using encrypted cache ")
         except Exception as e:
             fab_logger.log_debug(f"Error using encrypted cache: {e}")
@@ -97,21 +101,21 @@ class FabAuth:
             persistence = FilePersistence(self.cache_file)
 
             # fab_logger.log_info("Fallback using non-encrypted cache ")
-        
+
         return persistence
 
     def _get_app(self) -> msal.ClientApplication:
-        if self.app is None:         
+        if self.app is None:
             persistence = self._get_persistence()
             self.cache = PersistedTokenCache(persistence)
-            
-            if (self.get_auth_mode() == "service_principal"):
+
+            if self.get_auth_mode() == "service_principal":
                 # fab_logger.log_info("Creating app with SPN ")
 
                 self.app = msal.ConfidentialClientApplication(
                     client_id=self._get_auth_property(con.FAB_SPN_CLIENT_ID),
                     authority=self._get_auth_property(con.FAB_AUTHORITY),
-                    token_cache = self.cache
+                    token_cache=self.cache,
                 )
                 self._set_auth_properties(
                     {
@@ -124,7 +128,7 @@ class FabAuth:
                 self.app = msal.PublicClientApplication(
                     client_id=con.AUTH_DEFAULT_CLIENT_ID,
                     authority=self._get_auth_property(con.FAB_AUTHORITY),
-                    token_cache=self.cache
+                    token_cache=self.cache,
                 )
                 self._set_auth_properties(
                     {
@@ -153,7 +157,7 @@ class FabAuth:
                 "Both FAB_TOKEN and FAB_TOKEN_ONELAKE should be set.",
                 status_code=con.ERROR_AUTHENTICATION_FAILED,
             )
-        
+
         return None
 
     def get_tenant(self):
@@ -209,8 +213,8 @@ class FabAuth:
             client_id=client_id,
             client_credential=client_credential,
             authority=self._get_auth_property(con.FAB_AUTHORITY),
-            token_cache = self.cache
-        )        
+            token_cache=self.cache,
+        )
         # if the client ID and secret are set and are different, then clear the existing tokens
         if (
             self._get_auth_property(con.FAB_SPN_CLIENT_ID) is not None
@@ -246,21 +250,21 @@ class FabAuth:
                 )
 
     def get_access_token(self, scope, interactive_renew=False) -> str:
-        if (self._get_auth_property(con.FAB_AUTH_MODE) == "service_principal"):
+        if self._get_auth_property(con.FAB_AUTH_MODE) == "service_principal":
             # logger.log_info("Get SPN token silently ")
             token = self._get_app().acquire_token_silent(scopes=scope, account=None)
 
             if token is None:
                 # logger.log_info("Get SPN token for client ")
                 token = self._get_app().acquire_token_for_client(scopes=scope)
-            
+
             return token.get("access_token")
 
         # try to get the token from the environment variable
         env_var_token = self._get_access_token_from_env_vars_if_exist(scope)
         if env_var_token:
             return env_var_token
-        
+
         accounts = self._get_app().get_accounts()
         account = None
         if accounts:
@@ -270,17 +274,19 @@ class FabAuth:
 
         if token is None:
             # logger.log_info("Get UPN token interactive ")
-            token = self._get_app().acquire_token_interactive(scopes=scope, prompt="select_account")
+            token = self._get_app().acquire_token_interactive(
+                scopes=scope, prompt="select_account"
+            )
             self.set_tenant(token.get("id_token_claims")["tid"])
         return token.get("access_token")
-    
+
     def logout(self):
         self._auth_info = {
             con.FAB_AUTHORITY: con.AUTH_DEFAULT_AUTHORITY,
         }
         self.app = None
-        
+
         if os.path.exists(self.cache_file):
             os.remove(self.cache_file)
-        
+
         self._save_auth()

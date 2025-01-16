@@ -25,7 +25,7 @@ def register_parser(subparsers):
     # Subcommand for 'start'
     start_examples = [
         "# run a pipeline async",
-        f"$ job start pip1.datapipeline\n",
+        "$ job start pip1.datapipeline\n",
         "# run a notebook async",
         "$ job start nb1.notebook --input <json_path>",
     ]
@@ -58,7 +58,7 @@ def register_parser(subparsers):
     # Subcommand for 'run'
     run_examples = [
         "# run a pipeline sync",
-        f"$ job run pip1.datapipeline\n",
+        "$ job run pip1.datapipeline\n",
         "# run a notebook async",
         "$ job run nb1.notebook --input <json_path>",
     ]
@@ -91,7 +91,7 @@ def register_parser(subparsers):
     # Subcommand for 'run_list'
     list_examples = [
         "# list pipeline runs",
-        f"$ job run-list pip1.datapipeline\n",
+        "$ job run-list pip1.datapipeline\n",
         "# list pipeline schedule runs",
         "$ job run-list pip1.datapipeline --schedule",
     ]
@@ -114,7 +114,7 @@ def register_parser(subparsers):
     # Subcommand for 'run_cancel'
     cancel_examples = [
         "# cancel pipeline run",
-        f"$ job run-cancel pip1.datapipeline --id <instance_id>\n",
+        "$ job run-cancel pip1.datapipeline --id <instance_id>\n",
         "# cancel (disable) pipeline schedule",
         "$ job run-cancel pip1.datapipeline --id <schedule_id> --schedule",
     ]
@@ -247,7 +247,10 @@ def register_parser(subparsers):
 
     # Subcommand for 'run_status'
     status_examples = [
-        "# TODO",
+        "# Check the status of a pipeline instance job",
+        "$ job run-status pip1.datapipeline --id <instance_id>\n",
+        "# Check the status of a notebook scheduled job",
+        "$ job run-status nb1.Notebook --id <schedule_id> --schedule",
     ]
 
     run_status_parser = jobs_subparsers.add_parser(

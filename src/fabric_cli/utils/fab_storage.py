@@ -28,6 +28,8 @@ def write_to_storage(export_path, data, export=False):
         _write_to_lakehouse(export_path["path"], data, export)
     elif export_path["type"] == "local":
         _write_to_local(export_path["path"], data, export)
+    elif export_path["type"] == "sparkJobDefinition":
+        _write_to_sjd(export_path["path"], data, export)
 
 
 def _write_to_local(file_path, data, export):
@@ -87,6 +89,20 @@ def _write_to_lakehouse(file_path, data, export):
             onelake_api.flush_file(args, len(data))
             if not export:
                 utils_ui.print_done("Export completed")
+    except Exception as e:
+        raise CustomError(f"Cannot access '{file_path}'. No such file or directory")
+
+
+def _write_to_sjd(file_path, data, export):
+
+    args = Namespace()
+    args.to_path = file_path
+
+    try:
+        response = onelake_api.touch_file(args)
+        if response.status_code == 201:
+            onelake_api.append_file(args, data, 0)
+            onelake_api.flush_file(args, len(data))
     except Exception as e:
         raise CustomError(f"Cannot access '{file_path}'. No such file or directory")
 

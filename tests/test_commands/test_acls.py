@@ -51,7 +51,7 @@ class TestACLs:
         acl_get(workspace.full_path, output=tmp_path)
 
         # Extract file path
-        directory = os.path.join(tmp_path, workspace.full_path)
+        directory = os.path.join(tmp_path, workspace.name)
         files = os.listdir(directory)
         if len(files) != 1:
             raise ValueError(

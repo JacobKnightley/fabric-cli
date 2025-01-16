@@ -1,5 +1,7 @@
 from json import JSONDecodeError
 import pytest
+from argparse import Namespace
+
 from fabric_cli.utils import fab_ui as ui
 from fabric_cli.utils.fab_custom_exception import CustomError
 from fabric_cli.core import fab_constant
@@ -108,7 +110,7 @@ def test_display_help():
 
 
 def test_print_api_response():
-    _response = type("", (), {})()
+    _response = Namespace()
     _response.status_code = 200
     _response.text = '{"key": "value"}'
 

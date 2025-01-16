@@ -35,8 +35,8 @@ class TestCP:
         ws1 = workspace_factory()
         ws2 = workspace_factory()
         # Create 2 items in ws1
-        notebook = item_factory(ItemType.NOTEBOOK, ws1.full_path)
-        eventhouse = item_factory(ItemType.EVENTHOUSE, ws1.full_path)
+        notebook = item_factory(ItemType.NOTEBOOK, workspace_path=ws1.full_path)
+        eventhouse = item_factory(ItemType.EVENTHOUSE, workspace_path=ws1.full_path)
 
         # Reset mock
         mock_print_done.reset_mock()
@@ -46,8 +46,8 @@ class TestCP:
         ) as mock_confirm:
 
             mock_checkbox.return_value.ask.return_value = [
-                notebook.display_name + ".Notebook",
-                eventhouse.display_name + ".Eventhouse",
+                notebook.name,
+                eventhouse.name,
             ]
             mock_confirm.return_value.ask.return_value = True
 

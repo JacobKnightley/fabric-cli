@@ -1,4 +1,5 @@
 import json
+from argparse import Namespace
 
 from cachetools import cached, TTLCache, keys
 
@@ -37,7 +38,7 @@ from fabric_cli.utils import fab_util as utils
 
 def _get_workspaces_from_api(tenant: Tenant) -> list[Workspace]:
     workspaces = []
-    args = type("", (), {})()
+    args = Namespace()
     response = workspace_api.list_workspaces(args)
     if response.status_code in (200, 201):
         data = json.loads(response.text)
@@ -154,7 +155,7 @@ def delete_workspace_from_cache(workspace: Workspace):
 
 def get_capacities(tenant: Tenant) -> list[VirtualWorkspaceItem]:
     capacities = []
-    args = type("", (), {})()
+    args = Namespace()
     response = capacity_api.list_capacities(args)
     if response.status_code in (200, 201):
         data = json.loads(response.text)
@@ -211,7 +212,7 @@ def delete_capacity_from_cache(capacity: VirtualWorkspaceItem) -> None:
 
 def get_connections(tenant: Tenant) -> list[VirtualWorkspaceItem]:
     connections = []
-    args = type("", (), {})()
+    args = Namespace()
     response = connection_api.list_connections(args)
     if response.status_code in (200, 201):
         data = json.loads(response.text)
@@ -268,7 +269,7 @@ def delete_connection_from_cache(connection: VirtualWorkspaceItem) -> None:
 
 def get_gateways(tenant: Tenant) -> list[VirtualWorkspaceItem]:
     gateways = []
-    args = type("", (), {})()
+    args = Namespace()
     response = gateway_api.list_gateways(args)
     if response.status_code in (200, 201):
         data = json.loads(response.text)
@@ -325,7 +326,7 @@ def delete_gateway_from_cache(gateway: VirtualWorkspaceItem) -> None:
 
 def get_domains(tenant: Tenant) -> list[VirtualWorkspaceItem]:
     domains = []
-    args = type("", (), {})()
+    args = Namespace()
     response = domain_api.list_domains(args)
     if response.status_code in (200, 201):
         data = json.loads(response.text)
@@ -396,7 +397,7 @@ def _get_workspace_items_from_api(workspace: Workspace) -> list[Item]:
         list: List of workspace items
     """
     items = []
-    args = type("", (), {})()
+    args = Namespace()
     response = workspace_api.ls_workspace_items(args, workspace.get_id())
     # Seems to be a bug in the API, for which Mirrored Databases are duplicated, one as a MirroredDatabase and other as MirroredWarehouse
     if response.status_code in (200, 201):
@@ -510,7 +511,7 @@ def _get_spark_pools_from_api(container: VirtualItemContainer) -> list[VirtualIt
         list: List of workspace spark pools
     """
     spark_pools = []
-    args = type("", (), {})()
+    args = Namespace()
     response = workspace_api.ls_workspace_spark_pools(
         args, container.get_workspace_id()
     )
@@ -597,7 +598,7 @@ def _get_managed_identities_from_api(
     """
     ws_name = container.get_parent().get_short_name()
     managed_identities = []
-    args = type("", (), {})()
+    args = Namespace()
     args.ws_id = container.get_workspace_id()
     response = workspace_api.get_workspace(args)
     if response.status_code in (200, 201):
@@ -689,7 +690,7 @@ def _get_managed_private_endpoints_from_api(
         list: List of workspace managed private endpoints
     """
     managed_private_endpoints = []
-    args = type("", (), {})()
+    args = Namespace()
     args.ws_id = container.get_workspace_id()
     response = workspace_api.ls_workspace_managed_private_endpoints(args)
     if response.status_code in (200, 201):
@@ -788,7 +789,7 @@ def get_external_data_shares(container: Workspace) -> list[VirtualItem]:
     """
     external_data_shares = []
     external_data_shares_for_item = []
-    args = type("", (), {})()
+    args = Namespace()
     args.ws_id = container.get_workspace_id()
 
     ws_items = get_workspace_items(container)
@@ -828,7 +829,7 @@ def _get_external_data_shares_for_item_from_api(
         list: List of Item external data shares
     """
     external_data_shares_for_item = []
-    args = type("", (), {})()
+    args = Namespace()
     args.ws_id = container.get_workspace_id()
     args.item_id = item.get_id()
 

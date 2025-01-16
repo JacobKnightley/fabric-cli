@@ -35,7 +35,7 @@ class TestAPI:
         self, workspace, mock_questionary_print
     ):
         # Setup
-        workspace_id = get_workspace_id(workspace.full_path, mock_questionary_print)
+        workspace_id = get_workspace_id(workspace.name, mock_questionary_print)
 
         # Execute command
         input = json.dumps(
@@ -73,7 +73,7 @@ class TestAPI:
         self, workspace, mock_questionary_print, tmp_path
     ):
         # Setup
-        workspace_id = get_workspace_id(workspace.full_path, mock_questionary_print)
+        workspace_id = get_workspace_id(workspace.name, mock_questionary_print)
         input = {
             "principal": {
                 "id": get_static_data().service_principal.id,
@@ -106,7 +106,7 @@ class TestAPI:
         self, workspace, mock_questionary_print, tmp_path
     ):
         # Setup
-        workspace_id = get_workspace_id(workspace.full_path, mock_questionary_print)
+        workspace_id = get_workspace_id(workspace.name, mock_questionary_print)
         invalid_json = "random,  string"
         # Create a temporary JSON file
         temp_file = tmp_path / "temp.json"
@@ -129,7 +129,7 @@ class TestAPI:
     ):
         # Setup
         lakehouse = item_factory(ItemType.LAKEHOUSE)
-        workspace_id = get_workspace_id(workspace.full_path, mock_questionary_print)
+        workspace_id = get_workspace_id(workspace.name, mock_questionary_print)
 
         # Execute command
         api(f"/workspaces/{workspace_id}/items", "get", params="type=report")

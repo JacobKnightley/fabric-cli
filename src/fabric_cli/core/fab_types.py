@@ -360,6 +360,9 @@ ITMutablePropMap: dict[ItemType, List[str]] = {
     ItemType.REPORT: [
         "definition.parts[0].payload.datasetReference.byConnection.pbiModelDatabaseName"
     ],
+    ItemType.SPARK_JOB_DEFINITION: [
+        "definition.parts[0].payload",
+    ],
 }
 
 

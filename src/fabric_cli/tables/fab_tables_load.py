@@ -1,4 +1,5 @@
 import json
+from argparse import Namespace
 
 from fabric_cli.core import fab_constant
 from fabric_cli.core.fab_hiearchy import (
@@ -17,7 +18,7 @@ def exec_command(args, context: OneLakeItem):
     file_context = handle_context.get_command_context(args.file, False)
 
     # Check if the path is a file or a folder
-    _args = type("", (), {})()
+    _args = Namespace()
     _args.from_path = file_context.get_path_id().strip("/")
     response = onelake_api.get_properties(_args)
 

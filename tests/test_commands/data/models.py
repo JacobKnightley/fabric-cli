@@ -54,13 +54,18 @@ class Label:
 
 
 class EntityMetadata:
-    def __init__(self, display_name, full_path):
+    def __init__(self, display_name, name, full_path):
         self._display_name = display_name
+        self._name = name
         self._full_path = full_path
 
     @property
     def display_name(self):
         return self._display_name
+
+    @property
+    def name(self):
+        return self._name
 
     @property
     def full_path(self):

@@ -22,6 +22,7 @@ from fabric_cli.core.fab_types import (
 )
 import fabric_cli.fs.fab_fs_mkdir as fab_fs_mkdir
 import fabric_cli.fs.fab_fs_rm as fab_fs_rm
+import fabric_cli.fs.fab_fs_import as fab_fs_import
 from fabric_cli.utils import fab_handle_context as handle_context
 from fabric_cli.utils.fab_auth import FabAuth
 from tests.test_commands.data.models import EntityMetadata
@@ -143,12 +144,13 @@ def workspace(vcr_instance):
             cassette_name,
             prefix="fabriccli_defaultworkspacepertestclass_",
         )
-        workspace_path = f"{display_name}.Workspace"
+        workspace_name = f"{display_name}.Workspace"
+        workspace_path = f"/{workspace_name}"
 
         mkdir(
             workspace_path, params=[f"capacityName={get_static_data().capacity.name}"]
         )
-        yield EntityMetadata(display_name, workspace_path)
+        yield EntityMetadata(display_name, workspace_name, workspace_path)
         rm(workspace_path)
 
 
@@ -157,25 +159,31 @@ def item_factory(vcr_instance, cassette_name, workspace):
     # Keep track of all items created during this test
     created_items = []
 
-    def _create_item(type: ItemType, workspace_path=workspace.full_path):
+    def _create_item(
+        type: ItemType, workspace_path=workspace.full_path, content_path=None
+    ):
         """
         Actually creates the item resource and returns an EntityMetadata object.
         """
         # Use the test's specific recording file
         generated_name = generate_random_string(vcr_instance, cassette_name)
-        item_path = os.path.join(workspace_path, f"{generated_name}.{type}")
+        item_name = f"{generated_name}.{type}"
+        item_path = os.path.join(workspace_path, item_name)
 
-        mkdir(item_path)
+        if content_path:
+            import_cmd(item_path, content_path)
+        else:
+            mkdir(item_path)
 
         # Build the metadata for the created resource
-        metadata = EntityMetadata(generated_name, item_path)
+        metadata = EntityMetadata(generated_name, item_name, item_path)
         created_items.append(metadata)
         return metadata
 
     yield _create_item
 
-    # Teardown: remove everything we created during the test
-    for metadata in created_items:
+    # Remove all items in inverse order of creation to avoid dependencies
+    for metadata in reversed(created_items):
         rm(metadata.full_path)
 
 
@@ -196,9 +204,8 @@ def virtual_item_factory(
         Actually creates the virtual item resource and returns an EntityMetadata object.
         """
         generated_name = generate_random_string(vcr_instance, cassette_name)
-        virtual_item_path = os.path.join(
-            workspace_path, str(type), f"{generated_name}.{str(VICMap[type])}"
-        )
+        virtual_item_name = f"{generated_name}.{str(VICMap[type])}"
+        virtual_item_path = os.path.join(workspace_path, str(type), virtual_item_name)
 
         match type:
 
@@ -223,10 +230,11 @@ def virtual_item_factory(
 
                 # Override name and path to contain actual name
                 generated_name = ".".join(parts[:2])
+                virtual_item_name = f"{generated_name}.{str(VICMap[type])}"
                 virtual_item_path = os.path.join(
                     workspace.full_path,
                     str(type),
-                    f"{generated_name}.{str(VICMap[type])}",
+                    virtual_item_name,
                 )
 
             case VirtualItemContainerType.MANAGED_PRIVATE_ENDPOINT:
@@ -236,10 +244,11 @@ def virtual_item_factory(
 
             case VirtualItemContainerType.MANAGED_IDENTITY:
                 generated_name = workspace.display_name
+                virtual_item_name = f"{generated_name}.{str(VICMap[type])}"
                 virtual_item_path = os.path.join(
                     workspace.full_path,
                     str(type),
-                    f"{generated_name}.{str(VICMap[type])}",
+                    virtual_item_name,
                 )
                 mkdir(virtual_item_path)
 
@@ -247,7 +256,7 @@ def virtual_item_factory(
                 mkdir(virtual_item_path)
 
         # Build the metadata for the created resource
-        metadata = EntityMetadata(generated_name, virtual_item_path)
+        metadata = EntityMetadata(generated_name, virtual_item_name, virtual_item_path)
         if should_clean:
             created_virtual_items.append(metadata)
         return metadata
@@ -257,6 +266,19 @@ def virtual_item_factory(
     # Teardown: remove everything we created during the test
     for metadata in created_virtual_items:
         rm(metadata.full_path)
+
+
+@pytest.fixture()
+def notebook(vcr_instance, cassette_name, lakehouse):
+    state_config.set_config(fab_constant.FAB_CACHE_ENABLED, "0")
+    # For function-level fixtures, use the test's specific recording file
+    notebook_name = f"{generate_random_string(vcr_instance, cassette_name)}.Notebook"
+    notebook_path = os.path.join(workspace, notebook_name)
+
+    mkdir(notebook_path)
+    # TODO: Check if we need to assign the lakehouse to the notebook
+    yield notebook_path
+    rm(notebook_path)
 
 
 @pytest.fixture
@@ -270,14 +292,15 @@ def workspace_factory(vcr_instance, cassette_name):
         """
         # Use the test's specific recording file
         generated_name = generate_random_string(vcr_instance, cassette_name)
-        workspace_path = f"{generated_name}.Workspace"
+        workspace_name = f"{generated_name}.Workspace"
+        workspace_path = f"/{workspace_name}"
 
         mkdir(
             workspace_path, params=[f"capacityName={get_static_data().capacity.name}"]
         )
 
         # Build the metadata for the created resource
-        metadata = EntityMetadata(generated_name, workspace_path)
+        metadata = EntityMetadata(generated_name, workspace_name, workspace_path)
         created_workspaces.append(metadata)
         return metadata
 
@@ -299,14 +322,15 @@ def virtual_workspace_item_factory(vcr_instance, cassette_name):
         """
         # Use the test's specific recording file
         generated_name = generate_random_string(vcr_instance, cassette_name)
-        virtual_workspace_item_path = os.path.join(
-            str(type), f"{generated_name}.{str(VWIMap[type])}"
-        )
+        virtual_workspace_name = f"{generated_name}.{str(VWIMap[type])}"
+        virtual_workspace_item_path = os.path.join(str(type), virtual_workspace_name)
 
         mkdir(virtual_workspace_item_path)
 
         # Build the metadata for the created resource
-        metadata = EntityMetadata(generated_name, virtual_workspace_item_path)
+        metadata = EntityMetadata(
+            generated_name, virtual_workspace_name, virtual_workspace_item_path
+        )
         created_virtual_workspace_items.append(metadata)
         return metadata
 
@@ -338,6 +362,20 @@ def rm(element_full_path):
 
     context = handle_context.get_command_context(args.path)
     fab_fs_rm.exec_command(args, context)
+
+
+def import_cmd(element_full_path, content_path):
+    state_config.set_config(fab_constant.FAB_CACHE_ENABLED, "false")
+    args = argparse.Namespace(
+        command="import",
+        command_path="import",
+        path=element_full_path,
+        input=content_path,
+        force=True,
+    )
+
+    context = handle_context.get_command_context(args.path, raise_error=False)
+    fab_fs_import.exec_command(args, context)
 
 
 def delete_cassette_if_record_mode_all(vcr_instance, cassette_name):

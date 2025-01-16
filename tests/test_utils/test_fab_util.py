@@ -1,5 +1,6 @@
 import pytest
 import json
+from argparse import Namespace
 
 import fabric_cli.utils.fab_util as utils
 from fabric_cli.core.fab_hiearchy import Tenant, Workspace, OneLakeItem, Item
@@ -247,13 +248,13 @@ def test_get_item_with_definition(monkeypatch):
     monkeypatch.setattr(fs_export, "_export_item", mock_export_item)
 
     def mock_get_item(*args, **kwargs):
-        args = type("", (), {})()
+        args = Namespace()
         args.text = json.dumps({"item_non_exported": "item"})
         return args
 
     monkeypatch.setattr(item_api, "get_item", mock_get_item)
 
-    _args = type("", (), {})()
+    _args = Namespace()
     item = utils.get_item_with_definition(non_export_item, _args)
     assert item == {"item_non_exported": "item"}
 

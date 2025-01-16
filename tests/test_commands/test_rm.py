@@ -33,10 +33,11 @@ class TestRM:
     ):
         # Setup
         notebook_display_name = generate_random_string(vcr_instance, cassette_name)
-        notebook_full_path = os.path.join(
-            workspace.full_path, f"{notebook_display_name}.{ItemType.NOTEBOOK}"
+        notebook_name = f"{notebook_display_name}.{ItemType.NOTEBOOK}"
+        notebook_full_path = os.path.join(workspace.full_path, notebook_name)
+        notebook = EntityMetadata(
+            notebook_display_name, notebook_name, notebook_full_path
         )
-        notebook = EntityMetadata(notebook_display_name, notebook_full_path)
         mkdir(notebook.full_path)
         mock_print_done.reset_mock()
 
@@ -70,8 +71,11 @@ class TestRM:
         # Setup
         # Create workspace
         workspace_display_name = generate_random_string(vcr_instance, cassette_name)
-        workspace_full_path = f"/{workspace_display_name}.Workspace"
-        workspace = EntityMetadata(workspace_display_name, workspace_full_path)
+        workspace_name = f"{workspace_display_name}.Workspace"
+        workspace_full_path = f"/{workspace_name}"
+        workspace = EntityMetadata(
+            workspace_display_name, workspace_name, workspace_full_path
+        )
         mkdir(
             workspace_full_path,
             params=[f"capacityName={get_static_data().capacity.name}"],
@@ -79,10 +83,11 @@ class TestRM:
 
         # Create notebook
         notebook_display_name = generate_random_string(vcr_instance, cassette_name)
-        notebook_full_path = os.path.join(
-            workspace.full_path, f"{notebook_display_name}.{ItemType.NOTEBOOK}"
+        notebook_name = f"{notebook_display_name}.{ItemType.NOTEBOOK}"
+        notebook_full_path = os.path.join(workspace.full_path, notebook_name)
+        notebook = EntityMetadata(
+            notebook_display_name, notebook_name, notebook_full_path
         )
-        notebook = EntityMetadata(notebook_display_name, notebook_full_path)
         mkdir(notebook.full_path)
 
         mock_questionary_print.reset_mock()
@@ -121,17 +126,19 @@ class TestRM:
     ):
         # Setup
         notebook_display_name = generate_random_string(vcr_instance, cassette_name)
-        notebook_full_path = os.path.join(
-            workspace.full_path, f"{notebook_display_name}.{ItemType.NOTEBOOK}"
+        notebook_name = f"{notebook_display_name}.{ItemType.NOTEBOOK}"
+        notebook_full_path = os.path.join(workspace.full_path, notebook_name)
+        notebook = EntityMetadata(
+            notebook_display_name, notebook_name, notebook_full_path
         )
-        notebook = EntityMetadata(notebook_display_name, notebook_full_path)
         mkdir(notebook.full_path)
 
         lakehouse_display_name = generate_random_string(vcr_instance, cassette_name)
-        lakehouse_full_path = os.path.join(
-            workspace.full_path, f"{lakehouse_display_name}.{ItemType.LAKEHOUSE}"
+        lakehouse_name = f"{lakehouse_display_name}.{ItemType.LAKEHOUSE}"
+        lakehouse_full_path = os.path.join(workspace.full_path, lakehouse_name)
+        lakehouse = EntityMetadata(
+            lakehouse_display_name, lakehouse_name, lakehouse_full_path
         )
-        lakehouse = EntityMetadata(lakehouse_display_name, lakehouse_full_path)
         mkdir(lakehouse.full_path)
 
         mock_print_done.reset_mock()
@@ -172,9 +179,8 @@ class TestRM:
     ):
         # Setup
         lakehouse = item_factory(ItemType.LAKEHOUSE)
-        onelake = EntityMetadata(
-            "new_table", os.path.join(lakehouse.full_path, "Files", "new_table")
-        )
+        onelake_path = os.path.join(lakehouse.full_path, "Files", "new_table")
+        onelake = EntityMetadata("new_table", "new_table", onelake_path)
         mkdir(onelake.full_path)
         mock_questionary_print.reset_mock()
         mock_print_done.reset_mock()
@@ -187,10 +193,10 @@ class TestRM:
         mock_questionary_print.assert_called()
         mock_print_done.assert_called_once()
         _assert_strings_in_mock_calls(
-            [onelake.full_path], True, mock_questionary_print.mock_calls
+            [onelake.full_path.lstrip("/")], True, mock_questionary_print.mock_calls
         )
         _assert_strings_in_mock_calls(
-            [onelake.full_path], True, mock_print_done.mock_calls
+            [onelake.full_path.lstrip("/")], True, mock_print_done.mock_calls
         )
 
         _assert_not_found(onelake.full_path, 404)
@@ -209,10 +215,13 @@ class TestRM:
     ):
         # Setup
         sparkpool_display_name = generate_random_string(vcr_instance, cassette_name)
+        sparkpool_name = f"{sparkpool_display_name}.SparkPool"
         sparkpool_full_path = os.path.join(
-            workspace.full_path, ".sparkpools", sparkpool_display_name + ".SparkPool"
+            workspace.full_path, ".sparkpools", sparkpool_name
         )
-        sparkpool = EntityMetadata(sparkpool_display_name, sparkpool_full_path)
+        sparkpool = EntityMetadata(
+            sparkpool_display_name, sparkpool_name, sparkpool_full_path
+        )
         mkdir(sparkpool.full_path)
 
         mock_print_done.reset_mock()
@@ -358,10 +367,11 @@ class TestRM:
     ):
         # Setup
         capacity_display_name = generate_random_string(vcr_instance, cassette_name)
-        capacity_full_path = os.path.join(
-            ".capacities", capacity_display_name + ".Capacity"
+        capacity_name = f"{capacity_display_name}.Capacity"
+        capacity_full_path = os.path.join(".capacities", capacity_name)
+        capacity = EntityMetadata(
+            capacity_display_name, capacity_name, capacity_full_path
         )
-        capacity = EntityMetadata(capacity_display_name, capacity_full_path)
         mkdir(capacity.full_path)
 
         mock_print_done.reset_mock()
@@ -395,8 +405,9 @@ class TestRM:
     ):
         # Setup
         domain_display_name = generate_random_string(vcr_instance, cassette_name)
-        domain_full_path = os.path.join(".domains", domain_display_name + ".Domain")
-        domain = EntityMetadata(domain_display_name, domain_full_path)
+        domain_name = f"{domain_display_name}.Domain"
+        domain_full_path = os.path.join(".domains", domain_name)
+        domain = EntityMetadata(domain_display_name, domain_name, domain_full_path)
         mkdir(domain.full_path)
 
         mock_print_done.reset_mock()

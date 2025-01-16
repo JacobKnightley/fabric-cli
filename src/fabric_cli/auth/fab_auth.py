@@ -97,6 +97,7 @@ def logout(args):
 
     utils_ui.print_done("Logged out of Fabric account")
 
+
 def status(args):
     auth = FabAuth()
     tenant_id = auth.get_tenant_id()

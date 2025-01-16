@@ -1,6 +1,7 @@
 import json
 import time
 import re
+from argparse import Namespace
 
 from fabric_cli.core import fab_constant, fab_logger
 from fabric_cli.core.fab_commands import Command
@@ -121,7 +122,9 @@ def _process_schedule_args(args):
     if getattr(args, "configuration", None):
         if (
             args.enable
-            or (not args.disable)
+            or (
+                not getattr(args, "disable", True)
+            )  # Disable only on update, not on create
             or args.type
             or args.start
             or args.end
@@ -145,7 +148,7 @@ def _process_schedule_args(args):
         schedule["type"] = args.type
         match args.type:
             case "Cron":
-                if not re.match(r"\d+", args.interval):
+                if not re.match(r"^\d+$", args.interval):
                     raise CustomError(
                         f"Invalid format for interval: {args.interval}. Must be an integer.",
                         fab_constant.ERROR_NOT_RUNNABLE,
@@ -166,7 +169,7 @@ def _process_schedule_args(args):
                 schedule["weekdays"] = days
 
         # Raise an error if the startDateTime is not in the format YYYY-MM-DDTHH:MM:SS
-        datetime_pattern = r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}"
+        datetime_pattern = r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}$"
         if not re.match(datetime_pattern, args.start):
             raise CustomError(
                 f"Invalid timestamp format: {args.start}. Must be in the format yyyy-MM-ddTHH:mm:ss",
@@ -183,8 +186,15 @@ def _process_schedule_args(args):
         schedule["localTimeZoneId"] = "UTC"
 
         args.configuration = json.dumps(schedule)
-    else:
+    elif args.enable or (not getattr(args, "disable", True)):
+        # Case were enable or disable is the only argument
         args.configuration = None
+    else:
+        # No schedule configuration provided
+        raise CustomError(
+            "Schedule configuration is required for schedule creation.",
+            fab_constant.ERROR_NOT_RUNNABLE,
+        )
 
 
 def _build_config_from_args(args, item: Item, schedule=False):
@@ -245,9 +255,9 @@ def _process_config(args, item: Item):
                 fab_constant.ERROR_NOT_RUNNABLE,
             )
         if isinstance(args.config, list):
-            normalized_content = " ".join(args.input).strip("\"'")
+            normalized_content = " ".join(args.config).strip("\"'")
         elif isinstance(args.config, str):
-            normalized_content = args.input.strip("\"'")
+            normalized_content = args.config.strip("\"'")
         else:
             raise CustomError(
                 f"Invalid JSON content: {args.config}.",
@@ -268,13 +278,14 @@ def _process_config(args, item: Item):
                     fab_constant.ERROR_NOT_RUNNABLE,
                 )
 
-        if args.config is None:
-            args.configuration = json.dumps({"configuration": config})
-        else:
-            _config_str: str = str(args.config)
+        if getattr(args, "configuration", None):
+            _config_str: str = str(args.configuration)
             current_config = json.loads(_config_str)
             current_config["configuration"] = config
             args.configuration = json.dumps(current_config)
+        else:
+            args.configuration = json.dumps({"configuration": config})
+
         args.config = None
 
 
@@ -330,7 +341,7 @@ def _process_params(args, item: Item):
         # Parameters in name:type=value format, separated by commas
         # Example: -P param1:str=hello,param2:int=123,param3:object={"key":{"key":2},"key":"value"}},param4:int=2
         # Build a regular expression to validate the format and extract the parameters
-        pattern = r"((?:\w+:\w+=.+?)(?=(?:,\w+:\w+=)|$))"
+        pattern = r"((?:\w+:\w+=.+?)(?=(?:,\s*\w+:\w+=)|$))"
         matches = re.findall(pattern, norm_params)
         if not matches:
             raise CustomError(
@@ -341,27 +352,39 @@ def _process_params(args, item: Item):
         for param in matches:
             key, value = param.split("=", 1)
             name, _type = key.split(":", 1)
-            match job_type:
-                case FabricJobType.RUN_NOTEBOOK:
-                    params[name] = _process_notebook_param(_type, value)
-                case FabricJobType.PIPELINE:
-                    params[name] = _process_pipeline_param(_type, value)
-                # case FabricJobType.SPARK_JOB:
-                # Unsupported, see https://github.com/microsoft/fabric-cli/issues/42#issuecomment-2522849959
-                # params[name] = _process_spark_job_param(_type, value)
-                case _:
-                    raise CustomError(
-                        f"Parameters not supported for job type: {job_type.value}. Please use the input argument instead.",
-                        fab_constant.ERROR_NOT_RUNNABLE,
-                    )
+            try:
+                match job_type:
+                    case FabricJobType.RUN_NOTEBOOK:
+                        params[name] = _process_notebook_param(_type, value)
+                    case FabricJobType.PIPELINE:
+                        params[name] = _process_pipeline_param(_type, value)
+                    # case FabricJobType.SPARK_JOB:
+                    # Unsupported, see https://github.com/microsoft/fabric-cli/issues/42#issuecomment-2522849959
+                    # params[name] = _process_spark_job_param(_type, value)
+                    case _:
+                        raise CustomError(
+                            f"Parameters not supported for job type: {job_type.value}. Please use the input argument instead.",
+                            fab_constant.ERROR_NOT_RUNNABLE,
+                        )
+            except ValueError as e:
+                raise CustomError(
+                    f"Invalid value for parameter {name} of type {_type}: {value}. Error: {str(e)}",
+                    fab_constant.ERROR_NOT_RUNNABLE,
+                )
+            except json.JSONDecodeError as e:
+                raise CustomError(
+                    f"Invalid value for parameter {name} of type {_type}: {value}. Error: {str(e)}",
+                    fab_constant.ERROR_NOT_RUNNABLE,
+                )
 
-        if args.config is None:
-            args.configuration = json.dumps({"parameters": params})
-        else:
+        if getattr(args, "configuration", None):
             # Merge the configuration properties with the existing parameters
-            current_config = json.loads(args.config)
+            _config_str: str = str(args.configuration)
+            current_config = json.loads(_config_str)
             current_config["parameters"] = params
             args.configuration = json.dumps(current_config)
+        else:
+            args.configuration = json.dumps({"parameters": params})
 
         args.params = None
 
@@ -377,7 +400,7 @@ def _add_item_props_to_args(args, context: Item):
 
 def wait_for_job_completion(ws_id, item_id, job_ins_id, max_attempts=10):
 
-    args = type("", (), {})()
+    args = Namespace()
     args.ws_id = ws_id
     args.item_id = item_id
     args.instance_id = job_ins_id

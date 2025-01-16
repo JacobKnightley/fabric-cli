@@ -1,6 +1,7 @@
 import json
 import re
 from collections.abc import MutableMapping
+from argparse import Namespace
 
 from fabric_cli.core import fab_constant, fab_logger
 from fabric_cli.core.fab_hiearchy import (
@@ -371,7 +372,7 @@ def _mkdir_domain(domain: VirtualWorkspaceItem, args):
 
 
 def _find_vnet_subnet(vnet_name, subnet_name) -> tuple:
-    args = type("", (), {})()
+    args = Namespace()
     subscriptions = subscriptions_api.list_subscriptions_azure(args)
     if subscriptions.status_code != 200:
         raise CustomError("Failed to list subscriptions", fab_constant.ERROR_NOT_FOUND)
@@ -379,7 +380,7 @@ def _find_vnet_subnet(vnet_name, subnet_name) -> tuple:
     for sub in subscriptions:
         sub_id = sub["id"].split("/")[-1]
         sub_name = sub["displayName"]
-        _args = type("", (), {})()
+        _args = Namespace()
         _args.subscription_id = sub_id
         vnet_req = vnet_api.list_vnets_azure(_args)
         vnets = json.loads(vnet_req.text)["value"]
