@@ -651,6 +651,44 @@ class TestMkdir:
         # Cleanup
         rm(capacity_full_path)
 
+    def test_mkdir_capacity_name_length_too_short_failure(
+            self, setup_config_values_for_capacity):
+        # Execute command
+        capacity_display_name = "ca"
+        capacity_full_path = os.path.join(
+            ".capacities", capacity_display_name + ".Capacity"
+        )
+        with pytest.raises(CustomError) as ex:
+            mkdir(capacity_full_path)
+
+        assert ex.value.status_code == constant.ERROR_INVALID_INPUT
+        assert ex.value.message == "Name must be between 3 and 63 characters in length"
+
+    def test_mkdir_capacity_name_length_too_long_failure(
+            self, setup_config_values_for_capacity):
+        # Execute command
+        capacity_display_name = "c" * 64
+        capacity_full_path = os.path.join(
+            ".capacities", capacity_display_name + ".Capacity"
+        )
+        with pytest.raises(CustomError) as ex:
+            mkdir(capacity_full_path)
+
+        assert ex.value.status_code == constant.ERROR_INVALID_INPUT
+        assert ex.value.message == "Name must be between 3 and 63 characters in length"
+
+    def test_mkdir_capacity_name_invalid_pattern_failure(
+            self, setup_config_values_for_capacity):
+        # Execute command
+        capacity_display_name = "CapaciTy"
+        capacity_full_path = os.path.join(
+            ".capacities", capacity_display_name + ".Capacity"
+        )
+        with pytest.raises(CustomError) as ex:
+            mkdir(capacity_full_path)
+
+        assert ex.value.status_code == constant.ERROR_INVALID_INPUT
+        assert ex.value.message == "Name must start with a lowercase letter and contain only lowercase letters or digits"
     # endregion
 
     # region Domain

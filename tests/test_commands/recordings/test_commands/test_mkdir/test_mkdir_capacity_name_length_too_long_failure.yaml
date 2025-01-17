@@ -1,0 +1,52 @@
+interactions:
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test
+    method: GET
+    uri: https://api.fabric.microsoft.com/v1/capacities
+  response:
+    body:
+      string: '{"value":[{"id":"584ed24c-e53c-445d-a4b5-d1fc23d7268b","displayName":"testcap","sku":"F2","region":"West
+        Europe","state":"Inactive"},{"id":"64793b60-b7d2-470e-b35e-8c29a2434af9","displayName":"fabriccli","sku":"F16","region":"West
+        Europe","state":"Active"}]}'
+    headers:
+      Access-Control-Expose-Headers:
+      - RequestId
+      Cache-Control:
+      - no-store, must-revalidate, no-cache
+      Content-Encoding:
+      - gzip
+      Content-Length:
+      - '188'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Fri, 17 Jan 2025 12:47:53 GMT
+      Pragma:
+      - no-cache
+      RequestId:
+      - 91774f9c-cef2-411b-bf02-32dd78d41a63
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      home-cluster-uri:
+      - https://wabi-west-europe-redirect.analysis.windows.net/
+      request-redirected:
+      - 'true'
+    status:
+      code: 200
+      message: OK
+version: 1

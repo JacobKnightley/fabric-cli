@@ -186,6 +186,19 @@ def _mkdir_capacity(capacity: VirtualWorkspaceItem, args):
     args.resource_group_name = az_resource_group
     args.name = capacity.get_short_name()
 
+    if not (3 <= len(args.name) <= 63):
+        raise CustomError(
+            "Name must be between 3 and 63 characters in length",
+            fab_constant.ERROR_INVALID_INPUT,
+        )
+
+    pattern = r"^[a-z][a-z0-9]*$"
+    if not re.match(pattern, args.name):
+        raise CustomError(
+            "Name must start with a lowercase letter and contain only lowercase letters or digits",
+            fab_constant.ERROR_INVALID_INPUT,
+        )
+
     # Remove all unwanted keys from the params
     utils.remove_keys_from_dict(args.params, ["properties", "run"])
     # if args.params.get("sku"):
