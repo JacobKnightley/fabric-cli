@@ -199,7 +199,8 @@ class TestRM:
             [onelake.full_path.lstrip("/")], True, mock_print_done.mock_calls
         )
 
-        _assert_not_found(onelake.full_path, 404)
+        # Onelake APIs do not return a consistent error code for not found, we just assert that an exception is thrown
+        _assert_not_found(onelake.full_path, None)
 
     # endregion
 
@@ -478,7 +479,8 @@ def _assert_not_found(full_path: str, status_code=constant.ERROR_NOT_FOUND):
     with pytest.raises(CustomError) as e:
         get(full_path)
 
-    assert e.value.status_code == status_code
+    if status_code:
+        assert e.value.status_code == status_code
 
 
 def _assert_found(full_path: str):

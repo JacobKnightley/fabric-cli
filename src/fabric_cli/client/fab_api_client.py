@@ -9,7 +9,7 @@ from fabric_cli.core import fab_constant
 from fabric_cli.utils.fab_auth import FabAuth
 
 from fabric_cli.utils import fab_files as files_utils
-from fabric_cli.utils.fab_custom_exception import CustomError, FabricAPIError
+from fabric_cli.utils.fab_custom_exception import AzureAPIError, CustomError, FabricAPIError, OnelakeAPIError
 from fabric_cli.utils import fab_ui as utils_ui
 
 
@@ -189,7 +189,11 @@ def do_request(
                     return handle_successful_response(args, api_response)
                 case _:
                     if fab_constant.API_ENDPOINT_FABRIC in url:
-                        raise FabricAPIError(response_text=response.text)
+                        raise FabricAPIError(response.text)
+                    elif fab_constant.API_ENDPOINT_ONELAKE in url:
+                        raise OnelakeAPIError(response.text)
+                    elif fab_constant.API_ENDPOINT_AZURE in url:
+                        raise AzureAPIError(response.text)
                     raise CustomError(
                         f"Unexpected error: {response.status_code} - {response.text}",
                         response.status_code,
