@@ -54,9 +54,8 @@ def exec_command(args, context):
     elif isinstance(context, OneLakeItem):
         _rm_onelake(context, args, force_delete)
 
-    if not isinstance(context, Workspace) and not force_delete:
-        if Context().get_context().is_ascendent(context):
-            fs_cd.exec_command(args, context.get_parent())
+    if Context().get_context().is_ascendent(context):
+        fs_cd.exec_command(args, context.get_parent())
 
 
 # Workspaces

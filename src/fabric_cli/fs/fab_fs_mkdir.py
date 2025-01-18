@@ -45,10 +45,16 @@ from fabric_cli.client import fab_api_vnet as vnet_api
 def exec_command(args, context: FabricElement):
 
     if (
-        isinstance(context, VirtualWorkspaceItem)
+        isinstance(context, VirtualItem)
         and context.get_item_type() == VirtualItemType.SPARK_POOL
     ):
         args.params = utils.get_dict_from_params(args.params, max_depth=1)
+    elif (
+        isinstance(context, VirtualWorkspaceItem)
+        and context.get_item_type() == VirtualWorkspaceItemType.CONNECTION
+    ):
+        # Example: -P connectionDetails.parameters.server=serverName
+        args.params = utils.get_dict_from_params(args.params, max_depth=3)
     else:
         args.params = utils.get_dict_from_params(args.params)
 
@@ -310,6 +316,12 @@ def _mkdir_connection(connection: VirtualWorkspaceItem, args):
         (item for item in supp_con_types if item["type"].lower() == con_type.lower()),
         None,
     )
+
+    if con_type_def is None:
+        raise CustomError(
+            f"Connection type '{con_type}' not found",
+            fab_constant.ERROR_INVALID_INPUT
+        )
 
     # Base payload
     payload = {

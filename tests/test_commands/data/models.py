@@ -70,3 +70,33 @@ class EntityMetadata:
     @property
     def full_path(self):
         return self._full_path
+
+
+class SQLServer:
+    def __init__(self, sql_server_data: dict):
+        # Expecting keys: "id", "name"
+        self._server = sql_server_data.get("server")
+        self._database = sql_server_data.get("database")
+
+    @property
+    def server(self):
+        return self._server
+
+    @property
+    def database(self):
+        return self._database
+
+
+class VNet:
+    def __init__(self, vnet_data: dict):
+        # Expecting keys: "name", "subnet"
+        self._name = vnet_data.get("name")
+        self._subnet = vnet_data.get("subnet")
+    
+    @property
+    def name(self):
+        return self._name
+    
+    @property
+    def subnet(self):
+        return self._subnet

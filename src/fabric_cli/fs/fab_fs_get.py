@@ -143,6 +143,7 @@ def _get_capacity(virtual_ws_item: VirtualWorkspaceItem, args, debug=True):
 
     if response.status_code == 200:
         virtual_ws_item_def = json.loads(response.text)
+        virtual_ws_item_def["fabricId"] = virtual_ws_item.get_id()
         _query_and_export(virtual_ws_item_def, args, virtual_ws_item.get_name(), debug)
 
         return virtual_ws_item_def

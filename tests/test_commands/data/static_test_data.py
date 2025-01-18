@@ -2,7 +2,7 @@ import json
 from pathlib import Path
 import uuid
 
-from tests.test_commands.data.models import ServicePrincipal, User, Capacity, Label
+from tests.test_commands.data.models import ServicePrincipal, User, Capacity, Label, SQLServer, VNet
 
 # Define a static, pre-determined path at the module level
 DATA_FILE_PATH = Path(__file__).parent / "static_test_data.json"
@@ -26,6 +26,8 @@ class StaticTestData:
             raw_data.get("azureResourceGroup", uuid.uuid4())
         )
         self._azure_location = str(raw_data.get("azureLocation", uuid.uuid4()))
+        self._sql_server = SQLServer(raw_data.get("sqlServer", {}))
+        self._vnet = VNet(raw_data.get("vnet", {}))
 
     @property
     def admin(self):
@@ -58,6 +60,14 @@ class StaticTestData:
     @property
     def azure_location(self):
         return self._azure_location
+    
+    @property
+    def sql_server(self):
+        return self._sql_server
+    
+    @property
+    def vnet(self):
+        return self._vnet
 
 
 def get_static_data() -> StaticTestData:
