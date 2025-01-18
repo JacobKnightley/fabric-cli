@@ -151,7 +151,13 @@ class FabAuth:
                 case con.SCOPE_ONELAKE_DEFAULT:
                     return os.environ["FAB_TOKEN_ONELAKE"]
                 case con.SCOPE_AZURE_DEFAULT:
-                    return os.environ["FAB_TOKEN_AZURE"]
+                    if "FAB_TOKEN_AZURE" in os.environ:
+                        return os.environ["FAB_TOKEN_AZURE"]
+                    else:
+                        raise CustomError(
+                            f"You must set FAB_TOKEN_ONELAKE for operations against Azure APIs.",
+                            status_code=con.ERROR_AUTHENTICATION_FAILED,
+                        )
                 case _:
                     raise CustomError(
                         f"Invalid scope: {scope}",

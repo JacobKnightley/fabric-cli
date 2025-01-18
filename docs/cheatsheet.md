@@ -315,7 +315,7 @@ $ fab -c "auth [subcommand] [flags]"
 
 The default authentication mode is a web-based browser flow (interactive). After completion, an authentication token will be stored in a plain text file in the package's installation directory. This token can be used for future requests, so it's crucial to set proper permissions on the file to prevent unauthorized access.
 
-Alternatively, fab can use the authentication token found in environment variables. This method is most suitable for "headless" use of fab such as in automation. Set `FAB_TOKEN`, `FAB_TOKEN_ONELAKE` and `FAB_TENANT_ID` [environment variables] - see all [environment variables](environment.md#environment-variables).
+Alternatively, fab can use the authentication token found in environment variables. This method is most suitable for "headless" use of fab such as in automation. Set `FAB_TOKEN`, `FAB_TOKEN_ONELAKE`, `FAB_TOKEN_AZURE` and `FAB_TENANT_ID` [environment variables] - see all [environment variables](environment.md#environment-variables).
 
 Examples:
 

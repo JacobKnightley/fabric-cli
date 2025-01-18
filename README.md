@@ -28,7 +28,7 @@ TODO container.
 
 ## Configuration
 
-- Run `fab auth login` to authenticate to Fabric. Alternatively, `fab` will respect the `FAB_TOKEN` and `FAB_TOKEN_ONELAKE` [environment variables](/docs/environment.md).
+- Run `fab auth login` to authenticate to Fabric. Alternatively, `fab` will respect the `FAB_TOKEN`, `FAB_TOKEN_ONELAKE` and `FAB_TOKEN_AZURE` [environment variables](/docs/environment.md).
 - `fab` supports two different usage modes: **interactive mode** and **command line mode** (default). In command line mode, you can run various commands by using `fab -c "<command>" -c "<command>"`. To enter interactive mode, set `fab -c "config set fab_mode interactive"` and run `fab auth login`.
 - To set other setttings, use `fab config set <key> <value>`. Read more about [`fab config`](/docs/cheatsheet.md#fab-config) and [environment variables](/docs/environment.md).
 
