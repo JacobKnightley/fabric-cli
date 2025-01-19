@@ -40,9 +40,17 @@ Copy an item to a workspace (same or different workspace). Use `-f` to force.
 ```
 # same workspace
 fab:/ws1.Workspace$ cp nb1.Notebook cp_nb1.Notebook -f
-fab:/ws1.Workspace$ cp sem1.SemanticModel cp_nb1.SemanticModel -f
+fab:/ws1.Workspace$ cp sj1.SparkJobDefinition cp_sj1.SparkJobDefinition -f
+fab:/ws1.Workspace$ cp pip1.DataPipeline cp_pip1.DataPipeline -f
+fab:/ws1.Workspace$ cp rep1.Report cp_rep1.Report -f
+fab:/ws1.Workspace$ cp sem1.SemanticModel cp_sem1.SemanticModel -f
+fab:/ws1.Workspace$ cp kqldb1.KQLDatabase cp_kqldb1.KQLDatabase -f
+fab:/ws1.Workspace$ cp kqldh1.KQLDashboard cp_kqldh1.KQLDashboard -f
+fab:/ws1.Workspace$ cp kqlqs1.KQLQueryset cp_kqlqs1.KQLQueryset -f
+fab:/ws1.Workspace$ cp eh1.EventHouse cp_eh1.EventHouse -f
+fab:/ws1.Workspace$ cp ref1.Reflex cp_ref1.Reflex -f
 
-# different workspace
+# different workspace (use relative or absolute paths)
 fab:/ws1.Workspace$ cp nb1.Notebook /ws2.Workspace/cp_nb1.Notebook -f
 ```
 
@@ -230,9 +238,17 @@ Move an item to a workspace (same or different workspace). Use `-f` to force.
 ```
 # same workspace
 fab:/ws1.Workspace$ mv nb1.Notebook mv_nb1.Notebook -f
-fab:/ws1.Workspace$ mv sem1.SemanticModel mv_nb1.SemanticModel -f
+fab:/ws1.Workspace$ mv sj1.SparkJobDefinition mv_sj1.SparkJobDefinition -f
+fab:/ws1.Workspace$ mv pip1.DataPipeline mv_pip1.DataPipeline -f
+fab:/ws1.Workspace$ mv rep1.Report mv_rep1.Report -f
+fab:/ws1.Workspace$ mv sem1.SemanticModel mv_sem1.SemanticModel -f
+fab:/ws1.Workspace$ mv kqldb1.KQLDatabase mv_kqldb1.KQLDatabase -f
+fab:/ws1.Workspace$ mv kqldh1.KQLDashboard mv_kqldh1.KQLDashboard -f
+fab:/ws1.Workspace$ mv kqlqs1.KQLQueryset mv_kqlqs1.KQLQueryset -f
+fab:/ws1.Workspace$ mv eh1.EventHouse mv_eh1.EventHouse -f
+fab:/ws1.Workspace$ mv ref1.Reflex mv_ref1.Reflex -f
 
-# different workspace
+# different workspace (use relative or absolute paths)
 fab:/ws1.Workspace$ mv nb1.Notebook /ws2.Workspace/mv_nb1.Notebook -f
 ```
 

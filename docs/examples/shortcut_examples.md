@@ -4,6 +4,7 @@
 - [Getting and querying shortcut details](#getting-and-querying-shortcut-details)
 - [Creating a shortcut](#creating-a-shortcut)
 - [Removing a shortcut](#removing-a-shortcut)
+- [Renaming a shortcut](#renaming-a-shortcut)
 
 ### Checking if a shortcut exists  
 Verify if a shortcut exists.
@@ -54,5 +55,8 @@ Remove a shortcut. Use `-f` to force.
 fab:/ws1.Workspace/lh1.Lakehouse$ rm Files/scut.Shortcut
 fab:/ws1.Workspace/lh1.Lakehouse$ rm Tables/ext_table.Shortcut -f
 ```
+
+### Renaming a shortcut
+TODO with set
 
 >[See all examples](../examples.md)

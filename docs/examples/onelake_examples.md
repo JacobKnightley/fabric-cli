@@ -13,7 +13,12 @@
 
 
 ### Copying files and folders
-TBD
+Copy a file between folders in `Lakehouse/Files`. The destination folder must exist. Recursive moves are not supported. Use `-f` to force.
+
+```
+# copy file from one folder to another
+fab:/ws1.Workspace/lh1.Lakehouse$ cp Files/csv/fab.csv Files/dest/copy_fab.csv
+```
 
 ### Checking if a file or folder exists 
 Verify if a file or folder exists.
@@ -99,7 +104,12 @@ Creating a new Directory...
 ```
 
 ### Moving files and folders  
-TBD
+Move a file between folders in `Lakehouse/Files`. The destination folder must exist. Recursive moves are not supported. Use `-f` to force.
+
+```
+# move file from one folder to another
+fab:/ws1.Workspace/lh1.Lakehouse$ mv Files/csv/fab.csv Files/dest/fab.csv
+```
 
 ### Renaming a file or folder  
 Rename a file or folder in OneLake. Only supported within Lakehouse/Files. Use `-f` to force.

@@ -117,8 +117,18 @@ def register_rm_parser(subparsers):
 # Command for 'mv' ('move')
 def register_mv_parser(subparsers):
     mv_aliases = ["move"]
+    mv_examples = [
+        "# move items from one workspace to another one",
+        "$ mv ws1.Workspace ws2.Workspace\n",
+        "# move a notebook",
+        "$ mv nb1.Notebook mv_nb1.Notebook -f\n",
+        "# move file from one folder to another",
+        "$ mv Files/csv/fab.csv Files/dest/fab.csv",
+    ]
 
-    mv_parser = subparsers.add_parser("mv", aliases=mv_aliases, fab_aliases=mv_aliases)
+    mv_parser = subparsers.add_parser(
+        "mv", fab_examples=mv_examples, fab_aliases=mv_aliases
+    )
     mv_parser.add_argument("from_path", nargs="+", type=str, help="Source path")
     mv_parser.add_argument("to_path", nargs="+", type=str, help="Target path")
     mv_parser.add_argument(
@@ -133,10 +143,12 @@ def register_mv_parser(subparsers):
 def register_cp_parser(subparsers):
     cp_aliases = ["copy"]
     cp_examples = [
+        "# copy items from one workspace to another one",
+        "$ cp ws1.Workspace ws2.Workspace\n",
         "# copy a notebook",
         "$ cp nb1.Notebook nb2.Notebook\n",
-        "# this is a comment",
-        "$ cp <second example>",
+        "# copy file from one folder to another",
+        "$ cp Files/csv/fab.csv Files/dest/copy_fab.csv",
     ]
 
     cp_parser = subparsers.add_parser(

@@ -57,7 +57,6 @@ def _copy_onelake(from_context: OneLakeItem, to_context: OneLakeItem, args):
             fab_constant.WARNING_MKDIR_INVALID_ONELAKE, fab_constant.ERROR_NOT_SUPPORTED
         )
 
-    # TODO -r, maybe local must be import not cp
     from_path_id, from_path_name, to_path_id, to_path_name = (
         utils.obtain_id_names_for_onelake(from_context, to_context)
     )
@@ -70,24 +69,30 @@ def _copy_onelake(from_context: OneLakeItem, to_context: OneLakeItem, args):
 
     if re.match(pattern, from_local_path) and re.match(pattern, to_local_path):
 
-        utils_ui.print_grey(f"Copying '{from_path_name}' → '{to_path_name}'...")
-
-        response_get = onelake_api.get(args)
-
-        if response_get.status_code not in (200, 201):
-            raise CustomError("Source file not found", fab_constant.ERROR_NOT_FOUND)
-
-        content = response_get.text
-        if not content:
+        response = onelake_api.get_properties(args)
+        if response.headers["x-ms-resource-type"] == "directory":
             raise CustomError(
-                "Invalid copy, source is empty", fab_constant.ERROR_INVALID_INPUT
+                "Recursive copy not supported", fab_constant.ERROR_NOT_SUPPORTED
             )
+        elif response.headers["x-ms-resource-type"] == "file":
 
-        response = onelake_api.touch_file(args)
-        if response.status_code == 201:
-            onelake_api.append_file(args, content, 0)
-            onelake_api.flush_file(args, len(content))
-            utils_ui.print_done("Copy completed")
+            utils_ui.print_grey(f"Copying '{from_path_name}' → '{to_path_name}'...")
+            response_get = onelake_api.get(args)
+
+            if response_get.status_code not in (200, 201):
+                raise CustomError("Source file not found", fab_constant.ERROR_NOT_FOUND)
+
+            content = response_get.text
+            if not content:
+                raise CustomError(
+                    "Invalid copy, source is empty", fab_constant.ERROR_INVALID_INPUT
+                )
+
+            response = onelake_api.touch_file(args)
+            if response.status_code == 201:
+                onelake_api.append_file(args, content, 0)
+                onelake_api.flush_file(args, len(content))
+                utils_ui.print_done("Copy completed")
     else:
         raise CustomError(
             "Invalid paths. Only supported within /Files",

@@ -28,10 +28,14 @@ def exec_command(args, from_context: FabricElement, to_context: FabricElement):
             _move_workspace_items_if_types_match(from_context, to_context, args)
         elif isinstance(from_context, Item) and isinstance(to_context, Item):
             _move_item_if_types_match(from_context, to_context, args)
-        elif isinstance(from_context, OneLakeItem) and isinstance(to_context, OneLakeItem):
+        elif isinstance(from_context, OneLakeItem) and isinstance(
+            to_context, OneLakeItem
+        ):
             _move_onelake(from_context, to_context, args)
     else:
-        raise CustomError(fab_constant.WARNING_INVALID_PATHS, fab_constant.ERROR_INVALID_INPUT)
+        raise CustomError(
+            fab_constant.WARNING_INVALID_PATHS, fab_constant.ERROR_INVALID_INPUT
+        )
 
 
 # Workspace Items (not workspace itself, multi-item selection)
@@ -127,7 +131,8 @@ def _move_item_if_types_match(
 
 
 def _move_item(from_context: Item, to_context: Item, args, delete_from_item=True):
-    # Check supported for mv or if it's a Lakehouse. A Lakehouse is whitelisted to support underlying OneLake move and copy operations
+    # Check supported for mv or if it's a Lakehouse.
+    # A Lakehouse is whitelisted to support underlying OneLake move and copy operations
     if (
         not from_context.check_command_support(Command.FS_MV)
         or from_context.get_item_type() == ItemType.LAKEHOUSE
@@ -197,7 +202,7 @@ def _move_onelake(from_context: OneLakeItem, to_context: OneLakeItem, args):
         args.to_path = to_path_id
 
         if _confirm_move(args.force):
-            utils_ui.print_grey(f"Renaming '{from_path_name}' → '{to_path_name}'...")
+            utils_ui.print_grey(f"Moving '{from_path_name}' → '{to_path_name}'...")
 
             response = onelake_api.move_rename(args)
             if response.status_code in (200, 201):
