@@ -1,8 +1,7 @@
-from fabric_cli.core import fab_constant
-from fabric_cli.utils import fab_ui as utils_ui
-from fabric_cli.utils import fab_error_parser as utils_error_parser
 from fabric_cli.config import fab_config as config
-
+from fabric_cli.core import fab_constant
+from fabric_cli.utils import fab_error_parser as utils_error_parser
+from fabric_cli.utils import fab_ui as utils_ui
 
 commands = {
     "Commands": {
@@ -28,8 +27,7 @@ def register_parser(subparsers):
         "# switch to command line mode",
         "$ config set fab_mode command_line\n",
         "# set default capacity",
-        "$ config set fab_default_capacity Trial-0000\n",
-        "→ For all configs, see https://aka.ms/fabric-cli",
+        "$ config set fab_default_capacity Trial-0000",
     ]
 
     parser_set = config_subparsers.add_parser(
@@ -48,8 +46,7 @@ def register_parser(subparsers):
         "# get current CLI mode",
         "$ config get fab_mode\n",
         "# get default capacity",
-        "$ config get fab_default_capacity\n",
-        "→ For all configs, see https://aka.ms/fabric-cli",
+        "$ config get fab_default_capacity",
     ]
 
     parser_get = config_subparsers.add_parser(
@@ -63,7 +60,7 @@ def register_parser(subparsers):
     parser_get.set_defaults(func=config.get_config)
 
     # Subcommand for 'ls'
-    ls_examples = []
+    ls_examples = ["# print configuration values", "$ config ls"]
 
     parser_ls = config_subparsers.add_parser(
         "ls",
@@ -76,11 +73,11 @@ def register_parser(subparsers):
     parser_ls.set_defaults(func=config.list_configs)
 
     # Subcommand for 'clear-cache'
-    clearcache_examples = []
+    clearcache_examples = ["# clear CLI cache", "$ config clear-cache"]
 
     parser_clear_cache = config_subparsers.add_parser(
         "clear-cache",
-        help="Clear the configuration cache",
+        help="Clear cache",
         fab_examples=clearcache_examples,
     )
 

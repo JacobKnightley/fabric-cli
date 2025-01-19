@@ -1,19 +1,18 @@
 import re
 
+from fabric_cli.client import fab_api_onelake as onelake_api
 from fabric_cli.core import fab_constant
 from fabric_cli.core.fab_hiearchy import (
     FabricElement,
-    Workspace,
     Item,
+    ItemType,
     OneLakeItem,
-    ItemType
+    Workspace,
 )
 from fabric_cli.fs import fab_fs_mv as fs_mv
-from fabric_cli.utils import fab_util as utils
 from fabric_cli.utils import fab_ui as utils_ui
+from fabric_cli.utils import fab_util as utils
 from fabric_cli.utils.fab_custom_exception import CustomError
-
-from fabric_cli.client import fab_api_onelake as onelake_api
 
 
 def exec_command(args, from_context: FabricElement, to_context: FabricElement):
@@ -26,24 +25,18 @@ def exec_command(args, from_context: FabricElement, to_context: FabricElement):
         )
 
     # Workspaces
-
     if isinstance(from_context, Workspace) and isinstance(to_context, Workspace):
         fs_mv._move_workspace_items_if_types_match(
             from_context, to_context, args, delete_from_item=False
         )
 
     # Items
-
     elif isinstance(from_context, Item) and isinstance(to_context, Item):
         fs_mv._move_item_if_types_match(
-            from_context,
-            to_context,
-            args,
-            delete_from_item=False
+            from_context, to_context, args, delete_from_item=False
         )
 
-    # OneLake - File
-
+    # OneLake
     elif isinstance(from_context, OneLakeItem) and isinstance(to_context, OneLakeItem):
         _copy_onelake(from_context, to_context, args)
     else:
@@ -52,6 +45,7 @@ def exec_command(args, from_context: FabricElement, to_context: FabricElement):
         )
 
 
+# OneLake - Files and Folders
 def _copy_onelake(from_context: OneLakeItem, to_context: OneLakeItem, args):
 
     # Only supported in Lakehouse
@@ -71,16 +65,19 @@ def _copy_onelake(from_context: OneLakeItem, to_context: OneLakeItem, args):
 
     # Check if move paths provide /Files
     pattern = r"^/?Files(?:/[^/]+)*$"
-    if re.match(pattern, from_path_name) and re.match(pattern, to_path_name):
+    from_local_path = utils.remove_dot_suffix(from_context.get_local_path())
+    to_local_path = utils.remove_dot_suffix(to_context.get_local_path())
+
+    if re.match(pattern, from_local_path) and re.match(pattern, to_local_path):
 
         utils_ui.print_grey(f"Copying '{from_path_name}' → '{to_path_name}'...")
 
-        # TODO: validate because before was get() and now get_properties()
-        response_get = onelake_api.get_properties(args)
+        response_get = onelake_api.get(args)
+
         if response_get.status_code not in (200, 201):
             raise CustomError("Source file not found", fab_constant.ERROR_NOT_FOUND)
 
-        content = response_get.content
+        content = response_get.text
         if not content:
             raise CustomError(
                 "Invalid copy, source is empty", fab_constant.ERROR_INVALID_INPUT

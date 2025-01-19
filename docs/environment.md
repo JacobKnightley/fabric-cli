@@ -17,6 +17,7 @@ Current respected settings:
 | `fab_debug_enabled`            | Enable CLI debug                               | `BOOLEAN`  | `false` |
 | `fab_cache_enabled`            | Enable CLI cache                              | `BOOLEAN`  | `true`  |
 | `fab_show_hidden`              | Show all Fabric elements                      | `BOOLEAN`  | `false` |
+| `fab_encryption_fallback_enabled` | Enable fallback to plain text tokens storage | `BOOLEAN`  | `false` |
 | `fab_local_definition_labels`  | Local JSON path for label definition          | `VARCHAR`  |         |
 | `fab_local_command_yaml`       | Local path to custom fab YAML                 | `VARCHAR`  |         |
 | `fab_default_capacity`         | Default Fabric capacity (used in `mkdir`)     | `VARCHAR`  |         |
@@ -24,4 +25,3 @@ Current respected settings:
 | `fab_default_az_resource_group`  | Azure resource group for capacities         | `VARCHAR`  |         |
 | `fab_default_az_location`       | Azure location for capacities                | `VARCHAR`  |         |
 | `fab_default_az_admin`          | Fabric admin email for capacities            | `VARCHAR`  |         |
-| `fab_encryption_fallback_enabled` | Enable fallback to plain text tokens storage | `BOOLEAN`  | `false` |

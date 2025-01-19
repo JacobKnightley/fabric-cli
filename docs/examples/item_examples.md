@@ -4,48 +4,266 @@ Type: `.<item_type>`, e.g. `.Notebook`
 
 Supported commands: `desc .<item_type>`. See all [item extensions](./desc_examples.md#checking-commands-supported-for-an-item-using-extension).
 
-- [Navigating to an item]()
-- [Copying an item to a workspace]()
-- [Checking if an item exists]()
-- [Exporting an item to Local]()
-- [Exporting an item to Lakehouse]()
-- [Getting and querying item details]()
-- [Importing an item (from Local) to a workspace]()
-- [Listing items and OneLake]()
-- [Creating items]()
-- [Moving an item to a workspace]()
-- [Opening an item in the web browser]()
-- [Removing an item]()
-- [Setting item properties]()
+- [Navigating to an item](#navigating-to-an-item)
+- [Copying an item to a workspace](#copying-an-item-to-a-workspace)
+- [Checking if an item exists](#checking-if-an-item-exists)
+- [Exporting an item to Local](#exporting-an-item-to-local)
+- [Exporting an item to Lakehouse](#exporting-an-item-to-lakehouse)
+- [Getting and querying item details](#getting-and-querying-item-details)
+- [Importing an item (from Local) to a workspace](#importing-an-item-from-local-to-a-workspace)
+- [Listing items and resources in OneLake](#listing-items-and-resources-in-onelake)
+- [Creating items](#creating-items)
+- [Moving an item to a workspace](#moving-an-item-to-a-workspace)
+- [Opening an item in the web browser](#opening-an-item-in-the-web-browser)
+- [Removing an item](#removing-an-item)
+- [Setting item properties](#setting-item-properties)
 - [Managing item permissions](#managing-item-permissions)
 - [Managing jobs for an item](#managing-jobs-for-an-item)
 - [Managing labels](#managing-labels)
 
 ### Navigating to an item
+Navigate to an item using the `cd` command. You can use relative or absolute paths based on current context. Navigating to item folders not supported - see [managing OneLake](./onelake_examples.md).
+
+```
+# use absolute path
+fab:/ws1.Workspace/nb1.Notebook$ cd /ws1.workspace/lh1.Lakehouse
+* Switched to 'lh1.Lakehouse'
+
+# use relative path
+fab:/ws1.Workspace/nb1.Notebook$ cd ../lh1.Lakehouse
+* Switched to 'lh1.Lakehouse'
+```
 
 ### Copying an item to a workspace
+Copy an item to a workspace (same or different workspace). Use `-f` to force.
+
+```
+# same workspace
+fab:/ws1.Workspace$ cp nb1.Notebook cp_nb1.Notebook -f
+fab:/ws1.Workspace$ cp sem1.SemanticModel cp_nb1.SemanticModel -f
+
+# different workspace
+fab:/ws1.Workspace$ cp nb1.Notebook /ws2.Workspace/cp_nb1.Notebook -f
+```
 
 ### Checking if an item exists
+Verify if an item exists.
+
+```
+fab:/$ exists ws1.Workspace/nb1.Notebook
+* true
+
+fab:/$ exists ws1.Workspace/nb1_.Notebook
+* false
+```
 
 ### Exporting an item to Local
+Export an item to a local directory. Only items with supporting definitions are included. Use `-f` to force.
+
+Exportable items:
+
+- `.Notebook`
+- `.SparkJobDefinition`
+- `.DataPipeline`
+- `.Report`
+- `.SemanticModel`
+- `.KQLDatabase`
+- `.KQLDashboard`
+- `.KQLQueryset`
+- `.EventHouse`
+- `.MirroredDatabase`
+- `.Reflex`
+
+```
+# export individual items
+fab:/ws1.Workspace$ export nb1.Notebook -o /tmp -f
+fab:/ws1.Workspace$ export sjd1.SparkJobDefinition -o /tmp -f
+fab:/ws1.Workspace$ export pip1.DataPipeline -o /tmp -f
+fab:/ws1.Workspace$ export rep1.Report -o /tmp -f
+fab:/ws1.Workspace$ export sem1.SemanticModel -o /tmp -f
+fab:/ws1.Workspace$ export kqldb1.KQLDatabase -o /tmp -f
+fab:/ws1.Workspace$ export kqlqs1.KQLQueryset -o /tmp -f
+fab:/ws1.Workspace$ export kqldb1_auto.Eventhouse -o /tmp -f
+fab:/ws1.Workspace$ export mir1.MirroredDatabase -o /tmp -f
+fab:/ws1.Workspace$ export ref1.Reflex -o /tmp -f
+```
 
 ### Exporting an item to Lakehouse
+Export an item to `Lakehouse/Files` (use relative or absolute paths). Use `-f` to force.
+
+```
+# export to lakehouse
+fab:/ws1.Workspace$ export nb1.Notebook -o /ws1.Workspace/lh1.Lakehouse/Files/export1 -f
+fab:/ws1.Workspace$ export sjd1.SparkJobDefinition -o /ws1.Workspace/lh1.Lakehouse/Files/export1 -f
+fab:/ws1.Workspace$ export pip1.DataPipeline -o /ws1.Workspace/lh1.Lakehouse/Files/export1 -f
+fab:/ws1.Workspace$ export rep1.Report -o /ws1.Workspace/lh1.Lakehouse/Files/export1 -f
+fab:/ws1.Workspace$ export sem1.SemanticModel -o /ws1.Workspace/lh1.Lakehouse/Files/export1 -f
+fab:/ws1.Workspace$ export kqldb1.KQLDatabase -o /ws1.Workspace/lh1.Lakehouse/Files/export1 -f
+fab:/ws1.Workspace$ export kqlqs1.KQLQueryset -o /ws1.Workspace/lh1.Lakehouse/Files/export1 -f
+fab:/ws1.Workspace$ export kqldb1_auto.Eventhouse -o /ws1.Workspace/lh1.Lakehouse/Files/export1 -f
+fab:/ws1.Workspace$ export mir1.MirroredDatabase -o /ws1.Workspace/lh1.Lakehouse/Files/export1 -f
+fab:/ws1.Workspace$ export ref1.Reflex -o /ws1.Workspace/lh1.Lakehouse/Files/export1 -f
+```
 
 ### Getting and querying item details
+Retrieve and query item details with `-q` ([JMESPath](https://jmespath.org/) query). Output the result to a local path or `Lakehouse/Files` with `-o`. Use `v` to show all JSON properties (e.g. for reports).
+
+```
+# get JSON properties
+fab:/ws1.Workspace$ get lh1.Lakehouse
+
+# get all JSON properties
+fab:/ws1.Workspace$ get lh1.Lakehouse -v
+
+# query using JMESPath
+fab:/ws1.Workspace$ get lh1.Lakehouse -q properties.sqlEndpointProperties
+
+# export query result
+fab:/ws1.Workspace$ get lh1.Lakehouse -q properties.sqlEndpointProperties -o /tmp
+```
 
 ### Importing an item (from Local) to a workspace
+Import an item into a workspace. Items supported by import are the same as the [exportable items](#exporting-an-item-to-local). Use `-f `to force.
 
-### Listing items and OneLake
+```
+# import individual items
+fab:/ws1.Workspace$ import nb1_i.Notebook -i /tmp/export1/nb1.Notebook -f
+fab:/ws1.Workspace$ import sjd1_i.SparkJobDefinition -i /tmp/export1/sjd1.SparkJobDefinition -f
+fab:/ws1.Workspace$ import pip1_i.DataPipeline -i /tmp/export1/pip1.DataPipeline -f
+fab:/ws1.Workspace$ import rep1_i.Report -i /tmp/export1/rep1.Report -f
+fab:/ws1.Workspace$ import sem1_i.SemanticModel -i /tmp/export1/sem1.SemanticModel -f
+fab:/ws1.Workspace$ import kqldb1_i.KQLDatabase -i /tmp/export1/kqldb1.KQLDatabase -f
+fab:/ws1.Workspace$ import kqlqs1_i.KQLQueryset -i /tmp/export1/kqlqs1.KQLQueryset -f
+fab:/ws1.Workspace$ import kqldb1_i.Eventhouse -i /tmp/export1/kqldb1_auto.Eventhouse -f
+fab:/ws1.Workspace$ import mir1_i.MirroredDatabase -i /tmp/export1/mir1.MirroredDatabase -f
+fab:/ws1.Workspace$ import ref1_i.Reflex -i /tmp/export1/ref1.Reflex -f
+```
+
+### Listing items
+List items in a workspace. Use `-l` for details. See also [listing OneLake files and folder](./onelake_examples.md#listing-onelake-content).
+
+Items currently using OneLake (*requires explicit enablement):
+
+-  `.Lakehouse`
+-  `.Warehouse`
+-  `.SQLDatabase`
+-  `.MirroredDatabase`
+-  `* .SemanticModel`
+-  `* .KQLDatabase`
+
+```
+# list items in a workspace
+fab:/ws1.Workspace$ ls 
+fab:/ws1.Workspace$ ls -l
+
+# list item folders
+fab:/ws1.Workspace$ ls lh1.Lakehouse
+fab:/ws1.Workspace$ ls wh1.Warehouse
+fab:/ws1.Workspace$ ls sql1.SQLDatabase
+fab:/ws1.Workspace$ ls mir1.MirroredDatabase
+fab:/ws1.Workspace$ ls sem1.SemanticModel
+fab:/ws1.Workspace$ ls kql1.KQLDatabase
+```
 
 ### Creating items
+Create an item. Use `mkdir test.<item_type> -P` to view supported custom parameters. Parameters are case insensitive.
+
+Items supporting custom parameters:
+- `.Lakehouse`: `enableSchemas`
+- `.KQLDatabase`: `dbtype` (readwrite, shortcut), `eventhouseId`, `clusterUri` (type=shortcut), and `databaseName` (type=shortcut)
+- `.Warehouse`: `enableCaseInsensitive`
+- `.MirroredDatabase`: `mirrorType` (azuresql, azuresqlmi, snowflake, cosmosdb, genericmirrow - default), `connectionId`
+- `.Report`: `semanticModelId`
+
+Unsupported items for creation:
+- `.Dashboard`
+- `.Datamart`
+- `.MirroredWarehouse`
+- `.PaginatedReport`
+- `.SQLEndpoint`
+```
+# check available parameters
+fab:/ws1.Workspace$ create lh2.Lakehouse -P
+
+# [parameters] schema-enabled Lakehouse
+fab:/ws1.Workspace$ create lh2.Lakehouse -P enableschemas=true
+
+# [parameters] readwrite KQLDatabase
+fab:/ws1.Workspace$ create kqldb2.KQLDatabase -P dbtype=readwrite,eventhouseid=013f22c8-2ffa-4ad0-9493-724a1a5a3a00
+
+# [parameters] shortcut KQLDatabase
+fab:/ws1.Workspace$ create kqldb2.KQLDatabase -P dbtype=shortcut,eventhouseid=013f22c8-2ffa-4ad0-9493-724a1a5a3a00,clusterUri=<clusterUri>,databaseName=<dbName>
+
+# [parameters] case-insensitive collation Warehouse
+fab:/ws1.Workspace$ create wh2.Warehouse -P enableCaseInsensitive=true
+
+# [parameters] AzureSQL MirroredDatabase 
+fab:/ws1.Workspace$  create mir2.MirroredDatabase -P mirrortype=azuresql,connectionid=8b9129e8-dec0-43a8-938c-6653f32988e2
+
+# [parameters] create a report linked to a semantic model
+fab:/ws1.Workspace$ create rep1.Report -P semanticModelId=TBD
+
+# create items without parameters
+fab:/ws1.Workspace$ create pip1.DataPipeline
+fab:/ws1.Workspace$ create env1.Environment
+fab:/ws1.Workspace$ create evh1.Eventhouse
+fab:/ws1.Workspace$ create evs1.Eventstream
+fab:/ws1.Workspace$ create kqld1.KQLDashboard
+fab:/ws1.Workspace$ create kqldb1.KQLDatabase
+fab:/ws1.Workspace$ create kqlqs.KQLQueryset
+fab:/ws1.Workspace$ create lh1.Lakehouse
+fab:/ws1.Workspace$ create mlexp1.MLExperiment
+fab:/ws1.Workspace$ create mlmod1.MLModel
+fab:/ws1.Workspace$ create mirdb1.MirroredDatabase
+fab:/ws1.Workspace$ create nb1.Notebook
+fab:/ws1.Workspace$ create ref1.Reflex
+fab:/ws1.Workspace$ create rep1.Report
+fab:/ws1.Workspace$ create sem1.SemanticModel
+fab:/ws1.Workspace$ create sql1.SQLDatabase
+fab:/ws1.Workspace$ create sjd1.SparkJobDefinition
+fab:/ws1.Workspace$ create wh1.Warehouse
+```
 
 ### Moving an item to a workspace
+Move an item to a workspace (same or different workspace). Use `-f` to force.
+
+```
+# same workspace
+fab:/ws1.Workspace$ mv nb1.Notebook mv_nb1.Notebook -f
+fab:/ws1.Workspace$ mv sem1.SemanticModel mv_nb1.SemanticModel -f
+
+# different workspace
+fab:/ws1.Workspace$ mv nb1.Notebook /ws2.Workspace/mv_nb1.Notebook -f
+```
 
 ### Opening an item in the web browser
+Open an item in the web browser. Item directories are not supported.
+
+```
+fab:/$ open ws1.Workspace/lh1.Lakehouse
+Opening 'lh1.Lakehouse' in the web browser...
+```
 
 ### Removing an item
+Remove an item. Use `-f` to force.
+
+Unsupported items for deletion:
+- `.Dashboard`
+- `.Datamart`
+- `.MirroredWarehouse`
+- `.PaginatedReport`
+- `.SQLEndpoint`
+
+```
+fab:/ws1.Workspace$ rm nb2.Notebook
+fab:/ws1.Workspace$ rm lh2.Lakehouse -f
+```
+Note: do not delete the item, but delete the parent if a `KQLDatabase` or `SemanticModel` has one.
 
 ### Setting item properties
+Set item properties. Use `-f` to force.
+
+TODO
 
 ### Managing item permissions
 For item permissions, see [using ACL for permission management](../examples/acl_examples.md).

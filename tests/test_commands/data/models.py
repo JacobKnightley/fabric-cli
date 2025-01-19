@@ -97,11 +97,11 @@ class VNet:
         # Expecting keys: "name", "subnet"
         self._name = vnet_data.get("name")
         self._subnet = vnet_data.get("subnet")
-    
+
     @property
     def name(self):
         return self._name
-    
+
     @property
     def subnet(self):
         return self._subnet

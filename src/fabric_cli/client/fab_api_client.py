@@ -1,16 +1,20 @@
-import requests
-import time
 import json
+import time
+
+import requests
 from requests.adapters import HTTPAdapter, Retry
 from requests.structures import CaseInsensitiveDict
 
-from fabric_cli.core import fab_logger
-from fabric_cli.core import fab_constant
-from fabric_cli.utils.fab_auth import FabAuth
-
+from fabric_cli.core import fab_constant, fab_logger
 from fabric_cli.utils import fab_files as files_utils
-from fabric_cli.utils.fab_custom_exception import AzureAPIError, CustomError, FabricAPIError, OnelakeAPIError
 from fabric_cli.utils import fab_ui as utils_ui
+from fabric_cli.utils.fab_auth import FabAuth
+from fabric_cli.utils.fab_custom_exception import (
+    AzureAPIError,
+    CustomError,
+    FabricAPIError,
+    OnelakeAPIError,
+)
 
 
 class ApiResponse:
@@ -93,7 +97,7 @@ def do_request(
     headers = {
         "Authorization": "Bearer " + str(token),
         "Content-Type": "application/json",
-        "User-Agent": fab_constant.API_USER_AGENT,
+        "User-Agent": f"{fab_constant.API_USER_AGENT}/{fab_constant.FAB_VERSION}",
     }
 
     if headers_value is not None:
@@ -217,9 +221,9 @@ def handle_successful_response(args, response: ApiResponse):
 
     # In ADLS Gen2 / Onelake, check for x-ms-continuation token in response headers
     if "x-ms-continuation" in response.headers:
-        utils_ui.print_info(
-            f"Continuation token found for Onelake. Fetching next page of results..."
-        )
+        # utils_ui.print_info(
+        #     f"Continuation token found for Onelake. Fetching next page of results..."
+        # )
         _continuation_token = response.headers["x-ms-continuation"]
     # In Fabric, check for continuation token in response text
     elif response.text != "" and response.text != "null":
@@ -227,9 +231,9 @@ def handle_successful_response(args, response: ApiResponse):
             _text = json.loads(response.text)
             if _text and "continuationToken" in _text:
                 _continuation_token = _text["continuationToken"]
-                utils_ui.print_info(
-                    f"Continuation token found for Fabric. Fetching next page of results..."
-                )
+                # utils_ui.print_info(
+                #     f"Continuation token found for Fabric. Fetching next page of results..."
+                # )
 
     if _continuation_token:
         _response = do_request(args, continuation_token=_continuation_token)

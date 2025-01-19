@@ -1,7 +1,4 @@
 from fabric_cli.client import fab_api_client as fabric_api
-from fabric_cli.core import fab_state_config as config
-from fabric_cli.core import fab_constant as c
-from fabric_cli.client import fab_api_utils as api_utils
 
 
 def list_subscriptions_azure(args):

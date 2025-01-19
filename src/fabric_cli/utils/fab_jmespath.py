@@ -1,4 +1,5 @@
 import json
+
 import jmespath
 
 from fabric_cli.core import fab_logger

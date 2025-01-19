@@ -2,42 +2,39 @@ import json
 import re
 from argparse import Namespace
 
+from fabric_cli.client import fab_api_capacity as capacity_api
+from fabric_cli.client import fab_api_subscriptions as subscriptions_api
+from fabric_cli.core import fab_constant
+from fabric_cli.core import fab_state_config as state_config
+from fabric_cli.core.fab_commands import Command
+from fabric_cli.core.fab_context import Context
 from fabric_cli.core.fab_hiearchy import (
-    Workspace,
     Item,
     OneLakeItem,
     VirtualWorkspaceItem,
+    Workspace,
 )
-from fabric_cli.core import fab_constant, fab_state_config as state_config
-from fabric_cli.core.fab_commands import Command
-from fabric_cli.core.fab_context import Context
+from fabric_cli.fs import fab_fs_assign as fs_assign
+from fabric_cli.fs import fab_fs_cd as fs_cd
+from fabric_cli.fs import fab_fs_cp as fs_cp
+from fabric_cli.fs import fab_fs_exists as fs_exists
+from fabric_cli.fs import fab_fs_export as fs_export
+from fabric_cli.fs import fab_fs_get as fs_get
+from fabric_cli.fs import fab_fs_import as fs_import
+from fabric_cli.fs import fab_fs_ln as fs_ln
+from fabric_cli.fs import fab_fs_ls as fs_ls
+from fabric_cli.fs import fab_fs_mkdir as fs_mkdir
+from fabric_cli.fs import fab_fs_mv as fs_mv
+from fabric_cli.fs import fab_fs_open as fs_open
+from fabric_cli.fs import fab_fs_rm as fs_rm
+from fabric_cli.fs import fab_fs_set as fs_set
+from fabric_cli.fs import fab_fs_start as fs_start
+from fabric_cli.fs import fab_fs_stop as fs_stop
+from fabric_cli.fs import fab_fs_unassign as fs_unassign
 from fabric_cli.utils import fab_handle_context as handle_context
 from fabric_cli.utils import fab_ui as utils_ui
 from fabric_cli.utils.fab_custom_exception import CustomError
 from fabric_cli.utils.fab_error_parser import handle_custom_exceptions
-
-from fabric_cli.fs import fab_fs_ls as fs_ls
-from fabric_cli.fs import fab_fs_mkdir as fs_mkdir
-from fabric_cli.fs import fab_fs_rm as fs_rm
-from fabric_cli.fs import fab_fs_mv as fs_mv
-from fabric_cli.fs import fab_fs_cp as fs_cp
-from fabric_cli.fs import fab_fs_exists as fs_exists
-from fabric_cli.fs import fab_fs_open as fs_open
-from fabric_cli.fs import fab_fs_import as fs_import
-from fabric_cli.fs import fab_fs_export as fs_export
-from fabric_cli.fs import fab_fs_set as fs_set
-from fabric_cli.fs import fab_fs_get as fs_get
-from fabric_cli.fs import fab_fs_ln as fs_ln
-from fabric_cli.fs import fab_fs_cd as fs_cd
-from fabric_cli.fs import fab_fs_start as fs_start
-from fabric_cli.fs import fab_fs_stop as fs_stop
-from fabric_cli.fs import fab_fs_assign as fs_assign
-from fabric_cli.fs import fab_fs_unassign as fs_unassign
-
-from fabric_cli.utils import fab_ui as utils_ui
-from fabric_cli.client import fab_api_subscriptions as subscriptions_api
-from fabric_cli.client import fab_api_capacity as capacity_api
-
 
 COMMAND_GROUP = "fs"
 
@@ -230,8 +227,6 @@ def _check_command_line_support(mode, context, force):
 
 
 # Capacity Utils
-
-
 def _search_capacity_id(capacity_name: str) -> str | None:
     cp_name = capacity_name
     args = Namespace()
@@ -298,7 +293,7 @@ def _get_all_az_capacities() -> list:
     return capacities
 
 
-def _fill_capacity_args(virtual_ws_item: VirtualWorkspaceItem, args):
+def fill_capacity_args(virtual_ws_item: VirtualWorkspaceItem, args):
     cp_name = virtual_ws_item.get_short_name()
 
     if hasattr(args, "subscription_id"):

@@ -29,8 +29,8 @@ For a list of commands available in the CLI, see the [Commands page](cheatsheet.
 
 ### OneLake
 
-- [Managing OneLake](./examples/onelake_examples.md)
-- [Managing Shortcuts](./examples/shortcut_examples.md)
+- [Managing OneLake Files and Folders](./examples/onelake_examples.md)
+- [Managing OneLake Shortcuts](./examples/shortcut_examples.md)
 - [Managing Tables](./examples/table_examples.md)
 
 ### Utils

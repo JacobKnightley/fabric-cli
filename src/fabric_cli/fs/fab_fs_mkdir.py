@@ -1,16 +1,28 @@
 import json
 import re
 from collections.abc import MutableMapping
-from argparse import Namespace
+from typing import Dict
 
-from fabric_cli.core import fab_constant, fab_logger
+from fabric_cli.client import fab_api_capacity as capacity_api
+from fabric_cli.client import fab_api_connection as connection_api
+from fabric_cli.client import fab_api_domain as domain_api
+from fabric_cli.client import fab_api_gateway as gateway_api
+from fabric_cli.client import fab_api_item as item_api
+from fabric_cli.client import fab_api_managedIdentity as managed_identity_api
+from fabric_cli.client import (
+    fab_api_managedPrivateEndpoint as managed_private_endpoint_api,
+)
+from fabric_cli.client import fab_api_onelake as onelake_api
+from fabric_cli.client import fab_api_sparkpool as sparkpool_api
+from fabric_cli.client import fab_api_workspace as workspace_api
+from fabric_cli.core import fab_constant, fab_logger, fab_state_config
 from fabric_cli.core.fab_hiearchy import (
     FabricElement,
-    Workspace,
     Item,
     OneLakeItem,
     VirtualItem,
     VirtualWorkspaceItem,
+    Workspace,
 )
 from fabric_cli.core.fab_types import (
     ItemType,
@@ -18,28 +30,12 @@ from fabric_cli.core.fab_types import (
     VirtualWorkspaceItemType,
     format_mapping,
 )
-from fabric_cli.core import fab_state_config
-from fabric_cli.utils import fab_util as utils
+from fabric_cli.utils import fab_handle_context as handle_context
+from fabric_cli.utils import fab_mem_store as utils_mem_store
 from fabric_cli.utils import fab_mkdir_utils as mkdir_utils
 from fabric_cli.utils import fab_ui as utils_ui
-from fabric_cli.utils import fab_mem_store as utils_mem_store
-from fabric_cli.utils import fab_handle_context as handle_context
+from fabric_cli.utils import fab_util as utils
 from fabric_cli.utils.fab_custom_exception import CustomError
-
-from fabric_cli.client import fab_api_workspace as workspace_api
-from fabric_cli.client import fab_api_item as item_api
-from fabric_cli.client import fab_api_onelake as onelake_api
-from fabric_cli.client import fab_api_capacity as capacity_api
-from fabric_cli.client import fab_api_domain as domain_api
-from fabric_cli.client import fab_api_connection as connection_api
-from fabric_cli.client import fab_api_gateway as gateway_api
-from fabric_cli.client import fab_api_sparkpool as sparkpool_api
-from fabric_cli.client import fab_api_managedIdentity as managed_identity_api
-from fabric_cli.client import (
-    fab_api_managedPrivateEndpoint as managed_private_endpoint_api,
-)
-from fabric_cli.client import fab_api_subscriptions as subscriptions_api
-from fabric_cli.client import fab_api_vnet as vnet_api
 
 
 def exec_command(args, context: FabricElement):
@@ -58,6 +54,9 @@ def exec_command(args, context: FabricElement):
     else:
         args.params = utils.get_dict_from_params(args.params)
 
+    # Lowercase params
+    args.params = {k.lower(): v for k, v in args.params.items()}
+
     if isinstance(context, Workspace):
         _mkdir_workspace(context, args)
     elif isinstance(context, Item):
@@ -71,8 +70,6 @@ def exec_command(args, context: FabricElement):
 
 
 # Workspaces
-
-
 def _mkdir_workspace(workspace: Workspace, args):
 
     # Params
@@ -91,7 +88,9 @@ def _mkdir_workspace(workspace: Workspace, args):
         fab_constant.FAB_DEFAULT_CAPACITY_ID
     )
 
-    _capacity_name = args.params.get("capacityName")
+    params = args.params
+    _capacity_name = params.get("capacityname")
+
     if _capacity_name:
 
         # In case .Capacity is provided, remove it
@@ -101,7 +100,12 @@ def _mkdir_workspace(workspace: Workspace, args):
         )
         args.params["capacityId"] = capacity.get_id()
         # Remove the capacityName from the params so it doesn't get sent to the API
-        args.params.pop("capacityName")
+        # args.params.pop("capacityName")
+        key_to_remove = next(
+            (k for k in args.params.keys() if k.lower() == "capacityname"), None
+        )
+        if key_to_remove:
+            args.params.pop(key_to_remove)
     else:
         args.params["capacityId"] = default_capacity_id
 
@@ -134,8 +138,6 @@ def _mkdir_workspace(workspace: Workspace, args):
 
 
 # Virtual Workspace Items
-
-
 def _mkdir_virtual_ws_item(virtual_ws_item: VirtualWorkspaceItem, args):
 
     if virtual_ws_item.get_id() is not None:
@@ -159,8 +161,6 @@ def _mkdir_virtual_ws_item(virtual_ws_item: VirtualWorkspaceItem, args):
 
 
 # Virtual Workspace Items - Capacity
-
-
 def _mkdir_capacity(capacity: VirtualWorkspaceItem, args):
 
     # Params
@@ -170,9 +170,13 @@ def _mkdir_capacity(capacity: VirtualWorkspaceItem, args):
     ):
         return
 
-    az_default_admin, az_default_location, az_subscription_id, az_resource_group = (
-        utils.get_capacity_settings(args.params)
-    )
+    (
+        az_default_admin,
+        az_default_location,
+        az_subscription_id,
+        az_resource_group,
+        _sku,
+    ) = utils.get_capacity_settings(args.params)
 
     utils_ui.print_grey(f"Creating a new Capacity...")
 
@@ -191,6 +195,7 @@ def _mkdir_capacity(capacity: VirtualWorkspaceItem, args):
     args.subscription_id = az_subscription_id
     args.resource_group_name = az_resource_group
     args.name = capacity.get_short_name()
+    payload["sku"]["name"] = _sku
 
     if not (3 <= len(args.name) <= 63):
         raise CustomError(
@@ -213,16 +218,16 @@ def _mkdir_capacity(capacity: VirtualWorkspaceItem, args):
 
     # payload.update(args.params)
 
-    if args.params.get("sku"):
-        _sku: str = str(args.params.get("sku"))
-        payload["sku"]["name"] = _sku
+    # if args.params.get("sku"):
+    #     _sku: str = str(args.params.get("sku"))
+    #     payload["sku"]["name"] = _sku
 
     json_payload = json.dumps(payload)
 
     response = capacity_api.create_capacity(args, payload=json_payload)
     if response.status_code in (200, 201):
         utils_ui.print_done(f"'{capacity.get_name()}' created")
-        data = json.loads(response.text)
+        # data = json.loads(response.text)
         # In here we use a different approach since the id responded by the API is not the same as the id we use in the code
         # The id in the response is the fully qualified azure resource ID for the resource
         # The id in Fabric is the giud of the resource
@@ -233,8 +238,6 @@ def _mkdir_capacity(capacity: VirtualWorkspaceItem, args):
 
 
 # Virtual Workspace Items - Connection
-
-
 def _mkdir_connection(connection: VirtualWorkspaceItem, args):
 
     # Params
@@ -262,16 +265,19 @@ def _mkdir_connection(connection: VirtualWorkspaceItem, args):
     ):
         return
 
-    if args.params.get("gateway"):
+    # Lowercase params
+    params = args.params
+
+    if params.get("gateway"):
         # Get the gateway id from the gateway name
-        gateway_name = args.params.get("gateway")
+        gateway_name = params.get("gateway")
         if not gateway_name.endswith(".Gateway"):
             gateway_name = f"{gateway_name}.Gateway"
         gateway = handle_context.get_command_context(f"/.gateways/{gateway_name}")
-        args.params["gatewayId"] = gateway.get_id()
+        params["gatewayid"] = gateway.get_id()
 
-    if args.params.get("gatewayId"):
-        gateway_id = args.params.get("gatewayId")
+    if params.get("gatewayid"):
+        gateway_id = params.get("gatewayid")
         args.id = gateway_id
         response = gateway_api.get_gateway(args)
         if response.status_code != 200:
@@ -306,7 +312,7 @@ def _mkdir_connection(connection: VirtualWorkspaceItem, args):
     args.request_params = {}
 
     supp_con_types = json.loads(response.text)["value"]
-    con_type = args.params.get("connectionDetails", {}).get("type")
+    con_type = params.get("connectiondetails", {}).get("type")
     if con_type is None:
         raise CustomError(
             "Connection type is required", fab_constant.ERROR_INVALID_INPUT
@@ -319,8 +325,7 @@ def _mkdir_connection(connection: VirtualWorkspaceItem, args):
 
     if con_type_def is None:
         raise CustomError(
-            f"Connection type '{con_type}' not found",
-            fab_constant.ERROR_INVALID_INPUT
+            f"Connection type '{con_type}' not found", fab_constant.ERROR_INVALID_INPUT
         )
 
     # Base payload
@@ -339,7 +344,6 @@ def _mkdir_connection(connection: VirtualWorkspaceItem, args):
     json_payload = json.dumps(payload)
 
     response = connection_api.create_connection(args, payload=json_payload)
-
     if response.status_code in (200, 201):
         utils_ui.print_done(f"'{connection.get_name()}' created")
         data = json.loads(response.text)
@@ -350,8 +354,6 @@ def _mkdir_connection(connection: VirtualWorkspaceItem, args):
 
 
 # Virtual Workspace Items - Domain
-
-
 def _mkdir_domain(domain: VirtualWorkspaceItem, args):
 
     optional_params = ["description", "parentDomainName"]
@@ -364,13 +366,16 @@ def _mkdir_domain(domain: VirtualWorkspaceItem, args):
     utils_ui.print_grey(f"Creating a new Domain...")
 
     payload = {"displayName": f"{domain.get_short_name()}"}
-
     optional_payload = {}
+
+    params = args.params
+
     for key in optional_params:
-        if args.params.get(key):
+        lowercase_key = key.lower()
+        if params.get(lowercase_key):
             # Convert name to id
-            if key == "parentDomainName":
-                domain_name = args.params[key]
+            if lowercase_key == "parentdomainname":
+                domain_name = params[lowercase_key]
                 domain_name = domain_name.removesuffix(".domain").removesuffix(
                     ".Domain"
                 )
@@ -379,8 +384,8 @@ def _mkdir_domain(domain: VirtualWorkspaceItem, args):
                 value = utils_mem_store.get_domain_id(domain.get_tenant(), domain_name)
                 optional_payload["parentDomainId"] = value
             else:
-                value = args.params[key]
-                optional_payload[key] = value
+                value = params[lowercase_key]
+                optional_payload[lowercase_key] = value
 
     payload.update(optional_payload)
     json_payload = json.dumps(payload)
@@ -396,43 +401,7 @@ def _mkdir_domain(domain: VirtualWorkspaceItem, args):
         utils_mem_store.upsert_domain_to_cache(domain)
 
 
-def _find_vnet_subnet(vnet_name, subnet_name) -> tuple:
-    args = Namespace()
-    subscriptions = subscriptions_api.list_subscriptions_azure(args)
-    if subscriptions.status_code != 200:
-        raise CustomError("Failed to list subscriptions", fab_constant.ERROR_NOT_FOUND)
-    subscriptions = json.loads(subscriptions.text)["value"]
-    for sub in subscriptions:
-        sub_id = sub["id"].split("/")[-1]
-        sub_name = sub["displayName"]
-        _args = Namespace()
-        _args.subscription_id = sub_id
-        vnet_req = vnet_api.list_vnets_azure(_args)
-        vnets = json.loads(vnet_req.text)["value"]
-        vnet = next(
-            (item for item in vnets if item["name"].lower() == vnet_name.lower()),
-            None,
-        )
-        if vnet:
-            # Check if the subnet exists
-            subnets = vnet["properties"]["subnets"]
-            subnet = next(
-                (
-                    item
-                    for item in subnets
-                    if item["name"].lower() == subnet_name.lower()
-                ),
-                None,
-            )
-        if vnet and subnet:
-            # TODO: Add support for adding subnet delegation to Microsoft.PowerPlatform/vnetaccesslinks if missing
-            subnet_id = subnet["id"]
-            rg_name = subnet_id.split("/")[4]
-            return sub_id, rg_name
-
-    return None, None
-
-
+# Virtual Workspace Items - Gateway
 def _mkdir_gateway(gateway: VirtualWorkspaceItem, args):
 
     # Params
@@ -458,58 +427,57 @@ def _mkdir_gateway(gateway: VirtualWorkspaceItem, args):
 
     utils_ui.print_grey(f"Creating a new Gateway...")
 
-    if args.params.get("capacity"):
+    # Lowercase params
+    params = args.params
+
+    if params.get("capacity"):
         # Get the capacity id from the capacity name
-        capacity_name = args.params.get("capacity")
+        capacity_name = params.get("capacity")
         if not capacity_name.endswith(".Capacity"):
             capacity_name = f"{capacity_name}.Capacity"
         capacity = handle_context.get_command_context(f"/.capacities/{capacity_name}")
-        args.params["capacityId"] = capacity.get_id()
+        params["capacityid"] = capacity.get_id()
 
-    if not args.params.get("capacityId"):
+    if not params.get("capacityid"):
         raise CustomError(
             "Capacity Name or ID is required", fab_constant.ERROR_INVALID_INPUT
         )
 
-    if not args.params.get("virtualNetworkName") or not args.params.get("subnetName"):
+    if not params.get("virtualnetworkname") or not params.get("subnetname"):
         raise CustomError(
             "Virtual Network and Subnet Name is required",
             fab_constant.ERROR_INVALID_INPUT,
         )
 
-    if not args.params.get("subscriptionId"):
-        vnet = args.params.get("virtualNetworkName")
-        subnet = args.params.get("subnetName")
-        sub_id, rg_name = _find_vnet_subnet(vnet, subnet)
+    if not params.get("subscriptionid"):
+        vnet = params.get("virtualnetworkname")
+        subnet = params.get("subnetname")
+        sub_id, rg_name = mkdir_utils.find_vnet_subnet(vnet, subnet)
         utils_ui.print_grey(
             f"Found Subnet '{vnet}/{subnet}' in Subscription '{sub_id}' and Resource Group '{rg_name}'"
         )
-        args.params["subscriptionId"] = sub_id
-        args.params["resourceGroupName"] = rg_name
+        params["subscriptionid"] = sub_id
+        params["resourcegroupname"] = rg_name
 
-    if not args.params.get("subscriptionId") or not args.params.get(
-        "resourceGroupName"
-    ):
+    if not params.get("subscriptionid") or not params.get("resourcegroupname"):
         raise CustomError(
             "Subscription ID and Resource Group Name is required",
             fab_constant.ERROR_INVALID_INPUT,
         )
 
     vnet_res = {
-        "subscriptionId": args.params.get("subscriptionId"),
-        "resourceGroupName": args.params.get("resourceGroupName"),
-        "virtualNetworkName": args.params.get("virtualNetworkName"),
-        "subnetName": args.params.get("subnetName"),
+        "subscriptionId": params.get("subscriptionid"),
+        "resourceGroupName": params.get("resourcegroupname"),
+        "virtualNetworkName": params.get("virtualnetworkname"),
+        "subnetName": params.get("subnetname"),
     }
 
     payload = {
         # "description": "Created by fab",
         "displayName": gateway.get_short_name(),
-        "capacityId": args.params.get("capacityId"),
-        "inactivityMinutesBeforeSleep": args.params.get(
-            "inactivityMinutesBeforeSleep", 30
-        ),
-        "numberOfMemberGateways": args.params.get("numberOfMemberGateways", 1),
+        "capacityId": params.get("capacityid"),
+        "inactivityMinutesBeforeSleep": params.get("inactivityminutesbeforesleep", 30),
+        "numberOfMemberGateways": args.params.get("numberofmembergateways", 1),
         "type": "VirtualNetwork",
         "virtualNetworkAzureResource": vnet_res,
     }
@@ -525,8 +493,6 @@ def _mkdir_gateway(gateway: VirtualWorkspaceItem, args):
 
 
 # Items
-
-
 def _mkdir_item(item: Item, args):
 
     # Params
@@ -553,7 +519,7 @@ def _mkdir_item(item: Item, args):
     args.item_type = str(item_type).lower()
 
     # Remove all unwanted keys from the params
-    utils.remove_keys_from_dict(args.params, ["displayName", "type"])
+    utils.remove_keys_from_dict(args.params, ["displayname", "type"])
 
     payload = {
         "description": "Created by fab",
@@ -581,8 +547,6 @@ def _mkdir_item(item: Item, args):
 
 
 # Virtual Items
-
-
 def _mkdir_virtual_item(virtual_item: VirtualItem, args):
 
     if virtual_item.get_id() is not None:
@@ -606,8 +570,6 @@ def _mkdir_virtual_item(virtual_item: VirtualItem, args):
 
 
 # Virtual Items - Spark Pool
-
-
 def _mkdir_spark_pool(spark_pool: VirtualItem, args):
 
     # Params
@@ -621,48 +583,57 @@ def _mkdir_spark_pool(spark_pool: VirtualItem, args):
     ):
         return
 
-    utils_ui.print_grey(f"Creating a new Spark Pool...")
-    payload = {
-        "name": f"{spark_pool.get_short_name()}",
-        "nodeFamily": "MemoryOptimized",
-        "nodeSize": "Small",
-        "autoScale": {"enabled": True, "minNodeCount": 1, "maxNodeCount": 1},
-        "dynamicExecutorAllocation": {
-            "enabled": False,
-            "minExecutors": 1,
-            "maxExecutors": 1,
-        },
-    }
+    try:
+        payload: Dict = {
+            "name": f"{spark_pool.get_short_name()}",
+            "nodeFamily": "MemoryOptimized",
+            "nodeSize": "Small",
+            "autoScale": {"enabled": True, "minNodeCount": 1, "maxNodeCount": 1},
+            "dynamicExecutorAllocation": {
+                "enabled": False,
+                "minExecutors": 1,
+                "maxExecutors": 1,
+            },
+        }
 
-    # Remove all unwanted keys from the params
-    utils.remove_keys_from_dict(args.params, ["displayName"])
-    # For autoscale, if only minNodeCount is provided, disable autoscale.
-    # If maxNodeCount is provided, enable autoscale.
-    if args.params.get("autoScale"):
-        args.params["autoScale"]["enabled"] = False
+        # Remove all unwanted keys from the params
+        utils.remove_keys_from_dict(args.params, ["displayName"])
 
-        if args.params.get("autoScale").get("minNodeCount"):
-            args.params["autoScale"]["minNodeCount"] = int(
-                args.params["autoScale"]["minNodeCount"]
-            )
-        else:
-            args.params["autoScale"]["minNodeCount"] = 1
+        # Lowercase params
+        params = args.params
 
-        if args.params.get("autoScale").get("maxNodeCount"):
-            args.params["autoScale"]["enabled"] = True
-            args.params["autoScale"]["maxNodeCount"] = int(
-                args.params["autoScale"]["maxNodeCount"]
-            )
-        else:
-            args.params["autoScale"]["maxNodeCount"] = args.params["autoScale"][
-                "minNodeCount"
-            ]
+        # For autoscale, if only minNodeCount is provided, disable autoscale
+        # If maxNodeCount is provided, enable autoscale
+        if params.get("autoscale"):
+            payload["autoScale"]["enabled"] = False
 
-    payload.update(args.params)
+            if params.get("autoscale").get("minnodecount"):
+                payload["autoScale"]["minNodeCount"] = int(
+                    params["autoscale"]["minnodecount"]
+                )
+            else:
+                payload["autoScale"]["minNodeCount"] = 1
+
+            if params.get("autoscale").get("maxnodecount"):
+                payload["autoScale"]["enabled"] = True
+                payload["autoScale"]["maxNodeCount"] = int(
+                    params["autoscale"]["maxnodecount"]
+                )
+            else:
+                payload["autoScale"]["maxNodeCount"] = payload["autoScale"][
+                    "minNodeCount"
+                ]
+    except Exception as e:
+        raise CustomError(
+            f"Invalid parameter values: {e}", fab_constant.ERROR_INVALID_INPUT
+        )
+
+    # payload.update(args.params)
     json_payload = json.dumps(payload)
 
     args.ws_id = spark_pool.get_workspace_id()
 
+    utils_ui.print_grey(f"Creating a new Spark Pool...")
     response = sparkpool_api.create_spark_pool(args, payload=json_payload)
     if response.status_code in (200, 201):
         utils_ui.print_done(f"'{spark_pool.get_name()}' created")
@@ -674,8 +645,6 @@ def _mkdir_spark_pool(spark_pool: VirtualItem, args):
 
 
 # Virtual Items - Managed Identity
-
-
 def _mkdir_managed_identity(managed_identity: VirtualItem, args):
 
     # Params
@@ -685,11 +654,11 @@ def _mkdir_managed_identity(managed_identity: VirtualItem, args):
     utils_ui.print_warning(
         "Managed Identity will use the workspace name, provided name is ignored"
     )
-    managed_identity._name = managed_identity.get_workspace().get_short_name()
-    utils_ui.print_grey(f"Creating a new Managed Identity...")
 
+    managed_identity._name = managed_identity.get_workspace().get_short_name()
     args.ws_id = managed_identity.get_workspace_id()
 
+    utils_ui.print_grey(f"Creating a new Managed Identity...")
     response = managed_identity_api.provision_managed_identity(args)
     if response.status_code in (200, 201):
         utils_ui.print_done(f"'{managed_identity.get_name()}' created")
@@ -701,8 +670,6 @@ def _mkdir_managed_identity(managed_identity: VirtualItem, args):
 
 
 # Virtual Items - Managed Private Endpoint
-
-
 def _mkdir_managed_private_endpoint(managed_private_endpoint: VirtualItem, args):
 
     # Params
@@ -714,26 +681,27 @@ def _mkdir_managed_private_endpoint(managed_private_endpoint: VirtualItem, args)
     ):
         return
 
-    for mandatory_param in required_params:
-        if args.params.get(mandatory_param, None) == None:
+    # Lowercase params
+    params = args.params
+
+    for mandatory_param in params:
+        if params.get(mandatory_param, None) == None:
             raise CustomError(
-                f"Missing mandatory param - '{required_params}'. Please provide using -P/--params.",
+                f"Missing mandatory param - '{required_params}'. Please provide using -P/--params",
                 fab_constant.ERROR_INVALID_INPUT,
             )
 
-    utils_ui.print_grey(f"Creating a new Managed Private Endpoint...")
-
     payload = {
         "name": f"{managed_private_endpoint.get_short_name()}",
-        "targetPrivateLinkResourceId": args.params.get("targetPrivateLinkResourceId"),
-        "targetSubresourceType": args.params.get("targetSubresourceType"),
+        "targetPrivateLinkResourceId": params.get("targetprivatelinkresourceid"),
+        "targetSubresourceType": params.get("targetsubresourcetype"),
         "requestMessage": "Created by fab",
     }
 
     json_payload = json.dumps(payload)
-
     args.ws_id = managed_private_endpoint.get_workspace_id()
 
+    utils_ui.print_grey(f"Creating a new Managed Private Endpoint...")
     response = managed_private_endpoint_api.create_managed_private_endpoint(
         args, payload=json_payload
     )
@@ -749,8 +717,6 @@ def _mkdir_managed_private_endpoint(managed_private_endpoint: VirtualItem, args)
 
 
 # Virtual Items - External Data Share
-
-
 def _mkdir_external_data_share(external_data_share: VirtualItem, args):
     # Params
     required_params = [
@@ -766,34 +732,37 @@ def _mkdir_external_data_share(external_data_share: VirtualItem, args):
     ):
         return
 
-    for mandatory_param in required_params:
+    # Lowercase params
+    params = args.params
+
+    for mandatory_param in params:
         if "." in mandatory_param:
             a, b = mandatory_param.split(".")
-            if args.params.get(a, None) == None or args.params.get(a).get(b) == None:
+            if params.get(a, None) == None or params.get(a).get(b) == None:
                 raise CustomError(
-                    f"Missing mandatory param - '{required_params}'. Please provide using -P/--params.",
+                    f"Missing mandatory param - '{required_params}'. Please provide using -P/--params",
                     fab_constant.ERROR_INVALID_INPUT,
                 )
-        elif args.params.get(mandatory_param, None) == None:
+        elif params.get(mandatory_param, None) == None:
             raise CustomError(
-                f"Missing mandatory param - '{required_params}'. Please provide using -P/--params.",
+                f"Missing mandatory param - '{required_params}'. Please provide using -P/--params",
                 fab_constant.ERROR_INVALID_INPUT,
             )
 
     utils_ui.print_warning(
         "External Data Share will use the Item name and the ExternalDataShare id - provided name is ignored"
     )
+
     utils_ui.print_grey(f"Creating a new External Data Share...")
+    item_path = handle_context.get_command_context(params.get("item"))
 
-    item_path = handle_context.get_command_context(args.params.get("item"))
-
-    raw_paths = args.params.get("paths")
+    raw_paths = params.get("paths")
     cleaned_paths = raw_paths.strip("[]")
     paths = cleaned_paths.split(",")
 
     payload = {
         "paths": paths,
-        "recipient": args.params.get("recipient"),
+        "recipient": params.get("recipient"),
     }
 
     json_payload = json.dumps(payload)
@@ -816,16 +785,14 @@ def _mkdir_external_data_share(external_data_share: VirtualItem, args):
 
 
 # OneLake - Folder
-
-
 def _mkdir_onelake_directory(onelake: OneLakeItem, args):
 
     # Params
     if mkdir_utils.show_params_desc(args.params, onelake.get_type()):
         return
 
+    # Only supported in Lakehouse
     item: Item = onelake.get_parent()
-    item_name = item.get_short_name()
     item_type = item.get_item_type()
 
     if item_type != ItemType.LAKEHOUSE:
@@ -835,11 +802,12 @@ def _mkdir_onelake_directory(onelake: OneLakeItem, args):
 
     local_path = utils.remove_dot_suffix(onelake.get_local_path())
 
-    path_name = onelake.get_path().strip("/")
-    path_id = onelake.get_path_id().strip("/")
+    # Only supported in /Files
     pattern = r"^/?Files(?:/[^/]+)*$"
-
     if re.match(pattern, local_path):
+
+        path_name = utils.process_nargs(args.path)  # onelake.get_path().strip("/")
+        path_id = onelake.get_path_id().strip("/")
 
         if local_path.rstrip("/").endswith("Files"):
             raise CustomError(
@@ -851,7 +819,6 @@ def _mkdir_onelake_directory(onelake: OneLakeItem, args):
         args.directory = path_id
 
         response = onelake_api.create_dir(args)
-
         if response.status_code in (200, 201):
             utils_ui.print_done(f"'{path_name}' created")
     else:

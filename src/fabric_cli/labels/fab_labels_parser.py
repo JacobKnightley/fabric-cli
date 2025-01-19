@@ -1,8 +1,7 @@
 from fabric_cli.core import fab_constant
-from fabric_cli.utils import fab_ui as utils_ui
-from fabric_cli.utils import fab_error_parser as utils_error_parser
 from fabric_cli.labels import fab_labels as labels
-
+from fabric_cli.utils import fab_error_parser as utils_error_parser
+from fabric_cli.utils import fab_ui as utils_ui
 
 commands = {
     "Commands": {
@@ -25,7 +24,7 @@ def register_parser(subparsers):
         "# configure label definitions for CLI (required)",
         "$ config set fab_definition_labels <json_path>\n",
         "# set label to an item",
-        "$ label set /ws1.workspace/nb1.notebook --name Confidential",
+        "$ label set /ws1.Workspace/nb1.Notebook --name Confidential",
     ]
 
     set_parser = labels_subparsers.add_parser("set", fab_examples=set_examples)
@@ -44,7 +43,7 @@ def register_parser(subparsers):
     rm_aliases = ["del"]
     rm_examples = [
         "# remove label to an item",
-        "$ label rm /ws1.workspace/nb1.notebook",
+        "$ label rm /ws1.Workspace/nb1.Notebook",
     ]
 
     rm_parser = labels_subparsers.add_parser(

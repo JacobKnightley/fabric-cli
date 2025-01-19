@@ -25,7 +25,7 @@ For a list of commands available in the CLI, see the [Commands page](cheatsheet.
 | `-o, --output`      | Specify output path                                   |
 | `-P, --params`      | Set parameters for `api` and `mkdir` in key=value format          |
 | `-p, --password`    | Service principal `clientSecret` for `auth`           |
-| `-q, --query`       | Filter JSON output with JMESPath                      |
+| `-q, --query`       | Filter JSON output with [JMESPath](https://jmespath.org/)                     |
 | `-R, --role`        | Access control role for `acl`                         |
 | `-t, --tenant`      | Tenant ID for `auth`                                  |
 | `-u, --username`    | Service principal `clientId` for `auth`               |

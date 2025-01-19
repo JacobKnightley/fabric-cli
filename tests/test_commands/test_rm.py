@@ -143,9 +143,10 @@ class TestRM:
 
         mock_print_done.reset_mock()
 
-        with patch("questionary.checkbox") as mock_checkbox, patch(
-            "questionary.confirm"
-        ) as mock_confirm:
+        with (
+            patch("questionary.checkbox") as mock_checkbox,
+            patch("questionary.confirm") as mock_confirm,
+        ):
 
             mock_checkbox.return_value.ask.return_value = [
                 notebook.display_name + ".Notebook"

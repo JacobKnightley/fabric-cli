@@ -1,20 +1,17 @@
-import json
 import base64
+import json
 import os
 
-from fabric_cli.core import fab_logger, fab_constant
-from fabric_cli.core.fab_hiearchy import (
-    Item,
-)
-from fabric_cli.core.fab_types import ItemType
+from fabric_cli.client import fab_api_item as item_api
+from fabric_cli.core import fab_constant, fab_logger
 from fabric_cli.core.fab_commands import Command
-from fabric_cli.utils import fab_util as utils
-from fabric_cli.utils import fab_ui as utils_ui
+from fabric_cli.core.fab_hiearchy import Item
+from fabric_cli.core.fab_types import ItemType
 from fabric_cli.utils import fab_mem_store as utils_mem_store
 from fabric_cli.utils import fab_storage as utils_storage
+from fabric_cli.utils import fab_ui as utils_ui
+from fabric_cli.utils import fab_util as utils
 from fabric_cli.utils.fab_custom_exception import CustomError
-
-from fabric_cli.client import fab_api_item as item_api
 
 
 def exec_command(args, context):
@@ -26,8 +23,6 @@ def exec_command(args, context):
 
 
 # Items
-
-
 def _import_item(item: Item, args):
 
     if not item.check_command_support(Command.FS_IMPORT):
@@ -37,10 +32,8 @@ def _import_item(item: Item, args):
         )
 
     args.ws_id = item.get_workspace_id()
-
     input_path = utils_storage.get_import_path(args.input)
 
-    # TODO import from Lakehouse
     if input_path["type"] == "lakehouse":
         raise CustomError("Import from Lakehouse/Files not supported")
 
@@ -54,8 +47,7 @@ def _import_item(item: Item, args):
         payload = _get_payload_for_item_type(_input_path, item)
 
         if item.get_item_type() == ItemType.REPORT:
-            # Do the byPath to byConnection magic
-            # TODO talked to Rui
+            # TODO byPath to byConnection magic and logicalIds (all items)
             pass
 
         if item_exists:
@@ -80,7 +72,6 @@ def _import_item(item: Item, args):
                 )
                 utils_ui.print_done(f"'{item.get_name()}' imported")
         else:
-
             _payload = json.dumps(payload)
 
             # Create

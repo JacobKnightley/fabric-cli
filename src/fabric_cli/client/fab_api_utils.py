@@ -1,5 +1,5 @@
-from fabric_cli.utils import fab_ui as utils_ui
 from fabric_cli.client import fab_api_client as fabric_api
+from fabric_cli.utils import fab_ui as utils_ui
 
 
 def delete_resource(args, bypass_confirmation, debug=True):
@@ -38,7 +38,7 @@ def start_resource(args, bypass_confirmation, debug=True):
             return do_start_resource(args, debug)
         else:
             if debug:
-                utils_ui.print_warning("Resource start cancelled.")
+                utils_ui.print_warning("Resource start cancelled")
     else:
         if debug:
             utils_ui.print_warning("Executing force start...")
@@ -68,7 +68,7 @@ def stop_resource(args, bypass_confirmation, debug=True):
             return do_stop_resource(args, debug)
         else:
             if debug:
-                utils_ui.print_warning("Resource stop cancelled.")
+                utils_ui.print_warning("Resource stop cancelled")
     else:
         if debug:
             utils_ui.print_warning("Executing force stop...")
@@ -97,7 +97,7 @@ def assign_resource(args, payload, bypass_confirmation, debug=True):
             return do_assign_resource(args, payload, debug)
         else:
             if debug:
-                utils_ui.print_warning("Resource assignment cancelled.")
+                utils_ui.print_warning("Resource assignment cancelled")
     else:
         if debug:
             utils_ui.print_warning("Executing force assignment...")

@@ -13,15 +13,10 @@ Display the schema of a Delta table in `.Lakehouse`, `.Warehouse`, `.MirroredDat
 
 ```
 fab:/ws1.Workspace$ table schema lh1.Lakehouse/Tables/dbo/tdelta
-
 fab:/ws1.Workspace$ table schema wh1.Warehouse/Tables/dbo/tdelta
-
 fab:/ws1.Workspace$ table schema mir1.MirroredDatabase/Tables/dbo/tdelta
-
 fab:/ws1.Workspace$ table schema sql1.SQLDatabase/Tables/dbo/tdelta
-
 fab:/ws1.Workspace$ table schema sm1.SemanticModel/Tables/tdelta
-
 fab:/ws1.Workspace$ table schema eh1.KQLDatabase/Tables/tdelta
 ```
 

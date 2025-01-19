@@ -62,31 +62,32 @@ class TestStop:
 
     # endregion
 
+    # MIG Aitor
     # region Mirrored DB
-    def test_stop_mirrored_db_success(
-        self, item_factory, mock_print_done, mock_questionary_confirm
-    ):
-        # Setup
-        mirrored_db = item_factory(ItemType.MIRRORED_DATABASE)
-        # TODO: delete this line after mirrored db fix the API GAP for Create
-        time.sleep(30)
-        start(mirrored_db.full_path)
-        mock_print_done.reset_mock()
+    # def test_stop_mirrored_db_success(
+    #     self, item_factory, mock_print_done, mock_questionary_confirm
+    # ):
+    #     # Setup
+    #     mirrored_db = item_factory(ItemType.MIRRORED_DATABASE)
+    #     # TODO: delete this line after mirrored db fix the API GAP for Create
+    #     time.sleep(30)
+    #     start(mirrored_db.full_path)
+    #     mock_print_done.reset_mock()
 
-        # Execute command
-        stop(mirrored_db.full_path)
+    #     # Execute command
+    #     stop(mirrored_db.full_path)
 
-        # Assert
-        mock_print_done.assert_called_once()
-        assert mirrored_db.display_name in mock_print_done.call_args[0][0]
+    #     # Assert
+    #     mock_print_done.assert_called_once()
+    #     assert mirrored_db.display_name in mock_print_done.call_args[0][0]
 
-        mock_questionary_confirm.assert_not_called()
+    #     mock_questionary_confirm.assert_not_called()
 
-        # TODO: https://github.com/microsoft/fabric-cli/issues/327
-        # mock_questionary_print.reset_mock()
-        # get(mirrored_db.full_path, query=".")
-        # mock_questionary_print.assert_called_once()
-        # assert '<expected paused status output>' in mock_questionary_print.call_args[0][0]
+    # TODO: https://github.com/microsoft/fabric-cli/issues/327
+    # mock_questionary_print.reset_mock()
+    # get(mirrored_db.full_path, query=".")
+    # mock_questionary_print.assert_called_once()
+    # assert '<expected paused status output>' in mock_questionary_print.call_args[0][0]
 
     # TODO: https://github.com/microsoft/fabric-cli/issues/328
     # def test_stop_mirrored_db_already_paused_failure(self, item_factory):

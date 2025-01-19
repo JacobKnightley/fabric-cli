@@ -119,7 +119,9 @@ def set_test_user_agent(monkeypatch):
 
     def patched_request(self, method, url, *args, **kwargs):
         headers = kwargs.get("headers", {})
-        headers["User-Agent"] = fab_constant.API_USER_AGENT_TEST
+        headers["User-Agent"] = (
+            f"{fab_constant.API_USER_AGENT_TEST}/{fab_constant.FAB_VERSION}"
+        )
         kwargs["headers"] = headers
 
         # Call the original request method with updated headers

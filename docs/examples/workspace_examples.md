@@ -32,7 +32,7 @@ fab:/ws1.Workspace/lh1.Lakehouse$ cd ../../ws1.Workspace
 ```
 
 ### Copying workspace items to another one
-Copy items from one workspace to another. Only [items supported by export](./item_examples.md#exporting-an-item-to-local) (incl definition) are included. Only works in `fab_mode = interactive`. Use `-f` to force.
+Copy items from one workspace to another. Only [items supported by export](./item_examples.md#exporting-an-item-to-local) are included. Only works in `fab_mode = interactive`. Use `-f` to force.
 
 ```
 # copy items from one workspace to another one
@@ -40,7 +40,7 @@ fab:/$ cp ws1.Workspace ws2.Workspace
 ```
 
 ### Checking if a workspace exists
-Check if workspace exists.
+Verify if a workspace exists.
 
 ```
 fab:/$ exists ws1.Workspace
@@ -51,27 +51,30 @@ fab:/$ exists ws1_.Workspace
 ```
 
 ### Exporting workspace items to Local
-Export items from a workspace to local. Only items with supporting definitions are included. See [items supported by export](./item_examples.md#exporting-an-item-to-local). Only works in `fab_mode = interactive`. Use `-f` to force.
+Export items from a workspace to local directory. Only items with supporting definitions are included. See [items supported by export](./item_examples.md#exporting-an-item-to-local). Only works in `fab_mode = interactive`. Use `-f` to force.
 
 ```
 fab:/$ export ws1.Workspace -o /tmp
 ```
 
 ### Exporting workspace items to Lakehouse
-Export items from a workspace to local. Only items with supporting definitions are included. See [items supported by export](./item_examples.md#exporting-an-item-to-lakehouse). Only works in `fab_mode = interactive`. Use `-f` to force.
+Export items from a workspace to lakehouse. Only items with supporting definitions are included. See [items supported by export](./item_examples.md#exporting-an-item-to-lakehouse). Only works in `fab_mode = interactive`. Use `-f` to force.
 
 ```
 fab:/$ export ws1.Workspace -o /ws1.Workspace/lh1.Lakehouse/Files
 ```
 
 ### Getting and querying workspace details
-Retrieve and query workspace details with `-q` (JMESPath query). Output to Local or Lakehouse with `-o`.
+Retrieve and query workspace details with `-q` ([JMESPath](https://jmespath.org/) query). Output to local path or `Lakehouse/Files` with `-o`.
 
 ```
+# get JSON properties
 fab:/$ get ws1.Workspace
 
+# query using JMESPath
 fab:/$ get ws1.Workspace -q sparkSettings
 
+# export JMESPath query result
 fab:/$ get ws1.Workspace -q sparkSettings -o /tmp
 ```
 ### Listing workspaces and items
@@ -102,19 +105,21 @@ fab:/$ ls ws1.Workspace
 fab:/$ ls ws1.Workspace -l
 fab:/$ ls ws1.Workspace -l -a
 ```
-Note: to keep those elements always visible, set `config set fab_show_hidden true`, eliminating the need for `-a`.
+Note: to keep those hidden elements always visible, use `config set fab_show_hidden true`, this eliminates the need for `-a` flag. 
 
 ### Creating a workspace
-Create a workspace. Use `capacityName` to specify capacity (default: CLI-configured capacity).
+Create a workspace. Use `capacityName` to specify capacity (default: CLI-configured capacity). Parameters are case insensitive.
 
 ```
+# uses CLI config `fab_default_capacity` by default
 fab:/$ create ws2.workspace
 
-fab:/$ create ws3.workspace -P capacityName=capac1
+# inline capacity name
+fab:/$ create ws3.workspace -P capacityname=capac1
 ```
 
 ### Moving workspace items to another one
-Move items from one workspace to another. Only [items supported by export]() (incl definition) are included. Only works in `fab_mode = interactive`. Use `-f` to force.
+Move items from one workspace to another. Only [items supported by export](./item_examples.md#exporting-an-item-to-local) are included. Only works in `fab_mode = interactive`. Use `-f` to force.
 
 ```
 # move items from one workspace to another one
@@ -130,16 +135,18 @@ Opening 'ws1.Workspace' in the web browser...
 ```
 
 ### Remove a workspace and underlying items
-Remove a workspace and its items. Use `-f` to delete all; without `-f`, select items to remove.
+Remove a workspace and its items. Use `-f` to delete the entire workspace, including all items (use with caution). Without `-f`, select specific items to remove. Multi-item deletion works only in `fab_mode = interactive`.
 
 ```
+# select items to remove
 fab:/$ rm ws1.Workspace
 
+# force workspace deletion, including all items
 fab:/$ rm ws1.Workspace -f
 ```
 
 ### Setting and updating workspace properties
-Set workspace `name`, `description` or `sparkSettings`. Use `-f` to force.
+Set workspace `displayName`, `description` or `sparkSettings`. Use `-f` to force.
 
 ```
 # update name

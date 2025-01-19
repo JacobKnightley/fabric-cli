@@ -7,6 +7,9 @@ API_USER_AGENT = "ms-fabric-cli"
 API_USER_AGENT_TEST = "ms-fabric-cli-test"
 WEB_URI = "https://app.powerbi.com/groups"
 
+# Versioning
+FAB_VERSION = "0.1.4"  # change pyproject.toml version too, this must be aligned
+
 # Scopes
 SCOPE_FABRIC_DEFAULT = ["https://analysis.windows.net/powerbi/api/.default"]
 SCOPE_ONELAKE_DEFAULT = ["https://storage.azure.com/.default"]
@@ -120,7 +123,7 @@ WARNING_INVALID_SPECIAL_CHARACTERS = (
     "Special caracters not supported for this item type"
 )
 WARNING_INVALID_LS_ONELAKE = "No more subdirectories supported for this item"
-WARNING_MKDIR_INVALID_ONELAKE = "Only supported within Lakehouse/Files/"
+WARNING_MKDIR_INVALID_ONELAKE = "Invalid paths. Only supported within /Files"
 WARNING_OPERATION_NO_RESULT = "Long Running Operation returned no result"
 WARNING_FABRIC_ADMIN_ROLE = "Requires Fabric admin role"
 WARNING_UNSUPPORTED_COMMAND = "Unsupported command"

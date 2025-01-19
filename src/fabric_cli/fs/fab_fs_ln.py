@@ -1,18 +1,14 @@
-import json, os
+import json
+import os
 import re
 from xml.sax.saxutils import escape
 
-from fabric_cli.core import fab_logger
-from fabric_cli.core import fab_constant
-from fabric_cli.core.fab_hiearchy import (
-    FabricElement,
-    OneLakeItem,
-)
-from fabric_cli.utils import fab_ui as utils_ui
-from fabric_cli.utils import fab_handle_context as handle_context
-from fabric_cli.utils.fab_custom_exception import CustomError
-
 from fabric_cli.client import fab_api_shortcuts as shortcut_api
+from fabric_cli.core import fab_constant
+from fabric_cli.core.fab_hiearchy import OneLakeItem
+from fabric_cli.utils import fab_handle_context as handle_context
+from fabric_cli.utils import fab_ui as utils_ui
+from fabric_cli.utils.fab_custom_exception import CustomError
 
 
 def exec_command(args, context: OneLakeItem):

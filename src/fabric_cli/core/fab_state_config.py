@@ -1,6 +1,6 @@
-import json, os
-import platform
-from os.path import expanduser, exists, dirname
+import json
+import os
+from os.path import exists, expanduser
 
 from cryptography.fernet import Fernet
 

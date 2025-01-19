@@ -1,30 +1,19 @@
 import json
 
-from fabric_cli.core import fab_logger
-from fabric_cli.core import fab_constant
-from fabric_cli.core.fab_hiearchy import (
-    FabricElement,
-    Workspace,
-)
+from fabric_cli.client import fab_api_workspace as api_workspaces
+from fabric_cli.core import fab_constant, fab_logger
+from fabric_cli.core.fab_hiearchy import FabricElement, Workspace
 from fabric_cli.utils import fab_ui as utils_ui
 from fabric_cli.utils.fab_custom_exception import CustomError
-
-from fabric_cli.client import fab_api_workspace as api_workspaces
 
 
 def exec_command(args, context: FabricElement):
 
     if isinstance(context, Workspace):
         _set_acls_workspace(context, args)
-    else:
-        raise CustomError(
-            "Only supported for workspaces", fab_constant.ERROR_NOT_SUPPORTED
-        )
 
 
 # Workspaces
-
-
 def _set_acls_workspace(workspace: Workspace, args):
 
     if args.force or utils_ui.prompt_confirm():

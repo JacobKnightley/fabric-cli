@@ -1,8 +1,7 @@
-from fabric_cli.core import fab_constant
-from fabric_cli.utils import fab_ui as utils_ui
-from fabric_cli.utils import fab_error_parser as utils_error_parser
 from fabric_cli.acls import fab_acls as acls
-
+from fabric_cli.core import fab_constant
+from fabric_cli.utils import fab_error_parser as utils_error_parser
+from fabric_cli.utils import fab_ui as utils_ui
 
 commands = {
     "Commands": {
@@ -25,9 +24,9 @@ def register_parser(subparsers):
     ls_aliases = ["dir"]
     ls_examples = [
         "# list acl entries for a workspace",
-        f"$ acl ls ws1.workspace\n",
+        f"$ acl ls ws1.Workspace\n",
         "# list acl entries for an item",
-        "$ acl ls ws1.workspace/lh1.lakehouse -l",
+        "$ acl ls ws1.Workspace/lh1.Lakehouse -l",
     ]
 
     ls_parser = acls_subparsers.add_parser(
@@ -49,7 +48,7 @@ def register_parser(subparsers):
     rm_aliases = ["del"]
     rm_examples = [
         "# remove permissions for an identity in a workspace",
-        "$ acl rm ws1.workspace -I <upn | clientId>\n",
+        "$ acl rm ws1.Workspace -I <upn | clientId>\n",
     ]
 
     rm_parser = acls_subparsers.add_parser(
@@ -71,9 +70,9 @@ def register_parser(subparsers):
     # Subcommand for 'get'
     get_examples = [
         "# get workspace acl details",
-        f"$ acl get ws1.workspace\n",
+        f"$ acl get ws1.Workspace\n",
         "# run JMESPath query",
-        "$ acl get ws1.workspace -q [*].principal -o /ws1.workspace/lh1.lakehouse/Files",
+        "$ acl get ws1.Workspace -q [*].principal -o /ws1.Workspace/lh1.Lakehouse/Files",
     ]
 
     get_parser = acls_subparsers.add_parser("get", fab_examples=get_examples)
@@ -100,7 +99,7 @@ def register_parser(subparsers):
     # Subcommand for 'set'
     set_examples = [
         "# add or update a workspace role assignment",
-        "$ acl set ws1.workspace -I <objectId> -R <member>\n",
+        "$ acl set ws1.Workspace -I <objectId> -R <member>\n",
     ]
 
     set_parser = acls_subparsers.add_parser("set", fab_examples=set_examples)

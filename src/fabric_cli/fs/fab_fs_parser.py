@@ -11,7 +11,7 @@ def register_ls_parser(subparsers):
         "# list all workspaces with details",
         "$ ls -l\n",
         "# list lakehouse tables",
-        "$ ls ws1.workspace/lh1.lakehouse/Tables",
+        "$ ls ws1.Workspace/lh1.Lakehouse/Tables",
     ]
 
     ls_parser = subparsers.add_parser(
@@ -44,9 +44,12 @@ def register_mkdir_parser(subparsers):
     mkdir_aliases = ["create"]
     mkdir_examples = [
         "# create an empty notebook",
-        "$ mkdir ws1.workspace/nb1.notebook\n",
+        "$ mkdir ws1.Workspace/nb1.Notebook\n",
         "# create a directory (Lakehouse only)",
-        "$ mkdir ws1.workspace/lh1.lakehouse/Files/fabdir",
+        "$ mkdir ws1.Workspace/lh1.Lakehouse/Files/fabdir",
+    ]
+    mkdir_learnmore = [
+        "Tip: Use `-P` to view custom parameters per item type (e.g., `mkdir nb1.Notebook -P`)"
     ]
 
     mkdir_parser = subparsers.add_parser(
@@ -54,6 +57,7 @@ def register_mkdir_parser(subparsers):
         aliases=mkdir_aliases,
         fab_examples=mkdir_examples,
         fab_aliases=mkdir_aliases,
+        fab_learnmore=mkdir_learnmore,
     )
     mkdir_parser.add_argument("path", nargs="+", type=str, help="Directory path")
     mkdir_parser.add_argument(
@@ -74,9 +78,9 @@ def register_mkdir_parser(subparsers):
 def register_cd_parser(subparsers):
     cd_examples = [
         "# using absolute path",
-        "$ cd /ws1.workspace/nb1.notebook\n",
+        "$ cd /ws1.Workspace/nb1.Notebook\n",
         "# using relative path",
-        "$ cd ../../ws2.workspace",
+        "$ cd ../../ws2.Workspace",
     ]
 
     cd_parser = subparsers.add_parser(
@@ -93,9 +97,9 @@ def register_rm_parser(subparsers):
     rm_aliases = ["del"]
     rm_examples = [
         "# remove selected items from a workspace (selective)",
-        "$ rm ws1.workspace\n",
+        "$ rm ws1.Workspace\n",
         "# remove a table",
-        "$ rm lh1.lakehouse/Tables/fabtbl",
+        "$ rm lh1.Lakehouse/Tables/fabtbl",
     ]
 
     rm_parser = subparsers.add_parser(
@@ -130,7 +134,7 @@ def register_cp_parser(subparsers):
     cp_aliases = ["copy"]
     cp_examples = [
         "# copy a notebook",
-        "$ cp nb1.notebook nb2.notebook\n",
+        "$ cp nb1.Notebook nb2.Notebook\n",
         "# this is a comment",
         "$ cp <second example>",
     ]
@@ -153,9 +157,9 @@ def register_cp_parser(subparsers):
 def register_exists_parser(subparsers):
     exists_examples = [
         "# check if a workspace exists",
-        "$ exists /ws1.workspace\n",
+        "$ exists /ws1.Workspace\n",
         "# check if an item exists",
-        "$ exists /ws1.workspace/lh1.lakehouse",
+        "$ exists /ws1.Workspace/lh1.Lakehouse",
     ]
 
     exists_parser = subparsers.add_parser("exists", fab_examples=exists_examples)
@@ -167,7 +171,8 @@ def register_exists_parser(subparsers):
 
 # Command for 'pwd'
 def register_pwd_parser(subparsers):
-    pwd_parser = subparsers.add_parser("pwd")
+    pwd_examples = ["# print working directory", "$ pwd"]
+    pwd_parser = subparsers.add_parser("pwd", fab_examples=pwd_examples)
 
     pwd_parser.usage = f"{utils_error_parser.get_usage_prog(pwd_parser)}"
     pwd_parser.set_defaults(func=fs.pwd_command)
@@ -177,9 +182,9 @@ def register_pwd_parser(subparsers):
 def register_open_parser(subparsers):
     open_examples = [
         "# open a workspace in the browser",
-        "$ open ws1.workspace\n",
+        "$ open ws1.Workspace\n",
         "# open a Power BI report in the browser",
-        "$ open ws1.workspace/rep1.report",
+        "$ open ws1.Workspace/rep1.Report",
     ]
 
     open_parser = subparsers.add_parser("open", fab_examples=open_examples)
@@ -192,10 +197,10 @@ def register_open_parser(subparsers):
 # Command for 'export'
 def register_export_parser(subparsers):
     export_examples = [
-        "# export multiple items from a workspace",
-        "$ export ws1.workspace -o <export_path>\n",
-        "# export a single item",
-        "$ export ws1.workspace/rep1.report -o <export_path> -f",
+        "# export multiple items from a workspace to local",
+        "$ export ws1.Workspace -o /tmp\n",
+        "# export a single item to a lakehouse",
+        "$ export ws1.Workspace/rep1.Report -o /ws1.Workspace/lh1.Lakehouse/Files/export -f",
     ]
 
     export_parser = subparsers.add_parser("export", fab_examples=export_examples)
@@ -220,9 +225,9 @@ def register_export_parser(subparsers):
 def register_get_parser(subparsers):
     get_examples = [
         "# get workspace properties",
-        "$ get ws1.workspace -q .\n",
+        "$ get ws1.Workspace -q .\n",
         "# get report properties and output",
-        "$ get ws1.workspace/rep1.report -q <jmespath> -o <export_path>",
+        "$ get ws1.Workspace/rep1.Report -q <jmespath> -o <export_path>",
     ]
 
     get_parser = subparsers.add_parser("get", fab_examples=get_examples)
@@ -257,10 +262,17 @@ def register_get_parser(subparsers):
 
 # Command for 'import'
 def register_import_parser(subparsers):
-    import_examples = []
+    import_examples = [
+        "# import a notebook from a local directory",
+        "$ import imp.Notebook -i /tmp/nb1.Notebook .\n",
+        "# import a pipeline from a local directory",
+        "$ import pip.Notebook -i /tmp/pip1.DataPipeline -f",
+    ]
 
     import_parser = subparsers.add_parser("import", fab_examples=import_examples)
-    import_parser.add_argument("path", nargs="+", type=str, help="Directory path")
+    import_parser.add_argument(
+        "path", nargs="+", type=str, help="Directory path (item name to import)"
+    )
     import_parser.add_argument(
         "-i", "--input", nargs="+", required=True, help="Input JSON path for import"
     )
@@ -347,7 +359,12 @@ def register_ln_parser(subparsers):
 
 # Command for 'start'
 def register_start_parser(subparsers):
-    start_examples = []
+    start_examples = [
+        "# start a capacity",
+        "$ start .capacities/capac1.Capacity .\n",
+        "# start mirroring",
+        "$ start ws1.Workspace/mir1.MirroredDatabase -f",
+    ]
 
     start_parser = subparsers.add_parser("start", fab_examples=start_examples)
     start_parser.add_argument("path", nargs="+", type=str, help="Directory path")
@@ -361,7 +378,12 @@ def register_start_parser(subparsers):
 
 # Command for 'stop'
 def register_stop_parser(subparsers):
-    stop_examples = []
+    stop_examples = [
+        "# stop a capacity",
+        "$ stop .capacities/capac1.Capacity .\n",
+        "# stop mirroring",
+        "$ stop ws1.Workspace/mir1.MirroredDatabase -f",
+    ]
 
     stop_parser = subparsers.add_parser("stop", fab_examples=stop_examples)
     stop_parser.add_argument("path", nargs="+", type=str, help="Directory path")
@@ -375,7 +397,12 @@ def register_stop_parser(subparsers):
 
 # Command for 'assign'
 def register_assign_parser(subparsers):
-    assign_examples = []
+    assign_examples = [
+        "# assign a capacity to a workspace",
+        "$ assign .capacities/capac1.Capacity -W ws1.Workspace\n",
+        "# assign a domain to a workspace",
+        "$ assign .domains/domain1.Domain -W ws1.Workspace -f",
+    ]
 
     assign_parser = subparsers.add_parser("assign", fab_examples=assign_examples)
     assign_parser.add_argument("path", nargs="+", type=str, help="Directory path")
@@ -396,7 +423,12 @@ def register_assign_parser(subparsers):
 
 # Command for 'unassign'
 def register_unassign_parser(subparsers):
-    unassign_examples = []
+    unassign_examples = [
+        "# unassign a capacity from a workspace",
+        "$ unassign .capacities/capac1.Capacity -W ws1.Workspace\n",
+        "# unassign a domain from a workspace",
+        "$ unassign .domains/domain1.Domain -W ws1.Workspace -f",
+    ]
 
     unassign_parser = subparsers.add_parser("unassign", fab_examples=unassign_examples)
     unassign_parser.add_argument("path", nargs="+", type=str, help="Directory path")
@@ -415,5 +447,6 @@ def register_unassign_parser(subparsers):
     unassign_parser.set_defaults(func=fs.unassign_command)
 
 
+# Command for 'clear'
 def do_clear(args):
     os.system("cls" if os.name == "nt" else "clear")

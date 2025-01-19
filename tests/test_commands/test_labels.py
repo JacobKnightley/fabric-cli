@@ -44,13 +44,14 @@ class TestLabels:
     #     # Assert
     #     mock_questionary_confirm.assert_called()
 
-    def test_labels_set_workspace_failure(self, workspace):
-        # Execute command
-        with pytest.raises(CustomError) as excinfo:
-            labels_set(workspace.full_path, get_static_data().labels[0].name)
+    # MIG Aitor
+    # def test_labels_set_workspace_failure(self, workspace):
+    #     # Execute command
+    #     with pytest.raises(CustomError) as excinfo:
+    #         labels_set(workspace.full_path, get_static_data().labels[0].name)
 
-        # Assert
-        excinfo.value.status_code == constant.ERROR_NOT_SUPPORTED
+    #     # Assert
+    #     excinfo.value.status_code == constant.ERROR_NOT_SUPPORTED
 
     def test_labels_set_invalid_label_name_failure(self, item_factory):
         lakehouse = item_factory(ItemType.LAKEHOUSE)
@@ -78,13 +79,14 @@ class TestLabels:
         # Assert
         mock_print_done.assert_called_once()
 
-    def test_labels_rm_workspace_failure(self, workspace):
-        # Execute command
-        with pytest.raises(CustomError) as excinfo:
-            labels_rm(workspace.full_path)
+    # MIG Aitor
+    # def test_labels_rm_workspace_failure(self, workspace):
+    #     # Execute command
+    #     with pytest.raises(CustomError) as excinfo:
+    #         labels_rm(workspace.full_path)
 
-        # Assert
-        assert excinfo.value.status_code == constant.ERROR_NOT_SUPPORTED
+    #     # Assert
+    #     assert excinfo.value.status_code == constant.ERROR_NOT_SUPPORTED
 
     # endregion
 

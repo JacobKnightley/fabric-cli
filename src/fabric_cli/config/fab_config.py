@@ -1,8 +1,7 @@
-from fabric_cli.config import fab_config_set as config_set
+from fabric_cli.config import fab_config_clear_cache as config_clear_cache
 from fabric_cli.config import fab_config_get as config_get
 from fabric_cli.config import fab_config_ls as config_ls
-from fabric_cli.config import fab_config_clear_cache as config_clear_cache
-
+from fabric_cli.config import fab_config_set as config_set
 from fabric_cli.utils.fab_error_parser import handle_custom_exceptions
 
 

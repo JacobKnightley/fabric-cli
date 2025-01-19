@@ -4,7 +4,6 @@ from typing import List
 from fabric_cli.core import fab_constant
 from fabric_cli.utils.fab_custom_exception import CustomError
 
-
 ####################################################################################################
 # Fabric Element Types and Sub-Types                                                               #
 ####################################################################################################

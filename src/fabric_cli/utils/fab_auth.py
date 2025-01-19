@@ -1,20 +1,19 @@
-import msal
-import time
 import json
 import os
 
-from fabric_cli.core import fab_logger
-from fabric_cli.core.fab_hiearchy import Tenant
-from fabric_cli.core import fab_constant as con
-from fabric_cli.utils.fab_custom_exception import CustomError
-from fabric_cli.core import fab_state_config as config
-from fabric_cli.utils import fab_ui as utils_ui
-from fabric_cli.core import fab_state_config
+import msal
 from msal_extensions import (
+    FilePersistence,
     PersistedTokenCache,
     build_encrypted_persistence,
-    FilePersistence,
 )
+
+from fabric_cli.core import fab_constant as con
+from fabric_cli.core import fab_logger
+from fabric_cli.core import fab_state_config as config
+from fabric_cli.core.fab_hiearchy import Tenant
+from fabric_cli.utils import fab_ui as utils_ui
+from fabric_cli.utils.fab_custom_exception import CustomError
 
 # https://msal-python.readthedocs.io/en/latest/
 
@@ -40,6 +39,7 @@ class FabAuth:
         # Reset the auth info
         self.app: msal.ClientApplication = None
         self._auth_info = {}
+
         # Load the auth info and environment variables
         self._load_auth()
         self._load_env()
@@ -92,22 +92,19 @@ class FabAuth:
         persistence = None
         try:
             persistence = build_encrypted_persistence(self.cache_file)
-
-            # fab_logger.log_info("Using encrypted cache ")
-
         except Exception as e:
             fab_logger.log_debug(f"Error using encrypted cache: {e}")
 
-            if fab_state_config.get_config(con.FAB_ENCRYPTION_FALLBACK_ENABLED) == "true":
-                fab_logger.log_warning("Using plain text auth tokens storage")
+            if config.get_config(con.FAB_ENCRYPTION_FALLBACK_ENABLED) == "true":
+                fab_logger.log_warning("Using auth tokens in plain text")
                 # Fallback to non-encrypted file-based token cache
                 persistence = FilePersistence(self.cache_file)
             else:
                 raise CustomError(
-                    "Error using encrypted cache. Run 'config set fab_encryption_fallback_enabled true' to allow plain text auth tokens storage fallback",
+                    "Encrypted cache error. Enable plaintext auth token fallback with 'config set fab_encryption_fallback_enabled true'",
                     status_code=con.ERROR_AUTHENTICATION_FAILED,
                 )
-        
+
         return persistence
 
     def _get_app(self) -> msal.ClientApplication:
@@ -116,8 +113,6 @@ class FabAuth:
             self.cache = PersistedTokenCache(persistence)
 
             if self.get_auth_mode() == "service_principal":
-                # fab_logger.log_info("Creating app with SPN ")
-
                 self.app = msal.ConfidentialClientApplication(
                     client_id=self._get_auth_property(con.FAB_SPN_CLIENT_ID),
                     authority=self._get_auth_property(con.FAB_AUTHORITY),
@@ -130,7 +125,6 @@ class FabAuth:
                 )
             else:
                 # Load the cache into the MSAL application
-                # fab_logger.log_info("Creating app with UPN ")
                 self.app = msal.PublicClientApplication(
                     client_id=con.AUTH_DEFAULT_CLIENT_ID,
                     authority=self._get_auth_property(con.FAB_AUTHORITY),
@@ -166,7 +160,7 @@ class FabAuth:
 
         elif "FAB_TOKEN" in os.environ or "FAB_TOKEN_ONELAKE" in os.environ:
             raise CustomError(
-                "Both FAB_TOKEN and FAB_TOKEN_ONELAKE should be set.",
+                "Both FAB_TOKEN and FAB_TOKEN_ONELAKE should be set",
                 status_code=con.ERROR_AUTHENTICATION_FAILED,
             )
 
@@ -217,7 +211,6 @@ class FabAuth:
             )
 
     def set_spn(self, client_id, client_credential):
-        # fab_logger.log_info("Set SPN App ")
         persistence = self._get_persistence()
         self.cache = PersistedTokenCache(persistence)
 
@@ -233,7 +226,7 @@ class FabAuth:
             and self._get_auth_property(con.FAB_SPN_CLIENT_ID) != client_id
         ):
             fab_logger.log_warning(
-                f"Client ID already set to {self._get_auth_property(con.FAB_SPN_CLIENT_ID)}. Overwriting with {client_id} and clearing the existing auth tokens."
+                f"Client ID already set to {self._get_auth_property(con.FAB_SPN_CLIENT_ID)}. Overwriting with {client_id} and clearing the existing auth tokens"
             )
             self.logout()
         self._set_auth_properties(
@@ -262,9 +255,7 @@ class FabAuth:
                 )
 
     def get_access_token(self, scope, interactive_renew=True) -> str:
-        if (self._get_auth_property(con.FAB_AUTH_MODE) == "service_principal"):
-
-            # logger.log_info("Get SPN token for client ")
+        if self._get_auth_property(con.FAB_AUTH_MODE) == "service_principal":
             token = self._get_app().acquire_token_for_client(scopes=scope)
 
             if token is None:
@@ -281,11 +272,9 @@ class FabAuth:
         account = None
         if accounts:
             account = accounts[0]
-        # logger.log_info("Get UPN token silent ")
         token = self._get_app().acquire_token_silent(scopes=scope, account=account)
 
         if token is None and interactive_renew:
-            # logger.log_info("Get UPN token interactive ")
             token = self._get_app().acquire_token_interactive(
                 scopes=scope, prompt="select_account"
             )

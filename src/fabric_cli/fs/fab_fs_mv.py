@@ -1,21 +1,21 @@
-import json, re
-
-from fabric_cli.core import fab_logger, fab_constant
-from fabric_cli.core.fab_hiearchy import (
-    FabricElement,
-    Workspace,
-    Item,
-    OneLakeItem,
-    ItemType,
-)
-from fabric_cli.core.fab_commands import Command
-from fabric_cli.utils import fab_util as utils
-from fabric_cli.utils import fab_ui as utils_ui
-from fabric_cli.utils import fab_mem_store as utils_mem_store
-from fabric_cli.utils.fab_custom_exception import CustomError
+import json
+import re
 
 from fabric_cli.client import fab_api_item as item_api
 from fabric_cli.client import fab_api_onelake as onelake_api
+from fabric_cli.core import fab_constant, fab_logger
+from fabric_cli.core.fab_commands import Command
+from fabric_cli.core.fab_hiearchy import (
+    FabricElement,
+    Item,
+    ItemType,
+    OneLakeItem,
+    Workspace,
+)
+from fabric_cli.utils import fab_mem_store as utils_mem_store
+from fabric_cli.utils import fab_ui as utils_ui
+from fabric_cli.utils import fab_util as utils
+from fabric_cli.utils.fab_custom_exception import CustomError
 
 
 def exec_command(args, from_context: FabricElement, to_context: FabricElement):
@@ -35,8 +35,6 @@ def exec_command(args, from_context: FabricElement, to_context: FabricElement):
 
 
 # Workspace Items (not workspace itself, multi-item selection)
-
-
 def _move_workspace_items_if_types_match(
     from_context: Workspace, to_context: Workspace, args, delete_from_item=True
 ):
@@ -116,8 +114,6 @@ def _move_workspace_items(
 
 
 # Items
-
-
 def _move_item_if_types_match(
     from_context: Item, to_context: Item, args, delete_from_item=True
 ):
@@ -174,8 +170,6 @@ def _move_item(from_context: Item, to_context: Item, args, delete_from_item=True
 
 
 # Onelake - File
-
-
 def _move_onelake(from_context: OneLakeItem, to_context: OneLakeItem, args):
 
     # Only supported in Lakehouse
@@ -186,52 +180,35 @@ def _move_onelake(from_context: OneLakeItem, to_context: OneLakeItem, args):
         raise CustomError(
             fab_constant.WARNING_MKDIR_INVALID_ONELAKE, fab_constant.ERROR_NOT_SUPPORTED
         )
-    
-    # Extract IDs
-    from_path_id, from_path_name, to_path_id, to_path_name = (
-        utils.obtain_id_names_for_onelake(from_context, to_context)
-    )
 
-    args.from_path = from_path_id
-    args.to_path = to_path_id
+    from_local_path = utils.remove_dot_suffix(from_context.get_local_path())
+    to_local_path = utils.remove_dot_suffix(to_context.get_local_path())
 
-    # Validate paths
-    from_match, to_match = _validate_paths(
-        from_context.get_local_path(),
-        to_context.get_local_path(),
-    )
+    # Only supported in /Files
+    pattern = r"^/?Files(?:/[^/]+)*$"
+    if re.match(pattern, from_local_path) and re.match(pattern, to_local_path):
 
-    if from_match and to_match:
-        from_prefix = from_match.group(1)
-        to_prefix = to_match.group(1)
+        # Extract IDs
+        from_path_id, from_path_name, to_path_id, to_path_name = (
+            utils.obtain_id_names_for_onelake(from_context, to_context)
+        )
 
-        if from_prefix == to_prefix:
-            if _confirm_move(args.force):
-                utils_ui.print_grey(f"Moving '{from_path_name}' → '{to_path_name}'...")
-                response = onelake_api.move_rename(args)
+        args.from_path = from_path_id
+        args.to_path = to_path_id
 
-                if response.status_code in (200, 201):
-                    utils_ui.print_done("Completed")
-        else:
-            raise CustomError(
-                "Both paths start with the same category but different prefixes.",
-                fab_constant.ERROR_INVALID_INPUT,
-            )
+        if _confirm_move(args.force):
+            utils_ui.print_grey(f"Renaming '{from_path_name}' → '{to_path_name}'...")
+
+            response = onelake_api.move_rename(args)
+            if response.status_code in (200, 201):
+                utils_ui.print_done("Done")
     else:
         raise CustomError(
-            "Both paths must start with 'Files', 'Tables', 'Shortcut', 'Libs', 'Main', or 'Snapshots'.",
-            fab_constant.ERROR_INVALID_INPUT,
+            fab_constant.WARNING_MKDIR_INVALID_ONELAKE, fab_constant.ERROR_NOT_SUPPORTED
         )
 
 
 # Utils
-def _validate_paths(from_path, to_path):
-    pattern = r"^/?(Files|Tables|Shortcut|Libs|Main|Snapshots)/"
-    from_match = re.match(pattern, from_path)
-    to_match = re.match(pattern, to_path)
-    return from_match, to_match
-
-
 def _confirm_move(bypass_confirmation):
     if not bool(bypass_confirmation):
         return utils_ui.prompt_confirm()

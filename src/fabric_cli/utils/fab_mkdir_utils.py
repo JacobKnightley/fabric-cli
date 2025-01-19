@@ -1,43 +1,78 @@
-import json, os, base64
+import base64
+import json
+import os
 
+from fabric_cli.client import fab_api_subscriptions as subscriptions_api
+from fabric_cli.client import fab_api_vnet as vnet_api
 from fabric_cli.core import fab_constant, fab_logger
 from fabric_cli.core.fab_hiearchy import Item
 from fabric_cli.core.fab_types import ItemType
-from fabric_cli.utils import fab_ui as utils_ui
-from fabric_cli.utils.fab_custom_exception import CustomError
-
 from fabric_cli.fs import fab_fs_mkdir as fs_mkdir
+from fabric_cli.utils import fab_ui as utils_ui
+from fabric_cli.utils import fab_util as utils
+from fabric_cli.utils.fab_custom_exception import CustomError
 
 
 def add_type_specific_payload(item: Item, args, payload):
-    payload_dict = payload
 
-    match item.get_item_type():
+    # Lowercase params
+    params = args.params
+
+    payload_dict = payload
+    item_type = item.get_item_type()
+    current_dir = os.path.dirname(os.path.abspath(__file__))
+    project_root = os.path.abspath(os.path.join(current_dir, ".."))
+
+    match item_type:
+
         case ItemType.LAKEHOUSE:
-            if args.params.get("enableSchemas", "False").lower() == "true":
+            if params.get("enableschemas", "False").lower() == "true":
                 payload_dict["creationPayload"] = {"enableSchemas": True}
-                args.params.pop("enableSchemas")
+                # is this needed at all?
+                # args.params.pop("enableSchemas")
+
         case ItemType.WAREHOUSE:
             payload_dict["creationPayload"] = {
                 "defaultCollation": "Latin1_General_100_BIN2_UTF8"
             }
-            if args.params.get("enableCaseInsensitive", "False").lower() == "true":
+            if params.get("enablecaseinsensitive", "False").lower() == "true":
                 payload_dict["creationPayload"] = {
                     "defaultCollation": "Latin1_General_100_CI_AS_KS_WS_SC_UTF8"
                 }
-            if args.params.get("enableCaseSensitive"):
-                args.params.pop("enableCaseSensitive")
+            # is this needed at all?
+            # if params.get("enablecaseinsensitive"):
+            # args.params.pop("enableCaseSensitive")
 
         case ItemType.KQL_DATABASE:
-            _eventhouse_id = args.params.get("eventhouseId")
-            if _eventhouse_id:
+            _eventhouse_id = params.get("eventhouseid")
+            _cluster_uri = params.get("clusteruri")
+            _database_name = params.get("databasename")
+            _type = params.get("dbtype")
+
+            # ReadWrite DB
+            if _eventhouse_id and _type and _type.lower() == "readwrite":
                 payload_dict["creationPayload"] = {
                     "databaseType": "ReadWrite",
                     "parentEventhouseItemId": _eventhouse_id,
                 }
+            # Shortcut DBS
+            elif (
+                _eventhouse_id
+                and _type
+                and _type.lower() == "shortcut"
+                and _cluster_uri
+                and _database_name
+            ):
+                payload_dict["creationPayload"] = {
+                    "databaseType": "Shortcut",
+                    "parentEventhouseItemId": _eventhouse_id,
+                    "sourceClusterUri": _cluster_uri,
+                    "sourceDatabaseName": _database_name,
+                }
+            # Default
             else:
                 fab_logger.log_warning(
-                    "Requires an EventHouse. Creating one, eventhouseId param not provided"
+                    "EventHouse not provided in params. Creating one first"
                 )
 
                 # Create a new Event House first
@@ -53,16 +88,18 @@ def add_type_specific_payload(item: Item, args, payload):
                     "databaseType": "ReadWrite",
                     "parentEventhouseItemId": _eventhouse_id,
                 }
+
         case ItemType.MIRRORED_DATABASE:
             _type = "genericmirror"
             payload_folder = "MirroredDatabase.GenericMirror"
-            current_dir = os.path.dirname(os.path.abspath(__file__))
-            project_root = os.path.abspath(os.path.join(current_dir, ".."))
 
-            if args.params.get("mirrorType"):
-                _type = args.params.get("mirrorType")
+            if params.get("mirrortype"):
+                _type = params.get("mirrortype")
                 match _type.lower():
-                    case "azuresqldatabase":
+                    case "azuresql":
+                        fab_logger.log_warning(
+                            "Requires system-assigned managed identity on"
+                        )
                         payload_folder = "MirroredDatabase.AzureSQLDatabase"
                     case "azuresqlmi":
                         payload_folder = "MirroredDatabase.AzureSqlMI"
@@ -80,18 +117,57 @@ def add_type_specific_payload(item: Item, args, payload):
                 payload_folder,
             )
 
-            payload_dict["definition"] = _create_mirroreddb_payload(
-                payload_path, args, _type
+            payload_dict["definition"] = _create_payload(payload_path, params, _type)
+
+        case ItemType.REPORT:
+            payload_folder = "Blank.Report"
+
+            if params.get("semanticmodelid"):
+                _semantic_model_id = params.get("semanticmodelid")
+            else:
+                fab_logger.log_warning(
+                    "Semantic Model not provided in params. Creating one first"
+                )
+
+                # Create a new Semantic Model first
+                _semantic_model = Item(
+                    f"{item.get_short_name()}_auto",
+                    None,
+                    item.get_parent(),
+                    "SemanticModel",
+                )
+                _semantic_model_id = fs_mkdir._mkdir_item(_semantic_model, args)
+
+            payload_path = os.path.join(project_root, "fs", "payloads", payload_folder)
+            payload_dict["definition"] = _create_payload(
+                payload_path, params, semantic_model_id=_semantic_model_id
             )
 
-    # Add the rest of the params
-    if payload_dict.get("creationPayload"):
-        payload_dict["creationPayload"].update(args.params)
+        case ItemType.SEMANTIC_MODEL:
+            payload_folder = "Blank.SemanticModel"
+            payload_path = os.path.join(project_root, "fs", "payloads", payload_folder)
+            payload_dict["definition"] = _create_payload(payload_path, params)
+
+        case ItemType.NOTEBOOK:
+            # markdown metadata, same as web
+            payload_dict["definition"] = {
+                "parts": [
+                    {
+                        "path": "notebook-content.py",
+                        "payload": "IyBGYWJyaWMgbm90ZWJvb2sgc291cmNlCgojIE1FVEFEQVRBICoqKioqKioqKioqKioqKioqKioqCgojIE1FVEEgewojIE1FVEEgICAia2VybmVsX2luZm8iOiB7CiMgTUVUQSAgICAgIm5hbWUiOiAic3luYXBzZV9weXNwYXJrIgojIE1FVEEgICB9LAojIE1FVEEgICAiZGVwZW5kZW5jaWVzIjoge30KIyBNRVRBIH0KCiMgQ0VMTCAqKioqKioqKioqKioqKioqKioqKgoKIyBXZWxjb21lIHRvIHlvdXIgbmV3IG5vdGVib29rCiMgVHlwZSBoZXJlIGluIHRoZSBjZWxsIGVkaXRvciB0byBhZGQgY29kZSEKCgojIE1FVEFEQVRBICoqKioqKioqKioqKioqKioqKioqCgojIE1FVEEgewojIE1FVEEgICAibGFuZ3VhZ2UiOiAicHl0aG9uIiwKIyBNRVRBICAgImxhbmd1YWdlX2dyb3VwIjogInN5bmFwc2VfcHlzcGFyayIKIyBNRVRBIH0K",
+                        "payloadType": "InlineBase64",
+                    }
+                ]
+            }
+
+    # is this needed at all?
+    # if payload_dict.get("creationPayload"):
+    #    payload_dict["creationPayload"].update(args.params)
 
     return payload_dict
 
 
-def _create_mirroreddb_payload(directory, args, type):
+def _create_payload(directory, params, type=None, semantic_model_id=None, encode=True):
     parts = []
     for root, dirs, files in os.walk(directory):
         for file in files:
@@ -99,21 +175,56 @@ def _create_mirroreddb_payload(directory, args, type):
             full_path = os.path.join(root, file)
             relative_path = os.path.relpath(full_path, directory)
 
-            # Change payload based on params
-            with open(full_path, "rb") as file:
-                data = json.load(file)
+            if semantic_model_id and "definition.pbir" in full_path:
 
-            if type.lower() != "genericmirror":
+                # Change byPath to byConnection
+                with open(full_path, "rb") as file:
+                    data = json.load(file)
+
+                data["datasetReference"]["byPath"] = None
+
+                data["datasetReference"]["byConnection"] = {
+                    "connectionString": "Data Source=powerbi://api.powerbi.com/v1.0/myorg/mkdir;Initial Catalog=r3;Integrated Security=ClaimsToken",
+                    "pbiServiceModelId": None,
+                    "pbiModelVirtualServerName": "sobe_wowvirtualserver",
+                    "pbiModelDatabaseName": semantic_model_id,
+                    "name": "EntityDataSource",
+                    "connectionType": "pbiServiceXmlaStyleLive",
+                }
+
+                # Encode the file content to base64
+                json_str = json.dumps(data)
+                encoded_content = base64.b64encode(json_str.encode("utf-8")).decode(
+                    "utf-8"
+                )
+
+            elif type and type.lower() != "genericmirror":
+
+                # Change payload based on params
+                with open(full_path, "rb") as file:
+                    data = json.load(file)
+
                 data["properties"]["source"]["typeProperties"]["connection"] = (
-                    args.params.get("connectionId")
+                    params.get("connectionid")
                 )
                 data["properties"]["target"]["typeProperties"]["defaultSchema"] = (
-                    args.params.get("defaultSchema")
+                    params.get("defaultschema")
                 )
 
-            # Encode the file content to base64
-            json_str = json.dumps(data)
-            encoded_content = base64.b64encode(json_str.encode("utf-8")).decode("utf-8")
+                # Encode the file content to base64
+                json_str = json.dumps(data)
+                encoded_content = base64.b64encode(json_str.encode("utf-8")).decode(
+                    "utf-8"
+                )
+
+            else:
+
+                # Encode the file content to base64
+                with open(full_path, "rb") as file:
+                    content = file.read()
+                    encoded_content = (
+                        base64.b64encode(content).decode("utf-8") if encode else content
+                    )
 
             # Add file data to parts
             parts.append(
@@ -141,9 +252,11 @@ def get_params_per_item_type(item: Item):
         case ItemType.WAREHOUSE:
             optional_params = ["enableCaseInsensitive"]
         case ItemType.KQL_DATABASE:
-            optional_params = ["eventhouseId"]
+            optional_params = ["dbType", "eventhouseId", "clusterUri", "databaseName"]
         case ItemType.MIRRORED_DATABASE:
             optional_params = ["mirrorType", "connectionId"]
+        case ItemType.REPORT:
+            optional_params = ["semanticModelId"]
 
     return required_params, optional_params
 
@@ -159,7 +272,7 @@ def show_params_desc(params, type, required_params=None, optional_params=None):
         optional_param_list = "\n  ".join(sorted(optional_params_filtered))
 
         if required_params is None and optional_params is None:
-            message_parts = [f"No params for '.{type}'."]
+            message_parts = [f"No parameters for '.{type}'"]
         else:
             message_parts = [
                 f"Params for '.{type}'. Use key=value separated by commas."
@@ -230,7 +343,7 @@ def get_connection_config_from_params(payload, con_type, con_type_def, params):
 
     # Get and set Privacy Level
     supported_privacy_levels = ["None", "Organizational", "Private", "Public"]
-    privacy_level = params.get("privacyLevel", "None")
+    privacy_level = params.get("privacylevel", "None")
     if privacy_level not in supported_privacy_levels:
         raise CustomError(
             f"Invalid privacy level. Supported privacy levels are {supported_privacy_levels}",
@@ -255,12 +368,12 @@ def get_connection_config_from_params(payload, con_type, con_type_def, params):
     #     }
     #   ]
     # }
-    if not params.get("connectionDetails"):
+    if not params.get("connectiondetails"):
         raise CustomError(
             "Connection details are required", fab_constant.ERROR_INVALID_INPUT
         )
-    provided_params = params.get("connectionDetails").get("parameters")
-    if not params.get("connectionDetails").get("creationMethod"):
+    provided_params = params.get("connectiondetails").get("parameters")
+    if not params.get("connectiondetails").get("creationmethod"):
         # We default to pick the first creation method that matches the provided parameters
         creation_method = next(
             (
@@ -268,14 +381,14 @@ def get_connection_config_from_params(payload, con_type, con_type_def, params):
                 for item in con_type_def["creationMethods"]
                 if all(
                     k["name"]
-                    in params.get("connectionDetails").get("parameters").keys()
+                    in params.get("connectiondetails").get("parameters").keys()
                     for k in item["parameters"]
                 )
             ),
             None,
         )
     else:
-        provided_method = params.get("connectionDetails").get("creationMethod")
+        provided_method = params.get("connectiondetails").get("creationmethod")
         creation_method = next(
             (
                 item
@@ -337,11 +450,11 @@ def get_connection_config_from_params(payload, con_type, con_type_def, params):
     #     "password": "********"
     #   }
     # }
-    if not params.get("credentialDetails"):
+    if not params.get("credentialdetails"):
         raise CustomError(
             "Credential details are required", fab_constant.ERROR_INVALID_INPUT
         )
-    provided_cred_type = params.get("credentialDetails").get("type")
+    provided_cred_type = params.get("credentialdetails").get("type")
     if not provided_cred_type:
         raise CustomError(
             "Credential type is required", fab_constant.ERROR_INVALID_INPUT
@@ -360,7 +473,7 @@ def get_connection_config_from_params(payload, con_type, con_type_def, params):
             f"Invalid credential type. Supoported Credentials for {con_type} are {sup_cred_types}",
             fab_constant.ERROR_INVALID_INPUT,
         )
-    provided_cred_params = params.get("credentialDetails", {})
+    provided_cred_params = params.get("credentialdetails", {})
     provided_cred_params.pop("type")
     # Get the single sign on type, use None as default
     singleSignOnType = provided_cred_params.get("singleSignOnType", "None")
@@ -386,3 +499,40 @@ def get_connection_config_from_params(payload, con_type, con_type_def, params):
     connection_request["credentialDetails"]["credentials"]["credentialType"] = cred_type
 
     return connection_request
+
+
+def find_vnet_subnet(vnet_name, subnet_name) -> tuple:
+    args = type("", (), {})()
+    subscriptions = subscriptions_api.list_subscriptions_azure(args)
+    if subscriptions.status_code != 200:
+        raise CustomError("Failed to list subscriptions", fab_constant.ERROR_NOT_FOUND)
+    subscriptions = json.loads(subscriptions.text)["value"]
+    for sub in subscriptions:
+        sub_id = sub["id"].split("/")[-1]
+        sub_name = sub["displayName"]
+        _args = type("", (), {})()
+        _args.subscription_id = sub_id
+        vnet_req = vnet_api.list_vnets_azure(_args)
+        vnets = json.loads(vnet_req.text)["value"]
+        vnet = next(
+            (item for item in vnets if item["name"].lower() == vnet_name.lower()),
+            None,
+        )
+        if vnet:
+            # Check if the subnet exists
+            subnets = vnet["properties"]["subnets"]
+            subnet = next(
+                (
+                    item
+                    for item in subnets
+                    if item["name"].lower() == subnet_name.lower()
+                ),
+                None,
+            )
+        if vnet and subnet:
+            # TODO: Add support for adding subnet delegation to Microsoft.PowerPlatform/vnetaccesslinks if missing
+            subnet_id = subnet["id"]
+            rg_name = subnet_id.split("/")[4]
+            return sub_id, rg_name
+
+    return None, None

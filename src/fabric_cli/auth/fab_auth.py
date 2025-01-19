@@ -1,14 +1,13 @@
 import jwt
 
-from fabric_cli.core import fab_constant, fab_state_config
-from fabric_cli.core import fab_logger
-from fabric_cli.core import fab_constant as fab_constant
 from fabric_cli.core import fab_constant
+from fabric_cli.core import fab_constant as fab_constant
+from fabric_cli.core import fab_logger, fab_state_config
 from fabric_cli.core.fab_context import Context
-from fabric_cli.utils import fab_ui as utils_ui
 from fabric_cli.utils import fab_mem_store as utils_mem_store
-from fabric_cli.utils.fab_custom_exception import CustomError
+from fabric_cli.utils import fab_ui as utils_ui
 from fabric_cli.utils.fab_auth import FabAuth
+from fabric_cli.utils.fab_custom_exception import CustomError
 
 
 def init(args):

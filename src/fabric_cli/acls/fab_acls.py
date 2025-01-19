@@ -1,10 +1,10 @@
+from fabric_cli.acls import fab_acls_get as acls_get
+from fabric_cli.acls import fab_acls_ls as acls_ls
+from fabric_cli.acls import fab_acls_rm as acls_rm
+from fabric_cli.acls import fab_acls_set as acls_set
 from fabric_cli.core.fab_commands import Command
 from fabric_cli.utils import fab_handle_context as handle_context
 from fabric_cli.utils.fab_error_parser import handle_custom_exceptions
-from fabric_cli.acls import fab_acls_ls as acls_ls
-from fabric_cli.acls import fab_acls_rm as acls_rm
-from fabric_cli.acls import fab_acls_get as acls_get
-from fabric_cli.acls import fab_acls_set as acls_set
 
 
 @handle_custom_exceptions()

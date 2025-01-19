@@ -1,14 +1,13 @@
-import questionary
+import html
 import json
 import platform
-import html
 import unicodedata
 
-from fabric_cli.core import fab_constant
-from fabric_cli.core import fab_state_config
+import questionary
+from prompt_toolkit import HTML, print_formatted_text
 from questionary import Style
-from prompt_toolkit import print_formatted_text, HTML
 
+from fabric_cli.core import fab_constant, fab_state_config
 from fabric_cli.utils.fab_custom_exception import CustomError
 
 custom_style = Style(

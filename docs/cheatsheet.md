@@ -77,7 +77,7 @@ Flags:
 - `-l, --long` : [Optional] List details.
 - `-o, --ouput` : [Optional] Output, specify output file path. *Required for `export`.
 - `-P, --params`: [Optional] Parameters in key=value format, separated by commas. Using `-P` only shows required and optional parameters.
-- `-q, --query` : [Optional] JMESPath query to filter. *Required for `set`.
+- `-q, --query` : [Optional] [JMESPath](https://jmespath.org/) query to filter. *Required for `set`.
 - `-v, --verbose` : Verbose output, all JSON properties.
 - `--type`: Shortcut type (adlsGen2, amazonS3, dataverse, googleCloudStorage, oneLake, s3Compatible).
 - `--target`: [Optional] Required for external shortcuts.
@@ -99,7 +99,7 @@ See more usage examples:
 - [Managing Managed Private Endpoints](./examples/managedprivateendpoint_examples.md)
 - [Managing Spark Pools](./examples/sparkpool_examples.md)
 - [Managing Items](./examples/item_examples.md)
-- [Managing OneLake](./examples/onelake_examples.md)
+- [Managing OneLake Files and Folders](./examples/onelake_examples.md)
 - [Managing Shortcuts](./examples/shortcut_examples.md)
 
 
@@ -123,7 +123,7 @@ Flags:
 - `-I, --identity` : Entra identity.
 - `-l, --long` : [Optional] Show detailed output.
 - `-o, --output` : [Optional] Output path for export.
-- `-q, --query` : [Optional] JMESPath query to filter.
+- `-q, --query` : [Optional] [JMESPath](https://jmespath.org/) query to filter.
 - `-R, --role` : ACL role (admin, member, contributor, viewer).
 
 Examples:

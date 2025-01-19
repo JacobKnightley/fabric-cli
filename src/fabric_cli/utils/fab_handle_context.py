@@ -1,37 +1,34 @@
 import re
+from collections import deque
 
+from fabric_cli.core import fab_commands as cmd
+from fabric_cli.core import fab_constant, fab_logger
+from fabric_cli.core.fab_commands import Command
+from fabric_cli.core.fab_context import Context
 from fabric_cli.core.fab_hiearchy import (
     FabricElement,
-    Tenant,
-    Workspace,
-    VirtualWorkspace,
     Item,
-    VirtualWorkspaceItem,
     OneLakeItem,
-    VirtualItemContainer,
+    Tenant,
     VirtualItem,
+    VirtualItemContainer,
+    VirtualWorkspace,
+    VirtualWorkspaceItem,
+    Workspace,
 )
 from fabric_cli.core.fab_types import (
     FabricElementType,
-    WorkspaceType,
     LakehouseFolders,
     OneLakeItemType,
-    VirtualWorkspaceType,
-    VirtualWorkspaceItemType,
     VirtualItemContainerType,
     VirtualItemType,
+    VirtualWorkspaceItemType,
+    VirtualWorkspaceType,
+    WorkspaceType,
 )
-from fabric_cli.core.fab_commands import Command
-from fabric_cli.core import fab_commands as cmd, fab_logger
-from fabric_cli.core import fab_constant
-
 from fabric_cli.utils import fab_mem_store as mem_store
 from fabric_cli.utils.fab_auth import FabAuth
 from fabric_cli.utils.fab_custom_exception import CustomError
-
-from fabric_cli.core.fab_context import Context
-
-from collections import deque
 
 
 def get_command_context(local_path, raise_error=True):

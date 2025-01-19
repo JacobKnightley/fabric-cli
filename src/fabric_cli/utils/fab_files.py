@@ -1,4 +1,5 @@
-import sys, json
+import json
+
 from fabric_cli.utils import fab_ui as utils_ui
 from fabric_cli.utils.fab_custom_exception import CustomError
 

@@ -1,16 +1,15 @@
+from fabric_cli.client import fab_api_onelake as onelake_api
 from fabric_cli.core import fab_constant
 from fabric_cli.core.fab_hiearchy import (
     FabricElement,
-    Workspace,
     Item,
-    VirtualWorkspaceItem,
     OneLakeItem,
     VirtualItem,
+    VirtualWorkspaceItem,
+    Workspace,
 )
-from fabric_cli.utils import fab_util as utils
 from fabric_cli.utils import fab_ui as utils_ui
-
-from fabric_cli.client import fab_api_onelake as onelake_api
+from fabric_cli.utils import fab_util as utils
 
 
 def exec_command(args, context: FabricElement):
@@ -27,8 +26,6 @@ def exec_command(args, context: FabricElement):
 
 
 # Workspaces and Items
-
-
 def _check_if_element_exists(element: FabricElement, args):
 
     if element.get_id():
@@ -38,8 +35,6 @@ def _check_if_element_exists(element: FabricElement, args):
 
 
 # OneLake - Shortcut, File and Folder
-
-
 def _check_if_onelake_file_or_directory_exists(context: OneLakeItem, args):
 
     workspace_id = context.get_workspace_id()

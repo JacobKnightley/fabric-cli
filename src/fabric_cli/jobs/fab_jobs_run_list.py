@@ -1,12 +1,8 @@
 import json
 
-
-from fabric_cli.core.fab_hiearchy import (
-    Item,
-)
-from fabric_cli.utils import fab_ui as utils_ui
-
 from fabric_cli.client import fab_api_jobs as jobs_api
+from fabric_cli.core.fab_hiearchy import Item
+from fabric_cli.utils import fab_ui as utils_ui
 
 
 def exec_command(args, context: Item):

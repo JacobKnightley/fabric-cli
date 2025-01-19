@@ -47,6 +47,9 @@ fab:/$ config set fab_cache_enabled true
 # enable/disable showing all Fabric elements
 fab:/$ config set fab_show_hidden true
 
+# allow auth fallback to plain text
+fab:/$ config set fab_encryption_fallback_enabled true
+
 # set Labels definition for CLI
 fab:/$ config set fab_local_definition_labels /tmp/labels.json
 

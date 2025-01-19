@@ -1,18 +1,18 @@
-from yaml import Loader
-from enum import Enum
-import platform
 import os
+import platform
+from enum import Enum
+
 import yaml
-import sys
-from fabric_cli.core import fab_constant
+from yaml import Loader
+
+from fabric_cli.core import fab_constant, fab_state_config
 from fabric_cli.core.fab_types import (
     FabricElementType,
-    _BaseItemType,
     ItemType,
     VirtualItemType,
     VirtualWorkspaceItemType,
+    _BaseItemType,
 )
-from fabric_cli.core import fab_state_config
 from fabric_cli.utils.fab_custom_exception import CustomError
 
 

@@ -26,7 +26,7 @@ fab:/ws1.Workspace/.sparkpools$ cd pool1.SparkPool
 ```
 
 ### Checking if a Spark pool exists
-Check if a Spark pool exists. Using exists on `.sparkpools` has no effect.
+Verify if a Spark pool exists. Using exists on `.sparkpools` has no effect.
 
 ```
 fab:/ws1.Workspace/.sparkpools$ exists pool1.SparkPool
@@ -37,33 +37,41 @@ fab:/ws1.Workspace/.sparkpools$ exists pool1_.SparkPool
 ```
 
 ### Getting and querying Spark pool details
-Retrieve and query Spark pool details with `-q` ([JMESPath](https://jmespath.org/) query).
+Retrieve and query Spark pool details with `-q` ([JMESPath](https://jmespath.org/) query). Output the result to a local path or `Lakehouse/Files` with `-o`.
 
 ```
+# get JSON propertie
 fab:/ws1.Workspace/.sparkpools$ get pool1.SparkPool
 
+# export JMESPath query result
 fab:/ws1.Workspace/.sparkpools$ get pool1.SparkPool -q . -o /tmp
 ```
 
 ### Listing Spark pools
-List existing Spark pools, including details with `-l`.
+List existing Spark pools and their details using `-l`.
 
 ```
+# get JSON properties
 fab:/ws1.Workspace/.sparkpools$ ls
 
+# query using JMESPath
 fab:/ws1.Workspace/.sparkpools$ ls -l
 ```
 
 ### Creating a Spark pool
-Create a Spark pool. Use optional parameters as needed; defaults apply if unspecified.
+Create a Spark pool. Use optional parameters with `-P` as needed; defaults apply if unspecified.
 
-- Optional params: `nodeSize` (default: Small), `autoScale.maxNodeCount` (default: 1), `autoScale.minNodeCount` (default: 1).
+- Optional params: `nodeSize` (default: Small), `autoScale.maxNodeCount` (default: 1), `autoScale.minNodeCount` (default: 1). Parameters are case insensitive.
+- `nodeSize`: Small, Medium, Large, XLarge, and XXLarge
+- maxNodeCount >= minNodeCount
 
 
 ```
+# Small single-node by default
 fab:/ws1.Workspace/.sparkpools$ create pool2.SparkPool
 
-fab:/ws1.Workspace/.sparkpools$ create pool3.SparkPool -P nodeSize=Medium,autoScale.minNodeCount=1,autoScale.maxNodeCount=3
+# with parameters
+fab:/ws1.Workspace/.sparkpools$ create pool3.SparkPool -P nodesize=Medium,autoScale.minnodecount=1,autoScale.maxnodecount=3
 ```
 
 ### Removing a Spark pool
@@ -71,14 +79,13 @@ Remove a Spark pool. Use `-f` to force.
 
 ```
 fab:/ws1.Workspace/.sparkpools$ rm pool2.SparkPool
-
 fab:/ws1.Workspace/.sparkpools$ rm pool3.SparkPool -f
 ```
 
 ### Setting and updating Spark pool properties
 Set Spark pool properties. Use `-f` to force.
 
-- Supported properties: `name`, `nodeSize`, `autoScale.enabled`, `autoScale.minNodeCount` and `autoScale.maxNodeCount`. 
+- Supported properties: `name`, `nodeSize`, `autoScale.enabled`, `autoScale.minNodeCount` and `autoScale.maxNodeCount`.
 
 ```
 # rename pool
@@ -98,3 +105,5 @@ fab:/ws1.Workspace/.sparkpools$ set pool1ren.SparkPool -q autoScale.enabled -i T
 fab:/ws1.Workspace/.sparkpools$ set pool1ren.SparkPool -q autoScale.maxNodeCount -i 3 -f
 fab:/ws1.Workspace/.sparkpools$ set pool1ren.SparkPool -q autoScale.minNodeCount -i 2 -f
 ```
+
+>[See all examples](../examples.md)

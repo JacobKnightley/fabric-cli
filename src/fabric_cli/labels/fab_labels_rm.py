@@ -1,20 +1,14 @@
 import json
 
-from fabric_cli.core import fab_logger, fab_constant
-from fabric_cli.core.fab_hiearchy import (
-    Item,
-)
-from fabric_cli.utils import fab_ui as utils_ui
-from fabric_cli.utils.fab_custom_exception import CustomError
-
 from fabric_cli.client import fab_api_labels as api_labels
+from fabric_cli.core import fab_logger
+from fabric_cli.core.fab_hiearchy import Item
+from fabric_cli.utils import fab_ui as utils_ui
 
 
 def exec_command(args, context):
     if isinstance(context, Item):
         _rm_label_item(context, args)
-    else:
-        raise CustomError("Only supported for Item", fab_constant.ERROR_NOT_SUPPORTED)
 
 
 # Items

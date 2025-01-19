@@ -312,7 +312,7 @@ def test_command_support():
     report_item.check_command_support(Command.FS_IMPORT)
     # Case of explicit unsupported item for command
     with pytest.raises(CustomError) as e:
-        report_item.check_command_support(Command.FS_MKDIR)
+        report_item.check_command_support(Command.FS_START)
     assert e.value.status_code == fab_constant.WARNING_UNSUPPORTED_COMMAND
 
 

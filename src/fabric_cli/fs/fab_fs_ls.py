@@ -1,32 +1,28 @@
 import json
 
-from fabric_cli.core.fab_hiearchy import (
-    FabricElement,
-    Tenant,
-    VirtualWorkspaceItem,
-    Workspace,
-    VirtualWorkspace,
-    Item,
-    OneLakeItem,
-    VirtualItemContainer,
-)
-from fabric_cli.core import fab_constant, fab_state_config, fab_logger
-from fabric_cli.core.fab_types import (
-    VirtualWorkspaceType,
-    VirtualItemContainerType,
-)
-from fabric_cli.fs import fab_fs as fs
-from fabric_cli.utils import fab_util as utils
-from fabric_cli.utils import fab_ui as utils_ui
-from fabric_cli.utils import fab_mem_store as utils_mem_store
-
-from fabric_cli.client import fab_api_onelake as onelake_api
 from fabric_cli.client import fab_api_capacity as capacity_api
-from fabric_cli.client import fab_api_domain as domain_api
-from fabric_cli.client import fab_api_workspace as workspace_api
 from fabric_cli.client import fab_api_connection as connection_api
+from fabric_cli.client import fab_api_domain as domain_api
 from fabric_cli.client import fab_api_gateway as gateway_api
 from fabric_cli.client import fab_api_item as item_api
+from fabric_cli.client import fab_api_onelake as onelake_api
+from fabric_cli.client import fab_api_workspace as workspace_api
+from fabric_cli.core import fab_constant, fab_logger, fab_state_config
+from fabric_cli.core.fab_hiearchy import (
+    FabricElement,
+    Item,
+    OneLakeItem,
+    Tenant,
+    VirtualItemContainer,
+    VirtualWorkspace,
+    VirtualWorkspaceItem,
+    Workspace,
+)
+from fabric_cli.core.fab_types import VirtualItemContainerType, VirtualWorkspaceType
+from fabric_cli.fs import fab_fs as fs
+from fabric_cli.utils import fab_mem_store as utils_mem_store
+from fabric_cli.utils import fab_ui as utils_ui
+from fabric_cli.utils import fab_util as utils
 
 
 def exec_command(args, context: FabricElement):
@@ -46,8 +42,6 @@ def exec_command(args, context: FabricElement):
 
 
 # Workspaces
-
-
 def _ls_workspaces(tenant: Tenant, args):
     show_details = bool(args.long)
     show_all = bool(args.all)
@@ -79,8 +73,6 @@ def _ls_workspaces(tenant: Tenant, args):
 
 
 # Virtual Workspaces
-
-
 def _ls_virtual_workspace(virtual_workspace: VirtualWorkspace, args):
     show_details = bool(args.long)
     match virtual_workspace.get_vws_type():
@@ -96,9 +88,7 @@ def _ls_virtual_workspace(virtual_workspace: VirtualWorkspace, args):
             utils_ui.print_grey("Not Supported")
 
 
-# Virtual Workspace Items - Capacities
-
-
+# Virtual Workspace Items - Capacity
 def _ls_capacities(vws: VirtualWorkspace, args, show_details):
     capacities = utils_mem_store.get_capacities(vws.get_tenant())
     sorted_capacities = sorted(
@@ -157,6 +147,7 @@ def _ls_capacities(vws: VirtualWorkspace, args, show_details):
     utils_ui.print_entries_unix_style(sorted_capacities, columns, header=show_details)
 
 
+# Virtual Workspace Items - Gateway
 def _ls_gateways(vws: VirtualWorkspace, args, show_details):
     _base_cols = ["name", "id"]
     _details_cols = ["type", "capacityId", "numberOfMemberGateways", "version"]
@@ -184,9 +175,7 @@ def _ls_gateways(vws: VirtualWorkspace, args, show_details):
     utils_ui.print_entries_unix_style(sorted_gateways, columns, header=show_details)
 
 
-# Virtual Workspace Items - Domains
-
-
+# Virtual Workspace Items - Domain
 def _ls_domains(vws: VirtualWorkspace, args, show_details):
     fab_logger.log_warning("Requires Fabric admin role to list")
     domains = utils_mem_store.get_domains(vws.get_tenant())
@@ -224,18 +213,7 @@ def _ls_domains(vws: VirtualWorkspace, args, show_details):
     utils_ui.print_entries_unix_style(sorted_domains, columns, header=show_details)
 
 
-def _get_domain_name_by_id(domains: list[VirtualWorkspaceItem], domain_id):
-    if domain_id == None:
-        return None
-    for domain in domains:
-        if domain.get_id() == domain_id:
-            return domain.get_short_name()
-    return ""
-
-
-# Virtual Workspace Items - Connections
-
-
+# Virtual Workspace Items - Connection
 def _ls_connections(vws: VirtualWorkspace, args, show_details):
     _base_cols = ["name", "id"]
     _details_cols = [
@@ -279,8 +257,6 @@ def _ls_connections(vws: VirtualWorkspace, args, show_details):
 
 
 # Items
-
-
 def _ls_workspace_items(workspace: Workspace, args):
     show_details = bool(args.long)
     show_all = bool(args.all)
@@ -303,8 +279,6 @@ def _ls_workspace_items(workspace: Workspace, args):
 
 
 # Virtual Items
-
-
 def _ls_virtual_item_container(virtual_item_container: VirtualItemContainer, args):
     show_details = bool(args.long)
     match virtual_item_container.get_vic_type():
@@ -320,9 +294,7 @@ def _ls_virtual_item_container(virtual_item_container: VirtualItemContainer, arg
             utils_ui.print_grey("Not Supported")
 
 
-# Virtual Items - Spark Pools
-
-
+# Virtual Items - Spark Pool
 def _ls_spark_pools(vic: VirtualItemContainer, args, show_details):
     spark_pools = utils_mem_store.get_spark_pools(vic)
 
@@ -360,9 +332,7 @@ def _ls_spark_pools(vic: VirtualItemContainer, args, show_details):
         )
 
 
-# Virtual Items - Managed Identities
-
-
+# Virtual Items - Managed Identity
 def _ls_managed_identities(vic: VirtualItemContainer, args, show_details):
     managed_identities = utils_mem_store.get_managed_identities(vic)
 
@@ -399,9 +369,7 @@ def _ls_managed_identities(vic: VirtualItemContainer, args, show_details):
         )
 
 
-# Virtual Item - Managed Private Endpoints
-
-
+# Virtual Item - Managed Private Endpoint
 def _ls_managed_private_endpoints(vic: VirtualItemContainer, args, show_details):
     mngd_pvt_endpoints = utils_mem_store.get_managed_private_endpoints(vic)
 
@@ -445,9 +413,7 @@ def _ls_managed_private_endpoints(vic: VirtualItemContainer, args, show_details)
         )
 
 
-# Virtual Item - External Data Shares
-
-
+# Virtual Item - External Data Share
 def _ls_external_data_shares(vic: VirtualItemContainer, args, show_details):
     external_data_shares = utils_mem_store.get_external_data_shares(vic.get_parent())
 
@@ -516,9 +482,7 @@ def _ls_external_data_shares(vic: VirtualItemContainer, args, show_details):
         )
 
 
-# Onelake - Folders
-
-
+# Onelake - Folder
 def _ls_item_folders(item: Item, args):
 
     show_details = bool(args.long)
@@ -539,9 +503,7 @@ def _ls_item_folders(item: Item, args):
         utils_ui.print_entries_unix_style(paths, columns, header=show_details)
 
 
-# Onelake - SubFolders, Shortcut, File
-
-
+# Onelake - SubFolder, Shortcut, File
 def _ls_onelake(onelake: OneLakeItem, args):
 
     show_details = bool(args.long)
@@ -610,12 +572,21 @@ def _update_entry_name_and_type(entry, local_path):
     if entry.get("isShortcut"):
         entry["name"] = f"{original_name}.Shortcut"
         entry["type"] = "Shortcut"
-    elif "Tables" in entry["name"]:
-        entry["name"] = original_name
-        entry["type"] = "Table"
+    # elif "Tables" in entry["name"]:
+    #     entry["name"] = original_name
+    #     entry["type"] = "TablePath"
     elif entry.get("isDirectory"):
         entry["name"] = original_name
         entry["type"] = "Directory"
     else:
         entry["name"] = original_name
         entry["type"] = "File"
+
+
+def _get_domain_name_by_id(domains: list[VirtualWorkspaceItem], domain_id):
+    if domain_id == None:
+        return None
+    for domain in domains:
+        if domain.get_id() == domain_id:
+            return domain.get_short_name()
+    return ""

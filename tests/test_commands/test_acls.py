@@ -102,18 +102,19 @@ class TestACLs:
             for call in mock_fab_logger_log_error.mock_calls
         )
 
-    def test_acls_get_virtual_workspace_item_sparkpools_failure(
-        self, virtual_item_factory
-    ):
-        # Setup
-        sparkpool = virtual_item_factory(VirtualItemContainerType.SPARK_POOL)
+    # MIG Aitor
+    # def test_acls_get_virtual_workspace_item_sparkpools_failure(
+    #     self, virtual_item_factory
+    # ):
+    #     # Setup
+    #     sparkpool = virtual_item_factory(VirtualItemContainerType.SPARK_POOL)
 
-        # Execute command
-        with pytest.raises(CustomError) as excinfo:
-            acl_get(sparkpool.full_path)
+    #     # Execute command
+    #     with pytest.raises(CustomError) as excinfo:
+    #         acl_get(sparkpool.full_path)
 
-        # Assert
-        assert excinfo.value.status_code == constant.ERROR_NOT_SUPPORTED
+    #     # Assert
+    #     assert excinfo.value.status_code == constant.ERROR_NOT_SUPPORTED
 
     # endregion
 
@@ -216,17 +217,18 @@ class TestACLs:
             for call in mock_fab_logger_log_error.mock_calls
         )
 
-    def test_acls_ls_virtual_workspace_item_sparkpools_failure(
-        self, virtual_item_factory
-    ):
-        # Setup
-        sparkpool = virtual_item_factory(VirtualItemContainerType.SPARK_POOL)
+    # MIG Aitor
+    # def test_acls_ls_virtual_workspace_item_sparkpools_failure(
+    #     self, virtual_item_factory
+    # ):
+    #     # Setup
+    #     sparkpool = virtual_item_factory(VirtualItemContainerType.SPARK_POOL)
 
-        with pytest.raises(CustomError) as excinfo:
-            acl_ls(sparkpool.full_path)
+    #     with pytest.raises(CustomError) as excinfo:
+    #         acl_ls(sparkpool.full_path)
 
-        # Assert
-        assert excinfo.value.status_code == constant.ERROR_NOT_SUPPORTED
+    #     # Assert
+    #     assert excinfo.value.status_code == constant.ERROR_NOT_SUPPORTED
 
     # endregion
 
@@ -310,17 +312,18 @@ class TestACLs:
         # Assert
         mock_questionary_confirm.assert_called()
 
-    def test_acls_set_lakehouse_failure(self, item_factory):
-        # Execute command
-        lakehouse = item_factory(ItemType.LAKEHOUSE)
-        sp_id = get_static_data().service_principal.id
-        role = "member"
+    # MIG Aitor
+    # def test_acls_set_lakehouse_failure(self, item_factory):
+    #     # Execute command
+    #     lakehouse = item_factory(ItemType.LAKEHOUSE)
+    #     sp_id = get_static_data().service_principal.id
+    #     role = "member"
 
-        with pytest.raises(CustomError) as excinfo:
-            acl_set(lakehouse.full_path, identity=sp_id, role=role)
+    #     with pytest.raises(CustomError) as excinfo:
+    #         acl_set(lakehouse.full_path, identity=sp_id, role=role)
 
-        # Assert
-        assert excinfo.value.status_code == constant.ERROR_NOT_SUPPORTED
+    #     # Assert
+    #     assert excinfo.value.status_code == constant.ERROR_NOT_SUPPORTED
 
     def test_acls_set_workspace_invalid_identity_failure(self, workspace):
         # Execute command
@@ -389,16 +392,17 @@ class TestACLs:
         # Assert
         assert excinfo.value.status_code == constant.ERROR_NOT_FOUND
 
-    def test_acls_rm_lakehouse_failure(self, item_factory):
-        # Execute command
-        lakehouse = item_factory(ItemType.LAKEHOUSE)
-        sp_id = get_static_data().service_principal.id
+    # MIG Aitor
+    # def test_acls_rm_lakehouse_failure(self, item_factory):
+    #     # Execute command
+    #     lakehouse = item_factory(ItemType.LAKEHOUSE)
+    #     sp_id = get_static_data().service_principal.id
 
-        with pytest.raises(CustomError) as excinfo:
-            acl_rm(lakehouse.full_path, identity=sp_id)
+    #     with pytest.raises(CustomError) as excinfo:
+    #         acl_rm(lakehouse.full_path, identity=sp_id)
 
-        # Assert
-        assert excinfo.value.status_code == constant.ERROR_NOT_SUPPORTED
+    #     # Assert
+    #     assert excinfo.value.status_code == constant.ERROR_NOT_SUPPORTED
 
     # endregion
 

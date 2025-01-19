@@ -1,17 +1,10 @@
 import webbrowser
 
-from fabric_cli.core import fab_logger
-from fabric_cli.core import fab_constant
-from fabric_cli.core.fab_hiearchy import (
-    FabricElement,
-    Workspace,
-    Item,
-)
+from fabric_cli.core import fab_constant, fab_logger
+from fabric_cli.core.fab_hiearchy import FabricElement, Item, Workspace
 from fabric_cli.core.fab_types import uri_mapping
 from fabric_cli.utils import fab_ui as utils_ui
 from fabric_cli.utils.fab_auth import FabAuth
-from fabric_cli.utils.fab_custom_exception import CustomError
-
 
 COMMAND = "open"
 
@@ -26,15 +19,9 @@ def exec_command(args, context: FabricElement):
         _open_workspace(context)
     elif isinstance(context, Item):
         _open_item(context)
-    else:
-        raise CustomError(
-            "Only supported for Workspace and Item", fab_constant.ERROR_NOT_SUPPORTED
-        )
 
 
 # Workspaces
-
-
 def _open_workspace(workspace: Workspace):
     workspace_id = workspace.get_id()
 
@@ -44,10 +31,7 @@ def _open_workspace(workspace: Workspace):
 
 
 # Items
-
-
 def _open_item(item: Item):
-    """Open the specified item in the browser."""
     workspace_id = item.get_workspace_id()
     item_id = item.get_id()
 

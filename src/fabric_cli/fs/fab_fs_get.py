@@ -1,43 +1,42 @@
 import json
 import os
 
+from fabric_cli.client import fab_api_capacity as capacity_api
+from fabric_cli.client import fab_api_connection as connection_api
+from fabric_cli.client import fab_api_domain as domain_api
+from fabric_cli.client import fab_api_gateway as gateway_api
+from fabric_cli.client import fab_api_item as item_api
+from fabric_cli.client import fab_api_jobs as jobs_api
+from fabric_cli.client import (
+    fab_api_managedPrivateEndpoint as managed_private_endpoint_api,
+)
+from fabric_cli.client import fab_api_mirroring as mirroring_api
+from fabric_cli.client import fab_api_onelake as onelake_api
+from fabric_cli.client import fab_api_shortcuts as shortcut_api
+from fabric_cli.client import fab_api_sparkpool as sparkpool_api
+from fabric_cli.client import fab_api_workspace as workspace_api
+from fabric_cli.core import fab_logger
 from fabric_cli.core.fab_hiearchy import (
     FabricElement,
-    Workspace,
     Item,
     OneLakeItem,
     VirtualItem,
     VirtualWorkspaceItem,
+    Workspace,
 )
 from fabric_cli.core.fab_types import (
-    OneLakeItemType,
     ItemType,
+    OneLakeItemType,
     VirtualItemType,
     VirtualWorkspaceItemType,
 )
-from fabric_cli.core import fab_constant, fab_logger
-from fabric_cli.utils import fab_util as utils
-from fabric_cli.utils import fab_ui as utils_ui
-from fabric_cli.utils import fab_jmespath as utils_jmespath
-from fabric_cli.utils import fab_storage as utils_storage
-from fabric_cli.utils import fab_mem_store as utils_mem_store
-from fabric_cli.utils.fab_custom_exception import CustomError
-
 from fabric_cli.fs import fab_fs as fs
-
-from fabric_cli.client import fab_api_shortcuts as shortcut_api
-from fabric_cli.client import fab_api_workspace as workspace_api
-from fabric_cli.client import fab_api_item as item_api
-from fabric_cli.client import fab_api_onelake as onelake_api
-from fabric_cli.client import fab_api_jobs as jobs_api
-from fabric_cli.client import fab_api_sparkpool as sparkpool_api
-from fabric_cli.client import (
-    fab_api_managedPrivateEndpoint as managed_private_endpoint_api,
-)
-from fabric_cli.client import fab_api_capacity as capacity_api
-from fabric_cli.client import fab_api_domain as domain_api
-from fabric_cli.client import fab_api_connection as connection_api
-from fabric_cli.client import fab_api_gateway as gateway_api
+from fabric_cli.utils import fab_jmespath as utils_jmespath
+from fabric_cli.utils import fab_mem_store as utils_mem_store
+from fabric_cli.utils import fab_storage as utils_storage
+from fabric_cli.utils import fab_ui as utils_ui
+from fabric_cli.utils import fab_util as utils
+from fabric_cli.utils.fab_custom_exception import CustomError
 
 
 def exec_command(args, context: FabricElement):
@@ -58,16 +57,9 @@ def exec_command(args, context: FabricElement):
             _get_shortcut(context, args)
         else:
             _get_onelake_resource(context, args)
-    else:
-        raise CustomError(
-            f"Not supported",
-            fab_constant.ERROR_NOT_SUPPORTED,
-        )
 
 
 # Workspaces
-
-
 def _get_workspace(workspace: Workspace, args, debug=True):
 
     args.ws_id = workspace.get_id()
@@ -115,8 +107,6 @@ def _get_workspace(workspace: Workspace, args, debug=True):
 
 
 # Virtual Workspace Items
-
-
 def _get_virtual_ws_item(virtual_ws_item: VirtualWorkspaceItem, args):
     match virtual_ws_item.get_item_type():
         case VirtualWorkspaceItemType.CAPACITY:
@@ -132,15 +122,12 @@ def _get_virtual_ws_item(virtual_ws_item: VirtualWorkspaceItem, args):
 
 
 # Virtual Workspace Items - Capacity
-
-
 def _get_capacity(virtual_ws_item: VirtualWorkspaceItem, args, debug=True):
 
     fs._check_fabric_capacity(virtual_ws_item)
+    fs.fill_capacity_args(virtual_ws_item, args)
 
-    fs._fill_capacity_args(virtual_ws_item, args)
     response = capacity_api.get_capacity(args)
-
     if response.status_code == 200:
         virtual_ws_item_def = json.loads(response.text)
         virtual_ws_item_def["fabricId"] = virtual_ws_item.get_id()
@@ -149,10 +136,12 @@ def _get_capacity(virtual_ws_item: VirtualWorkspaceItem, args, debug=True):
         return virtual_ws_item_def
 
 
+# Virtual Workspace Items - Connection
 def _get_connection(virtual_ws_item: VirtualWorkspaceItem, args, debug=True):
-    args.id = virtual_ws_item.get_id()
-    response = connection_api.get_connection(args)
 
+    args.id = virtual_ws_item.get_id()
+
+    response = connection_api.get_connection(args)
     if response.status_code == 200:
         virtual_ws_item_def = json.loads(response.text)
         _query_and_export(virtual_ws_item_def, args, virtual_ws_item.get_name(), debug)
@@ -161,12 +150,12 @@ def _get_connection(virtual_ws_item: VirtualWorkspaceItem, args, debug=True):
 
 
 # Virtual Workspace Items - Domain
-
-
 def _get_domain(virtual_ws_item: VirtualWorkspaceItem, args, debug=True):
+
     fab_logger.log_warning("Requires Fabric admin role to view")
     args.name = virtual_ws_item.get_short_name()
     args.id = virtual_ws_item.get_id()
+
     response = domain_api.get_domain(args)
     if response.status_code == 200:
         virtual_ws_item_def = json.loads(response.text)
@@ -185,10 +174,12 @@ def _get_domain(virtual_ws_item: VirtualWorkspaceItem, args, debug=True):
         return virtual_ws_item_def
 
 
+# Virtual Workspace Items - Gateway
 def _get_gateway(virtual_ws_item: VirtualWorkspaceItem, args, debug=True):
-    args.id = virtual_ws_item.get_id()
-    response = gateway_api.get_gateway(args)
 
+    args.id = virtual_ws_item.get_id()
+
+    response = gateway_api.get_gateway(args)
     if response.status_code == 200:
         virtual_ws_item_def = json.loads(response.text)
         _query_and_export(virtual_ws_item_def, args, virtual_ws_item.get_name(), debug)
@@ -197,13 +188,11 @@ def _get_gateway(virtual_ws_item: VirtualWorkspaceItem, args, debug=True):
 
 
 # Items
-
-
 def _get_item(item: Item, args, debug=True, decode=True):
 
     item_def = utils.get_item_with_definition(item, args, decode)
 
-    # Add connections
+    # Connections
     try:
         args.ws_id = item.get_workspace_id()
         args.id = item.get_id()
@@ -214,7 +203,7 @@ def _get_item(item: Item, args, debug=True, decode=True):
     except Exception as e:
         pass
 
-    # Add schedules
+    # Schedules
     try:
         args.item_id = item.get_id()
         args.jobType = item.get_job_type().value
@@ -248,8 +237,6 @@ def _get_item(item: Item, args, debug=True, decode=True):
 
 
 # Virtual Items
-
-
 def _get_virtual_item(virtual_item: VirtualItem, args):
 
     match virtual_item.get_item_type():
@@ -263,6 +250,7 @@ def _get_virtual_item(virtual_item: VirtualItem, args):
             raise CustomError("Not supported")
 
 
+# Virtual Items - Spark Pool
 def _get_spark_pool(virtual_item: VirtualItem, args, debug=True):
     args.ws_id = virtual_item.get_workspace_id()
     args.id = virtual_item.get_id()
@@ -275,6 +263,7 @@ def _get_spark_pool(virtual_item: VirtualItem, args, debug=True):
         return virtual_item_def
 
 
+# Virtual Items - Managed Private Endpoint
 def _get_managed_private_endpoint(virtual_item: VirtualItem, args, debug=True):
     args.ws_id = virtual_item.get_workspace_id()
     args.id = virtual_item.get_id()
@@ -287,6 +276,7 @@ def _get_managed_private_endpoint(virtual_item: VirtualItem, args, debug=True):
         return virtual_item_def
 
 
+# Virtual Items - External Data Share
 def _get_external_data_share(virtual_item: VirtualItem, args, debug=True):
     ws_items = utils_mem_store.get_workspace_items(virtual_item.get_workspace())
     for item in ws_items:
@@ -312,9 +302,7 @@ def _get_external_data_share(virtual_item: VirtualItem, args, debug=True):
         return virtual_item_def
 
 
-# OneLake - Shortcut, File and Folder
-
-
+# OneLake - File and Folder
 def _get_onelake_resource(context: OneLakeItem, args, debug=True):
 
     third_part = context.get_local_path()
@@ -331,13 +319,14 @@ def _get_onelake_resource(context: OneLakeItem, args, debug=True):
     return onelake_def
 
 
+# OneLake - Shortcut
 def _get_shortcut(shortcut: OneLakeItem, args, debug=True):
 
     args.ws_id = shortcut.get_workspace_id()
     args.id = shortcut.get_item_id()
     args.path, name = os.path.split(shortcut.get_local_path().rstrip("/"))
 
-    # Get rid of the .Shortcut extension
+    # Remove .Shortcut extension
     args.name = utils.remove_dot_suffix(name)
 
     # Obtain shortcut metadata
@@ -412,9 +401,8 @@ def _get_environment_metadata(item_def, args):
 def _get_mirroreddb_metadata(item_def, args):
 
     # Fetch status
-    args.ext_uri = "/getMirroringStatus"
     try:
-        status = item_api.get_item(args, item_uri=True, ext_uri=True)
+        status = mirroring_api.get_mirroring_status(args)
         if status.status_code == 200:
             status_def = json.loads(status.text)
             item_def["status"] = status_def
@@ -422,9 +410,8 @@ def _get_mirroreddb_metadata(item_def, args):
         item_def["status"] = []
 
     # Fetch tablesStatus
-    args.ext_uri = "/getTablesMirroringStatus"
     try:
-        tables_status = item_api.get_item(args, item_uri=True, ext_uri=True)
+        tables_status = mirroring_api.get_table_mirroring_status(args)
         if tables_status.status_code == 200:
             tables_status_def = json.loads(tables_status.text)
             item_def["tablesStatus"] = tables_status_def

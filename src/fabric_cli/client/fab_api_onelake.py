@@ -64,6 +64,18 @@ def move_rename(args):
     return response
 
 
+def get(args):
+    """https://learn.microsoft.com/en-us/rest/api/storageservices/datalakestoragegen2/path?view=rest-storageservices-datalakestoragegen2-2019-12-12"""
+
+    args.uri = f"{args.from_path}"
+    args.method = "get"
+    args.audience = "storage"
+
+    response = fabric_api.do_request(args)
+
+    return response
+
+
 def get_properties(args):
     """https://learn.microsoft.com/en-us/rest/api/storageservices/datalakestoragegen2/path?view=rest-storageservices-datalakestoragegen2-2019-12-12"""
 

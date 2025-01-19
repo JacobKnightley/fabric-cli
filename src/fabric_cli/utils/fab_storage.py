@@ -1,22 +1,15 @@
-import json, os, re
+import json
+import os
 from argparse import Namespace
 from datetime import datetime
 
-from fabric_cli.core.fab_hiearchy import (
-    Item,
-    OneLakeItem,
-)
-from fabric_cli.core.fab_types import (
-    ItemType,
-)
-from fabric_cli.core import fab_logger
-from fabric_cli.core import fab_constant
-from fabric_cli.utils import fab_ui as utils_ui
-from fabric_cli.utils import fab_handle_context as handle_context
-from fabric_cli.utils.fab_custom_exception import CustomError
-
 from fabric_cli.client import fab_api_onelake as onelake_api
-
+from fabric_cli.core import fab_constant
+from fabric_cli.core.fab_hiearchy import Item, OneLakeItem
+from fabric_cli.core.fab_types import ItemType
+from fabric_cli.utils import fab_handle_context as handle_context
+from fabric_cli.utils import fab_ui as utils_ui
+from fabric_cli.utils.fab_custom_exception import CustomError
 
 # TODO Read from local, Lakehouse/Files
 
@@ -85,12 +78,13 @@ def _write_to_lakehouse(file_path, data, export):
     try:
         response = onelake_api.touch_file(args)
         if response.status_code == 201:
-            onelake_api.append_file(args, data, 0)
+            if len(data) > 0:
+                onelake_api.append_file(args, data, 0)
             onelake_api.flush_file(args, len(data))
             if not export:
                 utils_ui.print_done("Export completed")
     except Exception as e:
-        raise CustomError(f"Cannot access '{file_path}'. No such file or directory")
+        raise e
 
 
 def _write_to_sjd(file_path, data, export):
@@ -143,7 +137,7 @@ def get_export_path(output_path):
 
         if (
             item_type != ItemType.LAKEHOUSE
-            or not onelake_export_path.get_local_path().startswith("Files/")
+            or not onelake_export_path.get_local_path().startswith("Files")
         ):
             raise CustomError(
                 "Only supported for Lakehouse/Files",

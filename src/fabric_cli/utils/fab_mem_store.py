@@ -1,35 +1,27 @@
 import json
 from argparse import Namespace
 
-from cachetools import cached, TTLCache, keys
+from cachetools import TTLCache, cached, keys
 
-from fabric_cli.core import fab_logger
-from fabric_cli.core import fab_constant
-from fabric_cli.core import fab_state_config as state_config
-from fabric_cli.core.fab_hiearchy import (
-    FabricElement,
-    Tenant,
-    Workspace,
-    Item,
-    VirtualWorkspaceItem,
-    VirtualItem,
-    VirtualItemContainer,
-    ItemType,
-)
-from fabric_cli.core.fab_types import (
-    VirtualWorkspaceItemType,
-    VirtualItemType,
-    VirtualItemContainerType,
-)
-from fabric_cli.client import fab_api_workspace as workspace_api
 from fabric_cli.client import fab_api_capacity as capacity_api
-from fabric_cli.client import fab_api_domain as domain_api
 from fabric_cli.client import fab_api_connection as connection_api
+from fabric_cli.client import fab_api_domain as domain_api
 from fabric_cli.client import fab_api_gateway as gateway_api
 from fabric_cli.client import fab_api_item as item_api
-from fabric_cli.utils.fab_custom_exception import CustomError
+from fabric_cli.client import fab_api_workspace as workspace_api
+from fabric_cli.core import fab_constant, fab_logger
+from fabric_cli.core import fab_state_config as state_config
+from fabric_cli.core.fab_hiearchy import (
+    Item,
+    Tenant,
+    VirtualItem,
+    VirtualItemContainer,
+    VirtualWorkspaceItem,
+    Workspace,
+)
+from fabric_cli.core.fab_types import VirtualItemType, VirtualWorkspaceItemType
 from fabric_cli.utils import fab_util as utils
-
+from fabric_cli.utils.fab_custom_exception import CustomError
 
 # region Workspaces
 

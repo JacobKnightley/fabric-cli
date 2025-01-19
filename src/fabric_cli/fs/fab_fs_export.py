@@ -1,17 +1,17 @@
-import json, base64, os
-
-from fabric_cli.core import fab_logger
-from fabric_cli.core import fab_constant
-from fabric_cli.core.fab_commands import Command
-from fabric_cli.core.fab_hiearchy import FabricElement, Workspace, Item
-from fabric_cli.core.fab_types import definition_format_mapping
-from fabric_cli.utils import fab_ui as utils_ui
-from fabric_cli.utils import fab_mem_store as utils_mem_store
-from fabric_cli.utils import fab_util as utils
-from fabric_cli.utils import fab_storage as utils_storage
-from fabric_cli.utils.fab_custom_exception import CustomError
+import base64
+import json
+import os
 
 from fabric_cli.client import fab_api_item as item_api
+from fabric_cli.core import fab_constant, fab_logger
+from fabric_cli.core.fab_commands import Command
+from fabric_cli.core.fab_hiearchy import FabricElement, Item, Workspace
+from fabric_cli.core.fab_types import definition_format_mapping
+from fabric_cli.utils import fab_mem_store as utils_mem_store
+from fabric_cli.utils import fab_storage as utils_storage
+from fabric_cli.utils import fab_ui as utils_ui
+from fabric_cli.utils import fab_util as utils
+from fabric_cli.utils.fab_custom_exception import CustomError
 
 
 def exec_command(args, context: FabricElement):
@@ -25,8 +25,6 @@ def exec_command(args, context: FabricElement):
 
 
 # Workspace Items (not workspace itself, multi-item selection)
-
-
 def _export_workspace_items(workspace: Workspace, args):
 
     ws_items = utils_mem_store.get_workspace_items(workspace)
@@ -45,12 +43,15 @@ def _export_workspace_items(workspace: Workspace, args):
 
     if not supported_items:
         raise CustomError(
-            "Export not possible. Existing items not supported for import/export",
+            "Export not possible. Existing items cannot be imported/exported",
             fab_constant.ERROR_NOT_SUPPORTED,
         )
 
+    # Add path validation before item selection
+    export_path = utils_storage.get_export_path(args.output)
+
     selected_items = utils_ui.prompt_select_items(
-        "Select items you want to export:",
+        "Select the items to export:",
         [item.get_name() for item in supported_items],
     )
 
@@ -62,7 +63,6 @@ def _export_workspace_items(workspace: Workspace, args):
         ]
 
         if args.force or utils_ui.prompt_confirm():
-
             successful_exports = 0
 
             for item in filtered_items:
@@ -74,8 +74,6 @@ def _export_workspace_items(workspace: Workspace, args):
 
 
 # Items
-
-
 def _export_item(item: Item, args, do_export=True, decode=True):
 
     if not item.check_command_support(Command.FS_EXPORT):
@@ -85,7 +83,6 @@ def _export_item(item: Item, args, do_export=True, decode=True):
         )
 
     if args.force or utils_ui.prompt_confirm():
-
         workspace_id = item.get_workspace_id()
         item_id = item.get_id()
         item_type = item.get_item_type()

@@ -45,8 +45,10 @@ fab:/$ label list-local
 Set a sensitivity label with `-n` (name). Use `-f` to force.
 
 ```
+# set Confidential label notebook
 fab:/$ label set /ws1.workspace/nb1.notebook -n Confidential
 
+# set Non-Business label to a notebook
 fab:/$ label set /ws1.workspace/nb1.notebook -n Non-Business -f
 ```
 
@@ -55,7 +57,6 @@ Remove a sensitivity label from an item. Use `-f` to force.
 
 ```
 fab:/$ label rm /ws1.workspace/nb1.notebook
-
 fab:/$ label rm /ws1.workspace/nb1.notebook -f
 ```
 

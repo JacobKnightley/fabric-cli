@@ -37,9 +37,10 @@ def test_write_config(monkeypatch):
 
 
 def test_get_set_config(monkeypatch):
-    with tempfile.NamedTemporaryFile("w") as cfg_fp, tempfile.NamedTemporaryFile(
-        "w"
-    ) as auth_fp:
+    with (
+        tempfile.NamedTemporaryFile("w") as cfg_fp,
+        tempfile.NamedTemporaryFile("w") as auth_fp,
+    ):
         cfg_fp.write('{"key": "value"}')
         cfg_fp.flush()
         auth_fp.write('{"auth_key": "auth_value"}')

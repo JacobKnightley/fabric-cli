@@ -1,26 +1,23 @@
 import json
-import time
 import re
+import time
 from argparse import Namespace
 
+from fabric_cli.client import fab_api_jobs as jobs_api
 from fabric_cli.core import fab_constant, fab_logger
 from fabric_cli.core.fab_commands import Command
 from fabric_cli.core.fab_hiearchy import Item
 from fabric_cli.core.fab_types import FabricJobType
-
 from fabric_cli.jobs import fab_jobs_run as jobs_run
-from fabric_cli.jobs import fab_jobs_run_list as jobs_run_list
 from fabric_cli.jobs import fab_jobs_run_cancel as jobs_run_cancel
+from fabric_cli.jobs import fab_jobs_run_list as jobs_run_list
 from fabric_cli.jobs import fab_jobs_run_sch as jobs_run_sch
 from fabric_cli.jobs import fab_jobs_run_status as jobs_run_status
 from fabric_cli.jobs import fab_jobs_run_update as jobs_run_update
-
-from fabric_cli.utils import fab_ui as utils_ui
 from fabric_cli.utils import fab_handle_context as handle_context
-from fabric_cli.utils.fab_error_parser import handle_custom_exceptions
+from fabric_cli.utils import fab_ui as utils_ui
 from fabric_cli.utils.fab_custom_exception import CustomError
-
-from fabric_cli.client import fab_api_jobs as jobs_api
+from fabric_cli.utils.fab_error_parser import handle_custom_exceptions
 
 
 @handle_custom_exceptions()
@@ -96,7 +93,7 @@ def _extract_times(times: str) -> list[str]:
 def _extract_days(days: str) -> list[str]:
     if not days:
         raise CustomError(
-            "Days parameter is required for weekly schedule.",
+            "Days parameter is required for weekly schedule",
             fab_constant.ERROR_NOT_RUNNABLE,
         )
     # Extract the days from the input string
@@ -132,7 +129,7 @@ def _process_schedule_args(args):
             or args.days
         ):
             raise CustomError(
-                "Cannot use input in combination with schedule parameters.",
+                "Cannot use input in combination with schedule parameters",
                 fab_constant.ERROR_NOT_RUNNABLE,
             )
         # Do nothing else, the configuration is already set
@@ -345,7 +342,7 @@ def _process_params(args, item: Item):
         matches = re.findall(pattern, norm_params)
         if not matches:
             raise CustomError(
-                f"Invalid parameter format: {norm_params}.",
+                f"Invalid parameter format: {norm_params}",
                 fab_constant.ERROR_NOT_RUNNABLE,
             )
         params = {}
@@ -363,7 +360,7 @@ def _process_params(args, item: Item):
                     # params[name] = _process_spark_job_param(_type, value)
                     case _:
                         raise CustomError(
-                            f"Parameters not supported for job type: {job_type.value}. Please use the input argument instead.",
+                            f"Parameters not supported for job type: {job_type.value}. Please use the input argument instead",
                             fab_constant.ERROR_NOT_RUNNABLE,
                         )
             except ValueError as e:

@@ -1,43 +1,42 @@
 import os
 import re
 
-from fabric_cli.core import fab_logger
+from fabric_cli.client import fab_api_capacity as capacity_api
+from fabric_cli.client import fab_api_connection as connection_api
+from fabric_cli.client import fab_api_domain as domain_api
+from fabric_cli.client import fab_api_gateway as gateway_api
+from fabric_cli.client import fab_api_item as item_api
+from fabric_cli.client import fab_api_managedIdentity as managed_identity_api
+from fabric_cli.client import (
+    fab_api_managedPrivateEndpoint as managed_private_endpoint_api,
+)
+from fabric_cli.client import fab_api_onelake as onelake_api
+from fabric_cli.client import fab_api_shortcuts as shortcut_api
+from fabric_cli.client import fab_api_sparkpool as sparkpool_api
+from fabric_cli.client import fab_api_workspace as workspace_api
+from fabric_cli.core import fab_constant, fab_logger
+from fabric_cli.core import fab_state_config as fab_state_config
+from fabric_cli.core.fab_commands import Command
+from fabric_cli.core.fab_context import Context
 from fabric_cli.core.fab_hiearchy import (
-    Workspace,
     Item,
     OneLakeItem,
     VirtualItem,
+    ItemType,
     VirtualWorkspaceItem,
+    Workspace,
 )
 from fabric_cli.core.fab_types import (
     OneLakeItemType,
     VirtualItemType,
     VirtualWorkspaceItemType,
 )
-from fabric_cli.core import fab_state_config as fab_state_config
-from fabric_cli.core.fab_context import Context
-
 from fabric_cli.fs import fab_fs as fs
-
-from fabric_cli.utils import fab_util as utils
-from fabric_cli.utils import fab_ui as utils_ui
-from fabric_cli.utils import fab_mem_store as utils_mem_store
-
-from fabric_cli.client import fab_api_workspace as workspace_api
-from fabric_cli.client import fab_api_item as item_api
-from fabric_cli.client import fab_api_onelake as onelake_api
-from fabric_cli.client import fab_api_shortcuts as shortcut_api
-from fabric_cli.client import fab_api_sparkpool as sparkpool_api
-from fabric_cli.client import fab_api_managedIdentity as managed_identity_api
-from fabric_cli.client import (
-    fab_api_managedPrivateEndpoint as managed_private_endpoint_api,
-)
-from fabric_cli.client import fab_api_capacity as capacity_api
-from fabric_cli.client import fab_api_domain as domain_api
-from fabric_cli.client import fab_api_connection as connection_api
-from fabric_cli.client import fab_api_gateway as gateway_api
-
 from fabric_cli.fs import fab_fs_cd as fs_cd
+from fabric_cli.utils import fab_mem_store as utils_mem_store
+from fabric_cli.utils import fab_ui as utils_ui
+from fabric_cli.utils import fab_util as utils
+from fabric_cli.utils.fab_custom_exception import CustomError
 
 
 def exec_command(args, context):
@@ -59,14 +58,29 @@ def exec_command(args, context):
 
 
 # Workspaces
-
-
 def _rm_workspace(workspace: Workspace, args, force_delete):
 
     args.ws_id = workspace.get_id()
     args.name = workspace.get_name()
 
     ws_items: list[Item] = utils_mem_store.get_workspace_items(workspace)
+
+    # Empty workspace
+    if not ws_items and not force_delete:
+        raise CustomError(
+            "Empty workspace. Use -f to remove it",
+            fab_constant.ERROR_NOT_SUPPORTED,
+        )
+
+    # Filter items supporting rm
+    supported_items = []
+    for item in ws_items:
+        try:
+            if item.check_command_support(Command.FS_RM):
+                supported_items.append(item)
+        except Exception as e:
+            pass
+
     if force_delete:
         utils_ui.print_grey(f"This will delete {len(ws_items)} underlying items")
 
@@ -74,14 +88,19 @@ def _rm_workspace(workspace: Workspace, args, force_delete):
             # Remove from mem_store
             utils_mem_store.delete_workspace_from_cache(workspace)
     else:
-
-        if ws_items:
+        # Some items don't support delete
+        if not supported_items:
+            raise CustomError(
+                "Items can't be deleted. Use -f to remove the workspace",
+                fab_constant.ERROR_NOT_SUPPORTED,
+            )
+        else:
             sorted_items = [item for item in ws_items]
             sorted_items = sorted(sorted_items, key=lambda item: item.get_name())
 
             names = [item.get_name() for item in sorted_items]
             selected_items = utils_ui.prompt_select_items(
-                "Select items you want to delete:", names
+                "Select the items to delete:", names
             )
             if selected_items:
                 for item in selected_items:
@@ -91,34 +110,32 @@ def _rm_workspace(workspace: Workspace, args, force_delete):
                     item for item in sorted_items if item.get_name() in selected_items
                 ]
                 if utils_ui.prompt_confirm():
+
+                    deleted_items = 0
+
                     for item in filtered_items:
                         args.id = item.get_id()
                         args.name = item.get_name()
                         args.item_type = str(item.get_type())
 
+                        # Reset args for subsequent calls
+                        args.uri = None
+                        args.method = None
+
                         if item_api.delete_item(
                             args, bypass_confirmation=True, debug=False
                         ):
-                            utils_ui.print_done(
-                                f"'{args.name}.{args.item_type}' deleted"
-                            )
+                            utils_ui.print_done(f"'{args.name}' deleted")
+                            deleted_items = deleted_items + 1
 
                             # Remove from mem_store
                             utils_mem_store.delete_item_from_cache(item)
 
                     utils_ui.print("")
-                    utils_ui.print_done(
-                        f"{len(selected_items)} items deleted successfully"
-                    )
-        else:
-            fab_logger.log_warning(
-                "Empty workspace. Use -f to remove it", args.command_path
-            )
+                    utils_ui.print_done(f"{deleted_items} items deleted successfully")
 
 
 # Items
-
-
 def _rm_item(item: Item, args, force_delete):
 
     args.ws_id = item.get_workspace_id()
@@ -132,8 +149,6 @@ def _rm_item(item: Item, args, force_delete):
 
 
 # Virtual Item
-
-
 def _rm_virtual_item(virtual_item: VirtualItem, args, force_delete):
 
     if virtual_item.get_item_type() == VirtualItemType.SPARK_POOL:
@@ -152,7 +167,7 @@ def _rm_virtual_item(virtual_item: VirtualItem, args, force_delete):
             != virtual_item.get_workspace().get_short_name()
         ):
             fab_logger.log_warning(
-                "A valid ManagedIdentity must be provided, matching the Workspace name"
+                "A valid ManagedIdentity matching the Workspace name must be provided"
             )
             return
 
@@ -206,12 +221,10 @@ def _rm_virtual_item(virtual_item: VirtualItem, args, force_delete):
 
 
 # Virtual Workspace Item
-
-
 def _rm_virtual_ws_item(virtual_ws_item: VirtualWorkspaceItem, args, force_delete):
 
     if virtual_ws_item.get_item_type() == VirtualWorkspaceItemType.CAPACITY:
-        fs._fill_capacity_args(virtual_ws_item, args)
+        fs.fill_capacity_args(virtual_ws_item, args)
 
         if capacity_api.delete_capacity(args, force_delete):
             # Remove from mem_store
@@ -250,27 +263,42 @@ def _rm_domain(virtual_ws_item: VirtualWorkspaceItem, args, force_delete):
 
 
 # OneLake - Shortcut, File and Folder
-
-
 def _rm_onelake(onelake: OneLakeItem, args, force_delete):
 
+    # Only supported in Lakehouse
+    item: Item = onelake.get_parent()
+    item_type = item.get_item_type()
+
+    if item_type != ItemType.LAKEHOUSE:
+        raise CustomError(
+            fab_constant.WARNING_MKDIR_INVALID_ONELAKE, fab_constant.ERROR_NOT_SUPPORTED
+        )
+
+    # Remove shortcut
     if onelake.get_nested_type() == OneLakeItemType.SHORTCUT:
         args.ws_id = onelake.get_workspace_id()
         args.id = onelake.get_item_id()
         args.path, name = os.path.split(onelake.get_local_path().rstrip("/"))
-        args.name = utils.remove_dot_suffix(name)
+        args.sc_name = utils.remove_dot_suffix(name)  # shortcut name without .Shortcut
+        args.name = name  # the name that is displayed in the UI
 
         shortcut_api.delete_shortcut(args, force_delete)
         return
 
-    path_name = onelake.get_path().strip("/")
+    # Remove file or folder
+    path_name = utils.process_nargs(args.path)
     path_id = onelake.get_path_id().strip("/")
 
-    # TODO double check with table and shorcut deletion on itemTypes supported
-    pattern = r"/?(Files|Tables|Shortcut|Libs|Main|Snapshots)/[^/]+|"
+    local_path = utils.remove_dot_suffix(onelake.get_local_path())
 
-    if bool(re.search(pattern, path_id)):
+    # Only supported in /Files
+    pattern = r"^/?Files(?:/[^/]+)*$"
+    if re.match(pattern, local_path):
         args.directory = path_id
         args.name = path_name
 
         onelake_api.delete_dir(args, force_delete)
+    else:
+        raise CustomError(
+            fab_constant.WARNING_MKDIR_INVALID_ONELAKE, fab_constant.ERROR_NOT_SUPPORTED
+        )

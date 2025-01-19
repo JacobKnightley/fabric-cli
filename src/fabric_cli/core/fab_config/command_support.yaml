@@ -97,6 +97,8 @@ commands:
           - managed_identity
           - managed_private_endpoint
           - external_data_share
+          - connection
+          - gateway
       rm:
         supported_elements: 
           - workspace
@@ -111,6 +113,12 @@ commands:
           - connection
           - gateway
           - external_data_share
+        unsupported_items:
+          - dashboard
+          - paginated_report
+          - sql_endpoint
+          - mirrored_warehouse
+          - datamart  
       mv:
         supported_elements:
           - workspace
@@ -253,8 +261,7 @@ commands:
           - paginated_report
           - sql_endpoint
           - datamart
-          - semantic_model
-          - report
+          - mirrored_warehouse
       start:
         supported_items:
           - capacity

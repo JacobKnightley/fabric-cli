@@ -1,31 +1,31 @@
-import argparse, sys, re
+import argparse
+import re
+import sys
 
 from prompt_toolkit import PromptSession
-from prompt_toolkit.history import InMemoryHistory
-from prompt_toolkit.styles import Style
-from prompt_toolkit.formatted_text import HTML
 from prompt_toolkit.cursor_shapes import CursorShape
+from prompt_toolkit.formatted_text import HTML
+from prompt_toolkit.history import InMemoryHistory
 from prompt_toolkit.key_binding import KeyBindings
+from prompt_toolkit.styles import Style
 
 from fabric_cli import __version__
-from fabric_cli.core import fab_constant, fab_state_config, fab_logger
-from fabric_cli.core.fab_context import Context
-from fabric_cli.core.fab_commands import Command
-from fabric_cli.utils import fab_ui as utils_ui
-from fabric_cli.utils import fab_error_parser as utils_error_parser
-
-from fabric_cli.fs import fab_fs_parser as fs_parser
-from fabric_cli.jobs import fab_jobs_parser as jobs_parser
-from fabric_cli.tables import fab_tables_parser as tables_parser
 from fabric_cli.acls import fab_acls_parser as acls_parser
-from fabric_cli.labels import fab_labels_parser as labels_parser
 from fabric_cli.api import fab_api_parser as api_parser
+from fabric_cli.auth import fab_auth as login
 from fabric_cli.auth import fab_auth_parser as auth_parser
 from fabric_cli.config import fab_config_parser as config_parser
+from fabric_cli.core import fab_constant, fab_logger, fab_state_config
+from fabric_cli.core.fab_commands import Command
+from fabric_cli.core.fab_context import Context
 from fabric_cli.describe import fab_describe_parser as describe_parser
 from fabric_cli.extension import fab_extension_parser as extension_parser
-from fabric_cli.auth import fab_auth as login
-
+from fabric_cli.fs import fab_fs_parser as fs_parser
+from fabric_cli.jobs import fab_jobs_parser as jobs_parser
+from fabric_cli.labels import fab_labels_parser as labels_parser
+from fabric_cli.tables import fab_tables_parser as tables_parser
+from fabric_cli.utils import fab_error_parser as utils_error_parser
+from fabric_cli.utils import fab_ui as utils_ui
 
 commands = {
     "Core Commands": {
@@ -70,10 +70,19 @@ commands = {
 
 class CustomHelpFormatter(argparse.HelpFormatter):
 
-    def __init__(self, prog, fab_examples=None, fab_aliases=None, *args, **kwargs):
+    def __init__(
+        self,
+        prog,
+        fab_examples=None,
+        fab_aliases=None,
+        fab_learnmore=None,
+        *args,
+        **kwargs,
+    ):
         super().__init__(prog, *args, **kwargs)
         self.fab_examples = fab_examples or []
         self.fab_aliases = fab_aliases or []
+        self.fab_learnmore = fab_learnmore or []
 
     def _format_args(self, action, default_metavar):
         # For nargs='*' or '+', show only the metavar without '[...]'
@@ -135,13 +144,25 @@ class CustomHelpFormatter(argparse.HelpFormatter):
                 else:
                     help_message += f"  {example}\n"
 
+        # Add learn more
+        if self.fab_learnmore:
+            help_message += "\nLearn more:\n"
+            for learn_more in self.fab_learnmore:
+                help_message += f"  {learn_more}\n"
+            help_message += "  For all usage examples, see https://aka.ms/fabric-cli\n"
+
         return help_message + "\n"
 
 
 class CustomArgumentParser(argparse.ArgumentParser):
-    def __init__(self, *args, fab_examples=None, fab_aliases=None, **kwargs):
+    def __init__(
+        self, *args, fab_examples=None, fab_aliases=None, fab_learnmore=None, **kwargs
+    ):
         kwargs["formatter_class"] = lambda prog: CustomHelpFormatter(
-            prog, fab_examples=fab_examples, fab_aliases=fab_aliases
+            prog,
+            fab_examples=fab_examples,
+            fab_aliases=fab_aliases,
+            fab_learnmore=fab_learnmore,
         )
         super().__init__(*args, **kwargs)
         # Add custom help flags

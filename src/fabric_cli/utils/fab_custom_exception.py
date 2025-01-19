@@ -1,5 +1,5 @@
-import json
 import html
+import json
 
 
 class CustomError(Exception):
@@ -128,7 +128,7 @@ class OnelakeAPIError(CustomError):
 
     def formatted_message(self, debug=False):
         return super().formatted_message(debug)
-    
+
 
 class AzureAPIError(CustomError):
     def __init__(self, response_text):
@@ -184,7 +184,7 @@ class AzureAPIError(CustomError):
             if detail.get("code") == "RootActivityId":
                 self.request_id = detail.get("message")
                 break
-        
+
         super().__init__(message, code)
 
     def formatted_message(self, debug=False):

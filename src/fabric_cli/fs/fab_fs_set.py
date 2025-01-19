@@ -1,39 +1,37 @@
-import json
 import base64
+import json
 
-from fabric_cli.core import fab_constant
-from fabric_cli.core.fab_hiearchy import (
-    FabricElement,
-    Workspace,
-    Item,
-    VirtualItem,
-    VirtualWorkspaceItem,
-    OneLakeItem,
-)
-from fabric_cli.core.fab_types import (
-    VirtualItemType,
-    VirtualWorkspaceItemType,
-)
-from fabric_cli.core.fab_types import OneLakeItemType
-from fabric_cli.core import fab_logger, fab_state_config
-from fabric_cli.core.fab_commands import Command
-from fabric_cli.fs import fab_fs as fs
-from fabric_cli.fs import fab_fs_get as fs_get
-from fabric_cli.fs import fab_fs_rm as fs_rm
-from fabric_cli.utils import fab_util as utils
-from fabric_cli.utils import fab_ui as utils_ui
-from fabric_cli.utils import fab_jmespath as utils_jmespath
-from fabric_cli.utils import fab_mem_store as utils_mem_store
-from fabric_cli.utils.fab_custom_exception import CustomError
-
-from fabric_cli.client import fab_api_workspace as workspace_api
+from fabric_cli.client import fab_api_capacity as capacity_api
+from fabric_cli.client import fab_api_connection as connection_api
+from fabric_cli.client import fab_api_domain as domain_api
+from fabric_cli.client import fab_api_gateway as gateways_api
 from fabric_cli.client import fab_api_item as item_api
 from fabric_cli.client import fab_api_shortcuts as shortcut_api
 from fabric_cli.client import fab_api_sparkpool as sparkpool_api
-from fabric_cli.client import fab_api_capacity as capacity_api
-from fabric_cli.client import fab_api_domain as domain_api
-from fabric_cli.client import fab_api_connection as connection_api
-from fabric_cli.client import fab_api_gateway as gateways_api
+from fabric_cli.client import fab_api_workspace as workspace_api
+from fabric_cli.core import fab_constant, fab_logger
+from fabric_cli.core.fab_commands import Command
+from fabric_cli.core.fab_hiearchy import (
+    FabricElement,
+    Item,
+    OneLakeItem,
+    VirtualItem,
+    VirtualWorkspaceItem,
+    Workspace,
+)
+from fabric_cli.core.fab_types import (
+    OneLakeItemType,
+    VirtualItemType,
+    VirtualWorkspaceItemType,
+)
+from fabric_cli.fs import fab_fs as fs
+from fabric_cli.fs import fab_fs_get as fs_get
+from fabric_cli.fs import fab_fs_rm as fs_rm
+from fabric_cli.utils import fab_jmespath as utils_jmespath
+from fabric_cli.utils import fab_mem_store as utils_mem_store
+from fabric_cli.utils import fab_ui as utils_ui
+from fabric_cli.utils import fab_util as utils
+from fabric_cli.utils.fab_custom_exception import CustomError
 
 JMESPATH_UPDATE_WORKSPACE = [
     "description",
@@ -83,8 +81,6 @@ def exec_command(args, context: FabricElement):
 
 
 # Workspaces
-
-
 def _set_workspace(workspace: Workspace, args):
 
     query = args.query
@@ -137,9 +133,7 @@ def _set_workspace(workspace: Workspace, args):
                 utils_ui.print_done("Workspace updated")
 
 
-# Virtual Workspaces - Capacities
-
-
+# Virtual Workspace Items
 def _set_virtual_ws_item(virtual_ws_item: VirtualWorkspaceItem, args):
 
     match virtual_ws_item.get_item_type():
@@ -157,11 +151,12 @@ def _set_virtual_ws_item(virtual_ws_item: VirtualWorkspaceItem, args):
             )
 
 
+# Virtual Workspace Items
 def _set_capacity(virtual_ws_item: VirtualWorkspaceItem, args):
 
     fs._check_fabric_capacity(virtual_ws_item)
 
-    fs._fill_capacity_args(virtual_ws_item, args)
+    fs.fill_capacity_args(virtual_ws_item, args)
 
     query = args.query
 
@@ -199,6 +194,7 @@ def _set_capacity(virtual_ws_item: VirtualWorkspaceItem, args):
                 utils_ui.print_done("Capacity updated")
 
 
+# Virtual Workspace Items - Connection
 def _set_connection(connection: VirtualWorkspaceItem, args):
     query = args.query
 
@@ -242,6 +238,7 @@ def _set_connection(connection: VirtualWorkspaceItem, args):
                 utils_ui.print_done("Connection updated")
 
 
+# Virtual Workspace Items - Gateway
 def _set_gateway(gateway: VirtualWorkspaceItem, args):
     query = args.query
 
@@ -299,6 +296,7 @@ def _set_gateway(gateway: VirtualWorkspaceItem, args):
                 utils_ui.print_done("Gateway updated")
 
 
+# Virtual Workspace Items - Gateway
 def _set_domain(virtual_ws_item: VirtualWorkspaceItem, args):
     fab_logger.log_warning("Requires Fabric admin role to update")
     query = args.query
@@ -345,8 +343,6 @@ def _set_domain(virtual_ws_item: VirtualWorkspaceItem, args):
 
 
 # Items
-
-
 def _set_item(item: Item, args):
 
     query = args.query
@@ -399,8 +395,6 @@ def _set_item(item: Item, args):
 
 
 # Virtual Items
-
-
 def _set_virtual_item(virtual_item: VirtualItem, args):
 
     match virtual_item.get_item_type():
@@ -412,6 +406,7 @@ def _set_virtual_item(virtual_item: VirtualItem, args):
             )
 
 
+# Virtual Items - Spark Pool
 def _set_spark_pool(virtual_item: VirtualItem, args):
 
     query = args.query
@@ -455,8 +450,6 @@ def _set_spark_pool(virtual_item: VirtualItem, args):
 
 
 # OneLake - Shortcut
-
-
 def _set_shortcut(onelake: OneLakeItem, args):
 
     query = args.query

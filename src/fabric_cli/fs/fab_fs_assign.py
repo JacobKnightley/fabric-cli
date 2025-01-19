@@ -1,16 +1,11 @@
 import json
 
+from fabric_cli.client import fab_api_domain as domain_api
+from fabric_cli.client import fab_api_workspace as workspace_api
 from fabric_cli.core import fab_constant, fab_logger
-from fabric_cli.core.fab_hiearchy import (
-    FabricElement,
-    Workspace,
-    VirtualWorkspaceItem,
-)
+from fabric_cli.core.fab_hiearchy import FabricElement, VirtualWorkspaceItem, Workspace
 from fabric_cli.core.fab_types import VirtualWorkspaceItemType
 from fabric_cli.utils.fab_custom_exception import CustomError
-
-from fabric_cli.client import fab_api_workspace as workspace_api
-from fabric_cli.client import fab_api_domain as domain_api
 
 
 def exec_command(args, from_context: FabricElement, to_context: FabricElement):
@@ -20,8 +15,6 @@ def exec_command(args, from_context: FabricElement, to_context: FabricElement):
 
 
 # Virtual Workspace Items
-
-
 def _assign_virtual_ws_item(
     virtual_ws_item: VirtualWorkspaceItem, ws: FabricElement, args, force_assign
 ):
@@ -32,8 +25,6 @@ def _assign_virtual_ws_item(
 
 
 # Virtual Workspace Items - Capacity
-
-
 def _assign_capacity(
     virtual_ws_item: VirtualWorkspaceItem, ws: FabricElement, args, force_assign
 ):
@@ -49,14 +40,12 @@ def _assign_capacity(
         workspace_api.assign_to_capacity(args, payload, force_assign)
     else:
         raise CustomError(
-            "Cannot assign capacity in an element different than a workspace",
+            "Capacity can only be assigned to a workspace",
             fab_constant.ERROR_NOT_SUPPORTED,
         )
 
 
 # Virtual Workspace Items - Domain
-
-
 def _assign_domain(
     virtual_ws_item: VirtualWorkspaceItem, ws: FabricElement, args, force_assign
 ):
@@ -67,12 +56,12 @@ def _assign_domain(
                 "workspacesIds": [f"{ws.get_id()}"],
             }
         )
+
         args.id = virtual_ws_item.get_id()
         args.name = virtual_ws_item.get_name()
-
         domain_api.assign_to_workspaces(args, payload, force_assign)
     else:
         raise CustomError(
-            "Cannot assign Domain in an element different than a workspace",
+            "Domain can only be assigned to a workspace",
             fab_constant.ERROR_NOT_SUPPORTED,
         )

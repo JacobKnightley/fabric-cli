@@ -1,11 +1,11 @@
-import json, os
+import json
+import os
 
-from fabric_cli.core import fab_constant
-from fabric_cli.core import fab_state_config
-from fabric_cli.utils import fab_util as utils
-from fabric_cli.utils import fab_ui as utils_ui
-from fabric_cli.utils.fab_custom_exception import CustomError
 from fabric_cli.client import fab_api_capacity as capacity_api
+from fabric_cli.core import fab_constant, fab_state_config
+from fabric_cli.utils import fab_ui as utils_ui
+from fabric_cli.utils import fab_util as utils
+from fabric_cli.utils.fab_custom_exception import CustomError
 
 
 def exec_command(args):

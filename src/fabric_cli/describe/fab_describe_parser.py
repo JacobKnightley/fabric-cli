@@ -1,20 +1,18 @@
-from fabric_cli.core.fab_types import (
-    FabricElementType,
-    WorkspaceType,
-    ItemType,
-    VirtualWorkspaceItemType,
-    VirtualItemType,
-)
-from fabric_cli.core.fab_hiearchy import (
-    _BaseItem,
-)
+from fabric_cli.core import fab_commands as cmd
 from fabric_cli.core import fab_hiearchy as fab_hiearchy
 from fabric_cli.core import fab_logger
-from fabric_cli.core import fab_commands as cmd
+from fabric_cli.core.fab_hiearchy import _BaseItem
+from fabric_cli.core.fab_types import (
+    FabricElementType,
+    ItemType,
+    VirtualItemType,
+    VirtualWorkspaceItemType,
+    WorkspaceType,
+)
 from fabric_cli.utils import fab_error_parser as utils_error_parser
 from fabric_cli.utils import fab_handle_context as handle_context
-from fabric_cli.utils import fab_util as utils
 from fabric_cli.utils import fab_ui as utils_ui
+from fabric_cli.utils import fab_util as utils
 
 
 def register_parser(subparsers):
@@ -37,7 +35,10 @@ def register_parser(subparsers):
         "path", nargs="*", type=str, default=None, help="Directory path"
     )
     # describe_parser.add_argument(
-    #     "-c", "--command", action="store_true", help="Command mode. Optional"
+    #     "-c",
+    #     "--command",
+    #     action="store_true",
+    #     help="Describe with a valid command. Optional",
     # )
     describe_parser.usage = f"{utils_error_parser.get_usage_prog(describe_parser)}"
     describe_parser.set_defaults(func=_show_commands_supported)
@@ -45,20 +46,10 @@ def register_parser(subparsers):
 
 def _show_commands_supported(args):
 
+    # if args.command:
+    #     utils_ui(fab_constant.INFO_FEATURE_NOT_SUPPORTED)
+    # else:
     try:
-        # if args.command:
-        #     try:
-        #         command = cmd.Command(util.process_nargs(args.path))
-        #         available_elements = _get_available_elements()
-
-        #         for element in available_elements:
-        #             print(element)
-        #         # TODO
-        #         # cmd.get_all_supported_commands()
-        #     except:
-        #         # TODO
-        #         pass
-        # else:
         context = handle_context.get_command_context(args.path)
         commands = cmd.get_all_supported_commands()
         available_commands = _get_available_commands(context, commands)

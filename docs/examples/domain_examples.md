@@ -28,7 +28,7 @@ fab:/ws1.Workspace$ cd ../.domains/domain1.Domain
 ```
 
 ### Checking if a domain exists
-Check if domain exists. Using exists on `.domains` has no effect.
+Verify if a domain exists. Using exists on `.domains` has no effect.
 
 ```
 fab:/$ exists .domains/domain1.Domain
@@ -39,34 +39,35 @@ fab:/$ exists .domains/domain1_.Domain
 ```
 
 ### Getting and querying domain details
-Retrieve and query domain details with `-q` ([JMESPath](https://jmespath.org/) query).
+Retrieve and query domain details with `-q` ([JMESPath](https://jmespath.org/) query). Output the result to a local path or `Lakehouse/Files` with `-o`.
 
 ```
+# get JSON properties
 fab:/$ get .domains/domain1.Domain
 
+# query using JMESPath
 fab:/$ get .domains/domain1.Domain -q . -o /tmp
 ```
 
 ### Listing domains
-List existing domains, including details with `-l`.
+List existing domains and their details using `-l`.
 
 ```
 fab:/$ ls .domains
-
 fab:/$ ls .domains -l
 ```
 
 ### Creating a domain
-Create a domain. Use optional parameters as needed.
+Create a domain. Use optional parameters with `-P` as needed.
 
-- Optional params: `description`, `parentDomainName`.
+- Optional params: `description`, `parentDomainName`. Parameters are case insensitive.
 
 ```
 # using default configs
 fab:/$ create .domains/domain1.Domain
 
 # specify parent and description
-fab:/$ create .domains/domain2.Domain -P parentDomainName=domain1,description=domain 2
+fab:/$ create .domains/domain2.Domain -P parentdomainname=domain1,description=domain 2
 
 # specify parent
 fab:/$ create .domains/domain3.Domain -P parentDomainName=domain2.Domain
@@ -77,7 +78,6 @@ Remove a domain. Use `-f` to force.
 
 ```
 fab:/$ rm .domains/domain2.Domain
-
 fab:/$ rm .domains/domain3.Domain -f
 ```
 
@@ -85,14 +85,14 @@ fab:/$ rm .domains/domain3.Domain -f
 Assign a domain to a workspace with `-W`. Use `-f` to force.
 
 ```
-fab:/$ assign .domains/domain1.Domain -W ws1.workspace -f
+fab:/$ assign .domains/domain1.Domain -W ws1.Workspace -f
 ```
 
 ### Unassigning a domain from a workspace
 Unassign a domain from a workspace with `-W`. Use `-f` to force.
 
 ```
-fab:/$ unassign .domains/domain1.Domain -W ws1.workspace -f
+fab:/$ unassign .domains/domain1.Domain -W ws1.Workspace -f
 ```
 
 >[See all examples](../examples.md)

@@ -24,7 +24,7 @@ fab:/ws1.Workspace$ cd .managedidentities/ws1.ManagedIdentity
 ```
 
 ### Checking if a managed identity exists
-Check if managed identity exists. Using exists on `.managedidentities` has no effect.
+Verify if a managed identity exists. Using exists on `.managedidentities` has no effect.
 
 ```
 fab:/ws1.Workspace$ exists .managedidentities/ws1.ManagedIdentity
@@ -35,11 +35,10 @@ fab:/ws1.Workspace$ exists .managedidentities/ws1_.ManagedIdentity
 ```
 
 ### Listing managed identities
-List existing managed identities, including details with `-l`.
+List existing managed identities and their details using `-l`.
 
 ```
 fab:/ws1.Workspace$ ls .managedidentities
-
 fab:/ws1.Workspace$ ls .managedidentities -l
 ```
 
@@ -59,7 +58,6 @@ Remove a managed identity. Use `-f` to force.
 
 ```
 fab:/ws1.Workspace$ rm .managedidentities/ws1.ManagedIdentity
-
 fab:/ws1.Workspace$ rm .managedidentities/ws1.ManagedIdentity -f
 ```
 

@@ -145,9 +145,9 @@ def test_get_dict_from_params():
     params = "desc1=hi,desc2='hi',desc3=\"hi\""
     result = utils.get_dict_from_params(params)
     assert result == {
-        "desc1":"hi",
-        "desc2":"hi",
-        "desc3":"hi",
+        "desc1": "hi",
+        "desc2": "hi",
+        "desc3": "hi",
     }
 
 
@@ -309,21 +309,21 @@ def test_get_capacity_settings(monkeypatch):
     _config[fab_constant.FAB_DEFAULT_AZ_ADMIN] = "admin"
 
     result = utils.get_capacity_settings()
-    assert result == ("admin", "loc", "sub_id", "rg")
+    assert result == ("admin", "loc", "sub_id", "rg", "F2")
 
     # Params take precendece over config
-    _params = {"subscriptionId": "new_sub_id"}
+    _params = {"subscriptionid": "new_sub_id"}
     result = utils.get_capacity_settings(_params)
-    assert result == ("admin", "loc", "new_sub_id", "rg")
+    assert result == ("admin", "loc", "new_sub_id", "rg", "F2")
 
-    _params["resourceGroup"] = "new_rg"
+    _params["resourcegroup"] = "new_rg"
     result = utils.get_capacity_settings(_params)
-    assert result == ("admin", "loc", "new_sub_id", "new_rg")
+    assert result == ("admin", "loc", "new_sub_id", "new_rg", "F2")
 
     _params["location"] = "new_loc"
     result = utils.get_capacity_settings(_params)
-    assert result == ("admin", "new_loc", "new_sub_id", "new_rg")
+    assert result == ("admin", "new_loc", "new_sub_id", "new_rg", "F2")
 
     _params["admin"] = "new_admin"
     result = utils.get_capacity_settings(_params)
-    assert result == ("new_admin", "new_loc", "new_sub_id", "new_rg")
+    assert result == ("new_admin", "new_loc", "new_sub_id", "new_rg", "F2")

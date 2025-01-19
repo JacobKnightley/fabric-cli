@@ -12,7 +12,7 @@ Supported commands: `desc .ExternalDataShare`
 - [Removing an external data share](#removing-an-external-data-share)
 
 ### Navigating to an external data share
-Navigate to a external data share using `cd` command. External data shares for all items are included in `.externaldatashares` within a workspace. You can use relative and absolute paths based on current context.
+Navigate to an external data share using `cd` command. External data shares for all supporting items are included in `.externaldatashares` within a workspace. You can use relative and absolute paths based on current context.
 
 ```
 # use absolute path
@@ -25,7 +25,7 @@ fab:/ws1.Workspace$ cd .externaldatashares/eds1.ExternalDataShare
 ```
 
 ### Checking if an external data share exists
-Check if managed identity exists. Using exists on `.externaldatashares` has no effect.
+Verify if an external data share exists. Using exists on `.externaldatashares` has no effect.
 
 ```
 fab:/ws1.Workspace$ exists .externaldatashares/lh1.Lakehouse_f9e2dd00.ExternalDataShare
@@ -36,25 +36,28 @@ fab:/ws1.Workspace$ exists .externaldatashares/lh1.Lakehouse_f9e2dd00_.ExternalD
 ```
 
 ### Getting and querying external data share details
-Retrieve and query external data share details with `-q` ([JMESPath](https://jmespath.org/) query).
+Retrieve and query external data share details with `-q` ([JMESPath](https://jmespath.org/) query). Output the result to a local path or `Lakehouse/Files` with `-o`.
 
 ```
+# query using JMESPath
 fab:/ws1.Workspace$ get .externaldatashares/lh1.Lakehouse_f9e2dd00.ExternalDataShare -q .
+
+# export result
+fab:/ws1.Workspace$ get .externaldatashares/lh1.Lakehouse_f9e2dd00.ExternalDataShare -q . -o /tmp
 ```
 
 ### Listing external data shares
-List existing external data shares, including details with `-l`.
+List existing external data shares and their details using `-l`.
 
 ```
 fab:/ws1.Workspace$ ls .externaldatashares
-
 fab:/ws1.Workspace$ ls .externaldatashares -l
 ```
 
 ### Creating an external data share
 Create an external data share with required parameters. Note that "External data sharing" tenant setting must be enabled.
 
-- Required params: `item`, `paths`, `recipient.tenantId`, `recipient.userPrincipalName`.
+- Required params: `item`, `paths`, `recipient.tenantId`, `recipient.userPrincipalName`. Parameters are case insensitive.
 
 ```
 # create an external data share
@@ -70,7 +73,6 @@ Remove an external data share. Use `-f` to force.
 
 ```
 fab:/ws1.Workspace$ rm .externaldatashares/lh1.Lakehouse_f9e2dd00.ExternalDataShare
-
 fab:/ws1.Workspace$ rm .externaldatashares/lh1.Lakehouse_f9e2dd00.ExternalDataShare -f
 ```
 

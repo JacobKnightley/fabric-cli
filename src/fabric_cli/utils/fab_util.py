@@ -1,29 +1,20 @@
 import json
 import re
 
-from fabric_cli.core import fab_constant
-from fabric_cli.core import fab_state_config
-from fabric_cli.core.fab_hiearchy import FabricElement, OneLakeItem
-from fabric_cli.core.fab_hiearchy import Item
-from fabric_cli.core.fab_types import ItemType, format_mapping
+from fabric_cli.client import fab_api_item as item_api
+from fabric_cli.core import fab_constant, fab_state_config
 from fabric_cli.core.fab_commands import Command
+from fabric_cli.core.fab_hiearchy import FabricElement, Item, OneLakeItem
+from fabric_cli.core.fab_types import ItemType, format_mapping
 from fabric_cli.fs import fab_fs_export as fs_export
 from fabric_cli.utils.fab_custom_exception import CustomError
 
-from fabric_cli.client import fab_api_item as item_api
-
 
 # General utils
-
-
 def process_nargs(arg):
     if isinstance(arg, list):
         return " ".join(arg).strip("\"'")
     return arg
-
-
-# def remove_dotshortcut_from_path_for_onelake(path, dot_string_to_rm=".Shortcut"):
-#     return path.replace(dot_string_to_rm, "").replace(dot_string_to_rm.lower(), "")
 
 
 def remove_dot_suffix(path, dot_string_to_rm=".Shortcut"):
@@ -73,7 +64,7 @@ def get_dict_from_params(params, max_depth=2):
         matches = re.findall(pattern, norm_params)
         if not matches:
             raise CustomError(
-                f"Invalid parameter format: {norm_params}.",
+                f"Invalid parameter format: {norm_params}",
                 fab_constant.ERROR_INVALID_INPUT,
             )
 
@@ -132,8 +123,6 @@ def remove_keys_from_dict(_dict, keys):
 
 
 # Item utils
-
-
 def get_item_with_definition(item: Item, args, decode=True):
 
     args.force = True
@@ -158,12 +147,13 @@ def get_item_with_definition(item: Item, args, decode=True):
 
 
 def get_capacity_settings(params={}):
+
     az_subscription_id = params.get(
-        "subscriptionId",
+        "subscriptionid",
         fab_state_config.get_config(fab_constant.FAB_DEFAULT_AZ_SUBSCRIPTION_ID),
     )
     az_resource_group = params.get(
-        "resourceGroup",
+        "resourcegroup",
         fab_state_config.get_config(fab_constant.FAB_DEFAULT_AZ_RESOURCE_GROUP),
     )
     az_default_location = params.get(
@@ -172,6 +162,8 @@ def get_capacity_settings(params={}):
     az_default_admin = params.get(
         "admin", fab_state_config.get_config(fab_constant.FAB_DEFAULT_AZ_ADMIN)
     )
+    sku = params.get("sku", "F2")
+
     if not az_subscription_id:
         raise CustomError(
             "Azure subscription ID is not set. Pass it with -P subscriptionId=<subscription_id> or set it with 'config set fab_default_az_subscription_id <subscription_id>'",
@@ -193,7 +185,13 @@ def get_capacity_settings(params={}):
             fab_constant.ERROR_INVALID_INPUT,
         )
 
-    return az_default_admin, az_default_location, az_subscription_id, az_resource_group
+    return (
+        az_default_admin,
+        az_default_location,
+        az_subscription_id,
+        az_resource_group,
+        sku,
+    )
 
 
 def get_external_data_share_name(item_name, eds_id):
@@ -202,3 +200,7 @@ def get_external_data_share_name(item_name, eds_id):
 
 def item_types_supporting_external_data_shares():
     return [ItemType.LAKEHOUSE, ItemType.KQL_DATABASE, ItemType.WAREHOUSE]
+
+
+def replace_bypath_to_byconnection():
+    return True

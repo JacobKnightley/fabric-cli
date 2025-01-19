@@ -1,6 +1,5 @@
 from fabric_cli.core.fab_context import Context
-from fabric_cli.core.fab_hiearchy import Tenant
-from fabric_cli.core.fab_hiearchy import FabricElement
+from fabric_cli.core.fab_hiearchy import FabricElement, Tenant
 from fabric_cli.utils import fab_ui as utils_ui
 
 

@@ -30,7 +30,7 @@ fab:/ws1.Workspace$ cd ../.capacities/capac1.Capacity
 ```
 
 ### Checking if a capacity exists
-Check if capacity exists. Using exists on `.capacities` has no effect.
+Verify if a capacity exists. Using exists on `.capacities` has no effect.
 
 ```
 fab:/$ exists .capacities/capac1.Capacity
@@ -44,39 +44,35 @@ fab:/$ exists .capacities/capac1_.Capacity
 Retrieve and query capacity details with `-q` ([JMESPath](https://jmespath.org/) query).
 
 ```
+# get JSON properties
 fab:/$ get .capacities/capac1.Capacity
 
+# query using JMESPath
 fab:/$ get .capacities/capac1.Capacity -q . -o /tmp
 ```
 
 ### Listing capacities
-List existing capacities, including details with `-l`.
+List existing capacities and their details using `-l`.
 
 ```
 fab:/$ ls .capacities
-
 fab:/$ ls .capacities -l
 ```
 
 ### Creating a capacity
-Create a capacity synchronously. Use optional parameters as needed; defaults apply if unspecified — see [config set](./config_examples.md#setting-a-configuration-setting).
+Create a capacity synchronously. Use optional parameters with `-P` as needed; defaults apply if unspecified — see [config set](./config_examples.md#setting-a-configuration-setting).
 
-- Optional params: `sku` (default: F2), `admin`, `location`, `resourceGroup`, `subscriptionId`.
+- Optional params: `sku` (default: F2), `admin`, `location`, `resourceGroup`, `subscriptionId`. Parameters are case insensitive.
 
 ```
-# using default configs
+# use default configs
 fab:/$ create .capacities/capac2.Capacity
 
 # specify sku
 fab:/$ create .capacities/capac3.Capacity -P sku=F4
 
 # inline params
-fab:/$ create .capacities/capac4.Capacity \
--P sku=F2, \
-admin=john@contoso.com, \
-location=westeurope, \
-resourceGroup=rg-fab-cli, \
-subscriptionId=b1cd297b-e573-483f-ae53-1b8a08014120
+fab:/$ create .capacities/capac4.Capacity -P sku=F2,admin=fab@microsoft.com,location=westeurope,resourcegroup=rg-fab-cli,subscriptionid=b1cd297b-e573-483f-ae53-1b8a08014120
 ```
 
 ### Removing a capacity
@@ -84,7 +80,6 @@ Remove a capacity synchronously. Use `-f` to force.
 
 ```
 fab:/$ rm .capacities/capac2.Capacity
-
 fab:/$ rm .capacities/capac3.Capacity -f
 ```
 
@@ -133,14 +128,14 @@ Stopping 'capac1.Capacity'...
 Assign a started capacity to a workspace with `-W`. Use `-f` to force.
 
 ```
-fab:/$ assign .capacities/capac1.Capacity -W ws1.workspace -f
+fab:/$ assign .capacities/capac1.Capacity -W ws1.Workspace -f
 ```
 
 ### Unassigning a capacity from a workspace
 Unassign a capacity from a workspace with `-W`. Use `-f` to force. You will get a `WorkspaceItemsCanNotBeUnassignedFromCapacity` if the workspace contains items.
 
 ```
-fab:/$ unassign .capacities/capac1.Capacity -W ws1.workspace -f
+fab:/$ unassign .capacities/capac1.Capacity -W ws1.Workspace -f
 ```
 
 >[See all examples](../examples.md)

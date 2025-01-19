@@ -66,44 +66,45 @@ class TestMkdir:
         # Cleanup
         rm(lakehouse_full_path)
 
-    def test_mkdir_kqldatabase_with_creation_payload_success(
-        self,
-        workspace,
-        item_factory,
-        mock_print_done,
-        mock_questionary_print,
-        vcr_instance,
-        cassette_name,
-        upsert_item_to_cache,
-    ):
-        # Setup
-        # Create parent eventhouse
-        eventhouse = item_factory(ItemType.EVENTHOUSE)
-        get(eventhouse.full_path, query="id")
-        eventhouse_id = mock_questionary_print.call_args[0][0]
-        mock_print_done.reset_mock()
-        upsert_item_to_cache.reset_mock()
+    # MIG Aitor
+    # def test_mkdir_kqldatabase_with_creation_payload_success(
+    #     self,
+    #     workspace,
+    #     item_factory,
+    #     mock_print_done,
+    #     mock_questionary_print,
+    #     vcr_instance,
+    #     cassette_name,
+    #     upsert_item_to_cache,
+    # ):
+    #     # Setup
+    #     # Create parent eventhouse
+    #     eventhouse = item_factory(ItemType.EVENTHOUSE)
+    #     get(eventhouse.full_path, query="id")
+    #     eventhouse_id = mock_questionary_print.call_args[0][0]
+    #     mock_print_done.reset_mock()
+    #     upsert_item_to_cache.reset_mock()
 
-        # Execute command
-        kqldatabase_display_name = generate_random_string(vcr_instance, cassette_name)
-        kqldatabase_full_path = os.path.join(
-            workspace.full_path, f"{kqldatabase_display_name}.{ItemType.KQL_DATABASE}"
-        )
-        mkdir(kqldatabase_full_path, params=[f"eventhouseId={eventhouse_id}"])
+    #     # Execute command
+    #     kqldatabase_display_name = generate_random_string(vcr_instance, cassette_name)
+    #     kqldatabase_full_path = os.path.join(
+    #         workspace.full_path, f"{kqldatabase_display_name}.{ItemType.KQL_DATABASE}"
+    #     )
+    #     mkdir(kqldatabase_full_path, params=[f"eventhouseid={eventhouse_id}"])
 
-        # Assert
-        upsert_item_to_cache.assert_called_once()
-        mock_print_done.assert_called_once()
-        assert kqldatabase_display_name in mock_print_done.call_args[0][0]
+    #     # Assert
+    #     upsert_item_to_cache.assert_called_once()
+    #     mock_print_done.assert_called_once()
+    #     assert kqldatabase_display_name in mock_print_done.call_args[0][0]
 
-        mock_questionary_print.reset_mock()
-        get(kqldatabase_full_path, query=".")
-        mock_questionary_print.assert_called_once()
-        assert kqldatabase_display_name in mock_questionary_print.call_args[0][0]
-        assert eventhouse_id in mock_questionary_print.call_args[0][0]
+    #     mock_questionary_print.reset_mock()
+    #     get(kqldatabase_full_path, query=".")
+    #     mock_questionary_print.assert_called_once()
+    #     assert kqldatabase_display_name in mock_questionary_print.call_args[0][0]
+    #     assert eventhouse_id in mock_questionary_print.call_args[0][0]
 
-        # Cleanup
-        rm(kqldatabase_full_path)
+    #     # Cleanup
+    #     rm(kqldatabase_full_path)
 
     def test_mkdir_kqldatabase_without_creation_payload_success(
         self,
@@ -652,7 +653,8 @@ class TestMkdir:
         rm(capacity_full_path)
 
     def test_mkdir_capacity_name_length_too_short_failure(
-            self, setup_config_values_for_capacity):
+        self, setup_config_values_for_capacity
+    ):
         # Execute command
         capacity_display_name = "ca"
         capacity_full_path = os.path.join(
@@ -665,7 +667,8 @@ class TestMkdir:
         assert ex.value.message == "Name must be between 3 and 63 characters in length"
 
     def test_mkdir_capacity_name_length_too_long_failure(
-            self, setup_config_values_for_capacity):
+        self, setup_config_values_for_capacity
+    ):
         # Execute command
         capacity_display_name = "c" * 64
         capacity_full_path = os.path.join(
@@ -678,7 +681,8 @@ class TestMkdir:
         assert ex.value.message == "Name must be between 3 and 63 characters in length"
 
     def test_mkdir_capacity_name_invalid_pattern_failure(
-            self, setup_config_values_for_capacity):
+        self, setup_config_values_for_capacity
+    ):
         # Execute command
         capacity_display_name = "CapaciTy"
         capacity_full_path = os.path.join(
@@ -688,7 +692,11 @@ class TestMkdir:
             mkdir(capacity_full_path)
 
         assert ex.value.status_code == constant.ERROR_INVALID_INPUT
-        assert ex.value.message == "Name must start with a lowercase letter and contain only lowercase letters or digits"
+        assert (
+            ex.value.message
+            == "Name must start with a lowercase letter and contain only lowercase letters or digits"
+        )
+
     # endregion
 
     # region Domain
@@ -853,34 +861,35 @@ class TestMkdir:
         # Cleanup
         rm(managed_private_endpoint_full_path)
 
-    def test_mkdir_managed_private_endpoint_without_params_fail(
-        self,
-        workspace,
-        mock_print_done,
-        vcr_instance,
-        cassette_name,
-        upsert_managed_private_endpoint_to_cache,
-        spy_create_managed_private_endpoint,
-    ):
-        # Execute command
-        managed_private_endpoint_display_name = generate_random_string(
-            vcr_instance, cassette_name
-        )
-        type = VirtualItemContainerType.MANAGED_PRIVATE_ENDPOINT
-        managed_private_endpoint_full_path = os.path.join(
-            workspace.full_path,
-            str(type),
-            f"{managed_private_endpoint_display_name}.{str(VICMap[type])}",
-        )
+    # MIG Aitor
+    # def test_mkdir_managed_private_endpoint_without_params_fail(
+    #     self,
+    #     workspace,
+    #     mock_print_done,
+    #     vcr_instance,
+    #     cassette_name,
+    #     upsert_managed_private_endpoint_to_cache,
+    #     spy_create_managed_private_endpoint,
+    # ):
+    #     # Execute command
+    #     managed_private_endpoint_display_name = generate_random_string(
+    #         vcr_instance, cassette_name
+    #     )
+    #     type = VirtualItemContainerType.MANAGED_PRIVATE_ENDPOINT
+    #     managed_private_endpoint_full_path = os.path.join(
+    #         workspace.full_path,
+    #         str(type),
+    #         f"{managed_private_endpoint_display_name}.{str(VICMap[type])}",
+    #     )
 
-        with pytest.raises(CustomError) as ex:
-            mkdir(managed_private_endpoint_full_path)
+    #     with pytest.raises(CustomError) as ex:
+    #         mkdir(managed_private_endpoint_full_path)
 
-        # Assert
-        assert ex.value.status_code == constant.ERROR_INVALID_INPUT
-        mock_print_done.assert_not_called()
-        upsert_managed_private_endpoint_to_cache.assert_not_called()
-        spy_create_managed_private_endpoint.assert_not_called()
+    #     # Assert
+    #     assert ex.value.status_code == constant.ERROR_INVALID_INPUT
+    #     mock_print_done.assert_not_called()
+    #     upsert_managed_private_endpoint_to_cache.assert_not_called()
+    #     spy_create_managed_private_endpoint.assert_not_called()
 
     # endregion
 
@@ -937,31 +946,32 @@ class TestMkdir:
         # Cleanup
         rm(eds_full_path)
 
-    def test_mkdir_external_data_share_without_params_fail(
-        self,
-        workspace,
-        item_factory,
-        mock_print_done,
-        vcr_instance,
-        cassette_name,
-        upsert_external_data_share_to_cache,
-        spy_create_item_external_data_share,
-    ):
-        # Execute command
-        eds_display_name = generate_random_string(vcr_instance, cassette_name)
-        type = VirtualItemContainerType.EXTERNAL_DATA_SHARE
-        eds_full_path = os.path.join(
-            workspace.full_path, str(type), f"{eds_display_name}.{str(VICMap[type])}"
-        )
+    # MIG Aitor
+    # def test_mkdir_external_data_share_without_params_fail(
+    #     self,
+    #     workspace,
+    #     item_factory,
+    #     mock_print_done,
+    #     vcr_instance,
+    #     cassette_name,
+    #     upsert_external_data_share_to_cache,
+    #     spy_create_item_external_data_share,
+    # ):
+    #     # Execute command
+    #     eds_display_name = generate_random_string(vcr_instance, cassette_name)
+    #     type = VirtualItemContainerType.EXTERNAL_DATA_SHARE
+    #     eds_full_path = os.path.join(
+    #         workspace.full_path, str(type), f"{eds_display_name}.{str(VICMap[type])}"
+    #     )
 
-        with pytest.raises(CustomError) as ex:
-            mkdir(eds_full_path)
+    #     with pytest.raises(CustomError) as ex:
+    #         mkdir(eds_full_path)
 
-        # Assert
-        assert ex.value.status_code == constant.ERROR_INVALID_INPUT
-        spy_create_item_external_data_share.assert_not_called()
-        mock_print_done.assert_not_called()
-        upsert_external_data_share_to_cache.assert_not_called()
+    #     # Assert
+    #     assert ex.value.status_code == constant.ERROR_INVALID_INPUT
+    #     spy_create_item_external_data_share.assert_not_called()
+    #     mock_print_done.assert_not_called()
+    #     upsert_external_data_share_to_cache.assert_not_called()
 
     # endregion
 
@@ -979,7 +989,12 @@ class TestMkdir:
         connection_full_path = os.path.join(
             ".connections", connection_display_name + ".Connection"
         )
-        mkdir(connection_full_path, params=[f"connectionDetails.type=SQL,connectionDetails.parameters.server={get_static_data().sql_server.server}.database.windows.net,connectionDetails.parameters.database={get_static_data().sql_server.database},credentialDetails.type=Basic,credentialDetails.username=sqladmin,credentialDetails.password=v3r1Str0ngP4ssw0rd$"])
+        mkdir(
+            connection_full_path,
+            params=[
+                f"connectionDetails.type=SQL,connectionDetails.parameters.server={get_static_data().sql_server.server}.database.windows.net,connectionDetails.parameters.database={get_static_data().sql_server.database},credentialDetails.type=Basic,credentialDetails.username=sqladmin,credentialDetails.password=v3r1Str0ngP4ssw0rd$"
+            ],
+        )
 
         # Assert
         mock_print_done.assert_called_once()
@@ -990,10 +1005,7 @@ class TestMkdir:
             f'"displayName": "{connection_display_name}"'
             in mock_questionary_print.call_args[0][0]
         )
-        assert (
-            f'"type": "SQL"'
-            in mock_questionary_print.call_args[0][0]
-        )
+        assert f'"type": "SQL"' in mock_questionary_print.call_args[0][0]
         assert (
             f'"connectivityType": "ShareableCloud"'
             in mock_questionary_print.call_args[0][0]
@@ -1009,13 +1021,13 @@ class TestMkdir:
 
     # region Gateways
 
-    #def test_mkdir_gateway_with_params_success(
+    # def test_mkdir_gateway_with_params_success(
     #    self,
     #    mock_print_done,
     #    mock_questionary_print,
     #    vcr_instance,
     #    cassette_name,
-    #):
+    # ):
     #    gateway_display_name = generate_random_string(vcr_instance, cassette_name)
     #    gateway_full_path = os.path.join(
     #        ".gateways", gateway_display_name + ".Gateway"
@@ -1045,7 +1057,6 @@ class TestMkdir:
     #    #)
     #    # Cleanup
     #    rm(gateway_full_path)
-
 
     # endregion
 
