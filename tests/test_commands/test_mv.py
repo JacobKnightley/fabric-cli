@@ -4,16 +4,14 @@ from unittest.mock import patch
 
 import pytest
 
-from fabric_cli.core.fab_context import Context
-from fabric_cli.core.fab_hiearchy import Item, Tenant, Workspace
 from fabric_cli.core.fab_types import ItemType
 from fabric_cli.fs.fab_fs import extract_from_to_paths
 import fabric_cli.fs.fab_fs_mv as fab_mv
 import fabric_cli.fs.fab_fs_ls as fab_ls
+import fabric_cli.fs.fab_fs_ln as fab_ln
 from fabric_cli.core import fab_constant as constant
 from fabric_cli.utils import fab_handle_context as handle_context
 from fabric_cli.utils.fab_custom_exception import CustomError
-from tests.test_commands.data.static_test_data import get_static_data
 
 
 import argparse
@@ -22,77 +20,88 @@ from fabric_cli.fs.fab_fs import extract_from_to_paths
 
 
 class TestMV:
-    # TODO: https://github.com/microsoft/fabric-cli/issues/339
-    # def test_mv_workspace_to_workspace_success(self, workspace_factory, item_factory, mock_print_done, mock_questionary_print):
-    #     # Setup
-    #     ws1 = workspace_factory()
-    #     ws2 = workspace_factory()
-    #     # Create 2 items in ws1
-    #     notebook = item_factory(ItemType.NOTEBOOK, ws1.full_path)
-    #     eventhouse = item_factory(ItemType.EVENTHOUSE, ws1.full_path)
+    def test_mv_workspace_to_workspace_success(self, workspace_factory, item_factory, mock_print_done, mock_questionary_print):
+        # Setup
+        ws1 = workspace_factory()
+        ws2 = workspace_factory()
+        # Create 2 items in ws1
+        notebook = item_factory(ItemType.NOTEBOOK, ws1.full_path)
+        eventhouse = item_factory(ItemType.EVENTHOUSE, ws1.full_path)
 
-    #     # Reset mock
-    #     mock_print_done.reset_mock()
+        # Reset mock
+        mock_print_done.reset_mock()
 
-    #     with patch("questionary.checkbox") as mock_checkbox, \
-    #         patch("questionary.confirm") as mock_confirm:
+        with patch("questionary.checkbox") as mock_checkbox, \
+            patch("questionary.confirm") as mock_confirm:
 
-    #         mock_checkbox.return_value.ask.return_value = [notebook.display_name + ".Notebook", eventhouse.display_name + ".Eventhouse"]
-    #         mock_confirm.return_value.ask.return_value = True
+            mock_checkbox.return_value.ask.return_value = [notebook.name, eventhouse.name]
+            mock_confirm.return_value.ask.return_value = True
 
-    #         # Execute command
-    #         mv(ws1.full_path, ws2.full_path)
+            # Execute command
+            mv(ws1.full_path, ws2.full_path)
 
-    #         # Assert
-    #         mock_print_done.assert_called()
-    #         assert any(call.args[0].startswith("2 items") for call in mock_print_done.mock_calls)
+            # Clean up - update the full path of the moved items so the factory can clean them up
+            notebook.full_path = os.path.join(ws2.full_path, notebook.name)
+            eventhouse.full_path = os.path.join(ws2.full_path, eventhouse.name)
 
-    #         mock_questionary_print.reset_mock()
-    #         ls(ws1.full_path)
-    #         assert all(notebook.display_name not in call.args[0] for call in mock_questionary_print.mock_calls)
-    #         assert all(eventhouse.display_name not in call.args[0] for call in mock_questionary_print.mock_calls)
+            # Assert
+            mock_print_done.assert_called()
+            assert any(call.args[0].startswith("2 items") for call in mock_print_done.mock_calls)
 
-    #         mock_questionary_print.reset_mock()
-    #         ls(ws2.full_path)
-    #         assert any(notebook.display_name in call.args[0] for call in mock_questionary_print.mock_calls)
-    #         assert any(eventhouse.display_name in call.args[0] for call in mock_questionary_print.mock_calls)
+            mock_questionary_print.reset_mock()
+            ls(ws1.full_path)
+            assert all(notebook.display_name not in call.args[0] for call in mock_questionary_print.mock_calls)
+            assert all(eventhouse.display_name not in call.args[0] for call in mock_questionary_print.mock_calls)
 
-    # TODO: https://github.com/microsoft/fabric-cli/issues/339
-    # def test_mv_item_to_item_success(self, workspace_factory, item_factory, mock_print_done, mock_questionary_print):
-    #     # Setup
-    #     ws1 = workspace_factory()
-    #     ws2 = workspace_factory()
-    #     # Create 2 items in ws1
-    #     notebook = item_factory(ItemType.NOTEBOOK, ws1.full_path)
+            mock_questionary_print.reset_mock()
+            ls(ws2.full_path)
+            assert any(notebook.display_name in call.args[0] for call in mock_questionary_print.mock_calls)
+            assert any(eventhouse.display_name in call.args[0] for call in mock_questionary_print.mock_calls)
 
-    #     # Reset mock
-    #     mock_print_done.reset_mock()
 
-    #     with patch("questionary.confirm") as mock_confirm:
 
-    #         mock_confirm.return_value.ask.return_value = True
+    def test_mv_item_to_item_success(self, workspace_factory, item_factory, mock_print_done, mock_questionary_print):
+        # Setup
+        ws1 = workspace_factory()
+        ws2 = workspace_factory()
+        # Create 2 items in ws1
+        notebook = item_factory(ItemType.NOTEBOOK, ws1.full_path)
 
-    #         # Execute command
-    #         mv(notebook.full_path, os.path.join(ws2.full_path, notebook.display_name + ".Notebook"))
+        # Reset mock
+        mock_print_done.reset_mock()
 
-    #         # Assert
-    #         mock_print_done.assert_called()
+        with patch("questionary.confirm") as mock_confirm:
 
-    #         mock_questionary_print.reset_mock()
-    #         ls(ws1.full_path)
-    #         assert all(notebook.display_name not in call.args[0] for call in mock_questionary_print.mock_calls)
+            mock_confirm.return_value.ask.return_value = True
 
-    #         mock_questionary_print.reset_mock()
-    #         ls(ws2.full_path)
-    #         assert any(notebook.display_name in call.args[0] for call in mock_questionary_print.mock_calls)
+            # Execute command
+            mv(notebook.full_path, os.path.join(ws2.full_path, notebook.name))
+
+            # Clean up - update the full path of the moved items so the factory can clean them up
+            notebook.full_path = os.path.join(ws2.full_path, notebook.name)
+
+            # Assert
+            mock_print_done.assert_called()
+
+            mock_questionary_print.reset_mock()
+            ls(ws1.full_path)
+            assert all(notebook.display_name not in call.args[0] for call in mock_questionary_print.mock_calls)
+
+            mock_questionary_print.reset_mock()
+            ls(ws2.full_path)
+            assert any(notebook.display_name in call.args[0] for call in mock_questionary_print.mock_calls)
 
     # TODO: https://github.com/microsoft/fabric-cli/issues/338
-    # def test_mv_onelake_to_onelake_success(self, workspace, item_factory, mock_print_done, mock_questionary_print):
+    # def test_mv_onelake_to_onelake_shortcut_success(self, item_factory, mock_print_done, mock_questionary_print):
     #     # Setup
     #     lakehouse1 = item_factory(ItemType.LAKEHOUSE)
     #     lakehouse2 = item_factory(ItemType.LAKEHOUSE)
-    #     lakehouse1_onelake_full_path = os.path.join(lakehouse1.full_path, "Files")
-    #     lakehouse2_onelake_full_path = os.path.join(lakehouse2.full_path, "Files")
+    #     lakehouse1_files_full_path = os.path.join(lakehouse1.full_path, "Files")
+    #     lakehouse2_files_full_path = os.path.join(lakehouse2.full_path, "Files")
+
+    #     shortcut_display_name = "testShortcut"
+    #     shortcut_full_path = os.path.join(lakehouse1_files_full_path, f"{shortcut_display_name}.Shortcut")
+    #     ln(shortcut_full_path, target=lakehouse2_files_full_path)
 
     #     # Reset mock
     #     mock_print_done.reset_mock()
@@ -102,14 +111,20 @@ class TestMV:
     #         mock_confirm.return_value.ask.return_value = True
 
     #         # Execute command
-    #         mv(lakehouse1_onelake_full_path, lakehouse2_onelake_full_path)
+    #         new_shortcut_full_path = os.path.join(lakehouse2_files_full_path, f"{shortcut_display_name}.Shortcut")
+    #         mv(shortcut_full_path, new_shortcut_full_path)
 
     #         # Assert
     #         mock_print_done.assert_called()
 
     #         mock_questionary_print.reset_mock()
-    #         ls(lakehouse2.full_path)
-    #         assert any("Files" in call.args[0] for call in mock_questionary_print.mock_calls)
+    #         ls(lakehouse2_files_full_path)
+    #         assert any(shortcut_display_name in call.args[0] for call in mock_questionary_print.mock_calls)
+
+    #         mock_questionary_print.reset_mock()
+    #         ls(lakehouse1_files_full_path)
+    #         assert all(shortcut_display_name not in call.args[0] for call in mock_questionary_print.mock_calls)
+            
 
     def test_mv_workspace_to_workspace_type_mismatch_failure(self, workspace):
         with pytest.raises(CustomError) as excinfo:
@@ -119,15 +134,15 @@ class TestMV:
         assert excinfo.value.status_code == constant.ERROR_INVALID_INPUT
 
     # TODO: https://github.com/microsoft/fabric-cli/issues/339
-    # def test_mv_workspace_to_item_type_mismatch_failure(self, workspace, item_factory):
-    #     # Setup
-    #     notebook = item_factory(ItemType.NOTEBOOK)
+    def test_mv_workspace_to_item_type_mismatch_failure(self, workspace, item_factory):
+        # Setup
+        notebook = item_factory(ItemType.NOTEBOOK)
 
-    #     with pytest.raises(CustomError) as excinfo:
-    #         mv(workspace.full_path, notebook.full_path)
+        with pytest.raises(CustomError) as excinfo:
+            mv(workspace.full_path, notebook.full_path)
 
-    #     # Assert
-    #     assert excinfo.value.status_code == constant.ERROR_INVALID_INPUT
+        # Assert
+        assert excinfo.value.status_code == constant.ERROR_INVALID_INPUT
 
     def test_mv_item_to_item_type_mismatch_failure(self, item_factory):
         # Setup
@@ -139,15 +154,6 @@ class TestMV:
 
         # Assert
         assert excinfo.value.status_code == constant.ERROR_INVALID_INPUT
-
-    # TODO: https://github.com/microsoft/fabric-cli/issues/339
-    # def test_mv_virtual_workspace_not_supported_failure(self, domain):
-    #     with pytest.raises(CustomError) as excinfo:
-    #         mv(domain.full_path, domain.full_path)
-
-    #     # Assert
-    #     # TODO: fix code to ERROR_NOT_SUPPORTED when underlying code is fixed
-    #     assert excinfo.value.status_code == constant.ERROR_INVALID_INPUT
 
 
 # region Helper Methods
@@ -178,5 +184,20 @@ def _build_ls_args(path, long, all):
         command="ls", command_path="ls", path=path, long=long, all=all
     )
 
+def ln(path, type="oneLake", target=None, input=None, force=True):
+    args = _build_ln_args(path, type, target, input, force)
+    context = handle_context.get_command_context(args.path, False)
+    fab_ln.exec_command(args, context)
 
+
+def _build_ln_args(path, type, target, input, force):
+    return argparse.Namespace(
+        command="ln",
+        command_path="ln",
+        path=path,
+        target=target,
+        input=[input] if input else None,
+        type=type,
+        force=force,
+    )
 # endregion

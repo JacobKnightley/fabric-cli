@@ -70,6 +70,11 @@ class EntityMetadata:
     @property
     def full_path(self):
         return self._full_path
+    
+    # This setter is required for the mv command
+    @full_path.setter
+    def full_path(self, new_path):
+        self._full_path = new_path
 
 
 class SQLServer:

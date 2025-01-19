@@ -1,4 +1,5 @@
 import argparse
+import os
 from fabric_cli.core.fab_types import (
     ItemType,
     VirtualItemContainerType,
@@ -121,6 +122,33 @@ class TestGet:
             "paths" in call.args[0] for call in mock_questionary_print.mock_calls
         )
 
+    def test_get_onelake_shortcut_success(self, item_factory, workspace, mock_questionary_print):
+        # Setup
+        lakehouse1 = item_factory(ItemType.LAKEHOUSE)
+        lakehouse2 = item_factory(ItemType.LAKEHOUSE)
+        workspace_id = _get_id(workspace.full_path, mock_questionary_print)
+        lakehouse_2_id = _get_id(lakehouse2.full_path, mock_questionary_print)
+
+        shortcut_path = os.path.join(lakehouse1.full_path, "Files", "testShortcut.Shortcut")
+        target_path = os.path.join(lakehouse2.full_path, "Files")
+        ln(shortcut_path, target=target_path)
+
+        mock_questionary_print.reset_mock()
+
+        # Execute command
+        get(shortcut_path, query=".")
+
+        # Assert
+        mock_questionary_print.assert_called_once()
+        assert '"name": "testShortcut"' in mock_questionary_print.call_args.args[0]
+        assert '"type": "OneLake"' in mock_questionary_print.call_args.args[0]
+        assert '"path": "Files"' in mock_questionary_print.call_args.args[0]
+
+        # Assert target
+        assert f'"itemId": "{lakehouse_2_id}"' in mock_questionary_print.call_args.args[0]
+        assert '"path": "Files"' in mock_questionary_print.call_args.args[0]
+        assert f'"workspaceId": "{workspace_id}"' in mock_questionary_print.call_args.args[0]
+
     # endregion
 
     # region Virtual Workspaces
@@ -242,23 +270,24 @@ def _build_get_args(path, output=None, query=None, verbose=False):
     )
 
 
-def ln(path, type, target, input, force=True):
+def ln(path, type="oneLake", target=None, input=None, force=True):
     args = _build_ln_args(path, type, target, input, force)
-    context = handle_context.get_command_context(args.path)
+    context = handle_context.get_command_context(args.path, False)
     fab_ln.exec_command(args, context)
 
 
 def _build_ln_args(path, type, target, input, force):
     return argparse.Namespace(
         command="ln",
-        ln_command="ln",
         command_path="ln",
         path=path,
-        type=type,
         target=target,
-        input=input,
+        input=[input] if input else None,
+        type=type,
         force=force,
     )
 
-
+def _get_id(path, mock_questionary_print):
+    get(path, query="id")
+    return mock_questionary_print.call_args[0][0]
 # endregion

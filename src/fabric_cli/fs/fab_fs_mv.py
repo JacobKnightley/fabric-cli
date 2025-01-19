@@ -24,19 +24,14 @@ def exec_command(args, from_context: FabricElement, to_context: FabricElement):
     args.to_path = to_context.get_path()
 
     if from_context.get_type() == to_context.get_type():
-
         if isinstance(from_context, Workspace) and isinstance(to_context, Workspace):
             _move_workspace_items_if_types_match(from_context, to_context, args)
         elif isinstance(from_context, Item) and isinstance(to_context, Item):
             _move_item_if_types_match(from_context, to_context, args)
-        elif isinstance(from_context, OneLakeItem) and isinstance(
-            to_context, OneLakeItem
-        ):
+        elif isinstance(from_context, OneLakeItem) and isinstance(to_context, OneLakeItem):
             _move_onelake(from_context, to_context, args)
-        else:
-            raise CustomError(fab_constant.ERROR_NOT_SUPPORTED)
     else:
-        raise CustomError(fab_constant.WARNING_INVALID_PATHS)
+        raise CustomError(fab_constant.WARNING_INVALID_PATHS, fab_constant.ERROR_INVALID_INPUT)
 
 
 # Workspace Items (not workspace itself, multi-item selection)
