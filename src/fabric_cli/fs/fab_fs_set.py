@@ -155,7 +155,6 @@ def _set_virtual_ws_item(virtual_ws_item: VirtualWorkspaceItem, args):
 def _set_capacity(virtual_ws_item: VirtualWorkspaceItem, args):
 
     fs._check_fabric_capacity(virtual_ws_item)
-
     fs.fill_capacity_args(virtual_ws_item, args)
 
     query = args.query
@@ -177,10 +176,11 @@ def _set_capacity(virtual_ws_item: VirtualWorkspaceItem, args):
             )
 
             def _prep_for_updated_def(data):
-                data.pop("id", None)  # Remove 'id' if it exists
-                data.pop("type", None)  # Remove 'type' if it exists
-                data.pop("name", None)  # Remove 'name' if it exists
-                data.pop("tags", None)  # Remove 'tags' if it exists
+                data.pop("id", None)
+                data.pop("type", None)
+                data.pop("name", None)
+                data.pop("tags", None)
+                data.pop("fabricId", None)
                 return json.dumps(data, indent=4)
 
             capacity_update_def = _prep_for_updated_def(updated_def)

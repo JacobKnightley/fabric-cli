@@ -15,7 +15,7 @@ from fabric_cli.client import fab_api_onelake as onelake_api
 from fabric_cli.client import fab_api_shortcuts as shortcut_api
 from fabric_cli.client import fab_api_sparkpool as sparkpool_api
 from fabric_cli.client import fab_api_workspace as workspace_api
-from fabric_cli.core import fab_logger
+from fabric_cli.core import fab_logger, fab_constant
 from fabric_cli.core.fab_hiearchy import (
     FabricElement,
     Item,
@@ -152,7 +152,7 @@ def _get_connection(virtual_ws_item: VirtualWorkspaceItem, args, debug=True):
 # Virtual Workspace Items - Domain
 def _get_domain(virtual_ws_item: VirtualWorkspaceItem, args, debug=True):
 
-    fab_logger.log_warning("Requires Fabric admin role to view")
+    fab_logger.log_warning(fab_constant.WARNING_FABRIC_ADMIN_ROLE)
     args.name = virtual_ws_item.get_short_name()
     args.id = virtual_ws_item.get_id()
 

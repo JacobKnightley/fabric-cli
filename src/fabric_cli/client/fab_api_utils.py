@@ -17,7 +17,7 @@ def delete_resource(args, bypass_confirmation, debug=True, operation="delete"):
 
 def do_delete_resource(args, debug=True, operation="delete"):
     if debug:
-        utils_ui.print_grey(f"Starting to {operation} '{args.name}'...")
+        utils_ui.print_grey(f"{to_gerund_capitalized(operation)} '{args.name}'...")
     response = fabric_api.do_request(args)
 
     if response.status_code == 200:
@@ -149,3 +149,11 @@ def do_unassign_resource(args, payload=None, debug=True):
         return True
 
     return False
+
+
+def to_gerund_capitalized(operation):
+    if operation.endswith("e") and not operation.endswith("ee"):
+        result = f"{operation[:-1]}ing"
+    else:
+        result = f"{operation}ing"
+    return result.capitalize()

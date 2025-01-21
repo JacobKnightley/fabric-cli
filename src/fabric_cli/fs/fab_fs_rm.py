@@ -197,7 +197,9 @@ def _rm_virtual_item(virtual_item: VirtualItem, args, force_delete):
         args.name = virtual_item.get_name()
 
         item_name = utils.get_item_name_from_eds_name(virtual_item.get_name())
-        args.item_id = utils_mem_store.get_item_id(virtual_item.get_workspace(), item_name)
+        args.item_id = utils_mem_store.get_item_id(
+            virtual_item.get_workspace(), item_name
+        )
 
         if item_api.revoke_item_external_data_share(args, force_delete):
             # Remove from mem_store
@@ -240,7 +242,7 @@ def _rm_virtual_ws_item(virtual_ws_item: VirtualWorkspaceItem, args, force_delet
 
 
 def _rm_domain(virtual_ws_item: VirtualWorkspaceItem, args, force_delete):
-    fab_logger.log_warning("Requires Fabric admin role to delete")
+    fab_logger.log_warning(fab_constant.WARNING_FABRIC_ADMIN_ROLE)
     args.id = virtual_ws_item.get_id()
     args.name = virtual_ws_item.get_name()
     if domain_api.delete_domain(args, force_delete):

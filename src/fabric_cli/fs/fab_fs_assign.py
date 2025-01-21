@@ -49,7 +49,7 @@ def _assign_capacity(
 def _assign_domain(
     virtual_ws_item: VirtualWorkspaceItem, ws: FabricElement, args, force_assign
 ):
-    fab_logger.log_warning("Requires Fabric admin role to assign")
+    fab_logger.log_warning(fab_constant.WARNING_FABRIC_ADMIN_ROLE)
     if isinstance(ws, Workspace):
         payload = json.dumps(
             {

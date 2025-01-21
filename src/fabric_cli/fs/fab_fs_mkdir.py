@@ -362,7 +362,7 @@ def _mkdir_domain(domain: VirtualWorkspaceItem, args):
     ):
         return
 
-    fab_logger.log_warning("Requires Fabric admin role to create")
+    fab_logger.log_warning(fab_constant.WARNING_FABRIC_ADMIN_ROLE)
     utils_ui.print_grey(f"Creating a new Domain...")
 
     payload = {"displayName": f"{domain.get_short_name()}"}

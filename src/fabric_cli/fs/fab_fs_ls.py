@@ -177,7 +177,7 @@ def _ls_gateways(vws: VirtualWorkspace, args, show_details):
 
 # Virtual Workspace Items - Domain
 def _ls_domains(vws: VirtualWorkspace, args, show_details):
-    fab_logger.log_warning("Requires Fabric admin role to list")
+    fab_logger.log_warning(fab_constant.WARNING_FABRIC_ADMIN_ROLE)
     domains = utils_mem_store.get_domains(vws.get_tenant())
     sorted_domains = sorted(
         [{"name": d.get_name(), "id": d.get_id()} for d in domains],
@@ -420,7 +420,12 @@ def _ls_external_data_shares(vic: VirtualItemContainer, args, show_details):
     if external_data_shares:
         sorted_external_data_shares = sorted(
             [
-                {"name": eds.get_name(), "id": eds.get_id(), "status": eds.get_status(), "itemId": eds.get_item_id()}
+                {
+                    "name": eds.get_name(),
+                    "id": eds.get_id(),
+                    "status": eds.get_status(),
+                    "itemId": eds.get_item_id(),
+                }
                 for eds in external_data_shares
             ],
             key=lambda item: item["name"],
@@ -444,11 +449,17 @@ def _ls_external_data_shares(vic: VirtualItemContainer, args, show_details):
             eds_detail_col_enrich = "itemName"
 
             for external_data_share in sorted_external_data_shares:
-                item_name = utils.get_item_name_from_eds_name(external_data_share.get('name'))
+                item_name = utils.get_item_name_from_eds_name(
+                    external_data_share.get("name")
+                )
                 external_data_share[eds_detail_col_enrich] = item_name
 
         if should_filter_out_revoked_eds:
-            sorted_external_data_shares = [eds for eds in sorted_external_data_shares if not eds["status"]=="Revoked"]
+            sorted_external_data_shares = [
+                eds
+                for eds in sorted_external_data_shares
+                if not eds["status"] == "Revoked"
+            ]
 
         columns = (
             base_cols + eds_detail_cols + [eds_detail_col_enrich]

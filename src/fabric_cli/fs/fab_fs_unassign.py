@@ -50,7 +50,7 @@ def _unassign_capacity(
 def _unassign_domain(
     virtual_ws_item: VirtualWorkspaceItem, ws: FabricElement, args, force_unassign
 ):
-    fab_logger.log_warning("Requires Fabric admin role to unassign")
+    fab_logger.log_warning(fab_constant.WARNING_FABRIC_ADMIN_ROLE)
     if isinstance(ws, Workspace):
         args.id = virtual_ws_item.get_id()
         args.name = virtual_ws_item.get_name()

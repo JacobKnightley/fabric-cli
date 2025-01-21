@@ -21,19 +21,19 @@ from fabric_cli.utils.fab_custom_exception import CustomError, FabricAPIError
 def exec_command(args, context: FabricElement):
 
     if isinstance(context, Workspace):
-        fab_logger.log_warning("Requires Fabric admin role to view")
+        fab_logger.log_warning(fab_constant.WARNING_FABRIC_ADMIN_ROLE)
         _ls_acls_workspace(context, args)
     elif isinstance(context, Item):
-        fab_logger.log_warning("Requires Fabric admin role to view")
+        fab_logger.log_warning(fab_constant.WARNING_FABRIC_ADMIN_ROLE)
         _ls_acls_item(context, args)
     elif isinstance(context, VirtualWorkspaceItem):
-        fab_logger.log_warning("Requires Fabric admin role to view")
+        fab_logger.log_warning(fab_constant.WARNING_FABRIC_ADMIN_ROLE)
         _ls_acls_vwitem(context, args)
     elif (
         isinstance(context, OneLakeItem)
         and context.get_parent().get_item_type() == ItemType.LAKEHOUSE
     ):
-        fab_logger.log_warning("Requires data access roles enabled")
+        fab_logger.log_warning(fab_constant.WARNING_ONELAKE_RBAC_ENABLED)
         _ls_acls_onelake(context, args)
 
 

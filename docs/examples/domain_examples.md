@@ -89,7 +89,7 @@ Set domain properties. Use `-f` to force.
 
 ```
 # rename domain
-fab:/.domains$ set dom1.domain -q displayName -i dom1ren
+fab:/$ set .domains/dom1.domain -q displayName -i dom1ren
 ! Requires Fabric admin role to update
 ! Modifying properties may lead to unintended consequences
 ? Are you sure? Yes
@@ -98,10 +98,10 @@ Setting new property for 'dom1.Domain'...
 * Domain updated
 
 # set description
-fab:/.domains$ set dom1ren.Domain -q description -i "custom description" -f
+fab:/$ set .domains/dom1ren.Domain -q description -i "custom description" -f
 
 # change contributorsScope (AdminsOnly, AllTenant, SpecificUsersAndGroups)
-fab:/.domains$ set dom1ren.Domain -q contributorsScope -i "AdminsOnly"
+fab:/$ set .domains/dom1ren.Domain -q contributorsScope -i "AdminsOnly"
 ```
 
 ### Assigning a domain to a workspace
