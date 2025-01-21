@@ -45,7 +45,7 @@ def init(args):
                 FabAuth().set_access_mode("user")
                 FabAuth().get_access_token(scope=fab_constant.SCOPE_FABRIC_DEFAULT)
                 FabAuth().get_access_token(scope=fab_constant.SCOPE_ONELAKE_DEFAULT)
-                # Token for Azure is obtained only on demand (e.g. .capacities ls -l)
+                FabAuth().get_access_token(scope=fab_constant.SCOPE_AZURE_DEFAULT)
                 Context().set_context(FabAuth().get_tenant())
             elif selected_auth == "Service principal authentication":
                 fab_logger.log_warning(
@@ -69,6 +69,7 @@ def init(args):
                 FabAuth().set_spn(client_id, client_secret)
                 FabAuth().get_access_token(scope=fab_constant.SCOPE_FABRIC_DEFAULT)
                 FabAuth().get_access_token(scope=fab_constant.SCOPE_ONELAKE_DEFAULT)
+                FabAuth().get_access_token(scope=fab_constant.SCOPE_AZURE_DEFAULT)
                 Context().set_context(FabAuth().get_tenant())
 
         except KeyboardInterrupt:

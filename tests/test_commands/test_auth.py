@@ -1,0 +1,212 @@
+import argparse
+from ast import Constant
+import pytest
+from unittest.mock import MagicMock, patch
+from fabric_cli.core import fab_state_config
+from fabric_cli.core.fab_hiearchy import Tenant
+from fabric_cli.utils.fab_auth import FabAuth
+from fabric_cli.auth import fab_auth
+from fabric_cli.utils.fab_custom_exception import CustomError
+from fabric_cli.core import fab_constant
+from fabric_cli.utils import fab_ui as utils_ui
+from fabric_cli.utils import fab_mem_store as utils_mem_store
+from fabric_cli.core.fab_context import Context
+from fabric_cli.core.fab_state_config import set_config
+
+class TestFabricCLI:
+    def test_init_with_interactive_auth(self, mock_fab_auth, mock_fab_context):
+        # Arrange
+        with patch('fabric_cli.utils.fab_ui.prompt_select_item', return_value="Interactive with a web browser"):
+            args = MagicMock()
+            args.username = None
+            args.password = None
+            args.tenant = None
+            
+            # Act
+            result = fab_auth.init(args)
+            
+            # Assert
+            mock_fab_auth_instance = mock_fab_auth.get('instance')
+            mock_fab_auth_instance.set_access_mode.assert_called_with("user")
+            mock_fab_auth_instance.get_access_token.assert_any_call(scope=fab_constant.SCOPE_FABRIC_DEFAULT)
+            mock_fab_auth_instance.get_access_token.assert_any_call(scope=fab_constant.SCOPE_ONELAKE_DEFAULT)
+            mock_fab_auth_instance.get_access_token.assert_any_call(scope=fab_constant.SCOPE_AZURE_DEFAULT)
+            assert result is True
+
+            mock_fab_context_instance = mock_fab_context.get('instance')
+            mock_fab_context_instance.set_context.assert_any_call(Tenant(name="Unknown",id="mocked_tenant_id"))
+
+
+    def test_init_with_spn_auth(self, mock_fab_auth, mock_fab_context, mock_fab_logger_log_warning):
+        # Arrange
+        def mock_prompt_ask(ask):
+            if ask == "Enter client ID:":
+                return "mocked_client_id"
+            elif ask == "Enter tenant ID:":
+                return "mocked_tenant_id"
+            else:
+                return "unknown ask"
+
+
+        with patch('fabric_cli.utils.fab_ui.prompt_select_item', return_value="Service principal authentication"), \
+             patch('fabric_cli.utils.fab_ui.prompt_ask', side_effect=mock_prompt_ask), \
+             patch('fabric_cli.utils.fab_ui.prompt_password', return_value="mock_password"):
+                args = MagicMock()
+                args.username = None
+                args.password = None
+                args.tenant = None
+                
+                # Act
+                result = fab_auth.init(args)
+                
+                # Assert
+                mock_fab_logger_log_warning.assert_called_once()
+
+                mock_fab_auth_instance = mock_fab_auth.get('instance')
+                mock_fab_auth_instance.set_access_mode.assert_called_with("service_principal")
+                mock_fab_auth_instance.set_tenant.assert_called_with("mocked_tenant_id")
+                mock_fab_auth_instance.set_spn.assert_called_with("mocked_client_id", "mock_password")
+                mock_fab_auth_instance.get_access_token.assert_any_call(scope=fab_constant.SCOPE_FABRIC_DEFAULT)
+                mock_fab_auth_instance.get_access_token.assert_any_call(scope=fab_constant.SCOPE_ONELAKE_DEFAULT)
+                mock_fab_auth_instance.get_access_token.assert_any_call(scope=fab_constant.SCOPE_AZURE_DEFAULT)
+                assert result is True
+
+                mock_fab_context_instance = mock_fab_context.get('instance')
+                mock_fab_context_instance.set_context.assert_any_call(Tenant(name="Unknown",id="mocked_tenant_id"))
+
+    def test_init_with_args_auth(self, mock_fab_auth, mock_fab_context, mock_fab_logger_log_warning):
+        # Arrange
+        args = MagicMock()
+        args.username = "mock_user_name"
+        args.password = "mock_password"
+        args.tenant = "mock_tenant"
+        
+        # Act
+        fab_auth.init(args)
+        
+        # Assert
+        mock_fab_auth_instance = mock_fab_auth.get('instance')
+        mock_fab_auth_instance.set_access_mode.assert_called_with("service_principal")
+        mock_fab_auth_instance.set_tenant.assert_called_with("mock_tenant")
+        mock_fab_auth_instance.set_spn.assert_called_with("mock_user_name", "mock_password")
+        mock_fab_auth_instance.get_access_token.assert_any_call(scope=fab_constant.SCOPE_FABRIC_DEFAULT)
+        mock_fab_auth_instance.get_access_token.assert_any_call(scope=fab_constant.SCOPE_ONELAKE_DEFAULT)
+        mock_fab_auth_instance.get_access_token.assert_any_call(scope=fab_constant.SCOPE_AZURE_DEFAULT)
+
+        mock_fab_context_instance = mock_fab_context.get('instance')
+        mock_fab_context_instance.set_context.assert_any_call(Tenant(name="Unknown",id="mocked_tenant_id"))
+
+    
+    def test_init_with_args_auth_missing_arg_raise_exception(self, mock_fab_auth, mock_fab_context, mock_fab_logger_log_warning):
+        # Test without tenant
+        # Arrange
+        args_without_tenant = argparse.Namespace(username="mock_user_name", password="mock_password", tenant=None)
+        
+        # Act
+        with pytest.raises(CustomError) as ex:
+            fab_auth.init(args_without_tenant)
+        assert ex.value.status_code == fab_constant.ERROR_INVALID_INPUT
+
+        # Test without password
+        # Arrange
+        args_without_password = argparse.Namespace(username="mock_user_name", password=None, tenant="mock_tenant")
+        
+        # Act
+        with pytest.raises(CustomError) as ex:
+            fab_auth.init(args_without_password)
+        assert ex.value.status_code == fab_constant.ERROR_INVALID_INPUT
+
+        # Test without username
+        # Arrange
+        args_without_user = argparse.Namespace(username=None, password="mock_password", tenant="mock_tenant")
+        
+        # Act
+        with pytest.raises(CustomError) as ex:
+            fab_auth.init(args_without_user)
+        assert ex.value.status_code == fab_constant.ERROR_INVALID_INPUT
+
+
+    def test_auth_logout(self, mock_fab_context, mock_print_done, mock_fab_state_config):
+        # Arrange
+        args = MagicMock()
+        
+        # Act
+        fab_auth.logout(args)
+
+        # Assert
+        mock_fab_context_instance = mock_fab_context.get('instance')
+        mock_fab_context_instance.reset_context.assert_called_once()
+
+        mock_fab_state_config_instance = mock_fab_state_config.get("instance")
+        mock_fab_state_config_instance.set_config.assert_any_call(fab_constant.FAB_DEFAULT_CAPACITY, "")
+        mock_fab_state_config_instance.set_config.assert_any_call(fab_constant.FAB_DEFAULT_CAPACITY_ID, "")
+        mock_fab_state_config_instance.set_config.assert_any_call(fab_constant.FAB_LOCAL_DEFINITION_LABELS, "")
+        mock_fab_state_config_instance.set_config.assert_any_call(fab_constant.FAB_DEFAULT_AZ_SUBSCRIPTION_ID, "")
+        mock_fab_state_config_instance.set_config.assert_any_call(fab_constant.FAB_DEFAULT_AZ_ADMIN, "")
+        mock_fab_state_config_instance.set_config.assert_any_call(fab_constant.FAB_DEFAULT_AZ_RESOURCE_GROUP, "")
+        mock_fab_state_config_instance.set_config.assert_any_call(fab_constant.FAB_DEFAULT_AZ_LOCATION, "")
+
+        mock_print_done.assert_called_once()
+
+
+    def test_auth_status(self, mock_fab_auth, mock_questionary_print):
+        # Arrange
+        args = MagicMock()
+        with patch('fabric_cli.auth.fab_auth._get_token_info_from_bearer_token', return_value={"upn": "mocked_upn", "oid": "mocke_oid"}):
+            # Act
+            fab_auth.status(args)
+
+            # Assert
+            assert any("Account" in call.args[0] for call in mock_questionary_print.mock_calls)
+            assert any("Tenant ID" in call.args[0] for call in mock_questionary_print.mock_calls)
+            assert any("Token (fabric)" in call.args[0] for call in mock_questionary_print.mock_calls)
+            assert any("Token (storage)" in call.args[0] for call in mock_questionary_print.mock_calls)
+            assert any("Token (azure)" in call.args[0] for call in mock_questionary_print.mock_calls)
+            assert any("mock************************************" in call.args[0] for call in mock_questionary_print.mock_calls)
+
+
+@pytest.fixture()
+def mock_fab_auth():
+    fab_auth_instance = FabAuth()
+    with patch.multiple(
+            fab_auth_instance,
+            get_access_token=MagicMock(return_value="mocked_access_token"),
+            get_tenant_id=MagicMock(return_value="mocked_tenant_id"),
+            set_access_mode=MagicMock(),
+            set_tenant=MagicMock(),
+            set_spn=MagicMock(),
+            logout=MagicMock(),
+            # add more methods if needed
+        ) as mocks:
+            # mocks is a dictionary containing the mock objects for each method
+            yield {
+                "instance": fab_auth_instance,
+                **mocks
+            }
+
+
+@pytest.fixture()
+def mock_fab_context():
+     fab_context_instance = Context()
+     with patch.multiple(
+          fab_context_instance,
+          set_context=MagicMock(),
+          reset_context=MagicMock(),
+          # add more methods if needed
+     ) as mocks:
+        yield {
+            "instance": fab_context_instance,
+            **mocks
+        }
+
+@pytest.fixture()
+def mock_fab_state_config():
+    fab_state_config_instance = fab_state_config
+    with patch.multiple(
+        fab_state_config_instance,
+        set_config=MagicMock()
+    ) as mocks:
+        yield {
+            "instance": fab_state_config_instance,
+            **mocks
+        }
