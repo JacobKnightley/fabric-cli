@@ -57,6 +57,14 @@ fab:/ws1.Workspace/lh1.Lakehouse$ rm Tables/ext_table.Shortcut -f
 ```
 
 ### Renaming a shortcut
-TODO with set
+Rename a shortcut. Use `-f` to force.
+
+```
+# rename a shortcut in /Files section
+fab:/ws1.Workspace/lh1.Lakehouse$ set Files/scutnew.Shortcut -q name -i scut
+
+# rename a shortcut in /Tables section
+fab:/ws1.Workspace/lh1.Lakehouse$ set Tables/ext_table.Shortcut -q name -i ext_table_ren -f
+```
 
 >[See all examples](../examples.md)

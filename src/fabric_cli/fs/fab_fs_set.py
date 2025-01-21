@@ -151,7 +151,7 @@ def _set_virtual_ws_item(virtual_ws_item: VirtualWorkspaceItem, args):
             )
 
 
-# Virtual Workspace Items
+# Virtual Workspace Items - Capacity
 def _set_capacity(virtual_ws_item: VirtualWorkspaceItem, args):
 
     fs._check_fabric_capacity(virtual_ws_item)
@@ -296,9 +296,8 @@ def _set_gateway(gateway: VirtualWorkspaceItem, args):
                 utils_ui.print_done("Gateway updated")
 
 
-# Virtual Workspace Items - Gateway
+# Virtual Workspace Items - Domain
 def _set_domain(virtual_ws_item: VirtualWorkspaceItem, args):
-    fab_logger.log_warning("Requires Fabric admin role to update")
     query = args.query
 
     if _validate_expression(query, JMESPATH_UPDATE_DOMAINS):
@@ -361,9 +360,11 @@ def _set_item(item: Item, args):
 
         if args.force or utils_ui.prompt_confirm():
 
+            query_value = item.get_property_value(query)
+
             # Update item
             json_payload, updated_def = _update_fabric_element(
-                item_def, query, args.input, decode_encode=True
+                item_def, query_value, args.input, decode_encode=True
             )
 
             # Separate definition + displayName and description item properties
@@ -376,15 +377,20 @@ def _set_item(item: Item, args):
             update_item_definition_payload = json.dumps(definition_base64_to_update)
             update_item_payload = json.dumps(name_description_properties)
 
-            utils_ui.print_grey(
-                f"{args.command_path}: Setting new property for '{item.get_name()}'..."
-            )
+            utils_ui.print_grey(f"Setting new property for '{item.get_name()}'...")
             item_api.update_item(args, update_item_payload)
 
-            if item.check_command_support(Command.FS_EXPORT) and query.startswith(
-                "definition"
-            ):
-                item_api.update_item_definition(args, update_item_definition_payload)
+            try:
+                if item.check_command_support(
+                    Command.FS_EXPORT
+                ) and query_value.startswith("definition"):
+                    item_api.update_item_definition(
+                        args, update_item_definition_payload
+                    )
+            except Exception as e:
+                utils_ui.print_grey(
+                    "Item supports only updating displayName or description, not definition"
+                )
 
             # Update mem_store
             new_item_name = name_description_properties["displayName"]
@@ -492,8 +498,7 @@ def _set_shortcut(onelake: OneLakeItem, args):
             shortcut_api.create_shortcut(args, json_payload)
 
             # Delete the old shortcut
-            fs_rm._rm_onelake(onelake, args, force_delete=bool(args.force))
-
+            fs_rm._rm_onelake(onelake, args, force_delete=True, debug=False)
             utils_ui.print_done("Shortcut updated")
 
 
@@ -503,7 +508,7 @@ def _validate_expression(expression, allowed_keys):
         expression == key or expression.startswith(f"{key}.") for key in allowed_keys
     ):
         allowed_expressions = "\n  ".join(allowed_keys)
-        fab_logger.log_warning("Invalid expression\n")
+        fab_logger.log_warning("invalid expression\n")
         utils_ui.print(f"Available '-q' expressions:\n  {allowed_expressions}\n")
 
         return False

@@ -16,7 +16,7 @@ Supported commands: `desc .<item_type>`. See all [item extensions](./desc_exampl
 - [Moving an item to a workspace](#moving-an-item-to-a-workspace)
 - [Opening an item in the web browser](#opening-an-item-in-the-web-browser)
 - [Removing an item](#removing-an-item)
-- [Setting item properties](#setting-item-properties)
+- [Setting and updating item properties](#setting-and-updating-item-properties)
 - [Managing item permissions](#managing-item-permissions)
 - [Managing jobs for an item](#managing-jobs-for-an-item)
 - [Managing labels](#managing-labels)
@@ -115,6 +115,13 @@ fab:/ws1.Workspace$ export ref1.Reflex -o /ws1.Workspace/lh1.Lakehouse/Files/exp
 
 ### Getting and querying item details
 Retrieve and query item details with `-q` ([JMESPath](https://jmespath.org/) query). Output the result to a local path or `Lakehouse/Files` with `-o`. Use `v` to show all JSON properties (e.g. for reports).
+
+Unsupported items:
+
+- `.PaginatedReport`
+- `.SQLEndpoint`
+- `.MirroredWarehouse`
+- `.Datamart`
 
 ```
 # get JSON properties
@@ -276,10 +283,21 @@ fab:/ws1.Workspace$ rm lh2.Lakehouse -f
 ```
 Note: do not delete the item, but delete the parent if a `KQLDatabase` or `SemanticModel` has one.
 
-### Setting item properties
-Set item properties. Use `-f` to force.
+### Setting and updating item properties
+Set item properties. All [items supporting the get command](#getting-and-querying-item-details) allow setting `displayName` and `description`. For item-specific properties, see below. Use `-f` to force updates. Properties are case sensitive.
 
-TODO
+- `.Notebook`: `defaultLakehouse`, `defaultEnvironment` TODO
+- `.Report`: `semanticModelId`
+- `.SparkJobDefinition`: `payload` TODO
+
+```
+# rename items
+fab:/ws1.Workspace$ set nb2.Notebook -q displayName -i nb2ren
+fab:/ws1.Workspace$ set lh2.Lakehouse -q displayName -i lh2ren
+
+# rebind a report to a semantic model
+fab:/ws1.Workspace$ set rep1.report -q semanticModelId -i 7b0ae03b-563d-42a2-8fd3-c655fa468dfe
+```
 
 ### Managing item permissions
 For item permissions, see [using ACL for permission management](../examples/acl_examples.md).

@@ -135,7 +135,6 @@ fab:/$ cd .connections/conn.Connection
 fab:/.connections/conn.Connection$ acl get . -q [*].principal -o /ws1.Workspace/lh1.Lakehouse/Files
 ```
 
-
 ### Listing connection permissions
 List connection permissions and their details using `-l`.
 

@@ -10,6 +10,7 @@ Supported commands: `desc .Domain`
 - [Listing domains](#listing-domains)
 - [Creating a domain](#creating-a-domain)
 - [Removing a domain](#removing-a-domain)
+- [Setting and updating domain properties](#setting-and-updating-domain-properties)
 - [Assigning a domain to a workspace](#assigning-a-domain-to-a-workspace)
 - [Unassigning a domain from a workspace](#unassigning-a-domain-from-a-workspace)
 
@@ -79,6 +80,28 @@ Remove a domain. Use `-f` to force.
 ```
 fab:/$ rm .domains/domain2.Domain
 fab:/$ rm .domains/domain3.Domain -f
+```
+
+### Setting and updating domain properties
+Set domain properties. Use `-f` to force.
+
+- Supported properties: `contributorsScope`, `description`, `displayName`.
+
+```
+# rename domain
+fab:/.domains$ set dom1.domain -q displayName -i dom1ren
+! Requires Fabric admin role to update
+! Modifying properties may lead to unintended consequences
+? Are you sure? Yes
+! Requires Fabric admin role to view
+Setting new property for 'dom1.Domain'...
+* Domain updated
+
+# set description
+fab:/.domains$ set dom1ren.Domain -q description -i "custom description" -f
+
+# change contributorsScope (AdminsOnly, AllTenant, SpecificUsersAndGroups)
+fab:/.domains$ set dom1ren.Domain -q contributorsScope -i "AdminsOnly"
 ```
 
 ### Assigning a domain to a workspace

@@ -238,6 +238,12 @@ commands:
           - domain
           - connection
           - gateway
+        unsupported_items:
+          - dashboard
+          - paginated_report
+          - sql_endpoint
+          - mirrored_warehouse
+          - datamart
       open:
         supported_elements: 
           - workspace

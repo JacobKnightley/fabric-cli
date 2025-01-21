@@ -378,8 +378,28 @@ class Item(_BaseItem):
         return ITJobMap[self.get_item_type()]
 
     def get_mutable_properties(self) -> List[str]:
-        properties = ITMutablePropMap[self.get_item_type()]
+        item_type = self.get_item_type()
+        properties = []
+
+        if item_type in ITMutablePropMap:
+            properties = [list(prop.keys())[0] for prop in ITMutablePropMap[item_type]]
         return properties + ["displayName", "description"]
+
+    def get_property_value(self, key: str) -> str:
+        item_type = self.get_item_type()
+        properties = [
+            {"displayName": "displayName"},
+            {"description": "description"},
+        ]
+
+        if item_type in ITMutablePropMap:
+            properties = ITMutablePropMap[item_type] + properties
+
+        for prop in properties:
+            if key in prop:
+                return prop[key]
+
+        raise CustomError(f"Key '{key}' not found in item mutable properties")
 
     def get_parent(self) -> Workspace:
         return super().get_parent()

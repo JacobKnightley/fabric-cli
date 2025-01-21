@@ -135,7 +135,7 @@ def test_replace():
     _new_value = 99
     with pytest.raises(ValueError) as e:
         jmespath.replace(_data, _expression, _new_value)
-    assert str(e.value) == "Wildcards are not supported in array indexing."
+    assert str(e.value) == "Wildcards are not supported in array indexing"
 
     # Wildcard expression in a parent
     _data = {
@@ -146,17 +146,17 @@ def test_replace():
     _new_value = "new_value"
     with pytest.raises(ValueError) as e:
         jmespath.replace(_data, _expression, _new_value)
-    assert str(e.value) == "Wildcards are not supported."
+    assert str(e.value) == "Wildcards are not supported"
 
     _expression = "*.key"
     _new_value = "new_value"
     with pytest.raises(ValueError) as e:
         jmespath.replace(_data, _expression, _new_value)
-    assert str(e.value) == "Wildcards are not supported in parent expressions."
+    assert str(e.value) == "Wildcards are not supported in parent expressions"
 
     # Empty expression
     _expression = ""
     _new_value = "new_value"
     with pytest.raises(ValueError) as e:
         jmespath.replace(_data, _expression, _new_value)
-    assert str(e.value) == "The JMESPath expression cannot be empty."
+    assert str(e.value) == "The JMESPath expression cannot be empty"

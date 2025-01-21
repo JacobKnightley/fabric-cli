@@ -153,7 +153,7 @@ Set workspace `displayName`, `description` or `sparkSettings`. Use `-f` to force
 fab:/$ set ws2.Workspace -q displayName -i ws2r
 
 # update description
-fab:/$ set ws2r.Workspace -q description -i "New description"
+fab:/$ set ws2r.Workspace -q description -i "New description" -f
 
 # update sparkSettings - runtime version
 fab:/$ set ws2r.Workspace -q sparkSettings.environment.runtimeVersion -i 1.2 -f

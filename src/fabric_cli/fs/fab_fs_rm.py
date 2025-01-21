@@ -250,7 +250,7 @@ def _rm_domain(virtual_ws_item: VirtualWorkspaceItem, args, force_delete):
 
 
 # OneLake - Shortcut, File and Folder
-def _rm_onelake(onelake: OneLakeItem, args, force_delete):
+def _rm_onelake(onelake: OneLakeItem, args, force_delete, debug=True):
 
     # Only supported in Lakehouse
     item: Item = onelake.get_parent()
@@ -269,7 +269,7 @@ def _rm_onelake(onelake: OneLakeItem, args, force_delete):
         args.sc_name = utils.remove_dot_suffix(name)  # shortcut name without .Shortcut
         args.name = name  # the name that is displayed in the UI
 
-        shortcut_api.delete_shortcut(args, force_delete)
+        shortcut_api.delete_shortcut(args, force_delete, debug)
         return
 
     # Remove file or folder

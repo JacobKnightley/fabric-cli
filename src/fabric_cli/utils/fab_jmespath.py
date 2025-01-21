@@ -45,7 +45,7 @@ def replace(data, expression, new_value):
     :return: Updated JSON object.
     """
     if not expression:
-        raise ValueError("The JMESPath expression cannot be empty.")
+        raise ValueError("The JMESPath expression cannot be empty")
 
     # Split the expression to identify parent and key
     parts = expression.strip(".").split(".")
@@ -55,7 +55,7 @@ def replace(data, expression, new_value):
         if "[" in part and "]" in part:
             key, index = part.split("[")
             if "*" in index:
-                raise ValueError("Wildcards are not supported in array indexing.")
+                raise ValueError("Wildcards are not supported in array indexing")
             index = int(index.rstrip("]"))
             parts[i] = f"{key}[{index}]"
 
@@ -68,7 +68,7 @@ def replace(data, expression, new_value):
         key = parts[-1]
 
         if "*" in parent_expr:
-            raise ValueError("Wildcards are not supported in parent expressions.")
+            raise ValueError("Wildcards are not supported in parent expressions")
 
         # Locate parent container
         parent = jmespath.search(parent_expr, data)
@@ -76,7 +76,7 @@ def replace(data, expression, new_value):
             raise ValueError(f"Cannot locate parent for expression '{expression}'")
 
     if "*" in key:
-        raise ValueError("Wildcards are not supported.")
+        raise ValueError("Wildcards are not supported")
 
     # Update the target key or array index
     if key.startswith("[") and key.endswith("]"):  # Handle array index
@@ -88,11 +88,11 @@ def replace(data, expression, new_value):
         key, index = key.split("[")
         index = int(index.rstrip("]"))
         if not isinstance(parent, dict) or key not in parent:
-            raise KeyError(f"Key '{key}' not found in parent.")
+            raise KeyError(f"Key '{key}' not found in parent")
         parent[key][index] = new_value
     else:  # Handle regular keys
         if not isinstance(parent, dict):
-            raise ValueError(f"Parent for '{key}' is not a dictionary.")
+            raise ValueError(f"Parent for '{key}' is not a dictionary")
         parent[key] = new_value
 
     return data

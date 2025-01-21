@@ -22,7 +22,7 @@ def get_shortcut(args):
     return fabric_api.do_request(args)
 
 
-def delete_shortcut(args, bypass_confirmation):
+def delete_shortcut(args, bypass_confirmation, debug=True):
     """https://learn.microsoft.com/en-us/rest/api/fabric/core/onelake-shortcuts/delete-shortcut?tabs=HTTP"""
 
     args.uri = (
@@ -30,4 +30,4 @@ def delete_shortcut(args, bypass_confirmation):
     )
     args.method = "delete"
 
-    api_utils.delete_resource(args, bypass_confirmation)
+    api_utils.delete_resource(args, bypass_confirmation, debug)
