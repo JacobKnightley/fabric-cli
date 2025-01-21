@@ -3,6 +3,26 @@ from argparse import Namespace
 
 from cachetools import TTLCache, cached, keys
 
+from fabric_cli.core import fab_logger
+from fabric_cli.core import fab_constant
+from fabric_cli.core import fab_state_config as state_config
+from fabric_cli.core.fab_hiearchy import (
+    FabricElement,
+    Tenant,
+    Workspace,
+    Item,
+    VirtualWorkspaceItem,
+    VirtualItem,
+    ExternalDataShareVirtualItem,
+    VirtualItemContainer,
+    ItemType,
+)
+from fabric_cli.core.fab_types import (
+    VirtualWorkspaceItemType,
+    VirtualItemType,
+    VirtualItemContainerType,
+)
+from fabric_cli.client import fab_api_workspace as workspace_api
 from fabric_cli.client import fab_api_capacity as capacity_api
 from fabric_cli.client import fab_api_connection as connection_api
 from fabric_cli.client import fab_api_domain as domain_api
@@ -773,7 +793,7 @@ def delete_managed_private_endpoint_from_cache(
 # Virtual Items - External Data Shares
 
 
-def get_external_data_shares(container: Workspace) -> list[VirtualItem]:
+def get_external_data_shares(container: Workspace) -> list[ExternalDataShareVirtualItem]:
     """
     Get workspace external data shares
     Returns:
@@ -799,7 +819,7 @@ def get_external_data_shares(container: Workspace) -> list[VirtualItem]:
 
 def get_external_data_shares_for_item(
     container: Workspace, item: Item
-) -> list[VirtualItem]:
+) -> list[ExternalDataShareVirtualItem]:
     if state_config.get_config(fab_constant.FAB_CACHE_ENABLED) == "true":
         return _get_external_data_shares_for_item_from_cache(container, item)
     return _get_external_data_shares_for_item_from_api(container, item)
@@ -808,13 +828,13 @@ def get_external_data_shares_for_item(
 @cached(TTLCache(maxsize=1024, ttl=600), key=build_virtual_item_id_cache_key)
 def _get_external_data_shares_for_item_from_cache(
     container: Workspace, item: Item
-) -> list[VirtualItem]:
+) -> list[ExternalDataShareVirtualItem]:
     return _get_external_data_shares_for_item_from_api(container, item)
 
 
 def _get_external_data_shares_for_item_from_api(
     container: Workspace, item: Item
-) -> list[VirtualItem]:
+) -> list[ExternalDataShareVirtualItem]:
     """
     Get Item external data shares
     Returns:
@@ -831,11 +851,13 @@ def _get_external_data_shares_for_item_from_api(
         for eds in data["value"]:
             try:
                 external_data_shares_for_item.append(
-                    VirtualItem(
+                    ExternalDataShareVirtualItem(
                         utils.get_external_data_share_name(item.get_name(), eds["id"]),
                         eds["id"],
                         container,
                         str(VirtualItemType.EXTERNAL_DATA_SHARE),
+                        eds["status"],
+                        eds["itemId"]
                     )
                 )
             except CustomError as e:
@@ -848,10 +870,18 @@ def _get_external_data_shares_for_item_from_api(
 
 
 def _get_external_data_share_id(
-    container: VirtualItemContainer, external_data_share_name: str
+    ws_container: Workspace, external_data_share_name: str
 ) -> str:
-    ws_external_data_shares = get_external_data_shares(container)
-    for eds in ws_external_data_shares:
+    item_name = utils.get_item_name_from_eds_name(external_data_share_name)
+    item_id = get_item_id(ws_container, item_name)
+    item = Item(
+                item_name.split(".")[0],
+                item_id,
+                ws_container,
+                item_name.split(".")[1],
+            )
+    item_external_data_shares = get_external_data_shares_for_item(ws_container, item)
+    for eds in item_external_data_shares:
         if eds.get_name() == external_data_share_name:
             return eds.get_id()
     return None

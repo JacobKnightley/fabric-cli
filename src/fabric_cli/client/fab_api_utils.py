@@ -2,31 +2,31 @@ from fabric_cli.client import fab_api_client as fabric_api
 from fabric_cli.utils import fab_ui as utils_ui
 
 
-def delete_resource(args, bypass_confirmation, debug=True):
+def delete_resource(args, bypass_confirmation, debug=True, operation="delete"):
     if not bypass_confirmation:
         if utils_ui.prompt_confirm():
-            return do_delete_resource(args)
+            return do_delete_resource(args, operation=operation)
         else:
             if debug:
-                utils_ui.print_warning("Resource deletion cancelled")
+                utils_ui.print_warning(f"Resource {operation} cancelled")
     else:
         if debug:
-            utils_ui.print_warning("Executing force delete...")
-        return do_delete_resource(args, debug)
+            utils_ui.print_warning(f"Executing force {operation}...")
+        return do_delete_resource(args, debug=debug, operation=operation)
 
 
-def do_delete_resource(args, debug=True):
+def do_delete_resource(args, debug=True, operation="delete"):
     if debug:
-        utils_ui.print_grey(f"Deleting '{args.name}'...")
+        utils_ui.print_grey(f"Starting to {operation} '{args.name}'...")
     response = fabric_api.do_request(args)
 
     if response.status_code == 200:
         if debug:
-            utils_ui.print_done(f"'{args.name}' deleted")
+            utils_ui.print_done(f"'{args.name}' {operation}d")
         return True
     elif response.status_code in [201, 202]:
         if debug:
-            utils_ui.print_done(f"'{args.name}' is being deleted")
+            utils_ui.print_done(f"'{args.name}' is being {operation}d")
         return True
 
     return False

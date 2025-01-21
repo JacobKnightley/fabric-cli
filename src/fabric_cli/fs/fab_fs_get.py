@@ -278,23 +278,13 @@ def _get_managed_private_endpoint(virtual_item: VirtualItem, args, debug=True):
 
 # Virtual Items - External Data Share
 def _get_external_data_share(virtual_item: VirtualItem, args, debug=True):
-    ws_items = utils_mem_store.get_workspace_items(virtual_item.get_workspace())
-    for item in ws_items:
-        if item.get_item_type() in utils.item_types_supporting_external_data_shares():
-            _item_external_data_shares = (
-                utils_mem_store.get_external_data_shares_for_item(
-                    virtual_item.get_workspace(), item
-                )
-            )
-            for _item_external_data_share in _item_external_data_shares:
-                if _item_external_data_share.get_id() == virtual_item.get_id():
-                    args.item_id = item.get_id()
-                    break
+    item_name = utils.get_item_name_from_eds_name(virtual_item.get_name())
+    args.item_id = utils_mem_store.get_item_id(virtual_item.get_workspace(), item_name)
 
     args.ws_id = virtual_item.get_workspace_id()
     args.id = virtual_item.get_id()
-
     response = item_api.get_item_external_data_share(args)
+
     if response.status_code == 200:
         virtual_item_def = json.loads(response.text)
         _query_and_export(virtual_item_def, args, virtual_item.get_name(), debug)

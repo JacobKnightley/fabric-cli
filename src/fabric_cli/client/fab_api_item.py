@@ -24,7 +24,7 @@ def create_item(args, payload=None, item_uri=False):
 
 
 def delete_item(
-    args, bypass_confirmation=False, item_uri=False, debug=True, override_method=None
+    args, bypass_confirmation=False, item_uri=False, debug=True, override_method=None, operation=None
 ):
     """https://learn.microsoft.com/en-us/rest/api/fabric/core/items/delete-item?tabs=HTTP"""
 
@@ -36,7 +36,10 @@ def delete_item(
 
     args.method = override_method if override_method else "delete"
 
+    if operation is not None:
+        return api_utils.delete_resource(args, bypass_confirmation, debug, operation)
     return api_utils.delete_resource(args, bypass_confirmation, debug)
+
 
 
 def get_item_withdefinition(args):
@@ -184,4 +187,5 @@ def revoke_item_external_data_share(args, bypass_confirmation=False, debug=True)
         bypass_confirmation=bypass_confirmation,
         debug=debug,
         override_method=override_method,
+        operation="revoke"
     )

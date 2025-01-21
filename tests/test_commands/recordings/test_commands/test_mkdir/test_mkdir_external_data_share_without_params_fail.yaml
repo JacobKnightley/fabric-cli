@@ -59,7 +59,9 @@ interactions:
         by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"448d0eb8-8fba-45a3-93e7-041ccd71f70c","displayName":"fabriccli_defaultworkspacepertestclass_culq1rxyag","description":"Created
         by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"a65ec93d-42f5-4195-baff-d95a9d355d8b","displayName":"fabriccli_defaultworkspacepertestclass_vdd1gqcy8p","description":"Created
         by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"8f4400a6-ca0b-4f16-870a-9f5d9816ec8d","displayName":"fabriccli_defaultworkspacepertestclass_6l99b491d6","description":"Created
-        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"b23a321a-a8e9-4658-a1e7-9e1c6cc53f5b","displayName":"fabriccli_defaultworkspacepertestclass_000001","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"e0984a88-ce00-4268-abeb-327c0c1ecd73","displayName":"fabriccli_defaultworkspacepertestclass_5m2fe60hk0","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"bbfd26ce-b899-42f3-9e83-b4e02efaf828","displayName":"fabriccli_defaultworkspacepertestclass_uo86trk36p","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"f523528d-3fde-42f0-824c-9cc4450eba92","displayName":"fabriccli_defaultworkspacepertestclass_000001","description":"Created
         by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"}]}'
     headers:
       Access-Control-Expose-Headers:
@@ -69,15 +71,15 @@ interactions:
       Content-Encoding:
       - gzip
       Content-Length:
-      - '1888'
+      - '1953'
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Thu, 09 Jan 2025 15:22:52 GMT
+      - Sun, 12 Jan 2025 12:25:46 GMT
       Pragma:
       - no-cache
       RequestId:
-      - 75cc8778-90bf-408a-8bb9-9c5391d15500
+      - 24cfcf1e-32f0-416a-b2b0-0e8ee63f6251
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -105,7 +107,7 @@ interactions:
       User-Agent:
       - ms-fabric-cli-test
     method: GET
-    uri: https://api.fabric.microsoft.com/v1/workspaces/b23a321a-a8e9-4658-a1e7-9e1c6cc53f5b/items
+    uri: https://api.fabric.microsoft.com/v1/workspaces/f523528d-3fde-42f0-824c-9cc4450eba92/items
   response:
     body:
       string: '{"value":[]}'
@@ -121,11 +123,59 @@ interactions:
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Thu, 09 Jan 2025 15:22:52 GMT
+      - Sun, 12 Jan 2025 12:25:46 GMT
       Pragma:
       - no-cache
       RequestId:
-      - 222d8f6b-5c90-4c96-a69a-e150aff4b097
+      - 702dee95-6cc0-40ab-beec-db1478cabdaf
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      home-cluster-uri:
+      - https://wabi-west-europe-redirect.analysis.windows.net/
+      request-redirected:
+      - 'true'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test
+    method: GET
+    uri: https://api.fabric.microsoft.com/v1/workspaces/f523528d-3fde-42f0-824c-9cc4450eba92/items
+  response:
+    body:
+      string: '{"value":[]}'
+    headers:
+      Access-Control-Expose-Headers:
+      - RequestId
+      Cache-Control:
+      - no-store, must-revalidate, no-cache
+      Content-Encoding:
+      - gzip
+      Content-Length:
+      - '32'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Sun, 12 Jan 2025 12:25:47 GMT
+      Pragma:
+      - no-cache
+      RequestId:
+      - 5c161f9b-ed19-4dbc-ab31-9d91ad114422
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:

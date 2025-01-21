@@ -420,8 +420,7 @@ def _ls_external_data_shares(vic: VirtualItemContainer, args, show_details):
     if external_data_shares:
         sorted_external_data_shares = sorted(
             [
-                # ExternalDataShare objects does not have a name, using id as name
-                {"name": eds.get_name(), "id": eds.get_id()}
+                {"name": eds.get_name(), "id": eds.get_id(), "status": eds.get_status(), "itemId": eds.get_item_id()}
                 for eds in external_data_shares
             ],
             key=lambda item: item["name"],
@@ -429,6 +428,7 @@ def _ls_external_data_shares(vic: VirtualItemContainer, args, show_details):
 
         base_cols = ["name"]
 
+        should_filter_out_revoked_eds = not show_details
         if show_details:
             eds_detail_cols = [
                 "id",
@@ -443,34 +443,12 @@ def _ls_external_data_shares(vic: VirtualItemContainer, args, show_details):
             ]
             eds_detail_col_enrich = "itemName"
 
-            args.ws_id = vic.get_workspace_id()
-            ws_items = utils_mem_store.get_workspace_items(vic.get_parent())
-            for item in ws_items:
-                if (
-                    item.get_item_type()
-                    in utils.item_types_supporting_external_data_shares()
-                ):
-                    args.item_id = item.get_id()
-                    response = item_api.list_item_external_data_shares(args)
-                    if response.status_code in {200, 201}:
-                        _item_external_data_shares: list = json.loads(response.text)[
-                            "value"
-                        ]
-                        for _item_external_data_share in _item_external_data_shares:
-                            for external_data_share in sorted_external_data_shares:
-                                if (
-                                    _item_external_data_share["id"]
-                                    == external_data_share["id"]
-                                ):
-                                    for col in eds_detail_cols:
-                                        external_data_share[col] = (
-                                            _item_external_data_share.get(
-                                                col, "Unknown"
-                                            )
-                                        )
-                                    external_data_share[eds_detail_col_enrich] = (
-                                        item.get_full_name()
-                                    )
+            for external_data_share in sorted_external_data_shares:
+                item_name = utils.get_item_name_from_eds_name(external_data_share.get('name'))
+                external_data_share[eds_detail_col_enrich] = item_name
+
+        if should_filter_out_revoked_eds:
+            sorted_external_data_shares = [eds for eds in sorted_external_data_shares if not eds["status"]=="Revoked"]
 
         columns = (
             base_cols + eds_detail_cols + [eds_detail_col_enrich]

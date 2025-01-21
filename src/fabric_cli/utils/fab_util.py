@@ -197,6 +197,8 @@ def get_capacity_settings(params={}):
 def get_external_data_share_name(item_name, eds_id):
     return item_name + "_" + eds_id.split("-")[0]
 
+def get_item_name_from_eds_name(eds_name):
+    return eds_name.split("_")[0]
 
 def item_types_supporting_external_data_shares():
     return [ItemType.LAKEHOUSE, ItemType.KQL_DATABASE, ItemType.WAREHOUSE]
