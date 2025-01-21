@@ -55,7 +55,7 @@ def exec_command(args, context: FabricElement):
         args.params = utils.get_dict_from_params(args.params)
 
     # Lowercase params
-    args.params = {k.lower(): v for k, v in args.params.items()}
+    args.params = mkdir_utils.lowercase_keys(args.params)
 
     if isinstance(context, Workspace):
         _mkdir_workspace(context, args)
@@ -583,6 +583,8 @@ def _mkdir_spark_pool(spark_pool: VirtualItem, args):
     ):
         return
 
+    # For autoscale, if only minNodeCount is provided, disable autoscale
+    # If maxNodeCount is provided, enable autoscale
     try:
         payload: Dict = {
             "name": f"{spark_pool.get_short_name()}",
@@ -602,8 +604,6 @@ def _mkdir_spark_pool(spark_pool: VirtualItem, args):
         # Lowercase params
         params = args.params
 
-        # For autoscale, if only minNodeCount is provided, disable autoscale
-        # If maxNodeCount is provided, enable autoscale
         if params.get("autoscale"):
             payload["autoScale"]["enabled"] = False
 
@@ -628,9 +628,20 @@ def _mkdir_spark_pool(spark_pool: VirtualItem, args):
             f"Invalid parameter values: {e}", fab_constant.ERROR_INVALID_INPUT
         )
 
-    # payload.update(args.params)
-    json_payload = json.dumps(payload)
+    # Node size options
+    allowed_node_sizes = {"small", "medium", "large", "xlarge", "xxlarge"}
 
+    # Validate and set nodesize
+    if params.get("nodesize"):
+        nodesize = params.get("nodesize").lower()
+        if nodesize not in allowed_node_sizes:
+            raise CustomError(
+                f"Invalid nodesize '{nodesize}'. Allowed values are: {', '.join(allowed_node_sizes)}",
+                fab_constant.ERROR_INVALID_INPUT,
+            )
+        payload["nodeSize"] = nodesize
+
+    json_payload = json.dumps(payload)
     args.ws_id = spark_pool.get_workspace_id()
 
     utils_ui.print_grey(f"Creating a new Spark Pool...")
@@ -684,10 +695,10 @@ def _mkdir_managed_private_endpoint(managed_private_endpoint: VirtualItem, args)
     # Lowercase params
     params = args.params
 
-    for mandatory_param in params:
-        if params.get(mandatory_param, None) == None:
+    for mandatory_param in required_params:
+        if params.get(mandatory_param.lower()) is None:
             raise CustomError(
-                f"Missing mandatory param - '{required_params}'. Please provide using -P/--params",
+                f"Missing mandatory param - '{mandatory_param}'. Please provide using -P/--params",
                 fab_constant.ERROR_INVALID_INPUT,
             )
 
@@ -735,15 +746,19 @@ def _mkdir_external_data_share(external_data_share: VirtualItem, args):
     # Lowercase params
     params = args.params
 
-    for mandatory_param in params:
+    for mandatory_param in required_params:
         if "." in mandatory_param:
             a, b = mandatory_param.split(".")
-            if params.get(a, None) == None or params.get(a).get(b) == None:
+
+            if (
+                params.get(a.lower(), None) == None
+                or params.get(a.lower()).get(b.lower()) == None
+            ):
                 raise CustomError(
                     f"Missing mandatory param - '{required_params}'. Please provide using -P/--params",
                     fab_constant.ERROR_INVALID_INPUT,
                 )
-        elif params.get(mandatory_param, None) == None:
+        elif params.get(mandatory_param.lower(), None) == None:
             raise CustomError(
                 f"Missing mandatory param - '{required_params}'. Please provide using -P/--params",
                 fab_constant.ERROR_INVALID_INPUT,

@@ -536,3 +536,12 @@ def find_vnet_subnet(vnet_name, subnet_name) -> tuple:
             return sub_id, rg_name
 
     return None, None
+
+
+def lowercase_keys(data):
+    if isinstance(data, dict):
+        return {k.lower(): lowercase_keys(v) for k, v in data.items()}
+    elif isinstance(data, list):
+        return [lowercase_keys(item) for item in data]
+    else:
+        return data
