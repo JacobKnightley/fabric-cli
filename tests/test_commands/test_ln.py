@@ -71,6 +71,32 @@ class TestLN:
         assert '"path": "Tables"' in mock_print_done.call_args.args[0]
         assert f'"workspaceId": "{workspace_id}"' in mock_print_done.call_args.args[0]
 
+    def test_ln_in_tablemaintenance_failure(self, item_factory):
+        # Setup
+        lakehouse1 = item_factory(ItemType.LAKEHOUSE)
+        shortcut_path = os.path.join(lakehouse1.full_path, "TableMaintenance", "shortcut.Short")
+
+        # Act
+        with pytest.raises(CustomError) as e:
+            ln(shortcut_path, input="{}")
+
+        # Assert
+        assert e.value.status_code == constant.ERROR_INVALID_PATH
+        assert e.value.message == constant.WARNING_ONLY_SUPPORTED_WITHIN_FILES_AND_TABLES
+
+    def test_ln_in_warehouse_failure(self, item_factory):
+        # Setup
+        warehouse = item_factory(ItemType.WAREHOUSE)
+        shortcut_path = os.path.join(warehouse.full_path, "Files", "shortcut.Short")
+
+        # Act
+        with pytest.raises(CustomError) as e:
+            ln(shortcut_path, input="{}")
+
+        # Assert
+        assert e.value.status_code == constant.ERROR_INVALID_PATH
+        assert e.value.message == constant.WARNING_ONLY_SUPPORTED_WITHIN_LAKEHOUSE
+
     def test_ln_no_shortcut_extension_in_path_failure(self, item_factory):
         # Setup
         lakehouse1 = item_factory(ItemType.LAKEHOUSE)

@@ -128,6 +128,8 @@ WARNING_OPERATION_NO_RESULT = "Long Running Operation returned no result"
 WARNING_FABRIC_ADMIN_ROLE = "Requires Fabric admin role"
 WARNING_UNSUPPORTED_COMMAND = "Unsupported command"
 WARNING_NON_FABRIC_CAPACITY = "Not a Fabric capacity"
+WARNING_ONLY_SUPPORTED_WITHIN_LAKEHOUSE = "Only supported within Lakehouse"
+WARNING_ONLY_SUPPORTED_WITHIN_FILES_AND_TABLES = "Only supported within Files/ and Tables/"
 
 # Error codes
 ERROR_NOT_FOUND = "NotFound"

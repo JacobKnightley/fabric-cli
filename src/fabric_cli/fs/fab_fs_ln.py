@@ -6,6 +6,7 @@ from xml.sax.saxutils import escape
 from fabric_cli.client import fab_api_shortcuts as shortcut_api
 from fabric_cli.core import fab_constant
 from fabric_cli.core.fab_hiearchy import OneLakeItem
+from fabric_cli.core.fab_types import ItemType
 from fabric_cli.utils import fab_handle_context as handle_context
 from fabric_cli.utils import fab_ui as utils_ui
 from fabric_cli.utils.fab_custom_exception import CustomError
@@ -19,6 +20,18 @@ def exec_command(args, context: OneLakeItem):
         args.ws_id = context.get_workspace_id()
         args.id = context.get_item_id()
         args.shortcutConflictPolicy = "GenerateUniqueName" if args.force else "Abort"
+
+        if not context.get_parent().get_item_type() == ItemType.LAKEHOUSE:
+            raise CustomError(
+                fab_constant.WARNING_ONLY_SUPPORTED_WITHIN_LAKEHOUSE,
+                fab_constant.ERROR_INVALID_PATH,
+            )
+        
+        if not context.get_local_path().lower().startswith("files/") and not context.get_local_path().lower().startswith("tables/"):
+            raise CustomError(
+                fab_constant.WARNING_ONLY_SUPPORTED_WITHIN_FILES_AND_TABLES,
+                fab_constant.ERROR_INVALID_PATH,
+            )
 
         if not context.get_local_path().lower().endswith(".shortcut"):
             raise CustomError(
