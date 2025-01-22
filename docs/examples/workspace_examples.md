@@ -35,8 +35,12 @@ fab:/ws1.Workspace/lh1.Lakehouse$ cd ../../ws1.Workspace
 Copy items from one workspace to another. Only [items supported by export](./item_examples.md#exporting-an-item-to-local) are included. Only works in `fab_mode = interactive`. Use `-f` to force.
 
 ```
-# copy items from one workspace to another one
+# interactive mode, copy items from one workspace to another one
 fab:/$ cp ws1.Workspace ws2.Workspace
+
+# command-line mode
+~$ fab -c "cp ws1.Workspace ws2.Workspace"
+x cp: [NotSupported] Not supported in 'command_line' mode
 ```
 
 ### Checking if a workspace exists
@@ -54,14 +58,24 @@ fab:/$ exists ws1_.Workspace
 Export items from a workspace to local directory. Only items with supporting definitions are included. See [items supported by export](./item_examples.md#exporting-an-item-to-local). Only works in `fab_mode = interactive`. Use `-f` to force.
 
 ```
+# interactive mode
 fab:/$ export ws1.Workspace -o /tmp
+
+# command-line mode
+~$ fab -c "export ws1.Workspace -o /tmp"
+x export: [NotSupported] Not supported in 'command_line' mode
 ```
 
 ### Exporting workspace items to Lakehouse
-Export items from a workspace to lakehouse. Only items with supporting definitions are included. See [items supported by export](./item_examples.md#exporting-an-item-to-lakehouse). Only works in `fab_mode = interactive`. Use `-f` to force.
+Export items from a workspace to lakehouse. Only [items supported by export](./item_examples.md#exporting-an-item-to-lakehouse) are included. Only works in `fab_mode = interactive`. Use `-f` to force.
 
 ```
+# interactive mode
 fab:/$ export ws1.Workspace -o /ws1.Workspace/lh1.Lakehouse/Files
+
+# command-line mode
+~$ fab -c "export ws1.Workspace -o /ws1.Workspace/lh1.Lakehouse/Files"
+x export: [NotSupported] Not supported in 'command_line' mode
 ```
 
 ### Getting and querying workspace details
@@ -122,8 +136,12 @@ fab:/$ create ws3.workspace -P capacityname=capac1
 Move items from one workspace to another. Only [items supported by export](./item_examples.md#exporting-an-item-to-local) are included. Only works in `fab_mode = interactive`. Use `-f` to force.
 
 ```
-# move items from one workspace to another one
+# interactive mode, move items from one workspace to another one
 fab:/$ mv ws1.Workspace ws2.Workspace
+
+# command-line mode
+~$ fab -c "mv ws1.Workspace ws2.Workspace"
+x mv: [NotSupported] Not supported in 'command_line' mode
 ```
 
 ### Opening a workspace in the web browser
@@ -138,15 +156,22 @@ Opening 'ws1.Workspace' in the web browser...
 Remove a workspace and its items. Use `-f` to delete the entire workspace, including all items (use with caution). Without `-f`, select specific items to remove. Multi-item deletion works only in `fab_mode = interactive`.
 
 ```
-# select items to remove
+# interactive mode, select items to remove
 fab:/$ rm ws1.Workspace
 
-# force workspace deletion, including all items
+# interactive mode, force workspace deletion, including all items
 fab:/$ rm ws1.Workspace -f
+
+# command-line mode, multi-item selection
+~$ fab -c "rm ws1.Workspace"
+x rm: [NotSupported] Not supported in 'command_line' mode
+
+# command-line mode, force workspace deletion
+~$ fab -c "rm ws1.Workspace -f"
 ```
 
 ### Setting and updating workspace properties
-Set workspace `displayName`, `description` or `sparkSettings`. Use `-f` to force.
+Set workspace `displayName`, `description` or `sparkSettings`. Use `-f` to force. Properties are case sensitive.
 
 ```
 # update name
@@ -157,6 +182,12 @@ fab:/$ set ws2r.Workspace -q description -i "New description" -f
 
 # update sparkSettings - runtime version
 fab:/$ set ws2r.Workspace -q sparkSettings.environment.runtimeVersion -i 1.2 -f
+
+# assign starter pool to workspace
+fab:/$ set ws2r.workspace -q sparkSettings.pool.defaultPool -i {"name": "Starter Pool","type": "Workspace"}
+
+# assign a custom pool
+fab:/$ set ws2r.workspace -q sparkSettings.pool.defaultPool -i {"name": "spool1","type": "Workspace","id": "0fa7d7f5-a007-419d-8323-311cc6cc0d3c"} -f
 ```
 
 ### Managing workspace permissions

@@ -471,14 +471,22 @@ class VirtualItem(_BaseItem):
 
 
 class ExternalDataShareVirtualItem(VirtualItem):
-    def __init__(self, name, id, parent: VirtualItemContainer, item_type: str, status: str, item_id: str):
+    def __init__(
+        self,
+        name,
+        id,
+        parent: VirtualItemContainer,
+        item_type: str,
+        status: str,
+        item_id: str,
+    ):
         super().__init__(name, id, parent, item_type)
         self.status = status
         self.item_id = item_id
 
     def get_status(self) -> str:
         return self.status
-    
+
     def get_item_id(self) -> str:
         return self.item_id
 

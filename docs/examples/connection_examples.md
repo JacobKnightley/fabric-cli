@@ -91,7 +91,7 @@ fab:/$ rm .connections/conn3.Connection -f
 ```
 
 ### Setting and updating connection properties
-Modify the connection properties. Use `-f` to force.
+Modify the connection properties. Use `-f` to force. Properties are case sensitive.
 
 ```
 # change privacy level

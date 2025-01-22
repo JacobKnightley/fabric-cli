@@ -89,7 +89,7 @@ fab:/$ rm .gateways/gw2.Gateway -f
 ```
 
 ### Setting and updating gateway properties
-Modify the gateway properties. Use `-f` to force.
+Modify the gateway properties. Use `-f` to force. Properties are case sensitive.
 
 <!--
 ```

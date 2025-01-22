@@ -83,7 +83,7 @@ fab:/$ rm .domains/domain3.Domain -f
 ```
 
 ### Setting and updating domain properties
-Set domain properties. Use `-f` to force.
+Set domain properties. Use `-f` to force. Properties are case sensitive.
 
 - Supported properties: `contributorsScope`, `description`, `displayName`.
 

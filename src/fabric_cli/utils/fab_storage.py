@@ -11,10 +11,6 @@ from fabric_cli.utils import fab_handle_context as handle_context
 from fabric_cli.utils import fab_ui as utils_ui
 from fabric_cli.utils.fab_custom_exception import CustomError
 
-# TODO Read from local, Lakehouse/Files
-
-# Write to local, Lakehouse/Files
-
 
 def write_to_storage(export_path, data, export=False):
     if export_path["type"] == "lakehouse":
@@ -27,10 +23,7 @@ def write_to_storage(export_path, data, export=False):
 
 def _write_to_local(file_path, data, export):
 
-    file_path = os.path.normpath(
-        file_path
-    )  # Convert to a standard path format (Unix/Windows)
-
+    file_path = os.path.normpath(file_path)
     file_dir = os.path.dirname(file_path)
 
     if not os.path.exists(file_dir):

@@ -514,6 +514,12 @@ def _validate_expression(expression, allowed_keys):
 
 def _update_fabric_element(resource_def, query, input, decode_encode=False):
 
+    try:
+        input = json.loads(input)
+    except (TypeError, json.JSONDecodeError):
+        # If it's not a JSON string, keep it as is
+        pass
+
     # Decode > replace > encode
     if decode_encode:
         decoded_item_def = _decode_payload(resource_def)

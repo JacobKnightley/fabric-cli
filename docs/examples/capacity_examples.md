@@ -84,7 +84,7 @@ fab:/$ rm .capacities/capac3.Capacity -f
 ```
 
 ### Scaling up/down a capacity
-Scale capacity up or down. Use `-f` to force.
+Scale capacity up or down. Use `-f` to force. Properties are case sensitive.
 
 ```
 fab:/$ set .capacities/capac1.Capacity -q sku.name -i F4
