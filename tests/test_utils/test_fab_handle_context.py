@@ -127,6 +127,20 @@ def test_get_command_context_absolute_workspace(monkeypatch):
     assert local_context == expected_context
 
 
+def test_get_command_context_absolute_workspace_special_chars(monkeypatch):
+    mock_get_fabric_ids(monkeypatch)
+
+    path = "/My'Workspace\\/ for Work.Workspace"
+    local_context = handle_context.get_command_context(path)
+    expected_context = hierarchy.Workspace(
+        name="My'Workspace/ for Work",
+        id="1111",
+        parent=hierarchy.Tenant("tenant_name", "0000"),
+        type="Workspace",
+    )
+    assert local_context == expected_context
+
+
 def test_get_command_context_absolute_personal_workspace(monkeypatch):
     mock_get_fabric_ids(monkeypatch)
 
@@ -141,14 +155,14 @@ def test_get_command_context_absolute_personal_workspace(monkeypatch):
     assert local_context == expected_context
 
 
-def test_get_command_context_absolute_invalid_personal_workspace(monkeypatch):
-    mock_get_fabric_ids(monkeypatch)
-
-    path = "/Inv$alid.Personal"
-
-    with pytest.raises(CustomError) as e:
-        handle_context.get_command_context(path)
-    assert str(e.value.status_code) == fab_constant.WARNING_INVALID_WORKSPACE_NAME
+#def test_get_command_context_absolute_invalid_personal_workspace(monkeypatch):
+#    mock_get_fabric_ids(monkeypatch)
+#
+#    path = "/Inv$alid.Personal"
+#
+#    with pytest.raises(CustomError) as e:
+#        handle_context.get_command_context(path)
+#    assert str(e.value.status_code) == fab_constant.WARNING_INVALID_WORKSPACE_NAME
 
 
 def test_get_command_context_absolute_invalid_workspace_type(monkeypatch):
@@ -161,14 +175,14 @@ def test_get_command_context_absolute_invalid_workspace_type(monkeypatch):
     assert str(e.value.status_code) == fab_constant.ERROR_INVALID_PATH
 
 
-def test_get_command_context_absolute_invalid_workspace_name(monkeypatch):
-    mock_get_fabric_ids(monkeypatch)
-
-    path = "/cli*ws4.WorkSPace/"
-
-    with pytest.raises(CustomError) as e:
-        handle_context.get_command_context(path)
-    assert str(e.value.status_code) == fab_constant.WARNING_INVALID_WORKSPACE_NAME
+#def test_get_command_context_absolute_invalid_workspace_name(monkeypatch):
+#    mock_get_fabric_ids(monkeypatch)
+#
+#    path = "/cli*ws4.WorkSPace/"
+#
+#    with pytest.raises(CustomError) as e:
+#        handle_context.get_command_context(path)
+#    assert str(e.value.status_code) == fab_constant.WARNING_INVALID_WORKSPACE_NAME
 
 
 def test_get_command_context_absolute_item(monkeypatch):

@@ -50,14 +50,15 @@ def get_command_context(local_path, raise_error=True):
         path = local_path.replace("~", f"/{get_personal_workspace_name()}", 1)
     else:
         # Handle relative path (from current context)
-        path = f"{Context().get_context().get_path()}/{local_path}".replace("//", "/")
+        path = f"{Context().get_context().get_path().rstrip('/')}/{local_path}"
+
 
     # Strip the / at the end of the path
     if len(path) > 1:
         path = path.rstrip("/")
 
-        # Remove from multiline support
-        path = path.replace("\\", "").strip()
+        # Remove from multiline support => Needed for scape characters
+        # path = path.replace("\\", "").strip()
 
     # Special cases for root and parent are handled here to avoid unnecessary API calls
     if path == "/" or path == "/..":
@@ -136,7 +137,8 @@ def process_context_path(
 
 def process_absolute_path(path: str, raise_error=True) -> FabricElement:
     """Process absolute path and return the corresponding context."""
-    path_parts = deque(path.split("/"))
+    # Split the path into parts. The path separator is "/", but should be ignored if it is part of the name of the element, in which case it should be escaped with "\".
+    path_parts = deque(x.replace("\\", "").strip() for x in re.split(r"(?<!\\)/", path))
     context_stack: deque[FabricElement] = deque(maxlen=len(path_parts))
     context_stack.append(Context().get_tenant())
 
@@ -160,7 +162,7 @@ def get_personal_workspace_name():
         )
     else:
         raise CustomError(
-            "Personal workspace is only available in interactive mode",
+            "Personal workspace is only available in user authentication mode",
             fab_constant.ERROR_INVALID_OPERATION,
         )
 

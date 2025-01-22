@@ -84,12 +84,14 @@ class FabricElement:
     def get_path(self) -> str:
         if self.get_parent() is None:
             return "/"
-        return f"{self.get_parent().get_path()}/{self.get_name()}".replace("//", "/")
+    
+        name_scaped = self.get_name().replace('/', '\/')
+        return f"{self.get_parent().get_path().rstrip('/')}/{name_scaped}"
 
     def get_path_id(self) -> str:
         if self.get_parent() is None:
             return "/"
-        return f"{self.get_parent().get_path_id()}/{self.get_id()}".replace("//", "/")
+        return f"{self.get_parent().get_path_id().rstrip('/')}/{self.get_id()}"
 
     def get_tenant(self) -> Any:
         if self.get_type() == FabricElementType.TENANT:
@@ -145,9 +147,7 @@ class Workspace(_BaseWorkspace):
     @staticmethod
     def validate_name(name) -> tuple[str, WorkspaceType]:
         # Workspace name should be in the format <name>.Workspace or <name>.Personal
-        # Workspace name can only contain alphanumeric characters, spaces, underscores, and hyphens
-        # Workspace name should not end with a space
-        pattern = r"^([a-zA-Z0-9 _-]+[a-zA-Z0-9_-]+)\.(\w+)$"
+        pattern = r"^(.+)\.(\w+)$"
         match = re.match(pattern, name, re.IGNORECASE)
         if match:
             # Capitalize the first letter of the workspace type
