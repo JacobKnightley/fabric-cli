@@ -149,6 +149,7 @@ fab:/ws1.Workspace$ import rep1_i.Report -i /tmp/export1/rep1.Report -f
 fab:/ws1.Workspace$ import sem1_i.SemanticModel -i /tmp/export1/sem1.SemanticModel -f
 fab:/ws1.Workspace$ import kqldb1_i.KQLDatabase -i /tmp/export1/kqldb1.KQLDatabase -f
 fab:/ws1.Workspace$ import kqlqs1_i.KQLQueryset -i /tmp/export1/kqlqs1.KQLQueryset -f
+fab:/ws1.Workspace$ import kqldash1_i.KQLDashboard -i /tmp/export1/kqldash1.KQLDashboard -f
 fab:/ws1.Workspace$ import kqldb1_i.Eventhouse -i /tmp/export1/kqldb1_auto.Eventhouse -f
 fab:/ws1.Workspace$ import mir1_i.MirroredDatabase -i /tmp/export1/mir1.MirroredDatabase -f
 fab:/ws1.Workspace$ import ref1_i.Reflex -i /tmp/export1/ref1.Reflex -f

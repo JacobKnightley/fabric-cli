@@ -100,7 +100,7 @@ def _get_payload_for_item_type(path, item: Item):
 
 def _build_payload(input_path):
     """Recursively traverses the directory and builds the payload structure."""
-
+    
     directory = input_path
 
     parts = []

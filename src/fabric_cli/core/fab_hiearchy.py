@@ -436,6 +436,7 @@ class Item(_BaseItem):
                 | ItemType.EVENTHOUSE
                 | ItemType.KQL_DATABASE
                 | ItemType.MIRRORED_DATABASE
+                | ItemType.REFLEX
             ):
                 return {
                     "type": str(self.get_item_type()),

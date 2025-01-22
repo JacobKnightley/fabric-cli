@@ -428,6 +428,12 @@ def mock_print_warning():
         yield mock
 
 
+@pytest.fixture()
+def mock_print_grey():
+    with patch("fabric_cli.utils.fab_ui.print_grey") as mock:
+        yield mock
+
+
 @pytest.fixture
 def mock_fab_logger_log_error():
     with patch("fabric_cli.core.fab_logger.log_error") as mock:
