@@ -341,7 +341,7 @@ def _check_fabric_capacity(virtual_ws_item: VirtualWorkspaceItem):
         # Chek that the capacity sku matches the expression F\d+
         if not re.match(r"F\d+", _capacity.get("sku", "Unknown")):
             raise CustomError(
-                f"Capacity {virtual_ws_item.get_name()} is not a valid Fabric capacity. Only Fabric capacities are supported.",
+                f"Capacity {virtual_ws_item.get_name()} is not a F SKU. Only Fabric capacities are supported",
                 fab_constant.WARNING_NON_FABRIC_CAPACITY,
             )
     else:

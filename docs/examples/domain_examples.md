@@ -59,7 +59,7 @@ fab:/$ ls .domains -l
 ```
 
 ### Creating a domain
-Create a domain. Use optional parameters with `-P` as needed.
+Create a domain. Use optional parameters with `-P` as needed. Note that a domain can only have a parent if that parent domain has no parent itself.
 
 - Optional params: `description`, `parentDomainName`. Parameters are case insensitive.
 

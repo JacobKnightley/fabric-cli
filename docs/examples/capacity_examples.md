@@ -6,7 +6,7 @@ Supported commands: `desc .Capacity`
 
 - [Navigating to a capacity](#navigating-to-a-capacity)
 - [Checking if a capacity exists](#checking-if-a-capacity-exists)
-- [Getting and querying capacity details](#getting-capacity-details)
+- [Getting and querying capacity details](#getting-and-querying-capacity-details)
 - [Listing capacities](#listing-capacities)
 - [Creating a capacity](#creating-a-capacity)
 - [Removing a capacity](#removing-a-capacity)
@@ -41,7 +41,7 @@ fab:/$ exists .capacities/capac1_.Capacity
 ```
 
 ### Getting and querying capacity details
-Retrieve and query capacity details with `-q` ([JMESPath](https://jmespath.org/) query).
+Retrieve and query capacity details with `-q` ([JMESPath](https://jmespath.org/) query). Output the result to a local path or `Lakehouse/Files` with `-o`. Only works with F SKUs.
 
 ```
 # get JSON properties
@@ -125,7 +125,7 @@ Stopping 'capac1.Capacity'...
 ```
 
 ### Assigning a capacity to a workspace
-Assign a started capacity to a workspace with `-W`. Use `-f` to force.
+Assign an active capacity to a workspace with `-W`. Use `-f` to force. Note that capacity must reside in the default tenant region for assignment.
 
 ```
 fab:/$ assign .capacities/capac1.Capacity -W ws1.Workspace -f
