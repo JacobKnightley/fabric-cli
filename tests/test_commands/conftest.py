@@ -22,6 +22,7 @@ from fabric_cli.core.fab_types import (
 )
 import fabric_cli.fs.fab_fs_mkdir as fab_fs_mkdir
 import fabric_cli.fs.fab_fs_rm as fab_fs_rm
+import fabric_cli.fs.fab_fs_ln as fab_ln
 import fabric_cli.fs.fab_fs_import as fab_fs_import
 from fabric_cli.utils import fab_handle_context as handle_context
 from fabric_cli.utils.fab_auth import FabAuth
@@ -155,14 +156,13 @@ def workspace(vcr_instance):
         yield EntityMetadata(display_name, workspace_name, workspace_path)
         rm(workspace_path)
 
-
 @pytest.fixture
 def item_factory(vcr_instance, cassette_name, workspace):
     # Keep track of all items created during this test
     created_items = []
 
     def _create_item(
-        type: ItemType, workspace_path=workspace.full_path, content_path=None
+        type: ItemType, workspace_path=workspace.full_path, content_path=None, should_clean=True
     ):
         """
         Actually creates the item resource and returns an EntityMetadata object.
@@ -179,7 +179,8 @@ def item_factory(vcr_instance, cassette_name, workspace):
 
         # Build the metadata for the created resource
         metadata = EntityMetadata(generated_name, item_name, item_path)
-        created_items.append(metadata)
+        if should_clean:
+            created_items.append(metadata)
         return metadata
 
     yield _create_item
@@ -187,7 +188,6 @@ def item_factory(vcr_instance, cassette_name, workspace):
     # Remove all items in inverse order of creation to avoid dependencies
     for metadata in reversed(created_items):
         rm(metadata.full_path)
-
 
 @pytest.fixture
 def virtual_item_factory(
@@ -252,10 +252,10 @@ def virtual_item_factory(
                     str(type),
                     virtual_item_name,
                 )
-                mkdir(virtual_item_path)
+                mkdir(virtual_item_path, params)
 
             case _:
-                mkdir(virtual_item_path)
+                mkdir(virtual_item_path, params)
 
         # Build the metadata for the created resource
         metadata = EntityMetadata(generated_name, virtual_item_name, virtual_item_path)
@@ -268,20 +268,6 @@ def virtual_item_factory(
     # Teardown: remove everything we created during the test
     for metadata in created_virtual_items:
         rm(metadata.full_path)
-
-
-@pytest.fixture()
-def notebook(vcr_instance, cassette_name, lakehouse):
-    state_config.set_config(fab_constant.FAB_CACHE_ENABLED, "0")
-    # For function-level fixtures, use the test's specific recording file
-    notebook_name = f"{generate_random_string(vcr_instance, cassette_name)}.Notebook"
-    notebook_path = os.path.join(workspace, notebook_name)
-
-    mkdir(notebook_path)
-    # TODO: Check if we need to assign the lakehouse to the notebook
-    yield notebook_path
-    rm(notebook_path)
-
 
 @pytest.fixture
 def workspace_factory(vcr_instance, cassette_name):
@@ -311,7 +297,6 @@ def workspace_factory(vcr_instance, cassette_name):
     # Teardown: remove everything we created during the test
     for metadata in created_workspaces:
         rm(metadata.full_path)
-
 
 @pytest.fixture
 def virtual_workspace_item_factory(vcr_instance, cassette_name):

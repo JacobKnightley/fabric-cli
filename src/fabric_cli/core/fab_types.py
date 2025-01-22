@@ -363,9 +363,17 @@ ITMutablePropMap: dict[ItemType, List[dict[str, str]]] = {
             "semanticModelId": "definition.parts[0].payload.datasetReference.byConnection.pbiModelDatabaseName"
         },
     ],
-    # ItemType.SPARK_JOB_DEFINITION: [
-    #     {"payload": "definition.parts[0].payload"},
-    # ],
+    ItemType.SPARK_JOB_DEFINITION: [
+        {
+            "payload": "definition.parts[0].payload",
+        },
+        {
+            "definition.parts[0].payload.defaultLakehouseArtifactId": "definition.parts[0].payload.defaultLakehouseArtifactId",
+        },
+        {
+            "definition.parts[0].payload.executableFile": "definition.parts[0].payload.executableFile",
+        }
+    ],
 }
 
 
