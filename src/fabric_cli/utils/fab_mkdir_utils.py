@@ -545,3 +545,27 @@ def lowercase_keys(data):
         return [lowercase_keys(item) for item in data]
     else:
         return data
+
+
+def validate_spark_pool_params(params):
+    # Node size options
+    allowed_node_sizes = {"small", "medium", "large", "xlarge", "xxlarge"}
+
+    # Validate and set nodesize
+    if params.get("nodesize"):
+        nodesize = params.get("nodesize").lower()
+        if nodesize not in allowed_node_sizes:
+            raise CustomError(
+                f"Invalid nodesize '{nodesize}'. Allowed values are: {', '.join(allowed_node_sizes)}",
+                fab_constant.ERROR_INVALID_INPUT,
+            )
+
+    # Validate autoscale
+    if params.get("autoscale.maxnodecount") and params.get("autoscale.minnodecount"):
+        if int(params.get("autoscale.maxnodecount")) < int(
+            params.get("autoscale.minnodecount")
+        ):
+            raise CustomError(
+                "maxNodeCount must be >= minNodeCount",
+                fab_constant.ERROR_INVALID_INPUT,
+            )

@@ -585,39 +585,41 @@ def _mkdir_spark_pool(spark_pool: VirtualItem, args):
 
     # For autoscale, if only minNodeCount is provided, disable autoscale
     # If maxNodeCount is provided, enable autoscale
+
+    payload: Dict = {
+        "name": f"{spark_pool.get_short_name()}",
+        "nodeFamily": "MemoryOptimized",
+        "nodeSize": "Small",
+        "autoScale": {"enabled": True, "minNodeCount": 1, "maxNodeCount": 1},
+        "dynamicExecutorAllocation": {
+            "enabled": False,
+            "minExecutors": 1,
+            "maxExecutors": 1,
+        },
+    }
+
+    # Remove all unwanted keys from the params
+    utils.remove_keys_from_dict(args.params, ["displayName"])
+
+    # Lowercase params and validate
+    params = args.params
+    mkdir_utils.validate_spark_pool_params(params)
+
     try:
-        payload: Dict = {
-            "name": f"{spark_pool.get_short_name()}",
-            "nodeFamily": "MemoryOptimized",
-            "nodeSize": "Small",
-            "autoScale": {"enabled": True, "minNodeCount": 1, "maxNodeCount": 1},
-            "dynamicExecutorAllocation": {
-                "enabled": False,
-                "minExecutors": 1,
-                "maxExecutors": 1,
-            },
-        }
-
-        # Remove all unwanted keys from the params
-        utils.remove_keys_from_dict(args.params, ["displayName"])
-
-        # Lowercase params
-        params = args.params
-
-        if params.get("autoscale"):
+        if params.get("autoscale.minnodecount") or params.get("autoscale.maxnodecount"):
             payload["autoScale"]["enabled"] = False
 
-            if params.get("autoscale").get("minnodecount"):
+            if params.get("autoscale.minnodecount"):
                 payload["autoScale"]["minNodeCount"] = int(
-                    params["autoscale"]["minnodecount"]
+                    params.get("autoscale.minnodecount")
                 )
             else:
                 payload["autoScale"]["minNodeCount"] = 1
 
-            if params.get("autoscale").get("maxnodecount"):
+            if params.get("autoscale.maxnodecount"):
                 payload["autoScale"]["enabled"] = True
                 payload["autoScale"]["maxNodeCount"] = int(
-                    params["autoscale"]["maxnodecount"]
+                    params.get("autoscale.maxnodecount")
                 )
             else:
                 payload["autoScale"]["maxNodeCount"] = payload["autoScale"][
@@ -628,18 +630,8 @@ def _mkdir_spark_pool(spark_pool: VirtualItem, args):
             f"Invalid parameter values: {e}", fab_constant.ERROR_INVALID_INPUT
         )
 
-    # Node size options
-    allowed_node_sizes = {"small", "medium", "large", "xlarge", "xxlarge"}
-
-    # Validate and set nodesize
     if params.get("nodesize"):
-        nodesize = params.get("nodesize").lower()
-        if nodesize not in allowed_node_sizes:
-            raise CustomError(
-                f"Invalid nodesize '{nodesize}'. Allowed values are: {', '.join(allowed_node_sizes)}",
-                fab_constant.ERROR_INVALID_INPUT,
-            )
-        payload["nodeSize"] = nodesize
+        payload["nodeSize"] = params.get("nodesize").lower()
 
     json_payload = json.dumps(payload)
     args.ws_id = spark_pool.get_workspace_id()

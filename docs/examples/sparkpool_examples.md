@@ -83,7 +83,7 @@ fab:/ws1.Workspace/.sparkpools$ rm pool3.SparkPool -f
 ```
 
 ### Setting and updating Spark pool properties
-Set Spark pool properties. Use `-f` to force.
+Set Spark pool properties. Use `-f` to force. Properties are case sensitive.
 
 - Supported properties: `name`, `nodeSize`, `autoScale.enabled`, `autoScale.minNodeCount` and `autoScale.maxNodeCount`.
 
