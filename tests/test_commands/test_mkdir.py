@@ -1021,42 +1021,42 @@ class TestMkdir:
 
     # region Gateways
 
-    # def test_mkdir_gateway_with_params_success(
-    #    self,
-    #    mock_print_done,
-    #    mock_questionary_print,
-    #    vcr_instance,
-    #    cassette_name,
-    # ):
-    #    gateway_display_name = generate_random_string(vcr_instance, cassette_name)
-    #    gateway_full_path = os.path.join(
-    #        ".gateways", gateway_display_name + ".Gateway"
-    #    )
-    #    mkdir(gateway_full_path, params=[f"capacity={get_static_data().capacity.name},virtualNetworkName={get_static_data().vnet.name},subnetName={get_static_data().vnet.subnet}"])
-    #
-    #    # Assert
-    #    mock_print_done.assert_called_once()
-    #    assert gateway_display_name in mock_print_done.call_args[0][0]
-    #
-    #    get(gateway_full_path, query=".")
-    #    #assert (
-    #    #    f'"displayName": "{gateway_display_name}"'
-    #    #    in mock_questionary_print.call_args[0][0]
-    #    #)
-    #    #assert (
-    #    #    f'"type": "SQL"'
-    #    #    in mock_questionary_print.call_args[0][0]
-    #    #)
-    #    #assert (
-    #    #    f'"connectivityType": "ShareableCloud"'
-    #    #    in mock_questionary_print.call_args[0][0]
-    #    #)
-    #    #assert (
-    #    #    f'"path": "{get_static_data().sql_server.server}.database.windows.net;{get_static_data().sql_server.database}",'
-    #    #    in mock_questionary_print.call_args[0][0]
-    #    #)
-    #    # Cleanup
-    #    rm(gateway_full_path)
+    def test_mkdir_gateway_with_params_success(
+        self,
+        mock_print_done,
+        mock_questionary_print,
+        vcr_instance,
+        cassette_name,
+    ):
+        gateway_display_name = generate_random_string(vcr_instance, cassette_name)
+        gateway_full_path = os.path.join(
+            ".gateways", gateway_display_name + ".Gateway"
+        )
+        mkdir(gateway_full_path, params=[f"capacity={get_static_data().capacity.name},virtualNetworkName={get_static_data().vnet.name},subnetName={get_static_data().vnet.subnet}"])
+    
+        # Assert
+        mock_print_done.assert_called_once()
+        assert gateway_display_name in mock_print_done.call_args[0][0]
+    
+        get(gateway_full_path, query=".")
+        assert (
+            f'"displayName": "{gateway_display_name}"'
+            in mock_questionary_print.call_args[0][0]
+        )
+        assert (
+            f'"inactivityMinutesBeforeSleep": 30'
+            in mock_questionary_print.call_args[0][0]
+        )
+        assert (
+            f'"virtualNetworkName": "{get_static_data().vnet.name}"'
+            in mock_questionary_print.call_args[0][0]
+        )
+        assert (
+            f'"subnetName": "{get_static_data().vnet.subnet}"'
+            in mock_questionary_print.call_args[0][0]
+        )
+        # Cleanup
+        rm(gateway_full_path)
 
     # endregion
 
