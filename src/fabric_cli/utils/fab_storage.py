@@ -193,7 +193,13 @@ def do_output(data, file_name, args):
     export_path["path"] = _create_get_export_file_name(
         f"{export_path['path']}/{file_name}"
     )
-    utils_ui.print_grey(f"Exporting result to '{export_path['path']}'...")
+
+    file_path = export_path["path"]
+    _, is_json = _validate_json(data)
+    if is_json:
+        file_path = file_path + ".json"
+
+    utils_ui.print_grey(f"Exporting result to '{file_path}'...")
     write_to_storage(export_path, data)
 
 

@@ -181,11 +181,11 @@ def _ls_domains(vws: VirtualWorkspace, args, show_details):
     fab_logger.log_warning(fab_constant.WARNING_FABRIC_ADMIN_ROLE)
     domains = utils_mem_store.get_domains(vws.get_tenant())
     sorted_domains = sorted(
-        [{"displayName": d.get_name(), "id": d.get_id()} for d in domains],
-        key=lambda item: item["displayName"],
+        [{"name": d.get_name(), "id": d.get_id()} for d in domains],
+        key=lambda item: item["name"],
     )
 
-    base_cols = ["displayName"]
+    base_cols = ["name"]
 
     if show_details:
         domains_detail_cols = [
