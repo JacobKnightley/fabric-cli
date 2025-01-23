@@ -352,11 +352,10 @@ ITJobMap: dict[ItemType, FabricJobType] = {
 ITMutablePropMap: dict[ItemType, List[dict[str, str]]] = {
     ItemType.NOTEBOOK: [
         {
-            "defaultEnvironment": "definition.parts[0].payload.metadata.dependencies.environment"
+            "environment": "definition.parts[0].payload.metadata.dependencies.environment"
         },
-        {
-            "defaultLakehouse": "definition.parts[0].payload.metadata.dependencies.lakehouse"
-        },
+        {"lakehouse": "definition.parts[0].payload.metadata.dependencies.lakehouse"},
+        {"warehouse": "definition.parts[0].payload.metadata.dependencies.warehouse"},
     ],
     ItemType.REPORT: [
         {

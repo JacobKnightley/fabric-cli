@@ -287,17 +287,31 @@ Note: do not delete the item, but delete the parent if a `KQLDatabase` or `Seman
 ### Setting and updating item properties
 Set item properties. All [items supporting the get command](#getting-and-querying-item-details) allow setting `displayName` and `description`. For item-specific properties, see below. Use `-f` to force updates. Properties are case sensitive.
 
-- `.Notebook`: `defaultLakehouse`, `defaultEnvironment` TODO
+- `.Notebook`: `lakehouse`, `environment`, and `warehouse`
 - `.Report`: `semanticModelId`
-- `.SparkJobDefinition`: `payload` TODO
+- `.SparkJobDefinition`: `payload`
 
 ```
 # rename items
 fab:/ws1.Workspace$ set nb2.Notebook -q displayName -i nb2ren
 fab:/ws1.Workspace$ set lh2.Lakehouse -q displayName -i lh2ren
 
-# rebind a report to a semantic model
-fab:/ws1.Workspace$ set rep1.report -q semanticModelId -i 7b0ae03b-563d-42a2-8fd3-c655fa468dfe
+# set description 
+fab:/ws1.Workspace$ set nb2ren.Notebook -q description -i "my desc" -f
+fab:/ws1.Workspace$ set lh2ren.Lakehouse -q description -i "my desc" -f
+
+# [report] rebind to a semantic model
+fab:/ws1.Workspace$ set rep1.Report -q semanticModelId -i 7b0ae03b-563d-42a2-8fd3-c655fa468dfe
+fab:/ws1.Workspace$ set rep1.Report -q semanticModelId -i a38424e8-af08-4657-bffe-2c37b53b8d53
+
+# [notebook] rebind or set a default lakehouse
+fab:/ws1.Workspace$ set nb1.Notebook -q lakehouse -i {"known_lakehouses": [{"id": "82549658-98f4-405f-be96-96c3ad75054f"}],"default_lakehouse": "82549658-98f4-405f-be96-96c3ad75054f","default_lakehouse_name": "lh1a","default_lakehouse_workspace_id": "762811e8-e364-4817-9557-f2ca363661cb"} -f
+
+# [notebook] rebind or set a default environment
+fab:/ws1.Workspace$ set nb1.Notebook -q environment -i {"environmentId": "fc238f0f-18de-457f-87d1-8aa0b825ae95", "workspaceId": "762811e8-e364-4817-9557-f2ca363661cb"} -f
+
+# [notebook] rebind or set a default warehouse
+fab:/ws1.Workspace$ set nb1.Notebook -q warehouse -i {"known_warehouses": [{"id": "16871e76-cb30-437f-a41f-2747cf145b8a", "type": "Datawarehouse"}], "default_warehouse": "16871e76-cb30-437f-a41f-2747cf145b8a"} -f
 ```
 
 ### Managing item permissions

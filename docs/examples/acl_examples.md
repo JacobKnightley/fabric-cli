@@ -74,7 +74,6 @@ fab:/$ acl get ws1.Workspace/lh1.Lakehouse -o /ws1.Workspace/lh1.Lakehouse/Files
 ### Getting OneLake permissions details for Lakehouse
 Retrieve and query OneLake RBAC permissions with `-q` ([JMESPath](https://jmespath.org/) query). Output the result to a local path or `Lakehouse/Files` with `-o`.
 
-
 ```
 # get JSON properties
 fab:/$ acl get ws1.Workspace/lh1.Lakehouse/Files

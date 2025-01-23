@@ -313,7 +313,7 @@ $ fab -c "auth [subcommand] [flags]"
 | `logout` | Log out of a Fabric account | `auth logout` |
 | `status` | Display active account and authentication state | `auth status` |
 
-The default authentication mode is a web-based browser flow (interactive). After completion, an authentication token will be stored in a plain text file in the package's installation directory. This token can be used for future requests, so it's crucial to set proper permissions on the file to prevent unauthorized access.
+The default authentication mode uses an interactive web-based browser flow. Once complete, the authentication token is stored in an encrypted file in the package's installation directory. If OS encryption isn't available, you can store the token in plain text by setting `config set fab_encryption_fallback_enabled true`. This token enables future requests, so ensure the file has proper permissions to prevent unauthorized access.
 
 Alternatively, fab can use the authentication token found in environment variables. This method is most suitable for "headless" use of fab such as in automation. Set `FAB_TOKEN`, `FAB_TOKEN_ONELAKE`, `FAB_TOKEN_AZURE` and `FAB_TENANT_ID` [environment variables] - see all [environment variables](environment.md#environment-variables).
 

@@ -33,7 +33,7 @@ fab:/$ auth login
 ? How would you like to authenticate Fabric CLI? Service principal authentication
 ! Ensure tenant setting is enabled for Service Principal auth
 
-# command_line mode, only auth supported without -c
+# command_line mode, only auth commands supported without -c
 ~$ fab auth login -u <client_id> -p <client_secret> --tenant <tenant_id>
 
 # using -c

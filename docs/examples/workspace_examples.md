@@ -29,6 +29,13 @@ fab:/ws1.Workspace/lh1.Lakehouse$ cd /ws1.workspace
 # use relative path
 fab:/ws1.Workspace/lh1.Lakehouse$ cd ../../ws1.Workspace
 * Switched to 'ws1.Workspace'
+
+# navigate to Personal workspace
+fab:/$ cd My workspace.Personal
+* Switched to 'My workspace.Personal'
+
+fab:/$ cd ~
+* Switched to 'My workspace.Personal'
 ```
 
 ### Copying workspace items to another one

@@ -60,6 +60,7 @@ def exec_command(args, context: OneLakeItem):
 
         utils_ln.validate_shortcut_name(args.name)
 
+        utils_ui.print_grey("Creating a new Shortcut...")
         if args.target is not None:
             _create_shortcut_from_target(args)
         else:
@@ -92,4 +93,6 @@ def _create_shortcut_from_json(args, target_json):
         "target": {args.type: target_json},
     }
     response = shortcut_api.create_shortcut(args, payload)
-    utils_ui.print_done(f"{args.command_path}: shortcut created \n{response.text}")
+
+    if response.status_code in (200, 201):
+        utils_ui.print_done(f"'{args.name}.Shortcut' created")

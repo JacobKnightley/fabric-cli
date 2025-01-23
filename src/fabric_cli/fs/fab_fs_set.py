@@ -37,7 +37,7 @@ JMESPATH_UPDATE_WORKSPACE = [
     "displayName",
     "sparkSettings",
 ]
-JMESPATH_UPDATE_SHORTCUT = ["name"]
+JMESPATH_UPDATE_SHORTCUT = ["name", "target"]
 JMESPATH_UPDATE_SPARKPOOL = [
     "name",
     "nodeSize",
@@ -329,6 +329,7 @@ def _set_domain(virtual_ws_item: VirtualWorkspaceItem, args):
 # Items
 def _set_item(item: Item, args):
 
+    force = args.force
     query = args.query
 
     utils_set.validate_expression(query, item.get_mutable_properties())
@@ -343,7 +344,7 @@ def _set_item(item: Item, args):
         args.command_path,
     )
 
-    if args.force or utils_ui.prompt_confirm():
+    if force or utils_ui.prompt_confirm():
 
         query_value = item.get_property_value(query)
 

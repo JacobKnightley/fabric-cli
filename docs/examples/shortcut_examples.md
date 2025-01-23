@@ -41,10 +41,10 @@ fab:/ws1.Workspace/lh1.Lakehouse$ get Tables/ext_table.Shortcut -q . -o /tmp
 Create shortcuts in lakehouse /Files or /Tables sections. Use `-f` to force (uses GenerateUniqueName). `--target` is for internal OneLake shortcuts; for external ones, use `--type` (adlsGen2, amazonS3, dataverse, googleCloudStorage, oneLake, s3Compatible) and input inline payload with `-i`.
 
 ```
-# create a shortcut in the /Files section
+# create an internal shortcut in the /Files section
 fab:/ws1.Workspace/lh1.Lakehouse$ ln Files/scut.Shortcut --type oneLake --target ../../_wsfabcli.Workspace/lakehouse.lakehouse/Files
 
-# create a shortcut in the /Tables section
+# create an external shortcut in the /Tables section
 fab:/ws1.Workspace/lh1.Lakehouse$ ln Tables/ext_table.Shortcut --type adlsGen2 -i {"location": "https://<storage_name>.dfs.core.windows.net/", "subpath": "sampledata/covid", "connectionId": "40c6aa71-de09-48d3-bd8d-1afee62445bd"}
 ```
 

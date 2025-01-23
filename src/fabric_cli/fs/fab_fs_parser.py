@@ -241,8 +241,13 @@ def register_get_parser(subparsers):
         "# get report properties and output",
         "$ get ws1.Workspace/rep1.Report -q <jmespath> -o <export_path>",
     ]
+    get_learnmore = [
+        "Tip: Run `get <path>` to view queryable JSON properties (e.g. get ws1.Workspace)"
+    ]
 
-    get_parser = subparsers.add_parser("get", fab_examples=get_examples)
+    get_parser = subparsers.add_parser(
+        "get", fab_examples=get_examples, fab_learnmore=get_learnmore
+    )
     get_parser.add_argument("path", nargs="+", type=str, help="Directory path")
     get_parser.add_argument(
         "-q",
@@ -276,7 +281,7 @@ def register_get_parser(subparsers):
 def register_import_parser(subparsers):
     import_examples = [
         "# import a notebook from a local directory",
-        "$ import imp.Notebook -i /tmp/nb1.Notebook .\n",
+        "$ import imp.Notebook -i /tmp/nb1.Notebook\n",
         "# import a pipeline from a local directory",
         "$ import pip.Notebook -i /tmp/pip1.DataPipeline -f",
     ]
@@ -298,9 +303,19 @@ def register_import_parser(subparsers):
 
 # Command for 'set'
 def register_set_parser(subparsers):
-    set_examples = []
+    set_examples = [
+        "# rename a workspace",
+        "$ set ws2.Workspace -q displayName -i ws2r\n",
+        "# assign a custom pool",
+        "$ set ws2r.workspace -q sparkSettings.pool.defaultPool -i <inline_json_w_id_name_type> -f",
+    ]
+    set_learnmore = [
+        "Tip: Run `set <path> -q check -i empty` to see updatable  properties (e.g. set ws1.Workspace -q check -i empty)"
+    ]
 
-    set_parser = subparsers.add_parser("set", fab_examples=set_examples)
+    set_parser = subparsers.add_parser(
+        "set", fab_examples=set_examples, fab_learnmore=set_learnmore
+    )
     set_parser.add_argument("path", nargs="+", type=str, help="Directory path")
     set_parser.add_argument(
         "-q",
@@ -331,7 +346,12 @@ def register_clear_parser(subparsers):
 # Command for 'ln' ('mklink')
 def register_ln_parser(subparsers):
     ln_aliases = ["mklink"]
-    ln_examples = []
+    ln_examples = [
+        "# create a shortcut in the /Files section",
+        "$ ln Files/scut.Shortcut --type oneLake --target ../../_wsfabcli.Workspace/lakehouse.lakehouse/Files\n",
+        "# create an external shortcut in the /Tables section",
+        "$ ln Tables/ext_table.Shortcut --type adlsGen2 -i <inline_json_w_location_subpath_connectionid>",
+    ]
 
     ln_parser = subparsers.add_parser(
         "ln", aliases=ln_aliases, fab_examples=ln_examples, fab_aliases=ln_aliases

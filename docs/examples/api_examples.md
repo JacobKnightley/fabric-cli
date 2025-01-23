@@ -35,7 +35,7 @@ fab:/$ api -A storage ws1/lh1.Lakehouse/Files -P resource=filesystem,recursive=f
 ```
 
 ### Interacting with ARM API for Fabric Capacities
-Interaction with [Azure Resource Manager (ARM) REST API for Fabric capacities](https://learn.microsoft.com/rest/api/microsoftfabric/) from CLI with azure audience.
+Interact with [Azure Resource Manager (ARM) REST API for Fabric capacities](https://learn.microsoft.com/rest/api/microsoftfabric/) from CLI with azure audience.
 
 ```
 # list by subscription

@@ -2,14 +2,13 @@
 
 Supported commands: `table -h`
 
-- [Checking Delta table schema]()
-- [Loading parquet/csv data into a Lakehouse Delta table]()
-- [Optimizing Lakehouse Delta tables]()
-- [Vacuuming Lakehouse Delta tables]()
+- [Checking Delta table schema](#checking-delta-table-schema)
+- [Loading parquet/csv data into a Lakehouse Delta table](#loading-parquetcsv-data-into-a-lakehouse-delta-table)
+- [Optimizing Lakehouse Delta tables](#optimizing-lakehouse-delta-tables)
+- [Vacuuming Lakehouse Delta tables](#vacuuming-lakehouse-delta-tables)
 
 ### Checking Delta table schema
 Display the schema of a Delta table in `.Lakehouse`, `.Warehouse`, `.MirroredDatabase`, `.SQLDatabase`, `.SemanticModel` (requires enable), and `.KQLDatabase` (requires enable).
-
 
 ```
 fab:/ws1.Workspace$ table schema lh1.Lakehouse/Tables/dbo/tdelta
@@ -20,9 +19,8 @@ fab:/ws1.Workspace$ table schema sm1.SemanticModel/Tables/tdelta
 fab:/ws1.Workspace$ table schema eh1.KQLDatabase/Tables/tdelta
 ```
 
-
 ### Loading parquet/csv data into a Lakehouse Delta table
-Load data into a Lakehouse table. Not yet supported in schema-enabled Lakehouse.
+Load data into a Lakehouse table. Not yet supported in schema-enabled Lakehouse. Lakehouse only.
 
 ```
 # [csv] load table from folder

@@ -53,6 +53,9 @@ def extract_json_schema(schema, definition=True):
 
 
 def _encode_payload(item_def):
+
+    is_ipynb = False
+
     # Check if item_def has the required structure
     if "definition" in item_def and "parts" in item_def["definition"]:
         for part in item_def["definition"]["parts"]:
@@ -64,6 +67,10 @@ def _encode_payload(item_def):
                 # Only encode if the path ends with .json or .ipynb
                 # if path.endswith(".json") or path.endswith(".ipynb") or path.endswith(".pbir"):
                 # Check if the payload is a dictionary and needs to be encoded
+
+                if path.endswith(".ipynb"):
+                    is_ipynb = True
+
                 if isinstance(payload, dict):
                     # Convert the payload to a JSON string
                     payload_json = json.dumps(payload)
@@ -85,6 +92,9 @@ def _encode_payload(item_def):
             # Recursively check for nested parts if applicable
             if "nested_parts" in part:
                 _encode_payload(part["nested_parts"])
+
+    if is_ipynb:
+        item_def["definition"]["format"] = "ipynb"
 
     return item_def
 
