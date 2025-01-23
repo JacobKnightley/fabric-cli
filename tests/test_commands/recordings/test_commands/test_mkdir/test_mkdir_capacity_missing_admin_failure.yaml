@@ -11,13 +11,15 @@ interactions:
       Content-Type:
       - application/json
       User-Agent:
-      - ms-fabric-cli-test
+      - ms-fabric-cli-test/0.1.4
     method: GET
     uri: https://api.fabric.microsoft.com/v1/capacities
   response:
     body:
       string: '{"value":[{"id":"584ed24c-e53c-445d-a4b5-d1fc23d7268b","displayName":"testcap","sku":"F2","region":"West
         Europe","state":"Inactive"},{"id":"64793b60-b7d2-470e-b35e-8c29a2434af9","displayName":"fabriccli","sku":"F16","region":"West
+        Europe","state":"Active"},{"id":"679bacb5-ad98-49b4-8fa1-8f8c78d13aba","displayName":"fabclitzzocuqrod","sku":"F2","region":"West
+        Europe","state":"Active"},{"id":"8c46ac08-f61a-48b1-8dce-ebb72ec30ed1","displayName":"erandomcapacity","sku":"F4","region":"West
         Europe","state":"Active"}]}'
     headers:
       Access-Control-Expose-Headers:
@@ -27,15 +29,15 @@ interactions:
       Content-Encoding:
       - gzip
       Content-Length:
-      - '188'
+      - '270'
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Thu, 09 Jan 2025 15:20:34 GMT
+      - Wed, 22 Jan 2025 14:52:10 GMT
       Pragma:
       - no-cache
       RequestId:
-      - 319db7e1-d1de-4e95-8de1-4baaec745f24
+      - 9a47ccf1-3eb0-4ff1-89f1-0502cd04e470
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:

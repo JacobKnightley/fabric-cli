@@ -1,4 +1,5 @@
 import argparse
+import datetime
 import logging
 import os
 import re
@@ -145,7 +146,8 @@ def workspace(vcr_instance):
         display_name = generate_random_string(
             vcr_instance,
             cassette_name,
-            prefix="fabriccli_defaultworkspacepertestclass_",
+            prefix="fabriccli_WorkspacePerTestclass_",
+            type="workspace"
         )
         workspace_name = f"{display_name}.Workspace"
         workspace_path = f"/{workspace_name}"

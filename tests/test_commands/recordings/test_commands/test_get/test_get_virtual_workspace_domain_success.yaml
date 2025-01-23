@@ -11,13 +11,13 @@ interactions:
       Content-Type:
       - application/json
       User-Agent:
-      - ms-fabric-cli-test
+      - ms-fabric-cli-test/0.1.4
     method: GET
     uri: https://api.fabric.microsoft.com/v1/admin/domains
   response:
     body:
-      string: '{"domains":[{"id":"9217cbbe-fa77-49d3-a236-c0132a18253b","displayName":"aasa","description":"","parentDomainId":null,"contributorsScope":"AllTenant"},{"id":"d2b6a0bd-b7ae-4ced-88a4-55c43e55a498","displayName":"parent","description":"","parentDomainId":null,"contributorsScope":"AllTenant"},{"id":"0c4e024c-d4e6-444a-840f-56407f03c1fb","displayName":"child","description":"","parentDomainId":"d2b6a0bd-b7ae-4ced-88a4-55c43e55a498","contributorsScope":"AllTenant"},{"id":"b1280b79-d833-4812-8012-14031757180f","displayName":"child2","description":"test
-        child domain","parentDomainId":"d2b6a0bd-b7ae-4ced-88a4-55c43e55a498","contributorsScope":"AllTenant"},{"id":"cd9cebb0-ce13-497f-aa29-58bc6453e92b","displayName":"fabcli_68vYRfRK36","description":"","parentDomainId":null,"contributorsScope":"AllTenant"},{"id":"c8ee2559-5bc7-4084-8d30-5870a171898b","displayName":"domain1","description":"","parentDomainId":null,"contributorsScope":"AllTenant"},{"id":"432b08ce-01cb-4e3a-b228-affe62aa3185","displayName":"domain2","description":"","parentDomainId":"c8ee2559-5bc7-4084-8d30-5870a171898b","contributorsScope":"AllTenant"}]}'
+      string: '{"domains":[{"id":"9217cbbe-fa77-49d3-a236-c0132a18253b","displayName":"aasa","description":"","parentDomainId":null,"contributorsScope":"AdminsOnly"},{"id":"d2b6a0bd-b7ae-4ced-88a4-55c43e55a498","displayName":"parent","description":"","parentDomainId":null,"contributorsScope":"AllTenant"},{"id":"0c4e024c-d4e6-444a-840f-56407f03c1fb","displayName":"child","description":"","parentDomainId":"d2b6a0bd-b7ae-4ced-88a4-55c43e55a498","contributorsScope":"AllTenant"},{"id":"b1280b79-d833-4812-8012-14031757180f","displayName":"child2","description":"test
+        child domain","parentDomainId":"d2b6a0bd-b7ae-4ced-88a4-55c43e55a498","contributorsScope":"AllTenant"},{"id":"cd9cebb0-ce13-497f-aa29-58bc6453e92b","displayName":"fabcli_68vYRfRK36","description":"","parentDomainId":null,"contributorsScope":"AllTenant"},{"id":"c8ee2559-5bc7-4084-8d30-5870a171898b","displayName":"domain1","description":"","parentDomainId":null,"contributorsScope":"AllTenant"},{"id":"432b08ce-01cb-4e3a-b228-affe62aa3185","displayName":"domain2","description":"","parentDomainId":"c8ee2559-5bc7-4084-8d30-5870a171898b","contributorsScope":"AllTenant"},{"id":"e0393e47-c42a-4352-9bcf-cd83daaaffa4","displayName":"fabcliuyvndl7sw2_new","description":"","parentDomainId":null,"contributorsScope":"AllTenant"},{"id":"e590853b-973a-4885-8556-a93f62dbeeb2","displayName":"fabclizxr8veycfh_new","description":"","parentDomainId":null,"contributorsScope":"AllTenant"}]}'
     headers:
       Access-Control-Expose-Headers:
       - RequestId
@@ -26,15 +26,15 @@ interactions:
       Content-Encoding:
       - gzip
       Content-Length:
-      - '374'
+      - '458'
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Sun, 19 Jan 2025 09:09:51 GMT
+      - Wed, 22 Jan 2025 14:25:25 GMT
       Pragma:
       - no-cache
       RequestId:
-      - 0a7a4814-342d-482d-beab-ce1415dca183
+      - 3ec6f10d-b3da-480b-9a8d-8a048bdc1c34
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -62,12 +62,12 @@ interactions:
       Content-Type:
       - application/json
       User-Agent:
-      - ms-fabric-cli-test
+      - ms-fabric-cli-test/0.1.4
     method: POST
     uri: https://api.fabric.microsoft.com/v1/admin/domains
   response:
     body:
-      string: '{"id":"6153f5dd-4131-4fc8-be19-66d61bfb925c","displayName":"fabcli000001","description":"","parentDomainId":null,"contributorsScope":"AllTenant"}'
+      string: '{"id":"9f2c3fd1-ce62-49bb-9f7f-67678672ca61","displayName":"fabcli000001","description":"","parentDomainId":null,"contributorsScope":"AllTenant"}'
     headers:
       Access-Control-Expose-Headers:
       - RequestId,Location
@@ -80,13 +80,13 @@ interactions:
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Sun, 19 Jan 2025 09:09:50 GMT
+      - Wed, 22 Jan 2025 14:25:25 GMT
       Location:
-      - https://api.fabric.microsoft.com/v1/admin/domains/6153f5dd-4131-4fc8-be19-66d61bfb925c
+      - https://api.fabric.microsoft.com/v1/admin/domains/9f2c3fd1-ce62-49bb-9f7f-67678672ca61
       Pragma:
       - no-cache
       RequestId:
-      - b444f8d3-58d6-4a1f-a471-984b6f3081d7
+      - a7b0f2d3-6a95-4173-8e08-37f7f980e1eb
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -112,13 +112,13 @@ interactions:
       Content-Type:
       - application/json
       User-Agent:
-      - ms-fabric-cli-test
+      - ms-fabric-cli-test/0.1.4
     method: GET
     uri: https://api.fabric.microsoft.com/v1/admin/domains
   response:
     body:
-      string: '{"domains":[{"id":"9217cbbe-fa77-49d3-a236-c0132a18253b","displayName":"aasa","description":"","parentDomainId":null,"contributorsScope":"AllTenant"},{"id":"d2b6a0bd-b7ae-4ced-88a4-55c43e55a498","displayName":"parent","description":"","parentDomainId":null,"contributorsScope":"AllTenant"},{"id":"0c4e024c-d4e6-444a-840f-56407f03c1fb","displayName":"child","description":"","parentDomainId":"d2b6a0bd-b7ae-4ced-88a4-55c43e55a498","contributorsScope":"AllTenant"},{"id":"b1280b79-d833-4812-8012-14031757180f","displayName":"child2","description":"test
-        child domain","parentDomainId":"d2b6a0bd-b7ae-4ced-88a4-55c43e55a498","contributorsScope":"AllTenant"},{"id":"cd9cebb0-ce13-497f-aa29-58bc6453e92b","displayName":"fabcli_68vYRfRK36","description":"","parentDomainId":null,"contributorsScope":"AllTenant"},{"id":"c8ee2559-5bc7-4084-8d30-5870a171898b","displayName":"domain1","description":"","parentDomainId":null,"contributorsScope":"AllTenant"},{"id":"432b08ce-01cb-4e3a-b228-affe62aa3185","displayName":"domain2","description":"","parentDomainId":"c8ee2559-5bc7-4084-8d30-5870a171898b","contributorsScope":"AllTenant"},{"id":"6153f5dd-4131-4fc8-be19-66d61bfb925c","displayName":"fabcli000001","description":"","parentDomainId":null,"contributorsScope":"AllTenant"}]}'
+      string: '{"domains":[{"id":"9217cbbe-fa77-49d3-a236-c0132a18253b","displayName":"aasa","description":"","parentDomainId":null,"contributorsScope":"AdminsOnly"},{"id":"d2b6a0bd-b7ae-4ced-88a4-55c43e55a498","displayName":"parent","description":"","parentDomainId":null,"contributorsScope":"AllTenant"},{"id":"0c4e024c-d4e6-444a-840f-56407f03c1fb","displayName":"child","description":"","parentDomainId":"d2b6a0bd-b7ae-4ced-88a4-55c43e55a498","contributorsScope":"AllTenant"},{"id":"b1280b79-d833-4812-8012-14031757180f","displayName":"child2","description":"test
+        child domain","parentDomainId":"d2b6a0bd-b7ae-4ced-88a4-55c43e55a498","contributorsScope":"AllTenant"},{"id":"cd9cebb0-ce13-497f-aa29-58bc6453e92b","displayName":"fabcli_68vYRfRK36","description":"","parentDomainId":null,"contributorsScope":"AllTenant"},{"id":"c8ee2559-5bc7-4084-8d30-5870a171898b","displayName":"domain1","description":"","parentDomainId":null,"contributorsScope":"AllTenant"},{"id":"432b08ce-01cb-4e3a-b228-affe62aa3185","displayName":"domain2","description":"","parentDomainId":"c8ee2559-5bc7-4084-8d30-5870a171898b","contributorsScope":"AllTenant"},{"id":"e0393e47-c42a-4352-9bcf-cd83daaaffa4","displayName":"fabcliuyvndl7sw2_new","description":"","parentDomainId":null,"contributorsScope":"AllTenant"},{"id":"e590853b-973a-4885-8556-a93f62dbeeb2","displayName":"fabclizxr8veycfh_new","description":"","parentDomainId":null,"contributorsScope":"AllTenant"},{"id":"9f2c3fd1-ce62-49bb-9f7f-67678672ca61","displayName":"fabcli000001","description":"","parentDomainId":null,"contributorsScope":"AllTenant"}]}'
     headers:
       Access-Control-Expose-Headers:
       - RequestId
@@ -127,15 +127,15 @@ interactions:
       Content-Encoding:
       - gzip
       Content-Length:
-      - '407'
+      - '493'
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Sun, 19 Jan 2025 09:09:51 GMT
+      - Wed, 22 Jan 2025 14:25:25 GMT
       Pragma:
       - no-cache
       RequestId:
-      - 036163d1-ebd7-4325-99e9-1d62c66e2b4e
+      - d8f7c874-d12f-4d86-aff4-ff196ae07f17
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -161,12 +161,12 @@ interactions:
       Content-Type:
       - application/json
       User-Agent:
-      - ms-fabric-cli-test
+      - ms-fabric-cli-test/0.1.4
     method: GET
-    uri: https://api.fabric.microsoft.com/v1/admin/domains/6153f5dd-4131-4fc8-be19-66d61bfb925c
+    uri: https://api.fabric.microsoft.com/v1/admin/domains/9f2c3fd1-ce62-49bb-9f7f-67678672ca61
   response:
     body:
-      string: '{"id":"6153f5dd-4131-4fc8-be19-66d61bfb925c","displayName":"fabcli000001","description":"","parentDomainId":null,"contributorsScope":"AllTenant"}'
+      string: '{"id":"9f2c3fd1-ce62-49bb-9f7f-67678672ca61","displayName":"fabcli000001","description":"","parentDomainId":null,"contributorsScope":"AllTenant"}'
     headers:
       Access-Control-Expose-Headers:
       - RequestId
@@ -179,11 +179,11 @@ interactions:
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Sun, 19 Jan 2025 09:09:50 GMT
+      - Wed, 22 Jan 2025 14:25:25 GMT
       Pragma:
       - no-cache
       RequestId:
-      - 71af969a-9f40-4904-92b1-f05f1ceac580
+      - e69f2df7-44ec-4044-b150-b091bd40b6cd
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -209,9 +209,9 @@ interactions:
       Content-Type:
       - application/json
       User-Agent:
-      - ms-fabric-cli-test
+      - ms-fabric-cli-test/0.1.4
     method: GET
-    uri: https://api.fabric.microsoft.com/v1/admin/domains/6153f5dd-4131-4fc8-be19-66d61bfb925c/workspaces
+    uri: https://api.fabric.microsoft.com/v1/admin/domains/9f2c3fd1-ce62-49bb-9f7f-67678672ca61/workspaces
   response:
     body:
       string: '{"value":[]}'
@@ -227,11 +227,11 @@ interactions:
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Sun, 19 Jan 2025 09:09:51 GMT
+      - Wed, 22 Jan 2025 14:25:25 GMT
       Pragma:
       - no-cache
       RequestId:
-      - dd69fae6-72ec-48f0-ba92-fcb3387b87bf
+      - d43629de-435e-4518-b723-904b015f6d8f
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -257,13 +257,13 @@ interactions:
       Content-Type:
       - application/json
       User-Agent:
-      - ms-fabric-cli-test
+      - ms-fabric-cli-test/0.1.4
     method: GET
     uri: https://api.fabric.microsoft.com/v1/admin/domains
   response:
     body:
-      string: '{"domains":[{"id":"9217cbbe-fa77-49d3-a236-c0132a18253b","displayName":"aasa","description":"","parentDomainId":null,"contributorsScope":"AllTenant"},{"id":"d2b6a0bd-b7ae-4ced-88a4-55c43e55a498","displayName":"parent","description":"","parentDomainId":null,"contributorsScope":"AllTenant"},{"id":"0c4e024c-d4e6-444a-840f-56407f03c1fb","displayName":"child","description":"","parentDomainId":"d2b6a0bd-b7ae-4ced-88a4-55c43e55a498","contributorsScope":"AllTenant"},{"id":"b1280b79-d833-4812-8012-14031757180f","displayName":"child2","description":"test
-        child domain","parentDomainId":"d2b6a0bd-b7ae-4ced-88a4-55c43e55a498","contributorsScope":"AllTenant"},{"id":"cd9cebb0-ce13-497f-aa29-58bc6453e92b","displayName":"fabcli_68vYRfRK36","description":"","parentDomainId":null,"contributorsScope":"AllTenant"},{"id":"c8ee2559-5bc7-4084-8d30-5870a171898b","displayName":"domain1","description":"","parentDomainId":null,"contributorsScope":"AllTenant"},{"id":"432b08ce-01cb-4e3a-b228-affe62aa3185","displayName":"domain2","description":"","parentDomainId":"c8ee2559-5bc7-4084-8d30-5870a171898b","contributorsScope":"AllTenant"},{"id":"6153f5dd-4131-4fc8-be19-66d61bfb925c","displayName":"fabcli000001","description":"","parentDomainId":null,"contributorsScope":"AllTenant"}]}'
+      string: '{"domains":[{"id":"9217cbbe-fa77-49d3-a236-c0132a18253b","displayName":"aasa","description":"","parentDomainId":null,"contributorsScope":"AdminsOnly"},{"id":"d2b6a0bd-b7ae-4ced-88a4-55c43e55a498","displayName":"parent","description":"","parentDomainId":null,"contributorsScope":"AllTenant"},{"id":"0c4e024c-d4e6-444a-840f-56407f03c1fb","displayName":"child","description":"","parentDomainId":"d2b6a0bd-b7ae-4ced-88a4-55c43e55a498","contributorsScope":"AllTenant"},{"id":"b1280b79-d833-4812-8012-14031757180f","displayName":"child2","description":"test
+        child domain","parentDomainId":"d2b6a0bd-b7ae-4ced-88a4-55c43e55a498","contributorsScope":"AllTenant"},{"id":"cd9cebb0-ce13-497f-aa29-58bc6453e92b","displayName":"fabcli_68vYRfRK36","description":"","parentDomainId":null,"contributorsScope":"AllTenant"},{"id":"c8ee2559-5bc7-4084-8d30-5870a171898b","displayName":"domain1","description":"","parentDomainId":null,"contributorsScope":"AllTenant"},{"id":"432b08ce-01cb-4e3a-b228-affe62aa3185","displayName":"domain2","description":"","parentDomainId":"c8ee2559-5bc7-4084-8d30-5870a171898b","contributorsScope":"AllTenant"},{"id":"e0393e47-c42a-4352-9bcf-cd83daaaffa4","displayName":"fabcliuyvndl7sw2_new","description":"","parentDomainId":null,"contributorsScope":"AllTenant"},{"id":"e590853b-973a-4885-8556-a93f62dbeeb2","displayName":"fabclizxr8veycfh_new","description":"","parentDomainId":null,"contributorsScope":"AllTenant"},{"id":"9f2c3fd1-ce62-49bb-9f7f-67678672ca61","displayName":"fabcli000001","description":"","parentDomainId":null,"contributorsScope":"AllTenant"}]}'
     headers:
       Access-Control-Expose-Headers:
       - RequestId
@@ -272,15 +272,15 @@ interactions:
       Content-Encoding:
       - gzip
       Content-Length:
-      - '407'
+      - '493'
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Sun, 19 Jan 2025 09:09:51 GMT
+      - Wed, 22 Jan 2025 14:25:25 GMT
       Pragma:
       - no-cache
       RequestId:
-      - 7708fbbc-6781-40bc-a003-e9b7b1151fbe
+      - 37f8fda3-a2a0-46e2-8a62-20fed1bb16fe
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -308,9 +308,9 @@ interactions:
       Content-Type:
       - application/json
       User-Agent:
-      - ms-fabric-cli-test
+      - ms-fabric-cli-test/0.1.4
     method: DELETE
-    uri: https://api.fabric.microsoft.com/v1/admin/domains/6153f5dd-4131-4fc8-be19-66d61bfb925c
+    uri: https://api.fabric.microsoft.com/v1/admin/domains/9f2c3fd1-ce62-49bb-9f7f-67678672ca61
   response:
     body:
       string: ''
@@ -326,11 +326,11 @@ interactions:
       Content-Type:
       - application/octet-stream
       Date:
-      - Sun, 19 Jan 2025 09:09:52 GMT
+      - Wed, 22 Jan 2025 14:25:26 GMT
       Pragma:
       - no-cache
       RequestId:
-      - a383ff70-409f-49a5-904d-aae133a335e4
+      - fae32518-f4fd-48b9-8e83-ed8e8208a464
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:

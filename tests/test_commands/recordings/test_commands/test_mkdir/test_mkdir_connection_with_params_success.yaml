@@ -11,7 +11,7 @@ interactions:
       Content-Type:
       - application/json
       User-Agent:
-      - ms-fabric-cli-test
+      - ms-fabric-cli-test/0.1.4
     method: GET
     uri: https://api.fabric.microsoft.com/v1/connections
   response:
@@ -24,7 +24,7 @@ interactions:
         Sources\\Timeline.xlsx","type":"File"},"privacyLevel":null,"credentialDetails":null},{"id":"7bf829a8-d1f3-4969-bf64-a04a544538b6","displayName":null,"gatewayId":"585ce6b1-393f-45a2-9ee5-a72bd6f576c8","connectivityType":"OnPremisesGatewayPersonal","connectionDetails":{"path":"D:\\Source\\projects\\PowerBI\\visuals\\word-cloud\\data
         sets\\Microsoft Products.xlsx","type":"File"},"privacyLevel":null,"credentialDetails":null},{"id":"e39147df-c4c8-4e19-961a-fa901c58fcbb","displayName":null,"gatewayId":"585ce6b1-393f-45a2-9ee5-a72bd6f576c8","connectivityType":"OnPremisesGatewayPersonal","connectionDetails":{"path":"D:\\Source\\projects\\PowerBI\\visuals\\sankey\\data
         sets\\Sankey2.xlsx","type":"File"},"privacyLevel":null,"credentialDetails":null},{"id":"593cefd6-0edc-40f1-9038-d09678d1e691","displayName":null,"gatewayId":null,"connectivityType":"PersonalCloud","connectionDetails":{"path":"jxkt4xphz2.database.windows.net;Adventure
-        Works DW Tabular Denali CTP3","type":"SQL"},"privacyLevel":null,"credentialDetails":null},{"id":"6e365972-3c1d-4105-a323-5c1300f51536","displayName":null,"gatewayId":"585ce6b1-393f-45a2-9ee5-a72bd6f576c8","connectivityType":"OnPremisesGatewayPersonal","connectionDetails":{"path":"Pbio-pp-ws2016;ADvariousSizes","type":"SQL"},"privacyLevel":null,"credentialDetails":null},{"id":"204566e2-894c-474f-b657-946219b459b0","displayName":null,"gatewayId":"585ce6b1-393f-45a2-9ee5-a72bd6f576c8","connectivityType":"OnPremisesGatewayPersonal","connectionDetails":{"path":"sqlcldb4;AS_CombinedGeminiFact64M","type":"SQL"},"privacyLevel":null,"credentialDetails":null},{"id":"5b9abc6c-fa7d-42de-bd24-3b8564c88c41","displayName":null,"gatewayId":"585ce6b1-393f-45a2-9ee5-a72bd6f576c8","connectivityType":"OnPremisesGatewayPersonal","connectionDetails":{"path":"C:\\Users\\t-gregb\\Downloads\\ELI.csv","type":"File"},"privacyLevel":null,"credentialDetails":null},{"id":"1d9398a9-460e-467a-9108-3daed78345e1","displayName":"fabclioqf2fn23oc","gatewayId":null,"connectivityType":"ShareableCloud","connectionDetails":{"path":"fabriccli.database.windows.net;fabriccli","type":"SQL"},"privacyLevel":"None","credentialDetails":{"credentialType":"Basic","singleSignOnType":"None","connectionEncryption":"NotEncrypted","skipTestConnection":false}}]}'
+        Works DW Tabular Denali CTP3","type":"SQL"},"privacyLevel":null,"credentialDetails":null},{"id":"6e365972-3c1d-4105-a323-5c1300f51536","displayName":null,"gatewayId":"585ce6b1-393f-45a2-9ee5-a72bd6f576c8","connectivityType":"OnPremisesGatewayPersonal","connectionDetails":{"path":"Pbio-pp-ws2016;ADvariousSizes","type":"SQL"},"privacyLevel":null,"credentialDetails":null},{"id":"204566e2-894c-474f-b657-946219b459b0","displayName":null,"gatewayId":"585ce6b1-393f-45a2-9ee5-a72bd6f576c8","connectivityType":"OnPremisesGatewayPersonal","connectionDetails":{"path":"sqlcldb4;AS_CombinedGeminiFact64M","type":"SQL"},"privacyLevel":null,"credentialDetails":null},{"id":"5b9abc6c-fa7d-42de-bd24-3b8564c88c41","displayName":null,"gatewayId":"585ce6b1-393f-45a2-9ee5-a72bd6f576c8","connectivityType":"OnPremisesGatewayPersonal","connectionDetails":{"path":"C:\\Users\\t-gregb\\Downloads\\ELI.csv","type":"File"},"privacyLevel":null,"credentialDetails":null}]}'
     headers:
       Access-Control-Expose-Headers:
       - RequestId
@@ -33,15 +33,15 @@ interactions:
       Content-Encoding:
       - gzip
       Content-Length:
-      - '1271'
+      - '1142'
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Sat, 18 Jan 2025 15:57:12 GMT
+      - Wed, 22 Jan 2025 14:54:35 GMT
       Pragma:
       - no-cache
       RequestId:
-      - f90f2cba-84ef-4299-861a-e8057c3baa3d
+      - aeb6b0cb-e7e7-42c0-982b-2f71c1d63b8a
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -67,7 +67,7 @@ interactions:
       Content-Type:
       - application/json
       User-Agent:
-      - ms-fabric-cli-test
+      - ms-fabric-cli-test/0.1.4
     method: GET
     uri: https://api.fabric.microsoft.com/v1/connections/supportedConnectionTypes
   response:
@@ -94,7 +94,7 @@ interactions:
         2 days","Last 4 days","Last week","Last 2 weeks","Last 4 weeks","Last 8 weeks","Last
         12 weeks","Last 30 days","Last 60 days","Last 90 days","Last 180 days"]},{"name":"granularity","dataType":"Text","required":false,"allowedValues":["Five
         seconds","Ten seconds","Five minutes","One hour","One day","One week","One
-        month"]}]}],"supportedCredentialTypes":["OAuth2"],"supportedConnectionEncryptionTypes":["NotEncrypted"],"supportsSkipTestConnection":false},{"type":"AzureEnterprise","creationMethods":[{"name":"AzureEnterprise.Tables","parameters":[{"name":"url","dataType":"Text","required":true,"allowedValues":null}]}],"supportedCredentialTypes":["Key"],"supportedConnectionEncryptionTypes":["NotEncrypted"],"supportsSkipTestConnection":false},{"type":"CloudScope","creationMethods":[{"name":"CloudScope.Contents","parameters":[]}],"supportedCredentialTypes":["Key"],"supportedConnectionEncryptionTypes":["NotEncrypted"],"supportsSkipTestConnection":false},{"type":"CloudScopeInstagram","creationMethods":[{"name":"CloudScopeInstagram.Contents","parameters":[]}],"supportedCredentialTypes":["Key"],"supportedConnectionEncryptionTypes":["NotEncrypted"],"supportsSkipTestConnection":false},{"type":"comScore","creationMethods":[{"name":"comScore.NavTable","parameters":[{"name":"datacenter","dataType":"Text","required":true,"allowedValues":null},{"name":"client","dataType":"Text","required":true,"allowedValues":null},{"name":"startDate","dataType":"Date","required":false,"allowedValues":null},{"name":"endDate","dataType":"Date","required":false,"allowedValues":null}]}],"supportedCredentialTypes":["Basic"],"supportedConnectionEncryptionTypes":["NotEncrypted"],"supportsSkipTestConnection":false},{"type":"InfinityConnector","creationMethods":[{"name":"InfinityConnector.Contents","parameters":[]}],"supportedCredentialTypes":["OAuth2"],"supportedConnectionEncryptionTypes":["NotEncrypted"],"supportsSkipTestConnection":false},{"type":"JDIConnector","creationMethods":[{"name":"JDIConnector.Contents","parameters":[{"name":"DataUrl","dataType":"Text","required":true,"allowedValues":null}]}],"supportedCredentialTypes":["Basic"],"supportedConnectionEncryptionTypes":["NotEncrypted"],"supportsSkipTestConnection":false},{"type":"KaizalaAttendanceReports","creationMethods":[{"name":"KaizalaAttendanceReports.Feed","parameters":[{"name":"ContentPackName","dataType":"Text","required":true,"allowedValues":null}]}],"supportedCredentialTypes":["OAuth2"],"supportedConnectionEncryptionTypes":["NotEncrypted"],"supportsSkipTestConnection":false},{"type":"KaizalaReports","creationMethods":[{"name":"KaizalaReports.Feed","parameters":[{"name":"MethodName","dataType":"Text","required":true,"allowedValues":null}]}],"supportedCredentialTypes":["OAuth2"],"supportedConnectionEncryptionTypes":["NotEncrypted"],"supportsSkipTestConnection":false},{"type":"KaizalaSurveyReports","creationMethods":[{"name":"KaizalaSurveyReports.Feed","parameters":[{"name":"ContentPackName","dataType":"Text","required":true,"allowedValues":null}]}],"supportedCredentialTypes":["OAuth2"],"supportedConnectionEncryptionTypes":["NotEncrypted"],"supportsSkipTestConnection":false},{"type":"AdMaD","creationMethods":[{"name":"AdMaD.Feed","parameters":[{"name":"url","dataType":"Text","required":true,"allowedValues":["https://columnstoremt.azurewebsites.net/","https://admadmt.azurewebsites.net/"]},{"name":"sourceName","dataType":"Text","required":false,"allowedValues":null},{"name":"request","dataType":"Text","required":false,"allowedValues":null}]}],"supportedCredentialTypes":["OAuth2"],"supportedConnectionEncryptionTypes":["NotEncrypted"],"supportsSkipTestConnection":false},{"type":"myob_ar","creationMethods":[{"name":"myob_ar.GetCompanyFiles","parameters":[{"name":"company","dataType":"Text","required":true,"allowedValues":null}]}],"supportedCredentialTypes":["OAuth2"],"supportedConnectionEncryptionTypes":["NotEncrypted"],"supportsSkipTestConnection":false},{"type":"Office365Mon2","creationMethods":[{"name":"Office365Mon.Outages.Feed","parameters":[]}],"supportedCredentialTypes":["OAuth2"],"supportedConnectionEncryptionTypes":["NotEncrypted"],"supportsSkipTestConnection":false},{"type":"Plantronics","creationMethods":[{"name":"Plantronics.Feed","parameters":[{"name":"URL","dataType":"Text","required":true,"allowedValues":null},{"name":"Tenant","dataType":"Text","required":true,"allowedValues":null},{"name":"URL1","dataType":"Text","required":false,"allowedValues":null},{"name":"URL2","dataType":"Text","required":false,"allowedValues":null},{"name":"Parameters","dataType":"Text","required":false,"allowedValues":null},{"name":"ElementsPerPage","dataType":"Number","required":false,"allowedValues":null}]}],"supportedCredentialTypes":["Anonymous"],"supportedConnectionEncryptionTypes":["NotEncrypted"],"supportsSkipTestConnection":false},{"type":"ProductioneerMExt","creationMethods":[{"name":"ProductioneerMExt.Contents","parameters":[{"name":"CompanyName","dataType":"Text","required":true,"allowedValues":null},{"name":"endpoint","dataType":"Text","required":true,"allowedValues":null},{"name":"StartDate","dataType":"Text","required":true,"allowedValues":null}]}],"supportedCredentialTypes":["Basic"],"supportedConnectionEncryptionTypes":["NotEncrypted"],"supportsSkipTestConnection":false},{"type":"ProjectIntelligence","creationMethods":[{"name":"ProjectIntelligence.Service","parameters":[{"name":"ShareAdvanceWebAddress","dataType":"Text","required":true,"allowedValues":null},{"name":"Dimension","dataType":"Text","required":false,"allowedValues":null},{"name":"DataType","dataType":"Text","required":false,"allowedValues":null}]}],"supportedCredentialTypes":["Key"],"supportedConnectionEncryptionTypes":["NotEncrypted"],"supportsSkipTestConnection":false},{"type":"QuestionPro","creationMethods":[{"name":"QuestionPro.Contents","parameters":[{"name":"access_id","dataType":"Text","required":true,"allowedValues":null}]}],"supportedCredentialTypes":["Key"],"supportedConnectionEncryptionTypes":["NotEncrypted"],"supportsSkipTestConnection":false},{"type":"ScopevisioPowerBICon","creationMethods":[{"name":"ScopevisioPowerBICon.Contents","parameters":[]}],"supportedCredentialTypes":["OAuth2"],"supportedConnectionEncryptionTypes":["NotEncrypted"],"supportsSkipTestConnection":false},{"type":"SentryOne","creationMethods":[{"name":"SentryOne.Tables","parameters":[]}],"supportedCredentialTypes":["OAuth2"],"supportedConnectionEncryptionTypes":["NotEncrypted"],"supportsSkipTestConnection":false},{"type":"SpotlightCloudReports","creationMethods":[{"name":"SpotlightCloudReports.Contents","parameters":[{"name":"url","dataType":"Text","required":true,"allowedValues":null}]}],"supportedCredentialTypes":["OAuth2"],"supportedConnectionEncryptionTypes":["NotEncrypted"],"supportsSkipTestConnection":false},{"type":"Timelog","creationMethods":[{"name":"Timelog.Tables","parameters":[{"name":"SiteCode","dataType":"Text","required":true,"allowedValues":null},{"name":"ApiID","dataType":"Text","required":true,"allowedValues":null},{"name":"ApiPassword","dataType":"Text","required":true,"allowedValues":null},{"name":"URLAccountName","dataType":"Text","required":true,"allowedValues":null},{"name":"DefaultNumberAccount","dataType":"Text","required":true,"allowedValues":null},{"name":"CurrentMonthOnly","dataType":"Text","required":true,"allowedValues":null}]}],"supportedCredentialTypes":["Anonymous"],"supportedConnectionEncryptionTypes":["NotEncrypted"],"supportsSkipTestConnection":false},{"type":"UserVoice","creationMethods":[{"name":"UserVoice.Tables","parameters":[{"name":"url","dataType":"Text","required":true,"allowedValues":null}]}],"supportedCredentialTypes":["OAuth2"],"supportedConnectionEncryptionTypes":["NotEncrypted"],"supportsSkipTestConnection":false},{"type":"WtsParadigm","creationMethods":[{"name":"WtsParadigm.GetDefaultData","parameters":[]}],"supportedCredentialTypes":["Basic"],"supportedConnectionEncryptionTypes":["NotEncrypted"],"supportsSkipTestConnection":false},{"type":"Xero","creationMethods":[{"name":"Xero.Contents","parameters":[{"name":"urlInput","dataType":"Text","required":true,"allowedValues":null},{"name":"countInput","dataType":"Number","required":false,"allowedValues":null},{"name":"company","dataType":"Text","required":false,"allowedValues":null},{"name":"tenantId","dataType":"Text","required":false,"allowedValues":null}]}],"supportedCredentialTypes":["OAuth2"],"supportedConnectionEncryptionTypes":["NotEncrypted"],"supportsSkipTestConnection":false},{"type":"AdminInsights","creationMethods":[{"name":"AdminInsights.GetAzureBlobContents","parameters":[{"name":"_workload","dataType":"Text","required":true,"allowedValues":null},{"name":"_fileType","dataType":"Text","required":true,"allowedValues":null},{"name":"_version","dataType":"Text","required":true,"allowedValues":null},{"name":"_rangeStart","dataType":"Text","required":true,"allowedValues":null},{"name":"_rangeEnd","dataType":"Text","required":true,"allowedValues":null},{"name":"_desktopHostContainerUrl","dataType":"Text","required":false,"allowedValues":null},{"name":"_workspaceId","dataType":"Text","required":false,"allowedValues":null}]}],"supportedCredentialTypes":["OAuth2"],"supportedConnectionEncryptionTypes":["NotEncrypted"],"supportsSkipTestConnection":false},{"type":"AutoPremium","creationMethods":[{"name":"AutoPremium.GetMetricsData","parameters":[{"name":"url","dataType":"Text","required":true,"allowedValues":null},{"name":"isPbiAdmin","dataType":"Boolean","required":false,"allowedValues":null}]}],"supportedCredentialTypes":["OAuth2"],"supportedConnectionEncryptionTypes":["NotEncrypted"],"supportsSkipTestConnection":false},{"type":"CapacityMetricsCES","creationMethods":[{"name":"CapacityMetricsCES.GetMetricsData","parameters":[{"name":"_queryName","dataType":"Text","required":true,"allowedValues":null},{"name":"_capacityId","dataType":"Text","required":true,"allowedValues":null},{"name":"_tenantId","dataType":"Text","required":true,"allowedValues":null},{"name":"_ago","dataType":"Text","required":true,"allowedValues":null},{"name":"_cluster","dataType":"Text","required":true,"allowedValues":null},{"name":"_database","dataType":"Text","required":true,"allowedValues":null},{"name":"_utcOffset","dataType":"Number","required":false,"allowedValues":null},{"name":"_releaseType","dataType":"Text","required":false,"allowedValues":null},{"name":"_localTimepoint","dataType":"Text","required":false,"allowedValues":null},{"name":"_byPassAdminCheckForTenantAdmin","dataType":"Boolean","required":false,"allowedValues":null},{"name":"_shouldMaskUser","dataType":"Boolean","required":false,"allowedValues":null},{"name":"_targetCesRegion","dataType":"Text","required":false,"allowedValues":null}]}],"supportedCredentialTypes":["OAuth2"],"supportedConnectionEncryptionTypes":["NotEncrypted"],"supportsSkipTestConnection":true},{"type":"Goals","creationMethods":[{"name":"Goals.GetScorecardData","parameters":[{"name":"scorecardId","dataType":"Text","required":true,"allowedValues":null},{"name":"top","dataType":"Number","required":false,"allowedValues":null}]}],"supportedCredentialTypes":["OAuth2"],"supportedConnectionEncryptionTypes":["NotEncrypted"],"supportsSkipTestConnection":false},{"type":"MetricsCES","creationMethods":[{"name":"MetricsCES.GetMetricsData","parameters":[{"name":"_capacityId","dataType":"Text","required":true,"allowedValues":null},{"name":"_database","dataType":"Text","required":true,"allowedValues":null},{"name":"_ago","dataType":"Text","required":true,"allowedValues":null},{"name":"_hour","dataType":"Text","required":true,"allowedValues":null},{"name":"_kustoUri","dataType":"Text","required":true,"allowedValues":null}]}],"supportedCredentialTypes":["OAuth2"],"supportedConnectionEncryptionTypes":["NotEncrypted"],"supportsSkipTestConnection":false},{"type":"MetricsDataConnector","creationMethods":[{"name":"MetricsDataConnector.GetMetricsData","parameters":[{"name":"url","dataType":"Text","required":true,"allowedValues":null},{"name":"isPbiAdmin","dataType":"Boolean","required":false,"allowedValues":null}]}],"supportedCredentialTypes":["OAuth2"],"supportedConnectionEncryptionTypes":["NotEncrypted"],"supportsSkipTestConnection":false},{"type":"MicrosoftCallQuality","creationMethods":[{"name":"MicrosoftCallQuality.GenerateTable","parameters":[{"name":"tenantId","dataType":"Text","required":false,"allowedValues":null},{"name":"filters","dataType":"Text","required":false,"allowedValues":null}]}],"supportedCredentialTypes":["OAuth2"],"supportedConnectionEncryptionTypes":["NotEncrypted"],"supportsSkipTestConnection":false},{"type":"UsageMetricsDataConnector","creationMethods":[{"name":"UsageMetricsDataConnector.GetMetricsData","parameters":[{"name":"url","dataType":"Text","required":true,"allowedValues":null}]}],"supportedCredentialTypes":["OAuth2"],"supportedConnectionEncryptionTypes":["NotEncrypted"],"supportsSkipTestConnection":false},{"type":"UsageMetricsCES","creationMethods":[{"name":"UsageMetricsCES.Contents","parameters":[{"name":"_tenantId","dataType":"Text","required":true,"allowedValues":null},{"name":"_workspaceId","dataType":"Text","required":true,"allowedValues":null},{"name":"_database","dataType":"Text","required":true,"allowedValues":null},{"name":"_ago","dataType":"Text","required":true,"allowedValues":null},{"name":"_hour","dataType":"Text","required":true,"allowedValues":null},{"name":"_kustoUri","dataType":"Text","required":true,"allowedValues":null}]}],"supportedCredentialTypes":["OAuth2"],"supportedConnectionEncryptionTypes":["NotEncrypted"],"supportsSkipTestConnection":false},{"type":"ElasticSearch","creationMethods":[{"name":"ElasticSearch.Database","parameters":[{"name":"url","dataType":"Text","required":true,"allowedValues":null},{"name":"keyColumnName","dataType":"Text","required":false,"allowedValues":null}]}],"supportedCredentialTypes":["Basic","Anonymous"],"supportedConnectionEncryptionTypes":["NotEncrypted"],"supportsSkipTestConnection":false},{"type":"FabricSql","creationMethods":[{"name":"FabricSql.Contents","parameters":[]}],"supportedCredentialTypes":["OAuth2"],"supportedConnectionEncryptionTypes":["NotEncrypted"],"supportsSkipTestConnection":false},{"type":"Looker","creationMethods":[{"name":"Looker.Contents","parameters":[{"name":"Host","dataType":"Text","required":true,"allowedValues":null},{"name":"ShortCircuit","dataType":"Boolean","required":false,"allowedValues":["true","false"]},{"name":"HiddenFieldsVisible","dataType":"Boolean","required":false,"allowedValues":["true","false"]}]}],"supportedCredentialTypes":["OAuth2"],"supportedConnectionEncryptionTypes":["NotEncrypted"],"supportsSkipTestConnection":false}]}'
+        month"]}]}],"supportedCredentialTypes":["OAuth2"],"supportedConnectionEncryptionTypes":["NotEncrypted"],"supportsSkipTestConnection":false},{"type":"AzureEnterprise","creationMethods":[{"name":"AzureEnterprise.Tables","parameters":[{"name":"url","dataType":"Text","required":true,"allowedValues":null}]}],"supportedCredentialTypes":["Key"],"supportedConnectionEncryptionTypes":["NotEncrypted"],"supportsSkipTestConnection":false},{"type":"CloudScope","creationMethods":[{"name":"CloudScope.Contents","parameters":[]}],"supportedCredentialTypes":["Key"],"supportedConnectionEncryptionTypes":["NotEncrypted"],"supportsSkipTestConnection":false},{"type":"CloudScopeInstagram","creationMethods":[{"name":"CloudScopeInstagram.Contents","parameters":[]}],"supportedCredentialTypes":["Key"],"supportedConnectionEncryptionTypes":["NotEncrypted"],"supportsSkipTestConnection":false},{"type":"comScore","creationMethods":[{"name":"comScore.NavTable","parameters":[{"name":"datacenter","dataType":"Text","required":true,"allowedValues":null},{"name":"client","dataType":"Text","required":true,"allowedValues":null},{"name":"startDate","dataType":"Date","required":false,"allowedValues":null},{"name":"endDate","dataType":"Date","required":false,"allowedValues":null}]}],"supportedCredentialTypes":["Basic"],"supportedConnectionEncryptionTypes":["NotEncrypted"],"supportsSkipTestConnection":false},{"type":"InfinityConnector","creationMethods":[{"name":"InfinityConnector.Contents","parameters":[]}],"supportedCredentialTypes":["OAuth2"],"supportedConnectionEncryptionTypes":["NotEncrypted"],"supportsSkipTestConnection":false},{"type":"JDIConnector","creationMethods":[{"name":"JDIConnector.Contents","parameters":[{"name":"DataUrl","dataType":"Text","required":true,"allowedValues":null}]}],"supportedCredentialTypes":["Basic"],"supportedConnectionEncryptionTypes":["NotEncrypted"],"supportsSkipTestConnection":false},{"type":"KaizalaAttendanceReports","creationMethods":[{"name":"KaizalaAttendanceReports.Feed","parameters":[{"name":"ContentPackName","dataType":"Text","required":true,"allowedValues":null}]}],"supportedCredentialTypes":["OAuth2"],"supportedConnectionEncryptionTypes":["NotEncrypted"],"supportsSkipTestConnection":false},{"type":"KaizalaReports","creationMethods":[{"name":"KaizalaReports.Feed","parameters":[{"name":"MethodName","dataType":"Text","required":true,"allowedValues":null}]}],"supportedCredentialTypes":["OAuth2"],"supportedConnectionEncryptionTypes":["NotEncrypted"],"supportsSkipTestConnection":false},{"type":"KaizalaSurveyReports","creationMethods":[{"name":"KaizalaSurveyReports.Feed","parameters":[{"name":"ContentPackName","dataType":"Text","required":true,"allowedValues":null}]}],"supportedCredentialTypes":["OAuth2"],"supportedConnectionEncryptionTypes":["NotEncrypted"],"supportsSkipTestConnection":false},{"type":"AdMaD","creationMethods":[{"name":"AdMaD.Feed","parameters":[{"name":"url","dataType":"Text","required":true,"allowedValues":["https://columnstoremt.azurewebsites.net/","https://admadmt.azurewebsites.net/"]},{"name":"sourceName","dataType":"Text","required":false,"allowedValues":null},{"name":"request","dataType":"Text","required":false,"allowedValues":null}]}],"supportedCredentialTypes":["OAuth2"],"supportedConnectionEncryptionTypes":["NotEncrypted"],"supportsSkipTestConnection":false},{"type":"myob_ar","creationMethods":[{"name":"myob_ar.GetCompanyFiles","parameters":[{"name":"company","dataType":"Text","required":true,"allowedValues":null}]}],"supportedCredentialTypes":["OAuth2"],"supportedConnectionEncryptionTypes":["NotEncrypted"],"supportsSkipTestConnection":false},{"type":"Office365Mon2","creationMethods":[{"name":"Office365Mon.Outages.Feed","parameters":[]}],"supportedCredentialTypes":["OAuth2"],"supportedConnectionEncryptionTypes":["NotEncrypted"],"supportsSkipTestConnection":false},{"type":"Plantronics","creationMethods":[{"name":"Plantronics.Feed","parameters":[{"name":"URL","dataType":"Text","required":true,"allowedValues":null},{"name":"Tenant","dataType":"Text","required":true,"allowedValues":null},{"name":"URL1","dataType":"Text","required":false,"allowedValues":null},{"name":"URL2","dataType":"Text","required":false,"allowedValues":null},{"name":"Parameters","dataType":"Text","required":false,"allowedValues":null},{"name":"ElementsPerPage","dataType":"Number","required":false,"allowedValues":null}]}],"supportedCredentialTypes":["Anonymous"],"supportedConnectionEncryptionTypes":["NotEncrypted"],"supportsSkipTestConnection":false},{"type":"ProductioneerMExt","creationMethods":[{"name":"ProductioneerMExt.Contents","parameters":[{"name":"CompanyName","dataType":"Text","required":true,"allowedValues":null},{"name":"endpoint","dataType":"Text","required":true,"allowedValues":null},{"name":"StartDate","dataType":"Text","required":true,"allowedValues":null}]}],"supportedCredentialTypes":["Basic"],"supportedConnectionEncryptionTypes":["NotEncrypted"],"supportsSkipTestConnection":false},{"type":"ProjectIntelligence","creationMethods":[{"name":"ProjectIntelligence.Service","parameters":[{"name":"ShareAdvanceWebAddress","dataType":"Text","required":true,"allowedValues":null},{"name":"Dimension","dataType":"Text","required":false,"allowedValues":null},{"name":"DataType","dataType":"Text","required":false,"allowedValues":null}]}],"supportedCredentialTypes":["Key"],"supportedConnectionEncryptionTypes":["NotEncrypted"],"supportsSkipTestConnection":false},{"type":"QuestionPro","creationMethods":[{"name":"QuestionPro.Contents","parameters":[{"name":"access_id","dataType":"Text","required":true,"allowedValues":null}]}],"supportedCredentialTypes":["Key"],"supportedConnectionEncryptionTypes":["NotEncrypted"],"supportsSkipTestConnection":false},{"type":"ScopevisioPowerBICon","creationMethods":[{"name":"ScopevisioPowerBICon.Contents","parameters":[]}],"supportedCredentialTypes":["OAuth2"],"supportedConnectionEncryptionTypes":["NotEncrypted"],"supportsSkipTestConnection":false},{"type":"SentryOne","creationMethods":[{"name":"SentryOne.Tables","parameters":[]}],"supportedCredentialTypes":["OAuth2"],"supportedConnectionEncryptionTypes":["NotEncrypted"],"supportsSkipTestConnection":false},{"type":"SpotlightCloudReports","creationMethods":[{"name":"SpotlightCloudReports.Contents","parameters":[{"name":"url","dataType":"Text","required":true,"allowedValues":null}]}],"supportedCredentialTypes":["OAuth2"],"supportedConnectionEncryptionTypes":["NotEncrypted"],"supportsSkipTestConnection":false},{"type":"Timelog","creationMethods":[{"name":"Timelog.Tables","parameters":[{"name":"SiteCode","dataType":"Text","required":true,"allowedValues":null},{"name":"ApiID","dataType":"Text","required":true,"allowedValues":null},{"name":"ApiPassword","dataType":"Text","required":true,"allowedValues":null},{"name":"URLAccountName","dataType":"Text","required":true,"allowedValues":null},{"name":"DefaultNumberAccount","dataType":"Text","required":true,"allowedValues":null},{"name":"CurrentMonthOnly","dataType":"Text","required":true,"allowedValues":null}]}],"supportedCredentialTypes":["Anonymous"],"supportedConnectionEncryptionTypes":["NotEncrypted"],"supportsSkipTestConnection":false},{"type":"UserVoice","creationMethods":[{"name":"UserVoice.Tables","parameters":[{"name":"url","dataType":"Text","required":true,"allowedValues":null}]}],"supportedCredentialTypes":["OAuth2"],"supportedConnectionEncryptionTypes":["NotEncrypted"],"supportsSkipTestConnection":false},{"type":"WtsParadigm","creationMethods":[{"name":"WtsParadigm.GetDefaultData","parameters":[]}],"supportedCredentialTypes":["Basic"],"supportedConnectionEncryptionTypes":["NotEncrypted"],"supportsSkipTestConnection":false},{"type":"Xero","creationMethods":[{"name":"Xero.Contents","parameters":[{"name":"urlInput","dataType":"Text","required":true,"allowedValues":null},{"name":"countInput","dataType":"Number","required":false,"allowedValues":null},{"name":"company","dataType":"Text","required":false,"allowedValues":null},{"name":"tenantId","dataType":"Text","required":false,"allowedValues":null}]}],"supportedCredentialTypes":["OAuth2"],"supportedConnectionEncryptionTypes":["NotEncrypted"],"supportsSkipTestConnection":false},{"type":"AdminInsights","creationMethods":[{"name":"AdminInsights.GetAzureBlobContents","parameters":[{"name":"_workload","dataType":"Text","required":true,"allowedValues":null},{"name":"_fileType","dataType":"Text","required":true,"allowedValues":null},{"name":"_version","dataType":"Text","required":true,"allowedValues":null},{"name":"_rangeStart","dataType":"Text","required":true,"allowedValues":null},{"name":"_rangeEnd","dataType":"Text","required":true,"allowedValues":null},{"name":"_desktopHostContainerUrl","dataType":"Text","required":false,"allowedValues":null},{"name":"_workspaceId","dataType":"Text","required":false,"allowedValues":null}]}],"supportedCredentialTypes":["OAuth2"],"supportedConnectionEncryptionTypes":["NotEncrypted"],"supportsSkipTestConnection":false},{"type":"AutoPremium","creationMethods":[{"name":"AutoPremium.GetMetricsData","parameters":[{"name":"url","dataType":"Text","required":true,"allowedValues":null},{"name":"isPbiAdmin","dataType":"Boolean","required":false,"allowedValues":null}]}],"supportedCredentialTypes":["OAuth2"],"supportedConnectionEncryptionTypes":["NotEncrypted"],"supportsSkipTestConnection":false},{"type":"CapacityMetricsCES","creationMethods":[{"name":"CapacityMetricsCES.GetMetricsData","parameters":[{"name":"_queryName","dataType":"Text","required":true,"allowedValues":null},{"name":"_capacityId","dataType":"Text","required":true,"allowedValues":null},{"name":"_tenantId","dataType":"Text","required":true,"allowedValues":null},{"name":"_ago","dataType":"Text","required":true,"allowedValues":null},{"name":"_cluster","dataType":"Text","required":true,"allowedValues":null},{"name":"_database","dataType":"Text","required":true,"allowedValues":null},{"name":"_utcOffset","dataType":"Number","required":false,"allowedValues":null},{"name":"_releaseType","dataType":"Text","required":false,"allowedValues":null},{"name":"_localTimepoint","dataType":"Text","required":false,"allowedValues":null},{"name":"_byPassAdminCheckForTenantAdmin","dataType":"Boolean","required":false,"allowedValues":null},{"name":"_shouldMaskUser","dataType":"Boolean","required":false,"allowedValues":null},{"name":"_targetCesRegion","dataType":"Text","required":false,"allowedValues":null},{"name":"_startDate","dataType":"Text","required":false,"allowedValues":null},{"name":"_endDate","dataType":"Text","required":false,"allowedValues":null},{"name":"_uniqueKey","dataType":"Text","required":false,"allowedValues":null}]}],"supportedCredentialTypes":["OAuth2"],"supportedConnectionEncryptionTypes":["NotEncrypted"],"supportsSkipTestConnection":true},{"type":"Goals","creationMethods":[{"name":"Goals.GetScorecardData","parameters":[{"name":"scorecardId","dataType":"Text","required":true,"allowedValues":null},{"name":"top","dataType":"Number","required":false,"allowedValues":null}]}],"supportedCredentialTypes":["OAuth2"],"supportedConnectionEncryptionTypes":["NotEncrypted"],"supportsSkipTestConnection":false},{"type":"MetricsCES","creationMethods":[{"name":"MetricsCES.GetMetricsData","parameters":[{"name":"_capacityId","dataType":"Text","required":true,"allowedValues":null},{"name":"_database","dataType":"Text","required":true,"allowedValues":null},{"name":"_ago","dataType":"Text","required":true,"allowedValues":null},{"name":"_hour","dataType":"Text","required":true,"allowedValues":null},{"name":"_kustoUri","dataType":"Text","required":true,"allowedValues":null}]}],"supportedCredentialTypes":["OAuth2"],"supportedConnectionEncryptionTypes":["NotEncrypted"],"supportsSkipTestConnection":false},{"type":"MetricsDataConnector","creationMethods":[{"name":"MetricsDataConnector.GetMetricsData","parameters":[{"name":"url","dataType":"Text","required":true,"allowedValues":null},{"name":"isPbiAdmin","dataType":"Boolean","required":false,"allowedValues":null}]}],"supportedCredentialTypes":["OAuth2"],"supportedConnectionEncryptionTypes":["NotEncrypted"],"supportsSkipTestConnection":false},{"type":"MicrosoftCallQuality","creationMethods":[{"name":"MicrosoftCallQuality.GenerateTable","parameters":[{"name":"tenantId","dataType":"Text","required":false,"allowedValues":null},{"name":"filters","dataType":"Text","required":false,"allowedValues":null}]}],"supportedCredentialTypes":["OAuth2"],"supportedConnectionEncryptionTypes":["NotEncrypted"],"supportsSkipTestConnection":false},{"type":"UsageMetricsDataConnector","creationMethods":[{"name":"UsageMetricsDataConnector.GetMetricsData","parameters":[{"name":"url","dataType":"Text","required":true,"allowedValues":null}]}],"supportedCredentialTypes":["OAuth2"],"supportedConnectionEncryptionTypes":["NotEncrypted"],"supportsSkipTestConnection":false},{"type":"UsageMetricsCES","creationMethods":[{"name":"UsageMetricsCES.Contents","parameters":[{"name":"_tenantId","dataType":"Text","required":true,"allowedValues":null},{"name":"_workspaceId","dataType":"Text","required":true,"allowedValues":null},{"name":"_database","dataType":"Text","required":true,"allowedValues":null},{"name":"_ago","dataType":"Text","required":true,"allowedValues":null},{"name":"_hour","dataType":"Text","required":true,"allowedValues":null},{"name":"_kustoUri","dataType":"Text","required":true,"allowedValues":null}]}],"supportedCredentialTypes":["OAuth2"],"supportedConnectionEncryptionTypes":["NotEncrypted"],"supportsSkipTestConnection":false},{"type":"ElasticSearch","creationMethods":[{"name":"ElasticSearch.Database","parameters":[{"name":"url","dataType":"Text","required":true,"allowedValues":null},{"name":"keyColumnName","dataType":"Text","required":false,"allowedValues":null}]}],"supportedCredentialTypes":["Basic","Anonymous"],"supportedConnectionEncryptionTypes":["NotEncrypted"],"supportsSkipTestConnection":false},{"type":"FabricSql","creationMethods":[{"name":"FabricSql.Contents","parameters":[]}],"supportedCredentialTypes":["OAuth2"],"supportedConnectionEncryptionTypes":["NotEncrypted"],"supportsSkipTestConnection":false},{"type":"Looker","creationMethods":[{"name":"Looker.Contents","parameters":[{"name":"Host","dataType":"Text","required":true,"allowedValues":null},{"name":"ShortCircuit","dataType":"Boolean","required":false,"allowedValues":["true","false"]},{"name":"HiddenFieldsVisible","dataType":"Boolean","required":false,"allowedValues":["true","false"]}]}],"supportedCredentialTypes":["OAuth2"],"supportedConnectionEncryptionTypes":["NotEncrypted"],"supportsSkipTestConnection":false}]}'
     headers:
       Access-Control-Expose-Headers:
       - RequestId
@@ -103,15 +103,15 @@ interactions:
       Content-Encoding:
       - gzip
       Content-Length:
-      - '7047'
+      - '7067'
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Sat, 18 Jan 2025 15:57:18 GMT
+      - Wed, 22 Jan 2025 14:54:35 GMT
       Pragma:
       - no-cache
       RequestId:
-      - 19afe4bf-1640-4911-9c65-19c4443c8164
+      - eeb966ea-6835-40ab-8b55-19c38d9bf319
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -145,12 +145,12 @@ interactions:
       Content-Type:
       - application/json
       User-Agent:
-      - ms-fabric-cli-test
+      - ms-fabric-cli-test/0.1.4
     method: POST
     uri: https://api.fabric.microsoft.com/v1/connections
   response:
     body:
-      string: '{"id":"804f0f78-651c-42dc-bad5-031231f934e3","displayName":"fabcli000001","gatewayId":null,"connectivityType":"ShareableCloud","connectionDetails":{"path":"fabriccli.database.windows.net;fabriccli","type":"SQL"},"privacyLevel":"None","credentialDetails":{"credentialType":"Basic","singleSignOnType":"None","connectionEncryption":"NotEncrypted","skipTestConnection":false}}'
+      string: '{"id":"75ec7e32-eb81-45e0-95ad-4131e1c8628e","displayName":"fabcli000001","gatewayId":null,"connectivityType":"ShareableCloud","connectionDetails":{"path":"fabriccli.database.windows.net;fabriccli","type":"SQL"},"privacyLevel":"None","credentialDetails":{"credentialType":"Basic","singleSignOnType":"None","connectionEncryption":"NotEncrypted","skipTestConnection":false}}'
     headers:
       Access-Control-Expose-Headers:
       - RequestId,Location
@@ -163,13 +163,13 @@ interactions:
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Sat, 18 Jan 2025 15:57:18 GMT
+      - Wed, 22 Jan 2025 14:54:36 GMT
       Location:
-      - https://api.fabric.microsoft.com/v1/connections/804f0f78-651c-42dc-bad5-031231f934e3
+      - https://api.fabric.microsoft.com/v1/connections/75ec7e32-eb81-45e0-95ad-4131e1c8628e
       Pragma:
       - no-cache
       RequestId:
-      - 8643941b-e6b3-4747-8896-87833c70acb9
+      - d68246b5-46e9-485f-8af2-64d815363f16
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -195,7 +195,7 @@ interactions:
       Content-Type:
       - application/json
       User-Agent:
-      - ms-fabric-cli-test
+      - ms-fabric-cli-test/0.1.4
     method: GET
     uri: https://api.fabric.microsoft.com/v1/connections
   response:
@@ -208,7 +208,7 @@ interactions:
         Sources\\Timeline.xlsx","type":"File"},"privacyLevel":null,"credentialDetails":null},{"id":"7bf829a8-d1f3-4969-bf64-a04a544538b6","displayName":null,"gatewayId":"585ce6b1-393f-45a2-9ee5-a72bd6f576c8","connectivityType":"OnPremisesGatewayPersonal","connectionDetails":{"path":"D:\\Source\\projects\\PowerBI\\visuals\\word-cloud\\data
         sets\\Microsoft Products.xlsx","type":"File"},"privacyLevel":null,"credentialDetails":null},{"id":"e39147df-c4c8-4e19-961a-fa901c58fcbb","displayName":null,"gatewayId":"585ce6b1-393f-45a2-9ee5-a72bd6f576c8","connectivityType":"OnPremisesGatewayPersonal","connectionDetails":{"path":"D:\\Source\\projects\\PowerBI\\visuals\\sankey\\data
         sets\\Sankey2.xlsx","type":"File"},"privacyLevel":null,"credentialDetails":null},{"id":"593cefd6-0edc-40f1-9038-d09678d1e691","displayName":null,"gatewayId":null,"connectivityType":"PersonalCloud","connectionDetails":{"path":"jxkt4xphz2.database.windows.net;Adventure
-        Works DW Tabular Denali CTP3","type":"SQL"},"privacyLevel":null,"credentialDetails":null},{"id":"6e365972-3c1d-4105-a323-5c1300f51536","displayName":null,"gatewayId":"585ce6b1-393f-45a2-9ee5-a72bd6f576c8","connectivityType":"OnPremisesGatewayPersonal","connectionDetails":{"path":"Pbio-pp-ws2016;ADvariousSizes","type":"SQL"},"privacyLevel":null,"credentialDetails":null},{"id":"204566e2-894c-474f-b657-946219b459b0","displayName":null,"gatewayId":"585ce6b1-393f-45a2-9ee5-a72bd6f576c8","connectivityType":"OnPremisesGatewayPersonal","connectionDetails":{"path":"sqlcldb4;AS_CombinedGeminiFact64M","type":"SQL"},"privacyLevel":null,"credentialDetails":null},{"id":"5b9abc6c-fa7d-42de-bd24-3b8564c88c41","displayName":null,"gatewayId":"585ce6b1-393f-45a2-9ee5-a72bd6f576c8","connectivityType":"OnPremisesGatewayPersonal","connectionDetails":{"path":"C:\\Users\\t-gregb\\Downloads\\ELI.csv","type":"File"},"privacyLevel":null,"credentialDetails":null},{"id":"1d9398a9-460e-467a-9108-3daed78345e1","displayName":"fabclioqf2fn23oc","gatewayId":null,"connectivityType":"ShareableCloud","connectionDetails":{"path":"fabriccli.database.windows.net;fabriccli","type":"SQL"},"privacyLevel":"None","credentialDetails":{"credentialType":"Basic","singleSignOnType":"None","connectionEncryption":"NotEncrypted","skipTestConnection":false}},{"id":"804f0f78-651c-42dc-bad5-031231f934e3","displayName":"fabcli000001","gatewayId":null,"connectivityType":"ShareableCloud","connectionDetails":{"path":"fabriccli.database.windows.net;fabriccli","type":"SQL"},"privacyLevel":"None","credentialDetails":{"credentialType":"Basic","singleSignOnType":"None","connectionEncryption":"NotEncrypted","skipTestConnection":false}}]}'
+        Works DW Tabular Denali CTP3","type":"SQL"},"privacyLevel":null,"credentialDetails":null},{"id":"6e365972-3c1d-4105-a323-5c1300f51536","displayName":null,"gatewayId":"585ce6b1-393f-45a2-9ee5-a72bd6f576c8","connectivityType":"OnPremisesGatewayPersonal","connectionDetails":{"path":"Pbio-pp-ws2016;ADvariousSizes","type":"SQL"},"privacyLevel":null,"credentialDetails":null},{"id":"204566e2-894c-474f-b657-946219b459b0","displayName":null,"gatewayId":"585ce6b1-393f-45a2-9ee5-a72bd6f576c8","connectivityType":"OnPremisesGatewayPersonal","connectionDetails":{"path":"sqlcldb4;AS_CombinedGeminiFact64M","type":"SQL"},"privacyLevel":null,"credentialDetails":null},{"id":"5b9abc6c-fa7d-42de-bd24-3b8564c88c41","displayName":null,"gatewayId":"585ce6b1-393f-45a2-9ee5-a72bd6f576c8","connectivityType":"OnPremisesGatewayPersonal","connectionDetails":{"path":"C:\\Users\\t-gregb\\Downloads\\ELI.csv","type":"File"},"privacyLevel":null,"credentialDetails":null},{"id":"75ec7e32-eb81-45e0-95ad-4131e1c8628e","displayName":"fabcli000001","gatewayId":null,"connectivityType":"ShareableCloud","connectionDetails":{"path":"fabriccli.database.windows.net;fabriccli","type":"SQL"},"privacyLevel":"None","credentialDetails":{"credentialType":"Basic","singleSignOnType":"None","connectionEncryption":"NotEncrypted","skipTestConnection":false}}]}'
     headers:
       Access-Control-Expose-Headers:
       - RequestId
@@ -217,15 +217,15 @@ interactions:
       Content-Encoding:
       - gzip
       Content-Length:
-      - '1313'
+      - '1271'
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Sat, 18 Jan 2025 15:57:33 GMT
+      - Wed, 22 Jan 2025 14:54:36 GMT
       Pragma:
       - no-cache
       RequestId:
-      - 3a578c5f-1e79-478d-af18-e5f1fd1b94c9
+      - 6babf3a7-25b6-45c2-8a9f-7150267625b2
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -251,12 +251,12 @@ interactions:
       Content-Type:
       - application/json
       User-Agent:
-      - ms-fabric-cli-test
+      - ms-fabric-cli-test/0.1.4
     method: GET
-    uri: https://api.fabric.microsoft.com/v1/connections/804f0f78-651c-42dc-bad5-031231f934e3
+    uri: https://api.fabric.microsoft.com/v1/connections/75ec7e32-eb81-45e0-95ad-4131e1c8628e
   response:
     body:
-      string: '{"id":"804f0f78-651c-42dc-bad5-031231f934e3","displayName":"fabcli000001","gatewayId":null,"connectivityType":"ShareableCloud","connectionDetails":{"path":"fabriccli.database.windows.net;fabriccli","type":"SQL"},"privacyLevel":"None","credentialDetails":{"credentialType":"Basic","singleSignOnType":"None","connectionEncryption":"NotEncrypted","skipTestConnection":false}}'
+      string: '{"id":"75ec7e32-eb81-45e0-95ad-4131e1c8628e","displayName":"fabcli000001","gatewayId":null,"connectivityType":"ShareableCloud","connectionDetails":{"path":"fabriccli.database.windows.net;fabriccli","type":"SQL"},"privacyLevel":"None","credentialDetails":{"credentialType":"Basic","singleSignOnType":"None","connectionEncryption":"NotEncrypted","skipTestConnection":false}}'
     headers:
       Access-Control-Expose-Headers:
       - RequestId
@@ -269,11 +269,11 @@ interactions:
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Sat, 18 Jan 2025 15:57:34 GMT
+      - Wed, 22 Jan 2025 14:54:36 GMT
       Pragma:
       - no-cache
       RequestId:
-      - 8ef07925-c538-4d4a-b7c7-218f90daa6cc
+      - 2a62ba17-eb27-4141-9046-401775a26c97
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -299,7 +299,7 @@ interactions:
       Content-Type:
       - application/json
       User-Agent:
-      - ms-fabric-cli-test
+      - ms-fabric-cli-test/0.1.4
     method: GET
     uri: https://api.fabric.microsoft.com/v1/connections
   response:
@@ -312,7 +312,7 @@ interactions:
         Sources\\Timeline.xlsx","type":"File"},"privacyLevel":null,"credentialDetails":null},{"id":"7bf829a8-d1f3-4969-bf64-a04a544538b6","displayName":null,"gatewayId":"585ce6b1-393f-45a2-9ee5-a72bd6f576c8","connectivityType":"OnPremisesGatewayPersonal","connectionDetails":{"path":"D:\\Source\\projects\\PowerBI\\visuals\\word-cloud\\data
         sets\\Microsoft Products.xlsx","type":"File"},"privacyLevel":null,"credentialDetails":null},{"id":"e39147df-c4c8-4e19-961a-fa901c58fcbb","displayName":null,"gatewayId":"585ce6b1-393f-45a2-9ee5-a72bd6f576c8","connectivityType":"OnPremisesGatewayPersonal","connectionDetails":{"path":"D:\\Source\\projects\\PowerBI\\visuals\\sankey\\data
         sets\\Sankey2.xlsx","type":"File"},"privacyLevel":null,"credentialDetails":null},{"id":"593cefd6-0edc-40f1-9038-d09678d1e691","displayName":null,"gatewayId":null,"connectivityType":"PersonalCloud","connectionDetails":{"path":"jxkt4xphz2.database.windows.net;Adventure
-        Works DW Tabular Denali CTP3","type":"SQL"},"privacyLevel":null,"credentialDetails":null},{"id":"6e365972-3c1d-4105-a323-5c1300f51536","displayName":null,"gatewayId":"585ce6b1-393f-45a2-9ee5-a72bd6f576c8","connectivityType":"OnPremisesGatewayPersonal","connectionDetails":{"path":"Pbio-pp-ws2016;ADvariousSizes","type":"SQL"},"privacyLevel":null,"credentialDetails":null},{"id":"204566e2-894c-474f-b657-946219b459b0","displayName":null,"gatewayId":"585ce6b1-393f-45a2-9ee5-a72bd6f576c8","connectivityType":"OnPremisesGatewayPersonal","connectionDetails":{"path":"sqlcldb4;AS_CombinedGeminiFact64M","type":"SQL"},"privacyLevel":null,"credentialDetails":null},{"id":"5b9abc6c-fa7d-42de-bd24-3b8564c88c41","displayName":null,"gatewayId":"585ce6b1-393f-45a2-9ee5-a72bd6f576c8","connectivityType":"OnPremisesGatewayPersonal","connectionDetails":{"path":"C:\\Users\\t-gregb\\Downloads\\ELI.csv","type":"File"},"privacyLevel":null,"credentialDetails":null},{"id":"1d9398a9-460e-467a-9108-3daed78345e1","displayName":"fabclioqf2fn23oc","gatewayId":null,"connectivityType":"ShareableCloud","connectionDetails":{"path":"fabriccli.database.windows.net;fabriccli","type":"SQL"},"privacyLevel":"None","credentialDetails":{"credentialType":"Basic","singleSignOnType":"None","connectionEncryption":"NotEncrypted","skipTestConnection":false}},{"id":"804f0f78-651c-42dc-bad5-031231f934e3","displayName":"fabcli000001","gatewayId":null,"connectivityType":"ShareableCloud","connectionDetails":{"path":"fabriccli.database.windows.net;fabriccli","type":"SQL"},"privacyLevel":"None","credentialDetails":{"credentialType":"Basic","singleSignOnType":"None","connectionEncryption":"NotEncrypted","skipTestConnection":false}}]}'
+        Works DW Tabular Denali CTP3","type":"SQL"},"privacyLevel":null,"credentialDetails":null},{"id":"6e365972-3c1d-4105-a323-5c1300f51536","displayName":null,"gatewayId":"585ce6b1-393f-45a2-9ee5-a72bd6f576c8","connectivityType":"OnPremisesGatewayPersonal","connectionDetails":{"path":"Pbio-pp-ws2016;ADvariousSizes","type":"SQL"},"privacyLevel":null,"credentialDetails":null},{"id":"204566e2-894c-474f-b657-946219b459b0","displayName":null,"gatewayId":"585ce6b1-393f-45a2-9ee5-a72bd6f576c8","connectivityType":"OnPremisesGatewayPersonal","connectionDetails":{"path":"sqlcldb4;AS_CombinedGeminiFact64M","type":"SQL"},"privacyLevel":null,"credentialDetails":null},{"id":"5b9abc6c-fa7d-42de-bd24-3b8564c88c41","displayName":null,"gatewayId":"585ce6b1-393f-45a2-9ee5-a72bd6f576c8","connectivityType":"OnPremisesGatewayPersonal","connectionDetails":{"path":"C:\\Users\\t-gregb\\Downloads\\ELI.csv","type":"File"},"privacyLevel":null,"credentialDetails":null},{"id":"75ec7e32-eb81-45e0-95ad-4131e1c8628e","displayName":"fabcli000001","gatewayId":null,"connectivityType":"ShareableCloud","connectionDetails":{"path":"fabriccli.database.windows.net;fabriccli","type":"SQL"},"privacyLevel":"None","credentialDetails":{"credentialType":"Basic","singleSignOnType":"None","connectionEncryption":"NotEncrypted","skipTestConnection":false}}]}'
     headers:
       Access-Control-Expose-Headers:
       - RequestId
@@ -321,119 +321,15 @@ interactions:
       Content-Encoding:
       - gzip
       Content-Length:
-      - '1313'
+      - '1271'
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Sat, 18 Jan 2025 15:57:41 GMT
+      - Wed, 22 Jan 2025 14:54:36 GMT
       Pragma:
       - no-cache
       RequestId:
-      - b912ca62-8f76-47bb-996a-6c575b156f30
-      Strict-Transport-Security:
-      - max-age=31536000; includeSubDomains
-      X-Content-Type-Options:
-      - nosniff
-      X-Frame-Options:
-      - deny
-      home-cluster-uri:
-      - https://wabi-west-europe-redirect.analysis.windows.net/
-      request-redirected:
-      - 'true'
-    status:
-      code: 200
-      message: OK
-- request:
-    body: null
-    headers:
-      Accept:
-      - '*/*'
-      Accept-Encoding:
-      - gzip, deflate
-      Connection:
-      - keep-alive
-      Content-Type:
-      - application/json
-      User-Agent:
-      - ms-fabric-cli-test
-    method: GET
-    uri: https://api.fabric.microsoft.com/v1/connections/804f0f78-651c-42dc-bad5-031231f934e3
-  response:
-    body:
-      string: '{"id":"804f0f78-651c-42dc-bad5-031231f934e3","displayName":"fabcli000001","gatewayId":null,"connectivityType":"ShareableCloud","connectionDetails":{"path":"fabriccli.database.windows.net;fabriccli","type":"SQL"},"privacyLevel":"None","credentialDetails":{"credentialType":"Basic","singleSignOnType":"None","connectionEncryption":"NotEncrypted","skipTestConnection":false}}'
-    headers:
-      Access-Control-Expose-Headers:
-      - RequestId
-      Cache-Control:
-      - no-store, must-revalidate, no-cache
-      Content-Encoding:
-      - gzip
-      Content-Length:
-      - '259'
-      Content-Type:
-      - application/json; charset=utf-8
-      Date:
-      - Sat, 18 Jan 2025 15:57:41 GMT
-      Pragma:
-      - no-cache
-      RequestId:
-      - a5385bf2-4c1d-43e4-bd2a-6b0a1722f0ae
-      Strict-Transport-Security:
-      - max-age=31536000; includeSubDomains
-      X-Content-Type-Options:
-      - nosniff
-      X-Frame-Options:
-      - deny
-      home-cluster-uri:
-      - https://wabi-west-europe-redirect.analysis.windows.net/
-      request-redirected:
-      - 'true'
-    status:
-      code: 200
-      message: OK
-- request:
-    body: null
-    headers:
-      Accept:
-      - '*/*'
-      Accept-Encoding:
-      - gzip, deflate
-      Connection:
-      - keep-alive
-      Content-Type:
-      - application/json
-      User-Agent:
-      - ms-fabric-cli-test
-    method: GET
-    uri: https://api.fabric.microsoft.com/v1/connections
-  response:
-    body:
-      string: '{"value":[{"id":"a740586b-b76d-476d-94e9-5a0ee0c583b6","displayName":null,"gatewayId":"585ce6b1-393f-45a2-9ee5-a72bd6f576c8","connectivityType":"OnPremisesGatewayPersonal","connectionDetails":{"path":"D:\\CustomVisuals\\Packages\\Submissions\\BoxWhiskerByJanPieterPosthuma\\data\\BoxWhisker
-        - school marks.xlsx","type":"File"},"privacyLevel":null,"credentialDetails":null},{"id":"0803c927-286f-43ac-b3a0-96fa339d9446","displayName":null,"gatewayId":"585ce6b1-393f-45a2-9ee5-a72bd6f576c8","connectivityType":"OnPremisesGatewayPersonal","connectionDetails":{"path":"D:\\Source\\projects\\PowerBI\\data\\Excel\\GDP.xlsx","type":"File"},"privacyLevel":null,"credentialDetails":null},{"id":"d6b83631-620c-4dfb-a29f-2f0dfbeed9fd","displayName":null,"gatewayId":"585ce6b1-393f-45a2-9ee5-a72bd6f576c8","connectivityType":"OnPremisesGatewayPersonal","connectionDetails":{"path":"D:\\Source\\projects\\PowerBI\\data\\Excel\\Sample
-        - Superstore Sales (Excel).xlsx","type":"File"},"privacyLevel":null,"credentialDetails":null},{"id":"b28106f0-8e93-4b8f-868c-17c1efc7af63","displayName":null,"gatewayId":"585ce6b1-393f-45a2-9ee5-a72bd6f576c8","connectivityType":"OnPremisesGatewayPersonal","connectionDetails":{"path":"C:\\Projects\\CustomVisuals\\Packages\\Internal\\Gantt1448688115699\\data\\Gantt2.xlsx","type":"File"},"privacyLevel":null,"credentialDetails":null},{"id":"1907563d-7b7a-4ccd-a998-a76756967a0c","displayName":null,"gatewayId":"585ce6b1-393f-45a2-9ee5-a72bd6f576c8","connectivityType":"OnPremisesGatewayPersonal","connectionDetails":{"path":"D:\\Source\\projects\\PowerBI\\data\\Excel\\Seattle_Police_Department_911_Incident_Response_25K.xlsx","type":"File"},"privacyLevel":null,"credentialDetails":null},{"id":"6d21d7af-a2fd-4051-87f7-f82d879aa5e0","displayName":null,"gatewayId":"585ce6b1-393f-45a2-9ee5-a72bd6f576c8","connectivityType":"OnPremisesGatewayPersonal","connectionDetails":{"path":".;IP","type":"SQL"},"privacyLevel":null,"credentialDetails":null},{"id":"3bede168-fbb0-4d68-9eee-a47605fb1f90","displayName":null,"gatewayId":"585ce6b1-393f-45a2-9ee5-a72bd6f576c8","connectivityType":"OnPremisesGatewayPersonal","connectionDetails":{"path":"C:\\Projects\\CustomVisuals\\Packages\\Submissions\\SynopticPanelBySQLBI1447436165337\\Data\\World
-        (ISO).xlsx","type":"File"},"privacyLevel":null,"credentialDetails":null},{"id":"1ac61770-180a-4744-9070-a78347278f8a","displayName":null,"gatewayId":"585ce6b1-393f-45a2-9ee5-a72bd6f576c8","connectivityType":"OnPremisesGatewayPersonal","connectionDetails":{"path":"D:\\Source\\projects\\PowerBI\\data\\Excel\\Movies.xlsx","type":"File"},"privacyLevel":null,"credentialDetails":null},{"id":"ac1686cb-0e0e-4089-9052-cb47edda449e","displayName":null,"gatewayId":"585ce6b1-393f-45a2-9ee5-a72bd6f576c8","connectivityType":"OnPremisesGatewayPersonal","connectionDetails":{"path":"D:\\CustomVisuals\\Packages\\Internal\\Data
-        Sources\\ChicletSlicer.xlsx","type":"File"},"privacyLevel":null,"credentialDetails":null},{"id":"e389683c-bb35-43cb-bfcc-b1a0b75bebdc","displayName":null,"gatewayId":"585ce6b1-393f-45a2-9ee5-a72bd6f576c8","connectivityType":"OnPremisesGatewayPersonal","connectionDetails":{"path":"D:\\CustomVisuals\\Packages\\Internal\\Data
-        Sources\\Timeline.xlsx","type":"File"},"privacyLevel":null,"credentialDetails":null},{"id":"7bf829a8-d1f3-4969-bf64-a04a544538b6","displayName":null,"gatewayId":"585ce6b1-393f-45a2-9ee5-a72bd6f576c8","connectivityType":"OnPremisesGatewayPersonal","connectionDetails":{"path":"D:\\Source\\projects\\PowerBI\\visuals\\word-cloud\\data
-        sets\\Microsoft Products.xlsx","type":"File"},"privacyLevel":null,"credentialDetails":null},{"id":"e39147df-c4c8-4e19-961a-fa901c58fcbb","displayName":null,"gatewayId":"585ce6b1-393f-45a2-9ee5-a72bd6f576c8","connectivityType":"OnPremisesGatewayPersonal","connectionDetails":{"path":"D:\\Source\\projects\\PowerBI\\visuals\\sankey\\data
-        sets\\Sankey2.xlsx","type":"File"},"privacyLevel":null,"credentialDetails":null},{"id":"593cefd6-0edc-40f1-9038-d09678d1e691","displayName":null,"gatewayId":null,"connectivityType":"PersonalCloud","connectionDetails":{"path":"jxkt4xphz2.database.windows.net;Adventure
-        Works DW Tabular Denali CTP3","type":"SQL"},"privacyLevel":null,"credentialDetails":null},{"id":"6e365972-3c1d-4105-a323-5c1300f51536","displayName":null,"gatewayId":"585ce6b1-393f-45a2-9ee5-a72bd6f576c8","connectivityType":"OnPremisesGatewayPersonal","connectionDetails":{"path":"Pbio-pp-ws2016;ADvariousSizes","type":"SQL"},"privacyLevel":null,"credentialDetails":null},{"id":"204566e2-894c-474f-b657-946219b459b0","displayName":null,"gatewayId":"585ce6b1-393f-45a2-9ee5-a72bd6f576c8","connectivityType":"OnPremisesGatewayPersonal","connectionDetails":{"path":"sqlcldb4;AS_CombinedGeminiFact64M","type":"SQL"},"privacyLevel":null,"credentialDetails":null},{"id":"5b9abc6c-fa7d-42de-bd24-3b8564c88c41","displayName":null,"gatewayId":"585ce6b1-393f-45a2-9ee5-a72bd6f576c8","connectivityType":"OnPremisesGatewayPersonal","connectionDetails":{"path":"C:\\Users\\t-gregb\\Downloads\\ELI.csv","type":"File"},"privacyLevel":null,"credentialDetails":null},{"id":"1d9398a9-460e-467a-9108-3daed78345e1","displayName":"fabclioqf2fn23oc","gatewayId":null,"connectivityType":"ShareableCloud","connectionDetails":{"path":"fabriccli.database.windows.net;fabriccli","type":"SQL"},"privacyLevel":"None","credentialDetails":{"credentialType":"Basic","singleSignOnType":"None","connectionEncryption":"NotEncrypted","skipTestConnection":false}},{"id":"804f0f78-651c-42dc-bad5-031231f934e3","displayName":"fabcli000001","gatewayId":null,"connectivityType":"ShareableCloud","connectionDetails":{"path":"fabriccli.database.windows.net;fabriccli","type":"SQL"},"privacyLevel":"None","credentialDetails":{"credentialType":"Basic","singleSignOnType":"None","connectionEncryption":"NotEncrypted","skipTestConnection":false}}]}'
-    headers:
-      Access-Control-Expose-Headers:
-      - RequestId
-      Cache-Control:
-      - no-store, must-revalidate, no-cache
-      Content-Encoding:
-      - gzip
-      Content-Length:
-      - '1313'
-      Content-Type:
-      - application/json; charset=utf-8
-      Date:
-      - Sat, 18 Jan 2025 16:01:01 GMT
-      Pragma:
-      - no-cache
-      RequestId:
-      - 87e49c4e-2d2a-44f5-88fa-748a20f816bc
+      - a7ae4fef-704d-4ad7-b286-037d339380bc
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -461,9 +357,9 @@ interactions:
       Content-Type:
       - application/json
       User-Agent:
-      - ms-fabric-cli-test
+      - ms-fabric-cli-test/0.1.4
     method: DELETE
-    uri: https://api.fabric.microsoft.com/v1/connections/804f0f78-651c-42dc-bad5-031231f934e3
+    uri: https://api.fabric.microsoft.com/v1/connections/75ec7e32-eb81-45e0-95ad-4131e1c8628e
   response:
     body:
       string: ''
@@ -479,11 +375,11 @@ interactions:
       Content-Type:
       - application/octet-stream
       Date:
-      - Sat, 18 Jan 2025 16:01:02 GMT
+      - Wed, 22 Jan 2025 14:54:36 GMT
       Pragma:
       - no-cache
       RequestId:
-      - 0cec4580-8cc1-486d-a3fd-08ea58017c2c
+      - a4e4c53e-65e7-44b7-bc15-15d347c361da
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:

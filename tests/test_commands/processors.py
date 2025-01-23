@@ -1,3 +1,4 @@
+import datetime
 import os
 import random
 import string
@@ -9,7 +10,7 @@ cassette_resource_counters: DefaultDict[str, int] = defaultdict(int)
 generated_name_mapping = {}
 
 
-def generate_random_string(vcr_instance, cassette_name, prefix="fabcli", length=10):
+def generate_random_string(vcr_instance, cassette_name, prefix="fabcli", length=10, type=None):
     if not vcr_instance or not cassette_name:
         raise ValueError(
             "VCR instance and cassette name are required to generate random string"
@@ -26,9 +27,13 @@ def generate_random_string(vcr_instance, cassette_name, prefix="fabcli", length=
     moniker = "{}{:06}".format(prefix, cassette_resource_counters[cassette_path])
 
     if vcr_instance.record_mode == "all":
-        name = prefix + "".join(
-            random.choices(string.ascii_lowercase + string.digits, k=length)
-        )
+        if type == "workspace":
+            # Add creation timestamp for WS - to allow cleanup based on creation time.
+            name = prefix + str(datetime.datetime.now().strftime("%Y-%m-%d-%H-%M-%S"))
+        else: 
+            name = prefix + "".join(
+                random.choices(string.ascii_lowercase + string.digits, k=length)
+            )
         generated_name_mapping[name] = moniker
         return name
 

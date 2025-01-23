@@ -11,13 +11,15 @@ interactions:
       Content-Type:
       - application/json
       User-Agent:
-      - ms-fabric-cli-test
+      - ms-fabric-cli-test/0.1.4
     method: GET
     uri: https://api.fabric.microsoft.com/v1/capacities
   response:
     body:
       string: '{"value":[{"id":"584ed24c-e53c-445d-a4b5-d1fc23d7268b","displayName":"testcap","sku":"F2","region":"West
         Europe","state":"Inactive"},{"id":"64793b60-b7d2-470e-b35e-8c29a2434af9","displayName":"fabriccli","sku":"F16","region":"West
+        Europe","state":"Active"},{"id":"679bacb5-ad98-49b4-8fa1-8f8c78d13aba","displayName":"fabclitzzocuqrod","sku":"F2","region":"West
+        Europe","state":"Active"},{"id":"8c46ac08-f61a-48b1-8dce-ebb72ec30ed1","displayName":"erandomcapacity","sku":"F4","region":"West
         Europe","state":"Active"}]}'
     headers:
       Access-Control-Expose-Headers:
@@ -27,15 +29,15 @@ interactions:
       Content-Encoding:
       - gzip
       Content-Length:
-      - '188'
+      - '270'
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Sun, 19 Jan 2025 09:09:46 GMT
+      - Wed, 22 Jan 2025 14:25:19 GMT
       Pragma:
       - no-cache
       RequestId:
-      - 67ff04c6-36b2-4324-99c9-def0e5508750
+      - 12ce11b0-dfbb-4998-b0cd-bd02f98a30ad
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -61,13 +63,15 @@ interactions:
       Content-Type:
       - application/json
       User-Agent:
-      - ms-fabric-cli-test
+      - ms-fabric-cli-test/0.1.4
     method: GET
     uri: https://api.fabric.microsoft.com/v1/capacities
   response:
     body:
       string: '{"value":[{"id":"584ed24c-e53c-445d-a4b5-d1fc23d7268b","displayName":"testcap","sku":"F2","region":"West
         Europe","state":"Inactive"},{"id":"64793b60-b7d2-470e-b35e-8c29a2434af9","displayName":"fabriccli","sku":"F16","region":"West
+        Europe","state":"Active"},{"id":"679bacb5-ad98-49b4-8fa1-8f8c78d13aba","displayName":"fabclitzzocuqrod","sku":"F2","region":"West
+        Europe","state":"Active"},{"id":"8c46ac08-f61a-48b1-8dce-ebb72ec30ed1","displayName":"erandomcapacity","sku":"F4","region":"West
         Europe","state":"Active"}]}'
     headers:
       Access-Control-Expose-Headers:
@@ -77,15 +81,15 @@ interactions:
       Content-Encoding:
       - gzip
       Content-Length:
-      - '188'
+      - '270'
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Sun, 19 Jan 2025 09:09:49 GMT
+      - Wed, 22 Jan 2025 14:25:23 GMT
       Pragma:
       - no-cache
       RequestId:
-      - 177abe39-a2ad-4c1b-a54a-d23ffe5c0ada
+      - e2d58cb7-2b1d-40a5-a319-b5b39da5add5
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -111,7 +115,58 @@ interactions:
       Content-Type:
       - application/json
       User-Agent:
-      - ms-fabric-cli-test
+      - ms-fabric-cli-test/0.1.4
+    method: GET
+    uri: https://management.azure.com/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/resourceGroups/myresourcegroup/providers/Microsoft.Fabric/capacities/fabriccli?api-version=2023-11-01
+  response:
+    body:
+      string: '{"error":{"code":"ResourceGroupNotFound","message":"Resource group
+        ''myresourcegroup'' could not be found."}}'
+    headers:
+      Cache-Control:
+      - no-cache
+      Content-Length:
+      - '107'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Wed, 22 Jan 2025 14:25:23 GMT
+      Expires:
+      - '-1'
+      Pragma:
+      - no-cache
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Cache:
+      - CONFIG_NOCACHE
+      X-Content-Type-Options:
+      - nosniff
+      X-MSEdge-Ref:
+      - 'Ref A: D4D24DDDE24B46778A00DCB2AB3DE398 Ref B: DB3EDGE2707 Ref C: 2025-01-22T14:25:24Z'
+      x-ms-correlation-request-id:
+      - 7f55f439-307c-4617-94e8-e1a32941cc20
+      x-ms-failure-cause:
+      - gateway
+      x-ms-request-id:
+      - 7f55f439-307c-4617-94e8-e1a32941cc20
+      x-ms-routing-request-id:
+      - UKWEST:20250122T142524Z:7f55f439-307c-4617-94e8-e1a32941cc20
+    status:
+      code: 404
+      message: Not Found
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test/0.1.4
     method: GET
     uri: https://management.azure.com/subscriptions?api-version=2022-12-01
   response:
@@ -126,7 +181,7 @@ interactions:
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Sun, 19 Jan 2025 09:09:49 GMT
+      - Wed, 22 Jan 2025 14:25:24 GMT
       Expires:
       - '-1'
       Pragma:
@@ -138,15 +193,15 @@ interactions:
       X-Content-Type-Options:
       - nosniff
       X-MSEdge-Ref:
-      - 'Ref A: 48E989272BA3462F9BE393533B2D3FE2 Ref B: AMS231032609047 Ref C: 2025-01-19T09:09:50Z'
+      - 'Ref A: A85E233C419A461DAA85A1CFCC8E619E Ref B: DB3EDGE2709 Ref C: 2025-01-22T14:25:24Z'
       x-ms-correlation-request-id:
-      - 118231b4-3972-4794-82a6-5151f63b6440
+      - 594c752a-a8f1-442d-bec1-a03c0bea1b81
       x-ms-ratelimit-remaining-tenant-reads:
       - '249'
       x-ms-request-id:
-      - 118231b4-3972-4794-82a6-5151f63b6440
+      - 594c752a-a8f1-442d-bec1-a03c0bea1b81
       x-ms-routing-request-id:
-      - UKWEST:20250119T090950Z:118231b4-3972-4794-82a6-5151f63b6440
+      - UKWEST:20250122T142524Z:594c752a-a8f1-442d-bec1-a03c0bea1b81
     status:
       code: 200
       message: OK
@@ -162,25 +217,27 @@ interactions:
       Content-Type:
       - application/json
       User-Agent:
-      - ms-fabric-cli-test
+      - ms-fabric-cli-test/0.1.4
     method: GET
     uri: https://management.azure.com/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/providers/Microsoft.Fabric/capacities?api-version=2023-11-01
   response:
     body:
       string: '{"value":[{"properties":{"provisioningState":"Succeeded","state":"Active","administration":{"members":["admin@PbieWE1.onmicrosoft.com"]}},"id":"/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/resourceGroups/fabric-cli-tests/providers/Microsoft.Fabric/capacities/fabriccli","name":"fabriccli","type":"Microsoft.Fabric/capacities","location":"West
         Europe","sku":{"name":"F16","tier":"Fabric"},"tags":{}},{"properties":{"provisioningState":"Succeeded","state":"Paused","administration":{"members":["admin@PbieWE1.onmicrosoft.com"]}},"id":"/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/resourceGroups/fabric-cli-tests/providers/Microsoft.Fabric/capacities/testcap","name":"testcap","type":"Microsoft.Fabric/capacities","location":"West
-        Europe","sku":{"name":"F2","tier":"Fabric"},"tags":{}}]}'
+        Europe","sku":{"name":"F2","tier":"Fabric"},"tags":{}},{"properties":{"provisioningState":"Succeeded","state":"Active","administration":{"members":["admin@PbieWE1.onmicrosoft.com"]}},"id":"/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/resourceGroups/fabric-cli-tests/providers/Microsoft.Fabric/capacities/fabclitzzocuqrod","name":"fabclitzzocuqrod","type":"Microsoft.Fabric/capacities","location":"West
+        Europe","sku":{"name":"F2","tier":"Fabric"},"tags":{}},{"properties":{"provisioningState":"Succeeded","state":"Active","administration":{"members":["admin@PbieWE1.onmicrosoft.com"]}},"id":"/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/resourceGroups/fabric-cli-tests/providers/Microsoft.Fabric/capacities/erandomcapacity","name":"erandomcapacity","type":"Microsoft.Fabric/capacities","location":"West
+        Europe","sku":{"name":"F4","tier":"Fabric"},"tags":{}}]}'
     headers:
       Cache-Control:
       - no-cache
       Content-Length:
-      - '798'
+      - '1614'
       Content-Security-Policy:
       - script-src 'self'
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Sun, 19 Jan 2025 09:09:50 GMT
+      - Wed, 22 Jan 2025 14:25:24 GMT
       Expires:
       - '-1'
       Pragma:
@@ -194,21 +251,21 @@ interactions:
       X-Frame-Options:
       - deny
       X-MSEdge-Ref:
-      - 'Ref A: E105B4F494F8414780AAE2C30CB9D37B Ref B: AMS231032609039 Ref C: 2025-01-19T09:09:50Z'
+      - 'Ref A: B1BD4D2BE8594A9C93F8D4962BE97838 Ref B: DB3EDGE2206 Ref C: 2025-01-22T14:25:24Z'
       X-XSS-Protection:
       - 1; mode=block
       x-ms-correlation-request-id:
-      - a2c283f7-8102-48f6-b255-02c15abe61ad
+      - f620009f-52cf-42a3-b2e7-0a160fb23514
       x-ms-current-utc-date:
-      - 1/19/2025 9:09:50 AM
+      - 1/22/2025 2:25:24 PM
       x-ms-ratelimit-remaining-subscription-global-reads:
       - '3749'
       x-ms-ratelimit-remaining-subscription-reads:
       - '249'
       x-ms-request-id:
-      - 2a165865-0f2c-46c7-94d6-779f36d12f8b
+      - c2dce767-9c65-4650-b952-435f47aef895
       x-ms-routing-request-id:
-      - UKSOUTH:20250119T090950Z:a2c283f7-8102-48f6-b255-02c15abe61ad
+      - UKSOUTH:20250122T142524Z:f620009f-52cf-42a3-b2e7-0a160fb23514
     status:
       code: 200
       message: OK
@@ -224,7 +281,7 @@ interactions:
       Content-Type:
       - application/json
       User-Agent:
-      - ms-fabric-cli-test
+      - ms-fabric-cli-test/0.1.4
     method: GET
     uri: https://management.azure.com/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/resourceGroups/fabric-cli-tests/providers/Microsoft.Fabric/capacities/fabriccli?api-version=2023-11-01
   response:
@@ -241,7 +298,7 @@ interactions:
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Sun, 19 Jan 2025 09:09:50 GMT
+      - Wed, 22 Jan 2025 14:25:25 GMT
       Expires:
       - '-1'
       Pragma:
@@ -255,21 +312,21 @@ interactions:
       X-Frame-Options:
       - deny
       X-MSEdge-Ref:
-      - 'Ref A: 620C753CFC644C1B9EE1E6FF4CF37E1B Ref B: AMS231032609029 Ref C: 2025-01-19T09:09:50Z'
+      - 'Ref A: C344516CF26C481D9D8979744612778F Ref B: DB3EDGE3113 Ref C: 2025-01-22T14:25:25Z'
       X-XSS-Protection:
       - 1; mode=block
       x-ms-correlation-request-id:
-      - b3db5e42-a591-4a5c-a894-aa7813c72501
+      - 626aeb58-d77c-4fe5-af27-3c15b6a1df91
       x-ms-current-utc-date:
-      - 1/19/2025 9:09:50 AM
+      - 1/22/2025 2:25:25 PM
       x-ms-ratelimit-remaining-subscription-global-reads:
       - '3749'
       x-ms-ratelimit-remaining-subscription-reads:
       - '249'
       x-ms-request-id:
-      - 73dc935f-ccc4-4d81-b4e9-1cdd5cb2169d
+      - 2be89a17-e6d1-463a-ad21-62576d354cb2
       x-ms-routing-request-id:
-      - UKWEST:20250119T090950Z:b3db5e42-a591-4a5c-a894-aa7813c72501
+      - UKWEST:20250122T142525Z:626aeb58-d77c-4fe5-af27-3c15b6a1df91
     status:
       code: 200
       message: OK

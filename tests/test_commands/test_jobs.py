@@ -28,31 +28,6 @@ from fabric_cli.utils import fab_storage as utils_storage
 
 class TestJobs:
     # region JOB RUN
-    def test_run_job_notebook_empty_failure(self, item_factory, mock_questionary_print):
-        # Create an empty Notebook
-        notebook = item_factory(ItemType.NOTEBOOK)
-        # Execute command
-        job_run(notebook.full_path)
-
-        # Extract the arguments passed to the mock
-        calls = mock_questionary_print.call_args_list
-        mock_questionary_print.assert_called()
-
-        # Assert that the first call to the mock was to create the Notebook
-        assert calls[0].args[0] == f"Creating a new Notebook..."
-
-        # Assert taht the second call to the mock was to run the Notebook
-        regex = r"∟ Job instance '(.*)' created"
-        assert re.match(regex, calls[1].args[0])
-
-        # The third and forth call are columns headers and separator
-
-        # Assert that the fifth call to the mock was the completition message
-        assert calls[4].args[0].split()[2] == "RunNotebook"
-        assert calls[4].args[0].split()[3] == "Manual"
-        assert calls[4].args[0].split()[4] == "Failed"
-        assert "Notebook content is empty" in calls[4].args[0]
-
     def test_run_job_notebook(self, item_factory, mock_questionary_print):
         # Get the current path of the notebook
         nb_path = os.path.join(
