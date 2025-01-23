@@ -22,18 +22,6 @@ def list_capacities_azure(args):
     return fabric_api.do_request(args)
 
 
-def _get_capacity_uri(args):
-    subscription_id = args.subscription_id
-    resource_group_name = args.resource_group_name
-    # Remove the .capacity suffix if it exists
-    name = args.name[:-9] if args.name.lower().endswith(".capacity") else args.name
-    return f"subscriptions/{subscription_id}/resourceGroups/{resource_group_name}/providers/Microsoft.Fabric/capacities/{name}"
-
-
-def _get_api_version():
-    return "2023-11-01"
-
-
 def create_capacity(args, payload):
     """https://learn.microsoft.com/en-us/rest/api/microsoftfabric/fabric-capacities/create-or-update?view=rest-microsoftfabric-2023-11-01&tabs=HTTP"""
 
@@ -92,3 +80,16 @@ def suspend_capacity(args, bypass_confirmation=False, debug=True):
     args.method = "post"
 
     return api_utils.stop_resource(args, bypass_confirmation, debug)
+
+
+# Utils
+def _get_capacity_uri(args):
+    subscription_id = args.subscription_id
+    resource_group_name = args.resource_group_name
+    # Remove the .capacity suffix if it exists
+    name = args.name[:-9] if args.name.lower().endswith(".capacity") else args.name
+    return f"subscriptions/{subscription_id}/resourceGroups/{resource_group_name}/providers/Microsoft.Fabric/capacities/{name}"
+
+
+def _get_api_version():
+    return "2023-11-01"

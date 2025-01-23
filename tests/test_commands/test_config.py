@@ -1,10 +1,11 @@
 import argparse
 from unittest.mock import patch
+
 import pytest
 
+import fabric_cli.config.fab_config_clear_cache as fab_config_clear_cache
 import fabric_cli.config.fab_config_get as fab_config_get
 import fabric_cli.config.fab_config_ls as fab_config_ls
-import fabric_cli.config.fab_config_clear_cache as fab_config_clear_cache
 import fabric_cli.config.fab_config_set as fab_config_set
 import fabric_cli.core.fab_constant as constant
 from fabric_cli.utils.fab_custom_exception import CustomError

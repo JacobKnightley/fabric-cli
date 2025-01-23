@@ -1,9 +1,9 @@
 import pytest
 
+from fabric_cli.core import fab_constant
 from fabric_cli.core.fab_hiearchy import *
 from fabric_cli.core.fab_types import *
 from fabric_cli.utils.fab_custom_exception import CustomError
-from fabric_cli.core import fab_constant
 
 
 def test_create_tenant():

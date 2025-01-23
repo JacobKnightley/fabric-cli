@@ -1,6 +1,7 @@
 from fabric_cli.client import fab_api_jobs as jobs_api
 from fabric_cli.core.fab_hiearchy import Item
 from fabric_cli.jobs import fab_jobs as jobs
+from fabric_cli.utils import fab_cmd_job_utils as utils_job
 from fabric_cli.utils import fab_ui as utils_ui
 
 
@@ -23,7 +24,7 @@ def exec_command(args, item: Item):
 
         if response.status_code == 202:
             if args.wait:
-                jobs.wait_for_job_completion(
+                utils_job.wait_for_job_completion(
                     args.ws_id,
                     args.item_id,
                     args.id,

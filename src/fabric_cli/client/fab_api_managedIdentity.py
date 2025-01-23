@@ -15,6 +15,7 @@ def deprovision_managed_identity(args, bypass_confirmation=False, debug=True):
     # Using Overrides since Deprovision API is a POST api without object id in the URI.
     override_method = "post"
     args.uri = f"workspaces/{args.ws_id}/deprovisionIdentity"
+
     return item_api.delete_item(
         args,
         bypass_confirmation=bypass_confirmation,

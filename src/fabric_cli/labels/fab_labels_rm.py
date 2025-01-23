@@ -12,8 +12,6 @@ def exec_command(args, context):
 
 
 # Items
-
-
 def _rm_label_item(item: Item, args):
 
     if args.force or utils_ui.prompt_confirm():

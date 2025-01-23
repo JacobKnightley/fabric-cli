@@ -1,12 +1,13 @@
 import argparse
 import os
+
+import fabric_cli.fs.fab_fs_get as fab_get
+import fabric_cli.fs.fab_fs_ln as fab_ln
 from fabric_cli.core.fab_types import (
     ItemType,
     VirtualItemContainerType,
     VirtualWorkspaceType,
 )
-import fabric_cli.fs.fab_fs_get as fab_get
-import fabric_cli.fs.fab_fs_ln as fab_ln
 from fabric_cli.utils import fab_handle_context as handle_context
 from tests.test_commands.data.static_test_data import get_static_data
 
@@ -122,14 +123,18 @@ class TestGet:
             "paths" in call.args[0] for call in mock_questionary_print.mock_calls
         )
 
-    def test_get_onelake_shortcut_success(self, item_factory, workspace, mock_questionary_print):
+    def test_get_onelake_shortcut_success(
+        self, item_factory, workspace, mock_questionary_print
+    ):
         # Setup
         lakehouse1 = item_factory(ItemType.LAKEHOUSE)
         lakehouse2 = item_factory(ItemType.LAKEHOUSE)
         workspace_id = _get_id(workspace.full_path, mock_questionary_print)
         lakehouse_2_id = _get_id(lakehouse2.full_path, mock_questionary_print)
 
-        shortcut_path = os.path.join(lakehouse1.full_path, "Files", "testShortcut.Shortcut")
+        shortcut_path = os.path.join(
+            lakehouse1.full_path, "Files", "testShortcut.Shortcut"
+        )
         target_path = os.path.join(lakehouse2.full_path, "Files")
         ln(shortcut_path, target=target_path)
 
@@ -145,9 +150,14 @@ class TestGet:
         assert '"path": "Files"' in mock_questionary_print.call_args.args[0]
 
         # Assert target
-        assert f'"itemId": "{lakehouse_2_id}"' in mock_questionary_print.call_args.args[0]
+        assert (
+            f'"itemId": "{lakehouse_2_id}"' in mock_questionary_print.call_args.args[0]
+        )
         assert '"path": "Files"' in mock_questionary_print.call_args.args[0]
-        assert f'"workspaceId": "{workspace_id}"' in mock_questionary_print.call_args.args[0]
+        assert (
+            f'"workspaceId": "{workspace_id}"'
+            in mock_questionary_print.call_args.args[0]
+        )
 
     # endregion
 
@@ -287,7 +297,10 @@ def _build_ln_args(path, type, target, input, force):
         force=force,
     )
 
+
 def _get_id(path, mock_questionary_print):
     get(path, query="id")
     return mock_questionary_print.call_args[0][0]
+
+
 # endregion

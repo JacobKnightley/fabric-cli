@@ -132,9 +132,7 @@ def flush_file(args, position):
     return response.status_code
 
 
-# ACLS
-
-
+# ACLs
 def acl_list_data_access_roles(args):
     """https://learn.microsoft.com/en-us/rest/api/fabric/core/onelake-data-access-security/list-data-access-roles?tabs=HTTP"""
 

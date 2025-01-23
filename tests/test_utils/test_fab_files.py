@@ -1,8 +1,9 @@
-import pytest
 import tempfile
-import os
-from fabric_cli.utils.fab_files import load_json_from_path
+
+import pytest
+
 from fabric_cli.utils.fab_custom_exception import CustomError
+from fabric_cli.utils.fab_files import load_json_from_path
 
 
 def test_load_good_json_file():

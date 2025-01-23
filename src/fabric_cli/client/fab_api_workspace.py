@@ -69,9 +69,7 @@ def update_workspace(args, payload):
     return response
 
 
-# ACLS
-
-
+# ACLs
 # There is another admin endpoint too https://learn.microsoft.com/en-us/rest/api/fabric/admin/workspaces/list-workspace-access-details?tabs=HTTP
 def acl_list_from_workspace(args):
     """https://learn.microsoft.com/en-us/rest/api/fabric/core/workspaces/list-workspace-role-assignments?tabs=HTTP"""
@@ -129,8 +127,6 @@ def acl_update_to_workspace(args, payload):
 
 
 # Spark settings
-
-
 def get_workspace_spark_settings(args):
     """https://learn.microsoft.com/en-us/rest/api/fabric/spark/workspace-settings/get-spark-settings?tabs=HTTP"""
 
@@ -154,8 +150,6 @@ def update_workspace_spark_settings(args, payload):
 
 
 # Managed Private Endpoints
-
-
 def ls_workspace_managed_private_endpoints(args):
     """https://learn.microsoft.com/en-us/rest/api/fabric/core/managed-private-endpoints/list-workspace-managed-private-endpoints?tabs=HTTP"""
 
@@ -168,8 +162,6 @@ def ls_workspace_managed_private_endpoints(args):
 
 
 # Spark Pools
-
-
 def ls_workspace_spark_pools(args, workspace_id):
     """https://learn.microsoft.com/en-us/rest/api/fabric/spark/custom-pools/list-workspace-custom-pools?tabs=HTTP"""
 
@@ -182,8 +174,6 @@ def ls_workspace_spark_pools(args, workspace_id):
 
 
 # Capacities
-
-
 def assign_to_capacity(args, payload, bypass_confirmation=False, debug=True):
     """https://learn.microsoft.com/en-us/rest/api/fabric/core/workspaces/assign-to-capacity?tabs=HTTP"""
 

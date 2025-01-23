@@ -1,6 +1,6 @@
-import pytest
-from fabric_cli.utils.fab_storage import write_to_storage
 import os
+
+from fabric_cli.utils.fab_storage import write_to_storage
 
 
 def test_write_to_storage_local():

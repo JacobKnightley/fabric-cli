@@ -2,23 +2,25 @@ import argparse
 import os
 import re
 from unittest.mock import patch
+
 import pytest
+
+import fabric_cli.core.fab_state_config as state_config
+import fabric_cli.fs.fab_fs_get as fab_get
+import fabric_cli.fs.fab_fs_mkdir as fab_mkdir
+import fabric_cli.fs.fab_fs_rm as fab_fs_rm
 from fabric_cli.client import (
     fab_api_item,
     fab_api_managedIdentity,
     fab_api_managedPrivateEndpoint,
 )
+from fabric_cli.core import fab_constant as constant
 from fabric_cli.core.fab_types import (
     ItemType,
+    VICMap,
     VirtualItemContainerType,
     VirtualWorkspaceType,
-    VICMap,
 )
-import fabric_cli.fs.fab_fs_mkdir as fab_mkdir
-import fabric_cli.fs.fab_fs_rm as fab_fs_rm
-import fabric_cli.fs.fab_fs_get as fab_get
-from fabric_cli.core import fab_constant as constant
-import fabric_cli.core.fab_state_config as state_config
 from fabric_cli.utils import fab_handle_context as handle_context
 from fabric_cli.utils.fab_custom_exception import CustomError
 from tests.test_commands.data.static_test_data import get_static_data
@@ -1029,15 +1031,18 @@ class TestMkdir:
         cassette_name,
     ):
         gateway_display_name = generate_random_string(vcr_instance, cassette_name)
-        gateway_full_path = os.path.join(
-            ".gateways", gateway_display_name + ".Gateway"
+        gateway_full_path = os.path.join(".gateways", gateway_display_name + ".Gateway")
+        mkdir(
+            gateway_full_path,
+            params=[
+                f"capacity={get_static_data().capacity.name},virtualNetworkName={get_static_data().vnet.name},subnetName={get_static_data().vnet.subnet}"
+            ],
         )
-        mkdir(gateway_full_path, params=[f"capacity={get_static_data().capacity.name},virtualNetworkName={get_static_data().vnet.name},subnetName={get_static_data().vnet.subnet}"])
-    
+
         # Assert
         mock_print_done.assert_called_once()
         assert gateway_display_name in mock_print_done.call_args[0][0]
-    
+
         get(gateway_full_path, query=".")
         assert (
             f'"displayName": "{gateway_display_name}"'

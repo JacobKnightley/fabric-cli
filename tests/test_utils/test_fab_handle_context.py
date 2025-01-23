@@ -1,15 +1,12 @@
 import pytest
 
-import fabric_cli.utils.fab_mem_store as mem_store
-import fabric_cli.utils.fab_handle_context as handle_context
 import fabric_cli.utils.fab_auth as auth
-
+import fabric_cli.utils.fab_handle_context as handle_context
+import fabric_cli.utils.fab_mem_store as mem_store
 from fabric_cli.core import fab_constant
 from fabric_cli.core import fab_hiearchy as hierarchy
 from fabric_cli.core.fab_context import Context
 from fabric_cli.utils.fab_custom_exception import CustomError
-
-from fabric_cli.core import fab_hiearchy as hierarchy
 
 
 def mock_get_fabric_ids(
@@ -155,7 +152,7 @@ def test_get_command_context_absolute_personal_workspace(monkeypatch):
     assert local_context == expected_context
 
 
-#def test_get_command_context_absolute_invalid_personal_workspace(monkeypatch):
+# def test_get_command_context_absolute_invalid_personal_workspace(monkeypatch):
 #    mock_get_fabric_ids(monkeypatch)
 #
 #    path = "/Inv$alid.Personal"
@@ -175,7 +172,7 @@ def test_get_command_context_absolute_invalid_workspace_type(monkeypatch):
     assert str(e.value.status_code) == fab_constant.ERROR_INVALID_PATH
 
 
-#def test_get_command_context_absolute_invalid_workspace_name(monkeypatch):
+# def test_get_command_context_absolute_invalid_workspace_name(monkeypatch):
 #    mock_get_fabric_ids(monkeypatch)
 #
 #    path = "/cli*ws4.WorkSPace/"

@@ -1,10 +1,12 @@
 import argparse
+
 import pytest
-from fabric_cli.core.fab_types import ItemType, VirtualWorkspaceType
-from fabric_cli.fs import fab_fs_get
+
 import fabric_cli.fs.fab_fs_assign as fab_assign
 import fabric_cli.fs.fab_fs_unassign as fab_unassign
 from fabric_cli.core import fab_constant as constant
+from fabric_cli.core.fab_types import ItemType, VirtualWorkspaceType
+from fabric_cli.fs import fab_fs_get
 from fabric_cli.utils import fab_handle_context as handle_context
 from fabric_cli.utils.fab_custom_exception import CustomError
 from tests.test_commands.data.static_test_data import get_static_data

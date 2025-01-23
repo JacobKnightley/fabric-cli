@@ -55,9 +55,7 @@ def list_gateways(args):
     return response
 
 
-# MEMBERS
-
-
+# Members
 def update_gateway_member(args, payload):
     """https://learn.microsoft.com/en-us/rest/api/fabric/core/gateways/update-gateway-member?tabs=HTTP"""
 
@@ -89,9 +87,7 @@ def delete_gateway_member(args, bypass_confirmation=False):
     return api_utils.delete_resource(args, bypass_confirmation)
 
 
-# ACLS
-
-
+# ACLs
 def acl_list_from_gateway(args):
     """https://learn.microsoft.com/en-us/rest/api/fabric/core/gateways/list-gateway-role-assignments?tabs=HTTP"""
 

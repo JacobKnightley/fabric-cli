@@ -1,12 +1,11 @@
-import json
-from unittest.mock import patch
-import pytest
 import argparse
+import json
+
+import pytest
 
 from fabric_cli.api import fab_api as fab_api
 from fabric_cli.core import fab_constant as constant
 from fabric_cli.core.fab_types import ItemType
-from fabric_cli.utils import fab_handle_context as handle_context
 from fabric_cli.utils.fab_custom_exception import CustomError
 from tests.test_commands.data.static_test_data import get_static_data
 

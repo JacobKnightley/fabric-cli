@@ -4,23 +4,20 @@ from unittest.mock import patch
 
 import pytest
 
+import fabric_cli.fs.fab_fs_ln as fab_ln
+import fabric_cli.fs.fab_fs_ls as fab_ls
+import fabric_cli.fs.fab_fs_mv as fab_mv
+from fabric_cli.core import fab_constant as constant
 from fabric_cli.core.fab_types import ItemType
 from fabric_cli.fs.fab_fs import extract_from_to_paths
-import fabric_cli.fs.fab_fs_mv as fab_mv
-import fabric_cli.fs.fab_fs_ls as fab_ls
-import fabric_cli.fs.fab_fs_ln as fab_ln
-from fabric_cli.core import fab_constant as constant
 from fabric_cli.utils import fab_handle_context as handle_context
 from fabric_cli.utils.fab_custom_exception import CustomError
 
 
-import argparse
-import pytest
-from fabric_cli.fs.fab_fs import extract_from_to_paths
-
-
 class TestMV:
-    def test_mv_workspace_to_workspace_success(self, workspace_factory, item_factory, mock_print_done, mock_questionary_print):
+    def test_mv_workspace_to_workspace_success(
+        self, workspace_factory, item_factory, mock_print_done, mock_questionary_print
+    ):
         # Setup
         ws1 = workspace_factory()
         ws2 = workspace_factory()
@@ -31,10 +28,15 @@ class TestMV:
         # Reset mock
         mock_print_done.reset_mock()
 
-        with patch("questionary.checkbox") as mock_checkbox, \
-            patch("questionary.confirm") as mock_confirm:
+        with (
+            patch("questionary.checkbox") as mock_checkbox,
+            patch("questionary.confirm") as mock_confirm,
+        ):
 
-            mock_checkbox.return_value.ask.return_value = [notebook.name, eventhouse.name]
+            mock_checkbox.return_value.ask.return_value = [
+                notebook.name,
+                eventhouse.name,
+            ]
             mock_confirm.return_value.ask.return_value = True
 
             # Execute command
@@ -46,21 +48,36 @@ class TestMV:
 
             # Assert
             mock_print_done.assert_called()
-            assert any(call.args[0].startswith("2 items") for call in mock_print_done.mock_calls)
+            assert any(
+                call.args[0].startswith("2 items")
+                for call in mock_print_done.mock_calls
+            )
 
             mock_questionary_print.reset_mock()
             ls(ws1.full_path)
-            assert all(notebook.display_name not in call.args[0] for call in mock_questionary_print.mock_calls)
-            assert all(eventhouse.display_name not in call.args[0] for call in mock_questionary_print.mock_calls)
+            assert all(
+                notebook.display_name not in call.args[0]
+                for call in mock_questionary_print.mock_calls
+            )
+            assert all(
+                eventhouse.display_name not in call.args[0]
+                for call in mock_questionary_print.mock_calls
+            )
 
             mock_questionary_print.reset_mock()
             ls(ws2.full_path)
-            assert any(notebook.display_name in call.args[0] for call in mock_questionary_print.mock_calls)
-            assert any(eventhouse.display_name in call.args[0] for call in mock_questionary_print.mock_calls)
+            assert any(
+                notebook.display_name in call.args[0]
+                for call in mock_questionary_print.mock_calls
+            )
+            assert any(
+                eventhouse.display_name in call.args[0]
+                for call in mock_questionary_print.mock_calls
+            )
 
-
-
-    def test_mv_item_to_item_success(self, workspace_factory, item_factory, mock_print_done, mock_questionary_print):
+    def test_mv_item_to_item_success(
+        self, workspace_factory, item_factory, mock_print_done, mock_questionary_print
+    ):
         # Setup
         ws1 = workspace_factory()
         ws2 = workspace_factory()
@@ -85,11 +102,17 @@ class TestMV:
 
             mock_questionary_print.reset_mock()
             ls(ws1.full_path)
-            assert all(notebook.display_name not in call.args[0] for call in mock_questionary_print.mock_calls)
+            assert all(
+                notebook.display_name not in call.args[0]
+                for call in mock_questionary_print.mock_calls
+            )
 
             mock_questionary_print.reset_mock()
             ls(ws2.full_path)
-            assert any(notebook.display_name in call.args[0] for call in mock_questionary_print.mock_calls)
+            assert any(
+                notebook.display_name in call.args[0]
+                for call in mock_questionary_print.mock_calls
+            )
 
     # TODO: https://github.com/microsoft/fabric-cli/issues/338
     # def test_mv_onelake_to_onelake_shortcut_success(self, item_factory, mock_print_done, mock_questionary_print):
@@ -124,7 +147,6 @@ class TestMV:
     #         mock_questionary_print.reset_mock()
     #         ls(lakehouse1_files_full_path)
     #         assert all(shortcut_display_name not in call.args[0] for call in mock_questionary_print.mock_calls)
-            
 
     def test_mv_workspace_to_workspace_type_mismatch_failure(self, workspace):
         with pytest.raises(CustomError) as excinfo:
@@ -184,6 +206,7 @@ def _build_ls_args(path, long, all):
         command="ls", command_path="ls", path=path, long=long, all=all
     )
 
+
 def ln(path, type="oneLake", target=None, input=None, force=True):
     args = _build_ln_args(path, type, target, input, force)
     context = handle_context.get_command_context(args.path, False)
@@ -200,4 +223,6 @@ def _build_ln_args(path, type, target, input, force):
         type=type,
         force=force,
     )
+
+
 # endregion

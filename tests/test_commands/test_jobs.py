@@ -1,29 +1,25 @@
+import argparse
 import json
 import os
-import uuid
-import pytest
-import argparse
 import re
 from time import sleep
 
-import fabric_cli.jobs.fab_jobs_run as fab_jobs_run
-import fabric_cli.jobs.fab_jobs_run_status as fab_jobs_run_status
-import fabric_cli.jobs.fab_jobs_run_list as fab_jobs_run_list
-import fabric_cli.jobs.fab_jobs_run_cancel as fab_jobs_run_cancel
-import fabric_cli.jobs.fab_jobs_run_sch as fab_jobs_run_sch
-import fabric_cli.jobs.fab_jobs_run_update as fab_jobs_run_update
-import fabric_cli.jobs.fab_jobs as fab_jobs
-from fabric_cli.core import fab_constant as constant
-from fabric_cli.utils import fab_handle_context as handle_context
-from fabric_cli.core.fab_types import (
-    ItemType,
-    VirtualItemType,
-    VirtualItemContainerType,
-)
+import pytest
+
 import fabric_cli.core.fab_state_config as state_config
-from fabric_cli.utils.fab_custom_exception import CustomError
 import fabric_cli.fs.fab_fs_set as fab_fs_set
+import fabric_cli.jobs.fab_jobs_run as fab_jobs_run
+import fabric_cli.jobs.fab_jobs_run_cancel as fab_jobs_run_cancel
+import fabric_cli.jobs.fab_jobs_run_list as fab_jobs_run_list
+import fabric_cli.jobs.fab_jobs_run_sch as fab_jobs_run_sch
+import fabric_cli.jobs.fab_jobs_run_status as fab_jobs_run_status
+import fabric_cli.jobs.fab_jobs_run_update as fab_jobs_run_update
+import fabric_cli.utils.fab_cmd_job_utils as utils_job
+from fabric_cli.core import fab_constant as constant
+from fabric_cli.core.fab_types import ItemType, VirtualItemContainerType
+from fabric_cli.utils import fab_handle_context as handle_context
 from fabric_cli.utils import fab_storage as utils_storage
+from fabric_cli.utils.fab_custom_exception import CustomError
 
 
 class TestJobs:
@@ -667,8 +663,8 @@ def job_exec(path, params=None, config=None, input=None, wait=False):
     state_config.set_config(constant.FAB_CACHE_ENABLED, "false")
     args = _build_job_run_args(path, params, config, input, wait)
     context = handle_context.get_command_context(args.path)
-    fab_jobs._add_item_props_to_args(args, context)
-    fab_jobs._build_config_from_args(args, context)
+    utils_job.add_item_props_to_args(args, context)
+    utils_job.build_config_from_args(args, context)
     fab_jobs_run.exec_command(args, context)
 
 
@@ -696,7 +692,7 @@ def job_run_list(path, schedule=False):
         schedule=schedule,
     )
     context = handle_context.get_command_context(args.path)
-    fab_jobs._add_item_props_to_args(args, context)
+    utils_job.add_item_props_to_args(args, context)
     fab_jobs_run_list.exec_command(args, context)
 
 
@@ -711,7 +707,7 @@ def job_run_status(path, job_instance_id, schedule=False):
         schedule=schedule,
     )
     context = handle_context.get_command_context(args.path)
-    fab_jobs._add_item_props_to_args(args, context)
+    utils_job.add_item_props_to_args(args, context)
     fab_jobs_run_status.exec_command(args, context)
 
 
@@ -727,7 +723,7 @@ def job_run_cancel(path, job_instance_id, schedule=False, wait=True):
         schedule=schedule,
     )
     context = handle_context.get_command_context(args.path)
-    fab_jobs._add_item_props_to_args(args, context)
+    utils_job.add_item_props_to_args(args, context)
     fab_jobs_run_cancel.exec_command(args, context)
 
 
@@ -756,8 +752,8 @@ def job_sch(
         days=days,
     )
     context = handle_context.get_command_context(args.path)
-    fab_jobs._add_item_props_to_args(args, context)
-    fab_jobs._build_config_from_args(args, context, schedule=True)
+    utils_job.add_item_props_to_args(args, context)
+    utils_job.build_config_from_args(args, context, schedule=True)
     fab_jobs_run_sch.exec_command(args, context)
 
 
@@ -790,8 +786,8 @@ def job_update(
         days=days,
     )
     context = handle_context.get_command_context(args.path)
-    fab_jobs._add_item_props_to_args(args, context)
-    fab_jobs._build_config_from_args(args, context, schedule=True)
+    utils_job.add_item_props_to_args(args, context)
+    utils_job.build_config_from_args(args, context, schedule=True)
     fab_jobs_run_update.exec_command(args, context)
 
 

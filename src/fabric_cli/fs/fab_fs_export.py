@@ -1,5 +1,3 @@
-import base64
-import json
 import os
 
 from fabric_cli.client import fab_api_item as item_api
@@ -11,6 +9,7 @@ from fabric_cli.utils import fab_mem_store as utils_mem_store
 from fabric_cli.utils import fab_storage as utils_storage
 from fabric_cli.utils import fab_ui as utils_ui
 from fabric_cli.utils import fab_util as utils
+from fabric_cli.utils import fab_cmd_export_utils as utils_export
 from fabric_cli.utils.fab_custom_exception import CustomError
 
 
@@ -94,7 +93,7 @@ def _export_item(item: Item, args, do_export=True, decode=True):
         item_def = item_api.get_item_withdefinition(args)
 
         if decode:
-            item_def = _decode_payload(item_def)
+            item_def = utils_export.decode_payload(item_def)
 
         if do_export:
             export_path = utils_storage.get_export_path(args.output)
@@ -106,61 +105,7 @@ def _export_item(item: Item, args, do_export=True, decode=True):
             if export_path["type"] == "local":
                 os.makedirs(_to_path, exist_ok=True)
             utils_ui.print_grey(f"Exporting '{args.from_path}' → '{_to_path}'...")
-            _export_json_parts(item_def["definition"], export_path)
+            utils_export.export_json_parts(item_def["definition"], export_path)
             utils_ui.print_done(f"'{item.get_full_name()}' exported")
 
         return item_def
-
-
-# Utils
-def _decode_payload(item_def):
-
-    # Check if item_def has the required structure
-    if "definition" in item_def and "parts" in item_def["definition"]:
-        for part in item_def["definition"]["parts"]:
-
-            # Check if the part has a payload that needs decoding
-            if "payload" in part:
-                payload_base64 = part["payload"]
-
-                if payload_base64:
-                    path = part.get("path", "")
-
-                    decoded_payload = base64.b64decode(payload_base64).decode("utf-8")
-                    if path.endswith(
-                        (".json", ".ipynb", ".pbir", ".platform", ".pbism")
-                    ):
-                        decoded_payload = json.loads(decoded_payload)
-
-                    part["payload"] = decoded_payload
-                    part["payloadType"] = "DecodeBase64"
-
-            # Recursively check for nested parts if applicable
-            if (
-                "nested_parts" in part
-            ):  # Assuming 'nested_parts' is a key for potential nested structures
-                _decode_payload(part)
-
-    return item_def
-
-
-def _export_json_parts(definition, export_path):
-    """
-    Export each 'payload' in the 'parts' array to a file named based on 'path' in 'parts'.
-    The 'payload' content will be saved as the file's content.
-    """
-
-    original_path = export_path["path"]
-
-    if export_path["type"] == "local":
-        if not os.path.exists(original_path):
-            os.makedirs(original_path)
-
-    parts = definition.get("parts", [])
-    for part in parts:
-        path = part.get("path", "").lstrip(
-            "/"
-        )  # Strip leading slashes to make a valid file name
-        payload = part.get("payload", {})
-        export_path["path"] = os.path.join(original_path, path)
-        utils_storage.write_to_storage(export_path, payload, export=True)

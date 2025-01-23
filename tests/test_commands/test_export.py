@@ -2,17 +2,14 @@ import argparse
 from unittest.mock import ANY, patch
 
 import pytest
+
+import fabric_cli.fs.fab_fs_export as fab_export
+from fabric_cli.core import fab_constant as constant
 from fabric_cli.core.fab_types import (
     ItemType,
-    VirtualItemContainerType,
-    VirtualWorkspaceType,
 )
-import fabric_cli.fs.fab_fs_export as fab_export
-import fabric_cli.fs.fab_fs_ln as fab_ln
 from fabric_cli.utils import fab_handle_context as handle_context
 from fabric_cli.utils.fab_custom_exception import CustomError
-from fabric_cli.core import fab_constant as constant
-from tests.test_commands.data.static_test_data import get_static_data
 
 
 class TestExport:

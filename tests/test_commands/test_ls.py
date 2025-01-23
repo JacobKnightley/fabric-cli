@@ -1,11 +1,12 @@
 import argparse
 import os
+
+import fabric_cli.fs.fab_fs_ls as fab_ls
 from fabric_cli.core.fab_types import (
     ItemType,
     VirtualItemContainerType,
     VirtualWorkspaceType,
 )
-import fabric_cli.fs.fab_fs_ls as fab_ls
 from fabric_cli.utils import fab_handle_context as handle_context
 from tests.test_commands.data.static_test_data import get_static_data
 

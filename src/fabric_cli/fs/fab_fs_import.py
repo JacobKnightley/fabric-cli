@@ -1,6 +1,4 @@
-import base64
 import json
-import os
 
 from fabric_cli.client import fab_api_item as item_api
 from fabric_cli.core import fab_constant, fab_logger
@@ -11,6 +9,7 @@ from fabric_cli.utils import fab_mem_store as utils_mem_store
 from fabric_cli.utils import fab_storage as utils_storage
 from fabric_cli.utils import fab_ui as utils_ui
 from fabric_cli.utils import fab_util as utils
+from fabric_cli.utils import fab_cmd_import_utils as utils_import
 from fabric_cli.utils.fab_custom_exception import CustomError
 
 
@@ -44,7 +43,7 @@ def _import_item(item: Item, args):
         _input_path = input_path["path"]
 
         # Get the payload
-        payload = _get_payload_for_item_type(_input_path, item)
+        payload = utils_import.get_payload_for_item_type(_input_path, item)
 
         if item.get_item_type() == ItemType.REPORT:
             # TODO byPath to byConnection magic and logicalIds (all items)
@@ -85,45 +84,3 @@ def _import_item(item: Item, args):
 
         # Add to mem_store
         utils_mem_store.upsert_item_to_cache(item)
-
-
-# Utils
-def _encode_file_to_base64(file_path):
-    with open(file_path, "rb") as file:
-        return base64.b64encode(file.read()).decode("utf-8")
-
-
-def _get_payload_for_item_type(path, item: Item):
-    base64_definition = _build_payload(path)
-    return item.get_payload(base64_definition)
-
-
-def _build_payload(input_path):
-    """Recursively traverses the directory and builds the payload structure."""
-    
-    directory = input_path
-
-    parts = []
-    for root, dirs, files in os.walk(directory):
-        for file in files:
-            # Get full path and relative path
-            full_path = os.path.join(root, file)
-            relative_path = os.path.relpath(full_path, directory)
-
-            # Encode the file content to base64
-            encoded_content = _encode_file_to_base64(full_path)
-
-            # Add file data to parts
-            parts.append(
-                {
-                    "path": relative_path.replace(
-                        "\\", "/"
-                    ),  # Ensure cross-platform path formatting
-                    "payload": encoded_content,
-                    "payloadType": "InlineBase64",
-                }
-            )
-
-    # Create the final JSON structure
-    payload_structure = {"parts": parts}
-    return payload_structure

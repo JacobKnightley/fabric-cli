@@ -32,7 +32,7 @@ from fabric_cli.core.fab_types import (
 )
 from fabric_cli.utils import fab_handle_context as handle_context
 from fabric_cli.utils import fab_mem_store as utils_mem_store
-from fabric_cli.utils import fab_mkdir_utils as mkdir_utils
+from fabric_cli.utils import fab_cmd_mkdir_utils as mkdir_utils
 from fabric_cli.utils import fab_ui as utils_ui
 from fabric_cli.utils import fab_util as utils
 from fabric_cli.utils.fab_custom_exception import CustomError

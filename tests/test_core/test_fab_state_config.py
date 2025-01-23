@@ -1,5 +1,5 @@
-import pytest
 import tempfile
+
 import fabric_cli.core.fab_state_config as cfg
 
 

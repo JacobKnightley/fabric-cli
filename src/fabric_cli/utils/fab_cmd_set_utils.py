@@ -1,0 +1,116 @@
+import base64
+import json
+
+from fabric_cli.core import fab_constant
+from fabric_cli.utils import fab_jmespath as utils_jmespath
+from fabric_cli.utils.fab_custom_exception import CustomError
+
+
+def validate_expression(expression, allowed_keys):
+    if not any(
+        expression == key or expression.startswith(f"{key}.") for key in allowed_keys
+    ):
+        allowed_expressions = "\n  ".join(allowed_keys)
+        raise CustomError(
+            f"Invalid query '{expression}'\n\nAvailable queries:\n  {allowed_expressions}",
+            fab_constant.ERROR_INVALID_INPUT,
+        )
+
+
+def update_fabric_element(resource_def, query, input, decode_encode=False):
+
+    try:
+        input = json.loads(input)
+    except (TypeError, json.JSONDecodeError):
+        # If it's not a JSON string, keep it as is
+        pass
+
+    # Decode > replace > encode
+    if decode_encode:
+        decoded_item_def = _decode_payload(resource_def)
+        updated_item_def = utils_jmespath.replace(decoded_item_def, query, input)
+        updated_def = _encode_payload(updated_item_def)
+        json_payload = json.dumps(updated_def)
+    else:
+        updated_def = utils_jmespath.replace(resource_def, query, input)
+        json_payload = json.dumps(updated_def)
+
+    return json_payload, updated_def
+
+
+def extract_json_schema(schema, definition=True):
+    name_description_properties = {
+        "displayName": schema.get("displayName", ""),
+        "description": schema.get("description", ""),
+    }
+
+    definition_properties = None
+
+    if definition:
+        definition_properties = {"definition": schema.get("definition", {})}
+
+    return definition_properties, name_description_properties
+
+
+def _encode_payload(item_def):
+    # Check if item_def has the required structure
+    if "definition" in item_def and "parts" in item_def["definition"]:
+        for part in item_def["definition"]["parts"]:
+            # Check if the part has a payload that needs encoding
+            if "payload" in part:
+                payload = part["payload"]
+                path = part.get("path", "")
+
+                # Only encode if the path ends with .json or .ipynb
+                # if path.endswith(".json") or path.endswith(".ipynb") or path.endswith(".pbir"):
+                # Check if the payload is a dictionary and needs to be encoded
+                if isinstance(payload, dict):
+                    # Convert the payload to a JSON string
+                    payload_json = json.dumps(payload)
+                    # Encode the JSON string into Base64
+                    encoded_payload = base64.b64encode(
+                        payload_json.encode("utf-8")
+                    ).decode("utf-8")
+                    part["payload"] = encoded_payload
+                    part["payloadType"] = "InlineBase64"
+
+                elif isinstance(payload, str):
+                    # If payload is a string, encode it directly to Base64
+                    encoded_payload = base64.b64encode(payload.encode("utf-8")).decode(
+                        "utf-8"
+                    )
+                    part["payload"] = encoded_payload
+                    part["payloadType"] = "InlineBase64"
+
+            # Recursively check for nested parts if applicable
+            if "nested_parts" in part:
+                _encode_payload(part["nested_parts"])
+
+    return item_def
+
+
+def _decode_payload(item_def):
+    # Check if item_def has the required structure
+    if "definition" in item_def and "parts" in item_def["definition"]:
+        for part in item_def["definition"]["parts"]:
+            # Check if the part has a payload that needs decoding
+            if "payload" in part:
+                payload_base64 = part["payload"]
+
+                if payload_base64:
+                    path = part.get("path", "")
+
+                    # if path.endswith(".json") or path.endswith(".ipynb") or path.endswith(".pbir"):
+                    decoded_payload = base64.b64decode(payload_base64).decode("utf-8")
+                    decoded_payload = json.loads(decoded_payload)
+                    # Store the decoded payload
+                    part["payload"] = decoded_payload
+                    part["payloadType"] = "DecodeBase64"
+
+            # Recursively check for nested parts if applicable
+            if (
+                "nested_parts" in part
+            ):  # Assuming 'nested_parts' is a key for potential nested structures
+                _decode_payload(part)
+
+    return item_def

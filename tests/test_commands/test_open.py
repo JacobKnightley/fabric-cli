@@ -1,18 +1,14 @@
 import argparse
-import os
-from unittest.mock import patch
-import pytest
-from fabric_cli.core.fab_types import ItemType, uri_mapping
-import fabric_cli.fs.fab_fs_open as fab_open
-import fabric_cli.fs.fab_fs_get as fab_get
-from fabric_cli.core import fab_constant as constant
-import fabric_cli.core.fab_state_config as state_config
-from fabric_cli.utils import fab_handle_context as handle_context
-from fabric_cli.utils.fab_custom_exception import CustomError
-from tests.test_commands.data.static_test_data import get_static_data
-from tests.test_commands.processors import generate_random_string
-import time
 import json
+from unittest.mock import patch
+
+import pytest
+
+import fabric_cli.fs.fab_fs_get as fab_get
+import fabric_cli.fs.fab_fs_open as fab_open
+from fabric_cli.core import fab_constant as constant
+from fabric_cli.core.fab_types import ItemType, uri_mapping
+from fabric_cli.utils import fab_handle_context as handle_context
 
 
 class TestOpen:

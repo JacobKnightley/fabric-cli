@@ -4,7 +4,6 @@ from fabric_cli.client import fab_api_capacity as capacity_api
 from fabric_cli.client import fab_api_connection as connection_api
 from fabric_cli.client import fab_api_domain as domain_api
 from fabric_cli.client import fab_api_gateway as gateway_api
-from fabric_cli.client import fab_api_item as item_api
 from fabric_cli.client import fab_api_onelake as onelake_api
 from fabric_cli.client import fab_api_workspace as workspace_api
 from fabric_cli.core import fab_constant, fab_logger, fab_state_config
@@ -15,11 +14,11 @@ from fabric_cli.core.fab_hiearchy import (
     Tenant,
     VirtualItemContainer,
     VirtualWorkspace,
-    VirtualWorkspaceItem,
     Workspace,
 )
 from fabric_cli.core.fab_types import VirtualItemContainerType, VirtualWorkspaceType
 from fabric_cli.fs import fab_fs as fs
+from fabric_cli.utils import fab_cmd_ls_utils as utils_ls
 from fabric_cli.utils import fab_mem_store as utils_mem_store
 from fabric_cli.utils import fab_ui as utils_ui
 from fabric_cli.utils import fab_util as utils
@@ -48,11 +47,13 @@ def _ls_workspaces(tenant: Tenant, args):
     workspaces = utils_mem_store.get_workspaces(tenant)
 
     if workspaces:
-        sorted_workspaces = _get_sorted_workspaces(workspaces)
+        sorted_workspaces = utils_ls.get_sorted_workspaces(workspaces)
 
         if show_details:
-            capacities, workspaces_details = _get_capacities_and_workspaces(args)
-            sorted_workspaces = _enrich_workspaces_with_details(
+            capacities, workspaces_details = utils_ls.get_capacities_and_workspaces(
+                args
+            )
+            sorted_workspaces = utils_ls.enrich_workspaces_with_details(
                 sorted_workspaces, workspaces_details, capacities
             )
 
@@ -204,7 +205,7 @@ def _ls_domains(vws: VirtualWorkspace, args, show_details):
                     domain[col] = domain_details.get(col, "Unknown")
 
                 # enrich with parentDomainName
-                domain["parentDomainName"] = _get_domain_name_by_id(
+                domain["parentDomainName"] = utils_ls.get_domain_name_by_id(
                     domains, domain.get("parentDomainId")
                 )
         domains_detail_cols.insert(3, "parentDomainName")
@@ -511,7 +512,7 @@ def _ls_onelake(onelake: OneLakeItem, args):
 
             if paths:
                 for entry in paths:
-                    _update_entry_name_and_type(entry, local_path)
+                    utils_ls.update_entry_name_and_type(entry, local_path)
 
                 columns = (
                     ["permissions", "lastModified", "name", "type"]
@@ -521,61 +522,3 @@ def _ls_onelake(onelake: OneLakeItem, args):
                 utils_ui.print_entries_unix_style(paths, columns, header=show_details)
             else:
                 utils_ui.print_grey("[]")
-
-
-# Utils
-def _get_sorted_workspaces(workspaces: list[Workspace]) -> list[dict[str, str]]:
-    sorted_workspaces = [
-        {"name": ws.get_name(), "id": ws.get_id()} for ws in workspaces
-    ]
-    return sorted(sorted_workspaces, key=lambda item: item["name"])
-
-
-def _get_capacities_and_workspaces(args):
-    capacities_response = capacity_api.list_capacities(args)
-    capacities = {c["id"]: c for c in json.loads(capacities_response.text)["value"]}
-
-    workspaces_response = workspace_api.list_workspaces(args)
-    workspaces = {w["id"]: w for w in json.loads(workspaces_response.text)["value"]}
-
-    return capacities, workspaces
-
-
-def _enrich_workspaces_with_details(
-    sorted_workspaces, workspaces_dict, capacities
-) -> list[dict[str, str]]:
-    for workspace in sorted_workspaces:
-        workspace_details = workspaces_dict.get(workspace["id"])
-        if workspace_details:
-            capacity_id = workspace_details.get("capacityId")
-            workspace["capacityId"] = capacity_id
-            capacity_details = capacities.get(capacity_id, {})
-            workspace["capacityName"] = capacity_details.get("displayName", "N/A")
-            workspace["capacityRegion"] = capacity_details.get("region", "Unknown")
-    return sorted_workspaces
-
-
-def _update_entry_name_and_type(entry, local_path):
-    original_name = entry["name"].split(f"/{local_path}")[-1]
-
-    if entry.get("isShortcut"):
-        entry["name"] = f"{original_name}.Shortcut"
-        entry["type"] = "Shortcut"
-    # elif "Tables" in entry["name"]:
-    #     entry["name"] = original_name
-    #     entry["type"] = "TablePath"
-    elif entry.get("isDirectory"):
-        entry["name"] = original_name
-        entry["type"] = "Directory"
-    else:
-        entry["name"] = original_name
-        entry["type"] = "File"
-
-
-def _get_domain_name_by_id(domains: list[VirtualWorkspaceItem], domain_id):
-    if domain_id == None:
-        return None
-    for domain in domains:
-        if domain.get_id() == domain_id:
-            return domain.get_short_name()
-    return ""

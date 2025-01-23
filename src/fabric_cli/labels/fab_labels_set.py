@@ -3,6 +3,7 @@ import json
 from fabric_cli.client import fab_api_labels as api_labels
 from fabric_cli.core import fab_constant
 from fabric_cli.core.fab_hiearchy import Item
+from fabric_cli.utils import fab_cmd_label_utils as utils_label
 from fabric_cli.utils import fab_ui as utils_ui
 from fabric_cli.utils.fab_custom_exception import CustomError
 
@@ -13,15 +14,13 @@ def exec_command(args, context):
 
 
 # Items
-
-
 def _set_label_item(item: Item, args):
 
     if args.force or utils_ui.prompt_confirm():
 
         item_id = item.get_id()
         item_type = item.get_item_type().value
-        label_id = _get_id_by_name(args)
+        label_id = utils_label.get_label_id_by_name(args)
 
         if label_id is None:
             raise CustomError(
@@ -44,15 +43,3 @@ def _set_label_item(item: Item, args):
             raise CustomError(f"Not sufficient permissions to perform this operation")
         elif response.status_code == 200:
             utils_ui.print_done("Label set")
-
-
-# Utils
-def _get_id_by_name(args):
-    with open(args.input, "r") as file:
-        data = json.load(file)
-
-    for label in data.get("labels", []):
-        if label.get("name") == args.name:
-            return label.get("id")
-
-    return None

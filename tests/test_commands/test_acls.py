@@ -1,14 +1,15 @@
+import argparse
 import os
 import uuid
+
 import pytest
-import argparse
 
 import fabric_cli.acls.fab_acls_get as fab_acls_get
 import fabric_cli.acls.fab_acls_ls as fab_acls_ls
 import fabric_cli.acls.fab_acls_rm as fab_acls_rm
 import fabric_cli.acls.fab_acls_set as fab_acls_set
 from fabric_cli.core import fab_constant as constant
-from fabric_cli.core.fab_types import ItemType, VirtualItemContainerType
+from fabric_cli.core.fab_types import ItemType
 from fabric_cli.utils import fab_handle_context as handle_context
 from fabric_cli.utils.fab_custom_exception import CustomError
 from tests.test_commands.data.static_test_data import get_static_data

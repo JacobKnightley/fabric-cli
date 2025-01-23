@@ -1,5 +1,4 @@
 import pytest
-import json
 
 from fabric_cli.utils import fab_jmespath as jmespath
 

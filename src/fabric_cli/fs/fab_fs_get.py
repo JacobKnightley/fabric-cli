@@ -10,7 +10,6 @@ from fabric_cli.client import fab_api_jobs as jobs_api
 from fabric_cli.client import (
     fab_api_managedPrivateEndpoint as managed_private_endpoint_api,
 )
-from fabric_cli.client import fab_api_mirroring as mirroring_api
 from fabric_cli.client import fab_api_onelake as onelake_api
 from fabric_cli.client import fab_api_shortcuts as shortcut_api
 from fabric_cli.client import fab_api_sparkpool as sparkpool_api
@@ -31,11 +30,9 @@ from fabric_cli.core.fab_types import (
     VirtualWorkspaceItemType,
 )
 from fabric_cli.fs import fab_fs as fs
-from fabric_cli.utils import fab_jmespath as utils_jmespath
 from fabric_cli.utils import fab_mem_store as utils_mem_store
-from fabric_cli.utils import fab_storage as utils_storage
-from fabric_cli.utils import fab_ui as utils_ui
 from fabric_cli.utils import fab_util as utils
+from fabric_cli.utils import fab_cmd_get_utils as utils_get
 from fabric_cli.utils.fab_custom_exception import CustomError
 
 
@@ -101,7 +98,9 @@ def _get_workspace(workspace: Workspace, args, debug=True):
         except Exception as e:
             pass
 
-        _query_and_export(workspace_def, args, workspace.get_full_name(), debug)
+        utils_get.query_and_export(
+            workspace_def, args, workspace.get_full_name(), debug
+        )
 
         return workspace_def
 
@@ -131,7 +130,9 @@ def _get_capacity(virtual_ws_item: VirtualWorkspaceItem, args, debug=True):
     if response.status_code == 200:
         virtual_ws_item_def = json.loads(response.text)
         virtual_ws_item_def["fabricId"] = virtual_ws_item.get_id()
-        _query_and_export(virtual_ws_item_def, args, virtual_ws_item.get_name(), debug)
+        utils_get.query_and_export(
+            virtual_ws_item_def, args, virtual_ws_item.get_name(), debug
+        )
 
         return virtual_ws_item_def
 
@@ -144,7 +145,9 @@ def _get_connection(virtual_ws_item: VirtualWorkspaceItem, args, debug=True):
     response = connection_api.get_connection(args)
     if response.status_code == 200:
         virtual_ws_item_def = json.loads(response.text)
-        _query_and_export(virtual_ws_item_def, args, virtual_ws_item.get_name(), debug)
+        utils_get.query_and_export(
+            virtual_ws_item_def, args, virtual_ws_item.get_name(), debug
+        )
 
         return virtual_ws_item_def
 
@@ -169,7 +172,9 @@ def _get_domain(virtual_ws_item: VirtualWorkspaceItem, args, debug=True):
         except Exception as e:
             pass
 
-        _query_and_export(virtual_ws_item_def, args, virtual_ws_item.get_name(), debug)
+        utils_get.query_and_export(
+            virtual_ws_item_def, args, virtual_ws_item.get_name(), debug
+        )
 
         return virtual_ws_item_def
 
@@ -182,7 +187,9 @@ def _get_gateway(virtual_ws_item: VirtualWorkspaceItem, args, debug=True):
     response = gateway_api.get_gateway(args)
     if response.status_code == 200:
         virtual_ws_item_def = json.loads(response.text)
-        _query_and_export(virtual_ws_item_def, args, virtual_ws_item.get_name(), debug)
+        utils_get.query_and_export(
+            virtual_ws_item_def, args, virtual_ws_item.get_name(), debug
+        )
 
         return virtual_ws_item_def
 
@@ -220,18 +227,18 @@ def _get_item(item: Item, args, debug=True, decode=True):
     # Environment
     if item.get_item_type() == ItemType.ENVIRONMENT:
         try:
-            item_def = _get_environment_metadata(item_def, args)
+            item_def = utils_get.get_environment_metadata(item_def, args)
         except Exception as e:
             pass
 
     # Mirrored Database
     if item.get_item_type() == ItemType.MIRRORED_DATABASE:
         try:
-            item_def = _get_mirroreddb_metadata(item_def, args)
+            item_def = utils_get.get_mirroreddb_metadata(item_def, args)
         except Exception as e:
             pass
 
-    _query_and_export(item_def, args, item.get_full_name(), debug)
+    utils_get.query_and_export(item_def, args, item.get_full_name(), debug)
 
     return item_def
 
@@ -258,7 +265,9 @@ def _get_spark_pool(virtual_item: VirtualItem, args, debug=True):
     response = sparkpool_api.get_spark_pool(args)
     if response.status_code == 200:
         virtual_item_def = json.loads(response.text)
-        _query_and_export(virtual_item_def, args, virtual_item.get_name(), debug)
+        utils_get.query_and_export(
+            virtual_item_def, args, virtual_item.get_name(), debug
+        )
 
         return virtual_item_def
 
@@ -271,7 +280,9 @@ def _get_managed_private_endpoint(virtual_item: VirtualItem, args, debug=True):
     response = managed_private_endpoint_api.get_managed_private_endpoint(args)
     if response.status_code == 200:
         virtual_item_def = json.loads(response.text)
-        _query_and_export(virtual_item_def, args, virtual_item.get_name(), debug)
+        utils_get.query_and_export(
+            virtual_item_def, args, virtual_item.get_name(), debug
+        )
 
         return virtual_item_def
 
@@ -287,7 +298,9 @@ def _get_external_data_share(virtual_item: VirtualItem, args, debug=True):
 
     if response.status_code == 200:
         virtual_item_def = json.loads(response.text)
-        _query_and_export(virtual_item_def, args, virtual_item.get_name(), debug)
+        utils_get.query_and_export(
+            virtual_item_def, args, virtual_item.get_name(), debug
+        )
 
         return virtual_item_def
 
@@ -304,7 +317,7 @@ def _get_onelake_resource(context: OneLakeItem, args, debug=True):
 
     onelake_def = json.loads(response.text)
     onelake_def.pop("ContinuationToken", None)
-    _query_and_export(onelake_def, args, third_part, debug)
+    utils_get.query_and_export(onelake_def, args, third_part, debug)
 
     return onelake_def
 
@@ -323,89 +336,6 @@ def _get_shortcut(shortcut: OneLakeItem, args, debug=True):
     response = shortcut_api.get_shortcut(args)
 
     shortcut_def = json.loads(response.text)
-    _query_and_export(shortcut_def, args, shortcut.get_full_name(), debug)
+    utils_get.query_and_export(shortcut_def, args, shortcut.get_full_name(), debug)
 
     return shortcut_def
-
-
-# Utils
-def _query_and_export(data, args, file_name, debug=True):
-
-    json_path_response = utils_jmespath.search(data, args.query, args.verbose)
-
-    if args.output:
-        utils_storage.do_output(data=json_path_response, file_name=file_name, args=args)
-    elif json_path_response and debug:
-        utils_ui.print_grey(json_path_response)
-
-
-def _get_environment_metadata(item_def, args):
-
-    # Fetch libraries for published
-    args.ext_uri = "/libraries"
-    try:
-        env_libraries = item_api.get_item(args, item_uri=True, ext_uri=True)
-        if env_libraries.status_code == 200:
-            env_libraries_def = json.loads(env_libraries.text)
-            item_def.setdefault("published", {})["libraries"] = env_libraries_def
-    except Exception as e:
-        item_def.setdefault("published", {})["libraries"] = []
-
-    # Fetch libraries for staging
-    args.ext_uri = "/staging/libraries"
-    try:
-        env_libraries_staging = item_api.get_item(args, item_uri=True, ext_uri=True)
-        if env_libraries_staging.status_code == 200:
-            env_libraries_staging_def = json.loads(env_libraries_staging.text)
-            item_def.setdefault("staging", {})["libraries"] = env_libraries_staging_def
-    except Exception as e:
-        item_def.setdefault("staging", {})["libraries"] = []
-
-    # Fetch sparkComputeSettings for published
-    args.ext_uri = "/sparkcompute"
-    try:
-        env_spark_compute = item_api.get_item(args, item_uri=True, ext_uri=True)
-        if env_spark_compute.status_code == 200:
-            env_spark_compute_def = json.loads(env_spark_compute.text)
-            item_def.setdefault("published", {})[
-                "sparkComputeSettings"
-            ] = env_spark_compute_def
-    except Exception as e:
-        item_def.setdefault("published", {})["sparkComputeSettings"] = []
-
-    # Fetch sparkComputeSettings for staging
-    args.ext_uri = "/staging/sparkcompute"
-    try:
-        env_spark_compute_staging = item_api.get_item(args, item_uri=True, ext_uri=True)
-        if env_spark_compute_staging.status_code == 200:
-            env_spark_compute_staging_def = json.loads(env_spark_compute_staging.text)
-            item_def.setdefault("staging", {})[
-                "sparkComputeSettings"
-            ] = env_spark_compute_staging_def
-    except Exception as e:
-        item_def.setdefault("staging", {})["sparkComputeSettings"] = []
-
-    return item_def
-
-
-def _get_mirroreddb_metadata(item_def, args):
-
-    # Fetch status
-    try:
-        status = mirroring_api.get_mirroring_status(args)
-        if status.status_code == 200:
-            status_def = json.loads(status.text)
-            item_def["status"] = status_def
-    except Exception as e:
-        item_def["status"] = []
-
-    # Fetch tablesStatus
-    try:
-        tables_status = mirroring_api.get_table_mirroring_status(args)
-        if tables_status.status_code == 200:
-            tables_status_def = json.loads(tables_status.text)
-            item_def["tablesStatus"] = tables_status_def
-    except Exception as e:
-        item_def["tablesStatus"] = []
-
-    return item_def

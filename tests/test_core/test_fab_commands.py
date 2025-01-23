@@ -1,15 +1,11 @@
-import pytest
-import os
-import pickle
-
 from fabric_cli.core import fab_commands
+from fabric_cli.core.fab_commands import Command
 from fabric_cli.core.fab_types import (
     FabricElementType,
     ItemType,
     VirtualItemType,
     VirtualWorkspaceItemType,
 )
-from fabric_cli.core.fab_commands import Command
 
 
 def test_get_command_path():

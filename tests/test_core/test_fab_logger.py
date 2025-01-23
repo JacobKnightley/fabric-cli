@@ -1,13 +1,13 @@
-import pytest
-import logging
-import platform
-import os
 import json
+import logging
+import os
+import platform
+
+from requests import RequestException
 
 from fabric_cli.core import fab_logger as logger
-from fabric_cli.utils.fab_custom_exception import CustomError
 from fabric_cli.core import fab_state_config
-from requests import RequestException
+from fabric_cli.utils.fab_custom_exception import CustomError
 
 
 def test_log_error():

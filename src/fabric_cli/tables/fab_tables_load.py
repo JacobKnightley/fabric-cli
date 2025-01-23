@@ -5,6 +5,7 @@ from fabric_cli.client import fab_api_onelake as onelake_api
 from fabric_cli.client import fab_api_tables as tables_api
 from fabric_cli.core import fab_constant
 from fabric_cli.core.fab_hiearchy import OneLakeItem
+from fabric_cli.utils import fab_cmd_table_utils as utils_table
 from fabric_cli.utils import fab_handle_context as handle_context
 from fabric_cli.utils import fab_ui as utils_ui
 from fabric_cli.utils.fab_custom_exception import CustomError
@@ -42,7 +43,7 @@ def exec_command(args, context: OneLakeItem):
     _payload["formatOptions"]["format"] = "Csv"
 
     if args.format:
-        format_options = _parse_format_argument(args.format)
+        format_options = utils_table.parse_table_format_argument(args.format)
         format_value = format_options.get("format", "").capitalize()
 
         if format_value not in {"Csv", "Parquet"}:
@@ -77,34 +78,3 @@ def exec_command(args, context: OneLakeItem):
         utils_ui.print_done(f"Load table operation started")
     elif response.status_code in [200, 201]:
         utils_ui.print_done(f"Table '{args.table_name}' loaded successfully")
-
-
-# Utils
-def _parse_format_argument(format_arg):
-    allowed_keys = {"format", "header", "delimiter"}
-    parsed_values = {}
-
-    for part in format_arg.split(","):
-        part = part.strip()
-        if not part:
-            continue  # Skip empty parts
-
-        if "=" not in part:
-            raise CustomError(f"Invalid format argument: '{part}' (missing '=')")
-
-        k, v = part.split("=", 1)
-        k, v = k.strip(), v.strip()
-
-        if k not in allowed_keys:
-            raise CustomError(f"Invalid key: '{k}'. Allowed keys are: {allowed_keys}")
-
-        # Strip quotes if present
-        if (v.startswith("'") and v.endswith("'")) or (
-            v.startswith('"') and v.endswith('"')
-        ):
-            v = v[1:-1]
-
-        # Convert 'true' and 'false' to boolean
-        parsed_values[k] = v.lower() == "true" if v.lower() in {"true", "false"} else v
-
-    return parsed_values

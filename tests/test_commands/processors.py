@@ -5,7 +5,6 @@ import string
 from collections import defaultdict
 from typing import DefaultDict
 
-
 cassette_resource_counters: DefaultDict[str, int] = defaultdict(int)
 generated_name_mapping = {}
 

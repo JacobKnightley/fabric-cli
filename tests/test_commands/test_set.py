@@ -1,34 +1,24 @@
 import argparse
 import os
-import re
-import time
-from typing import Literal
 from unittest.mock import patch
+
 import pytest
-from fabric_cli.client import (
-    fab_api_item,
-    fab_api_managedIdentity,
-    fab_api_managedPrivateEndpoint,
-)
-from fabric_cli.core.fab_types import (
-    ItemType,
-    VirtualItemContainerType,
-    VirtualWorkspaceType,
-    VICMap,
-    ITMutablePropMap,
-    WorkspaceType,
-)
-import fabric_cli.fs.fab_fs_set as fab_set
-import fabric_cli.fs.fab_fs_rm as fab_fs_rm
+
+import fabric_cli.core.fab_state_config as state_config
 import fabric_cli.fs.fab_fs_get as fab_get
 import fabric_cli.fs.fab_fs_ln as fab_ln
+import fabric_cli.fs.fab_fs_rm as fab_fs_rm
+import fabric_cli.fs.fab_fs_set as fab_set
 from fabric_cli.core import fab_constant as constant
-import fabric_cli.core.fab_state_config as state_config
+from fabric_cli.core.fab_types import (
+    ItemType,
+    ITMutablePropMap,
+    VirtualItemContainerType,
+    VirtualWorkspaceType,
+)
 from fabric_cli.utils import fab_handle_context as handle_context
 from fabric_cli.utils.fab_custom_exception import CustomError
 from tests.test_commands.data.models import EntityMetadata
-from tests.test_commands.data.static_test_data import get_static_data
-from tests.test_commands.processors import generate_random_string
 
 
 class TestSET:
@@ -49,14 +39,37 @@ class TestSET:
         upsert_item_to_cache.assert_not_called()
 
     @pytest.mark.parametrize("metadata_to_set", ["description", "displayName"])
-    def test_set_item_metadata_success(self, item_factory, mock_questionary_print, mock_print_done, upsert_item_to_cache, metadata_to_set):
-        self._test_set_metadata_success(item_factory(ItemType.NOTEBOOK), mock_questionary_print, mock_print_done, upsert_item_to_cache, metadata_to_set)
+    def test_set_item_metadata_success(
+        self,
+        item_factory,
+        mock_questionary_print,
+        mock_print_done,
+        upsert_item_to_cache,
+        metadata_to_set,
+    ):
+        self._test_set_metadata_success(
+            item_factory(ItemType.NOTEBOOK),
+            mock_questionary_print,
+            mock_print_done,
+            upsert_item_to_cache,
+            metadata_to_set,
+        )
 
-    def test_set_item_report_definition_semantic_model_id_success(self, item_factory, mock_questionary_print, mock_print_done, upsert_item_to_cache):
+    def test_set_item_report_definition_semantic_model_id_success(
+        self,
+        item_factory,
+        mock_questionary_print,
+        mock_print_done,
+        upsert_item_to_cache,
+    ):
         # Setup
-        report = item_factory(ItemType.REPORT, should_clean=False) # will be cleaned up when semantic model is cleaned up
+        report = item_factory(
+            ItemType.REPORT, should_clean=False
+        )  # will be cleaned up when semantic model is cleaned up
         new_semantic_model = item_factory(ItemType.SEMANTIC_MODEL)
-        new_semantic_model_id = _get_id(new_semantic_model.full_path, mock_questionary_print)
+        new_semantic_model_id = _get_id(
+            new_semantic_model.full_path, mock_questionary_print
+        )
 
         # Reset mocks
         mock_questionary_print.reset_mock()
@@ -71,13 +84,23 @@ class TestSET:
         mock_print_done.assert_called_once()
         upsert_item_to_cache.assert_called_once()
 
-        property_name = next((kvp[property_alias] for kvp in ITMutablePropMap.get(ItemType.REPORT) if property_alias in kvp), None)
+        property_name = next(
+            (
+                kvp[property_alias]
+                for kvp in ITMutablePropMap.get(ItemType.REPORT)
+                if property_alias in kvp
+            ),
+            None,
+        )
         get(report.full_path, query=property_name)
         assert mock_questionary_print.call_args[0][0] == new_semantic_model_id
+
     # endregion
 
     # region Workspace
-    def test_set_workspace_invalid_query_failure(self, workspace, upsert_workspace_to_cache):
+    def test_set_workspace_invalid_query_failure(
+        self, workspace, upsert_workspace_to_cache
+    ):
         with pytest.raises(CustomError) as ex:
             set(workspace.full_path, query="non_existent_query", input="new value")
 
@@ -87,13 +110,37 @@ class TestSET:
         upsert_workspace_to_cache.assert_not_called()
 
     @pytest.mark.parametrize("metadata_to_set", ["description", "displayName"])
-    def test_set_workspace_metadata_success(self, workspace_factory, mock_questionary_print, mock_print_done, upsert_workspace_to_cache, metadata_to_set):
-        self._test_set_metadata_success(workspace_factory(), mock_questionary_print, mock_print_done, upsert_workspace_to_cache, metadata_to_set)
+    def test_set_workspace_metadata_success(
+        self,
+        workspace_factory,
+        mock_questionary_print,
+        mock_print_done,
+        upsert_workspace_to_cache,
+        metadata_to_set,
+    ):
+        self._test_set_metadata_success(
+            workspace_factory(),
+            mock_questionary_print,
+            mock_print_done,
+            upsert_workspace_to_cache,
+            metadata_to_set,
+        )
 
-    @pytest.mark.parametrize("query, input", [
-        ("sparkSettings.automaticLog.enabled", "false"),
-    ])
-    def test_set_workspace_success(self, query, input, workspace_factory, mock_questionary_print, mock_print_done, upsert_workspace_to_cache):
+    @pytest.mark.parametrize(
+        "query, input",
+        [
+            ("sparkSettings.automaticLog.enabled", "false"),
+        ],
+    )
+    def test_set_workspace_success(
+        self,
+        query,
+        input,
+        workspace_factory,
+        mock_questionary_print,
+        mock_print_done,
+        upsert_workspace_to_cache,
+    ):
         # Setup
         workspace = workspace_factory()
 
@@ -111,10 +158,17 @@ class TestSET:
 
         get(workspace.full_path, query=query)
         assert mock_questionary_print.call_args[0][0].lower() == input.lower()
+
     # endregion
 
     # region SparkPool
-    def test_set_sparkpool_invalid_query_failure(self, virtual_item_factory, mock_questionary_print, mock_print_done, upsert_spark_pool_to_cache):
+    def test_set_sparkpool_invalid_query_failure(
+        self,
+        virtual_item_factory,
+        mock_questionary_print,
+        mock_print_done,
+        upsert_spark_pool_to_cache,
+    ):
         # Setup
         sparkpool = virtual_item_factory(VirtualItemContainerType.SPARK_POOL)
 
@@ -131,16 +185,29 @@ class TestSET:
         assert ex.value.message.startswith("Invalid query 'non_existent_query'")
         upsert_spark_pool_to_cache.assert_not_called()
 
-    @pytest.mark.parametrize("query, input", [
-        ("nodeSize", "Medium"),
-        ("autoScale.enabled", "true"),
-        ("autoScale.minNodeCount", "2"),
-        ("autoScale.maxNodeCount", "5"),
-    ])
-    def test_set_sparkpool_success(self, query, input, virtual_item_factory, mock_questionary_print, mock_print_done, upsert_spark_pool_to_cache):
+    @pytest.mark.parametrize(
+        "query, input",
+        [
+            ("nodeSize", "Medium"),
+            ("autoScale.enabled", "true"),
+            ("autoScale.minNodeCount", "2"),
+            ("autoScale.maxNodeCount", "5"),
+        ],
+    )
+    def test_set_sparkpool_success(
+        self,
+        query,
+        input,
+        virtual_item_factory,
+        mock_questionary_print,
+        mock_print_done,
+        upsert_spark_pool_to_cache,
+    ):
         # Setup
         # Setting maxNodeCount to 3 to be able to set minNodeCount to 2/3 since minNodeCount should be less than or equal to maxNodeCount
-        sparkpool = virtual_item_factory(VirtualItemContainerType.SPARK_POOL, params=["autoScale.maxNodeCount=3"])
+        sparkpool = virtual_item_factory(
+            VirtualItemContainerType.SPARK_POOL, params=["autoScale.maxNodeCount=3"]
+        )
 
         # Reset mocks
         mock_questionary_print.reset_mock()
@@ -156,10 +223,17 @@ class TestSET:
 
         get(sparkpool.full_path, query=query)
         assert mock_questionary_print.call_args[0][0].lower() == input.lower()
+
     # endregion
 
     # region Capacity
-    def test_set_capacity_invalid_query_failure(self, virtual_workspace_item_factory, mock_questionary_print, mock_print_done, setup_config_values_for_capacity):
+    def test_set_capacity_invalid_query_failure(
+        self,
+        virtual_workspace_item_factory,
+        mock_questionary_print,
+        mock_print_done,
+        setup_config_values_for_capacity,
+    ):
         # Setup
         capacity = virtual_workspace_item_factory(VirtualWorkspaceType.CAPACITY)
 
@@ -174,11 +248,16 @@ class TestSET:
         assert ex.value.status_code == constant.ERROR_INVALID_INPUT
         assert ex.value.message.startswith("Invalid query 'non_existent_query'")
 
-
-    @pytest.mark.parametrize("query, input", [
-        ("sku.name", "F4")
-    ])    
-    def test_set_capacity_success(self, query, input, virtual_workspace_item_factory, mock_questionary_print, mock_print_done, setup_config_values_for_capacity):
+    @pytest.mark.parametrize("query, input", [("sku.name", "F4")])
+    def test_set_capacity_success(
+        self,
+        query,
+        input,
+        virtual_workspace_item_factory,
+        mock_questionary_print,
+        mock_print_done,
+        setup_config_values_for_capacity,
+    ):
         # Setup
         capacity = virtual_workspace_item_factory(VirtualWorkspaceType.CAPACITY)
 
@@ -194,10 +273,13 @@ class TestSET:
 
         get(capacity.full_path, query=query)
         assert mock_questionary_print.call_args[0][0].lower() == input.lower()
+
     # endregion
 
     # region Domain
-    def test_set_domain_invalid_query_failure(self, virtual_workspace_item_factory, mock_questionary_print, mock_print_done):
+    def test_set_domain_invalid_query_failure(
+        self, virtual_workspace_item_factory, mock_questionary_print, mock_print_done
+    ):
         # Setup
         domain = virtual_workspace_item_factory(VirtualWorkspaceType.DOMAIN)
 
@@ -213,13 +295,32 @@ class TestSET:
         assert ex.value.message.startswith("Invalid query 'non_existent_query'")
 
     @pytest.mark.parametrize("metadata_to_set", ["description", "displayName"])
-    def test_set_domain_metadata_success(self, virtual_workspace_item_factory, mock_questionary_print, mock_print_done, upsert_domain_to_cache, metadata_to_set):
-        self._test_set_metadata_success(virtual_workspace_item_factory(VirtualWorkspaceType.DOMAIN), mock_questionary_print, mock_print_done, upsert_domain_to_cache, metadata_to_set)
+    def test_set_domain_metadata_success(
+        self,
+        virtual_workspace_item_factory,
+        mock_questionary_print,
+        mock_print_done,
+        upsert_domain_to_cache,
+        metadata_to_set,
+    ):
+        self._test_set_metadata_success(
+            virtual_workspace_item_factory(VirtualWorkspaceType.DOMAIN),
+            mock_questionary_print,
+            mock_print_done,
+            upsert_domain_to_cache,
+            metadata_to_set,
+        )
 
-    @pytest.mark.parametrize("query, input", [
-        ("contributorsScope", "AdminsOnly")
-    ])
-    def test_set_domain_success(self, query, input, virtual_workspace_item_factory, mock_questionary_print, mock_print_done, upsert_domain_to_cache):
+    @pytest.mark.parametrize("query, input", [("contributorsScope", "AdminsOnly")])
+    def test_set_domain_success(
+        self,
+        query,
+        input,
+        virtual_workspace_item_factory,
+        mock_questionary_print,
+        mock_print_done,
+        upsert_domain_to_cache,
+    ):
         # Setup
         domain = virtual_workspace_item_factory(VirtualWorkspaceType.DOMAIN)
 
@@ -237,6 +338,7 @@ class TestSET:
 
         get(domain.full_path, query=query)
         assert mock_questionary_print.call_args[0][0].lower() == input.lower()
+
     # endregion
 
     # region Connection
@@ -246,19 +348,23 @@ class TestSET:
     # endregion
 
     # region Shortcuts
-    def test_set_shortcut_invalid_query_failure(self, item_factory, mock_questionary_print, mock_print_done):
+    def test_set_shortcut_invalid_query_failure(
+        self, item_factory, mock_questionary_print, mock_print_done
+    ):
         # Setup
         lakehouse1 = item_factory(ItemType.LAKEHOUSE)
         lakehouse2 = item_factory(ItemType.LAKEHOUSE)
 
-        shortcut_path = os.path.join(lakehouse1.full_path, "Files", "testShortcut.Shortcut")
+        shortcut_path = os.path.join(
+            lakehouse1.full_path, "Files", "testShortcut.Shortcut"
+        )
         target_path = os.path.join(lakehouse2.full_path, "Files")
         ln(shortcut_path, target=target_path)
 
         shortcut = EntityMetadata(
             display_name="testShortcut",
-            name = "testShortcut.Shortcut",
-            full_path = shortcut_path
+            name="testShortcut.Shortcut",
+            full_path=shortcut_path,
         )
 
         # Reset mocks
@@ -273,26 +379,35 @@ class TestSET:
         assert ex.value.message.startswith("Invalid query 'non_existent_query'")
 
     @pytest.mark.parametrize("metadata_to_set", ["name"])
-    def test_set_shortcut_metadata_success(self, item_factory, mock_questionary_print, mock_print_done, metadata_to_set):
+    def test_set_shortcut_metadata_success(
+        self, item_factory, mock_questionary_print, mock_print_done, metadata_to_set
+    ):
         # Setup
         lakehouse1 = item_factory(ItemType.LAKEHOUSE)
         lakehouse2 = item_factory(ItemType.LAKEHOUSE)
 
-        shortcut_path = os.path.join(lakehouse1.full_path, "Files", "testShortcut.Shortcut")
+        shortcut_path = os.path.join(
+            lakehouse1.full_path, "Files", "testShortcut.Shortcut"
+        )
         target_path = os.path.join(lakehouse2.full_path, "Files")
         ln(shortcut_path, target=target_path)
 
         shortcut = EntityMetadata(
             display_name="testShortcut",
-            name = "testShortcut.Shortcut",
-            full_path = shortcut_path
+            name="testShortcut.Shortcut",
+            full_path=shortcut_path,
         )
 
-        self._test_set_metadata_success(shortcut, mock_questionary_print, mock_print_done, None, metadata_to_set)
+        self._test_set_metadata_success(
+            shortcut, mock_questionary_print, mock_print_done, None, metadata_to_set
+        )
+
     # endregion
 
     # region Not Supported Entities
-    def test_set_onelake_not_supported_failure(self, item_factory, mock_questionary_print, mock_print_done):
+    def test_set_onelake_not_supported_failure(
+        self, item_factory, mock_questionary_print, mock_print_done
+    ):
         # Setup
         lakehouse = item_factory(ItemType.LAKEHOUSE)
 
@@ -304,8 +419,11 @@ class TestSET:
             set(lakehouse.full_path + "/Files", query="description", input="new value")
 
         # Assert
-        assert ex.value.status_code == constant.ERROR_NOT_SUPPORTED    
-    def test_virtual_item_not_supported_failure(self, virtual_item_factory, mock_questionary_print, mock_print_done):
+        assert ex.value.status_code == constant.ERROR_NOT_SUPPORTED
+
+    def test_virtual_item_not_supported_failure(
+        self, virtual_item_factory, mock_questionary_print, mock_print_done
+    ):
         # Setup
         virtual_item = virtual_item_factory(VirtualItemContainerType.MANAGED_IDENTITY)
 
@@ -318,15 +436,17 @@ class TestSET:
 
         # Assert
         assert ex.value.status_code == constant.ERROR_NOT_SUPPORTED
+
     # endregion
 
     def _test_set_metadata_success(
-            self,
-            entity: EntityMetadata,
-            mock_questionary_print,
-            mock_print_done,
-            upsert_entity_to_cache,
-            metadata_to_set):
+        self,
+        entity: EntityMetadata,
+        mock_questionary_print,
+        mock_print_done,
+        upsert_entity_to_cache,
+        metadata_to_set,
+    ):
         # Setup
         new_metadata_value = entity.display_name + "_new"
 
@@ -348,9 +468,11 @@ class TestSET:
 
         if metadata_to_set == "displayName" or metadata_to_set == "name":
             new_entity = EntityMetadata(
-                display_name = new_metadata_value,
-                name = entity.name.replace(entity.display_name, new_metadata_value),
-                full_path = entity.full_path.replace(entity.display_name, new_metadata_value)
+                display_name=new_metadata_value,
+                name=entity.name.replace(entity.display_name, new_metadata_value),
+                full_path=entity.full_path.replace(
+                    entity.display_name, new_metadata_value
+                ),
             )
 
             with pytest.raises(CustomError) as ex:
@@ -365,13 +487,14 @@ class TestSET:
             set(new_entity.full_path, query="displayName", input=entity.display_name)
 
 
-
 # region Helper Methods
 def set(path, query, input, force=True):
     state_config.set_config(constant.FAB_CACHE_ENABLED, "false")
     args = _build_set_args(path, query, input, force)
     context = handle_context.get_command_context(args.path)
     fab_set.exec_command(args, context)
+
+
 def _build_set_args(path, query, input, force):
     return argparse.Namespace(
         command="set",
@@ -388,6 +511,8 @@ def rm(path):
     args = _build_rm_args(path)
     context = handle_context.get_command_context(args.path)
     fab_fs_rm.exec_command(args, context)
+
+
 def _build_rm_args(path):
     return argparse.Namespace(command="rm", command_path="rm", path=path, force=True)
 
@@ -396,6 +521,8 @@ def get(path, output=None, query=None, verbose=False):
     args = _build_get_args(path, output, query, verbose)
     context = handle_context.get_command_context(args.path)
     fab_get.exec_command(args, context)
+
+
 def _build_get_args(path, output=None, query=None, verbose=False):
     return argparse.Namespace(
         command="get",
@@ -407,10 +534,12 @@ def _build_get_args(path, output=None, query=None, verbose=False):
         verbose=verbose,
     )
 
+
 def ln(path, type="oneLake", target=None, input=None, force=True):
     args = _build_ln_args(path, type, target, input, force)
     context = handle_context.get_command_context(args.path, False)
     fab_ln.exec_command(args, context)
+
 
 def _build_ln_args(path, type, target, input, force):
     return argparse.Namespace(
@@ -449,9 +578,9 @@ def upsert_item_to_cache():
         yield mock
 
 
-
 def _get_id(path, mock_questionary_print):
     get(path, query="id")
     return mock_questionary_print.call_args[0][0]
+
 
 # endregion

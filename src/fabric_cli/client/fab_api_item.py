@@ -24,7 +24,12 @@ def create_item(args, payload=None, item_uri=False):
 
 
 def delete_item(
-    args, bypass_confirmation=False, item_uri=False, debug=True, override_method=None, operation=None
+    args,
+    bypass_confirmation=False,
+    item_uri=False,
+    debug=True,
+    override_method=None,
+    operation=None,
 ):
     """https://learn.microsoft.com/en-us/rest/api/fabric/core/items/delete-item?tabs=HTTP"""
 
@@ -39,7 +44,6 @@ def delete_item(
     if operation is not None:
         return api_utils.delete_resource(args, bypass_confirmation, debug, operation)
     return api_utils.delete_resource(args, bypass_confirmation, debug)
-
 
 
 def get_item_withdefinition(args):
@@ -113,8 +117,6 @@ def update_item(args, payload, item_uri=False):
 
 
 # ACLs
-
-
 def acl_list_from_item(args):
     """https://learn.microsoft.com/en-us/rest/api/fabric/admin/items/list-item-access-details?tabs=HTTP"""
 
@@ -127,8 +129,6 @@ def acl_list_from_item(args):
 
 
 # Connections
-
-
 def get_item_connections(args):
     """https://learn.microsoft.com/en-us/rest/api/fabric/core/items/list-item-connections?tabs=HTTP"""
 
@@ -141,9 +141,7 @@ def get_item_connections(args):
         return response
 
 
-# External Data Share
-
-
+# External Data Shares
 def create_item_external_data_share(args, payload=None):
     """https://learn.microsoft.com/en-us/rest/api/fabric/core/external-data-shares/create-external-data-share?tabs=HTTP"""
 
@@ -187,5 +185,5 @@ def revoke_item_external_data_share(args, bypass_confirmation=False, debug=True)
         bypass_confirmation=bypass_confirmation,
         debug=debug,
         override_method=override_method,
-        operation="revoke"
+        operation="revoke",
     )

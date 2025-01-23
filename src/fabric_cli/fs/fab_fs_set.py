@@ -1,4 +1,3 @@
-import base64
 import json
 
 from fabric_cli.client import fab_api_capacity as capacity_api
@@ -27,10 +26,10 @@ from fabric_cli.core.fab_types import (
 from fabric_cli.fs import fab_fs as fs
 from fabric_cli.fs import fab_fs_get as fs_get
 from fabric_cli.fs import fab_fs_rm as fs_rm
-from fabric_cli.utils import fab_jmespath as utils_jmespath
 from fabric_cli.utils import fab_mem_store as utils_mem_store
 from fabric_cli.utils import fab_ui as utils_ui
 from fabric_cli.utils import fab_util as utils
+from fabric_cli.utils import fab_cmd_set_utils as utils_set
 from fabric_cli.utils.fab_custom_exception import CustomError
 
 JMESPATH_UPDATE_WORKSPACE = [
@@ -85,26 +84,24 @@ def _set_workspace(workspace: Workspace, args):
 
     query = args.query
 
-    _validate_expression(query, JMESPATH_UPDATE_WORKSPACE)
+    utils_set.validate_expression(query, JMESPATH_UPDATE_WORKSPACE)
 
     # Get workspace
     args.verbose = True
     args.output = None
     workspace_def = fs_get._get_workspace(workspace, args, debug=False)
 
-    fab_logger.log_warning(
-        "Modifying properties may lead to unintended consequences"
-    )
+    fab_logger.log_warning("Modifying properties may lead to unintended consequences")
 
     if args.force or utils_ui.prompt_confirm():
 
-        json_payload, updated_def = _update_fabric_element(
+        json_payload, updated_def = utils_set.update_fabric_element(
             workspace_def, query, args.input, decode_encode=False
         )
 
         # Separate definition + displayName and description item properties
         definition_base64_to_update, name_description_properties = (
-            _extract_json_schema(updated_def, definition=False)
+            utils_set.extract_json_schema(updated_def, definition=False)
         )
 
         args.ws_id = workspace.get_id()
@@ -121,9 +118,7 @@ def _set_workspace(workspace: Workspace, args):
             )
         # Update workspace
         else:
-            response = workspace_api.update_workspace(
-                args, update_workspace_payload
-            )
+            response = workspace_api.update_workspace(args, update_workspace_payload)
 
         if response.status_code == 200:
             # Update mem_store
@@ -159,11 +154,9 @@ def _set_capacity(virtual_ws_item: VirtualWorkspaceItem, args):
 
     query = args.query
 
-    _validate_expression(query, JMESPATH_UPDATE_CAPACITIES)
+    utils_set.validate_expression(query, JMESPATH_UPDATE_CAPACITIES)
 
-    fab_logger.log_warning(
-        "Modifying properties may lead to unintended consequences"
-    )
+    fab_logger.log_warning("Modifying properties may lead to unintended consequences")
 
     if args.force or utils_ui.prompt_confirm():
 
@@ -171,7 +164,7 @@ def _set_capacity(virtual_ws_item: VirtualWorkspaceItem, args):
         args.output = None
         vwsi_capacity_def = fs_get._get_capacity(virtual_ws_item, args, debug=False)
 
-        json_payload, updated_def = _update_fabric_element(
+        json_payload, updated_def = utils_set.update_fabric_element(
             vwsi_capacity_def, query, args.input, decode_encode=False
         )
 
@@ -198,11 +191,9 @@ def _set_capacity(virtual_ws_item: VirtualWorkspaceItem, args):
 def _set_connection(connection: VirtualWorkspaceItem, args):
     query = args.query
 
-    _validate_expression(query, JMESPATH_UPDATE_CONNECTIONS)
+    utils_set.validate_expression(query, JMESPATH_UPDATE_CONNECTIONS)
 
-    fab_logger.log_warning(
-        "Modifying properties may lead to unintended consequences"
-    )
+    fab_logger.log_warning("Modifying properties may lead to unintended consequences")
 
     if args.force or utils_ui.prompt_confirm():
 
@@ -210,7 +201,7 @@ def _set_connection(connection: VirtualWorkspaceItem, args):
         args.output = None
         vwsi_connection_def = fs_get._get_connection(connection, args, debug=False)
 
-        json_payload, updated_def = _update_fabric_element(
+        json_payload, updated_def = utils_set.update_fabric_element(
             vwsi_connection_def, query, args.input, decode_encode=False
         )
 
@@ -225,9 +216,7 @@ def _set_connection(connection: VirtualWorkspaceItem, args):
         connection_update_def = _prep_for_updated_def(updated_def)
 
         args.id = connection.get_id()
-        utils_ui.print_grey(
-            f"Setting new property for '{connection.get_name()}'..."
-        )
+        utils_ui.print_grey(f"Setting new property for '{connection.get_name()}'...")
         response = connection_api.update_connection(args, connection_update_def)
 
         if response.status_code == 200:
@@ -242,11 +231,9 @@ def _set_connection(connection: VirtualWorkspaceItem, args):
 def _set_gateway(gateway: VirtualWorkspaceItem, args):
     query = args.query
 
-    _validate_expression(query, JMESPATH_UPDATE_GATEWAYS)
+    utils_set.validate_expression(query, JMESPATH_UPDATE_GATEWAYS)
 
-    fab_logger.log_warning(
-        "Modifying properties may lead to unintended consequences"
-    )
+    fab_logger.log_warning("Modifying properties may lead to unintended consequences")
 
     if args.force or utils_ui.prompt_confirm():
 
@@ -254,7 +241,7 @@ def _set_gateway(gateway: VirtualWorkspaceItem, args):
         args.output = None
         vwsi_gateway_def = fs_get._get_gateway(gateway, args, debug=False)
 
-        json_payload, updated_def = _update_fabric_element(
+        json_payload, updated_def = utils_set.update_fabric_element(
             vwsi_gateway_def, query, args.input, decode_encode=False
         )
 
@@ -300,11 +287,9 @@ def _set_gateway(gateway: VirtualWorkspaceItem, args):
 def _set_domain(virtual_ws_item: VirtualWorkspaceItem, args):
     query = args.query
 
-    _validate_expression(query, JMESPATH_UPDATE_DOMAINS)
+    utils_set.validate_expression(query, JMESPATH_UPDATE_DOMAINS)
 
-    fab_logger.log_warning(
-        "Modifying properties may lead to unintended consequences"
-    )
+    fab_logger.log_warning("Modifying properties may lead to unintended consequences")
 
     if args.force or utils_ui.prompt_confirm():
 
@@ -312,7 +297,7 @@ def _set_domain(virtual_ws_item: VirtualWorkspaceItem, args):
         args.output = None
         vwsi_domain_def = fs_get._get_domain(virtual_ws_item, args, debug=False)
 
-        _, updated_def = _update_fabric_element(
+        _, updated_def = utils_set.update_fabric_element(
             vwsi_domain_def, query, args.input, decode_encode=False
         )
 
@@ -346,7 +331,7 @@ def _set_item(item: Item, args):
 
     query = args.query
 
-    _validate_expression(query, item.get_mutable_properties())
+    utils_set.validate_expression(query, item.get_mutable_properties())
 
     # Get item
     args.output = None
@@ -363,13 +348,13 @@ def _set_item(item: Item, args):
         query_value = item.get_property_value(query)
 
         # Update item
-        json_payload, updated_def = _update_fabric_element(
+        json_payload, updated_def = utils_set.update_fabric_element(
             item_def, query_value, args.input, decode_encode=True
         )
 
         # Separate definition + displayName and description item properties
         definition_base64_to_update, name_description_properties = (
-            _extract_json_schema(updated_def)
+            utils_set.extract_json_schema(updated_def)
         )
 
         args.ws_id = item.get_workspace_id()
@@ -381,10 +366,10 @@ def _set_item(item: Item, args):
         item_api.update_item(args, update_item_payload)
 
         try:
-            if query_value.startswith("definition") and item.check_command_support(Command.FS_EXPORT):
-                item_api.update_item_definition(
-                    args, update_item_definition_payload
-                )
+            if query_value.startswith("definition") and item.check_command_support(
+                Command.FS_EXPORT
+            ):
+                item_api.update_item_definition(args, update_item_definition_payload)
         except Exception as e:
             utils_ui.print_grey(
                 "Item supports only updating displayName or description, not definition",
@@ -415,11 +400,9 @@ def _set_spark_pool(virtual_item: VirtualItem, args):
 
     query = args.query
 
-    _validate_expression(query, JMESPATH_UPDATE_SPARKPOOL)
+    utils_set.validate_expression(query, JMESPATH_UPDATE_SPARKPOOL)
 
-    fab_logger.log_warning(
-        "Modifying properties may lead to unintended consequences"
-    )
+    fab_logger.log_warning("Modifying properties may lead to unintended consequences")
 
     if args.force or utils_ui.prompt_confirm():
 
@@ -427,7 +410,7 @@ def _set_spark_pool(virtual_item: VirtualItem, args):
         args.output = None
         vi_spark_pool_def = fs_get._get_spark_pool(virtual_item, args, debug=False)
 
-        json_payload, updated_def = _update_fabric_element(
+        json_payload, updated_def = utils_set.update_fabric_element(
             vi_spark_pool_def, query, args.input, decode_encode=False
         )
 
@@ -440,9 +423,7 @@ def _set_spark_pool(virtual_item: VirtualItem, args):
 
         args.ws_id = virtual_item.get_workspace_id()
         args.id = virtual_item.get_id()
-        utils_ui.print_grey(
-            f"Setting new property for '{virtual_item.get_name()}'..."
-        )
+        utils_ui.print_grey(f"Setting new property for '{virtual_item.get_name()}'...")
         response = sparkpool_api.update_spark_pool(args, spark_pool_update_def)
 
         if response.status_code == 200:
@@ -458,7 +439,7 @@ def _set_shortcut(onelake: OneLakeItem, args):
 
     query = args.query
 
-    _validate_expression(query, JMESPATH_UPDATE_SHORTCUT)
+    utils_set.validate_expression(query, JMESPATH_UPDATE_SHORTCUT)
 
     # Get shortcut
     args.output = None
@@ -473,7 +454,7 @@ def _set_shortcut(onelake: OneLakeItem, args):
     if args.force or utils_ui.prompt_confirm():
 
         # Read new values from the user and retrieve updated shortcut definition with the new values.
-        _, updated_def = _update_fabric_element(
+        _, updated_def = utils_set.update_fabric_element(
             shortcut_def, query, args.input, decode_encode=False
         )
 
@@ -498,114 +479,3 @@ def _set_shortcut(onelake: OneLakeItem, args):
         # Delete the old shortcut
         fs_rm._rm_onelake(onelake, args, force_delete=True, debug=False)
         utils_ui.print_done("Shortcut updated")
-
-
-# Utils
-def _validate_expression(expression, allowed_keys):
-    if not any(
-        expression == key or expression.startswith(f"{key}.") for key in allowed_keys
-    ):
-        allowed_expressions = "\n  ".join(allowed_keys)
-        raise CustomError(
-            f"Invalid query '{expression}'\n\nAvailable queries:\n  {allowed_expressions}",
-            fab_constant.ERROR_INVALID_INPUT,
-        )
-
-
-def _update_fabric_element(resource_def, query, input, decode_encode=False):
-
-    try:
-        input = json.loads(input)
-    except (TypeError, json.JSONDecodeError):
-        # If it's not a JSON string, keep it as is
-        pass
-
-    # Decode > replace > encode
-    if decode_encode:
-        decoded_item_def = _decode_payload(resource_def)
-        updated_item_def = utils_jmespath.replace(decoded_item_def, query, input)
-        updated_def = _encode_payload(updated_item_def)
-        json_payload = json.dumps(updated_def)
-    else:
-        updated_def = utils_jmespath.replace(resource_def, query, input)
-        json_payload = json.dumps(updated_def)
-
-    return json_payload, updated_def
-
-
-def _encode_payload(item_def):
-    # Check if item_def has the required structure
-    if "definition" in item_def and "parts" in item_def["definition"]:
-        for part in item_def["definition"]["parts"]:
-            # Check if the part has a payload that needs encoding
-            if "payload" in part:
-                payload = part["payload"]
-                path = part.get("path", "")
-
-                # Only encode if the path ends with .json or .ipynb
-                # if path.endswith(".json") or path.endswith(".ipynb") or path.endswith(".pbir"):
-                # Check if the payload is a dictionary and needs to be encoded
-                if isinstance(payload, dict):
-                    # Convert the payload to a JSON string
-                    payload_json = json.dumps(payload)
-                    # Encode the JSON string into Base64
-                    encoded_payload = base64.b64encode(
-                        payload_json.encode("utf-8")
-                    ).decode("utf-8")
-                    part["payload"] = encoded_payload
-                    part["payloadType"] = "InlineBase64"
-
-                elif isinstance(payload, str):
-                    # If payload is a string, encode it directly to Base64
-                    encoded_payload = base64.b64encode(payload.encode("utf-8")).decode(
-                        "utf-8"
-                    )
-                    part["payload"] = encoded_payload
-                    part["payloadType"] = "InlineBase64"
-
-            # Recursively check for nested parts if applicable
-            if "nested_parts" in part:
-                _encode_payload(part["nested_parts"])
-
-    return item_def
-
-
-def _decode_payload(item_def):
-    # Check if item_def has the required structure
-    if "definition" in item_def and "parts" in item_def["definition"]:
-        for part in item_def["definition"]["parts"]:
-            # Check if the part has a payload that needs decoding
-            if "payload" in part:
-                payload_base64 = part["payload"]
-
-                if payload_base64:
-                    path = part.get("path", "")
-
-                    # if path.endswith(".json") or path.endswith(".ipynb") or path.endswith(".pbir"):
-                    decoded_payload = base64.b64decode(payload_base64).decode("utf-8")
-                    decoded_payload = json.loads(decoded_payload)
-                    # Store the decoded payload
-                    part["payload"] = decoded_payload
-                    part["payloadType"] = "DecodeBase64"
-
-            # Recursively check for nested parts if applicable
-            if (
-                "nested_parts" in part
-            ):  # Assuming 'nested_parts' is a key for potential nested structures
-                _decode_payload(part)
-
-    return item_def
-
-
-def _extract_json_schema(schema, definition=True):
-    name_description_properties = {
-        "displayName": schema.get("displayName", ""),
-        "description": schema.get("description", ""),
-    }
-
-    definition_properties = None
-
-    if definition:
-        definition_properties = {"definition": schema.get("definition", {})}
-
-    return definition_properties, name_description_properties

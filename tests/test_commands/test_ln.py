@@ -1,13 +1,14 @@
 import argparse
 import os
-from unittest.mock import patch
+
 import pytest
-from fabric_cli.core.fab_types import ItemType
-import fabric_cli.fs.fab_fs_ln as fab_ln
+
 import fabric_cli.fs.fab_fs_get as fab_get
+import fabric_cli.fs.fab_fs_ln as fab_ln
+from fabric_cli.core import fab_constant as constant
+from fabric_cli.core.fab_types import ItemType
 from fabric_cli.utils import fab_handle_context as handle_context
 from fabric_cli.utils.fab_custom_exception import CustomError
-from fabric_cli.core import fab_constant as constant
 
 
 class TestLN:
@@ -74,7 +75,9 @@ class TestLN:
     def test_ln_in_tablemaintenance_failure(self, item_factory):
         # Setup
         lakehouse1 = item_factory(ItemType.LAKEHOUSE)
-        shortcut_path = os.path.join(lakehouse1.full_path, "TableMaintenance", "shortcut.Short")
+        shortcut_path = os.path.join(
+            lakehouse1.full_path, "TableMaintenance", "shortcut.Short"
+        )
 
         # Act
         with pytest.raises(CustomError) as e:
@@ -82,7 +85,9 @@ class TestLN:
 
         # Assert
         assert e.value.status_code == constant.ERROR_INVALID_PATH
-        assert e.value.message == constant.WARNING_ONLY_SUPPORTED_WITHIN_FILES_AND_TABLES
+        assert (
+            e.value.message == constant.WARNING_ONLY_SUPPORTED_WITHIN_FILES_AND_TABLES
+        )
 
     def test_ln_in_warehouse_failure(self, item_factory):
         # Setup

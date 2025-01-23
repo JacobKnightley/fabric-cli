@@ -1,15 +1,16 @@
 import argparse
 import os
 from unittest.mock import patch
+
 import pytest
 
-from fabric_cli.config import fab_config_get, fab_config_set
-from fabric_cli.core import fab_state_config
-from fabric_cli.core.fab_types import ItemType
+import fabric_cli.core.fab_constant as constant
 import fabric_cli.labels.fab_labels_list_local as fab_labels_list_local
 import fabric_cli.labels.fab_labels_rm as fab_labels_rm
 import fabric_cli.labels.fab_labels_set as fab_labels_set
-import fabric_cli.core.fab_constant as constant
+from fabric_cli.config import fab_config_set
+from fabric_cli.core import fab_state_config
+from fabric_cli.core.fab_types import ItemType
 from fabric_cli.utils import fab_handle_context as handle_context
 from fabric_cli.utils.fab_custom_exception import CustomError
 from tests.test_commands.data.static_test_data import get_static_data

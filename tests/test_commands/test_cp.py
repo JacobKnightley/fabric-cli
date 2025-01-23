@@ -4,27 +4,17 @@ from unittest.mock import patch
 
 import pytest
 
-from fabric_cli.core.fab_context import Context
-from fabric_cli.core.fab_hiearchy import Item, Tenant, Workspace
-from fabric_cli.core.fab_types import (
-    ItemType,
-    VirtualWorkspaceItemType,
-    VirtualWorkspaceType,
-)
-from fabric_cli.fs.fab_fs import extract_from_to_paths
 import fabric_cli.fs.fab_fs_cp as fab_cp
 import fabric_cli.fs.fab_fs_ls as fab_ls
 from fabric_cli.core import fab_constant as constant
+from fabric_cli.core.fab_types import (
+    ItemType,
+    VirtualWorkspaceType,
+)
+from fabric_cli.fs.fab_fs import extract_from_to_paths
 from fabric_cli.utils import fab_handle_context as handle_context
 from fabric_cli.utils.fab_custom_exception import CustomError
 from tests.test_commands.data.static_test_data import get_static_data
-
-
-import argparse
-import pytest
-from fabric_cli.core.fab_context import Context
-from fabric_cli.core.fab_hiearchy import Item, Tenant, Workspace, OneLakeItem
-from fabric_cli.fs.fab_fs import extract_from_to_paths
 
 
 class TestCP:

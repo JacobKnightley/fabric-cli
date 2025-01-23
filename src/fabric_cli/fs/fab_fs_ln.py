@@ -1,12 +1,11 @@
 import json
 import os
-import re
-from xml.sax.saxutils import escape
 
 from fabric_cli.client import fab_api_shortcuts as shortcut_api
 from fabric_cli.core import fab_constant
 from fabric_cli.core.fab_hiearchy import OneLakeItem
 from fabric_cli.core.fab_types import ItemType
+from fabric_cli.utils import fab_cmd_ln_utils as utils_ln
 from fabric_cli.utils import fab_handle_context as handle_context
 from fabric_cli.utils import fab_ui as utils_ui
 from fabric_cli.utils.fab_custom_exception import CustomError
@@ -26,8 +25,10 @@ def exec_command(args, context: OneLakeItem):
                 fab_constant.WARNING_ONLY_SUPPORTED_WITHIN_LAKEHOUSE,
                 fab_constant.ERROR_INVALID_PATH,
             )
-        
-        if not context.get_local_path().lower().startswith("files/") and not context.get_local_path().lower().startswith("tables/"):
+
+        if not context.get_local_path().lower().startswith(
+            "files/"
+        ) and not context.get_local_path().lower().startswith("tables/"):
             raise CustomError(
                 fab_constant.WARNING_ONLY_SUPPORTED_WITHIN_FILES_AND_TABLES,
                 fab_constant.ERROR_INVALID_PATH,
@@ -57,13 +58,13 @@ def exec_command(args, context: OneLakeItem):
 
         args.path, args.name = os.path.split(full_path.rstrip("/"))
 
-        _validate_shortcut_name(args.name)
+        utils_ln.validate_shortcut_name(args.name)
 
         if args.target is not None:
             _create_shortcut_from_target(args)
         else:
             try:
-                _parse_json(args)
+                utils_ln.parse_json(args)
                 target_json = json.loads(args.target_json)
             except json.JSONDecodeError:
                 raise CustomError(
@@ -92,27 +93,3 @@ def _create_shortcut_from_json(args, target_json):
     }
     response = shortcut_api.create_shortcut(args, payload)
     utils_ui.print_done(f"{args.command_path}: shortcut created \n{response.text}")
-
-
-# Utils
-def _parse_json(args):
-    """Helper function to parse the --input argument into a correct json format"""
-
-    # Normalize the content array to a single string without quotes
-    normalized_content = " ".join(args.input).strip("\"'")
-
-    if normalized_content.startswith("{") and normalized_content.endswith("}"):
-        # Override ' for " to make it a valid JSON
-        target_json = json.loads(normalized_content.replace("'", '"'))
-
-        args.target_json = json.dumps(target_json)
-        args.input = None
-
-
-def _validate_shortcut_name(name):
-    invalid_chars = r"[\"\\:|<>*?.%+]"
-    if re.search(invalid_chars, name):
-        raise CustomError(
-            f"Invalid shortcut name. The name should not include any of the following characters: {escape(invalid_chars)}",
-            fab_constant.ERROR_INVALID_PATH,
-        )
