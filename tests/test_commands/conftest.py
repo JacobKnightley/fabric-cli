@@ -147,7 +147,7 @@ def workspace(vcr_instance):
             vcr_instance,
             cassette_name,
             prefix="fabriccli_WorkspacePerTestclass_",
-            type="workspace"
+            type="workspace",
         )
         workspace_name = f"{display_name}.Workspace"
         workspace_path = f"/{workspace_name}"
@@ -158,13 +158,17 @@ def workspace(vcr_instance):
         yield EntityMetadata(display_name, workspace_name, workspace_path)
         rm(workspace_path)
 
+
 @pytest.fixture
 def item_factory(vcr_instance, cassette_name, workspace):
     # Keep track of all items created during this test
     created_items = []
 
     def _create_item(
-        type: ItemType, workspace_path=workspace.full_path, content_path=None, should_clean=True
+        type: ItemType,
+        workspace_path=workspace.full_path,
+        content_path=None,
+        should_clean=True,
     ):
         """
         Actually creates the item resource and returns an EntityMetadata object.
@@ -190,6 +194,7 @@ def item_factory(vcr_instance, cassette_name, workspace):
     # Remove all items in inverse order of creation to avoid dependencies
     for metadata in reversed(created_items):
         rm(metadata.full_path)
+
 
 @pytest.fixture
 def virtual_item_factory(
@@ -271,6 +276,7 @@ def virtual_item_factory(
     for metadata in created_virtual_items:
         rm(metadata.full_path)
 
+
 @pytest.fixture
 def workspace_factory(vcr_instance, cassette_name):
     # Keep track of all workspaces created during this test
@@ -299,6 +305,7 @@ def workspace_factory(vcr_instance, cassette_name):
     # Teardown: remove everything we created during the test
     for metadata in created_workspaces:
         rm(metadata.full_path)
+
 
 @pytest.fixture
 def virtual_workspace_item_factory(vcr_instance, cassette_name):

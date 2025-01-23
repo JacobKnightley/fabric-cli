@@ -84,8 +84,8 @@ class FabricElement:
     def get_path(self) -> str:
         if self.get_parent() is None:
             return "/"
-    
-        name_scaped = self.get_name().replace('/', '\/')
+
+        name_scaped = self.get_name().replace("/", "\/")
         return f"{self.get_parent().get_path().rstrip('/')}/{name_scaped}"
 
     def get_path_id(self) -> str:

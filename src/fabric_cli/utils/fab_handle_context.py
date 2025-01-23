@@ -52,7 +52,6 @@ def get_command_context(local_path, raise_error=True):
         # Handle relative path (from current context)
         path = f"{Context().get_context().get_path().rstrip('/')}/{local_path}"
 
-
     # Strip the / at the end of the path
     if len(path) > 1:
         path = path.rstrip("/")

@@ -117,7 +117,7 @@ interactions:
         by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"9d83c525-1b1c-41c2-a64d-5684d07e5c1f","displayName":"fabriccli_defaultworkspacepertestclass_9xenizuxes","description":"Created
         by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"f74060fa-df09-43cf-90f9-b0e1dae12db9","displayName":"fabriccli_defaultworkspacepertestclass_vt640ssdcm","description":"Created
         by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"22f356be-aab8-413d-882a-bd614a4b1d00","displayName":"fabclisy35vss1jy_new","description":"Created
-        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"e6848649-c7be-4cfc-9cb4-959e97c15d90","displayName":"fabriccli_WorkspacePerTestclass_000001","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"d2127f5c-3eaa-4cac-8dcd-dc1aa06462aa","displayName":"fabriccli_WorkspacePerTestclass_000001","description":"Created
         by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"}]}'
     headers:
       Access-Control-Expose-Headers:
@@ -127,15 +127,15 @@ interactions:
       Content-Encoding:
       - gzip
       Content-Length:
-      - '3957'
+      - '3956'
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Wed, 22 Jan 2025 14:25:28 GMT
+      - Thu, 23 Jan 2025 10:50:55 GMT
       Pragma:
       - no-cache
       RequestId:
-      - 57e7070b-1551-44e2-96f1-42350bda4ee9
+      - ee32bc82-9163-4376-a989-10a41abd0018
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -163,7 +163,7 @@ interactions:
       User-Agent:
       - ms-fabric-cli-test/0.1.4
     method: GET
-    uri: https://api.fabric.microsoft.com/v1/workspaces/e6848649-c7be-4cfc-9cb4-959e97c15d90/managedPrivateEndpoints
+    uri: https://api.fabric.microsoft.com/v1/workspaces/d2127f5c-3eaa-4cac-8dcd-dc1aa06462aa/managedPrivateEndpoints
   response:
     body:
       string: '{"value":[]}'
@@ -179,11 +179,11 @@ interactions:
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Wed, 22 Jan 2025 14:25:28 GMT
+      - Thu, 23 Jan 2025 10:50:56 GMT
       Pragma:
       - no-cache
       RequestId:
-      - 25dbbefc-298c-4715-902e-990aef81567b
+      - 81c24e65-55ce-42cd-afc4-fd5ac599f456
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -211,7 +211,7 @@ interactions:
       User-Agent:
       - ms-fabric-cli-test/0.1.4
     method: GET
-    uri: https://api.fabric.microsoft.com/v1/workspaces/e6848649-c7be-4cfc-9cb4-959e97c15d90/managedPrivateEndpoints
+    uri: https://api.fabric.microsoft.com/v1/workspaces/d2127f5c-3eaa-4cac-8dcd-dc1aa06462aa/managedPrivateEndpoints
   response:
     body:
       string: '{"value":[]}'
@@ -227,11 +227,11 @@ interactions:
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Wed, 22 Jan 2025 14:25:28 GMT
+      - Thu, 23 Jan 2025 10:50:55 GMT
       Pragma:
       - no-cache
       RequestId:
-      - 459dd072-4d58-438b-9ebf-2622fc77a513
+      - e681dde8-c8fd-4baa-ac91-dea305ab58d8
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -262,10 +262,10 @@ interactions:
       User-Agent:
       - ms-fabric-cli-test/0.1.4
     method: POST
-    uri: https://api.fabric.microsoft.com/v1/workspaces/e6848649-c7be-4cfc-9cb4-959e97c15d90/managedPrivateEndpoints
+    uri: https://api.fabric.microsoft.com/v1/workspaces/d2127f5c-3eaa-4cac-8dcd-dc1aa06462aa/managedPrivateEndpoints
   response:
     body:
-      string: '{"id":"2a091a2b-723f-4626-99c6-e7e5947b94ca","provisioningState":"Provisioning","connectionState":{"status":null,"description":null,"actionsRequired":null},"name":"fabcli000001","targetPrivateLinkResourceId":"/subscriptions/2374e587-d28b-4898-a39c-6070e078ae32/resourceGroups/testrg/providers/Microsoft.Sql/servers/testsql1","targetSubresourceType":"sqlServer"}'
+      string: '{"id":"46d12c73-4ef7-4c25-921d-1568c8f33ba0","provisioningState":"Provisioning","connectionState":{"status":null,"description":null,"actionsRequired":null},"name":"fabcli000001","targetPrivateLinkResourceId":"/subscriptions/2374e587-d28b-4898-a39c-6070e078ae32/resourceGroups/testrg/providers/Microsoft.Sql/servers/testsql1","targetSubresourceType":"sqlServer"}'
     headers:
       Access-Control-Expose-Headers:
       - RequestId,Location
@@ -274,17 +274,17 @@ interactions:
       Content-Encoding:
       - gzip
       Content-Length:
-      - '265'
+      - '267'
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Wed, 22 Jan 2025 14:25:29 GMT
+      - Thu, 23 Jan 2025 10:50:56 GMT
       Location:
-      - https://api.fabric.microsoft.com/v1/workspaces/e6848649-c7be-4cfc-9cb4-959e97c15d90/managedPrivateEndpoints/2a091a2b-723f-4626-99c6-e7e5947b94ca
+      - https://api.fabric.microsoft.com/v1/workspaces/d2127f5c-3eaa-4cac-8dcd-dc1aa06462aa/managedPrivateEndpoints/46d12c73-4ef7-4c25-921d-1568c8f33ba0
       Pragma:
       - no-cache
       RequestId:
-      - ce62e27e-a161-4221-8771-11f6a799f9fa
+      - 816c2f49-ab96-4110-8800-eb21dde6dcbf
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -416,7 +416,7 @@ interactions:
         by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"9d83c525-1b1c-41c2-a64d-5684d07e5c1f","displayName":"fabriccli_defaultworkspacepertestclass_9xenizuxes","description":"Created
         by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"f74060fa-df09-43cf-90f9-b0e1dae12db9","displayName":"fabriccli_defaultworkspacepertestclass_vt640ssdcm","description":"Created
         by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"22f356be-aab8-413d-882a-bd614a4b1d00","displayName":"fabclisy35vss1jy_new","description":"Created
-        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"e6848649-c7be-4cfc-9cb4-959e97c15d90","displayName":"fabriccli_WorkspacePerTestclass_000001","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"d2127f5c-3eaa-4cac-8dcd-dc1aa06462aa","displayName":"fabriccli_WorkspacePerTestclass_000001","description":"Created
         by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"}]}'
     headers:
       Access-Control-Expose-Headers:
@@ -426,15 +426,15 @@ interactions:
       Content-Encoding:
       - gzip
       Content-Length:
-      - '3957'
+      - '3956'
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Wed, 22 Jan 2025 14:25:29 GMT
+      - Thu, 23 Jan 2025 10:50:57 GMT
       Pragma:
       - no-cache
       RequestId:
-      - 65d4b724-1734-4d03-9fb8-5dcd34a0b8f3
+      - 597ca43e-0c02-4838-a7e9-b7b33bd9da15
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -462,10 +462,10 @@ interactions:
       User-Agent:
       - ms-fabric-cli-test/0.1.4
     method: GET
-    uri: https://api.fabric.microsoft.com/v1/workspaces/e6848649-c7be-4cfc-9cb4-959e97c15d90/managedPrivateEndpoints
+    uri: https://api.fabric.microsoft.com/v1/workspaces/d2127f5c-3eaa-4cac-8dcd-dc1aa06462aa/managedPrivateEndpoints
   response:
     body:
-      string: '{"value":[{"id":"2a091a2b-723f-4626-99c6-e7e5947b94ca","provisioningState":"Provisioning","connectionState":{"status":null,"description":null,"actionsRequired":null},"name":"fabcli000001","targetPrivateLinkResourceId":"/subscriptions/2374e587-d28b-4898-a39c-6070e078ae32/resourceGroups/testrg/providers/Microsoft.Sql/servers/testsql1","targetSubresourceType":"sqlServer"}]}'
+      string: '{"value":[{"id":"46d12c73-4ef7-4c25-921d-1568c8f33ba0","provisioningState":"Failed","connectionState":{"status":null,"description":null,"actionsRequired":null},"name":"fabcli000001","targetPrivateLinkResourceId":"/subscriptions/2374e587-d28b-4898-a39c-6070e078ae32/resourceGroups/testrg/providers/Microsoft.Sql/servers/testsql1","targetSubresourceType":"sqlServer"}]}'
     headers:
       Access-Control-Expose-Headers:
       - RequestId
@@ -474,15 +474,15 @@ interactions:
       Content-Encoding:
       - gzip
       Content-Length:
-      - '276'
+      - '279'
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Wed, 22 Jan 2025 14:25:30 GMT
+      - Thu, 23 Jan 2025 10:50:57 GMT
       Pragma:
       - no-cache
       RequestId:
-      - e8ac5531-77ad-467a-9084-28828761fe71
+      - eb224f10-7669-4326-ad42-c02951418c39
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -510,10 +510,10 @@ interactions:
       User-Agent:
       - ms-fabric-cli-test/0.1.4
     method: GET
-    uri: https://api.fabric.microsoft.com/v1/workspaces/e6848649-c7be-4cfc-9cb4-959e97c15d90/managedPrivateEndpoints/2a091a2b-723f-4626-99c6-e7e5947b94ca
+    uri: https://api.fabric.microsoft.com/v1/workspaces/d2127f5c-3eaa-4cac-8dcd-dc1aa06462aa/managedPrivateEndpoints/46d12c73-4ef7-4c25-921d-1568c8f33ba0
   response:
     body:
-      string: '{"id":"2a091a2b-723f-4626-99c6-e7e5947b94ca","provisioningState":"Provisioning","connectionState":{"status":null,"description":null,"actionsRequired":null},"name":"fabcli000001","targetPrivateLinkResourceId":"/subscriptions/2374e587-d28b-4898-a39c-6070e078ae32/resourceGroups/testrg/providers/Microsoft.Sql/servers/testsql1","targetSubresourceType":"sqlServer"}'
+      string: '{"id":"46d12c73-4ef7-4c25-921d-1568c8f33ba0","provisioningState":"Failed","connectionState":{"status":null,"description":null,"actionsRequired":null},"name":"fabcli000001","targetPrivateLinkResourceId":"/subscriptions/2374e587-d28b-4898-a39c-6070e078ae32/resourceGroups/testrg/providers/Microsoft.Sql/servers/testsql1","targetSubresourceType":"sqlServer"}'
     headers:
       Access-Control-Expose-Headers:
       - RequestId
@@ -522,15 +522,15 @@ interactions:
       Content-Encoding:
       - gzip
       Content-Length:
-      - '265'
+      - '266'
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Wed, 22 Jan 2025 14:25:30 GMT
+      - Thu, 23 Jan 2025 10:50:58 GMT
       Pragma:
       - no-cache
       RequestId:
-      - 88e5aff8-b94b-4678-b96b-d81a68c15609
+      - 52668f4b-1a9b-4fff-8a47-3a88f8f363d1
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -662,7 +662,7 @@ interactions:
         by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"9d83c525-1b1c-41c2-a64d-5684d07e5c1f","displayName":"fabriccli_defaultworkspacepertestclass_9xenizuxes","description":"Created
         by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"f74060fa-df09-43cf-90f9-b0e1dae12db9","displayName":"fabriccli_defaultworkspacepertestclass_vt640ssdcm","description":"Created
         by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"22f356be-aab8-413d-882a-bd614a4b1d00","displayName":"fabclisy35vss1jy_new","description":"Created
-        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"e6848649-c7be-4cfc-9cb4-959e97c15d90","displayName":"fabriccli_WorkspacePerTestclass_000001","description":"Created
+        by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"},{"id":"d2127f5c-3eaa-4cac-8dcd-dc1aa06462aa","displayName":"fabriccli_WorkspacePerTestclass_000001","description":"Created
         by fab","type":"Workspace","capacityId":"64793b60-b7d2-470e-b35e-8c29a2434af9"}]}'
     headers:
       Access-Control-Expose-Headers:
@@ -672,15 +672,15 @@ interactions:
       Content-Encoding:
       - gzip
       Content-Length:
-      - '3957'
+      - '3956'
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Wed, 22 Jan 2025 14:25:30 GMT
+      - Thu, 23 Jan 2025 10:50:58 GMT
       Pragma:
       - no-cache
       RequestId:
-      - 50142cf4-5a54-494e-9672-fd4c42f66f65
+      - 7b3eb0bc-84b9-4dbc-9fc0-ef60ad166759
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -708,10 +708,10 @@ interactions:
       User-Agent:
       - ms-fabric-cli-test/0.1.4
     method: GET
-    uri: https://api.fabric.microsoft.com/v1/workspaces/e6848649-c7be-4cfc-9cb4-959e97c15d90/managedPrivateEndpoints
+    uri: https://api.fabric.microsoft.com/v1/workspaces/d2127f5c-3eaa-4cac-8dcd-dc1aa06462aa/managedPrivateEndpoints
   response:
     body:
-      string: '{"value":[{"id":"2a091a2b-723f-4626-99c6-e7e5947b94ca","provisioningState":"Failed","connectionState":{"status":null,"description":null,"actionsRequired":null},"name":"fabcli000001","targetPrivateLinkResourceId":"/subscriptions/2374e587-d28b-4898-a39c-6070e078ae32/resourceGroups/testrg/providers/Microsoft.Sql/servers/testsql1","targetSubresourceType":"sqlServer"}]}'
+      string: '{"value":[{"id":"46d12c73-4ef7-4c25-921d-1568c8f33ba0","provisioningState":"Failed","connectionState":{"status":null,"description":null,"actionsRequired":null},"name":"fabcli000001","targetPrivateLinkResourceId":"/subscriptions/2374e587-d28b-4898-a39c-6070e078ae32/resourceGroups/testrg/providers/Microsoft.Sql/servers/testsql1","targetSubresourceType":"sqlServer"}]}'
     headers:
       Access-Control-Expose-Headers:
       - RequestId
@@ -720,15 +720,15 @@ interactions:
       Content-Encoding:
       - gzip
       Content-Length:
-      - '276'
+      - '279'
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Wed, 22 Jan 2025 14:25:30 GMT
+      - Thu, 23 Jan 2025 10:50:57 GMT
       Pragma:
       - no-cache
       RequestId:
-      - e0b2db0f-f094-439f-b0a3-04e63dc9a9b9
+      - 448c358f-f18a-4c74-874c-a9d53ca20c67
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -758,7 +758,7 @@ interactions:
       User-Agent:
       - ms-fabric-cli-test/0.1.4
     method: DELETE
-    uri: https://api.fabric.microsoft.com/v1/workspaces/e6848649-c7be-4cfc-9cb4-959e97c15d90/managedPrivateEndpoints/2a091a2b-723f-4626-99c6-e7e5947b94ca
+    uri: https://api.fabric.microsoft.com/v1/workspaces/d2127f5c-3eaa-4cac-8dcd-dc1aa06462aa/managedPrivateEndpoints/46d12c73-4ef7-4c25-921d-1568c8f33ba0
   response:
     body:
       string: ''
@@ -774,11 +774,11 @@ interactions:
       Content-Type:
       - application/octet-stream
       Date:
-      - Wed, 22 Jan 2025 14:25:30 GMT
+      - Thu, 23 Jan 2025 10:50:58 GMT
       Pragma:
       - no-cache
       RequestId:
-      - 72b707a7-5265-405b-a31c-0e49036345cc
+      - 656bf152-7d9a-497f-a41a-a27edec93e3e
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:

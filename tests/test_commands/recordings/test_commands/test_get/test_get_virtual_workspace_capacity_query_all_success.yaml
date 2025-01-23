@@ -33,11 +33,11 @@ interactions:
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Wed, 22 Jan 2025 14:25:19 GMT
+      - Thu, 23 Jan 2025 10:35:41 GMT
       Pragma:
       - no-cache
       RequestId:
-      - 12ce11b0-dfbb-4998-b0cd-bd02f98a30ad
+      - 6cfeced5-eb71-4075-84ed-4a90b7a8901f
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -85,11 +85,11 @@ interactions:
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Wed, 22 Jan 2025 14:25:23 GMT
+      - Thu, 23 Jan 2025 10:35:44 GMT
       Pragma:
       - no-cache
       RequestId:
-      - e2d58cb7-2b1d-40a5-a319-b5b39da5add5
+      - aee32959-8e50-4dc5-8b74-030c975a1008
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -117,57 +117,6 @@ interactions:
       User-Agent:
       - ms-fabric-cli-test/0.1.4
     method: GET
-    uri: https://management.azure.com/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/resourceGroups/myresourcegroup/providers/Microsoft.Fabric/capacities/fabriccli?api-version=2023-11-01
-  response:
-    body:
-      string: '{"error":{"code":"ResourceGroupNotFound","message":"Resource group
-        ''myresourcegroup'' could not be found."}}'
-    headers:
-      Cache-Control:
-      - no-cache
-      Content-Length:
-      - '107'
-      Content-Type:
-      - application/json; charset=utf-8
-      Date:
-      - Wed, 22 Jan 2025 14:25:23 GMT
-      Expires:
-      - '-1'
-      Pragma:
-      - no-cache
-      Strict-Transport-Security:
-      - max-age=31536000; includeSubDomains
-      X-Cache:
-      - CONFIG_NOCACHE
-      X-Content-Type-Options:
-      - nosniff
-      X-MSEdge-Ref:
-      - 'Ref A: D4D24DDDE24B46778A00DCB2AB3DE398 Ref B: DB3EDGE2707 Ref C: 2025-01-22T14:25:24Z'
-      x-ms-correlation-request-id:
-      - 7f55f439-307c-4617-94e8-e1a32941cc20
-      x-ms-failure-cause:
-      - gateway
-      x-ms-request-id:
-      - 7f55f439-307c-4617-94e8-e1a32941cc20
-      x-ms-routing-request-id:
-      - UKWEST:20250122T142524Z:7f55f439-307c-4617-94e8-e1a32941cc20
-    status:
-      code: 404
-      message: Not Found
-- request:
-    body: null
-    headers:
-      Accept:
-      - '*/*'
-      Accept-Encoding:
-      - gzip, deflate
-      Connection:
-      - keep-alive
-      Content-Type:
-      - application/json
-      User-Agent:
-      - ms-fabric-cli-test/0.1.4
-    method: GET
     uri: https://management.azure.com/subscriptions?api-version=2022-12-01
   response:
     body:
@@ -181,7 +130,7 @@ interactions:
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Wed, 22 Jan 2025 14:25:24 GMT
+      - Thu, 23 Jan 2025 10:35:48 GMT
       Expires:
       - '-1'
       Pragma:
@@ -193,15 +142,15 @@ interactions:
       X-Content-Type-Options:
       - nosniff
       X-MSEdge-Ref:
-      - 'Ref A: A85E233C419A461DAA85A1CFCC8E619E Ref B: DB3EDGE2709 Ref C: 2025-01-22T14:25:24Z'
+      - 'Ref A: 4ECD16E4F97E4E3E8C0AD55766614D85 Ref B: MRS211050619021 Ref C: 2025-01-23T10:35:48Z'
       x-ms-correlation-request-id:
-      - 594c752a-a8f1-442d-bec1-a03c0bea1b81
+      - d7d48d95-e277-4754-9004-87b20941dbe5
       x-ms-ratelimit-remaining-tenant-reads:
       - '249'
       x-ms-request-id:
-      - 594c752a-a8f1-442d-bec1-a03c0bea1b81
+      - d7d48d95-e277-4754-9004-87b20941dbe5
       x-ms-routing-request-id:
-      - UKWEST:20250122T142524Z:594c752a-a8f1-442d-bec1-a03c0bea1b81
+      - FRANCESOUTH:20250123T103548Z:d7d48d95-e277-4754-9004-87b20941dbe5
     status:
       code: 200
       message: OK
@@ -237,7 +186,7 @@ interactions:
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Wed, 22 Jan 2025 14:25:24 GMT
+      - Thu, 23 Jan 2025 10:35:48 GMT
       Expires:
       - '-1'
       Pragma:
@@ -251,21 +200,21 @@ interactions:
       X-Frame-Options:
       - deny
       X-MSEdge-Ref:
-      - 'Ref A: B1BD4D2BE8594A9C93F8D4962BE97838 Ref B: DB3EDGE2206 Ref C: 2025-01-22T14:25:24Z'
+      - 'Ref A: 5A40F0F98D2A4157B8B5707DFC986F56 Ref B: MRS211050315021 Ref C: 2025-01-23T10:35:48Z'
       X-XSS-Protection:
       - 1; mode=block
       x-ms-correlation-request-id:
-      - f620009f-52cf-42a3-b2e7-0a160fb23514
+      - e344368b-4b79-4e1d-af19-560caf3e96bc
       x-ms-current-utc-date:
-      - 1/22/2025 2:25:24 PM
+      - 1/23/2025 10:35:49 AM
       x-ms-ratelimit-remaining-subscription-global-reads:
       - '3749'
       x-ms-ratelimit-remaining-subscription-reads:
       - '249'
       x-ms-request-id:
-      - c2dce767-9c65-4650-b952-435f47aef895
+      - 030c1dbd-668b-46db-9f8f-795cf69d12ee
       x-ms-routing-request-id:
-      - UKSOUTH:20250122T142524Z:f620009f-52cf-42a3-b2e7-0a160fb23514
+      - FRANCESOUTH:20250123T103549Z:e344368b-4b79-4e1d-af19-560caf3e96bc
     status:
       code: 200
       message: OK
@@ -298,7 +247,7 @@ interactions:
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Wed, 22 Jan 2025 14:25:25 GMT
+      - Thu, 23 Jan 2025 10:35:49 GMT
       Expires:
       - '-1'
       Pragma:
@@ -312,21 +261,21 @@ interactions:
       X-Frame-Options:
       - deny
       X-MSEdge-Ref:
-      - 'Ref A: C344516CF26C481D9D8979744612778F Ref B: DB3EDGE3113 Ref C: 2025-01-22T14:25:25Z'
+      - 'Ref A: FD3DC6EE42DE4BCF8BAE1A952A5B8E8C Ref B: MRS211050618047 Ref C: 2025-01-23T10:35:49Z'
       X-XSS-Protection:
       - 1; mode=block
       x-ms-correlation-request-id:
-      - 626aeb58-d77c-4fe5-af27-3c15b6a1df91
+      - f5d52e2c-aa13-4a04-b266-2649aeaee51c
       x-ms-current-utc-date:
-      - 1/22/2025 2:25:25 PM
+      - 1/23/2025 10:35:49 AM
       x-ms-ratelimit-remaining-subscription-global-reads:
       - '3749'
       x-ms-ratelimit-remaining-subscription-reads:
       - '249'
       x-ms-request-id:
-      - 2be89a17-e6d1-463a-ad21-62576d354cb2
+      - a7a500d3-c3b2-441f-93f1-9c45663b2988
       x-ms-routing-request-id:
-      - UKWEST:20250122T142525Z:626aeb58-d77c-4fe5-af27-3c15b6a1df91
+      - FRANCESOUTH:20250123T103549Z:f5d52e2c-aa13-4a04-b266-2649aeaee51c
     status:
       code: 200
       message: OK

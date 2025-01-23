@@ -350,14 +350,14 @@ ITJobMap: dict[ItemType, FabricJobType] = {
 # Fabric Mutable Properties Types #
 ###################################
 ITMutablePropMap: dict[ItemType, List[dict[str, str]]] = {
-    # ItemType.NOTEBOOK: [
-    #     {
-    #         "defaultEnvironment": "definition.parts[0].payload.metadata.dependencies.environment"
-    #     },
-    #     {
-    #         "defaultLakehouse": "definition.parts[0].payload.metadata.dependencies.lakehouse"
-    #     },
-    # ],
+    ItemType.NOTEBOOK: [
+        {
+            "defaultEnvironment": "definition.parts[0].payload.metadata.dependencies.environment"
+        },
+        {
+            "defaultLakehouse": "definition.parts[0].payload.metadata.dependencies.lakehouse"
+        },
+    ],
     ItemType.REPORT: [
         {
             "semanticModelId": "definition.parts[0].payload.datasetReference.byConnection.pbiModelDatabaseName"
@@ -372,7 +372,7 @@ ITMutablePropMap: dict[ItemType, List[dict[str, str]]] = {
         },
         {
             "definition.parts[0].payload.executableFile": "definition.parts[0].payload.executableFile",
-        }
+        },
     ],
 }
 

@@ -5,6 +5,8 @@ import requests
 from requests.adapters import HTTPAdapter, Retry
 from requests.structures import CaseInsensitiveDict
 
+from argparse import Namespace
+
 from fabric_cli.core import fab_constant, fab_logger
 from fabric_cli.utils import fab_files as files_utils
 from fabric_cli.utils import fab_ui as utils_ui
@@ -174,7 +176,7 @@ def do_request(
                         headers=response.headers,
                     )
                     fab_logger.log_debug(f"Operation started. Polling for result...")
-                    return handle_fab_long_running_op(args, api_response)
+                    return handle_fab_long_running_op(api_response)
                 case 201 | 202 if wait and scope == fab_constant.SCOPE_AZURE_DEFAULT:
                     # Track Azure API asynchronous operations
                     api_response = ApiResponse(
@@ -183,7 +185,7 @@ def do_request(
                         headers=response.headers,
                     )
                     fab_logger.log_debug(f"Operation started. Polling for result...")
-                    return handle_azure_async_op(args, api_response)
+                    return handle_azure_async_op(api_response)
                 case c if c in [200, 201, 202, 204]:
                     api_response = ApiResponse(
                         status_code=response.status_code,
@@ -261,9 +263,7 @@ def print_response_details(response):
     fab_logger.log_debug(json.dumps(dict(response_details), indent=4))
 
 
-def handle_fab_long_running_op(
-    args, response: ApiResponse, max_attempts=10
-) -> ApiResponse:
+def handle_fab_long_running_op(response: ApiResponse, max_attempts=10) -> ApiResponse:
     # Poll for the result of a long running operation
     # https://learn.microsoft.com/en-us/rest/api/fabric/articles/long-running-operation
     if response.headers.get("x-ms-operation-id") is None:
@@ -290,11 +290,11 @@ def handle_fab_long_running_op(
     # ignore Retry-After header for now and use exponential backoff
     # interval = int(response.headers.get("Retry-After", "15"))
     return poll_operation(
-        args, uri, response, fab_constant.SCOPE_FABRIC_DEFAULT, True, max_attempts
+        "fabric", uri, response, fab_constant.SCOPE_FABRIC_DEFAULT, True, max_attempts
     )
 
 
-def handle_azure_async_op(args, response: ApiResponse, max_attempts=10) -> ApiResponse:
+def handle_azure_async_op(response: ApiResponse, max_attempts=10) -> ApiResponse:
     # First check for the Azure-AsyncOperation header
     uri = response.headers.get("Azure-AsyncOperation")
     if uri is None:
@@ -319,7 +319,7 @@ def handle_azure_async_op(args, response: ApiResponse, max_attempts=10) -> ApiRe
     # ignore Retry-After header for now and use exponential backoff
     # interval = int(response.headers.get("Retry-After", "15"))
     return poll_operation(
-        args,
+        "azure",
         uri,
         response,
         fab_constant.SCOPE_AZURE_DEFAULT,
@@ -329,10 +329,12 @@ def handle_azure_async_op(args, response: ApiResponse, max_attempts=10) -> ApiRe
 
 
 def poll_operation(
-    args, uri, original_response: ApiResponse, scope, check_status, max_attempts
+    audience, uri, original_response: ApiResponse, scope, check_status, max_attempts
 ) -> ApiResponse:
     attempts = 0
+    args = Namespace()
     args.uri = uri
+    args.audience = audience
     args.method = "get"
     args.wait = False
     args.params = {}

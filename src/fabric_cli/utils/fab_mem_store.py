@@ -793,7 +793,9 @@ def delete_managed_private_endpoint_from_cache(
 # Virtual Items - External Data Shares
 
 
-def get_external_data_shares(container: Workspace) -> list[ExternalDataShareVirtualItem]:
+def get_external_data_shares(
+    container: Workspace,
+) -> list[ExternalDataShareVirtualItem]:
     """
     Get workspace external data shares
     Returns:
@@ -857,7 +859,7 @@ def _get_external_data_shares_for_item_from_api(
                         container,
                         str(VirtualItemType.EXTERNAL_DATA_SHARE),
                         eds["status"],
-                        eds["itemId"]
+                        eds["itemId"],
                     )
                 )
             except CustomError as e:
@@ -875,11 +877,11 @@ def _get_external_data_share_id(
     item_name = utils.get_item_name_from_eds_name(external_data_share_name)
     item_id = get_item_id(ws_container, item_name)
     item = Item(
-                item_name.split(".")[0],
-                item_id,
-                ws_container,
-                item_name.split(".")[1],
-            )
+        item_name.split(".")[0],
+        item_id,
+        ws_container,
+        item_name.split(".")[1],
+    )
     item_external_data_shares = get_external_data_shares_for_item(ws_container, item)
     for eds in item_external_data_shares:
         if eds.get_name() == external_data_share_name:
