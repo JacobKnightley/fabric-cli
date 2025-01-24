@@ -32,6 +32,31 @@ class TestUnassign:
             for call in mock_questionary_print.mock_calls
         )
 
+    def test_unassign_capacity_workspace_not_assigned_failure(self, workspace_factory):
+        # Setup
+        workspace = workspace_factory()
+        capacity_full_path = f"/.capacities/{get_static_data().capacity.name}.Capacity"
+        unassign(capacity_full_path, workspace.full_path)
+
+        # Execute command
+        with pytest.raises(CustomError) as excinfo:
+            unassign(capacity_full_path, workspace.full_path)
+
+        # Assert
+        assert excinfo.value.status_code == constant.ERROR_INVALID_INPUT
+    
+    def test_unassign_capacity_workspace_diff_capacity_failure(self, workspace_factory):
+        # Setup
+        workspace = workspace_factory()
+        capacity_full_path = f"/.capacities/testcap.Capacity"
+
+        # Execute command
+        with pytest.raises(CustomError) as excinfo:
+            unassign(capacity_full_path, workspace.full_path)
+
+        # Assert
+        assert excinfo.value.status_code == constant.ERROR_INVALID_INPUT
+
     def test_unassign_capacity_item_not_supported_failure(self, item_factory):
         lakehouse = item_factory(ItemType.LAKEHOUSE)
         capacity_full_path = f"/.capacities/{get_static_data().capacity.name}.Capacity"

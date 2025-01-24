@@ -1,5 +1,7 @@
 import json
 
+from argparse import Namespace
+
 from fabric_cli.client import fab_api_domain as domain_api
 from fabric_cli.client import fab_api_workspace as workspace_api
 from fabric_cli.core import fab_constant, fab_logger
@@ -29,7 +31,18 @@ def _unassign_capacity(
     virtual_ws_item: VirtualWorkspaceItem, ws: FabricElement, args, force_unassign
 ):
     if isinstance(ws, Workspace):
-        # TODO: Validate if the capacity is assigned to the workspace
+        
+        get_args = Namespace()
+        get_args.ws_id = ws.get_id()
+        response = workspace_api.get_workspace(get_args)
+        workspace = json.loads(response.text)
+        capacity_id = workspace.get("capacityId", None)
+        if capacity_id != virtual_ws_item.get_id():
+            raise CustomError(
+                f"Cannot unassign capacity: Workspace not linked to it",
+                fab_constant.ERROR_INVALID_INPUT,
+            )
+
         args.ws_id = ws.get_id()
         args.name = virtual_ws_item.get_name()
 
