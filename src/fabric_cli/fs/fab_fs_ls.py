@@ -22,6 +22,7 @@ from fabric_cli.utils import fab_cmd_ls_utils as utils_ls
 from fabric_cli.utils import fab_mem_store as utils_mem_store
 from fabric_cli.utils import fab_ui as utils_ui
 from fabric_cli.utils import fab_util as utils
+from typing import Any
 
 
 def exec_command(args, context: FabricElement):
@@ -217,14 +218,15 @@ def _ls_domains(vws: VirtualWorkspace, args, show_details):
 # Virtual Workspace Items - Connection
 def _ls_connections(vws: VirtualWorkspace, args, show_details):
     _base_cols = ["name", "id"]
-    _details_cols = [
+    _details_cols = {
         # "connectionDetails",
-        "connectivityType",
+        "connectionDetails.type": "type",
+        "connectivityType": "connectivityType",
         # "credentialDetails",
-        "gatewayName",
-        "gatewayId",
-        "privacyLevel",
-    ]
+        "gatewayName": "gatewayName",
+        "gatewayId": "gatewayId",
+        "privacyLevel": "privacyLevel",
+    }
     connections = utils_mem_store.get_connections(vws.get_tenant())
     sorted_connections = sorted(
         [
@@ -239,11 +241,19 @@ def _ls_connections(vws: VirtualWorkspace, args, show_details):
         if fab_response.status_code in {200, 201}:
             _connections: list = json.loads(fab_response.text)["value"]
             for connection in sorted_connections:
-                connection_details: dict[str, str] = next(
+                connection_details: dict[str, Any] = next(
                     (c for c in _connections if c["id"] == connection["id"]), {}
                 )
-                for col in _details_cols:
-                    connection[col] = connection_details.get(col, "Unknown")
+                for col, alias in _details_cols.items():
+                    cols = col.split(".")
+                    # Loop through cols minus the last one
+                    if len(cols) > 1:
+                        _value: dict[str, Any] = connection_details
+                        for i in range(len(cols) - 1):
+                            _value = _value.get(cols[i], {})
+                        connection[alias] = _value.get(cols[-1], "Unknown")
+                    else:
+                        connection[alias] = connection_details.get(col, "Unknown")
 
         _gateways = utils_mem_store.get_gateways(vws.get_tenant())
         for connection in sorted_connections:
@@ -253,7 +263,7 @@ def _ls_connections(vws: VirtualWorkspace, args, show_details):
             )
             connection["gatewayName"] = gateway_name
 
-    columns = _base_cols + _details_cols if show_details else ["name"]
+    columns = _base_cols + list(_details_cols.values()) if show_details else ["name"]
     utils_ui.print_entries_unix_style(sorted_connections, columns, header=show_details)
 
 

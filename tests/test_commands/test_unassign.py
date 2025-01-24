@@ -44,7 +44,7 @@ class TestUnassign:
 
         # Assert
         assert excinfo.value.status_code == constant.ERROR_INVALID_INPUT
-    
+
     def test_unassign_capacity_workspace_diff_capacity_failure(self, workspace_factory):
         # Setup
         workspace = workspace_factory()

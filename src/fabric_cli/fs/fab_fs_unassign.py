@@ -31,7 +31,7 @@ def _unassign_capacity(
     virtual_ws_item: VirtualWorkspaceItem, ws: FabricElement, args, force_unassign
 ):
     if isinstance(ws, Workspace):
-        
+
         get_args = Namespace()
         get_args.ws_id = ws.get_id()
         response = workspace_api.get_workspace(get_args)

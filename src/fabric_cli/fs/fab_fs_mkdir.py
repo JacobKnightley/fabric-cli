@@ -743,7 +743,7 @@ def _mkdir_managed_private_endpoint(managed_private_endpoint: VirtualItem, args)
                     if state != "Provisioning":
                         break
                     # Wait exponentially
-                    sleep(2 ** iteration)
+                    sleep(2**iteration)
             except Exception:
                 state = "Failed"
                 break
