@@ -16,7 +16,9 @@ def list_capacities_azure(args):
 
     subscription_id = args.subscription_id
     args.audience = "azure"
-    args.uri = f"subscriptions/{subscription_id}/providers/Microsoft.Fabric/capacities?api-version=2023-11-01"
+    uri = f"subscriptions/{subscription_id}/providers/Microsoft.Fabric/capacities"
+    api_version = api_utils.get_api_version(uri)
+    args.uri = f"{uri}?api-version={api_version}"
     args.method = "get"
 
     return fabric_api.do_request(args)
@@ -26,7 +28,9 @@ def create_capacity(args, payload):
     """https://learn.microsoft.com/en-us/rest/api/microsoftfabric/fabric-capacities/create-or-update?view=rest-microsoftfabric-2023-11-01&tabs=HTTP"""
 
     args.audience = "azure"
-    args.uri = f"{_get_capacity_uri(args)}?api-version={_get_api_version()}"
+    uri = _get_capacity_uri(args)
+    api_version = api_utils.get_api_version(uri)
+    args.uri = f"{uri}?api-version={api_version}"
     args.method = "put"
 
     return fabric_api.do_request(args, data=payload)
@@ -36,7 +40,9 @@ def delete_capacity(args, bypass_confirmation=False, debug=True):
     """https://learn.microsoft.com/en-us/rest/api/microsoftfabric/fabric-capacities/delete?view=rest-microsoftfabric-2023-11-01&tabs=HTTP"""
 
     args.audience = "azure"
-    args.uri = f"{_get_capacity_uri(args)}?api-version={_get_api_version()}"
+    uri = _get_capacity_uri(args)
+    api_version = api_utils.get_api_version(uri)
+    args.uri = f"{uri}?api-version={api_version}"
     args.method = "delete"
 
     return api_utils.delete_resource(args, bypass_confirmation, debug)
@@ -46,7 +52,9 @@ def get_capacity(args):
     """https://learn.microsoft.com/en-us/rest/api/microsoftfabric/fabric-capacities/get?view=rest-microsoftfabric-2023-11-01&tabs=HTTP"""
 
     args.audience = "azure"
-    args.uri = f"{_get_capacity_uri(args)}?api-version={_get_api_version()}"
+    uri = _get_capacity_uri(args)
+    api_version = api_utils.get_api_version(uri)
+    args.uri = f"{uri}?api-version={api_version}"
     args.method = "get"
 
     return fabric_api.do_request(args)
@@ -56,7 +64,9 @@ def update_capacity(args, payload):
     """https://learn.microsoft.com/en-us/rest/api/microsoftfabric/fabric-capacities/update?view=rest-microsoftfabric-2023-11-01&tabs=HTTP"""
 
     args.audience = "azure"
-    args.uri = f"{_get_capacity_uri(args)}?api-version={_get_api_version()}"
+    uri = _get_capacity_uri(args)
+    api_version = api_utils.get_api_version(uri)
+    args.uri = f"{uri}?api-version={api_version}"
     args.method = "patch"
 
     return fabric_api.do_request(args, data=payload)
@@ -66,7 +76,9 @@ def resume_capacity(args, bypass_confirmation=False, debug=True):
     """https://learn.microsoft.com/en-us/rest/api/microsoftfabric/fabric-capacities/resume?view=rest-microsoftfabric-2023-11-01&tabs=HTTP"""
 
     args.audience = "azure"
-    args.uri = f"{_get_capacity_uri(args)}/resume?api-version={_get_api_version()}"
+    uri = _get_capacity_uri(args)
+    api_version = api_utils.get_api_version(uri)
+    args.uri = f"{_get_capacity_uri(args)}/resume?api-version={api_version}"
     args.method = "post"
 
     return api_utils.start_resource(args, bypass_confirmation, debug)
@@ -76,7 +88,9 @@ def suspend_capacity(args, bypass_confirmation=False, debug=True):
     """https://learn.microsoft.com/en-us/rest/api/microsoftfabric/fabric-capacities/suspend?view=rest-microsoftfabric-2023-11-01&tabs=HTTP"""
 
     args.audience = "azure"
-    args.uri = f"{_get_capacity_uri(args)}/suspend?api-version={_get_api_version()}"
+    uri = _get_capacity_uri(args)
+    api_version = api_utils.get_api_version(uri)
+    args.uri = f"{uri}/suspend?api-version={api_version}"
     args.method = "post"
 
     return api_utils.stop_resource(args, bypass_confirmation, debug)
@@ -89,7 +103,3 @@ def _get_capacity_uri(args):
     # Remove the .capacity suffix if it exists
     name = args.name[:-9] if args.name.lower().endswith(".capacity") else args.name
     return f"subscriptions/{subscription_id}/resourceGroups/{resource_group_name}/providers/Microsoft.Fabric/capacities/{name}"
-
-
-def _get_api_version():
-    return "2023-11-01"

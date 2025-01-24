@@ -1,8 +1,8 @@
 import json
 import re
+import time
 from collections.abc import MutableMapping
 from typing import Dict
-from time import sleep
 
 from fabric_cli.client import fab_api_capacity as capacity_api
 from fabric_cli.client import fab_api_connection as connection_api
@@ -743,7 +743,7 @@ def _mkdir_managed_private_endpoint(managed_private_endpoint: VirtualItem, args)
                     if state != "Provisioning":
                         break
                     # Wait exponentially
-                    sleep(2**iteration)
+                    time.sleep(2**iteration)
             except Exception:
                 state = "Failed"
                 break

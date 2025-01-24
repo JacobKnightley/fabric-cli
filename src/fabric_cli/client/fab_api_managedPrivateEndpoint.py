@@ -2,6 +2,7 @@ import json
 
 from fabric_cli.client import fab_api_item as item_api
 from fabric_cli.client import fab_api_client as fabric_api
+from fabric_cli.client import fab_api_utils as api_utils
 
 
 def create_managed_private_endpoint(args, payload):
@@ -33,11 +34,12 @@ def delete_managed_private_endpoint(args, bypass_confirmation=False, debug=True)
 def list_private_endpoints_by_azure_resource(args):
 
     args.audience = "azure"
+    api_version = api_utils.get_api_version(args.resource_uri)
     args.uri = (
-        f"{args.resource_uri}/privateEndpointConnections?api-version=2021-11-01".lstrip(
-            "/"
-        )
+        f"{args.resource_uri}/privateEndpointConnections?api-version={api_version}"
     )
+    args.uri = args.uri.lstrip("/")
+
     args.method = "get"
 
     return fabric_api.do_request(args)
@@ -46,7 +48,10 @@ def list_private_endpoints_by_azure_resource(args):
 def approve_private_endpoint_connection(args):
 
     args.audience = "azure"
-    args.uri = f"{args.resource_uri}?api-version=2021-11-01".lstrip("/")
+    api_version = api_utils.get_api_version(args.resource_uri)
+    args.uri = f"{args.resource_uri}?api-version={api_version}"
+    args.uri = args.uri.lstrip("/")
+
     args.method = "put"
 
     payload = json.dumps(

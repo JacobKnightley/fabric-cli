@@ -1,8 +1,8 @@
 import argparse
 import os
 import re
+import time
 from unittest.mock import patch
-from time import sleep
 
 import pytest
 
@@ -912,7 +912,7 @@ class TestMkdir:
         assert "approved" in mock_print_done.call_args[0][0]
 
         # API GAP: We have to wait until the status is propagated to the Fabric API.
-        sleep(150)
+        time.sleep(160)
 
         # Get the status from the managed private endpoint to check that it is approved
         get(managed_private_endpoint_full_path, query=".")

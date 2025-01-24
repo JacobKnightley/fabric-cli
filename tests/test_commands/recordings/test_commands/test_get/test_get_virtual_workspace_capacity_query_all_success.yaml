@@ -17,8 +17,13 @@ interactions:
   response:
     body:
       string: '{"value":[{"id":"584ed24c-e53c-445d-a4b5-d1fc23d7268b","displayName":"testcap","sku":"F2","region":"West
+        Europe","state":"Inactive"},{"id":"ee39241a-8de1-4d68-8138-317e48e65f5a","displayName":"fabcliivlievkyln","sku":"F2","region":"West
         Europe","state":"Inactive"},{"id":"64793b60-b7d2-470e-b35e-8c29a2434af9","displayName":"fabriccli","sku":"F16","region":"West
+        Europe","state":"Active"},{"id":"3089dcf7-d3d1-4e55-9530-5d7f42f2ec32","displayName":"fabclizeh5jwbnoz","sku":"F2","region":"West
         Europe","state":"Active"},{"id":"679bacb5-ad98-49b4-8fa1-8f8c78d13aba","displayName":"fabclitzzocuqrod","sku":"F2","region":"West
+        Europe","state":"Active"},{"id":"20b6f944-a1ca-4223-96fa-fe4ffd66cdb2","displayName":"fabcliob595v588l","sku":"F2","region":"West
+        Europe","state":"Active"},{"id":"87fb0dc4-c8da-4d0a-8090-4077cca7f15a","displayName":"fabcli9h5nlzbm9u","sku":"F2","region":"West
+        Europe","state":"Active"},{"id":"c645c750-70ac-4a8d-801c-f9d483d9eb82","displayName":"fabcli5z6rexwx5q","sku":"F4","region":"West
         Europe","state":"Active"},{"id":"8c46ac08-f61a-48b1-8dce-ebb72ec30ed1","displayName":"erandomcapacity","sku":"F4","region":"West
         Europe","state":"Active"}]}'
     headers:
@@ -29,15 +34,15 @@ interactions:
       Content-Encoding:
       - gzip
       Content-Length:
-      - '270'
+      - '445'
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Thu, 23 Jan 2025 10:35:41 GMT
+      - Fri, 24 Jan 2025 16:49:34 GMT
       Pragma:
       - no-cache
       RequestId:
-      - 6cfeced5-eb71-4075-84ed-4a90b7a8901f
+      - 52f4b60f-bdac-4fb9-b70c-a34564f786c6
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -69,8 +74,13 @@ interactions:
   response:
     body:
       string: '{"value":[{"id":"584ed24c-e53c-445d-a4b5-d1fc23d7268b","displayName":"testcap","sku":"F2","region":"West
+        Europe","state":"Inactive"},{"id":"ee39241a-8de1-4d68-8138-317e48e65f5a","displayName":"fabcliivlievkyln","sku":"F2","region":"West
         Europe","state":"Inactive"},{"id":"64793b60-b7d2-470e-b35e-8c29a2434af9","displayName":"fabriccli","sku":"F16","region":"West
+        Europe","state":"Active"},{"id":"3089dcf7-d3d1-4e55-9530-5d7f42f2ec32","displayName":"fabclizeh5jwbnoz","sku":"F2","region":"West
         Europe","state":"Active"},{"id":"679bacb5-ad98-49b4-8fa1-8f8c78d13aba","displayName":"fabclitzzocuqrod","sku":"F2","region":"West
+        Europe","state":"Active"},{"id":"20b6f944-a1ca-4223-96fa-fe4ffd66cdb2","displayName":"fabcliob595v588l","sku":"F2","region":"West
+        Europe","state":"Active"},{"id":"87fb0dc4-c8da-4d0a-8090-4077cca7f15a","displayName":"fabcli9h5nlzbm9u","sku":"F2","region":"West
+        Europe","state":"Active"},{"id":"c645c750-70ac-4a8d-801c-f9d483d9eb82","displayName":"fabcli5z6rexwx5q","sku":"F4","region":"West
         Europe","state":"Active"},{"id":"8c46ac08-f61a-48b1-8dce-ebb72ec30ed1","displayName":"erandomcapacity","sku":"F4","region":"West
         Europe","state":"Active"}]}'
     headers:
@@ -81,15 +91,15 @@ interactions:
       Content-Encoding:
       - gzip
       Content-Length:
-      - '270'
+      - '445'
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Thu, 23 Jan 2025 10:35:44 GMT
+      - Fri, 24 Jan 2025 16:49:39 GMT
       Pragma:
       - no-cache
       RequestId:
-      - aee32959-8e50-4dc5-8b74-030c975a1008
+      - e3d9b625-d320-4b0f-8523-503dbb198955
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -117,6 +127,57 @@ interactions:
       User-Agent:
       - ms-fabric-cli-test/0.1.4
     method: GET
+    uri: https://management.azure.com/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/resourceGroups/myresourcegroup/providers/Microsoft.Fabric/capacities/fabriccli?api-version=2023-11-01
+  response:
+    body:
+      string: '{"error":{"code":"ResourceGroupNotFound","message":"Resource group
+        ''myresourcegroup'' could not be found."}}'
+    headers:
+      Cache-Control:
+      - no-cache
+      Content-Length:
+      - '107'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Fri, 24 Jan 2025 16:49:39 GMT
+      Expires:
+      - '-1'
+      Pragma:
+      - no-cache
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Cache:
+      - CONFIG_NOCACHE
+      X-Content-Type-Options:
+      - nosniff
+      X-MSEdge-Ref:
+      - 'Ref A: C94F31EF5175456BBE38D9F8D201FE9D Ref B: MRS211050313023 Ref C: 2025-01-24T16:49:40Z'
+      x-ms-correlation-request-id:
+      - 62693d69-e3f3-46aa-8215-e6777d9dcbe6
+      x-ms-failure-cause:
+      - gateway
+      x-ms-request-id:
+      - 62693d69-e3f3-46aa-8215-e6777d9dcbe6
+      x-ms-routing-request-id:
+      - SWITZERLANDWEST:20250124T164940Z:62693d69-e3f3-46aa-8215-e6777d9dcbe6
+    status:
+      code: 404
+      message: Not Found
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test/0.1.4
+    method: GET
     uri: https://management.azure.com/subscriptions?api-version=2022-12-01
   response:
     body:
@@ -130,7 +191,7 @@ interactions:
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Thu, 23 Jan 2025 10:35:48 GMT
+      - Fri, 24 Jan 2025 16:49:41 GMT
       Expires:
       - '-1'
       Pragma:
@@ -142,15 +203,15 @@ interactions:
       X-Content-Type-Options:
       - nosniff
       X-MSEdge-Ref:
-      - 'Ref A: 4ECD16E4F97E4E3E8C0AD55766614D85 Ref B: MRS211050619021 Ref C: 2025-01-23T10:35:48Z'
+      - 'Ref A: D4C64E718F8D43DF92E4BAEC80CA0D23 Ref B: MRS211050618009 Ref C: 2025-01-24T16:49:40Z'
       x-ms-correlation-request-id:
-      - d7d48d95-e277-4754-9004-87b20941dbe5
+      - ae052c0a-9c0b-4c5f-8b33-4ab58b029ac2
       x-ms-ratelimit-remaining-tenant-reads:
       - '249'
       x-ms-request-id:
-      - d7d48d95-e277-4754-9004-87b20941dbe5
+      - ae052c0a-9c0b-4c5f-8b33-4ab58b029ac2
       x-ms-routing-request-id:
-      - FRANCESOUTH:20250123T103548Z:d7d48d95-e277-4754-9004-87b20941dbe5
+      - FRANCESOUTH:20250124T164941Z:ae052c0a-9c0b-4c5f-8b33-4ab58b029ac2
     status:
       code: 200
       message: OK
@@ -175,18 +236,23 @@ interactions:
         Europe","sku":{"name":"F16","tier":"Fabric"},"tags":{}},{"properties":{"provisioningState":"Succeeded","state":"Paused","administration":{"members":["admin@PbieWE1.onmicrosoft.com"]}},"id":"/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/resourceGroups/fabric-cli-tests/providers/Microsoft.Fabric/capacities/testcap","name":"testcap","type":"Microsoft.Fabric/capacities","location":"West
         Europe","sku":{"name":"F2","tier":"Fabric"},"tags":{}},{"properties":{"provisioningState":"Succeeded","state":"Active","administration":{"members":["admin@PbieWE1.onmicrosoft.com"]}},"id":"/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/resourceGroups/fabric-cli-tests/providers/Microsoft.Fabric/capacities/fabclitzzocuqrod","name":"fabclitzzocuqrod","type":"Microsoft.Fabric/capacities","location":"West
         Europe","sku":{"name":"F2","tier":"Fabric"},"tags":{}},{"properties":{"provisioningState":"Succeeded","state":"Active","administration":{"members":["admin@PbieWE1.onmicrosoft.com"]}},"id":"/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/resourceGroups/fabric-cli-tests/providers/Microsoft.Fabric/capacities/erandomcapacity","name":"erandomcapacity","type":"Microsoft.Fabric/capacities","location":"West
-        Europe","sku":{"name":"F4","tier":"Fabric"},"tags":{}}]}'
+        Europe","sku":{"name":"F4","tier":"Fabric"},"tags":{}},{"properties":{"provisioningState":"Succeeded","state":"Active","administration":{"members":["admin@PbieWE1.onmicrosoft.com"]}},"id":"/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/resourceGroups/fabric-cli-tests/providers/Microsoft.Fabric/capacities/fabcli5z6rexwx5q","name":"fabcli5z6rexwx5q","type":"Microsoft.Fabric/capacities","location":"West
+        Europe","sku":{"name":"F4","tier":"Fabric"},"tags":{}},{"properties":{"provisioningState":"Succeeded","state":"Active","administration":{"members":["admin@PbieWE1.onmicrosoft.com"]}},"id":"/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/resourceGroups/fabric-cli-tests/providers/Microsoft.Fabric/capacities/fabcli9h5nlzbm9u","name":"fabcli9h5nlzbm9u","type":"Microsoft.Fabric/capacities","location":"West
+        Europe","sku":{"name":"F2","tier":"Fabric"},"tags":{}},{"properties":{"provisioningState":"Succeeded","state":"Active","administration":{"members":["admin@PbieWE1.onmicrosoft.com"]}},"id":"/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/resourceGroups/fabric-cli-tests/providers/Microsoft.Fabric/capacities/fabcliob595v588l","name":"fabcliob595v588l","type":"Microsoft.Fabric/capacities","location":"West
+        Europe","sku":{"name":"F2","tier":"Fabric"},"tags":{}},{"properties":{"provisioningState":"Succeeded","state":"Active","administration":{"members":["admin@PbieWE1.onmicrosoft.com"]}},"id":"/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/resourceGroups/fabric-cli-tests/providers/Microsoft.Fabric/capacities/fabclizeh5jwbnoz","name":"fabclizeh5jwbnoz","type":"Microsoft.Fabric/capacities","location":"West
+        Europe","sku":{"name":"F2","tier":"Fabric"},"tags":{}},{"properties":{"provisioningState":"Succeeded","state":"Paused","administration":{"members":["admin@PbieWE1.onmicrosoft.com"]}},"id":"/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/resourceGroups/fabric-cli-tests/providers/Microsoft.Fabric/capacities/fabcliivlievkyln","name":"fabcliivlievkyln","type":"Microsoft.Fabric/capacities","location":"West
+        Europe","sku":{"name":"F2","tier":"Fabric"},"tags":{}}]}'
     headers:
       Cache-Control:
       - no-cache
       Content-Length:
-      - '1614'
+      - '3659'
       Content-Security-Policy:
       - script-src 'self'
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Thu, 23 Jan 2025 10:35:48 GMT
+      - Fri, 24 Jan 2025 16:49:40 GMT
       Expires:
       - '-1'
       Pragma:
@@ -200,21 +266,21 @@ interactions:
       X-Frame-Options:
       - deny
       X-MSEdge-Ref:
-      - 'Ref A: 5A40F0F98D2A4157B8B5707DFC986F56 Ref B: MRS211050315021 Ref C: 2025-01-23T10:35:48Z'
+      - 'Ref A: C8E28973ED4B47F6A99B5CB794724F95 Ref B: MRS211050618017 Ref C: 2025-01-24T16:49:41Z'
       X-XSS-Protection:
       - 1; mode=block
       x-ms-correlation-request-id:
-      - e344368b-4b79-4e1d-af19-560caf3e96bc
+      - 755934b6-f5bb-48d8-a4b9-1d624bb4d97e
       x-ms-current-utc-date:
-      - 1/23/2025 10:35:49 AM
+      - 1/24/2025 4:49:41 PM
       x-ms-ratelimit-remaining-subscription-global-reads:
       - '3749'
       x-ms-ratelimit-remaining-subscription-reads:
       - '249'
       x-ms-request-id:
-      - 030c1dbd-668b-46db-9f8f-795cf69d12ee
+      - 718d7fec-bbf5-4082-91f2-2e750b6c4a63
       x-ms-routing-request-id:
-      - FRANCESOUTH:20250123T103549Z:e344368b-4b79-4e1d-af19-560caf3e96bc
+      - FRANCESOUTH:20250124T164941Z:755934b6-f5bb-48d8-a4b9-1d624bb4d97e
     status:
       code: 200
       message: OK
@@ -247,7 +313,7 @@ interactions:
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Thu, 23 Jan 2025 10:35:49 GMT
+      - Fri, 24 Jan 2025 16:49:41 GMT
       Expires:
       - '-1'
       Pragma:
@@ -261,21 +327,21 @@ interactions:
       X-Frame-Options:
       - deny
       X-MSEdge-Ref:
-      - 'Ref A: FD3DC6EE42DE4BCF8BAE1A952A5B8E8C Ref B: MRS211050618047 Ref C: 2025-01-23T10:35:49Z'
+      - 'Ref A: 0FADA30211C14BEE8114D037DA59592A Ref B: MRS211050313025 Ref C: 2025-01-24T16:49:41Z'
       X-XSS-Protection:
       - 1; mode=block
       x-ms-correlation-request-id:
-      - f5d52e2c-aa13-4a04-b266-2649aeaee51c
+      - fd7567b5-68cc-419b-beb4-a413ccf519f1
       x-ms-current-utc-date:
-      - 1/23/2025 10:35:49 AM
+      - 1/24/2025 4:49:42 PM
       x-ms-ratelimit-remaining-subscription-global-reads:
       - '3749'
       x-ms-ratelimit-remaining-subscription-reads:
       - '249'
       x-ms-request-id:
-      - a7a500d3-c3b2-441f-93f1-9c45663b2988
+      - 2fee4082-7482-4585-8c42-b8afc1a61d1d
       x-ms-routing-request-id:
-      - FRANCESOUTH:20250123T103549Z:f5d52e2c-aa13-4a04-b266-2649aeaee51c
+      - SWITZERLANDWEST:20250124T164942Z:fd7567b5-68cc-419b-beb4-a413ccf519f1
     status:
       code: 200
       message: OK

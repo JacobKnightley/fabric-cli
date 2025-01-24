@@ -2,7 +2,7 @@ import argparse
 import json
 import os
 import re
-from time import sleep
+import time
 
 import pytest
 
@@ -84,9 +84,8 @@ class TestJobs:
         job_instance_id = re.match(regex, calls[1].args[0]).group(2)
 
         # Get the job status
-        sleep(
-            2
-        )  # Sleep to avoid rely => No notebook execution state found in database for the runId ...
+        # Sleep to avoid rely => No notebook execution state found in database for the runId ...
+        time.sleep(2)  
         job_run_status(notebook.full_path, job_instance_id)
         # Assert that the last call to the mock was the completition message
         calls = mock_questionary_print.call_args_list
@@ -104,9 +103,8 @@ class TestJobs:
         assert calls[-1].args[0].split()[4] == "Cancelled"
 
         # Get the job status
-        sleep(
-            2
-        )  # Sleep to avoid rely => No notebook execution state found in database for the runId ...
+        # Sleep to avoid rely => No notebook execution state found in database for the runId ...
+        time.sleep(2)  
         job_run_status(notebook.full_path, job_instance_id)
         # Assert that the last call to the mock was the completition message
         calls = mock_questionary_print.call_args_list
@@ -145,7 +143,7 @@ class TestJobs:
         )
 
         # List the job runs
-        sleep(2)
+        time.sleep(2)
         job_run_list(notebook.full_path, schedule=True)
 
         calls = mock_questionary_print.call_args_list
@@ -156,7 +154,7 @@ class TestJobs:
         # Disable the schedule
         schedule_id = calls[-1].args[0].split()[0]
         job_update(notebook.full_path, schedule_id, disable=False)
-        sleep(2)
+        time.sleep(2)
         job_run_list(notebook.full_path, schedule=True)
 
         calls = mock_questionary_print.call_args_list
@@ -175,7 +173,7 @@ class TestJobs:
             end="2024-12-16T09:00:00",
             enable=True,
         )
-        sleep(2)
+        time.sleep(2)
         job_run_list(notebook.full_path, schedule=True)
 
         calls = mock_questionary_print.call_args_list

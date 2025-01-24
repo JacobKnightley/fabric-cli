@@ -1,5 +1,12 @@
+import json
+
+from argparse import Namespace
+
 from fabric_cli.client import fab_api_client as fabric_api
 from fabric_cli.utils import fab_ui as utils_ui
+from fabric_cli.utils.fab_custom_exception import CustomError
+from fabric_cli.client import fab_api_resource_manager as resource_manager
+from fabric_cli.core import fab_constant as constant
 
 
 def delete_resource(args, bypass_confirmation, debug=True, operation="delete"):
@@ -157,3 +164,31 @@ def to_gerund_capitalized(operation):
     else:
         result = f"{operation}ing"
     return result.capitalize()
+
+
+def get_api_version(resource_uri):
+    # Resource URI format Option A: /subscriptions/{subscription_id}/resourceGroups/{resource_group}/providers/{namespace}/{resource_type}/{resource_name}
+    # Resource URI format Option B: /subscriptions/{subscription_id}/providers/{namespace}/{resource_type}
+    ru_parts = resource_uri.lstrip("/").split("/")
+    subscription_id = ru_parts[1]
+    namespace = ru_parts[3] if ru_parts[2] == "providers" else ru_parts[5]
+    resource_type = ru_parts[4] if ru_parts[2] == "providers" else ru_parts[6]
+    # Hardcoded api version for capacities for performance reasons
+    if namespace == "Microsoft.Fabric" and resource_type == "capacities":
+        return "2023-11-01"
+
+    args = Namespace()
+    args.subscription_id = subscription_id
+    args.provider_namespace = namespace
+
+    response = resource_manager.get_provider_azure(args)
+    if response.status_code == 200:
+        json_response = json.loads(response.text)
+        for rt in json_response["resourceTypes"]:
+            if rt["resourceType"].lower() == resource_type.lower():
+                return rt["apiVersions"][0]
+
+    raise CustomError(
+        f"Resource type '{args.resource_type}' not found in provider '{args.provider_namespace}'",
+        status_code=constant.ERROR_NOT_SUPPORTED,
+    )
