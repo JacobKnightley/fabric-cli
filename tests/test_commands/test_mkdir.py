@@ -2,6 +2,7 @@ import argparse
 import os
 import re
 from unittest.mock import patch
+from time import sleep
 
 import pytest
 
@@ -836,6 +837,7 @@ class TestMkdir:
         cassette_name,
         upsert_managed_private_endpoint_to_cache,
         spy_create_managed_private_endpoint,
+        mock_questionary_print,
     ):
         # Execute command
         managed_private_endpoint_display_name = generate_random_string(
@@ -847,10 +849,13 @@ class TestMkdir:
             str(type),
             f"{managed_private_endpoint_display_name}.{str(VICMap[type])}",
         )
+        subscription_id = get_static_data().azure_subscription_id
+        resource_group = get_static_data().azure_resource_group
+        sql_server = get_static_data().sql_server.server
         mkdir(
             managed_private_endpoint_full_path,
             params=[
-                "targetPrivateLinkResourceId=/subscriptions/2374e587-d28b-4898-a39c-6070e078ae32/resourceGroups/testrg/providers/Microsoft.Sql/servers/testsql1,targetSubresourceType=sqlServer"
+                f"targetPrivateLinkResourceId=/subscriptions/{subscription_id}/resourceGroups/{resource_group}/providers/Microsoft.Sql/servers/{sql_server},targetSubresourceType=sqlServer"
             ],
         )
 
@@ -859,6 +864,59 @@ class TestMkdir:
         mock_print_done.assert_called_once()
         upsert_managed_private_endpoint_to_cache.assert_called_once()
         assert managed_private_endpoint_display_name in mock_print_done.call_args[0][0]
+        assert "created" in mock_print_done.call_args[0][0]
+
+        # Get the status from the managed private endpoint to check that it is approved
+        get(managed_private_endpoint_full_path, query=".")
+        assert '"status": "Pending"' in mock_questionary_print.call_args[0][0]
+
+        # Cleanup
+        rm(managed_private_endpoint_full_path)
+
+    def test_mkdir_managed_private_endpoint_with_params_automatic_approval_success(
+        self,
+        workspace,
+        mock_print_done,
+        vcr_instance,
+        cassette_name,
+        upsert_managed_private_endpoint_to_cache,
+        spy_create_managed_private_endpoint,
+        mock_questionary_print,
+    ):
+        # Execute command
+        managed_private_endpoint_display_name = generate_random_string(
+            vcr_instance, cassette_name
+        )
+        type = VirtualItemContainerType.MANAGED_PRIVATE_ENDPOINT
+        managed_private_endpoint_full_path = os.path.join(
+            workspace.full_path,
+            str(type),
+            f"{managed_private_endpoint_display_name}.{str(VICMap[type])}",
+        )
+        subscription_id = get_static_data().azure_subscription_id
+        resource_group = get_static_data().azure_resource_group
+        sql_server = get_static_data().sql_server.server
+        mkdir(
+            managed_private_endpoint_full_path,
+            params=[
+                f"autoApproveEnabled=True,targetPrivateLinkResourceId=/subscriptions/{subscription_id}/resourceGroups/{resource_group}/providers/Microsoft.Sql/servers/{sql_server},targetSubresourceType=sqlServer"
+            ],
+        )
+
+        # Assert
+        spy_create_managed_private_endpoint.assert_called_once()
+        # Done is now created two times, once for the creation and once for the approval
+        mock_print_done.assert_called()
+        upsert_managed_private_endpoint_to_cache.assert_called_once()
+        assert managed_private_endpoint_display_name in mock_print_done.call_args[0][0]
+        assert "approved" in mock_print_done.call_args[0][0]
+
+        # API GAP: We have to wait until the status is propagated to the Fabric API.
+        sleep(150)
+
+        # Get the status from the managed private endpoint to check that it is approved
+        get(managed_private_endpoint_full_path, query=".")
+        assert '"status": "Approved"' in mock_questionary_print.call_args[0][0]
 
         # Cleanup
         rm(managed_private_endpoint_full_path)

@@ -248,7 +248,10 @@ def virtual_item_factory(
 
             case VirtualItemContainerType.MANAGED_PRIVATE_ENDPOINT:
                 if params is None:
-                    params = f"targetPrivateLinkResourceId=/subscriptions/2374e587-d28b-4898-a39c-6070e078ae32/resourceGroups/testrg/providers/Microsoft.Sql/servers/testsql1,targetSubresourceType=sqlServer"
+                    subscription_id = get_static_data().azure_subscription_id
+                    resource_group = get_static_data().azure_resource_group
+                    sql_server = get_static_data().sql_server.server
+                    params = f"targetPrivateLinkResourceId=/subscriptions/{subscription_id}/resourceGroups/{resource_group}/providers/Microsoft.Sql/servers/{sql_server},targetSubresourceType=sqlServer"
                 mkdir(virtual_item_path, params)
 
             case VirtualItemContainerType.MANAGED_IDENTITY:

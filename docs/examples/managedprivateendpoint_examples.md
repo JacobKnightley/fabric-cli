@@ -59,11 +59,20 @@ fab:/ws1.Workspace$ ls .managedprivateendpoints -l
 Create a managed private endpoint (MPE) with required parameters `-P`. Note that MPEs are not auto-approved for now. Check [supported endpoints](https://learn.microsoft.com/fabric/security/security-managed-private-endpoints-create), [resource ID formats](https://learn.microsoft.com/fabric/security/security-managed-private-endpoints-create), and [subresource types](https://learn.microsoft.com/azure/private-link/private-endpoint-overview#private-link-resource).
 
 - Required params: `targetPrivateLinkResourceId`, and `targetSubresourceType`. Parameters are case insensitive.
+- Optional params: `autoApproveEnabled`. Parameters are case insensitive.
   
 ```
 # create a managed private endpoint to ADLS Gen2
-fab:/ws1.Workspace$ create .managedprivateendpoints/mpe1.ManagedPrivateEndpoint -P targetprivatelinkresourceid=/subscriptions/<subscription_id>/res
-ourceGroups/<resource_group_name>/providers/Microsoft.Storage/storageAccounts/<storage_account_name>,targetsubresourcetype=dfs
+fab:/ws1.Workspace$ create .managedprivateendpoints/mpe1.ManagedPrivateEndpoint -P targetprivatelinkresourceid=/subscriptions/<subscription_id>/resourceGroups/<resource_group_name>/providers/Microsoft.Storage/storageAccounts/<storage_account_name>,targetsubresourcetype=dfs
+Creating a new Managed Private Endpoint...
+* 'mpe1.ManagedPrivateEndpoint' created
+
+# create a managed private endpoint to SQL Server and Auto Approve it
+fab:/ws1.Workspace$ create .managedprivateendpoints/mpe2.ManagedPrivateEndpoint -P targetprivatelinkresourceid=/subscriptions/<subscription_id>/resourceGroups/<resource_group_name>/providers/Microsoft.Sql/servers/<sql_server_name>,targetsubresourcetype=sqlServer,autoApproveEnabled=True
+Creating a new Managed Private Endpoint...
+* 'mpe2.ManagedPrivateEndpoint' created
+Approving the Managed Private Endpoint...
+* 'mpe2.ManagedPrivateEndpoint' approved
 ```
 
 ### Removing a managed private endpoint

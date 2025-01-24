@@ -2,6 +2,7 @@ import json
 import re
 from collections.abc import MutableMapping
 from typing import Dict
+from time import sleep
 
 from fabric_cli.client import fab_api_capacity as capacity_api
 from fabric_cli.client import fab_api_connection as connection_api
@@ -36,6 +37,8 @@ from fabric_cli.utils import fab_cmd_mkdir_utils as mkdir_utils
 from fabric_cli.utils import fab_ui as utils_ui
 from fabric_cli.utils import fab_util as utils
 from fabric_cli.utils.fab_custom_exception import CustomError
+
+from argparse import Namespace
 
 
 def exec_command(args, context: FabricElement):
@@ -677,10 +680,12 @@ def _mkdir_managed_private_endpoint(managed_private_endpoint: VirtualItem, args)
 
     # Params
     required_params = ["targetPrivateLinkResourceId", "targetSubresourceType"]
+    optional_params = ["autoApproveEnabled"]
     if mkdir_utils.show_params_desc(
         args.params,
         managed_private_endpoint.get_item_type(),
         required_params=required_params,
+        optional_params=optional_params,
     ):
         return
 
@@ -704,12 +709,13 @@ def _mkdir_managed_private_endpoint(managed_private_endpoint: VirtualItem, args)
     json_payload = json.dumps(payload)
     args.ws_id = managed_private_endpoint.get_workspace_id()
 
-    utils_ui.print_grey(f"Creating a new Managed Private Endpoint...")
+    utils_ui.print_grey(
+        f"Creating a new Managed Private Endpoint. This may take same time (waiting until provisioned)..."
+    )
     response = managed_private_endpoint_api.create_managed_private_endpoint(
         args, payload=json_payload
     )
     if response.status_code in (200, 201):
-        utils_ui.print_done(f"'{managed_private_endpoint.get_name()}' created")
         data = json.loads(response.text)
         managed_private_endpoint._id = data["id"]
 
@@ -717,6 +723,88 @@ def _mkdir_managed_private_endpoint(managed_private_endpoint: VirtualItem, args)
         utils_mem_store.upsert_managed_private_endpoint_to_cache(
             managed_private_endpoint
         )
+
+        # First check the state of the private endpoint
+        s_args = Namespace()
+        s_args.ws_id = managed_private_endpoint.get_workspace_id()
+        s_args.id = managed_private_endpoint.get_id()
+        state = "Unknown"
+        # List of states: https://learn.microsoft.com/en-us/rest/api/fabric/core/managed-private-endpoints/get-workspace-managed-private-endpoint?tabs=HTTP#privateendpointprovisioningstate
+        # Deleting Failed Provisioning Succeeded Updating
+        iteration = 0
+        while True:
+            try:
+                response = managed_private_endpoint_api.get_managed_private_endpoint(
+                    s_args
+                )
+                if response.status_code == 200:
+                    state = json.loads(response.text)["provisioningState"]
+                    # If the state is not Provisioning, stop the loop
+                    if state != "Provisioning":
+                        break
+                    # Wait exponentially
+                    sleep(2 ** iteration)
+            except Exception:
+                state = "Failed"
+                break
+
+        if state != "Succeeded":
+            raise CustomError(
+                f"Managed Private Endpoint was successfully created on Fabric but encountered an issue on Azure provisioning. State: {state}",
+                fab_constant.ERROR_OPERATION_FAILED,
+            )
+
+        utils_ui.print_done(f"'{managed_private_endpoint.get_name()}' created")
+
+        if params.get("autoapproveenabled", "false").lower() == "true":
+
+            utils_ui.print_grey(f"Approving the Managed Private Endpoint...")
+
+            # Try to approve it
+            try:
+                _args = Namespace()
+                _args.resource_uri = params.get("targetprivatelinkresourceid")
+                response = managed_private_endpoint_api.list_private_endpoints_by_azure_resource(
+                    _args
+                )
+                if response.status_code == 200:
+                    connections = json.loads(response.text)["value"]
+                    ws_id = managed_private_endpoint.get_workspace_id()
+                    conn_name = f"{ws_id}.{managed_private_endpoint.get_short_name()}"
+                    # Find the connection that matches the name
+                    conn = next(
+                        (
+                            item
+                            for item in connections
+                            if item["properties"]["privateEndpoint"]["id"]
+                            .lower()
+                            .split("/")[-1]
+                            == conn_name.lower()
+                        ),
+                        None,
+                    )
+                    if (
+                        conn
+                        and conn["properties"]["privateLinkServiceConnectionState"][
+                            "status"
+                        ]
+                        == "Pending"
+                    ):
+                        _args.resource_uri = conn["id"]
+                        response = managed_private_endpoint_api.approve_private_endpoint_connection(
+                            _args
+                        )
+                        if response.status_code == 200:
+                            utils_ui.print_done(
+                                f"'{managed_private_endpoint.get_name()}' approved"
+                            )
+                        else:
+                            raise Exception("Approval failed")
+            except Exception:
+                raise CustomError(
+                    f"Approval for Managed Private Endpoint failed",
+                    fab_constant.ERROR_OPERATION_FAILED,
+                )
 
 
 # Virtual Items - External Data Share
