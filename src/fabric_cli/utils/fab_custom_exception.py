@@ -1,5 +1,6 @@
 import html
 import json
+import re
 
 
 class CustomError(Exception):
@@ -124,10 +125,36 @@ class OnelakeAPIError(CustomError):
         error_data = response_data.get("error", {})
         code = error_data.get("code")
         message = error_data.get("message")
+        
+        # Check for 'RequestId=' in message, extract it, and remove from message
+        # Check for 'Time=' in message, extract it, and remove from message
+        if message:
+            message = re.sub(r"\n(?=RequestId:)", "", message)
+            match = re.search(r"RequestId:(\S+)", message)
+            if match:
+                self.request_id = match.group(1)
+                message = message.replace(match.group(0), "")
+
+            message = re.sub(r"\n(?=Time:)", "", message)
+            match = re.search(r"Time:(\S+)", message)
+            if match:
+                self.timestamp = match.group(1)
+                message = message.replace(match.group(0), "")
+            
+
         super().__init__(message, code)
 
     def formatted_message(self, debug=False):
-        return super().formatted_message(debug)
+        message = super().formatted_message(debug)
+
+        if self.timestamp:
+            message += f"\n<grey>∟ Timestamp: {self.timestamp}</grey>"
+
+        if self.request_id:
+            message += f"\n<grey>∟ Request Id: {self.request_id}</grey>"
+
+
+        return message
 
 
 class AzureAPIError(CustomError):
