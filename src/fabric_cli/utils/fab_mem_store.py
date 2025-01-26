@@ -928,7 +928,7 @@ def _invalidate_external_data_share_cache(
         _get_external_data_shares_for_item_from_cache.cache.get(item_cache_key, None)
         is not None
     ):
-        del _get_external_data_shares_for_item_from_api.cache[item_cache_key]
+        del _get_external_data_shares_for_item_from_cache.cache[item_cache_key]
 
 
 def delete_external_data_share_from_cache(
@@ -936,7 +936,16 @@ def delete_external_data_share_from_cache(
 ) -> None:
     # TODO: Improve logic
     if state_config.get_config(fab_constant.FAB_CACHE_ENABLED) == "true":
-        _invalidate_external_data_share_cache(external_data_share.get_parent())
+        item_name = utils.get_item_name_from_eds_name(external_data_share.get_name())
+        ws_container = external_data_share.get_workspace()
+        item_id = get_item_id(ws_container, item_name)
+        item = Item(
+            item_name.split(".")[0],
+            item_id,
+            ws_container,
+            item_name.split(".")[1],
+        )
+        _invalidate_external_data_share_cache(external_data_share.get_parent(), item)
 
 
 # Clear caches

@@ -65,6 +65,12 @@ def get_command_context(local_path, raise_error=True):
     else:
         local_context = process_absolute_path(path, raise_error)
 
+    if local_context.get_type() in [FabricElementType.VIRTUAL_ITEM_CONTAINER, FabricElementType.VIRTUAL_ITEM]:
+        if local_context.get_item_type() == VirtualItemType.EXTERNAL_DATA_SHARE:
+            fab_logger.log_warning(
+                    "Ensure tenant setting is enabled for External data sharing"
+                )
+
     return local_context
 
 
@@ -395,11 +401,6 @@ def _handle_path_in_ws(
                 )
             vic = VirtualItemContainer(vic_name, None, workspace)
             context.append(vic)
-
-            if vic_type == VirtualItemContainerType.EXTERNAL_DATA_SHARE:
-                fab_logger.log_warning(
-                    "Ensure tenant setting is enabled for External data sharing"
-                )
 
             return process_path_part(path_parts, context, raise_error)
         case _:
