@@ -10,7 +10,7 @@ from fabric_cli.utils.fab_custom_exception import CustomError
 
 def exec_command(args):
     key = args.key.lower()
-    value = args.value
+    value = args.value.strip().strip("'").strip('"')
 
     utils_ui.print_grey(f"Updating '{key}' value...")
     if key not in fab_constant.CONFIG_KEYS:

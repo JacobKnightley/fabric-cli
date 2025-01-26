@@ -1,12 +1,12 @@
 import argparse
-
+import time
 import pytest
 
 import fabric_cli.fs.fab_fs_get as fab_get
 import fabric_cli.fs.fab_fs_start as fab_start
 import fabric_cli.fs.fab_fs_stop as fab_stop
 from fabric_cli.core import fab_constant as constant
-from fabric_cli.core.fab_types import VirtualWorkspaceType
+from fabric_cli.core.fab_types import ItemType, VirtualWorkspaceType
 from fabric_cli.utils import fab_handle_context as handle_context
 from fabric_cli.utils.fab_custom_exception import CustomError
 
@@ -55,44 +55,52 @@ class TestStart:
 
     # endregion
 
-    # MIG Aitor
     # region Mirrored DB
-    # def test_start_mirrored_db_success(
-    #     self, item_factory, mock_print_done, mock_questionary_confirm
-    # ):
-    #     # Setup
-    #     mirrored_db = item_factory(ItemType.MIRRORED_DATABASE)
-    #     mock_print_done.reset_mock()
+    def test_start_mirrored_db_success(
+        self,
+        item_factory,
+        mock_print_done,
+        mock_questionary_confirm,
+        mock_questionary_print,
+    ):
+        # Setup
+        mirrored_db = item_factory(ItemType.MIRRORED_DATABASE)
+        mock_print_done.reset_mock()
 
-    #     # Execute command
-    #     # TODO: delete this line after mirrored db fix the API GAP for Create
-    #     time.sleep(30)
-    #     start(mirrored_db.full_path)
+        # Execute command
+        # TODO: delete this line after mirrored db fix the API GAP for Create
+        time.sleep(30)
+        start(mirrored_db.full_path)
 
-    #     # Assert
-    #     mock_print_done.assert_called_once()
-    #     assert mirrored_db.display_name in mock_print_done.call_args[0][0]
+        # Assert
+        mock_print_done.assert_called_once()
+        assert mirrored_db.display_name in mock_print_done.call_args[0][0]
 
-    #     mock_questionary_confirm.assert_not_called()
+        mock_questionary_confirm.assert_not_called()
 
-    # TODO: https://github.com/microsoft/fabric-cli/issues/327
-    # mock_questionary_print.reset_mock()
-    # get(mirrored_db.full_path, query=".")
-    # mock_questionary_print.assert_called_once()
-    # assert '<expected paused status output>' in mock_questionary_print.call_args[0][0]
+        mock_questionary_print.reset_mock()
+        # The status is Initializing, so we need to wait until it is Running
+        time.sleep(30)
+        get(mirrored_db.full_path, query=".")
+        mock_questionary_print.assert_called_once()
+        assert '"status": "Running"' in mock_questionary_print.call_args[0][0]
 
-    # TODO: https://github.com/microsoft/fabric-cli/issues/328
-    # def test_start_mirrored_db_already_active_failure(self, item_factory):
-    #     # Setup
-    #     mirrored_db = item_factory(ItemType.MIRRORED_DATABASE)
-    #     start(mirrored_db.full_path)
+    def test_start_mirrored_db_already_active_failure(self, item_factory):
+        # Setup
+        mirrored_db = item_factory(ItemType.MIRRORED_DATABASE)
+        # TODO: delete this line after mirrored db fix the API GAP for Create
+        time.sleep(30)
+        start(mirrored_db.full_path)
 
-    #     # Execute command
-    #     with pytest.raises(CustomError) as e:
-    #         start(mirrored_db.full_path)
+        # The status is Initializing, so we need to wait until it is Running
+        time.sleep(30)
+        # Execute command
+        with pytest.raises(CustomError) as e:
+            start(mirrored_db.full_path)
 
-    #     # Assert
-    #     assert e.value.status_code == constant.ERROR_ALREADY_RUNNING
+        # Assert
+        assert e.value.status_code == constant.ERROR_ALREADY_RUNNING
+
     # endregion
 
 

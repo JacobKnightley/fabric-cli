@@ -85,7 +85,7 @@ class TestJobs:
 
         # Get the job status
         # Sleep to avoid rely => No notebook execution state found in database for the runId ...
-        time.sleep(2)  
+        time.sleep(2)
         job_run_status(notebook.full_path, job_instance_id)
         # Assert that the last call to the mock was the completition message
         calls = mock_questionary_print.call_args_list
@@ -104,7 +104,7 @@ class TestJobs:
 
         # Get the job status
         # Sleep to avoid rely => No notebook execution state found in database for the runId ...
-        time.sleep(2)  
+        time.sleep(2)
         job_run_status(notebook.full_path, job_instance_id)
         # Assert that the last call to the mock was the completition message
         calls = mock_questionary_print.call_args_list
