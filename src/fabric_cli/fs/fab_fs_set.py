@@ -10,6 +10,7 @@ from fabric_cli.client import fab_api_sparkpool as sparkpool_api
 from fabric_cli.client import fab_api_workspace as workspace_api
 from fabric_cli.core import fab_constant, fab_logger
 from fabric_cli.core.fab_commands import Command
+from fabric_cli.core.fab_context import Context
 from fabric_cli.core.fab_hiearchy import (
     FabricElement,
     Item,
@@ -26,6 +27,7 @@ from fabric_cli.core.fab_types import (
 from fabric_cli.fs import fab_fs as fs
 from fabric_cli.fs import fab_fs_get as fs_get
 from fabric_cli.fs import fab_fs_rm as fs_rm
+from fabric_cli.fs import fab_fs_cd as fs_cd
 from fabric_cli.utils import fab_mem_store as utils_mem_store
 from fabric_cli.utils import fab_ui as utils_ui
 from fabric_cli.utils import fab_util as utils
@@ -64,6 +66,11 @@ def exec_command(args, context: FabricElement):
     args.query = utils.process_nargs(args.query)
     args.input = utils.process_nargs(args.input)
 
+    # Check if the context has changed
+    # This can be either the current context or a parent context
+    _changed_context = context.get_path() in Context().get_context().get_path()
+    _old_path = context.get_path()
+
     if isinstance(context, Workspace):
         _set_workspace(context, args)
     elif isinstance(context, Item):
@@ -77,6 +84,10 @@ def exec_command(args, context: FabricElement):
             _set_shortcut(context, args)
         else:
             raise CustomError("Not supported", fab_constant.ERROR_NOT_SUPPORTED)
+    
+    # If the context has changed, execute the cd command
+    if _changed_context and (context.get_path() != _old_path):
+        fs_cd.exec_command(args, context)
 
 
 # Workspaces
