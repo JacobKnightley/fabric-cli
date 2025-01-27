@@ -56,7 +56,7 @@ fab:/ws1.Workspace$ ls .managedprivateendpoints -l
 ```
 
 ### Creating a managed private endpoint
-Create a managed private endpoint (MPE) with required parameters `-P`. Note that MPEs are not auto-approved for now. Check [supported endpoints](https://learn.microsoft.com/fabric/security/security-managed-private-endpoints-create), [resource ID formats](https://learn.microsoft.com/fabric/security/security-managed-private-endpoints-create), and [subresource types](https://learn.microsoft.com/azure/private-link/private-endpoint-overview#private-link-resource).
+Create a managed private endpoint (MPE) with required parameters `-P`. Check [supported endpoints](https://learn.microsoft.com/fabric/security/security-managed-private-endpoints-create), [resource ID formats](https://learn.microsoft.com/fabric/security/security-managed-private-endpoints-create), and [subresource types](https://learn.microsoft.com/azure/private-link/private-endpoint-overview#private-link-resource).
 
 - Required params: `targetPrivateLinkResourceId`, and `targetSubresourceType`. Parameters are case insensitive.
 - Optional params: `autoApproveEnabled`. Parameters are case insensitive.
@@ -68,7 +68,7 @@ Creating a new Managed Private Endpoint...
 * 'mpe1.ManagedPrivateEndpoint' created
 
 # create a managed private endpoint to SQL Server and Auto Approve it
-fab:/ws1.Workspace$ create .managedprivateendpoints/mpe2.ManagedPrivateEndpoint -P targetprivatelinkresourceid=/subscriptions/<subscription_id>/resourceGroups/<resource_group_name>/providers/Microsoft.Sql/servers/<sql_server_name>,targetsubresourcetype=sqlServer,autoApproveEnabled=True
+fab:/ws1.Workspace$ create .managedprivateendpoints/mpe2.ManagedPrivateEndpoint -P targetprivatelinkresourceid=/subscriptions/<subscription_id>/resourceGroups/<resource_group_name>/providers/Microsoft.Sql/servers/<sql_server_name>,targetsubresourcetype=sqlServer,autoApproveEnabled=true
 Creating a new Managed Private Endpoint...
 * 'mpe2.ManagedPrivateEndpoint' created
 Approving the Managed Private Endpoint...

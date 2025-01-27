@@ -51,7 +51,10 @@ def exec_command(args, context):
     elif isinstance(context, VirtualWorkspaceItem):
         _rm_virtual_ws_item(context, args, force_delete)
     elif isinstance(context, OneLakeItem):
-        _rm_onelake(context, args, force_delete)
+        if context.get_nested_type() == OneLakeItemType.SHORTCUT:
+            _rm_onelake(context, args, force_delete)
+        else:
+            raise CustomError("Not supported", fab_constant.ERROR_NOT_SUPPORTED)
 
     if Context().get_context().is_ascendent(context):
         fs_cd.exec_command(args, context.get_parent())
@@ -264,30 +267,38 @@ def _rm_onelake(onelake: OneLakeItem, args, force_delete, debug=True):
         )
 
     # Remove shortcut
-    if onelake.get_nested_type() == OneLakeItemType.SHORTCUT:
-        args.ws_id = onelake.get_workspace_id()
-        args.id = onelake.get_item_id()
-        args.path, name = os.path.split(onelake.get_local_path().rstrip("/"))
-        args.sc_name = utils.remove_dot_suffix(name)  # shortcut name without .Shortcut
-        args.name = name  # the name that is displayed in the UI
+    # if onelake.get_nested_type() == OneLakeItemType.SHORTCUT:
+    #     args.ws_id = onelake.get_workspace_id()
+    #     args.id = onelake.get_item_id()
+    #     args.path, name = os.path.split(onelake.get_local_path().rstrip("/"))
+    #     args.sc_name = utils.remove_dot_suffix(name)  # shortcut name without .Shortcut
+    #     args.name = name  # the name that is displayed in the UI
 
-        shortcut_api.delete_shortcut(args, force_delete, debug)
-        return
+    #     shortcut_api.delete_shortcut(args, force_delete, debug)
+    #     return
 
     # Remove file or folder
     path_name = utils.process_nargs(args.path)
     path_id = onelake.get_path_id().strip("/")
+    path_id = utils.remove_dot_suffix(path_id)
 
     local_path = utils.remove_dot_suffix(onelake.get_local_path())
 
     # Only supported in /Files
     pattern = r"^/?Files(?:/[^/]+)*$"
+    error_message_path = "/Files"
+
+    if onelake.get_nested_type() == OneLakeItemType.SHORTCUT:
+        pattern = r"^/?(?:Files|Tables)(?:/[^/]+)*$"
+        error_message_path = "/Files and Tables"
+
     if re.match(pattern, local_path):
         args.directory = path_id
         args.name = path_name
 
-        onelake_api.delete_dir(args, force_delete)
+        onelake_api.delete_dir(args, force_delete, debug)
     else:
         raise CustomError(
-            fab_constant.WARNING_MKDIR_INVALID_ONELAKE, fab_constant.ERROR_NOT_SUPPORTED
+            f"Invalid paths. Only supported within {error_message_path}",
+            fab_constant.ERROR_NOT_SUPPORTED,
         )

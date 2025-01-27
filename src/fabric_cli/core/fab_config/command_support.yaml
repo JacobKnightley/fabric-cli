@@ -71,7 +71,6 @@ commands:
           - kql_database
           - mirrored_database
           - semantic_model
-          - sql_database
       vacuum:
   
   fs:
@@ -90,7 +89,6 @@ commands:
           - kql_database
           - mirrored_database
           - semantic_model
-          - sql_database
           - capacity
           - domain
           - spark_pool
@@ -103,7 +101,7 @@ commands:
         supported_elements: 
           - workspace
           - item
-          - onelake
+          - onelake # TODO only shortcuts
         supported_items:
           - spark_pool
           - capacity
@@ -122,7 +120,7 @@ commands:
       mv:
         supported_elements:
           - workspace
-          - onelake
+          #- onelake
         supported_items: # same as export
           - report
           - spark_job_definition
@@ -135,11 +133,12 @@ commands:
           - kql_database
           - mirrored_database
           - reflex
-          - lakehouse
+          - eventstream
+          #- lakehouse # this is included just to support underlying /Files
       cp:
         supported_elements:
           - workspace
-          - onelake
+          #- onelake
         supported_items: # same as export
           - report
           - spark_job_definition
@@ -152,7 +151,8 @@ commands:
           - kql_database
           - mirrored_database
           - reflex
-          - lakehouse
+          - eventstream
+          #- lakehouse # this is included just to support underlying /Files
       ln:
         supported_elements:
           - onelake
@@ -194,6 +194,7 @@ commands:
           - kql_database
           - mirrored_database
           - reflex
+          - eventstream
       import:
         supported_items:
           - report
@@ -207,12 +208,12 @@ commands:
           - kql_database
           - mirrored_database
           - reflex
-          # - environment TODO import -r > read a directory and import all the underlying items to a workspace.
+          - eventstream
       get:
         supported_elements:
           - workspace
           - item
-          - onelake # TODO only shortcuts
+          - onelake 
         supported_items:
           - sparkpool
           - capacity
@@ -252,7 +253,7 @@ commands:
         supported_elements: 
           - workspace
           - item
-          - onelake
+          # - onelake
         supported_items:
           - spark_pool
           - capacity

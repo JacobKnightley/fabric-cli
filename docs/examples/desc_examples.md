@@ -62,7 +62,6 @@ Available items:
   - `.PaginatedReport`
   - `.Reflex`
   - `.Report`
-  - `.SQLDatabase`
   - `.SQLEndpoint`
   - `.SemanticModel`
   - `.SparkJobDefinition`

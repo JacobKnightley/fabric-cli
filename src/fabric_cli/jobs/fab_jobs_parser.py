@@ -114,8 +114,8 @@ def register_parser(subparsers):
     cancel_examples = [
         "# cancel pipeline run",
         "$ job run-cancel pip1.DataPipeline --id <instance_id>\n",
-        "# cancel (disable) pipeline schedule",
-        "$ job run-cancel pip1.DataPipeline --id <schedule_id> --schedule",
+        # "# cancel (disable) pipeline schedule",
+        # "$ job run-cancel pip1.DataPipeline --id <schedule_id> --schedule",
     ]
 
     run_cancel_parser = jobs_subparsers.add_parser(
@@ -144,11 +144,11 @@ def register_parser(subparsers):
     # Subcommand for 'run_sch'
     sch_examples = [
         "# set up pipeline schedule to run every 10 minutes and enable it",
-        "$ job run-sch pip1.DataPipeline --type cron --interval 10 --start 2024-11-15T09:00:00 --end 2024-12-15T10:00:00Z --enable \n",
+        "$ job run-sch pip1.DataPipeline --type cron --interval 10 --start 2024-11-15T09:00:00 --end 2024-12-15T10:00:00 --enable \n",
         "# set up pipeline schedule to run every day at 10:00 and 16:00 (disabled by default)",
-        "$ job run-update pip1.DataPipeline --id <schedule_id> --type daily --interval 10:00,16:00 --start 2024-11-15T09:00:00 --end 2024-12-16T10:00:00Z \n",
+        "$ job run-update pip1.DataPipeline --id <schedule_id> --type daily --interval 10:00,16:00 --start 2024-11-15T09:00:00 --end 2024-12-16T10:00:00 \n",
         "# set up pipeline schedule to run every Monday and Friday at 10:00 and 16:00, disabled by default",
-        "$ job run-sch pip1.DataPipeline --type weekly --interval 10:00,16:00 --days Monday,Friday --start 2024-11-15T09:00:00 --end 2024-12-16T10:00:00Z \n",
+        "$ job run-sch pip1.DataPipeline --type weekly --interval 10:00,16:00 --days Monday,Friday --start 2024-11-15T09:00:00 --end 2024-12-16T10:00:00 \n",
         "# set up pipeline schedule with custom input",
         "$ job run-sch pip1.DataPipeline --input {'enabled': true, 'configuration': {'startDateTime': '2024-04-28T00:00:00', 'endDateTime': '2024-04-30T23:59:00', 'localTimeZoneId': 'Central Standard Time', 'type': 'Cron', 'interval': 10}} ",
     ]
@@ -190,18 +190,18 @@ def register_parser(subparsers):
         "# disable pipeline schedule",
         "$ job run-update pip1.DataPipeline --id <schedule_id> --disabled \n",
         "# update pipeline schedule to run every 10 minutes and enable it",
-        "$ job run-update pip1.DataPipeline --id <schedule_id> --type cron --interval 10 --start 2024-11-15T09:00:00 --end 2024-12-15T10:00:00Z --enable \n",
+        "$ job run-update pip1.DataPipeline --id <schedule_id> --type cron --interval 10 --start 2024-11-15T09:00:00 --end 2024-12-15T10:00:00 --enable \n",
         "# update pipeline schedule to run every day at 10:00 and 16:00 (maintain the existing enabled state)",
-        "$ job run-update pip1.DataPipeline --id <schedule_id> --type daily --interval 10:00,16:00 --start 2024-11-15T09:00:00 --end 2024-12-16T10:00:00Z \n",
+        "$ job run-update pip1.DataPipeline --id <schedule_id> --type daily --interval 10:00,16:00 --start 2024-11-15T09:00:00 --end 2024-12-16T10:00:00 \n",
         "# update pipeline schedule to run every Monday and Friday at 10:00 and 16:00 and enable it",
-        "$ job run-update pip1.DataPipeline --id <schedule_id> --type weekly --interval 10:00,16:00 --days Monday,Friday --start 2024-11-15T09:00:00 --end 2024-12-16T10:00:00Z --enable \n",
+        "$ job run-update pip1.DataPipeline --id <schedule_id> --type weekly --interval 10:00,16:00 --days Monday,Friday --start 2024-11-15T09:00:00 --end 2024-12-16T10:00:00 --enable \n",
         "# update pipeline schedule with custom input",
         "$ job run-update pip1.DataPipeline --id <schedule_id> --input {'enabled': true, 'configuration': {'startDateTime': '2024-04-28T00:00:00', 'endDateTime': '2024-04-30T23:59:00', 'localTimeZoneId': 'Central Standard Time', 'type': 'Cron', 'interval': 10}} ",
     ]
 
     run_update_parser = jobs_subparsers.add_parser(
         "run-update",
-        help="Updated the schedule of an item job.",
+        help="Updated the schedule of an item job",
         fab_examples=update_examples,
     )
     run_update_parser.add_argument("path", nargs="+", help="Path to the item")

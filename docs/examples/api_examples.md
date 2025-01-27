@@ -39,10 +39,10 @@ Interact with [Azure Resource Manager (ARM) REST API for Fabric capacities](http
 
 ```
 # list by subscription
-fab:/$ api -A azure subscriptions/b1cd297b-e573-483f-ae53-1b8a08014127/providers/Microsoft.Fabric/capacities?api-version=2023-11-01
+fab:/$ api -A azure subscriptions/b12cd397b-e500-788j-ae53-1b0008014120/providers/Microsoft.Fabric/capacities?api-version=2023-11-01
 
 # list skus
-fab:/$ api -A azure subscriptions/b1cd297b-e573-483f-ae53-1b8a08014127/providers/Microsoft.Fabric/skus?api-version=2023-11-01
+fab:/$ api -A azure subscriptions/b12cd397b-e500-788j-ae53-1b0008014120/providers/Microsoft.Fabric/skus?api-version=2023-11-01
 ```
 
 >[See all examples](../examples.md)

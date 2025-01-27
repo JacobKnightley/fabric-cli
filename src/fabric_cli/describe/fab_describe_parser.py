@@ -25,12 +25,14 @@ def register_parser(subparsers):
         "$ desc .notebook\n",
         "# check command support for an existing notebook (using path)",
         "$ desc /ws1.Workspace/nb1.Notebook\n",
-        "# check all Dot extensions",
-        "$ desc all\n",
-        "→ For more examples, see https://aka.ms/fabric-cli",
     ]
+    desc_learnmore = ["Tip: Use `desc all` to check all Dot elements"]
 
-    describe_parser = subparsers.add_parser("desc", fab_examples=desc_examples)
+    describe_parser = subparsers.add_parser(
+        "desc",
+        fab_examples=desc_examples,
+        fab_learnmore=desc_learnmore,
+    )
     describe_parser.add_argument(
         "path", nargs="*", type=str, default=None, help="Directory path"
     )

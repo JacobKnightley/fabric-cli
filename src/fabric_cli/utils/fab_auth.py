@@ -96,7 +96,7 @@ class FabAuth:
             fab_logger.log_debug(f"Error using encrypted cache: {e}")
 
             if config.get_config(con.FAB_ENCRYPTION_FALLBACK_ENABLED) == "true":
-                fab_logger.log_warning("Using auth tokens in plain text")
+                # fab_logger.log_warning("Using auth tokens in plain text")
                 # Fallback to non-encrypted file-based token cache
                 persistence = FilePersistence(self.cache_file)
             else:

@@ -46,6 +46,9 @@ fab:/ws1.Workspace/lh1.Lakehouse$ ln Files/scut.Shortcut --type oneLake --target
 
 # create an external shortcut in the /Tables section
 fab:/ws1.Workspace/lh1.Lakehouse$ ln Tables/ext_table.Shortcut --type adlsGen2 -i {"location": "https://<storage_name>.dfs.core.windows.net/", "subpath": "sampledata/covid", "connectionId": "40c6aa71-de09-48d3-bd8d-1afee62445bd"}
+
+# create an external shortcut in the /Tables section (schema-enabled lakehouse)
+fab:/ws1.Workspace/lh1.Lakehouse$ ln Tables/dbo/ext_table.Shortcut --type adlsGen2 -i {"location": "https://<storage_name>.dfs.core.windows.net/", "subpath": "sampledata/covid", "connectionId": "40c6aa71-de09-48d3-bd8d-1afee62445bd"}
 ```
 
 ### Removing a shortcut  

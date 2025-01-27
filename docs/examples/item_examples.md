@@ -17,8 +17,12 @@ Supported commands: `desc .<item_type>`. See all [item extensions](./desc_exampl
 - [Opening an item in the web browser](#opening-an-item-in-the-web-browser)
 - [Removing an item](#removing-an-item)
 - [Setting and updating item properties](#setting-and-updating-item-properties)
+- [Starting a mirrored database](#starting-an-mirrored-database)
+- [Stopping a mirrored database](#stopping-a-mirrored-database)
+
+See also:
 - [Managing item permissions](#managing-item-permissions)
-- [Managing jobs for an item](#managing-jobs-for-an-item)
+- [Managing jobs](#managing-jobs-for-an-item)
 - [Managing labels](#managing-labels)
 
 ### Navigating to an item
@@ -79,6 +83,7 @@ Exportable items:
 - `.KQLDashboard`
 - `.KQLQueryset`
 - `.EventHouse`
+- `.EventStream`
 - `.MirroredDatabase`
 - `.Reflex`
 
@@ -91,7 +96,9 @@ fab:/ws1.Workspace$ export rep1.Report -o /tmp -f
 fab:/ws1.Workspace$ export sem1.SemanticModel -o /tmp -f
 fab:/ws1.Workspace$ export kqldb1.KQLDatabase -o /tmp -f
 fab:/ws1.Workspace$ export kqlqs1.KQLQueryset -o /tmp -f
+fab:/ws1.Workspace$ export kqldash1_i.KQLDashboard -o /tmp -f
 fab:/ws1.Workspace$ export kqldb1_auto.Eventhouse -o /tmp -f
+fab:/ws1.Workspace$ export evs1.Eventstream -o /tmp -f
 fab:/ws1.Workspace$ export mir1.MirroredDatabase -o /tmp -f
 fab:/ws1.Workspace$ export ref1.Reflex -o /tmp -f
 ```
@@ -108,7 +115,9 @@ fab:/ws1.Workspace$ export rep1.Report -o /ws1.Workspace/lh1.Lakehouse/Files/exp
 fab:/ws1.Workspace$ export sem1.SemanticModel -o /ws1.Workspace/lh1.Lakehouse/Files/export1 -f
 fab:/ws1.Workspace$ export kqldb1.KQLDatabase -o /ws1.Workspace/lh1.Lakehouse/Files/export1 -f
 fab:/ws1.Workspace$ export kqlqs1.KQLQueryset -o /ws1.Workspace/lh1.Lakehouse/Files/export1 -f
+fab:/ws1.Workspace$ export kqldash1_i.KQLDashboard -o /ws1.Workspace/lh1.Lakehouse/Files/export1 -f
 fab:/ws1.Workspace$ export kqldb1_auto.Eventhouse -o /ws1.Workspace/lh1.Lakehouse/Files/export1 -f
+fab:/ws1.Workspace$ export evs1.Eventstream -o /ws1.Workspace/lh1.Lakehouse/Files/export1 -f
 fab:/ws1.Workspace$ export mir1.MirroredDatabase -o /ws1.Workspace/lh1.Lakehouse/Files/export1 -f
 fab:/ws1.Workspace$ export ref1.Reflex -o /ws1.Workspace/lh1.Lakehouse/Files/export1 -f
 ```
@@ -122,13 +131,14 @@ Unsupported items:
 - `.SQLEndpoint`
 - `.MirroredWarehouse`
 - `.Datamart`
+- `.Dashboard`
 
 ```
 # get JSON properties
 fab:/ws1.Workspace$ get lh1.Lakehouse
 
 # get all JSON properties
-fab:/ws1.Workspace$ get lh1.Lakehouse -v
+fab:/ws1.Workspace$ get rep1.Report -v
 
 # query using JMESPath
 fab:/ws1.Workspace$ get lh1.Lakehouse -q properties.sqlEndpointProperties
@@ -138,7 +148,7 @@ fab:/ws1.Workspace$ get lh1.Lakehouse -q properties.sqlEndpointProperties -o /tm
 ```
 
 ### Importing an item (from Local) to a workspace
-Import an item into a workspace. Items supported by import are the same as the [exportable items](#exporting-an-item-to-local). Use `-f `to force.
+Import an item into a workspace. Items supported by import are the same as the [exportable items](#exporting-an-item-to-local). Use `-f `to force, it will overwrite if the item already exists.
 
 ```
 # import individual items
@@ -151,6 +161,7 @@ fab:/ws1.Workspace$ import kqldb1_i.KQLDatabase -i /tmp/export1/kqldb1.KQLDataba
 fab:/ws1.Workspace$ import kqlqs1_i.KQLQueryset -i /tmp/export1/kqlqs1.KQLQueryset -f
 fab:/ws1.Workspace$ import kqldash1_i.KQLDashboard -i /tmp/export1/kqldash1.KQLDashboard -f
 fab:/ws1.Workspace$ import kqldb1_i.Eventhouse -i /tmp/export1/kqldb1_auto.Eventhouse -f
+fab:/ws1.Workspace$ import evs1_i.Eventstream -i /tmp/export1/evs1.Eventstream -f
 fab:/ws1.Workspace$ import mir1_i.MirroredDatabase -i /tmp/export1/mir1.MirroredDatabase -f
 fab:/ws1.Workspace$ import ref1_i.Reflex -i /tmp/export1/ref1.Reflex -f
 ```
@@ -162,7 +173,6 @@ Items currently using OneLake (*requires explicit enablement):
 
 -  `.Lakehouse`
 -  `.Warehouse`
--  `.SQLDatabase`
 -  `.MirroredDatabase`
 -  `* .SemanticModel`
 -  `* .KQLDatabase`
@@ -175,7 +185,6 @@ fab:/ws1.Workspace$ ls -l
 # list item folders
 fab:/ws1.Workspace$ ls lh1.Lakehouse
 fab:/ws1.Workspace$ ls wh1.Warehouse
-fab:/ws1.Workspace$ ls sql1.SQLDatabase
 fab:/ws1.Workspace$ ls mir1.MirroredDatabase
 fab:/ws1.Workspace$ ls sem1.SemanticModel
 fab:/ws1.Workspace$ ls kql1.KQLDatabase
@@ -188,7 +197,7 @@ Items supporting custom parameters:
 - `.Lakehouse`: `enableSchemas`
 - `.KQLDatabase`: `dbtype` (readwrite, shortcut), `eventhouseId`, `clusterUri` (type=shortcut), and `databaseName` (type=shortcut)
 - `.Warehouse`: `enableCaseInsensitive`
-- `.MirroredDatabase`: `mirrorType` (azuresql, azuresqlmi, snowflake, cosmosdb, genericmirrow - default), `connectionId`
+- `.MirroredDatabase`: `mirrorType` (azuresql, azuresqlmi, snowflake, cosmosdb, genericmirrow - default), `connectionId`, `defaultSchema` (default: dbo)
 - `.Report`: `semanticModelId`
 
 Unsupported items for creation:
@@ -205,10 +214,10 @@ fab:/ws1.Workspace$ create lh2.Lakehouse -P
 fab:/ws1.Workspace$ create lh2.Lakehouse -P enableschemas=true
 
 # [parameters] readwrite KQLDatabase
-fab:/ws1.Workspace$ create kqldb2.KQLDatabase -P dbtype=readwrite,eventhouseid=013f22c8-2ffa-4ad0-9493-724a1a5a3a00
+fab:/ws1.Workspace$ create kqldb2.KQLDatabase -P dbtype=readwrite,eventhouseid=a3037e94-7bbb-4311-9031-ffc2c7be2f36
 
 # [parameters] shortcut KQLDatabase
-fab:/ws1.Workspace$ create kqldb2.KQLDatabase -P dbtype=shortcut,eventhouseid=013f22c8-2ffa-4ad0-9493-724a1a5a3a00,clusterUri=<clusterUri>,databaseName=<dbName>
+fab:/ws1.Workspace$ create kqldb2.KQLDatabase -P dbtype=shortcut,eventhouseid=a3037e94-7bbb-4311-9031-ffc2c7be2f36,clusterUri=<clusterUri>,databaseName=<dbName>
 
 # [parameters] case-insensitive collation Warehouse
 fab:/ws1.Workspace$ create wh2.Warehouse -P enableCaseInsensitive=true
@@ -217,7 +226,7 @@ fab:/ws1.Workspace$ create wh2.Warehouse -P enableCaseInsensitive=true
 fab:/ws1.Workspace$  create mir2.MirroredDatabase -P mirrortype=azuresql,connectionid=8b9129e8-dec0-43a8-938c-6653f32988e2
 
 # [parameters] create a report linked to a semantic model
-fab:/ws1.Workspace$ create rep1.Report -P semanticModelId=TBD
+fab:/ws1.Workspace$ create rep1.Report -P semanticModelId=01b11be6-837a-4aa9-9354-3048bf2f79d8
 
 # create items without parameters
 fab:/ws1.Workspace$ create pip1.DataPipeline
@@ -226,7 +235,7 @@ fab:/ws1.Workspace$ create evh1.Eventhouse
 fab:/ws1.Workspace$ create evs1.Eventstream
 fab:/ws1.Workspace$ create kqld1.KQLDashboard
 fab:/ws1.Workspace$ create kqldb1.KQLDatabase
-fab:/ws1.Workspace$ create kqlqs.KQLQueryset
+fab:/ws1.Workspace$ create kqlqs1.KQLQueryset
 fab:/ws1.Workspace$ create lh1.Lakehouse
 fab:/ws1.Workspace$ create mlexp1.MLExperiment
 fab:/ws1.Workspace$ create mlmod1.MLModel
@@ -235,7 +244,6 @@ fab:/ws1.Workspace$ create nb1.Notebook
 fab:/ws1.Workspace$ create ref1.Reflex
 fab:/ws1.Workspace$ create rep1.Report
 fab:/ws1.Workspace$ create sem1.SemanticModel
-fab:/ws1.Workspace$ create sql1.SQLDatabase
 fab:/ws1.Workspace$ create sjd1.SparkJobDefinition
 fab:/ws1.Workspace$ create wh1.Warehouse
 ```
@@ -302,7 +310,6 @@ fab:/ws1.Workspace$ set lh2ren.Lakehouse -q description -i "my desc" -f
 
 # [report] rebind to a semantic model
 fab:/ws1.Workspace$ set rep1.Report -q semanticModelId -i 7b0ae03b-563d-42a2-8fd3-c655fa468dfe
-fab:/ws1.Workspace$ set rep1.Report -q semanticModelId -i a38424e8-af08-4657-bffe-2c37b53b8d53
 
 # [notebook] rebind or set a default lakehouse
 fab:/ws1.Workspace$ set nb1.Notebook -q lakehouse -i {"known_lakehouses": [{"id": "82549658-98f4-405f-be96-96c3ad75054f"}],"default_lakehouse": "82549658-98f4-405f-be96-96c3ad75054f","default_lakehouse_name": "lh1a","default_lakehouse_workspace_id": "762811e8-e364-4817-9557-f2ca363661cb"} -f
@@ -312,6 +319,36 @@ fab:/ws1.Workspace$ set nb1.Notebook -q environment -i {"environmentId": "fc238f
 
 # [notebook] rebind or set a default warehouse
 fab:/ws1.Workspace$ set nb1.Notebook -q warehouse -i {"known_warehouses": [{"id": "16871e76-cb30-437f-a41f-2747cf145b8a", "type": "Datawarehouse"}], "default_warehouse": "16871e76-cb30-437f-a41f-2747cf145b8a"} -f
+```
+
+### Starting an mirrored database
+Start a `.MirroredDatabase` synchronously. Use `-f` to force.
+
+```
+fab:/ws1.Workspace$ start mir1.MirroredDatabase 
+? Are you sure? Yes
+Starting 'mir1.MirroredDatabase'...
+* 'mir1.MirroredDatabase' started
+
+fab:/ws1.Workspace$ start mir1.MirroredDatabase -f
+! Executing force start
+Starting 'mir1.MirroredDatabase'...
+* 'mir1.MirroredDatabase' started
+```
+
+### Stopping a mirrored database
+Stop a `.MirroredDatabase` synchronously. Use `-f` to force.
+
+```
+fab:/ws1.Workspace$ stop mir1.MirroredDatabase
+? Are you sure? Yes
+Stopping 'mir1.MirroredDatabase'...
+* 'mir1.MirroredDatabase' stopped
+
+fab:/ws1.Workspace$ stop mir1.MirroredDatabase -f
+! Executing force stop
+Stopping 'mir1.MirroredDatabase'...
+* 'mir1.MirroredDatabase' stopped
 ```
 
 ### Managing item permissions

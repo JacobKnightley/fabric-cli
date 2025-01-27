@@ -53,7 +53,7 @@ def _import_item(item: Item, args):
             fab_logger.log_warning("An item with the same name exists")
 
             # Update
-            if utils_ui.prompt_confirm("Overwrite?"):
+            if args.force or utils_ui.prompt_confirm("Overwrite?"):
                 args.id = item.get_id()
 
                 utils_ui.print_grey(

@@ -254,7 +254,7 @@ def get_params_per_item_type(item: Item):
         case ItemType.KQL_DATABASE:
             optional_params = ["dbType", "eventhouseId", "clusterUri", "databaseName"]
         case ItemType.MIRRORED_DATABASE:
-            optional_params = ["mirrorType", "connectionId"]
+            optional_params = ["mirrorType", "connectionId", "defaultSchema"]
         case ItemType.REPORT:
             optional_params = ["semanticModelId"]
 

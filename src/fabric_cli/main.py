@@ -101,7 +101,7 @@ class CustomHelpFormatter(argparse.HelpFormatter):
         elif action.nargs in ("*", "+"):
             # For nargs='*' or '+', ensure metavar or default formatting
             metavar = self._format_args(action, action.dest)
-            return ", ".join(action.option_strings) + " " + metavar
+            return ", ".join(action.option_strings) + metavar
         else:
             return super()._format_action_invocation(action)
 

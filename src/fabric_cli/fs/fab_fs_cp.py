@@ -92,7 +92,7 @@ def _copy_onelake(from_context: OneLakeItem, to_context: OneLakeItem, args):
             if response.status_code == 201:
                 onelake_api.append_file(args, content, 0)
                 onelake_api.flush_file(args, len(content))
-                utils_ui.print_done("Copy completed")
+                utils_ui.print_done("Done")
     else:
         raise CustomError(
             "Invalid paths. Only supported within /Files",

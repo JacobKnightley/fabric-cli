@@ -2,14 +2,14 @@ from fabric_cli.client import fab_api_client as fabric_api
 from fabric_cli.client import fab_api_utils as api_utils
 
 
-def delete_dir(args, bypass_confirmation):
+def delete_dir(args, bypass_confirmation, debug=True):
     """https://learn.microsoft.com/en-us/rest/api/storageservices/datalakestoragegen2/path/delete?view=rest-storageservices-datalakestoragegen2-2019-12-12"""
 
     args.uri = f"{args.directory}/?recursive=true"
     args.method = "delete"
     args.audience = "storage"
 
-    api_utils.delete_resource(args, bypass_confirmation)
+    api_utils.delete_resource(args, bypass_confirmation, debug)
 
 
 def list_tables_files(args):

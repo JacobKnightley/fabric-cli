@@ -127,7 +127,7 @@ def register_mv_parser(subparsers):
     ]
 
     mv_parser = subparsers.add_parser(
-        "mv", fab_examples=mv_examples, fab_aliases=mv_aliases
+        "mv", aliases=mv_aliases, fab_examples=mv_examples, fab_aliases=mv_aliases
     )
     mv_parser.add_argument("from_path", nargs="+", type=str, help="Source path")
     mv_parser.add_argument("to_path", nargs="+", type=str, help="Target path")

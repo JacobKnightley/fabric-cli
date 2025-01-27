@@ -4,15 +4,15 @@
             "type": "AzureSqlMI",
             "typeProperties": {
                 "connection": "a0a0a0a0-bbbb-cccc-dddd-e1e1e1e1e1e1",
-                "landingZone":{
-                    "type":"MountedRelationalDatabase"
+                "landingZone": {
+                    "type": "MountedRelationalDatabase"
                 }
             }
         },
         "target": {
             "type": "MountedRelationalDatabase",
             "typeProperties": {
-                "defaultSchema": "xxxx",
+                "defaultSchema": "dbo",
                 "format": "Delta"
             }
         }

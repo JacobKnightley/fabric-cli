@@ -264,7 +264,7 @@ class ItemType(_BaseItemType):
     # EXPLORATION = "Exploration"
     # GRAPHQLAPI = "GraphQLApi"
     # MOUNTED_DATA_FACTORY = "MountedDataFactory"
-    SQL_DATABASE = "SQLDatabase"
+    # SQL_DATABASE = "SQLDatabase"
     # RETAIL_DATA_MANAGER = "RetailDataManager"
     # HEALTHCARE_DATA_SOLUTION = "Healthcaredatasolution"
     # SUSTAINABILITY_DATA_SOLUTION = "SustainabilityDataSolution"
@@ -450,7 +450,7 @@ format_mapping = {
     ItemType.PAGINATED_REPORT: "paginatedReports",
     ItemType.REFLEX: "reflexes",
     ItemType.REPORT: "reports",
-    ItemType.SQL_DATABASE: "sqlDatabases",
+    # ItemType.SQL_DATABASE: "sqlDatabases",
     ItemType.SQL_ENDPOINT: "sqlEndpoints",
     ItemType.SEMANTIC_MODEL: "semanticModels",
     ItemType.SPARK_JOB_DEFINITION: "sparkJobDefinitions",
@@ -490,7 +490,7 @@ uri_mapping = {
     ItemType.REPORT: "reports",
     ItemType.SEMANTIC_MODEL: "datasets",
     ItemType.SPARK_JOB_DEFINITION: "sparkjobdefinitions",
-    ItemType.SQL_DATABASE: "sqldatabases",
+    # ItemType.SQL_DATABASE: "sqldatabases",
     ItemType.SQL_ENDPOINT: "lakewarehouses",
     ItemType.WAREHOUSE: "datawarehouses",
 }

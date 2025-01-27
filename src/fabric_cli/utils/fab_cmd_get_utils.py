@@ -82,7 +82,7 @@ def get_mirroreddb_metadata(item_def, args):
         tables_status = mirroring_api.get_table_mirroring_status(args)
         if tables_status.status_code == 200:
             tables_status_def = json.loads(tables_status.text)
-            item_def["tablesStatus"] = tables_status_def
+            item_def["tablesStatus"] = tables_status_def["data"]
     except Exception as e:
         item_def["tablesStatus"] = []
 

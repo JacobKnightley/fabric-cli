@@ -58,18 +58,18 @@ fab:/$ ls .connections -l
 ```
 
 ### Creating a connection
-Create a connection synchronously. Use optional parameters with `-P` as needed; defaults apply if unspecified — see [config set](./config_examples.md#setting-a-configuration-setting).
+Create a connection synchronously. Use optional parameters with `-P` as needed; defaults apply if unspecified — see [config set](./config_examples.md#setting-a-configuration-setting). Access to the source (e.g., firewall whitelist) is required to create one.
 
 - Required params: `connectionDetails.type`, `connectionDetails.parameters.*`, `credentialDetails.type`, `credentialDetails.*`.
 
 - Optional params:  `description`, `gateway|gatewayId`, `privacyLevel` (default: None), `connectionDetails.creationMethod`, `credentialDetails.connectionEncryption` (default: Any), `credentialDetails.singleSignOnType` (default: None), `credentialDetails.skipTestConnection` (default: False).
 
 > [!NOTE]
-> If `connectionDetails.creationMethod` is not specified, the CLI will search the first creation method that matches the provided `connectionDetails.parameters.*`. 
+> If `connectionDetails.creationMethod` is not specified, the CLI will use the first matching creation method based on `connectionDetails.parameters.*`. 
 > If the Connection support multiple creation methods with the same parameters, we encourage you to specify its value to avoid unwanted behavior.
 
 > [!NOTE]  
-> `credentialDetails.connectionEncryption`  default value (Any) will first try setting up the connection as Encrypted and fallback to NotEncrypted.
+> `credentialDetails.connectionEncryption` default value (Any) will first try setting up the connection as Encrypted and fallback to NotEncrypted.
 
 ```
 # use only required params

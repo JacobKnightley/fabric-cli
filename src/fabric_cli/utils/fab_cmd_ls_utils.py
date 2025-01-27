@@ -40,7 +40,7 @@ def enrich_workspaces_with_details(
 
 
 def update_entry_name_and_type(entry, local_path):
-    original_name = entry["name"].split(f"/{local_path}")[-1]
+    original_name = entry["name"].split(f"/{local_path}")[-1].lstrip("/")
 
     if entry.get("isShortcut"):
         entry["name"] = f"{original_name}.Shortcut"

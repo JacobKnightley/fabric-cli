@@ -9,7 +9,7 @@ Supported commands: `desc .ExternalDataShare`
 - [Getting and querying external data share details](#getting-and-querying-external-data-share-details)
 - [Listing external data shares](#listing-external-data-shares)
 - [Creating an external data share](#creating-an-external-data-share)
-- [Removing an external data share](#removing-an-external-data-share)
+- [Revoking an external data share](#revoking-an-external-data-share)
 
 ### Navigating to an external data share
 Navigate to an external data share using `cd` command. External data shares for all supporting items are included in `.externaldatashares` within a workspace. You can use relative and absolute paths based on current context.
@@ -68,8 +68,8 @@ Creating a new External Data Share...
 * 'lh1.Lakehouse_dbf43094.ExternalDataShare' created
 ```
 
-### Removing an external data share
-Remove an external data share. Use `-f` to force.
+### Revoking an external data share
+Revoking an external data share. Use `-f` to force.
 
 ```
 fab:/ws1.Workspace$ rm .externaldatashares/lh1.Lakehouse_f9e2dd00.ExternalDataShare

@@ -11,6 +11,10 @@ Supported commands: `acl -h`
 - [Removing workpace permissions](#removing-workpace-permissions)
 - [Adding workspace permission](#adding-workspace-permission)
 
+See also:
+- [Managing workspaces](./workspace_examples.md)
+- [Managing items](./item_examples.md)
+
 ### Listing workspace permissions
 List workspace permissions and their details using `-l`.
 

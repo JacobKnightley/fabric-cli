@@ -131,6 +131,7 @@ def _move_item_if_types_match(
 
 
 def _move_item(from_context: Item, to_context: Item, args, delete_from_item=True):
+
     # Check supported for mv or if it's a Lakehouse.
     # A Lakehouse is whitelisted to support underlying OneLake move and copy operations
     if (
@@ -160,11 +161,14 @@ def _move_item(from_context: Item, to_context: Item, args, delete_from_item=True
                 target_item.get_name() == to_context.get_name()
                 for target_item in ws_items_target
             ):
-                fab_logger.log_error(
-                    f"Item already exists: '{to_context.get_name()}'",
-                    fab_constant.ERROR_ALREADY_EXISTS,
-                )
-                return False
+                if not args.force:
+                    fab_logger.log_error(
+                        f"Item already exists: '{to_context.get_name()}'",
+                        fab_constant.ERROR_ALREADY_EXISTS,
+                    )
+                    return False
+
+                # item_already_items = True
 
             # Move including definition, cross ws
             _move_item_with_definition(args, from_context, to_context, delete_from_item)
@@ -221,7 +225,12 @@ def _confirm_move(bypass_confirmation):
 
 
 def _move_item_with_definition(
-    args, from_item, to_item, delete_from_item, definition=True
+    args,
+    from_item,
+    to_item,
+    delete_from_item,
+    definition=True,
+    item_already_items=False,
 ):
 
     # Obtain the source

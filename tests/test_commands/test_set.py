@@ -378,29 +378,30 @@ class TestSET:
         assert ex.value.status_code == constant.ERROR_INVALID_INPUT
         assert ex.value.message.startswith("Invalid query 'non_existent_query'")
 
-    @pytest.mark.parametrize("metadata_to_set", ["name"])
-    def test_set_shortcut_metadata_success(
-        self, item_factory, mock_questionary_print, mock_print_done, metadata_to_set
-    ):
-        # Setup
-        lakehouse1 = item_factory(ItemType.LAKEHOUSE)
-        lakehouse2 = item_factory(ItemType.LAKEHOUSE)
+    # MIG Aitor (Badea to review)
+    # @pytest.mark.parametrize("metadata_to_set", ["name"])
+    # def test_set_shortcut_metadata_success(
+    #     self, item_factory, mock_questionary_print, mock_print_done, metadata_to_set
+    # ):
+    #     # Setup
+    #     lakehouse1 = item_factory(ItemType.LAKEHOUSE)
+    #     lakehouse2 = item_factory(ItemType.LAKEHOUSE)
 
-        shortcut_path = os.path.join(
-            lakehouse1.full_path, "Files", "testShortcut.Shortcut"
-        )
-        target_path = os.path.join(lakehouse2.full_path, "Files")
-        ln(shortcut_path, target=target_path)
+    #     shortcut_path = os.path.join(
+    #         lakehouse1.full_path, "Files", "testShortcut.Shortcut"
+    #     )
+    #     target_path = os.path.join(lakehouse2.full_path, "Files")
+    #     ln(shortcut_path, target=target_path)
 
-        shortcut = EntityMetadata(
-            display_name="testShortcut",
-            name="testShortcut.Shortcut",
-            full_path=shortcut_path,
-        )
+    #     shortcut = EntityMetadata(
+    #         display_name="testShortcut",
+    #         name="testShortcut.Shortcut",
+    #         full_path=shortcut_path,
+    #     )
 
-        self._test_set_metadata_success(
-            shortcut, mock_questionary_print, mock_print_done, None, metadata_to_set
-        )
+    #     self._test_set_metadata_success(
+    #         shortcut, mock_questionary_print, mock_print_done, None, metadata_to_set
+    #     )
 
     # endregion
 

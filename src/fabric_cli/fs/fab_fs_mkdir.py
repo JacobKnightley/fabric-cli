@@ -710,7 +710,7 @@ def _mkdir_managed_private_endpoint(managed_private_endpoint: VirtualItem, args)
     args.ws_id = managed_private_endpoint.get_workspace_id()
 
     utils_ui.print_grey(
-        f"Creating a new Managed Private Endpoint. This may take same time (waiting until provisioned)..."
+        f"Creating a new Managed Private Endpoint. It may take same time (waiting until provisioned)..."
     )
     response = managed_private_endpoint_api.create_managed_private_endpoint(
         args, payload=json_payload
@@ -750,7 +750,7 @@ def _mkdir_managed_private_endpoint(managed_private_endpoint: VirtualItem, args)
 
         if state != "Succeeded":
             raise CustomError(
-                f"Managed Private Endpoint was successfully created on Fabric but encountered an issue on Azure provisioning. State: {state}",
+                f"Managed Private Endpoint was created on Fabric but encountered an issue on Azure provisioning. State: {state}",
                 fab_constant.ERROR_OPERATION_FAILED,
             )
 

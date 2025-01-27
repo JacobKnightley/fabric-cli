@@ -1,24 +1,24 @@
 # onelake examples
 
-- [Copying files and folders](#copying-files-and-folders)
+<!-- - [Copying files and folders](#copying-files-and-folders) -->
 - [Checking if a file or folder exists](#checking-if-a-file-or-folder-exists)
 - [Querying file or folder details](#querying-file-or-folder-details)
 - [Listing OneLake content](#listing-onelake-content)
-- [Creating a folder](#creating-a-folder)
+<!-- - [Creating a folder](#creating-a-folder)
 - [Moving files and folders](#moving-files-and-folders)
 - [Renaming a file or folder  ](#renaming-a-file-or-folder)
-- [Removing a file or folder](#removing-a-file-or-folder)
+- [Removing a file or folder](#removing-a-file-or-folder) -->
 - [Managing shortcuts](#managing-shortcuts)
 - [Managing tables](#managing-tables)
 
-
+<!-- 
 ### Copying files and folders
 Copy a file between folders in `Lakehouse/Files`. The destination folder must exist. Recursive moves are not supported. Use `-f` to force.
 
 ```
 # copy file from one folder to another
 fab:/ws1.Workspace/lh1.Lakehouse$ cp Files/csv/fab.csv Files/dest/copy_fab.csv
-```
+``` -->
 
 ### Checking if a file or folder exists 
 Verify if a file or folder exists.
@@ -60,7 +60,6 @@ Items currently using OneLake (*requires explicit enablement):
 
 -  `.Lakehouse`
 -  `.Warehouse`
--  `.SQLDatabase`
 -  `.MirroredDatabase`
 -  `* .SemanticModel`
 -  `* .KQLDatabase`
@@ -77,11 +76,6 @@ fab:/ws1.Workspace$ ls lh1.Lakehouse/TableMaintenance -l
 fab:/ws1.Workspace$ ls wh1.Warehouse/Tables/dbo -l
 fab:/ws1.Workspace$ ls wh1.Warehouse/Files -l
 
-# list item content in OneLake - SQLDatabase
-fab:/ws1.Workspace$ ls sql1.SQLDatabase/Tables -l
-fab:/ws1.Workspace$ ls sql1.SQLDatabase/Files -l
-fab:/ws1.Workspace$ ls sql1.SQLDatabase/Code -l
-
 # list item content in OneLake - MirroredDatabase
 fab:/ws1.Workspace$ ls mir1.MirroredDatabase/Tables -l
 fab:/ws1.Workspace$ ls mir1.MirroredDatabase/Files -l
@@ -93,9 +87,9 @@ fab:/ws1.Workspace$ ls sem1.SemanticModel/Tables -l
 fab:/ws1.Workspace$ ls kql1.KQLDatabase/Tables -l
 fab:/ws1.Workspace$ ls kql1.KQLDatabase/Shortcut -l
 ```
-
+<!-- 
 ### Creating a folder  
-Create a folder in OneLake. Only supported within Lakehouse/Files.
+Create a folder in OneLake. Only supported within `Lakehouse/Files`.
 
 ```
 fab:/ws1.Workspace/lh1.Lakehouse$ create Files/dir1
@@ -112,7 +106,7 @@ fab:/ws1.Workspace/lh1.Lakehouse$ mv Files/csv/fab.csv Files/dest/fab.csv
 ```
 
 ### Renaming a file or folder  
-Rename a file or folder in OneLake. Only supported within Lakehouse/Files. Use `-f` to force.
+Rename a file or folder in OneLake. Only supported within `Lakehouse/Files`. Use `-f` to force.
 
 ```
 # rename a folder
@@ -123,7 +117,7 @@ fab:/ws1.Workspace/lh1.Lakehouse$ mv Files/csv/fabcli.csv Files/csv/fabricli.csv
 ```
 
 ### Removing a file or folder  
-Remove a file or folder from OneLake. Only supported within Lakehouse/Files. Use `-f` to force.
+Remove a file or folder from OneLake. Only supported within `Lakehouse/Files`. Use `-f` to force.
 
 ```
 # remove a folder
@@ -131,7 +125,7 @@ fab:/ws1.Workspace/lh1.Lakehouse$ rm Files/dir1
 
 # remove a file
 fab:/ws1.Workspace/lh1.Lakehouse$ rm Files/dir1/0000.parquet -f
-```
+``` -->
 
 ### Managing shortcuts  
 For shortcuts, see [managing shortcuts](./table_examples.md).

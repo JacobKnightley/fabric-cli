@@ -437,6 +437,7 @@ class Item(_BaseItem):
                 | ItemType.KQL_DATABASE
                 | ItemType.MIRRORED_DATABASE
                 | ItemType.REFLEX
+                | ItemType.EVENTSTREAM
             ):
                 return {
                     "type": str(self.get_item_type()),

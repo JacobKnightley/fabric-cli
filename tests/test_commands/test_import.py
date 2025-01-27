@@ -514,24 +514,25 @@ class TestImport:
             ItemType.ENVIRONMENT,
         )
 
-    def test_import_create_new_eventstream_item_fail(
-        self,
-        workspace,
-        mock_print_done,
-        tmp_path,
-        spy_create_item,
-        mock_print_grey,
-        upsert_item_to_cache,
-    ):
-        _import_create_new_item_fail(
-            workspace,
-            mock_print_done,
-            tmp_path,
-            spy_create_item,
-            mock_print_grey,
-            upsert_item_to_cache,
-            ItemType.EVENTSTREAM,
-        )
+    # EventStream is not supported for import
+    # def test_import_create_new_eventstream_item_fail(
+    #     self,
+    #     workspace,
+    #     mock_print_done,
+    #     tmp_path,
+    #     spy_create_item,
+    #     mock_print_grey,
+    #     upsert_item_to_cache,
+    # ):
+    #     _import_create_new_item_fail(
+    #         workspace,
+    #         mock_print_done,
+    #         tmp_path,
+    #         spy_create_item,
+    #         mock_print_grey,
+    #         upsert_item_to_cache,
+    #         ItemType.EVENTSTREAM,
+    #     )
 
     def test_import_create_new_lakehouse_item_fail(
         self,

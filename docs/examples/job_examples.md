@@ -19,7 +19,7 @@ Job **scheduling**:
 - [Updating a Job Schedule](#updating-a-job-schedule)
 - [Listing Schedule Job Runs](#listing-schedule-job-runs)
 - [Gettting Job Schedule status](#gettting-job-schedule-status)
-- [Cancelling Schedule Job Run](#cancelling-schedule-job-run)
+<!-- - [Cancelling Schedule Job Run](#cancelling-schedule-job-run) -->
 
 
 ### Running Jobs synchronously
@@ -105,13 +105,10 @@ Run synchronous or asynchronous Spark Job Definition jobs with input `-i`.
 ```
 # sync SJD job run
 $ job run ws1.Workspace/sjd1.SparkJobDefinition
-
-TBD Jorge
 ```
 
 ### Running Table Maintenance Jobs
 Run synchronous or asynchronous table jobs with input `-i`.
-
 
 ```
 # run vorder, zorder and vacuum
@@ -155,13 +152,13 @@ Schedule Job for Item (Default: disabled).
 
 ```
 # run every 10 minutes and enable it
-fab:/$ job run-sch pip1.DataPipeline --type cron --interval 10 --start 2024-11-15T09:00:00 --end 2024-12-15T10:00:00Z --enable
+fab:/$ job run-sch pip1.DataPipeline --type cron --interval 10 --start 2024-11-15T09:00:00 --end 2024-12-15T10:00:00 --enable
 
 # run every day at 10:00 and 16:00 (disabled by default)
-fab:/$ job run-update pip1.DataPipeline --id <schedule_id> --type daily --interval 10:00,16:00 --start 2024-11-15T09:00:00 --end 2024-12-16T10:00:00Z
+fab:/$ job run-update pip1.DataPipeline --id <schedule_id> --type daily --interval 10:00,16:00 --start 2024-11-15T09:00:00 --end 2024-12-16T10:00:00
 
 # run every Monday and Friday at 10:00 and 16:00, disabled by default
-fab:/$ job run-sch pip1.DataPipeline --type weekly --interval 10:00,16:00 --days Monday,Friday --start 2024-11-15T09:00:00 --end 2024-12-16T10:00:00Z
+fab:/$ job run-sch pip1.DataPipeline --type weekly --interval 10:00,16:00 --days Monday,Friday --start 2024-11-15T09:00:00 --end 2024-12-16T10:00:00
 
 # set up pipeline schedule with custom input
 fab:/$ job run-sch pip1.DataPipeline -i {'enabled': true, 'configuration': {'startDateTime': '2024-04-28T00:00:00', 'endDateTime': '2024-04-30T23:59:00', 'localTimeZoneId': 'Central Standard Time', 'type': 'Cron', 'interval': 10}}
@@ -172,16 +169,16 @@ Schedule a job for an item.
 
 ```
 # disable pipeline schedule
-fab:/$ job run-update pip1.DataPipeline --id <schedule_id> --disabled
+fab:/$ job run-update pip1.DataPipeline --id <schedule_id> --disable
 
 # update pipeline schedule to run every 10 minutes and enable it
-fab:/$ job run-update pip1.DataPipeline --id <schedule_id> --type cron --interval 10 --start 2024-11-15T09:00:00 --end 2024-12-15T10:00:00Z --enable
+fab:/$ job run-update pip1.DataPipeline --id <schedule_id> --type cron --interval 10 --start 2024-11-15T09:00:00 --end 2024-12-15T10:00:00 --enable
 
 $ update pipeline schedule to run every day at 10:00 and 16:00 (maintain the existing enabled state)
-fab:/$ job run-update pip1.DataPipeline --id <schedule_id> --type daily --interval 10:00,16:00 --start 2024-11-15T09:00:00 --end 2024-12-16T10:00:00Z
+fab:/$ job run-update pip1.DataPipeline --id <schedule_id> --type daily --interval 10:00,16:00 --start 2024-11-15T09:00:00 --end 2024-12-16T10:00:00
 
 # update pipeline schedule to run every Monday and Friday at 10:00 and 16:00 and enable it
-fab:/$ job run-update pip1.DataPipeline --id <schedule_id> --type weekly --interval 10:00,16:00 --days Monday,Friday --start 2024-11-15T09:00:00 --end 2024-12-16T10:00:00Z --enable
+fab:/$ job run-update pip1.DataPipeline --id <schedule_id> --type weekly --interval 10:00,16:00 --days Monday,Friday --start 2024-11-15T09:00:00 --end 2024-12-16T10:00:00 --enable
 
 # update pipeline schedule with custom input
 fab:/$ job run-update pip1.DataPipeline --id <schedule_id> -i {'enabled': true, 'configuration': {'startDateTime': '2024-04-28T00:00:00', 'endDateTime': '2024-04-30T23:59:00', 'localTimeZoneId': 'Central Standard Time', 'type': 'Cron', 'interval': 10}}
@@ -199,12 +196,12 @@ Get the status of a schedule job with schedule id `--id` and `--schedule` flag.
 fab:/$ job run-status ws1.Workspace/nb1.Notebook --id 2cf34ce6-3706-4347-a68f-e26b9ca3567n --schedule
 ```
 
-### Cancelling Schedule Job Run
+<!-- ### Cancelling Schedule Job Run
 Cancel a schedule job with schedule id with `--id` and `--schedule` flag. A schedule job run cannot be deleted yet.
 
 ```
 # cancelling a schedule job disables it, same as running the update command with `--disable` flag
 fab:/$ job run-cancel ws1.Workspace/nb1.Notebook --id 2cf34ce6-3706-4347-a68f-e26b9ca3567n --schedule
-```
+``` -->
 
 >[See all examples](../examples.md)
