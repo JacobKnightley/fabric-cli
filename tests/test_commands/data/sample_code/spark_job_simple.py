@@ -29,8 +29,15 @@ if __name__ == "__main__":
     #    key = sys.argv[i][2:]
     #    value = sys.argv[i + 1]
     #    params[key] = value
+    
+    params = {}
+    for i in range(1, len(sys.argv), 2):
+       key = sys.argv[i]
+       value = sys.argv[i + 1]
+       params[key] = value
 
-    params = {"param1": "value1", "param2": "value2"}
+    if params == {}:
+        params = {"param1": "value1", "param2": "value2"}
 
     spark = SparkSession.builder.appName("SampleSparkJob").getOrCreate()
 
@@ -63,4 +70,4 @@ if __name__ == "__main__":
     df.show()
 
     deltaTablePath = "Tables/ParamsTable"
-    df.write.mode("overwrite").format("delta").save(deltaTablePath)
+    df.write.option("overwriteSchema", "true").mode("overwrite").format("delta").save(deltaTablePath)

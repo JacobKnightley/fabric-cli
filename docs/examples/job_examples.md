@@ -108,6 +108,11 @@ Run synchronous or asynchronous Spark Job Definition jobs with input `-i`.
 $ job run ws1.Workspace/sjd1.SparkJobDefinition
 ```
 
+```
+# async SJD job run with payload definition
+$ job start ws1.Workspace/sjd1.SparkJobDefinition -i { "commandLineArguments": "param01 TEST param02 1234", "environmentArtifactId": "<environment-id>", "defaultLakehouseArtifactId": "<lakehouse-id>", "additionalLakehouseIds": ["<lakehouse-id>"] }
+```
+
 ### Running Table Maintenance Jobs
 Run synchronous or asynchronous table jobs with input `-i`.
 
