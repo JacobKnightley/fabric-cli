@@ -3,6 +3,8 @@ import json
 from fabric_cli.client import fab_api_jobs as jobs_api
 from fabric_cli.core.fab_hiearchy import Item
 from fabric_cli.utils import fab_ui as utils_ui
+from fabric_cli.utils.fab_custom_exception import CustomError
+from fabric_cli.core import fab_constant
 
 """
 This function is used to execute the command for creating or updating a job schedule.
@@ -48,10 +50,15 @@ def exec_command(args, context: Item):
         # If the configuration only provides the schedule, add the enabled key
         payload = json.dumps({"configuration": _configuration, "enabled": args.enable})
 
-    response = jobs_api.create_item_schedule(args, payload)
+    # Catch the special case for the EntityConflict => Cannot create a schedule for a job that is already scheduled
+    try: 
+        response = jobs_api.create_item_schedule(args, payload)
 
-    if response.status_code == 201:
-        content = json.loads(response.text)
-        instance_id = content["id"]
+        if response.status_code == 201:
+            content = json.loads(response.text)
+            instance_id = content["id"]
 
-        utils_ui.print_done(f"Job schedule '{instance_id}' created")
+            utils_ui.print_done(f"Job schedule '{instance_id}' created")
+    except CustomError as e:
+        if e.status_code == "EntityConflict":
+            raise CustomError("Only one schedule per item is supported", fab_constant.ERROR_NOT_SUPPORTED)
