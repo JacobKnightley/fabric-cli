@@ -186,7 +186,7 @@ $ fab -c "job [subcommand] <path> [flags]"
 |---------|-------------|---------|
 | `start` | Start an item (async) | `job start <path> [-i <json_path>]` |
 | `run` | Run an item (sync) | `job run <path> [-i <json_path>]` |
-| `run-cancel` | Cancel an item or scheduled run | `job run-cancel <path> [--id <id>] [--schedule]` |
+| `run-cancel` | Cancel an item run | `job run-cancel <path> [--id <id>]` |
 | `run-list` | Retrieve the status of an item or sheduled job run | `job run-list <path> [--schedule]` |
 | `run-update` | Update a scheduled job | `job run-update <path> [--id <id>] [-i <json_path>] [--type <type>] [--interval <interval>] [--start <utc_timestamp>] [--end <utc_timestamp>] [--days <days>] [--enable] [--disable]` |
 | `run-sch` | Schedule a job for an item | `job run-sch <path> [-i <json_path>*] [--type <type>] [--interval <interval>] [--start <utc_timestamp>] [--end <utc_timestamp>] [--days <days>] [--enable]` |

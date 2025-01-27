@@ -19,6 +19,7 @@ Job **scheduling**:
 - [Updating a Job Schedule](#updating-a-job-schedule)
 - [Listing Schedule Job Runs](#listing-schedule-job-runs)
 - [Gettting Job Schedule status](#gettting-job-schedule-status)
+- [Disable a Job Schedule](#disable-a-job-schedule)
 <!-- - [Cancelling Schedule Job Run](#cancelling-schedule-job-run) -->
 
 
@@ -144,7 +145,7 @@ fab:/$ job run-status ws1.Workspace/nb1.Notebook --id 3cf84ce6-3706-4017-a68f-e2
 ### Cancelling a Job Instance
 Cancel job instance for an item with `--id`.
 ```
-fab:/$ job run-cancel ws1.Workspace/nb1.Notebook --schedule --id 3cf84ce6-3706-4017-a68f-e26b9ca32300
+fab:/$ job run-cancel ws1.Workspace/nb1.Notebook --id 3cf84ce6-3706-4017-a68f-e26b9ca32300
 ```
 
 ### Scheduling a Job
@@ -194,6 +195,14 @@ fab:/$ job run-list ws1.Workspace/nb1.Notebook --schedule
 Get the status of a schedule job with schedule id `--id` and `--schedule` flag.
 ```
 fab:/$ job run-status ws1.Workspace/nb1.Notebook --id 2cf34ce6-3706-4347-a68f-e26b9ca3567n --schedule
+```
+
+### Disable a Job Schedule
+For disabling a Job schedule, issue a `run-update` command with schedule id `--id` and `--disable` flag.
+
+```
+# disable pipeline schedule
+fab:/$ job run-update pip1.DataPipeline --id <schedule_id> --disable
 ```
 
 <!-- ### Cancelling Schedule Job Run
