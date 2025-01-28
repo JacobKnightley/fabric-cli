@@ -1,10 +1,5 @@
 requires = ["tox>=4"]
-env_list = [
-    "lint",
-    "type",
-    "py310",
-    "py311",
-    "py312"]
+env_list = ["lint", "type", "py310", "py311", "py312"]
 
 # Base testing environment
 [env_run_base]
@@ -14,23 +9,60 @@ deps = [
     "pytest-sugar",
     "pytest-cov",
     "vcrpy",
-    "urllib3<2.3.0,>=2.0.0"
+    "urllib3<2.3.0,>=2.0.0",
 ]
-commands = [["pytest", { replace = "posargs", default = ["--cov", "--cov-report=html", "--cov-report=xml", "--cov-append", "tests/test_core", "tests/test_utils"], extend = true }],
-            ["pytest", { replace = "posargs", default = ["--cov", "--cov-report=html", "--cov-report=xml", "--cov-append", "tests/test_commands", "--playback"], extend = true }]]
+commands = [
+    [
+        "pytest",
+        { replace = "posargs", default = [
+            "--cov",
+            "--cov-report=html",
+            "--cov-report=xml",
+            "--cov-append",
+            "tests/test_core",
+            "tests/test_utils",
+        ], extend = true },
+    ],
+    [
+        "pytest",
+        { replace = "posargs", default = [
+            "--cov",
+            "--cov-report=html",
+            "--cov-report=xml",
+            "--cov-append",
+            "tests/test_commands",
+            "--playback",
+        ], extend = true },
+    ],
+]
 
 # Linting Environment
 [env.lint]
 description = "Run linters"
 skip_install = true
 deps = ["black"]
-commands = [["black", { replace = "posargs", default = ["."], extend = true} ]]
+commands = [["black", { replace = "posargs", default = ["."], extend = true }]]
 
 # Type Checking Environment
 [env.type]
 description = "Run type checks"
-deps = ["mypy","types-PyYAML","types-jmespath", "types-requests", "types-cachetools", "vcrpy"]
-commands = [["mypy", { replace = "posargs", default = ["src", "tests"], extend = true} ]]
+deps = [
+    "mypy",
+    "types-PyYAML",
+    "types-jmespath",
+    "types-requests",
+    "types-cachetools",
+    "vcrpy",
+]
+commands = [
+    [
+        "mypy",
+        { replace = "posargs", default = [
+            "src",
+            "tests",
+        ], extend = true },
+    ],
+]
 
 # Black Configuration
 [tool.black]

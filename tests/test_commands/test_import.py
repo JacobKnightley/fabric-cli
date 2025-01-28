@@ -723,9 +723,9 @@ def _import_create_new_item_success(
 
     # Execute command
     item_path = item.full_path
-    new_item_path = item_path.replace(item.name.split(".")[0], "newName")
-    with patch("fabric_cli.utils.fab_ui.prompt_confirm", return_value=True):
-        do_import(new_item_path, input=str(tmp_path) + "/" + item.name)
+    new_item_path = item_path.replace(item.display_name, item.display_name + "_new")
+    with patch('fabric_cli.utils.fab_ui.prompt_confirm', return_value=True):
+        do_import(new_item_path, input=str(tmp_path) +"/"+ item.name)
 
     # Assert
     mock_print_grey.assert_called_once()

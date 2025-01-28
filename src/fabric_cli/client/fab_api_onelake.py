@@ -110,11 +110,11 @@ def touch_file(args):
     return response
 
 
-def append_file(args, content, position):
+def append_file(args, content, position, content_type="application/json"):
     args.uri = f"{args.to_path}?action=append&position={position}"
     args.method = "patch"
     args.audience = "storage"
-    args.headers = {"Content-Length": str(len(content))}
+    args.headers = {"Content-Length": str(len(content)), "Content-Type": content_type}
 
     response = fabric_api.do_request(args, data=content)
 

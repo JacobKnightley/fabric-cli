@@ -69,7 +69,7 @@ class TestStart:
 
         # Execute command
         # TODO: delete this line after mirrored db fix the API GAP for Create
-        time.sleep(30)
+        time.sleep(60)
         start(mirrored_db.full_path)
 
         # Assert

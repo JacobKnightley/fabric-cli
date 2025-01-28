@@ -47,10 +47,10 @@ def add_type_specific_payload(item: Item, args, payload):
             _eventhouse_id = params.get("eventhouseid")
             _cluster_uri = params.get("clusteruri")
             _database_name = params.get("databasename")
-            _type = params.get("dbtype")
+            _type = params.get("dbtype", "readwrite")
 
             # ReadWrite DB
-            if _eventhouse_id and _type and _type.lower() == "readwrite":
+            if _eventhouse_id and _type.lower() == "readwrite":
                 payload_dict["creationPayload"] = {
                     "databaseType": "ReadWrite",
                     "parentEventhouseItemId": _eventhouse_id,
@@ -58,7 +58,6 @@ def add_type_specific_payload(item: Item, args, payload):
             # Shortcut DBS
             elif (
                 _eventhouse_id
-                and _type
                 and _type.lower() == "shortcut"
                 and _cluster_uri
                 and _database_name

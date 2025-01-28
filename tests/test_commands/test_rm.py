@@ -1,5 +1,6 @@
 import argparse
 import os
+import time
 from unittest.mock import patch
 
 import pytest
@@ -119,7 +120,7 @@ class TestRM:
 
     def test_rm_workspace_without_force_success(
         self,
-        workspace,
+        workspace_factory,
         item_factory,
         mock_questionary_print,
         mock_print_done,
@@ -127,6 +128,10 @@ class TestRM:
         cassette_name,
     ):
         # Setup
+        workspace = workspace_factory()
+        lakehouse = item_factory(ItemType.LAKEHOUSE, workspace.full_path)
+
+
         notebook_display_name = generate_random_string(vcr_instance, cassette_name)
         notebook_name = f"{notebook_display_name}.{ItemType.NOTEBOOK}"
         notebook_full_path = os.path.join(workspace.full_path, notebook_name)
@@ -134,17 +139,9 @@ class TestRM:
             notebook_display_name, notebook_name, notebook_full_path
         )
         mkdir(notebook.full_path)
-
-        lakehouse_display_name = generate_random_string(vcr_instance, cassette_name)
-        lakehouse_name = f"{lakehouse_display_name}.{ItemType.LAKEHOUSE}"
-        lakehouse_full_path = os.path.join(workspace.full_path, lakehouse_name)
-        lakehouse = EntityMetadata(
-            lakehouse_display_name, lakehouse_name, lakehouse_full_path
-        )
-        mkdir(lakehouse.full_path)
-
         mock_print_done.reset_mock()
 
+        # Execute command
         with (
             patch("questionary.checkbox") as mock_checkbox,
             patch("questionary.confirm") as mock_confirm,
@@ -155,7 +152,6 @@ class TestRM:
             ]
             mock_confirm.return_value.ask.return_value = True
 
-            # Execute command
             rm(workspace.full_path, force=False)
 
             # Assert
@@ -300,6 +296,8 @@ class TestRM:
         managed_private_endpoint = virtual_item_factory(
             VirtualItemContainerType.MANAGED_PRIVATE_ENDPOINT, should_clean=False
         )
+        # Managed private endpoint could take a while to be provisioned - API GAP
+        time.sleep(10)
         mock_print_done.reset_mock()
 
         # Execute command

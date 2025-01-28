@@ -363,7 +363,7 @@ class TestJobs:
                 "type": "sparkJobDefinition",
                 "path": f"{fb_sjd.get_path_id()}/Main/{os.path.basename(exec_file_path)}",
             }
-            utils_storage.write_to_storage(export_path, payload, export=False)
+            utils_storage.write_to_storage(export_path, payload, export=False, content_type="text/plain")
         # Ref: https://learn.microsoft.com/en-us/fabric/data-engineering/spark-job-definition-api#update-the-spark-job-definition-item-with-the-onelake-url-of-the-main-definition-file-and-other-lib-files
         abfss_path = f"abfss://{fb_workspace.get_id()}@onelake.dfs.fabric.microsoft.com/{fb_sjd.get_id()}/Main/{os.path.basename(exec_file_path)}"
         set_cmd(

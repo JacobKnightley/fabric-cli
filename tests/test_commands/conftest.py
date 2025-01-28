@@ -1,6 +1,5 @@
 import argparse
-import datetime
-import logging
+import json
 import os
 import re
 import pytest
@@ -9,9 +8,7 @@ import vcr  # type: ignore
 from unittest.mock import patch
 
 
-from fabric_cli import utils
 from fabric_cli.utils import fab_util as fab_util
-from fabric_cli.config import fab_config_set
 from fabric_cli.core import fab_constant
 import fabric_cli.core.fab_state_config as state_config
 from fabric_cli.core.fab_types import (
@@ -23,7 +20,6 @@ from fabric_cli.core.fab_types import (
 )
 import fabric_cli.fs.fab_fs_mkdir as fab_fs_mkdir
 import fabric_cli.fs.fab_fs_rm as fab_fs_rm
-import fabric_cli.fs.fab_fs_ln as fab_ln
 import fabric_cli.fs.fab_fs_import as fab_fs_import
 from fabric_cli.utils import fab_handle_context as handle_context
 from fabric_cli.utils.fab_auth import FabAuth
@@ -93,11 +89,13 @@ def vcr_instance(vcr_mode, request):
         before_record_request=replace_names_in_request,
         before_record_response=replace_names_in_response,
         path_transformer=vcr.VCR.ensure_suffix(".yaml"),
-        match_on=["method", "uri"],
+        match_on=["method", "uri", "json_body"],
         ignore_hosts=["login.microsoftonline.com"],
     )
-    return vcr_instance
 
+    vcr_instance.register_matcher("json_body", _json_body_matcher)
+
+    return vcr_instance
 
 @pytest.fixture(autouse=True)
 def vcr_cassette(vcr_instance, cassette_name):
@@ -114,6 +112,31 @@ def cassette_name(request):
     cassette_name = request.node.name
     return cassette_name
 
+def _json_body_matcher(r1, r2):
+    assert r1.method == r2.method and r1.uri == r2.uri
+
+    body1 = r1.body or b""
+    body2 = r2.body or b""
+
+    try:
+        b1 = json.loads(body1.decode("utf-8")) if body1 else {}
+        b2 = json.loads(body2.decode("utf-8")) if body2 else {}
+    except json.JSONDecodeError:
+        assert body1 == body2, "Raw body mismatch!\nGot: {b1}\nExpected: {b2}"
+        return
+    
+    # Sorting the “parts” list ensures both requests have their parts
+    # in the same order before comparing. JSON treats list order as
+    # significant, so normalizing the parts prevents false mismatches
+    # when the items are the same but appear in different orders.
+    b1_definition = b1.get("definition", {})
+    b2_definition = b2.get("definition", {})
+    if isinstance(b1_definition, dict) and isinstance(b2_definition, dict):
+        for definition_obj in (b1_definition, b2_definition):
+            if definition_obj.get("parts") and isinstance(definition_obj["parts"], list):
+                definition_obj["parts"].sort(key=lambda x: x.get("path", ""))
+
+    assert b1 == b2, f"JSON body mismatch!\nGot: {b1}\nExpected: {b2}"
 
 @pytest.fixture(autouse=True)
 def set_test_user_agent(monkeypatch):

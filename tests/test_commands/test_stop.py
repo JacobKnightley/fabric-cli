@@ -66,12 +66,10 @@ class TestStop:
         # Setup
         mirrored_db = item_factory(ItemType.MIRRORED_DATABASE)
         # TODO: delete this line after mirrored db fix the API GAP for Create
-        time.sleep(30)
+        time.sleep(60)
         start(mirrored_db.full_path)
         mock_print_done.reset_mock()
 
-        # The status is starting, so we need to wait until it is running
-        time.sleep(30)
         # Execute command
         stop(mirrored_db.full_path)
 

@@ -1,4 +1,6 @@
 import datetime
+import base64
+import json
 import os
 import random
 import string
@@ -42,42 +44,103 @@ def generate_random_string(
 
 
 def replace_names_in_request(request):
-    # Replace names in the request body and URI using the mapping
     global generated_name_mapping
-    for old, new in generated_name_mapping.items():
-        # Replace in request body
-        if _is_text_payload(request) and request.body:
-            body = (
-                str(request.body, "utf-8")
-                if isinstance(request.body, bytes)
-                else str(request.body)
-            )
-            if old in body:
-                request.body = body.replace(old, new)
 
-        # Replace in request URI
-        if request.uri and old in request.uri:
+    if _is_text_payload(request) and request.body:
+        body_str = (
+            str(request.body, "utf-8")
+            if isinstance(request.body, bytes)
+            else str(request.body)
+        )
+
+        # 1) Normal JSON string replacements in any fields that aren’t base64.
+        for old, new in generated_name_mapping.items():
+            if old in body_str:
+                body_str = body_str.replace(old, new)
+
+        data = json.loads(body_str)
+
+        # Now we have a Python dict for the JSON.
+        # 2) Specifically handle base64-encoded payloads in data["definition"]["parts"]
+        _replace_inline_base64(data, generated_name_mapping)
+
+        # Re-serialize the modified data back to JSON
+        new_body_str = json.dumps(data)
+        request.body = new_body_str
+
+    # Also do replacements in the URI
+    for old, new in generated_name_mapping.items():
+        if old in request.uri:
             request.uri = request.uri.replace(old, new)
 
     return request
 
 
 def replace_names_in_response(response):
-    # Replace names in the response body using the mapping
     global generated_name_mapping
-    for old, new in generated_name_mapping.items():
-        if _is_text_payload(response) and response["body"]["string"]:
-            body = response["body"]["string"]
-            if isinstance(body, bytes):
-                body = body.decode("utf-8")
-            if old in body:
-                response["body"]["string"] = body.replace(old, new).encode("utf-8")
+
+    if _is_text_payload(response) and response["body"]["string"]:
+        body = response["body"]["string"]
+        body_str = (
+            str(body, "utf-8")
+            if isinstance(body, bytes)
+            else str(body)
+        )
+
+        if not body_str or body_str == '' or body_str == 'null':
+            return response
+
+        # 1) Normal JSON string replacements in any fields that aren’t base64.
+        for old, new in generated_name_mapping.items():
+            if old in body_str:
+                body_str = body_str.replace(old, new)
+
+        data = json.loads(body_str)
+
+        # Now we have a Python dict for the JSON.
+        # 2) Specifically handle base64-encoded payloads in data["definition"]["parts"]
+        _replace_inline_base64(data, generated_name_mapping)
+
+        # Re-serialize the modified data back to JSON
+        new_body_str = json.dumps(data)
+        response["body"]["string"] = new_body_str.encode("utf-8")
 
     return response
 
+def _replace_inline_base64(data, mapping):
+    """
+    Finds and processes any part in data["definition"]["parts"] 
+    where payloadType == "InlineBase64". Decodes the payload, 
+    does string replacements, and re-encodes it.
+    """
+    definition = data.get("definition")
+    if not isinstance(definition, dict):
+        return
+
+    parts = definition.get("parts", [])
+    for part in parts:
+        if part.get("payloadType") == "InlineBase64":
+            original_payload = part.get("payload")
+            if not original_payload:
+                continue
+
+            try:
+                decoded_bytes = base64.b64decode(original_payload)
+                decoded_str = decoded_bytes.decode("utf-8")
+                for old, new in mapping.items():
+                    decoded_str = decoded_str.replace(old, new)
+
+                reencoded = base64.b64encode(decoded_str.encode("utf-8")).decode("utf-8")
+                part["payload"] = reencoded
+            except Exception:
+                # If decoding fails (not valid base64) or not valid UTF-8, skip
+                pass
+
+
 
 def _is_text_payload(entity):
-    text_content_list = ["application/json", "application/xml", "text/"]
+    # Currently, we only support json payloads
+    text_content_list = ["application/json"]
 
     content_type = _get_content_type(entity)
     if content_type:

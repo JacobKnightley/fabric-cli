@@ -12,13 +12,13 @@ from fabric_cli.utils import fab_ui as utils_ui
 from fabric_cli.utils.fab_custom_exception import CustomError
 
 
-def write_to_storage(export_path, data, export=False):
+def write_to_storage(export_path, data, export=False, content_type="application/json"):
     if export_path["type"] == "lakehouse":
         _write_to_lakehouse(export_path["path"], data, export)
     elif export_path["type"] == "local":
         _write_to_local(export_path["path"], data, export)
     elif export_path["type"] == "sparkJobDefinition":
-        _write_to_sjd(export_path["path"], data, export)
+        _write_to_sjd(export_path["path"], data, export, content_type)
 
 
 def _write_to_local(file_path, data, export):
@@ -80,7 +80,7 @@ def _write_to_lakehouse(file_path, data, export):
         raise e
 
 
-def _write_to_sjd(file_path, data, export):
+def _write_to_sjd(file_path, data, export, content_type="application/json"):
 
     args = Namespace()
     args.to_path = file_path
@@ -88,7 +88,7 @@ def _write_to_sjd(file_path, data, export):
     try:
         response = onelake_api.touch_file(args)
         if response.status_code == 201:
-            onelake_api.append_file(args, data, 0)
+            onelake_api.append_file(args, data, 0, content_type)
             onelake_api.flush_file(args, len(data))
     except Exception as e:
         raise CustomError(f"Cannot access '{file_path}'. No such file or directory")

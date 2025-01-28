@@ -69,45 +69,44 @@ class TestMkdir:
         # Cleanup
         rm(lakehouse_full_path)
 
-    # MIG Aitor
-    # def test_mkdir_kqldatabase_with_creation_payload_success(
-    #     self,
-    #     workspace,
-    #     item_factory,
-    #     mock_print_done,
-    #     mock_questionary_print,
-    #     vcr_instance,
-    #     cassette_name,
-    #     upsert_item_to_cache,
-    # ):
-    #     # Setup
-    #     # Create parent eventhouse
-    #     eventhouse = item_factory(ItemType.EVENTHOUSE)
-    #     get(eventhouse.full_path, query="id")
-    #     eventhouse_id = mock_questionary_print.call_args[0][0]
-    #     mock_print_done.reset_mock()
-    #     upsert_item_to_cache.reset_mock()
+    def test_mkdir_kqldatabase_with_creation_payload_success(
+        self,
+        workspace,
+        item_factory,
+        mock_print_done,
+        mock_questionary_print,
+        vcr_instance,
+        cassette_name,
+        upsert_item_to_cache,
+    ):
+        # Setup
+        # Create parent eventhouse
+        eventhouse = item_factory(ItemType.EVENTHOUSE)
+        get(eventhouse.full_path, query="id")
+        eventhouse_id = mock_questionary_print.call_args[0][0]
+        mock_print_done.reset_mock()
+        upsert_item_to_cache.reset_mock()
 
-    #     # Execute command
-    #     kqldatabase_display_name = generate_random_string(vcr_instance, cassette_name)
-    #     kqldatabase_full_path = os.path.join(
-    #         workspace.full_path, f"{kqldatabase_display_name}.{ItemType.KQL_DATABASE}"
-    #     )
-    #     mkdir(kqldatabase_full_path, params=[f"eventhouseid={eventhouse_id}"])
+        # Execute command
+        kqldatabase_display_name = generate_random_string(vcr_instance, cassette_name)
+        kqldatabase_full_path = os.path.join(
+            workspace.full_path, f"{kqldatabase_display_name}.{ItemType.KQL_DATABASE}"
+        )
+        mkdir(kqldatabase_full_path, params=[f"eventhouseid={eventhouse_id}"])
 
-    #     # Assert
-    #     upsert_item_to_cache.assert_called_once()
-    #     mock_print_done.assert_called_once()
-    #     assert kqldatabase_display_name in mock_print_done.call_args[0][0]
+        # Assert
+        upsert_item_to_cache.assert_called_once()
+        mock_print_done.assert_called_once()
+        assert kqldatabase_display_name in mock_print_done.call_args[0][0]
 
-    #     mock_questionary_print.reset_mock()
-    #     get(kqldatabase_full_path, query=".")
-    #     mock_questionary_print.assert_called_once()
-    #     assert kqldatabase_display_name in mock_questionary_print.call_args[0][0]
-    #     assert eventhouse_id in mock_questionary_print.call_args[0][0]
+        mock_questionary_print.reset_mock()
+        get(kqldatabase_full_path, query=".")
+        mock_questionary_print.assert_called_once()
+        assert kqldatabase_display_name in mock_questionary_print.call_args[0][0]
+        assert eventhouse_id in mock_questionary_print.call_args[0][0]
 
-    #     # Cleanup
-    #     rm(kqldatabase_full_path)
+        # Cleanup
+        rm(kqldatabase_full_path)
 
     def test_mkdir_kqldatabase_without_creation_payload_success(
         self,
@@ -919,37 +918,38 @@ class TestMkdir:
         assert '"status": "Approved"' in mock_questionary_print.call_args[0][0]
 
         # Cleanup
+        # Managed private endpoint could take a while to be provisioned - API GAP
+        time.sleep(10)
         rm(managed_private_endpoint_full_path)
 
-    # MIG Aitor
-    # def test_mkdir_managed_private_endpoint_without_params_fail(
-    #     self,
-    #     workspace,
-    #     mock_print_done,
-    #     vcr_instance,
-    #     cassette_name,
-    #     upsert_managed_private_endpoint_to_cache,
-    #     spy_create_managed_private_endpoint,
-    # ):
-    #     # Execute command
-    #     managed_private_endpoint_display_name = generate_random_string(
-    #         vcr_instance, cassette_name
-    #     )
-    #     type = VirtualItemContainerType.MANAGED_PRIVATE_ENDPOINT
-    #     managed_private_endpoint_full_path = os.path.join(
-    #         workspace.full_path,
-    #         str(type),
-    #         f"{managed_private_endpoint_display_name}.{str(VICMap[type])}",
-    #     )
+    def test_mkdir_managed_private_endpoint_without_params_fail(
+        self,
+        workspace,
+        mock_print_done,
+        vcr_instance,
+        cassette_name,
+        upsert_managed_private_endpoint_to_cache,
+        spy_create_managed_private_endpoint,
+    ):
+        # Execute command
+        managed_private_endpoint_display_name = generate_random_string(
+            vcr_instance, cassette_name
+        )
+        type = VirtualItemContainerType.MANAGED_PRIVATE_ENDPOINT
+        managed_private_endpoint_full_path = os.path.join(
+            workspace.full_path,
+            str(type),
+            f"{managed_private_endpoint_display_name}.{str(VICMap[type])}",
+        )
 
-    #     with pytest.raises(CustomError) as ex:
-    #         mkdir(managed_private_endpoint_full_path)
+        with pytest.raises(CustomError) as ex:
+            mkdir(managed_private_endpoint_full_path)
 
-    #     # Assert
-    #     assert ex.value.status_code == constant.ERROR_INVALID_INPUT
-    #     mock_print_done.assert_not_called()
-    #     upsert_managed_private_endpoint_to_cache.assert_not_called()
-    #     spy_create_managed_private_endpoint.assert_not_called()
+        # Assert
+        assert ex.value.status_code == constant.ERROR_INVALID_INPUT
+        mock_print_done.assert_not_called()
+        upsert_managed_private_endpoint_to_cache.assert_not_called()
+        spy_create_managed_private_endpoint.assert_not_called()
 
     # endregion
 
@@ -1006,32 +1006,31 @@ class TestMkdir:
         # Cleanup
         rm(eds_full_path)
 
-    # MIG Aitor
-    # def test_mkdir_external_data_share_without_params_fail(
-    #     self,
-    #     workspace,
-    #     item_factory,
-    #     mock_print_done,
-    #     vcr_instance,
-    #     cassette_name,
-    #     upsert_external_data_share_to_cache,
-    #     spy_create_item_external_data_share,
-    # ):
-    #     # Execute command
-    #     eds_display_name = generate_random_string(vcr_instance, cassette_name)
-    #     type = VirtualItemContainerType.EXTERNAL_DATA_SHARE
-    #     eds_full_path = os.path.join(
-    #         workspace.full_path, str(type), f"{eds_display_name}.{str(VICMap[type])}"
-    #     )
+    def test_mkdir_external_data_share_without_params_fail(
+        self,
+        workspace,
+        item_factory,
+        mock_print_done,
+        vcr_instance,
+        cassette_name,
+        upsert_external_data_share_to_cache,
+        spy_create_item_external_data_share,
+    ):
+        # Execute command
+        eds_display_name = generate_random_string(vcr_instance, cassette_name)
+        type = VirtualItemContainerType.EXTERNAL_DATA_SHARE
+        eds_full_path = os.path.join(
+            workspace.full_path, str(type), f"{eds_display_name}.{str(VICMap[type])}"
+        )
 
-    #     with pytest.raises(CustomError) as ex:
-    #         mkdir(eds_full_path)
+        with pytest.raises(CustomError) as ex:
+            mkdir(eds_full_path)
 
-    #     # Assert
-    #     assert ex.value.status_code == constant.ERROR_INVALID_INPUT
-    #     spy_create_item_external_data_share.assert_not_called()
-    #     mock_print_done.assert_not_called()
-    #     upsert_external_data_share_to_cache.assert_not_called()
+        # Assert
+        assert ex.value.status_code == constant.ERROR_INVALID_INPUT
+        spy_create_item_external_data_share.assert_not_called()
+        mock_print_done.assert_not_called()
+        upsert_external_data_share_to_cache.assert_not_called()
 
     # endregion
 
