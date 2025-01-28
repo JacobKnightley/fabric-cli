@@ -11,7 +11,7 @@ version="0.1.4"
 description="Command-line tool for Microsoft Fabric"
 readme="README.md"
 requires-python=">=3.10"
-license= { text = "MIT License" }
+license= { text = "EULA License" }
 
 dependencies = [
     "msal",
@@ -32,6 +32,7 @@ where = ["src"]
 [tool.setuptools.package-data]
 "fabric_cli.core.fab_config" = ["command_support.yaml"]
 "fabric_cli.fs" = ["payloads/*"]
+"*" = ["NOTICE.txt", "LICENSE"]
 
 [project.optional-dependencies]
 test = [
