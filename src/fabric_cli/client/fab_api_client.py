@@ -10,7 +10,7 @@ from argparse import Namespace
 from fabric_cli.core import fab_constant, fab_logger
 from fabric_cli.utils import fab_files as files_utils
 from fabric_cli.utils import fab_ui as utils_ui
-from fabric_cli.utils.fab_auth import FabAuth
+from fabric_cli.core.fab_auth import FabAuth
 from fabric_cli.utils.fab_custom_exception import (
     AzureAPIError,
     CustomError,

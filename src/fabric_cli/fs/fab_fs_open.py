@@ -3,8 +3,8 @@ import webbrowser
 from fabric_cli.core import fab_constant, fab_logger
 from fabric_cli.core.fab_hiearchy import FabricElement, Item, Workspace
 from fabric_cli.core.fab_types import uri_mapping
+from fabric_cli.core.fab_auth import FabAuth
 from fabric_cli.utils import fab_ui as utils_ui
-from fabric_cli.utils.fab_auth import FabAuth
 
 COMMAND = "open"
 

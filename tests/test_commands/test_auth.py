@@ -7,7 +7,7 @@ from fabric_cli.auth import fab_auth
 from fabric_cli.core import fab_constant, fab_state_config
 from fabric_cli.core.fab_context import Context
 from fabric_cli.core.fab_hiearchy import Tenant
-from fabric_cli.utils.fab_auth import FabAuth
+from fabric_cli.core.fab_auth import FabAuth
 from fabric_cli.utils.fab_custom_exception import CustomError
 
 

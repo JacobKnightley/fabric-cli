@@ -27,7 +27,7 @@ from fabric_cli.core.fab_types import (
     WorkspaceType,
 )
 from fabric_cli.utils import fab_mem_store as mem_store
-from fabric_cli.utils.fab_auth import FabAuth
+from fabric_cli.core.fab_auth import FabAuth
 from fabric_cli.utils.fab_custom_exception import CustomError
 
 

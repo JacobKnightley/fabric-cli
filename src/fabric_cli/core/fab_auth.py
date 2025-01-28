@@ -295,3 +295,14 @@ class FabAuth:
             os.remove(self.cache_file)
 
         self._save_auth()
+
+        # Reset settings
+        config.set_config(con.FAB_DEFAULT_CAPACITY, "")
+        config.set_config(con.FAB_DEFAULT_CAPACITY_ID, "")
+        config.set_config(con.FAB_LOCAL_DEFINITION_LABELS, "")
+
+        # Reset Azure settings
+        config.set_config(con.FAB_DEFAULT_AZ_SUBSCRIPTION_ID, "")
+        config.set_config(con.FAB_DEFAULT_AZ_ADMIN, "")
+        config.set_config(con.FAB_DEFAULT_AZ_RESOURCE_GROUP, "")
+        config.set_config(con.FAB_DEFAULT_AZ_LOCATION, "")

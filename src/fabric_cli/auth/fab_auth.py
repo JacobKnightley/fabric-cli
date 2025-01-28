@@ -6,7 +6,7 @@ from fabric_cli.core import fab_logger, fab_state_config
 from fabric_cli.core.fab_context import Context
 from fabric_cli.utils import fab_mem_store as utils_mem_store
 from fabric_cli.utils import fab_ui as utils_ui
-from fabric_cli.utils.fab_auth import FabAuth
+from fabric_cli.core.fab_auth import FabAuth
 from fabric_cli.utils.fab_custom_exception import CustomError
 
 
@@ -83,17 +83,6 @@ def logout(args):
     # Clear cache and context
     utils_mem_store.clear_caches()
     Context().reset_context()
-
-    # Reset settings
-    fab_state_config.set_config(fab_constant.FAB_DEFAULT_CAPACITY, "")
-    fab_state_config.set_config(fab_constant.FAB_DEFAULT_CAPACITY_ID, "")
-    fab_state_config.set_config(fab_constant.FAB_LOCAL_DEFINITION_LABELS, "")
-
-    # Reset Azure settings
-    fab_state_config.set_config(fab_constant.FAB_DEFAULT_AZ_SUBSCRIPTION_ID, "")
-    fab_state_config.set_config(fab_constant.FAB_DEFAULT_AZ_ADMIN, "")
-    fab_state_config.set_config(fab_constant.FAB_DEFAULT_AZ_RESOURCE_GROUP, "")
-    fab_state_config.set_config(fab_constant.FAB_DEFAULT_AZ_LOCATION, "")
 
     utils_ui.print_done("Logged out of Fabric account")
 

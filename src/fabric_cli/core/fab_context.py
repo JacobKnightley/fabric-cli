@@ -1,7 +1,7 @@
 from fabric_cli.core.fab_hiearchy import FabricElement, Tenant
 from fabric_cli.core.fab_types import FabricElementType
 from fabric_cli.utils import fab_ui as utils_ui
-from fabric_cli.utils.fab_auth import FabAuth
+from fabric_cli.core.fab_auth import FabAuth
 
 
 def singleton(class_):

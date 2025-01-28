@@ -55,7 +55,7 @@ class TestOpen:
 @pytest.fixture(autouse=True, scope="class")
 def mock_fab_auth_for_class(vcr_mode):
     """Open command only supported with user authentication"""
-    from fabric_cli.utils.fab_auth import FabAuth
+    from fabric_cli.core.fab_auth import FabAuth
 
     if vcr_mode == "none":
         fab_auth_instance = FabAuth()  # Singleton

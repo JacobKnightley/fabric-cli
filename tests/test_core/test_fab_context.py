@@ -5,7 +5,7 @@ import pickle
 from fabric_cli.core import fab_hiearchy as hierarchy
 from fabric_cli.core.fab_context import Context
 
-import fabric_cli.utils.fab_auth as auth
+import fabric_cli.core.fab_auth as auth
 
 
 def test_context_tenant(monkeypatch):

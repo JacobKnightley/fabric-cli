@@ -22,7 +22,7 @@ import fabric_cli.fs.fab_fs_mkdir as fab_fs_mkdir
 import fabric_cli.fs.fab_fs_rm as fab_fs_rm
 import fabric_cli.fs.fab_fs_import as fab_fs_import
 from fabric_cli.utils import fab_handle_context as handle_context
-from fabric_cli.utils.fab_auth import FabAuth
+from fabric_cli.core.fab_auth import FabAuth
 from tests.test_commands.data.models import EntityMetadata
 from tests.test_commands.data.static_test_data import get_static_data
 from tests.test_commands.processors import (

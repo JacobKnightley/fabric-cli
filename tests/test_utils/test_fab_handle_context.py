@@ -1,6 +1,6 @@
 import pytest
 
-import fabric_cli.utils.fab_auth as auth
+import fabric_cli.core.fab_auth as auth
 import fabric_cli.utils.fab_handle_context as handle_context
 import fabric_cli.utils.fab_mem_store as mem_store
 from fabric_cli.core import fab_constant
