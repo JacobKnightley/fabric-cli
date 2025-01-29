@@ -137,9 +137,10 @@ def do_request(
             fab_logger.log_debug_http_request(
                 method, url, headers, timeout_sec, attempt, json, data, files
             )
+            start_time = time.time()
             response = session.request(method=method, url=url, **request_params)
             fab_logger.log_debug_http_response(
-                response.status_code, response.headers, response.text
+                response.status_code, response.headers, response.text, start_time
             )
 
             if raw_response:

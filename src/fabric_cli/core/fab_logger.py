@@ -1,7 +1,8 @@
+import os
 import http
 import json
+import time
 import logging
-import os
 import platform
 from datetime import datetime
 
@@ -88,12 +89,13 @@ def log_debug_http_request(
     logger.debug("")
 
 
-def log_debug_http_response(status_code, headers, response_text):
+def log_debug_http_response(status_code, headers, response_text, start_time):
     """Logs a http response debug message if FAB_DEBUG is enabled."""
     if fab_state_config.get_config(fab_constant.FAB_DEBUG_ENABLED) != "true":
         return
 
     logger = get_logger()
+    end_time = time.time()
 
     # Get the status code text
     status_text = (
@@ -129,6 +131,9 @@ def log_debug_http_response(status_code, headers, response_text):
             # If not JSON, log as plain text
             logger.debug("    " + response_text)
 
+    # Response time
+    response_time_sec = end_time - start_time
+    logger.debug(f"< Request duration: {response_time_sec:.3f} seconds")
     logger.debug("")
 
 

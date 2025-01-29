@@ -2,6 +2,7 @@ import json
 import logging
 import os
 import platform
+import time
 
 from requests import RequestException
 
@@ -134,36 +135,36 @@ def test_log_debug_http_request_sample_header(monkeypatch):
 
 def test_log_debug_http_response(monkeypatch):
     monkeypatch.setattr(fab_state_config, "get_config", lambda x: "1")
-    logger.log_debug_http_response(200, {}, "Response text")
+    logger.log_debug_http_response(200, {}, "Response text", time.time())
 
     monkeypatch.setattr(fab_state_config, "get_config", lambda x: "0")
-    logger.log_debug_http_response(200, {}, "Response text")
+    logger.log_debug_http_response(200, {}, "Response text", time.time())
 
 
 def test_log_debug_http_response_sample_header(monkeypatch):
     monkeypatch.setattr(fab_state_config, "get_config", lambda x: "1")
-    logger.log_debug_http_response(200, {"Some-Header": "value"}, "Response text")
+    logger.log_debug_http_response(200, {"Some-Header": "value"}, "Response text", time.time())
 
     monkeypatch.setattr(fab_state_config, "get_config", lambda x: "0")
-    logger.log_debug_http_response(200, {"Some-Header": "value"}, "Response text")
+    logger.log_debug_http_response(200, {"Some-Header": "value"}, "Response text", time.time())
 
 
 def test_log_debug_http_response_json(monkeypatch):
     monkeypatch.setattr(fab_state_config, "get_config", lambda x: "1")
     logger.log_debug_http_response(
-        200, {"Content-Type": "application/json"}, json.dumps({"key": "value"})
+        200, {"Content-Type": "application/json"}, json.dumps({"key": "value"}), time.time()
     )
 
     monkeypatch.setattr(fab_state_config, "get_config", lambda x: "0")
     logger.log_debug_http_response(
-        200, {"Content-Type": "application/json"}, json.dumps({"key": "value"})
+        200, {"Content-Type": "application/json"}, json.dumps({"key": "value"}), time.time()
     )
 
 
 def test_log_debug_http_response_bad_json(monkeypatch):
     monkeypatch.setattr(fab_state_config, "get_config", lambda x: "1")
     logger.log_debug_http_response(
-        200, {"Content-Type": "application/json"}, "{ bad json"
+        200, {"Content-Type": "application/json"}, "{ bad json", time.time()
     )
 
 
