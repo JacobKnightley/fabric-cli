@@ -66,3 +66,15 @@ def approve_private_endpoint_connection(args):
     )
 
     return fabric_api.do_request(args, data=payload)
+
+
+def get_managed_private_endpoint_azure(args):
+
+    args.audience = "azure"
+    api_version = api_utils.get_api_version(args.resource_uri)
+    args.uri = f"{args.resource_uri}?api-version={api_version}"
+    args.uri = args.uri.lstrip("/")
+
+    args.method = "get"
+
+    return fabric_api.do_request(args)

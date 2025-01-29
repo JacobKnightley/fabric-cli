@@ -742,8 +742,14 @@ def _mkdir_managed_private_endpoint(managed_private_endpoint: VirtualItem, args)
                     # If the state is not Provisioning, stop the loop
                     if state != "Provisioning":
                         break
+                    connection = mkdir_utils.find_mpe_connection(managed_private_endpoint, params.get("targetprivatelinkresourceid"))
+                    if connection:
+                        # If it is ready from the Azure side, we can consider it 
+                        state = "Succeeded"
+                        break
                     # Wait exponentially
                     time.sleep(2**iteration)
+                    iteration += 1
             except Exception:
                 state = "Failed"
                 break
@@ -762,44 +768,25 @@ def _mkdir_managed_private_endpoint(managed_private_endpoint: VirtualItem, args)
 
             # Try to approve it
             try:
-                _args = Namespace()
-                _args.resource_uri = params.get("targetprivatelinkresourceid")
-                response = managed_private_endpoint_api.list_private_endpoints_by_azure_resource(
-                    _args
-                )
-                if response.status_code == 200:
-                    connections = json.loads(response.text)["value"]
-                    ws_id = managed_private_endpoint.get_workspace_id()
-                    conn_name = f"{ws_id}.{managed_private_endpoint.get_short_name()}"
-                    # Find the connection that matches the name
-                    conn = next(
-                        (
-                            item
-                            for item in connections
-                            if item["properties"]["privateEndpoint"]["id"]
-                            .lower()
-                            .split("/")[-1]
-                            == conn_name.lower()
-                        ),
-                        None,
+                connection = mkdir_utils.find_mpe_connection(managed_private_endpoint, params.get("targetprivatelinkresourceid"))
+                if (
+                    connection
+                    and connection["properties"]["privateLinkServiceConnectionState"][
+                        "status"
+                    ]
+                    == "Pending"
+                ):
+                    _args = Namespace()
+                    _args.resource_uri = connection["id"]
+                    response = managed_private_endpoint_api.approve_private_endpoint_connection(
+                        _args
                     )
-                    if (
-                        conn
-                        and conn["properties"]["privateLinkServiceConnectionState"][
-                            "status"
-                        ]
-                        == "Pending"
-                    ):
-                        _args.resource_uri = conn["id"]
-                        response = managed_private_endpoint_api.approve_private_endpoint_connection(
-                            _args
+                    if response.status_code == 200:
+                        utils_ui.print_done(
+                            f"'{managed_private_endpoint.get_name()}' approved"
                         )
-                        if response.status_code == 200:
-                            utils_ui.print_done(
-                                f"'{managed_private_endpoint.get_name()}' approved"
-                            )
-                        else:
-                            raise Exception("Approval failed")
+                    else:
+                        raise Exception("Approval failed")
             except Exception:
                 raise CustomError(
                     f"Approval for Managed Private Endpoint failed",

@@ -1,9 +1,11 @@
 import base64
 import json
 import os
+from argparse import Namespace
 
 from fabric_cli.client import fab_api_subscriptions as subscriptions_api
 from fabric_cli.client import fab_api_vnet as vnet_api
+from fabric_cli.client import fab_api_managedPrivateEndpoint as mpe_api
 from fabric_cli.core import fab_constant, fab_logger
 from fabric_cli.core.fab_hiearchy import Item
 from fabric_cli.core.fab_types import ItemType
@@ -568,3 +570,28 @@ def validate_spark_pool_params(params):
                 "maxNodeCount must be >= minNodeCount",
                 fab_constant.ERROR_INVALID_INPUT,
             )
+
+
+def find_mpe_connection(managed_private_endpoint, targetprivatelinkresourceid):
+    args = Namespace()
+    args.resource_uri = targetprivatelinkresourceid
+    response = mpe_api.list_private_endpoints_by_azure_resource(args)
+    if response.status_code == 200:
+        connections = json.loads(response.text)["value"]
+        ws_id = managed_private_endpoint.get_workspace_id()
+        conn_name = f"{ws_id}.{managed_private_endpoint.get_short_name()}"
+        # Find the connection that matches the name
+        conn = next(
+            (
+                item
+                for item in connections
+                if item["properties"]["privateEndpoint"]["id"]
+                .lower()
+                .split("/")[-1]
+                == conn_name.lower()
+            ),
+            None,
+        )
+        return conn
+    
+    return None
