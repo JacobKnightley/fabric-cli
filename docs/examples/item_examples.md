@@ -148,7 +148,7 @@ fab:/ws1.Workspace$ get lh1.Lakehouse -q properties.sqlEndpointProperties -o /tm
 ```
 
 ### Importing an item (from Local) to a workspace
-Import an item into a workspace. Items supported by import are the same as the [exportable items](#exporting-an-item-to-local). Use `-f `to force, it will overwrite if the item already exists.
+Import an item into a workspace. Items supported by import are the same as the [exportable items](#exporting-an-item-to-local). Use `-f `to force, it will overwrite if the item already exists. Use `--format` to import a notebok in `.py` format (`.ipynb` by default).
 
 ```
 # import individual items

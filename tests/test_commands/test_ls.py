@@ -1,5 +1,6 @@
 import argparse
 import os
+import time
 
 import fabric_cli.fs.fab_fs_ls as fab_ls
 from fabric_cli.core.fab_types import (
@@ -422,6 +423,8 @@ class TestLS:
             mock_questionary_print.mock_calls,
             require_all_in_same_args=True,
         )
+        # Wait time for removal
+        time.sleep(120)
 
     # endregion
 

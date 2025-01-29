@@ -407,7 +407,7 @@ class Item(_BaseItem):
     def get_workspace(self) -> Workspace:
         return super().get_parent()
 
-    def get_payload(self, definition) -> dict:
+    def get_payload(self, definition, input_format=None) -> dict:
         match self.get_item_type():
 
             case ItemType.SPARK_JOB_DEFINITION:
@@ -425,7 +425,13 @@ class Item(_BaseItem):
                     "type": str(self.get_item_type()),
                     "description": "Imported from fab",
                     "displayName": self.get_short_name(),
-                    "definition": {"format": "ipynb", "parts": definition["parts"]},
+                    "definition": {
+                        **(
+                            {"parts": definition["parts"]}
+                            if input_format == ".py"
+                            else {"format": "ipynb", "parts": definition["parts"]}
+                        )
+                    },
                 }
             case (
                 ItemType.REPORT

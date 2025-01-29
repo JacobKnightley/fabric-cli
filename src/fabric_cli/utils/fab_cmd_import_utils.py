@@ -4,9 +4,9 @@ import os
 from fabric_cli.core.fab_hiearchy import Item
 
 
-def get_payload_for_item_type(path, item: Item):
+def get_payload_for_item_type(path, item: Item, input_format=None):
     base64_definition = _build_payload(path)
-    return item.get_payload(base64_definition)
+    return item.get_payload(base64_definition, input_format)
 
 
 def _build_payload(input_path):

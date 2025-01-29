@@ -793,19 +793,20 @@ def _import_create_new_item_fail(
     upsert_item_to_cache.assert_not_called()
 
 
-def do_import(path, input, force=True):
-    args = _build_import_args(path, input, force)
+def do_import(path, input, force=True, format=None):
+    args = _build_import_args(path, input, force, format)
     context = handle_context.get_command_context(args.path, False)
     fab_import.exec_command(args, context)
 
 
-def _build_import_args(path, input, force=True):
+def _build_import_args(path, input, force=True, format=None):
     return argparse.Namespace(
         command="import",
         command_path="import",
         path=path,
         input=input,
         force=force,
+        format=format,
     )
 
 

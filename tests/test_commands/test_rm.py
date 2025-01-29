@@ -297,7 +297,7 @@ class TestRM:
             VirtualItemContainerType.MANAGED_PRIVATE_ENDPOINT, should_clean=False
         )
         # Managed private endpoint could take a while to be provisioned - API GAP
-        time.sleep(10)
+        time.sleep(120)
         mock_print_done.reset_mock()
 
         # Execute command

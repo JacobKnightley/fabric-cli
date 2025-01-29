@@ -1,5 +1,6 @@
 import argparse
 import os
+import time
 
 import fabric_cli.fs.fab_fs_get as fab_get
 import fabric_cli.fs.fab_fs_ln as fab_ln
@@ -236,6 +237,9 @@ class TestGet:
             managed_private_endpoint.display_name
             in mock_questionary_print.call_args[0][0]
         )
+
+        # Wait time for removal
+        time.sleep(120)
 
     def test_get_virtual_item_external_data_share(
         self, virtual_item_factory, mock_questionary_print, mock_fab_logger_log_warning

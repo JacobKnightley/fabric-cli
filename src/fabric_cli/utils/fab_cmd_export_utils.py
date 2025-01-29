@@ -64,3 +64,12 @@ def export_json_parts(definition, export_path):
         payload = part.get("payload", {})
         export_path["path"] = os.path.join(original_path, path)
         utils_storage.write_to_storage(export_path, payload, export=True)
+
+
+def clean_notebook_cells(ntbk_json, tags_to_clean):
+    for cell in ntbk_json["definition"]["parts"][0]["payload"]["cells"]:
+        for tag in tags_to_clean:
+            if tag in cell:
+                cell[tag] = []
+
+    return ntbk_json

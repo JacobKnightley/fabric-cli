@@ -294,6 +294,11 @@ def register_import_parser(subparsers):
         "-i", "--input", nargs="+", required=True, help="Input JSON path for import"
     )
     import_parser.add_argument(
+        "--format",
+        metavar="",
+        help="Input format. Optional, default for notebook ipynb",
+    )
+    import_parser.add_argument(
         "-f", "--force", required=False, action="store_true", help="Force. Optional"
     )
 

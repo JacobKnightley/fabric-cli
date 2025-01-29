@@ -386,7 +386,7 @@ def rm(element_full_path):
     fab_fs_rm.exec_command(args, context)
 
 
-def import_cmd(element_full_path, content_path):
+def import_cmd(element_full_path, content_path, format=None):
     state_config.set_config(fab_constant.FAB_CACHE_ENABLED, "false")
     args = argparse.Namespace(
         command="import",
@@ -394,6 +394,7 @@ def import_cmd(element_full_path, content_path):
         path=element_full_path,
         input=content_path,
         force=True,
+        format=format,
     )
 
     context = handle_context.get_command_context(args.path, raise_error=False)

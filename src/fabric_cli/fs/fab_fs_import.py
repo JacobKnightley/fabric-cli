@@ -30,6 +30,16 @@ def _import_item(item: Item, args):
             fab_constant.ERROR_NOT_SUPPORTED,
         )
 
+    # Validate --format
+    _input_format = None
+    if args.format:
+        _input_format = args.format
+        if _input_format not in (".py", ".ipynb"):
+            raise CustomError(
+                "Invalid format. Only '.py' and '.ipynb' are supported.",
+                fab_constant.ERROR_INVALID_INPUT,
+            )
+
     args.ws_id = item.get_workspace_id()
     input_path = utils_storage.get_import_path(args.input)
 
@@ -43,7 +53,9 @@ def _import_item(item: Item, args):
         _input_path = input_path["path"]
 
         # Get the payload
-        payload = utils_import.get_payload_for_item_type(_input_path, item)
+        payload = utils_import.get_payload_for_item_type(
+            _input_path, item, _input_format
+        )
 
         if item.get_item_type() == ItemType.REPORT:
             # TODO byPath to byConnection magic and logicalIds (all items)

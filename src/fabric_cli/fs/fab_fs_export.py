@@ -4,7 +4,7 @@ from fabric_cli.client import fab_api_item as item_api
 from fabric_cli.core import fab_constant, fab_logger
 from fabric_cli.core.fab_commands import Command
 from fabric_cli.core.fab_hiearchy import FabricElement, Item, Workspace
-from fabric_cli.core.fab_types import definition_format_mapping
+from fabric_cli.core.fab_types import ItemType, definition_format_mapping
 from fabric_cli.utils import fab_mem_store as utils_mem_store
 from fabric_cli.utils import fab_storage as utils_storage
 from fabric_cli.utils import fab_ui as utils_ui
@@ -94,6 +94,9 @@ def _export_item(item: Item, args, do_export=True, decode=True):
 
         if decode:
             item_def = utils_export.decode_payload(item_def)
+            if item.get_item_type() == ItemType.NOTEBOOK:
+                tags_to_clean = ["outputs"]
+                item_def = utils_export.clean_notebook_cells(item_def, tags_to_clean)
 
         if do_export:
             export_path = utils_storage.get_export_path(args.output)
