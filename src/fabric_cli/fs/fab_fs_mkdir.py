@@ -235,10 +235,17 @@ def _mkdir_capacity(capacity: VirtualWorkspaceItem, args):
         # The id in the response is the fully qualified azure resource ID for the resource
         # The id in Fabric is the giud of the resource
         # Calling the mem_store method to get the capacity id from the name invalids the cache and performs and API call to the Fabric endpoint to get the GIUD
-        capacity._id = utils_mem_store.get_capacity_id(
-            capacity.get_tenant(), capacity.get_name()
-        )
-
+        try:
+            capacity._id = utils_mem_store.get_capacity_id(
+                capacity.get_tenant(), capacity.get_name()
+            )
+            utils_mem_store.upsert_capacity_to_cache(capacity)
+        except CustomError as e:
+            # If the capacity is not found, it means the user is not an admin of the capacity
+            if e.status_code == 'NotFound':
+                utils_ui.print_warning("You are not listed as an administrator of the capacity. You won't be able to see or manage it.")
+            else:
+                raise e
 
 # Virtual Workspace Items - Connection
 def _mkdir_connection(connection: VirtualWorkspaceItem, args):

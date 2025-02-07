@@ -62,3 +62,5 @@ def exec_command(args, context: Item):
     except CustomError as e:
         if e.status_code == "EntityConflict":
             raise CustomError("Only one schedule per item is supported", fab_constant.ERROR_NOT_SUPPORTED)
+        else:
+            raise e
