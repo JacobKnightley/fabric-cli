@@ -243,9 +243,10 @@ def _mkdir_capacity(capacity: VirtualWorkspaceItem, args):
         except CustomError as e:
             # If the capacity is not found, it means the user is not an admin of the capacity
             if e.status_code == 'NotFound':
-                utils_ui.print_warning("You are not listed as an administrator of the capacity. You won't be able to see or manage it.")
+                utils_ui.print_warning("You are not listed as and administrator of the capacity. You won't be able to see or manage it.")
             else:
                 raise e
+
 
 # Virtual Workspace Items - Connection
 def _mkdir_connection(connection: VirtualWorkspaceItem, args):
@@ -324,8 +325,9 @@ def _mkdir_connection(connection: VirtualWorkspaceItem, args):
     supp_con_types = json.loads(response.text)["value"]
     con_type = params.get("connectiondetails", {}).get("type")
     if con_type is None:
+        supp_con_types_str = ", ".join([x["type"] for x in supp_con_types])
         raise CustomError(
-            "Connection type is required", fab_constant.ERROR_INVALID_INPUT
+            f"Connection type is required. Available connection types are: {supp_con_types_str}", fab_constant.ERROR_INVALID_INPUT
         )
 
     con_type_def = next(
@@ -337,6 +339,8 @@ def _mkdir_connection(connection: VirtualWorkspaceItem, args):
         raise CustomError(
             f"Connection type '{con_type}' not found", fab_constant.ERROR_INVALID_INPUT
         )
+
+    utils_ui.print_grey(f"Creating a new Connection...")
 
     # Base payload
     payload = {
@@ -749,9 +753,12 @@ def _mkdir_managed_private_endpoint(managed_private_endpoint: VirtualItem, args)
                     # If the state is not Provisioning, stop the loop
                     if state != "Provisioning":
                         break
-                    connection = mkdir_utils.find_mpe_connection(managed_private_endpoint, params.get("targetprivatelinkresourceid"))
+                    connection = mkdir_utils.find_mpe_connection(
+                        managed_private_endpoint,
+                        params.get("targetprivatelinkresourceid"),
+                    )
                     if connection:
-                        # If it is ready from the Azure side, we can consider it 
+                        # If it is ready from the Azure side, we can consider it
                         state = "Succeeded"
                         break
                     # Wait exponentially
@@ -775,7 +782,9 @@ def _mkdir_managed_private_endpoint(managed_private_endpoint: VirtualItem, args)
 
             # Try to approve it
             try:
-                connection = mkdir_utils.find_mpe_connection(managed_private_endpoint, params.get("targetprivatelinkresourceid"))
+                connection = mkdir_utils.find_mpe_connection(
+                    managed_private_endpoint, params.get("targetprivatelinkresourceid")
+                )
                 if (
                     connection
                     and connection["properties"]["privateLinkServiceConnectionState"][

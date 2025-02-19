@@ -9,9 +9,11 @@ from fabric_cli.utils import fab_handle_context as handle_context
 from fabric_cli.utils import fab_ui as utils_ui
 from fabric_cli.utils import fab_cmd_job_utils as utils_job
 from fabric_cli.utils.fab_error_parser import handle_custom_exceptions
+from fabric_cli.utils.fab_util import set_command_context
 
 
 @handle_custom_exceptions()
+@set_command_context()
 def run_command(args):
     context = handle_context.get_command_context(args.path)
     context.check_command_support(Command.JOB_RUN)
@@ -27,6 +29,7 @@ def run_command(args):
 
 
 @handle_custom_exceptions()
+@set_command_context()
 def run_list_command(args):
     context = handle_context.get_command_context(args.path)
     context.check_command_support(Command.JOB_RUN_LIST)
@@ -35,6 +38,7 @@ def run_list_command(args):
 
 
 @handle_custom_exceptions()
+@set_command_context()
 def run_cancel_command(args):
     context = handle_context.get_command_context(args.path)
     context.check_command_support(Command.JOB_RUN_CANCEL)
@@ -43,6 +47,7 @@ def run_cancel_command(args):
 
 
 @handle_custom_exceptions()
+@set_command_context()
 def run_sch_command(args):
     context = handle_context.get_command_context(args.path)
     context.check_command_support(Command.JOB_RUN_SCH)
@@ -52,6 +57,7 @@ def run_sch_command(args):
 
 
 @handle_custom_exceptions()
+@set_command_context()
 def run_status_command(args):
     context = handle_context.get_command_context(args.path)
     context.check_command_support(Command.JOB_RUN_STATUS)
@@ -60,6 +66,7 @@ def run_status_command(args):
 
 
 @handle_custom_exceptions()
+@set_command_context()
 def run_update_command(args):
     context = handle_context.get_command_context(args.path)
     context.check_command_support(Command.JOB_RUN_UPDATE)

@@ -26,14 +26,27 @@ def decode_payload(item_def):
                 if payload_base64:
                     path = part.get("path", "")
 
-                    decoded_payload = base64.b64decode(payload_base64).decode("utf-8")
-                    if path.endswith(
-                        (".json", ".ipynb", ".pbir", ".platform", ".pbism")
-                    ):
-                        decoded_payload = json.loads(decoded_payload)
+                    try:
+                        decoded_bytes = base64.b64decode(payload_base64)
 
-                    part["payload"] = decoded_payload
-                    part["payloadType"] = "DecodeBase64"
+                        # Try decoding as UTF-8, otherwise keep raw bytes
+                        try:
+                            decoded_payload = decoded_bytes.decode("utf-8")
+
+                            # If it's a JSON file, parse it
+                            if path.endswith(
+                                (".json", ".ipynb", ".pbir", ".platform", ".pbism")
+                            ):
+                                decoded_payload = json.loads(decoded_payload)
+                        except UnicodeDecodeError:
+                            # If it's binary, store the raw bytes
+                            decoded_payload = decoded_bytes
+
+                        part["payload"] = decoded_payload
+                        part["payloadType"] = "DecodeBase64"
+
+                    except Exception as e:
+                        part["error"] = f"Decoding error: {e}"
 
             # Recursively check for nested parts if applicable
             if (

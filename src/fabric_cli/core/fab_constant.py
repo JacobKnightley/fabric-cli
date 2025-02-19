@@ -3,12 +3,14 @@ API_ENDPOINT_FABRIC = "api.fabric.microsoft.com"
 API_VERSION_FABRIC = "v1"
 API_ENDPOINT_ONELAKE = "onelake.dfs.fabric.microsoft.com"
 API_ENDPOINT_AZURE = "management.azure.com"
+API_ENDPOINT_POWER_BI = "api.powerbi.com/v1.0/myorg"
+
 API_USER_AGENT = "ms-fabric-cli"
 API_USER_AGENT_TEST = "ms-fabric-cli-test"
 WEB_URI = "https://app.powerbi.com/groups"
 
 # Versioning
-FAB_VERSION = "0.1.5"  # change pyproject.toml version too, this must be aligned
+FAB_VERSION = "0.1.6"  # change pyproject.toml version too, this must be aligned
 
 # Scopes
 SCOPE_FABRIC_DEFAULT = ["https://analysis.windows.net/powerbi/api/.default"]
@@ -170,3 +172,14 @@ OS_COMMANDS = {
 
 # DEBUG
 DEBUG = False
+
+
+# Platform metadata
+ITEM_METADATA_PROPERTIES = {
+    "id",
+    "type",
+    "displayName",
+    "description",
+    "workspaceId",
+    "folderId",
+}

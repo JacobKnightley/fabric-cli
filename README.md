@@ -14,14 +14,14 @@ Fabric CLI, or `fab`, is a command-line interface to Microsoft Fabric for use in
 To install using `pip`, you must have Python version 3.10 or later installed.
 
 ```bash
-$ pip install dist/fabric_cli-0.1.5-py3-none-any.whl
+$ pip install dist/fabric_cli-0.1.6-py3-none-any.whl
 ```
 
 #### pipx
 `pipx` installs into an isolated environment. You must have [pipx](https://github.com/pypa/pipx) installed.
 
 ```bash
-$ pipx install dist/fabric_cli-0.1.5-py3-none-any.whl
+$ pipx install dist/fabric_cli-0.1.6-py3-none-any.whl
 ```
 
 TODO container.

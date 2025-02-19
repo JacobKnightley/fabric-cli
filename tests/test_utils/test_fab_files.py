@@ -7,7 +7,6 @@ from fabric_cli.utils.fab_files import load_json_from_path
 
 
 def test_load_good_json_file():
-
     with tempfile.NamedTemporaryFile("w") as fp:
         fp.write('{"key": "value"}')
         fp.flush()
@@ -24,11 +23,11 @@ def test_load_bad_json_file():
             with pytest.raises(CustomError) as e:
                 load_json_from_path(file.name)
             assert (
-                e.value.message == f"The file at {file.name} is not a valid JSON file."
+                e.value.message == f"The file at {file.name} is not a valid JSON file"
             )
 
 
 def test_load_missing_json_file():
     with pytest.raises(CustomError) as e:
         load_json_from_path("tests/data/missing.json")
-    assert e.value.message == "The file at tests/data/missing.json was not found."
+    assert e.value.message == "The file at tests/data/missing.json was not found"

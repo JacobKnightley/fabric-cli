@@ -33,8 +33,8 @@ def register_parser(subparsers):
         required=False,
         default=None,
         metavar="",
-        choices=["fabric", "storage", "azure"],
-        help="Audience for token (fabric, storage, azure). Optional, default: fabric",
+        choices=["fabric", "storage", "azure", "powerbi"],
+        help="Audience for token (fabric, storage, azure, powerbi). Optional, default: fabric",
     )
     api_parser.add_argument(
         "-P",

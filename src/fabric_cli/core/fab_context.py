@@ -20,6 +20,7 @@ class Context:
     def __init__(self):
         # Initialize the context
         self.context: FabricElement = None
+        self.command: str = None
 
     def load_context(self) -> None:
         self.set_context(FabAuth().get_tenant())
@@ -40,6 +41,12 @@ class Context:
 
     def set_context(self, context: FabricElement) -> None:
         self.context = context
+    
+    def set_command(self, command: str) -> None:
+        self.command = command
+    
+    def get_command(self) -> str:
+        return self.command
 
     # Tenant
 

@@ -197,7 +197,12 @@ def _get_gateway(virtual_ws_item: VirtualWorkspaceItem, args, debug=True):
 # Items
 def _get_item(item: Item, args, debug=True, decode=True):
 
-    item_def = utils.get_item_with_definition(item, args, decode)
+    # If no payload query, no need to obtain definition
+    obtain_definition = True
+    if args.query and args.query in fab_constant.ITEM_METADATA_PROPERTIES:
+        obtain_definition = False
+
+    item_def = utils.get_item_with_definition(item, args, decode, obtain_definition)
 
     # Connections
     try:

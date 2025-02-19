@@ -475,7 +475,7 @@ def main():
 
 def _print_version():
     utils_ui.print(f"fab version {__version__} (2025)")
-    utils_ui.print("https://github.com/microsoft/fabric-cli/releases/tag/v0.1.5")
+    utils_ui.print("https://github.com/microsoft/fabric-cli/releases/tag/v0.1.6")
 
 
 def _print_log_file_path():

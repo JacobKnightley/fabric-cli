@@ -5,7 +5,7 @@ from fabric_cli.utils import fab_ui as utils_ui
 
 commands = {
     "Commands": {
-        "list-local": "List labels from 'fab_definition_labels' setting.",
+        "list-local": "List labels from 'fab_local_definition_labels' setting.",
         "set": "Set a sensitivity label.",
         utils_ui.get_os_specific_command("rm"): "Remove a sensitivity label.",
     },
@@ -22,7 +22,7 @@ def register_parser(subparsers):
     # Subcommand for 'set'
     set_examples = [
         "# configure label definitions for CLI (required)",
-        "$ config set fab_definition_labels <json_path>\n",
+        "$ config set fab_local_definition_labels <json_path>\n",
         "# set label to an item",
         "$ label set /ws1.Workspace/nb1.Notebook --name Confidential",
     ]
@@ -30,7 +30,7 @@ def register_parser(subparsers):
     set_parser = labels_subparsers.add_parser("set", fab_examples=set_examples)
     set_parser.add_argument("path", nargs="+", type=str, help="Directory path")
     set_parser.add_argument(
-        "-n", "--name", metavar="", required=True, help="Label name"
+        "-n", "--name", metavar="", required=True, help="Label name", nargs = "+"
     )
     set_parser.add_argument(
         "-f", "--force", action="store_true", help="Force. Optional"

@@ -262,7 +262,7 @@ class ItemType(_BaseItemType):
     # APACHE_AIRFLOW_PROJECT = "ApacheAirflowProject"
     # COPYJOB = "CopyJob"
     # EXPLORATION = "Exploration"
-    # GRAPHQLAPI = "GraphQLApi"
+    GRAPHQLAPI = "GraphQLApi"
     # MOUNTED_DATA_FACTORY = "MountedDataFactory"
     # SQL_DATABASE = "SQLDatabase"
     # RETAIL_DATA_MANAGER = "RetailDataManager"
@@ -426,7 +426,7 @@ format_mapping = {
     # ItemType.APACHE_AIRFLOW_PROJECT: "apacheairflowprojects",
     # ItemType.COPYJOB: "copyjobs",
     # ItemType.EXPLORATION: "explorations",
-    # ItemType.GRAPHQLAPI: "graphqlapis",
+    ItemType.GRAPHQLAPI: "graphqlapis",
     # ItemType.MOUNTED_DATA_FACTORY: "mounteddatafactory",
     # ItemType.RETAIL_DATA_MANAGER: "retaildatamanagers",
     # ItemType.HEALTHCARE_DATA_SOLUTION: "healthcaredatasolutions",
@@ -465,7 +465,7 @@ uri_mapping = {
     # ItemType.APACHE_AIRFLOW_PROJECT: "apacheairflowprojects",
     # ItemType.COPYJOB: "copyjobs",
     # ItemType.EXPLORATION: "explorations",
-    # ItemType.GRAPHQLAPI: "graphql",
+    ItemType.GRAPHQLAPI: "graphql",
     # ItemType.MOUNTED_DATA_FACTORY: "mounteddatafactories",
     # ItemType.RETAIL_DATA_MANAGER: "retail-data-manager",
     # ItemType.HEALTHCARE_DATA_SOLUTION: "health-data-manager",

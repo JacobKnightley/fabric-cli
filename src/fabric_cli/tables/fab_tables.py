@@ -8,9 +8,11 @@ from fabric_cli.utils import fab_cmd_table_utils as utils_table
 from fabric_cli.utils import fab_handle_context as handle_context
 from fabric_cli.utils import fab_ui as utils_ui
 from fabric_cli.utils.fab_error_parser import handle_custom_exceptions
+from fabric_cli.utils.fab_util import set_command_context
 
 
 @handle_custom_exceptions()
+@set_command_context()
 def schema_command(args):
     context = handle_context.get_command_context(args.path)
     context.check_command_support(Command.TABLE_SCHEMA)
@@ -20,6 +22,7 @@ def schema_command(args):
 
 
 @handle_custom_exceptions()
+@set_command_context()
 def load_command(args):
     context = handle_context.get_command_context(args.path)
     context.check_command_support(Command.TABLE_LOAD)
@@ -30,6 +33,7 @@ def load_command(args):
 
 
 @handle_custom_exceptions()
+@set_command_context()
 def vacuum_command(args):
     context = handle_context.get_command_context(args.path)
     context.check_command_support(Command.TABLE_VACUUM)
@@ -47,6 +51,7 @@ def vacuum_command(args):
 
 
 @handle_custom_exceptions()
+@set_command_context()
 def optimize_command(args):
     context = handle_context.get_command_context(args.path)
     context.check_command_support(Command.TABLE_OPTIMIZE)

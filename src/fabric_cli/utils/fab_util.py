@@ -1,8 +1,10 @@
 import json
 import re
+from functools import wraps
 
 from fabric_cli.client import fab_api_item as item_api
 from fabric_cli.core import fab_constant, fab_state_config
+from fabric_cli.core.fab_context import Context
 from fabric_cli.core.fab_commands import Command
 from fabric_cli.core.fab_hiearchy import FabricElement, Item, OneLakeItem
 from fabric_cli.core.fab_types import ItemType, format_mapping
@@ -123,25 +125,32 @@ def remove_keys_from_dict(_dict, keys):
 
 
 # Item utils
-def get_item_with_definition(item: Item, args, decode=True):
+def get_item_with_definition(item: Item, args, decode=True, obtain_definition=True):
 
     args.force = True
     args.ws_id = item.get_workspace_id()
     args.id = item.get_id()
 
-    try:
-        # Obtain item + definition
-        item.check_command_support(Command.FS_EXPORT)
-        item_def = fs_export._export_item(item, args, do_export=False, decode=decode)
-    except CustomError as e:
-        if e.status_code == fab_constant.WARNING_UNSUPPORTED_COMMAND:
-            # Obtain item
-            args.item_uri = format_mapping.get(item.get_item_type(), "items")
-
-            response = item_api.get_item(args, item_uri=True)
-            item_def = json.loads(response.text)
-        else:
-            raise e
+    if not obtain_definition:
+        args.item_uri = format_mapping.get(item.get_item_type(), "items")
+        response = item_api.get_item(args, item_uri=True)
+        item_def = json.loads(response.text)
+    else:
+        try:
+            # Obtain item + definition
+            item.check_command_support(Command.FS_EXPORT)
+            item_def = fs_export._export_item(
+                item, args, do_export=False, decode=decode
+            )
+        except CustomError as e:
+            # Fallback
+            if e.status_code == fab_constant.WARNING_UNSUPPORTED_COMMAND:
+                # Obtain item
+                args.item_uri = format_mapping.get(item.get_item_type(), "items")
+                response = item_api.get_item(args, item_uri=True)
+                item_def = json.loads(response.text)
+            else:
+                raise e
 
     return item_def
 
@@ -210,3 +219,15 @@ def item_types_supporting_external_data_shares():
 
 def replace_bypath_to_byconnection():
     return True
+
+
+def set_command_context():
+    def decorator(func):
+        @wraps(func)
+        def wrapper(*args, **kwargs):
+            Context().set_command(args[0].command_path)
+            return func(*args, **kwargs)
+
+        return wrapper
+
+    return decorator

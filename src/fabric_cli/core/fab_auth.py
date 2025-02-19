@@ -1,5 +1,6 @@
 import json
 import os
+import uuid
 
 import msal
 from msal_extensions import (
@@ -61,9 +62,13 @@ class FabAuth:
         # Check if the environment variables are set
         # Removed usage of user tokens, need to see if this is still needed and if so, how to implement it
         if "FAB_TENANT_ID" in os.environ:
-            self.set_tenant(os.environ["FAB_TENANT_ID"])
+            tenant_id = os.environ["FAB_TENANT_ID"]
+            self._verify_valid_guid_parameter(tenant_id, "FAB_TENANT_ID")
+            self.set_tenant(tenant_id)
 
         if "FAB_SPN_CLIENT_ID" in os.environ and "FAB_SPN_CLIENT_SECRET" in os.environ:
+            client_id = os.environ["FAB_SPN_CLIENT_ID"]
+            self._verify_valid_guid_parameter(client_id, "FAB_SPN_CLIENT_ID")
             self.set_spn(
                 os.environ["FAB_SPN_CLIENT_ID"],
                 os.environ["FAB_SPN_CLIENT_SECRET"],
@@ -306,3 +311,13 @@ class FabAuth:
         config.set_config(con.FAB_DEFAULT_AZ_ADMIN, "")
         config.set_config(con.FAB_DEFAULT_AZ_RESOURCE_GROUP, "")
         config.set_config(con.FAB_DEFAULT_AZ_LOCATION, "")
+
+    @staticmethod
+    def _verify_valid_guid_parameter(parameter_value, parameter_name):
+        try:
+            uuid.UUID(parameter_value)
+        except ValueError:
+            raise CustomError(
+                f"{parameter_name} must be a valid GUID",
+                status_code=con.ERROR_AUTHENTICATION_FAILED
+            )

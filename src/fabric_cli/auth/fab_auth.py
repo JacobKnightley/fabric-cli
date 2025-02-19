@@ -127,7 +127,7 @@ def status(args):
         f"""{login_status}
   - Account: {upn} ({oid})
   - Tenant ID: {tenant_id}
-  - Token (fabric): {fabric_secret}
+  - Token (fabric/powerbi): {fabric_secret}
   - Token (storage): {storage_secret}
   - Token (azure): {azure_secret}"""
     )

@@ -17,6 +17,20 @@ def validate_expression(expression, allowed_keys):
         )
 
 
+def ensure_notebook_dependency(decoded_item_def, query):
+    dependency_types = ["lakehouse", "warehouse", "environment"]
+
+    for dep in dependency_types:
+        if f"dependencies.{dep}" in query:
+            metadata = decoded_item_def["definition"]["parts"][0]["payload"].get(
+                "metadata", {}
+            )
+            metadata.setdefault("dependencies", {}).setdefault(dep, {})
+            decoded_item_def["definition"]["parts"][0]["payload"]["metadata"] = metadata
+
+    return decoded_item_def
+
+
 def update_fabric_element(resource_def, query, input, decode_encode=False):
 
     try:
@@ -28,6 +42,7 @@ def update_fabric_element(resource_def, query, input, decode_encode=False):
     # Decode > replace > encode
     if decode_encode:
         decoded_item_def = _decode_payload(resource_def)
+        decoded_item_def = ensure_notebook_dependency(decoded_item_def, query)
         updated_item_def = utils_jmespath.replace(decoded_item_def, query, input)
         updated_def = _encode_payload(updated_item_def)
         json_payload = json.dumps(updated_def)

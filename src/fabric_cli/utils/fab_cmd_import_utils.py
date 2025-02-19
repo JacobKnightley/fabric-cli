@@ -1,7 +1,9 @@
 import base64
+import json
 import os
 
 from fabric_cli.core.fab_hiearchy import Item
+from fabric_cli.utils.fab_custom_exception import CustomError
 
 
 def get_payload_for_item_type(path, item: Item, input_format=None):
@@ -20,6 +22,16 @@ def _build_payload(input_path):
             # Get full path and relative path
             full_path = os.path.join(root, file)
             relative_path = os.path.relpath(full_path, directory)
+
+            # Check if byPath (only byConnection allowed)
+            if "definition.pbir" in full_path:
+                with open(full_path, "rb") as file:
+                    data = json.load(file)
+
+                if data.get("datasetReference", {}).get("byPath") is not None:
+                    raise CustomError(
+                        "Definition includes byPath; switch to byConnection before importing"
+                    )
 
             # Encode the file content to base64
             encoded_content = _encode_file_to_base64(full_path)

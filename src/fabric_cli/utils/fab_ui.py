@@ -1,3 +1,4 @@
+import builtins
 import html
 import json
 import platform
@@ -56,18 +57,30 @@ def prompt_select_item(question, choices):
     return selected_item
 
 
+def safe_print(text, style=None):
+    """Wrapper for questionary.print() with a fallback to built-in print()."""
+    try:
+        if style:
+            questionary.print(text, style=style)
+        else:
+            questionary.print(text)
+    except (RuntimeError, AttributeError, Exception) as e:
+        # Fallback print due to https://github.com/prompt-toolkit/python-prompt-toolkit/issues/406
+        builtins.print(text)
+        if isinstance(e, AttributeError):  # Only re-raise AttributeError (pytest)
+            raise
+
+
 def print(text):
-    questionary.print(text, style="")
+    safe_print(text)
 
 
 def print_fabric(text):
-    grey_style = "fg:#49C5B1"
-    questionary.print(text, style=grey_style)
+    safe_print(text, style="fg:#49C5B1")
 
 
 def print_grey(text):
-    grey_style = "fg:grey"
-    questionary.print(text, style=grey_style)
+    safe_print(text, style="fg:grey")
 
 
 def print_done(text):

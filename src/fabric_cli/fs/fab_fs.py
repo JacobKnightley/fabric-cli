@@ -35,11 +35,12 @@ from fabric_cli.utils import fab_handle_context as handle_context
 from fabric_cli.utils import fab_ui as utils_ui
 from fabric_cli.utils.fab_custom_exception import CustomError
 from fabric_cli.utils.fab_error_parser import handle_custom_exceptions
+from fabric_cli.utils.fab_util import set_command_context
 
 COMMAND_GROUP = "fs"
 
-
 @handle_custom_exceptions()
+@set_command_context()
 def ls_command(args):
     context = handle_context.get_command_context(args.path)
     context.check_command_support(Command.FS_LS)
@@ -47,6 +48,7 @@ def ls_command(args):
 
 
 @handle_custom_exceptions()
+@set_command_context()
 def cd_command(args):
     context = handle_context.get_command_context(args.path)
     context.check_command_support(Command.FS_CD)
@@ -54,6 +56,7 @@ def cd_command(args):
 
 
 @handle_custom_exceptions()
+@set_command_context()
 def mkdir_command(args):
     context = handle_context.get_command_context(args.path, False)
     context.check_command_support(Command.FS_MKDIR)
@@ -61,6 +64,7 @@ def mkdir_command(args):
 
 
 @handle_custom_exceptions()
+@set_command_context()
 def rm_command(args):
     context = handle_context.get_command_context(args.path)
     _check_command_line_support(args.fab_mode, context, args.force)
@@ -69,6 +73,7 @@ def rm_command(args):
 
 
 @handle_custom_exceptions()
+@set_command_context()
 def mv_command(args):
     from_context, to_context = extract_from_to_paths(args)
     _check_command_line_support(args.fab_mode, from_context, False)
@@ -77,6 +82,7 @@ def mv_command(args):
 
 
 @handle_custom_exceptions()
+@set_command_context()
 def cp_command(args):
     from_context, to_context = extract_from_to_paths(args)
     _check_command_line_support(args.fab_mode, from_context, False)
@@ -85,6 +91,7 @@ def cp_command(args):
 
 
 @handle_custom_exceptions()
+@set_command_context()
 def exists_command(args):
     context = handle_context.get_command_context(args.path, False)
     context.check_command_support(Command.FS_EXISTS)
@@ -92,6 +99,7 @@ def exists_command(args):
 
 
 @handle_custom_exceptions()
+@set_command_context()
 def open_command(args):
     context = handle_context.get_command_context(args.path)
     context.check_command_support(Command.FS_OPEN)
@@ -99,11 +107,13 @@ def open_command(args):
 
 
 @handle_custom_exceptions()
+@set_command_context()
 def pwd_command(args):
     _print_context()
 
 
 @handle_custom_exceptions()
+@set_command_context()
 def export_command(args):
     context = handle_context.get_command_context(args.path)
     _check_command_line_support(args.fab_mode, context, False)
@@ -112,6 +122,7 @@ def export_command(args):
 
 
 @handle_custom_exceptions()
+@set_command_context()
 def get_command(args):
     context = handle_context.get_command_context(args.path)
     context.check_command_support(Command.FS_GET)
@@ -119,6 +130,7 @@ def get_command(args):
 
 
 @handle_custom_exceptions()
+@set_command_context()
 def import_command(args):
     context = handle_context.get_command_context(args.path, raise_error=False)
     context.check_command_support(Command.FS_IMPORT)
@@ -126,6 +138,7 @@ def import_command(args):
 
 
 @handle_custom_exceptions()
+@set_command_context()
 def set_command(args):
     context = handle_context.get_command_context(args.path)
     context.check_command_support(Command.FS_SET)
@@ -133,6 +146,7 @@ def set_command(args):
 
 
 @handle_custom_exceptions()
+@set_command_context()
 def ln_command(args):
     context = handle_context.get_command_context(args.path, False)
     context.check_command_support(Command.FS_LN)
@@ -140,6 +154,7 @@ def ln_command(args):
 
 
 @handle_custom_exceptions()
+@set_command_context()
 def start_command(args):
     context = handle_context.get_command_context(args.path)
     context.check_command_support(Command.FS_START)
@@ -147,6 +162,7 @@ def start_command(args):
 
 
 @handle_custom_exceptions()
+@set_command_context()
 def stop_command(args):
     context = handle_context.get_command_context(args.path)
     context.check_command_support(Command.FS_STOP)
@@ -154,6 +170,7 @@ def stop_command(args):
 
 
 @handle_custom_exceptions()
+@set_command_context()
 def assign_command(args):
     from_context = handle_context.get_command_context(args.path)
     from_context.check_command_support(Command.FS_ASSIGN)
@@ -162,6 +179,7 @@ def assign_command(args):
 
 
 @handle_custom_exceptions()
+@set_command_context()
 def unassign_command(args):
     from_context = handle_context.get_command_context(args.path)
     from_context.check_command_support(Command.FS_UNASSIGN)

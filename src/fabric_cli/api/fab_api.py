@@ -5,9 +5,11 @@ from fabric_cli.core import fab_constant
 from fabric_cli.utils import fab_util as utils
 from fabric_cli.utils.fab_custom_exception import CustomError
 from fabric_cli.utils.fab_error_parser import handle_custom_exceptions
+from fabric_cli.utils.fab_util import set_command_context
 
 
 @handle_custom_exceptions()
+@set_command_context()
 def request_command(args):
     args.headers = utils.process_nargs(args.headers)
     args.params = utils.process_nargs(args.params)

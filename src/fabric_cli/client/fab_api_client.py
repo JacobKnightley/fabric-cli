@@ -1,16 +1,18 @@
 import json
+import platform
 import time
+from argparse import Namespace
+from typing import Optional
 
 import requests
 from requests.adapters import HTTPAdapter, Retry
 from requests.structures import CaseInsensitiveDict
 
-from argparse import Namespace
-
 from fabric_cli.core import fab_constant, fab_logger
+from fabric_cli.core.fab_auth import FabAuth
+from fabric_cli.core.fab_context import Context as FabContext
 from fabric_cli.utils import fab_files as files_utils
 from fabric_cli.utils import fab_ui as utils_ui
-from fabric_cli.core.fab_auth import FabAuth
 from fabric_cli.utils.fab_custom_exception import (
     AzureAPIError,
     CustomError,
@@ -80,6 +82,9 @@ def do_request(
     elif audience_value == "azure":
         scope = fab_constant.SCOPE_AZURE_DEFAULT
         url = fab_constant.API_ENDPOINT_AZURE
+    elif audience_value == "powerbi":
+        scope = fab_constant.SCOPE_FABRIC_DEFAULT
+        url = fab_constant.API_ENDPOINT_POWER_BI
     else:
         scope = fab_constant.SCOPE_FABRIC_DEFAULT
         url = f"{fab_constant.API_ENDPOINT_FABRIC}/{fab_constant.API_VERSION_FABRIC}"
@@ -96,10 +101,11 @@ def do_request(
     token = FabAuth().get_access_token(scope)
 
     # Build headers
+    ctxt_cmd = FabContext().get_command()
     headers = {
         "Authorization": "Bearer " + str(token),
         "Content-Type": "application/json",
-        "User-Agent": f"{fab_constant.API_USER_AGENT}/{fab_constant.FAB_VERSION}",
+        "User-Agent": f"{fab_constant.API_USER_AGENT}/{fab_constant.FAB_VERSION} ({ctxt_cmd}; {platform.system()}; {platform.machine()}; {platform.release()})",
     }
 
     if headers_value is not None:
@@ -166,10 +172,10 @@ def do_request(
                     continue
                 # We handle 202 status code in a different way for Fabric and Azure APIs
                 # if the Location header is present, we ignore it if it is the Get Item Job Instance API url returned by the Run On Demand Item Job API
-                case (
-                    202
-                ) if wait and scope == fab_constant.SCOPE_FABRIC_DEFAULT and "/jobs/instances/" not in response.headers.get(
-                    "Location", ""
+                case 202 if (
+                    wait
+                    and scope == fab_constant.SCOPE_FABRIC_DEFAULT
+                    and "/jobs/instances/" not in response.headers.get("Location", "")
                 ):
                     api_response = ApiResponse(
                         status_code=response.status_code,

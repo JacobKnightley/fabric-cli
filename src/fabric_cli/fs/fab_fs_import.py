@@ -4,7 +4,6 @@ from fabric_cli.client import fab_api_item as item_api
 from fabric_cli.core import fab_constant, fab_logger
 from fabric_cli.core.fab_commands import Command
 from fabric_cli.core.fab_hiearchy import Item
-from fabric_cli.core.fab_types import ItemType
 from fabric_cli.utils import fab_mem_store as utils_mem_store
 from fabric_cli.utils import fab_storage as utils_storage
 from fabric_cli.utils import fab_ui as utils_ui
@@ -56,10 +55,6 @@ def _import_item(item: Item, args):
         payload = utils_import.get_payload_for_item_type(
             _input_path, item, _input_format
         )
-
-        if item.get_item_type() == ItemType.REPORT:
-            # TODO byPath to byConnection magic and logicalIds (all items)
-            pass
 
         if item_exists:
             fab_logger.log_warning("An item with the same name exists")

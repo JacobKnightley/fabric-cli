@@ -285,7 +285,7 @@ $ fab -c "api <endpoint> [flags]"
 
 Flags:
 
-- `-A, --audience`: [Optional] Audience for token (fabric, storage). Default: fabric.
+- `-A, --audience`: [Optional] Audience for token (fabric, storage, azure, powerbi). Default: fabric.
 - `-H, --headers`: [Optional] Additional request headers in key=value format, separated by commas.
 - `-i, --input`: [Optional] Request body (if applicable).
 - `-P, --params`: [Optional] Query parameters in key=value format, separated by commas.

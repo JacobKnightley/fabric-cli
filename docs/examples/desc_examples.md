@@ -50,6 +50,7 @@ Available items:
   - `.Environment`
   - `.Eventhouse`
   - `.Eventstream`
+  - `.GraphQLApi`
   - `.KQLDashboard`
   - `.KQLDatabase`
   - `.KQLQueryset`

@@ -320,21 +320,21 @@ def _validate_credential_params(cred_type, provided_cred_params):
                 f"Unsupported credential type {cred_type}. Skipping validation"
             )
 
-    missing_params = [key for key in param_keys if key not in provided_cred_params]
+    missing_params = [key for key in param_keys if key.lower() not in provided_cred_params]
     if len(missing_params) > 0:
         raise CustomError(
             f"Missing parameters for credential type {cred_type}: {missing_params}",
             fab_constant.ERROR_INVALID_INPUT,
         )
 
-    ignored_params = [key for key in provided_cred_params if key not in param_keys]
+    ignored_params = [key for key in provided_cred_params if key not in [k.lower() for k in param_keys]]
     if len(ignored_params) > 0:
         utils_ui.print_warning(
             f"Ignoring unsupported parameters for credential type {cred_type}: {ignored_params}"
         )
 
     for key in param_keys:
-        params[key] = provided_cred_params[key]
+        params[key] = provided_cred_params[key.lower()]
 
     return params
 
@@ -374,19 +374,30 @@ def get_connection_config_from_params(payload, con_type, con_type_def, params):
             "Connection details are required", fab_constant.ERROR_INVALID_INPUT
         )
     provided_params = params.get("connectiondetails").get("parameters")
+
+    supported_creation_methods = [
+            m["name"] for m in con_type_def["creationMethods"]
+        ]
     if not params.get("connectiondetails").get("creationmethod"):
-        # We default to pick the first creation method that matches the provided parameters
-        creation_method = next(
-            (
-                item
-                for item in con_type_def["creationMethods"]
-                if all(
-                    k["name"]
-                    in params.get("connectiondetails").get("parameters").keys()
-                    for k in item["parameters"]
-                )
-            ),
-            None,
+        if provided_params:
+            # We default to pick the first creation method that matches the provided parameters
+            creation_method = next(
+                (
+                    item
+                    for item in con_type_def["creationMethods"]
+                    if all(
+                        k["name"]
+                        in params.get("connectiondetails").get("parameters").keys()
+                        for k in item["parameters"]
+                    )
+                ),
+                None,
+            )
+            utils_ui.print_info(f"Inferred creation method '{creation_method['name']}' from provided parameters")
+        else:
+            raise CustomError(
+            f"Missing Connection Creation Method and Parameters. Please indicate either one of the following creation methods: {supported_creation_methods}, or provide parameters for automatic selection",
+            fab_constant.ERROR_INVALID_INPUT,
         )
     else:
         provided_method = params.get("connectiondetails").get("creationmethod")
@@ -400,36 +411,46 @@ def get_connection_config_from_params(payload, con_type, con_type_def, params):
         )
 
     if creation_method is None:
-        supported_creation_methods = [
-            m["name"] for m in con_type_def["creationMethods"]
-        ]
         raise CustomError(
             f"Invalid creation method. Supported creation methods for {con_type} are {supported_creation_methods}",
             fab_constant.ERROR_INVALID_INPUT,
         )
 
     parsed_params = []
+    missing_params = []
+    if not provided_params:
+        #Get required and optional parameters from the creation method
+        req_params_str = ", ".join([p["name"] for p in creation_method["parameters"] if p["required"]])
+        opt_params_str = ", ".join([p["name"] for p in creation_method["parameters"] if not p["required"]])
+        raise CustomError(
+            f"Parameters are required for the connection creation method. Required parameters are: {req_params_str}. Optional parameters are: {opt_params_str}",
+            fab_constant.ERROR_INVALID_INPUT,
+        )
     for param in creation_method["parameters"]:
         p_name = param["name"]
-        if p_name not in provided_params and param["required"]:
+        if p_name.lower() not in provided_params and param["required"]:
             c_method = creation_method["name"]
-            raise CustomError(
-                f"Missing parameter {p_name} for creation method {c_method}",
-                fab_constant.ERROR_INVALID_INPUT,
-            )
-        if p_name in provided_params:
+            missing_params.append(p_name)
+        if p_name.lower() in provided_params:
             parsed_params.append(
                 {
                     "dataType": param["dataType"],
                     "name": p_name,
-                    "value": provided_params[p_name],
+                    "value": provided_params[p_name.lower()],
                 }
             )
     for param in provided_params:
-        if param not in [p["name"] for p in creation_method["parameters"]]:
+        if param not in [p["name"].lower() for p in creation_method["parameters"]]:
             c_method = creation_method["name"]
             utils_ui.print_warning(
                 f"Parameter {param} is not used by the creation method {c_method} and will be ignored"
+            )
+    
+    if missing_params:
+        missing_params_str = ", ".join(missing_params)
+        raise CustomError(
+                f"Missing parameter(s) {missing_params_str} for creation method {c_method}",
+                fab_constant.ERROR_INVALID_INPUT,
             )
 
     connection_request["connectionDetails"] = {
@@ -451,14 +472,15 @@ def get_connection_config_from_params(payload, con_type, con_type_def, params):
     #     "password": "********"
     #   }
     # }
+    sup_cred_types = ", ".join(con_type_def["supportedCredentialTypes"])
     if not params.get("credentialdetails"):
         raise CustomError(
-            "Credential details are required", fab_constant.ERROR_INVALID_INPUT
+            f"Credential details are required. Supported credential types: {sup_cred_types}", fab_constant.ERROR_INVALID_INPUT
         )
     provided_cred_type = params.get("credentialdetails").get("type")
     if not provided_cred_type:
         raise CustomError(
-            "Credential type is required", fab_constant.ERROR_INVALID_INPUT
+            f"Credential type is required. Supported credential types: {sup_cred_types}", fab_constant.ERROR_INVALID_INPUT
         )
     cred_type = next(
         (
@@ -469,9 +491,8 @@ def get_connection_config_from_params(payload, con_type, con_type_def, params):
         None,
     )
     if cred_type is None:
-        sup_cred_types = con_type_def["supportedCredentialTypes"]
         raise CustomError(
-            f"Invalid credential type. Supoported Credentials for {con_type} are {sup_cred_types}",
+            f"Invalid credential type. Supoported Credentials for {con_type}: {sup_cred_types}",
             fab_constant.ERROR_INVALID_INPUT,
         )
     provided_cred_params = params.get("credentialdetails", {})

@@ -229,7 +229,7 @@ class TestFabricCLI:
                 for call in mock_questionary_print.mock_calls
             )
             assert any(
-                "Token (fabric)" in call.args[0]
+                "Token (fabric/powerbi)" in call.args[0]
                 for call in mock_questionary_print.mock_calls
             )
             assert any(

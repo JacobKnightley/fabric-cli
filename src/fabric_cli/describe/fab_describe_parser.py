@@ -13,7 +13,7 @@ from fabric_cli.utils import fab_error_parser as utils_error_parser
 from fabric_cli.utils import fab_handle_context as handle_context
 from fabric_cli.utils import fab_ui as utils_ui
 from fabric_cli.utils import fab_util as utils
-
+from fabric_cli.utils.fab_util import set_command_context
 
 def register_parser(subparsers):
     desc_examples = [
@@ -45,7 +45,7 @@ def register_parser(subparsers):
     describe_parser.usage = f"{utils_error_parser.get_usage_prog(describe_parser)}"
     describe_parser.set_defaults(func=_show_commands_supported)
 
-
+@set_command_context()
 def _show_commands_supported(args):
 
     # if args.command:
