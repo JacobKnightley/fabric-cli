@@ -30,12 +30,12 @@ To use labels seamlessly, the CLI needs a local `labels.json` mapping label IDs 
 
 ```
 
-Set the CLI config by: `config set fab_local_definition_labels <json_local_path>`
+Set the CLI config by: `config set local_definition_labels <json_local_path>`
 
 ```
 # set up local label config file, mapping IDs/names
-fab:/$ config set fab_local_definition_labels /tmp/labels.json
-* Configuration 'fab_local_definition_labels' set to '/tmp/labels.json'
+fab:/$ config set local_definition_labels /tmp/labels.json
+* Configuration 'local_definition_labels' set to '/tmp/labels.json'
 
 # check labels
 fab:/$ label list-local

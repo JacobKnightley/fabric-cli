@@ -1,5 +1,5 @@
-import datetime
 import base64
+import datetime
 import json
 import os
 import random
@@ -95,15 +95,19 @@ def replace_names_in_response(response):
             if old in body_str:
                 body_str = body_str.replace(old, new)
 
-        data = json.loads(body_str)
+        try:
+            data = json.loads(body_str)
 
-        # Now we have a Python dict for the JSON.
-        # 2) Specifically handle base64-encoded payloads in data["definition"]["parts"]
-        _replace_inline_base64(data, generated_name_mapping)
+            # Now we have a Python dict for the JSON.
+            # 2) Specifically handle base64-encoded payloads in data["definition"]["parts"]
+            _replace_inline_base64(data, generated_name_mapping)
 
-        # Re-serialize the modified data back to JSON
-        new_body_str = json.dumps(data)
-        response["body"]["string"] = new_body_str.encode("utf-8")
+            # Re-serialize the modified data back to JSON
+            new_body_str = json.dumps(data)
+            response["body"]["string"] = new_body_str.encode("utf-8")
+        except json.decoder.JSONDecodeError:
+            # If decoding fails, skip
+            pass
 
     return response
 
@@ -156,7 +160,7 @@ def _get_content_type(entity):
 
     content_type = None
     if headers:
-        content_type = headers.get("content-type", None)
+        content_type = headers.get("content-type", headers.get("Content-Type", None))
         if content_type:
             # content-type could an array from response, let us extract it out
             content_type = (

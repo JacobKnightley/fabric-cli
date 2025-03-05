@@ -30,4 +30,4 @@ def delete_shortcut(args, bypass_confirmation, debug=True):
     )
     args.method = "delete"
 
-    api_utils.delete_resource(args, bypass_confirmation, debug)
+    return api_utils.delete_resource(args, bypass_confirmation, debug)

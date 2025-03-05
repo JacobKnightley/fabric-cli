@@ -1,14 +1,14 @@
 import json
-from pathlib import Path
 import uuid
+from pathlib import Path
 
 from tests.test_commands.data.models import (
-    ServicePrincipal,
-    User,
     Capacity,
     Label,
+    ServicePrincipal,
     SQLServer,
-    VNet,
+    User,
+    VNet
 )
 
 # Define a static, pre-determined path at the module level

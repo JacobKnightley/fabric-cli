@@ -3,12 +3,12 @@ import os
 
 import pytest
 
-import fabric_cli.fs.fab_fs_get as fab_get
-import fabric_cli.fs.fab_fs_ln as fab_ln
+import fabric_cli.commands.fs.fab_fs_get as fab_get
+import fabric_cli.commands.fs.fab_fs_ln as fab_ln
 from fabric_cli.core import fab_constant as constant
+from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.core.fab_types import ItemType
 from fabric_cli.utils import fab_handle_context as handle_context
-from fabric_cli.utils.fab_custom_exception import CustomError
 
 
 class TestLN:
@@ -80,7 +80,7 @@ class TestLN:
         )
 
         # Act
-        with pytest.raises(CustomError) as e:
+        with pytest.raises(FabricCLIError) as e:
             ln(shortcut_path, input="{}")
 
         # Assert
@@ -95,7 +95,7 @@ class TestLN:
         shortcut_path = os.path.join(warehouse.full_path, "Files", "shortcut.Short")
 
         # Act
-        with pytest.raises(CustomError) as e:
+        with pytest.raises(FabricCLIError) as e:
             ln(shortcut_path, input="{}")
 
         # Assert
@@ -108,7 +108,7 @@ class TestLN:
         shortcut_path = os.path.join(lakehouse1.full_path, "Files", "shortcut.Short")
 
         # Act
-        with pytest.raises(CustomError) as e:
+        with pytest.raises(FabricCLIError) as e:
             ln(shortcut_path, input="{}")
 
         # Assert
@@ -122,7 +122,7 @@ class TestLN:
         )
 
         # Act
-        with pytest.raises(CustomError) as e:
+        with pytest.raises(FabricCLIError) as e:
             ln(shortcut_path, input="{}")
 
         # Assert
@@ -134,7 +134,7 @@ class TestLN:
         shortcut_path = os.path.join(lakehouse1.full_path, "Files", "shortcut.Shortcut")
 
         # Act
-        with pytest.raises(CustomError) as e:
+        with pytest.raises(FabricCLIError) as e:
             ln(shortcut_path, input="{}", target="target")
 
         # Assert
@@ -146,7 +146,7 @@ class TestLN:
         shortcut_path = os.path.join(lakehouse1.full_path, "Files", "shortcut.Shortcut")
 
         # Act
-        with pytest.raises(CustomError) as e:
+        with pytest.raises(FabricCLIError) as e:
             ln(shortcut_path)
 
         # Assert
@@ -158,7 +158,7 @@ class TestLN:
         shortcut_path = os.path.join(lakehouse1.full_path, "Files", "shortcut.Shortcut")
 
         # Act
-        with pytest.raises(CustomError) as e:
+        with pytest.raises(FabricCLIError) as e:
             ln(shortcut_path, type="amazonS3", target="target")
 
         # Assert
@@ -171,7 +171,7 @@ class TestLN:
     #     shortcut_path = os.path.join(lakehouse1.full_path, "Files", "shortcut.Shortcut")
 
     #     # Act
-    #     with pytest.raises(CustomError) as e:
+    #     with pytest.raises(FabricCLIError) as e:
     #         ln(shortcut_path, input="invalid_json")
 
     #     # Assert

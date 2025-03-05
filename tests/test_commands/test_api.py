@@ -3,10 +3,10 @@ import json
 
 import pytest
 
-from fabric_cli.api import fab_api as fab_api
+from fabric_cli.commands.api import fab_api
 from fabric_cli.core import fab_constant as constant
+from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.core.fab_types import ItemType
-from fabric_cli.utils.fab_custom_exception import CustomError
 from tests.test_commands.data.static_test_data import get_static_data
 
 
@@ -85,7 +85,8 @@ class TestAPI:
         with open(temp_file, "w") as file:
             json.dump(input, file)
 
-        api(f"/workspaces/{workspace_id}/roleAssignments", "post", input=str(temp_file))
+        api(f"/workspaces/{workspace_id}/roleAssignments",
+            "post", input=str(temp_file))
 
         # # Assert
         mock_questionary_print.assert_called()
@@ -113,7 +114,7 @@ class TestAPI:
             file.write(invalid_json)
 
         # Execute command
-        with pytest.raises(CustomError) as excinfo:
+        with pytest.raises(FabricCLIError) as excinfo:
             api(
                 f"/workspaces/{workspace_id}/roleAssignments",
                 "post",

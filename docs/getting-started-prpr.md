@@ -39,13 +39,13 @@ $ fab auth login [-u <client_id>] [-p <client_secret>]  [--tenant <tenant_id>]
 Once authenticated, if you get `[AuthenticationFailed] Encrypted cache error` (if not skip this), run:
 
 ```bash
-$ fab -c "config set fab_encryption_fallback_enabled true"
+$ fab -c "config set encryption_fallback_enabled true"
 ```
 
 Set interactive mode as default mode for CLI:
 
 ```bash
-$ fab -c "config set fab_mode interactive"
+$ fab -c "config set mode interactive"
 ```
 
 Type `fab auth login` again and the same auth method previously used to enter fab.

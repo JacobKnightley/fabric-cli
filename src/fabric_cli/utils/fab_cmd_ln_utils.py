@@ -3,7 +3,7 @@ import re
 from xml.sax.saxutils import escape
 
 from fabric_cli.core import fab_constant
-from fabric_cli.utils.fab_custom_exception import CustomError
+from fabric_cli.core.fab_exceptions import FabricCLIError
 
 
 def parse_json(args):
@@ -12,18 +12,22 @@ def parse_json(args):
     # Normalize the content array to a single string without quotes
     normalized_content = " ".join(args.input).strip("\"'")
 
-    if normalized_content.startswith("{") and normalized_content.endswith("}"):
-        # Override ' for " to make it a valid JSON
+    # Override ' for " to make it a valid JSON
+    try:
         target_json = json.loads(normalized_content.replace("'", '"'))
 
         args.target_json = json.dumps(target_json)
         args.input = None
+    except json.JSONDecodeError:
+        raise FabricCLIError(
+            fab_constant.WARNING_INVALID_JSON_FORMAT, fab_constant.ERROR_INVALID_JSON
+        )
 
 
 def validate_shortcut_name(name):
     invalid_chars = r"[\"\\:|<>*?.%+]"
     if re.search(invalid_chars, name):
-        raise CustomError(
+        raise FabricCLIError(
             f"Invalid shortcut name. The name should not include any of the following characters: {escape(invalid_chars)}",
             fab_constant.ERROR_INVALID_PATH,
         )

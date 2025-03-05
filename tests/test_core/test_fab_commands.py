@@ -1,10 +1,16 @@
-from fabric_cli.core import fab_commands
-from fabric_cli.core.fab_commands import Command
+from fabric_cli.core.fab_commands import (
+    Command,
+    _get_property_from_commands_and_subcommands,
+    get_all_supported_commands,
+    get_supported_elements,
+    get_supported_items,
+    get_unsupported_items
+)
 from fabric_cli.core.fab_types import (
     FabricElementType,
     ItemType,
     VirtualItemType,
-    VirtualWorkspaceItemType,
+    VirtualWorkspaceItemType
 )
 
 
@@ -37,7 +43,7 @@ def test_get_all_supported_commands():
     expected_output.remove(Command.CONFIG_GET)
     expected_output.remove(Command.CONFIG_LS)
     expected_output.remove(Command.CONFIG_SET)
-    assert fab_commands.get_all_supported_commands() == expected_output
+    assert get_all_supported_commands() == expected_output
 
 
 def test_get_property_from_commands_and_subcommands(monkeypatch):
@@ -55,10 +61,11 @@ def test_get_property_from_commands_and_subcommands(monkeypatch):
         }
 
     monkeypatch.setattr(
-        fab_commands, "get_command_support_dict", mock_get_command_support_dict
+        "fabric_cli.core.fab_commands.get_command_support_dict", 
+        mock_get_command_support_dict
     )
 
-    assert fab_commands._get_property_from_commands_and_subcommands(
+    assert _get_property_from_commands_and_subcommands(
         Command.FS_LS, "supported_elements"
     ) == ["workspace", "item", "virtual_item"]
 
@@ -69,8 +76,7 @@ def test_get_element_support(monkeypatch):
         return ["workspace", "item", "virtual_item", "invalid_element"]
 
     monkeypatch.setattr(
-        fab_commands,
-        "_get_property_from_commands_and_subcommands",
+        "fabric_cli.core.fab_commands._get_property_from_commands_and_subcommands",
         mock_get_property_from_commands_and_subcommands,
     )
 
@@ -80,7 +86,7 @@ def test_get_element_support(monkeypatch):
         FabricElementType.VIRTUAL_ITEM,
     ]
 
-    assert fab_commands.get_supported_elements(Command.FS_LS) == expected_output
+    assert get_supported_elements(Command.FS_LS) == expected_output
 
 
 def test_get_item_support(monkeypatch):
@@ -95,8 +101,7 @@ def test_get_item_support(monkeypatch):
         ]
 
     monkeypatch.setattr(
-        fab_commands,
-        "_get_property_from_commands_and_subcommands",
+        "fabric_cli.core.fab_commands._get_property_from_commands_and_subcommands",
         mock_get_property_from_commands_and_subcommands,
     )
 
@@ -107,6 +112,6 @@ def test_get_item_support(monkeypatch):
         VirtualWorkspaceItemType.CAPACITY,
     ]
 
-    assert fab_commands.get_supported_items(Command.FS_LS) == expected_output
+    assert get_supported_items(Command.FS_LS) == expected_output
 
-    assert fab_commands.get_unsupported_items(Command.FS_LS) == expected_output
+    assert get_unsupported_items(Command.FS_LS) == expected_output

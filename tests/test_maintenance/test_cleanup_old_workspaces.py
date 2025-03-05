@@ -1,8 +1,9 @@
+import argparse
 import datetime
 import json
-import argparse
 
 import pytest
+
 from fabric_cli.client import fab_api_workspace as workspace_api
 
 

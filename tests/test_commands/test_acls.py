@@ -4,14 +4,14 @@ import uuid
 
 import pytest
 
-import fabric_cli.acls.fab_acls_get as fab_acls_get
-import fabric_cli.acls.fab_acls_ls as fab_acls_ls
-import fabric_cli.acls.fab_acls_rm as fab_acls_rm
-import fabric_cli.acls.fab_acls_set as fab_acls_set
+import fabric_cli.commands.acls.fab_acls_get as fab_acls_get
+import fabric_cli.commands.acls.fab_acls_ls as fab_acls_ls
+import fabric_cli.commands.acls.fab_acls_rm as fab_acls_rm
+import fabric_cli.commands.acls.fab_acls_set as fab_acls_set
 from fabric_cli.core import fab_constant as constant
+from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.core.fab_types import ItemType
 from fabric_cli.utils import fab_handle_context as handle_context
-from fabric_cli.utils.fab_custom_exception import CustomError
 from tests.test_commands.data.static_test_data import get_static_data
 
 
@@ -111,7 +111,7 @@ class TestACLs:
     #     sparkpool = virtual_item_factory(VirtualItemContainerType.SPARK_POOL)
 
     #     # Execute command
-    #     with pytest.raises(CustomError) as excinfo:
+    #     with pytest.raises(FabricCLIError) as excinfo:
     #         acl_get(sparkpool.full_path)
 
     #     # Assert
@@ -225,7 +225,7 @@ class TestACLs:
     #     # Setup
     #     sparkpool = virtual_item_factory(VirtualItemContainerType.SPARK_POOL)
 
-    #     with pytest.raises(CustomError) as excinfo:
+    #     with pytest.raises(FabricCLIError) as excinfo:
     #         acl_ls(sparkpool.full_path)
 
     #     # Assert
@@ -320,7 +320,7 @@ class TestACLs:
     #     sp_id = get_static_data().service_principal.id
     #     role = "member"
 
-    #     with pytest.raises(CustomError) as excinfo:
+    #     with pytest.raises(FabricCLIError) as excinfo:
     #         acl_set(lakehouse.full_path, identity=sp_id, role=role)
 
     #     # Assert
@@ -330,7 +330,7 @@ class TestACLs:
         # Execute command
         sp_id = str(uuid.uuid4())
 
-        with pytest.raises(CustomError) as excinfo:
+        with pytest.raises(FabricCLIError) as excinfo:
             acl_set(workspace.full_path, identity=sp_id, role="member")
 
         # Assert
@@ -387,7 +387,7 @@ class TestACLs:
         # Execute command
         sp_id = str(uuid.uuid4())
 
-        with pytest.raises(CustomError) as excinfo:
+        with pytest.raises(FabricCLIError) as excinfo:
             acl_rm(workspace.full_path, identity=sp_id)
 
         # Assert
@@ -399,7 +399,7 @@ class TestACLs:
     #     lakehouse = item_factory(ItemType.LAKEHOUSE)
     #     sp_id = get_static_data().service_principal.id
 
-    #     with pytest.raises(CustomError) as excinfo:
+    #     with pytest.raises(FabricCLIError) as excinfo:
     #         acl_rm(lakehouse.full_path, identity=sp_id)
 
     #     # Assert

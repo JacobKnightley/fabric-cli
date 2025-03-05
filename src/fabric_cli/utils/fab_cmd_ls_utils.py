@@ -2,10 +2,7 @@ import json
 
 from fabric_cli.client import fab_api_capacity as capacity_api
 from fabric_cli.client import fab_api_workspace as workspace_api
-from fabric_cli.core.fab_hiearchy import (
-    VirtualWorkspaceItem,
-    Workspace,
-)
+from fabric_cli.core.fab_hiearchy import VirtualWorkspaceItem, Workspace
 
 
 def get_sorted_workspaces(workspaces: list[Workspace]) -> list[dict[str, str]]:

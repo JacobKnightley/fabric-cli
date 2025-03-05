@@ -24,12 +24,21 @@ Job **scheduling**:
 
 
 ### Running Jobs synchronously
-Run jobs synchronously, waiting for completion.
+Run jobs synchronously, waiting for completion. 
+You can specify the cli wait timeout in seconds using the `--timeout` flag.
 
 ```
 fab:/$ job run ws1.Workspace/nb1.Notebook 
 fab:/$ job run ws1.Workspace/pip1.DataPipeline
-fab:/$ job run ws1.Workspace/sjd1.SparkJobDefinition
+
+# Run a job with a 120 second (2 minute) timeout
+# (The job will be cancelled by default when timeout is reached)
+fab:/$ job run ws1.Workspace/sjd1.SparkJobDefinition --timeout 120
+
+# Run a job with a 120 second (2 minute) timeout
+# (The job will continue running even if timeout is reached)
+fab:/$ config set job_cancel_ontimeout false
+fab:/$ job run ws1.Workspace/sjd1.SparkJobDefinition --timeout 120
 ```
 
 ### Running Jobs asynchronously

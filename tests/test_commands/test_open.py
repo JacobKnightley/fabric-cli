@@ -4,8 +4,8 @@ from unittest.mock import patch
 
 import pytest
 
-import fabric_cli.fs.fab_fs_get as fab_get
-import fabric_cli.fs.fab_fs_open as fab_open
+import fabric_cli.commands.fs.fab_fs_get as fab_get
+import fabric_cli.commands.fs.fab_fs_open as fab_open
 from fabric_cli.core import fab_constant as constant
 from fabric_cli.core.fab_types import ItemType, uri_mapping
 from fabric_cli.utils import fab_handle_context as handle_context
@@ -25,7 +25,7 @@ class TestOpen:
 
         # Assert
         mock_webbrowser_open_new.assert_called_once_with(
-            f"{constant.WEB_URI}/{workspace_id}/list?experience={constant.FAB_DEFAULT_EXPERIENCE}"
+            f"{constant.WEB_URI}/{workspace_id}/list?experience={constant.FAB_DEFAULT_OPEN_EXPERIENCE_FABRIC}"
         )
 
     # endregion
@@ -46,7 +46,7 @@ class TestOpen:
 
         # Assert
         mock_webbrowser_open_new.assert_called_once_with(
-            f"{constant.WEB_URI}/{workspace_id}/{uri_mapping.get(ItemType.NOTEBOOK)}/{item_id}/?experience={constant.FAB_DEFAULT_EXPERIENCE}"
+            f"{constant.WEB_URI}/{workspace_id}/{uri_mapping.get(ItemType.NOTEBOOK)}/{item_id}/?experience={constant.FAB_DEFAULT_OPEN_EXPERIENCE_FABRIC}"
         )
 
     # endregion

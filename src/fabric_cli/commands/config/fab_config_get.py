@@ -1,0 +1,26 @@
+from fabric_cli.core import fab_constant, fab_state_config
+from fabric_cli.core.fab_exceptions import FabricCLIError
+from fabric_cli.utils import fab_ui as utils_ui
+
+
+def exec_command(args):
+    key = _normalize_key(args.key.lower())
+    if key not in fab_constant.CONFIG_KEYS:
+        raise FabricCLIError(
+            f"'{key}' is not a known configuration key",
+            fab_constant.ERROR_INVALID_INPUT,
+        )
+    else:
+        value = fab_state_config.get_config(key)
+        if value:
+            utils_ui.print_grey(value)
+
+# TODO: Remove normalize when bumping breaking change version
+def _normalize_key(key):
+    """
+    Removes the 'fab_' prefix from the key if it exists.
+    Otherwise returns the original key.
+    """
+    if key.startswith("fab_"):
+        return key[4:]
+    return key

@@ -2,8 +2,8 @@ import base64
 import json
 
 from fabric_cli.core import fab_constant
+from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.utils import fab_jmespath as utils_jmespath
-from fabric_cli.utils.fab_custom_exception import CustomError
 
 
 def validate_expression(expression, allowed_keys):
@@ -11,7 +11,7 @@ def validate_expression(expression, allowed_keys):
         expression == key or expression.startswith(f"{key}.") for key in allowed_keys
     ):
         allowed_expressions = "\n  ".join(allowed_keys)
-        raise CustomError(
+        raise FabricCLIError(
             f"Invalid query '{expression}'\n\nAvailable queries:\n  {allowed_expressions}",
             fab_constant.ERROR_INVALID_INPUT,
         )

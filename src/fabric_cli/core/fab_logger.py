@@ -1,13 +1,14 @@
-import os
 import http
 import json
-import time
 import logging
+import os
 import platform
+import time
 from datetime import datetime
 
-from fabric_cli.core import fab_constant, fab_state_config
-from fabric_cli.utils import fab_ui as utils_ui
+import fabric_cli.core.fab_constant as fab_constant
+import fabric_cli.core.fab_state_config as fab_state_config
+import fabric_cli.utils.fab_ui as utils_ui
 
 _logger_instance = None  # Singleton instance
 log_file_path = None  # Path to the current log file

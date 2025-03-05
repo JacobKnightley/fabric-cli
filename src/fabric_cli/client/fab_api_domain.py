@@ -1,6 +1,8 @@
 from fabric_cli.client import fab_api_client as fabric_api
 from fabric_cli.client import fab_api_utils as api_utils
 
+# [admin]
+
 
 def list_domains(args):
     """https://learn.microsoft.com/en-us/rest/api/fabric/admin/domains/list-domains?tabs=HTTP"""

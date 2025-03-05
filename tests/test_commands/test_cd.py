@@ -1,6 +1,6 @@
 import argparse
 
-import fabric_cli.fs.fab_fs_cd as fab_cd
+import fabric_cli.commands.fs.fab_fs_cd as fab_cd
 from fabric_cli.core.fab_context import Context
 from fabric_cli.core.fab_hiearchy import Item, Tenant, Workspace
 from fabric_cli.core.fab_types import ItemType

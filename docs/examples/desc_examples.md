@@ -59,10 +59,12 @@ Available items:
   - `.MLModel`
   - `.MirroredDatabase`
   - `.MirroredWarehouse`
+  - `.MountedDataFactory`
   - `.Notebook`
   - `.PaginatedReport`
   - `.Reflex`
   - `.Report`
+  - `.SQLDatabase`
   - `.SQLEndpoint`
   - `.SemanticModel`
   - `.SparkJobDefinition`

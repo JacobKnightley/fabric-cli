@@ -7,7 +7,7 @@ name="fabric-cli"
 authors = [
     { name = "Microsoft Corporation" },
 ]
-version="0.1.6"
+version="0.1.7"
 description="Command-line tool for Microsoft Fabric"
 readme="README.md"
 requires-python=">=3.10"
@@ -31,7 +31,7 @@ where = ["src"]
 
 [tool.setuptools.package-data]
 "fabric_cli.core.fab_config" = ["command_support.yaml"]
-"fabric_cli.fs" = ["payloads/*"]
+"fabric_cli.commands.fs" = ["payloads/*"]
 "*" = ["NOTICE.txt", "LICENSE"]
 
 [project.optional-dependencies]

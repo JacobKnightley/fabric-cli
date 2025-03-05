@@ -6,14 +6,14 @@ import yaml
 from yaml import Loader
 
 from fabric_cli.core import fab_constant, fab_state_config
+from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.core.fab_types import (
     FabricElementType,
     ItemType,
     VirtualItemType,
     VirtualWorkspaceItemType,
-    _BaseItemType,
+    _BaseItemType
 )
-from fabric_cli.utils.fab_custom_exception import CustomError
 
 
 class Command(Enum):
@@ -172,7 +172,7 @@ def get_supported_elements(command: Command) -> list[FabricElementType]:
     for e in elements_camel:
         try:
             elements_typed.append(FabricElementType.from_string(e))
-        except CustomError:
+        except FabricCLIError:
             continue
     return elements_typed
 
@@ -186,7 +186,7 @@ def _get_items(command: Command, key: str) -> list[_BaseItemType]:
             try:
                 item_typed.append(item_type.from_string(i))
                 break
-            except CustomError:
+            except FabricCLIError:
                 continue
     return item_typed
 

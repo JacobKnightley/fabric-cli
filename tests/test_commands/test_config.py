@@ -3,12 +3,12 @@ from unittest.mock import patch
 
 import pytest
 
-import fabric_cli.config.fab_config_clear_cache as fab_config_clear_cache
-import fabric_cli.config.fab_config_get as fab_config_get
-import fabric_cli.config.fab_config_ls as fab_config_ls
-import fabric_cli.config.fab_config_set as fab_config_set
+import fabric_cli.commands.config.fab_config_clear_cache as fab_config_clear_cache
+import fabric_cli.commands.config.fab_config_get as fab_config_get
+import fabric_cli.commands.config.fab_config_ls as fab_config_ls
+import fabric_cli.commands.config.fab_config_set as fab_config_set
 import fabric_cli.core.fab_constant as constant
-from fabric_cli.utils.fab_custom_exception import CustomError
+from fabric_cli.core.fab_exceptions import FabricCLIError
 from tests.test_commands.data.static_test_data import get_static_data
 
 
@@ -42,7 +42,7 @@ class TestConfig:
         self, mock_print_done
     ):
         # Execute command
-        with pytest.raises(CustomError) as excinfo:
+        with pytest.raises(FabricCLIError) as excinfo:
             config_set(
                 constant.FAB_DEFAULT_CAPACITY, get_static_data().capacity.name + "?"
             )
@@ -53,7 +53,7 @@ class TestConfig:
 
     def test_config_set_unknown_key_failure(self, mock_print_done):
         # Execute command
-        with pytest.raises(CustomError) as excinfo:
+        with pytest.raises(FabricCLIError) as excinfo:
             config_set(constant.FAB_MODE + "?", constant.FAB_MODE_INTERACTIVE)
 
         # Assert
@@ -62,7 +62,7 @@ class TestConfig:
 
     def test_config_set_invalid_value_failure(self, mock_print_done):
         # Execute command
-        with pytest.raises(CustomError) as excinfo:
+        with pytest.raises(FabricCLIError) as excinfo:
             config_set(constant.FAB_MODE, constant.FAB_MODE_INTERACTIVE + "?")
 
         # Assert
@@ -90,7 +90,7 @@ class TestConfig:
 
     def test_config_get_unknown_key_failure(self, mock_questionary_print):
         # Execute command
-        with pytest.raises(CustomError) as excinfo:
+        with pytest.raises(FabricCLIError) as excinfo:
             config_get(constant.FAB_DEFAULT_AZ_RESOURCE_GROUP + "?")
 
         # Assert

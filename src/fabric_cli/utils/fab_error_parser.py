@@ -1,9 +1,7 @@
 import argparse
-from functools import wraps
 
 from fabric_cli.core import fab_logger
 from fabric_cli.utils import fab_ui as utils_ui
-from fabric_cli.utils.fab_custom_exception import CustomError
 
 
 def invalid_choice(self, message=None):
@@ -81,17 +79,3 @@ def get_usage_prog(parser):
 
     # Combine parts for the final usage string
     return f"{command_part} {' '.join(pos_args)} {' '.join(opt_args)}"
-
-
-def handle_custom_exceptions():
-    def decorator(func):
-        @wraps(func)
-        def wrapper(*args, **kwargs):
-            try:
-                return func(*args, **kwargs)
-            except CustomError as e:
-                fab_logger.log_error(e, args[0].command_path)
-
-        return wrapper
-
-    return decorator

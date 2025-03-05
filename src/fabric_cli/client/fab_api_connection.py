@@ -8,9 +8,7 @@ def create_connection(args, payload):
     args.uri = "connections"
     args.method = "post"
 
-    response = fabric_api.do_request(args, data=payload)
-
-    return response
+    return fabric_api.do_request(args, data=payload)
 
 
 def get_connection(args):
@@ -19,9 +17,7 @@ def get_connection(args):
     args.uri = f"connections/{args.id}"
     args.method = "get"
 
-    response = fabric_api.do_request(args)
-
-    return response
+    return fabric_api.do_request(args)
 
 
 def update_connection(args, payload):
@@ -30,9 +26,7 @@ def update_connection(args, payload):
     args.uri = f"connections/{args.id}"
     args.method = "patch"
 
-    response = fabric_api.do_request(args, data=payload)
-
-    return response
+    return fabric_api.do_request(args, data=payload)
 
 
 def delete_connection(args, bypass_confirmation=False):
@@ -50,12 +44,10 @@ def list_connections(args):
     args.uri = "connections"
     args.method = "get"
 
-    response = fabric_api.do_request(args)
-
-    return response
+    return fabric_api.do_request(args)
 
 
-# CONNECTION TYPES
+# Connection types
 
 
 def list_supported_connection_types(args):
@@ -64,9 +56,7 @@ def list_supported_connection_types(args):
     args.uri = "connections/supportedConnectionTypes"
     args.method = "get"
 
-    response = fabric_api.do_request(args)
-
-    return response
+    return fabric_api.do_request(args)
 
 
 # ACLS
@@ -78,9 +68,7 @@ def acl_list_from_connection(args):
     args.uri = f"connections/{args.con_id}/roleAssignments"
     args.method = "get"
 
-    response = fabric_api.do_request(args)
-
-    return response
+    return fabric_api.do_request(args)
 
 
 def acl_delete_from_connection(args):
@@ -89,9 +77,7 @@ def acl_delete_from_connection(args):
     args.uri = f"connections/{args.con_id}/roleAssignments/{args.id}"
     args.method = "delete"
 
-    response = fabric_api.do_request(args)
-
-    return response
+    return fabric_api.do_request(args)
 
 
 def acl_add_for_connection(args, payload):
@@ -100,9 +86,7 @@ def acl_add_for_connection(args, payload):
     args.uri = f"connections/{args.con_id}/roleAssignments"
     args.method = "post"
 
-    response = fabric_api.do_request(args, data=payload)
-
-    return response
+    return fabric_api.do_request(args, data=payload)
 
 
 def acl_update_for_connection(args, payload):
@@ -111,9 +95,7 @@ def acl_update_for_connection(args, payload):
     args.uri = f"connections/{args.con_id}/roleAssignments/{args.id}"
     args.method = "patch"
 
-    response = fabric_api.do_request(args, data=payload)
-
-    return response
+    return fabric_api.do_request(args, data=payload)
 
 
 def acl_get_for_connection(args):
@@ -122,6 +104,4 @@ def acl_get_for_connection(args):
     args.uri = f"connections/{args.con_id}/roleAssignments/{args.id}"
     args.method = "get"
 
-    response = fabric_api.do_request(args)
-
-    return response
+    return fabric_api.do_request(args)

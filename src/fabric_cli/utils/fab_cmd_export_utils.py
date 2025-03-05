@@ -4,17 +4,8 @@ import os
 
 from fabric_cli.utils import fab_storage as utils_storage
 
-import json
-import os
-from fabric_cli.core import fab_constant
-from fabric_cli.core.fab_hiearchy import Item, OneLakeItem
-from fabric_cli.core.fab_types import ItemType
-from fabric_cli.utils import fab_handle_context as handle_context
-from fabric_cli.utils.fab_custom_exception import CustomError
-
 
 def decode_payload(item_def):
-
     # Check if item_def has the required structure
     if "definition" in item_def and "parts" in item_def["definition"]:
         for part in item_def["definition"]["parts"]:

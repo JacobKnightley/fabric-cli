@@ -33,19 +33,20 @@ For a list of commands available in the CLI, see the [Commands page](cheatsheet.
 | `-X, --method`      | HTTP method for `api` request                         |
 
 ###  Long-only flags
-| Flag               | Description                                           |
-|--------------------|-------------------------------------------------------|
-| `--disable`        | Disable the feature for `job`                         |
-| `--enable`         | Enable the feature for `job`                          |
-| `--extension`      | Specify file extension for `table load`               |
-| `--file`           | Specify file path for `table load`                    |
-| `--format`         | Specify the format for `table load`                   |
-| `--id`             | Specify the ID for `job`                              |
-| `--mode`           | Specify the operational mode for `table load`         |
-| `--retain_n_hours` | Retain specified hours for `table vacuum`             |
-| `--schedule`       | Set the job schedule for `job`                        |
-| `--show_headers`   | Turn headers on for `api`                             |
-| `--target`         | Specify the target for `ln`                           |
-| `--type`           | Specify the type  for `ln`                            |
-| `--vorder`         | Apply v-order for `table optimize`                    |
-| `--zorder`         | Apply Z-order indexing for `table optimize`           |
+| Flag               | Description                                             |
+|--------------------|---------------------------------------------------------|
+| `--disable`        | Disable the feature for `job`                           |
+| `--enable`         | Enable the feature for `job`                            |
+| `--extension`      | Specify file extension for `table load`                 |
+| `--file`           | Specify file path for `table load`                      |
+| `--format`         | Specify the format for `table load`                     |
+| `--id`             | Specify the ID for `job`                                |
+| `--mode`           | Specify the operational mode for `table load`           |
+| `--retain_n_hours` | Retain specified hours for `table vacuum`               |
+| `--schedule`       | Set the job schedule for `job`                          |
+| `--show_headers`   | Turn headers on for `api`                               |
+| `--target`         | Specify the target for `ln`                             |
+| `--timeout`        | Specify the timeout of the command in seconds for `job` |
+| `--type`           | Specify the type  for `ln`                              |
+| `--vorder`         | Apply v-order for `table optimize`                      |
+| `--zorder`         | Apply Z-order indexing for `table optimize`             |

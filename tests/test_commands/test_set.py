@@ -4,20 +4,20 @@ from unittest.mock import patch
 
 import pytest
 
+import fabric_cli.commands.fs.fab_fs_get as fab_get
+import fabric_cli.commands.fs.fab_fs_ln as fab_ln
+import fabric_cli.commands.fs.fab_fs_rm as fab_fs_rm
+import fabric_cli.commands.fs.fab_fs_set as fab_set
 import fabric_cli.core.fab_state_config as state_config
-import fabric_cli.fs.fab_fs_get as fab_get
-import fabric_cli.fs.fab_fs_ln as fab_ln
-import fabric_cli.fs.fab_fs_rm as fab_fs_rm
-import fabric_cli.fs.fab_fs_set as fab_set
 from fabric_cli.core import fab_constant as constant
+from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.core.fab_types import (
     ItemType,
     ITMutablePropMap,
     VirtualItemContainerType,
-    VirtualWorkspaceType,
+    VirtualWorkspaceType
 )
 from fabric_cli.utils import fab_handle_context as handle_context
-from fabric_cli.utils.fab_custom_exception import CustomError
 from tests.test_commands.data.models import EntityMetadata
 
 
@@ -30,7 +30,7 @@ class TestSET:
         # Reset mocks
         upsert_item_to_cache.reset_mock()
 
-        with pytest.raises(CustomError) as ex:
+        with pytest.raises(FabricCLIError) as ex:
             set(lakehouse.full_path, query="non_existent_query", input="new value")
 
         # Assert
@@ -101,7 +101,7 @@ class TestSET:
     def test_set_workspace_invalid_query_failure(
         self, workspace, upsert_workspace_to_cache
     ):
-        with pytest.raises(CustomError) as ex:
+        with pytest.raises(FabricCLIError) as ex:
             set(workspace.full_path, query="non_existent_query", input="new value")
 
         # Assert
@@ -177,7 +177,7 @@ class TestSET:
         mock_print_done.reset_mock()
         upsert_spark_pool_to_cache.reset_mock()
 
-        with pytest.raises(CustomError) as ex:
+        with pytest.raises(FabricCLIError) as ex:
             set(sparkpool.full_path, query="non_existent_query", input="new value")
 
         # Assert
@@ -241,7 +241,7 @@ class TestSET:
         mock_questionary_print.reset_mock()
         mock_print_done.reset_mock()
 
-        with pytest.raises(CustomError) as ex:
+        with pytest.raises(FabricCLIError) as ex:
             set(capacity.full_path, query="non_existent_query", input="new value")
 
         # Assert
@@ -287,7 +287,7 @@ class TestSET:
         mock_questionary_print.reset_mock()
         mock_print_done.reset_mock()
 
-        with pytest.raises(CustomError) as ex:
+        with pytest.raises(FabricCLIError) as ex:
             set(domain.full_path, query="non_existent_query", input="new value")
 
         # Assert
@@ -371,7 +371,7 @@ class TestSET:
         mock_questionary_print.reset_mock()
         mock_print_done.reset_mock()
 
-        with pytest.raises(CustomError) as ex:
+        with pytest.raises(FabricCLIError) as ex:
             set(shortcut.full_path, query="non_existent_query", input="new value")
 
         # Assert
@@ -416,7 +416,7 @@ class TestSET:
         mock_questionary_print.reset_mock()
         mock_print_done.reset_mock()
 
-        with pytest.raises(CustomError) as ex:
+        with pytest.raises(FabricCLIError) as ex:
             set(lakehouse.full_path + "/Files", query="description", input="new value")
 
         # Assert
@@ -432,7 +432,7 @@ class TestSET:
         mock_questionary_print.reset_mock()
         mock_print_done.reset_mock()
 
-        with pytest.raises(CustomError) as ex:
+        with pytest.raises(FabricCLIError) as ex:
             set(virtual_item.full_path, query="description", input="new value")
 
         # Assert
@@ -476,7 +476,7 @@ class TestSET:
                 ),
             )
 
-            with pytest.raises(CustomError) as ex:
+            with pytest.raises(FabricCLIError) as ex:
                 get(entity.full_path)
             assert ex.value.status_code in (constant.ERROR_NOT_FOUND, "EntityNotFound")
 

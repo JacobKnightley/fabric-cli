@@ -5,19 +5,19 @@ from unittest.mock import patch
 
 import pytest
 
+import fabric_cli.commands.fs.fab_fs_get as fab_get
+import fabric_cli.commands.fs.fab_fs_mkdir as fab_mkdir
+import fabric_cli.commands.fs.fab_fs_rm as fab_rm
 import fabric_cli.core.fab_state_config as state_config
-import fabric_cli.fs.fab_fs_get as fab_get
-import fabric_cli.fs.fab_fs_mkdir as fab_mkdir
-import fabric_cli.fs.fab_fs_rm as fab_rm
 from fabric_cli.client import (
     fab_api_item,
     fab_api_managedIdentity,
-    fab_api_managedPrivateEndpoint,
+    fab_api_managedPrivateEndpoint
 )
 from fabric_cli.core import fab_constant as constant
+from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.core.fab_types import ItemType, VirtualItemContainerType
 from fabric_cli.utils import fab_handle_context as handle_context
-from fabric_cli.utils.fab_custom_exception import CustomError
 from tests.test_commands.data.models import EntityMetadata
 from tests.test_commands.data.static_test_data import get_static_data
 from tests.test_commands.processors import generate_random_string
@@ -478,7 +478,7 @@ def _build_get_args(path, output=None, query=None, verbose=False):
 
 
 def _assert_not_found(full_path: str, status_code=constant.ERROR_NOT_FOUND):
-    with pytest.raises(CustomError) as e:
+    with pytest.raises(FabricCLIError) as e:
         get(full_path)
 
     if status_code:
@@ -488,7 +488,7 @@ def _assert_not_found(full_path: str, status_code=constant.ERROR_NOT_FOUND):
 def _assert_found(full_path: str):
     try:
         get(full_path)
-    except CustomError as e:
+    except FabricCLIError as e:
         pytest.fail(f"Expected {full_path} to exist, but got error: {e}")
 
 

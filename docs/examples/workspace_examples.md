@@ -39,7 +39,7 @@ fab:/$ cd ~
 ```
 
 ### Copying workspace items to another one
-Copy items from one workspace to another. Only [items supported by export](./item_examples.md#exporting-an-item-to-local) are included. Only works in `fab_mode = interactive`. Use `-f` to force.
+Copy items from one workspace to another. Only [items supported by export](./item_examples.md#exporting-an-item-to-local) are included. Only works in `mode = interactive`. Use `-f` to force.
 
 ```
 # interactive mode, copy items from one workspace to another one
@@ -62,7 +62,7 @@ fab:/$ exists ws1_.Workspace
 ```
 
 ### Exporting workspace items to Local
-Export items from a workspace to local directory. Only items with supporting definitions are included. See [items supported by export](./item_examples.md#exporting-an-item-to-local). Only works in `fab_mode = interactive`. Use `-f` to force.
+Export items from a workspace to local directory. Only items with supporting definitions are included. See [items supported by export](./item_examples.md#exporting-an-item-to-local). Only works in `mode = interactive`. Use `-f` to force.
 
 ```
 # interactive mode
@@ -74,7 +74,7 @@ x export: [NotSupported] Not supported in 'command_line' mode
 ```
 
 ### Exporting workspace items to Lakehouse
-Export items from a workspace to lakehouse. Only [items supported by export](./item_examples.md#exporting-an-item-to-lakehouse) are included. Only works in `fab_mode = interactive`. Use `-f` to force.
+Export items from a workspace to lakehouse. Only [items supported by export](./item_examples.md#exporting-an-item-to-lakehouse) are included. Only works in `mode = interactive`. Use `-f` to force.
 
 ```
 # interactive mode
@@ -126,21 +126,24 @@ fab:/$ ls ws1.Workspace
 fab:/$ ls ws1.Workspace -l
 fab:/$ ls ws1.Workspace -l -a
 ```
-Note: to keep those hidden elements always visible, use `config set fab_show_hidden true`, this eliminates the need for `-a` flag. 
+Note: to keep those hidden elements always visible, use `config set show_hidden true`, this eliminates the need for `-a` flag. 
 
 ### Creating a workspace
-Create a workspace. Use `capacityName` to specify capacity (default: CLI-configured capacity). Parameters are case insensitive.
+Create a workspace. Use `capacityName` to specify capacity (default: CLI-configured capacity). To create a workspace without a capacity use `capacityName=none`. Parameters are case insensitive.
 
 ```
-# uses CLI config `fab_default_capacity` by default
+# uses CLI config `default_capacity` by default
 fab:/$ create ws2.workspace
 
 # inline capacity name
 fab:/$ create ws3.workspace -P capacityname=capac1
+
+# create workspace without a capacity
+fab:/$ create ws4.workspace -P capacityname=none
 ```
 
 ### Moving workspace items to another one
-Move items from one workspace to another. Only [items supported by export](./item_examples.md#exporting-an-item-to-local) are included. Only works in `fab_mode = interactive`. Use `-f` to force.
+Move items from one workspace to another. Only [items supported by export](./item_examples.md#exporting-an-item-to-local) are included. Only works in `mode = interactive`. Use `-f` to force.
 
 ```
 # interactive mode, move items from one workspace to another one
@@ -160,7 +163,7 @@ Opening 'ws1.Workspace' in the web browser...
 ```
 
 ### Remove a workspace and underlying items
-Remove a workspace and its items. Use `-f` to delete the entire workspace, including all items (use with caution). Without `-f`, select specific items to remove. Multi-item deletion works only in `fab_mode = interactive`.
+Remove a workspace and its items. Use `-f` to delete the entire workspace, including all items (use with caution). Without `-f`, select specific items to remove. Multi-item deletion works only in `mode = interactive`.
 
 ```
 # interactive mode, select items to remove

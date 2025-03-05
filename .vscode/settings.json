@@ -7,5 +7,11 @@
     "python.testing.autoTestDiscoverOnSaveEnabled": true,
     "files.associations": {
         "*.coveragerc": "ini"
-    }
+    },
+    "editor.formatOnSave": true,
+    "editor.defaultFormatter": "ms-python.black-formatter",
+    "editor.codeActionsOnSave": {
+        "source.organizeImports": true
+    },
+    "isort.args": ["--profile", "black", "--multi-line", "3", "--lines-between-types", "0", "--remove-redundant-aliases"]
 }

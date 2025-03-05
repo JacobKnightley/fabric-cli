@@ -3,13 +3,13 @@ import re
 from functools import wraps
 
 from fabric_cli.client import fab_api_item as item_api
+from fabric_cli.commands.fs import fab_fs_export as fs_export
 from fabric_cli.core import fab_constant, fab_state_config
-from fabric_cli.core.fab_context import Context
 from fabric_cli.core.fab_commands import Command
+from fabric_cli.core.fab_context import Context
+from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.core.fab_hiearchy import FabricElement, Item, OneLakeItem
 from fabric_cli.core.fab_types import ItemType, format_mapping
-from fabric_cli.fs import fab_fs_export as fs_export
-from fabric_cli.utils.fab_custom_exception import CustomError
 
 
 # General utils
@@ -65,7 +65,7 @@ def get_dict_from_params(params, max_depth=2):
 
         matches = re.findall(pattern, norm_params)
         if not matches:
-            raise CustomError(
+            raise FabricCLIError(
                 f"Invalid parameter format: {norm_params}",
                 fab_constant.ERROR_INVALID_INPUT,
             )
@@ -130,9 +130,9 @@ def get_item_with_definition(item: Item, args, decode=True, obtain_definition=Tr
     args.force = True
     args.ws_id = item.get_workspace_id()
     args.id = item.get_id()
+    args.item_uri = format_mapping.get(item.get_item_type(), "items")
 
     if not obtain_definition:
-        args.item_uri = format_mapping.get(item.get_item_type(), "items")
         response = item_api.get_item(args, item_uri=True)
         item_def = json.loads(response.text)
     else:
@@ -140,13 +140,12 @@ def get_item_with_definition(item: Item, args, decode=True, obtain_definition=Tr
             # Obtain item + definition
             item.check_command_support(Command.FS_EXPORT)
             item_def = fs_export._export_item(
-                item, args, do_export=False, decode=decode
+                item, args, do_export=False, decode=decode, item_uri=True
             )
-        except CustomError as e:
+        except FabricCLIError as e:
             # Fallback
             if e.status_code == fab_constant.WARNING_UNSUPPORTED_COMMAND:
                 # Obtain item
-                args.item_uri = format_mapping.get(item.get_item_type(), "items")
                 response = item_api.get_item(args, item_uri=True)
                 item_def = json.loads(response.text)
             else:
@@ -159,14 +158,17 @@ def get_capacity_settings(params={}):
 
     az_subscription_id = params.get(
         "subscriptionid",
-        fab_state_config.get_config(fab_constant.FAB_DEFAULT_AZ_SUBSCRIPTION_ID),
+        fab_state_config.get_config(
+            fab_constant.FAB_DEFAULT_AZ_SUBSCRIPTION_ID),
     )
     az_resource_group = params.get(
         "resourcegroup",
-        fab_state_config.get_config(fab_constant.FAB_DEFAULT_AZ_RESOURCE_GROUP),
+        fab_state_config.get_config(
+            fab_constant.FAB_DEFAULT_AZ_RESOURCE_GROUP),
     )
     az_default_location = params.get(
-        "location", fab_state_config.get_config(fab_constant.FAB_DEFAULT_AZ_LOCATION)
+        "location", fab_state_config.get_config(
+            fab_constant.FAB_DEFAULT_AZ_LOCATION)
     )
     az_default_admin = params.get(
         "admin", fab_state_config.get_config(fab_constant.FAB_DEFAULT_AZ_ADMIN)
@@ -174,23 +176,23 @@ def get_capacity_settings(params={}):
     sku = params.get("sku", "F2")
 
     if not az_subscription_id:
-        raise CustomError(
-            "Azure subscription ID is not set. Pass it with -P subscriptionId=<subscription_id> or set it with 'config set fab_default_az_subscription_id <subscription_id>'",
+        raise FabricCLIError(
+            "Azure subscription ID is not set. Pass it with -P subscriptionId=<subscription_id> or set it with 'config set default_az_subscription_id <subscription_id>'",
             fab_constant.ERROR_INVALID_INPUT,
         )
     if not az_resource_group:
-        raise CustomError(
-            "Azure resource group is not set. Pass it with -P resourceGroup=<resource_group> or set it with 'config set fab_default_az_resource_group <resource_group>'",
+        raise FabricCLIError(
+            "Azure resource group is not set. Pass it with -P resourceGroup=<resource_group> or set it with 'config set default_az_resource_group <resource_group>'",
             fab_constant.ERROR_INVALID_INPUT,
         )
     if not az_default_location:
-        raise CustomError(
-            "Azure default location is not set. Pass it with -P location=<location> or set it with 'config set fab_default_az_location <location>'",
+        raise FabricCLIError(
+            "Azure default location is not set. Pass it with -P location=<location> or set it with 'config set default_az_location <location>'",
             fab_constant.ERROR_INVALID_INPUT,
         )
     if not az_default_admin:
-        raise CustomError(
-            "Azure default admin is not set. Pass it with -P admin=<admin> or set it with 'config set fab_default_az_admin <admin>'",
+        raise FabricCLIError(
+            "Azure default admin is not set. Pass it with -P admin=<admin> or set it with 'config set default_az_admin <admin>'",
             fab_constant.ERROR_INVALID_INPUT,
         )
 

@@ -71,6 +71,7 @@ commands:
           - kql_database
           - mirrored_database
           - semantic_model
+          - sql_database
       vacuum:
   
   fs:
@@ -138,7 +139,8 @@ commands:
       cp:
         supported_elements:
           - workspace
-          #- onelake
+          - onelake
+          - local_path
         supported_items: # same as export
           - report
           - spark_job_definition
@@ -165,6 +167,7 @@ commands:
           - item
           - virtual_item
           - virtual_workspace_item
+          - onelake
       exists:
         supported_elements:
           - workspace
@@ -195,6 +198,7 @@ commands:
           - mirrored_database
           - reflex
           - eventstream
+          - mounted_data_factory
       import:
         supported_items:
           - report
@@ -209,6 +213,8 @@ commands:
           - mirrored_database
           - reflex
           - eventstream
+          - mounted_data_factory
+          - environment
       get:
         supported_elements:
           - workspace
@@ -253,7 +259,7 @@ commands:
         supported_elements: 
           - workspace
           - item
-          # - onelake
+          - onelake
         supported_items:
           - spark_pool
           - capacity

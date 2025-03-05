@@ -8,7 +8,7 @@ from requests import RequestException
 
 from fabric_cli.core import fab_logger as logger
 from fabric_cli.core import fab_state_config
-from fabric_cli.utils.fab_custom_exception import CustomError
+from fabric_cli.core.fab_exceptions import FabricCLIError
 
 
 def test_log_error():
@@ -16,10 +16,10 @@ def test_log_error():
 
     logger.log_error("This is an error message with a command", "command")
 
-    logger.log_error(CustomError("This is a custom error message", 500))
+    logger.log_error(FabricCLIError("This is a custom error message", 500))
 
     logger.log_error(
-        CustomError("This is a custom error message with a command", 500), "command"
+        FabricCLIError("This is a custom error message with a command", 500), "command"
     )
 
 

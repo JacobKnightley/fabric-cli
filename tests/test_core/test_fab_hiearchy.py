@@ -1,9 +1,9 @@
 import pytest
 
-from fabric_cli.core import fab_constant
+import fabric_cli.core.fab_constant as fab_constant
+from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.core.fab_hiearchy import *
 from fabric_cli.core.fab_types import *
-from fabric_cli.utils.fab_custom_exception import CustomError
 
 
 def test_create_tenant():
@@ -36,7 +36,7 @@ def test_create_workspace():
 def test_create_invalid_workspace():
     tenant = Tenant(name="tenant_name", id="0000")
 
-    with pytest.raises(CustomError) as e:
+    with pytest.raises(FabricCLIError) as e:
         Workspace(
             name="workspace_name", id="workspace_id", parent=tenant, type="Invalid"
         )
@@ -62,7 +62,7 @@ def test_create_virtual_workspace():
 def test_create_invalid_virtual_workspace():
     tenant = Tenant(name="tenant_name", id="0000")
 
-    with pytest.raises(CustomError) as e:
+    with pytest.raises(FabricCLIError) as e:
         VirtualWorkspace(name="_invalid", id="workspace_id", parent=tenant)
     assert e.value.status_code == fab_constant.WARNING_INVALID_WORKSPACE_TYPE
 
@@ -92,7 +92,7 @@ def test_create_item():
     item.check_command_support(Command.FS_CD)
 
     # Raise error on unsupported command
-    with pytest.raises(CustomError) as e:
+    with pytest.raises(FabricCLIError) as e:
         item.check_command_support(Command.ACL_SET)
     assert e.value.status_code == fab_constant.WARNING_UNSUPPORTED_COMMAND
 
@@ -103,7 +103,7 @@ def test_create_invalid_item():
         name="workspace_name", id="workspace_id", parent=tenant, type="Workspace"
     )
 
-    with pytest.raises(CustomError) as e:
+    with pytest.raises(FabricCLIError) as e:
         Item(
             name="item_name",
             id="item_id",
@@ -112,7 +112,7 @@ def test_create_invalid_item():
         )
     assert e.value.status_code == fab_constant.WARNING_INVALID_ITEM_TYPE
 
-    with pytest.raises(CustomError) as e:
+    with pytest.raises(FabricCLIError) as e:
         Item(
             name="item_name",
             id=None,
@@ -183,53 +183,80 @@ def test_create_onelakeelement():
         parent=workspace,
         item_type="Lakehouse",
     )
-    onelake = OneLakeItem(
+    onelake_root = OneLakeItem(
+        name="Files",
+        id="0000",
         parent=item,
-        nested_type=OneLakeItemType.FILE,
-        local_path="Files/path/to/file.csv",
+        nested_type=OneLakeItemType.FOLDER,
     )
-    assert onelake.get_parent() == item
-    assert onelake.get_tenant_id() == "0000"
-    assert onelake.get_tenant_name() == "tenant_name.Tenant"
-    assert onelake.get_workspace_id() == "workspace_id"
-    assert onelake.get_workspace_name() == "workspace_name.Workspace"
-    assert onelake.get_item_id() == "item_id"
-    assert onelake.get_item_name() == "item_name.Lakehouse"
-    assert onelake.get_item_type() == ItemType.LAKEHOUSE
-    assert onelake.get_id() == None
-    assert onelake.get_name() == None
-    assert onelake.get_type() == FabricElementType.ONELAKE
-    assert onelake.get_nested_type() == OneLakeItemType.FILE
+    onelake_folder = OneLakeItem(
+        name="some_folder",
+        id="0000",
+        parent=onelake_root,
+        nested_type=OneLakeItemType.FOLDER,
+    )
+    onelake_file = OneLakeItem(
+        name="file.csv",
+        id = "0000",
+        parent=onelake_folder,
+        nested_type=OneLakeItemType.FILE,
+    )
+
+    assert onelake_file.get_parent() == onelake_folder
+    assert onelake_file.get_tenant_id() == "0000"
+    assert onelake_file.get_tenant_name() == "tenant_name.Tenant"
+    assert onelake_file.get_workspace_id() == "workspace_id"
+    assert onelake_file.get_workspace_name() == "workspace_name.Workspace"
+    assert onelake_file.get_item() == item
+    assert onelake_file.get_item_id() == "item_id"
+    assert onelake_file.get_item_name() == "item_name.Lakehouse"
+    assert onelake_file.get_item_type() == ItemType.LAKEHOUSE
+    assert onelake_file.get_id() == "0000"
+    assert onelake_file.get_name() == "file.csv"
+    assert onelake_file.get_type() == FabricElementType.ONELAKE
+    assert onelake_file.get_nested_type() == OneLakeItemType.FILE
     assert (
-        onelake.get_path()
-        == "/workspace_name.Workspace/item_name.Lakehouse/Files/path/to/file.csv"
+        onelake_file.get_path()
+        == "/workspace_name.Workspace/item_name.Lakehouse/Files/some_folder/file.csv"
     )
-    assert onelake.get_local_path() == "Files/path/to/file.csv"
-    assert onelake.check_command_support(Command.FS_EXISTS)
-    assert onelake.get_path_id() == "/workspace_id/item_id/Files/path/to/file.csv"
+    assert onelake_file.get_local_path() == "Files/some_folder/file.csv"
+    assert onelake_file.check_command_support(Command.FS_EXISTS)
+    assert onelake_file.get_path_id() == "/workspace_id/item_id/Files/some_folder/file.csv"
+    assert onelake_file.get_root_folder() == "Files"
+    assert onelake_file.is_shortcut_path() == False
+    
     onelake_copy = OneLakeItem(
-        parent=item,
+        name="file.csv",
+        id = "0000",
+        parent=onelake_folder,
         nested_type=OneLakeItemType.FILE,
-        local_path="Files/path/to/file.csv",
     )
-    assert onelake == onelake_copy
+    assert onelake_file == onelake_copy
 
     # Different path
-    onelake_copy = OneLakeItem(
-        parent=item,
-        nested_type=OneLakeItemType.FILE,
-        local_path="Files/different/path/to/file.csv",
+    onelake_different_folder = OneLakeItem(
+        name="different_folder",
+        id="0000",
+        parent=onelake_root,
+        nested_type=OneLakeItemType.FOLDER,
     )
-    assert onelake != onelake_copy
+    onelake_copy = OneLakeItem(
+        name="file.csv",
+        id = "0000",
+        parent=onelake_different_folder,
+        nested_type=OneLakeItemType.FILE,
+    )
+    assert onelake_file != onelake_copy
 
     # Different type
     onelake_copy = OneLakeItem(
-        parent=item,
+        name="file.csv",
+        id = "0000",
+        parent=onelake_folder,
         nested_type=OneLakeItemType.TABLE,
-        local_path="Tables/path/to/table.csv",
     )
 
-    assert onelake != onelake_copy
+    assert onelake_file != onelake_copy
 
 
 def test_create_invalid_virtualworkspace_item_type():
@@ -238,7 +265,7 @@ def test_create_invalid_virtualworkspace_item_type():
         name=".capacities", id="virtual_workspace_id", parent=tenant
     )
 
-    with pytest.raises(CustomError) as e:
+    with pytest.raises(FabricCLIError) as e:
         VirtualWorkspaceItem(
             name="c01",
             id="virtual_item_id",
@@ -251,7 +278,7 @@ def test_create_invalid_virtualworkspace_item_type():
 def test_create_invalid_virtualworkspace():
     tenant = Tenant(name="tenant_name", id="0000")
 
-    with pytest.raises(CustomError) as e:
+    with pytest.raises(FabricCLIError) as e:
         VirtualWorkspace(name="_invalid", id="workspace_id", parent=tenant)
     assert e.value.status_code == fab_constant.WARNING_INVALID_WORKSPACE_TYPE
 
@@ -262,7 +289,7 @@ def test_create_invalid_virtual_item_container():
         name="workspace_name", id="workspace_id", parent=tenant, type="Personal"
     )
 
-    with pytest.raises(CustomError) as e:
+    with pytest.raises(FabricCLIError) as e:
         VirtualItemContainer(name="invalid", id=None, parent=workspace)
     assert e.value.status_code == fab_constant.WARNING_INVALID_ITEM_TYPE
 
@@ -273,7 +300,7 @@ def test_create_invalid_virtual_item():
         name="workspace_name", id="workspace_id", parent=tenant, type="Workspace"
     )
 
-    with pytest.raises(CustomError) as e:
+    with pytest.raises(FabricCLIError) as e:
         VirtualItem(
             name="myFolder",
             id="virtual_item_id",
@@ -298,7 +325,7 @@ def test_command_support():
     lakehouse_item.check_command_support(Command.FS_CD)
 
     # Raise error on unsupported command for missing support
-    with pytest.raises(CustomError) as e:
+    with pytest.raises(FabricCLIError) as e:
         lakehouse_item.check_command_support(Command.ACL_SET)
     assert e.value.status_code == fab_constant.WARNING_UNSUPPORTED_COMMAND
 
@@ -311,7 +338,7 @@ def test_command_support():
     # Case of explicit supported item for command
     report_item.check_command_support(Command.FS_IMPORT)
     # Case of explicit unsupported item for command
-    with pytest.raises(CustomError) as e:
+    with pytest.raises(FabricCLIError) as e:
         report_item.check_command_support(Command.FS_START)
     assert e.value.status_code == fab_constant.WARNING_UNSUPPORTED_COMMAND
 
@@ -426,7 +453,7 @@ def test_get_item_payloads():
     assert report.get_payload(_base_payload) == _expected_payload
 
     # Unsuported item
-    with pytest.raises(CustomError) as e:
+    with pytest.raises(FabricCLIError) as e:
         unsupported_item = Item(
             name="item_name",
             id="item_id",

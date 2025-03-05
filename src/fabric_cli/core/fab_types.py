@@ -1,8 +1,8 @@
 from enum import Enum, auto
 from typing import List
 
-from fabric_cli.core import fab_constant
-from fabric_cli.utils.fab_custom_exception import CustomError
+import fabric_cli.core.fab_constant as fab_constant
+from fabric_cli.core.fab_exceptions import FabricCLIError
 
 ####################################################################################################
 # Fabric Element Types and Sub-Types                                                               #
@@ -19,6 +19,7 @@ class FabricElementType(Enum):
     VIRTUAL_ITEM = auto()
     VIRTUAL_WORKSPACE_ITEM = auto()
     ONELAKE = auto()
+    LOCAL_PATH = auto()
 
     def __str__(self):
         """Return the camel case name of the enum, removing the underscores.
@@ -47,7 +48,7 @@ class FabricElementType(Enum):
                     return FabricElementType.VIRTUAL_ITEM_CONTAINER
                 except Exception:
                     pass
-                raise CustomError(
+                raise FabricCLIError(
                     f"{elem_type_str} is not a valid Fabric Element",
                     fab_constant.WARNING_INVALID_ELEMENT_TYPE,
                 )
@@ -68,7 +69,7 @@ class FabricElementType(Enum):
                     return FabricElementType.VIRTUAL_WORKSPACE_ITEM
                 except Exception:
                     pass
-                raise CustomError(
+                raise FabricCLIError(
                     f"{elem_type_str} is not a valid Fabric Element",
                     fab_constant.WARNING_INVALID_ELEMENT_TYPE,
                 )
@@ -92,7 +93,7 @@ class WorkspaceType(Enum):
         for item in cls:
             if item.value.lower() == ws_type_str.lower():
                 return item
-        raise CustomError(
+        raise FabricCLIError(
             f"{ws_type_str} is not a valid Fabric Workspace Type",
             fab_constant.WARNING_INVALID_WORKSPACE_TYPE,
         )
@@ -122,7 +123,7 @@ class VirtualWorkspaceType(Enum):
         for item in cls:
             if item.value.lower() == vws_type_str.lower():
                 return item
-        raise CustomError(
+        raise FabricCLIError(
             f"{vws_type_str} is not a valid FabricVirtualWorkspaceType",
             fab_constant.WARNING_INVALID_WORKSPACE_TYPE,
         )
@@ -136,7 +137,8 @@ class VirtualWorkspaceType(Enum):
 class _BaseItemType(Enum):
     @classmethod
     def from_string(cls, item_type_str):
-        raise NotImplementedError("This method must be implemented in the subclass.")
+        raise NotImplementedError(
+            "This method must be implemented in the subclass.")
 
 
 ##################################
@@ -164,7 +166,7 @@ class VirtualWorkspaceItemType(_BaseItemType):
         for item in cls:
             if str(item).lower() == item_type_str.lower():
                 return item
-        raise CustomError(
+        raise FabricCLIError(
             f"{item_type_str} is not a valid FabricItemType",
             fab_constant.WARNING_INVALID_ITEM_TYPE,
         )
@@ -205,7 +207,7 @@ class VirtualItemContainerType(Enum):
         for item in cls:
             if item.value.lower() == vws_type_str.lower():
                 return item
-        raise CustomError(
+        raise FabricCLIError(
             f"{vws_type_str} is not a valid FabricVirtualItemContainerType.",
             fab_constant.WARNING_INVALID_ITEM_TYPE,
         )
@@ -234,7 +236,7 @@ class VirtualItemType(_BaseItemType):
         for item in cls:
             if str(item).lower() == item_type_str.lower():
                 return item
-        raise CustomError(
+        raise FabricCLIError(
             f"{item_type_str} is not a valid FabricItemType",
             fab_constant.WARNING_INVALID_ITEM_TYPE,
         )
@@ -263,8 +265,8 @@ class ItemType(_BaseItemType):
     # COPYJOB = "CopyJob"
     # EXPLORATION = "Exploration"
     GRAPHQLAPI = "GraphQLApi"
-    # MOUNTED_DATA_FACTORY = "MountedDataFactory"
-    # SQL_DATABASE = "SQLDatabase"
+    MOUNTED_DATA_FACTORY = "MountedDataFactory"
+    SQL_DATABASE = "SQLDatabase"
     # RETAIL_DATA_MANAGER = "RetailDataManager"
     # HEALTHCARE_DATA_SOLUTION = "Healthcaredatasolution"
     # SUSTAINABILITY_DATA_SOLUTION = "SustainabilityDataSolution"
@@ -302,7 +304,7 @@ class ItemType(_BaseItemType):
         for item in cls:
             if item.value.lower() == item_type_str.lower():
                 return item
-        raise CustomError(
+        raise FabricCLIError(
             f"{item_type_str} is not a valid FabricItemType.",
             fab_constant.WARNING_INVALID_ITEM_TYPE,
         )
@@ -314,10 +316,11 @@ class ItemType(_BaseItemType):
 
 
 class OneLakeItemType(Enum):
+    FOLDER = auto()
     FILE = auto()
     TABLE = auto()
     SHORTCUT = auto()
-    OTHER = auto()
+    UNDEFINED = auto()
     # Add more one lake item types as needed
 
 
@@ -413,6 +416,28 @@ class MirroredDatabaseFolders(Enum):
     TABLES = "Tables"
 
 
+ItemFoldersMap: dict[ItemType, List[str]] = {
+    ItemType.LAKEHOUSE: [folder.value for folder in LakehouseFolders],
+    ItemType.WAREHOUSE: [folder.value for folder in WarehouseFolders],
+    ItemType.SEMANTIC_MODEL: [folder.value for folder in SemanticModelFolders],
+    ItemType.SPARK_JOB_DEFINITION: [folder.value for folder in SparkJobDefinitionFolders],
+    ItemType.KQL_DATABASE: [folder.value for folder in KQLDatabaseFolders],
+    ItemType.MIRRORED_DATABASE: [folder.value for folder in MirroredDatabaseFolders],
+    ItemType.MIRRORED_WAREHOUSE: [folder.value for folder in MirroredDatabaseFolders],
+}
+
+OnelakeWritableFolders = ["Files", "Libs", "Main"]
+
+ItemOnelakeWritableFoldersMap: dict[ItemType, List[str]] = {
+    ItemType.LAKEHOUSE: [folder.value for folder in LakehouseFolders if folder.value in OnelakeWritableFolders],
+    ItemType.WAREHOUSE: [folder.value for folder in WarehouseFolders if folder.value in OnelakeWritableFolders],
+    ItemType.SEMANTIC_MODEL: [folder.value for folder in SemanticModelFolders if folder.value in OnelakeWritableFolders],
+    ItemType.SPARK_JOB_DEFINITION: [folder.value for folder in SparkJobDefinitionFolders if folder.value in OnelakeWritableFolders],
+    ItemType.KQL_DATABASE: [folder.value for folder in KQLDatabaseFolders if folder.value in OnelakeWritableFolders],
+    ItemType.MIRRORED_DATABASE: [folder.value for folder in MirroredDatabaseFolders if folder.value in OnelakeWritableFolders],
+    ItemType.MIRRORED_WAREHOUSE: [folder.value for folder in MirroredDatabaseFolders if folder.value in OnelakeWritableFolders],
+}
+
 ####################################################################################################
 # Fabric Item Format Mapping                                                                           #
 ####################################################################################################
@@ -427,7 +452,7 @@ format_mapping = {
     # ItemType.COPYJOB: "copyjobs",
     # ItemType.EXPLORATION: "explorations",
     ItemType.GRAPHQLAPI: "graphqlapis",
-    # ItemType.MOUNTED_DATA_FACTORY: "mounteddatafactory",
+    ItemType.MOUNTED_DATA_FACTORY: "mounteddatafactories",
     # ItemType.RETAIL_DATA_MANAGER: "retaildatamanagers",
     # ItemType.HEALTHCARE_DATA_SOLUTION: "healthcaredatasolutions",
     # ItemType.SUSTAINABILITY_DATA_SOLUTION: "sustainabilitydatasolutions",
@@ -450,7 +475,7 @@ format_mapping = {
     ItemType.PAGINATED_REPORT: "paginatedReports",
     ItemType.REFLEX: "reflexes",
     ItemType.REPORT: "reports",
-    # ItemType.SQL_DATABASE: "sqlDatabases",
+    ItemType.SQL_DATABASE: "sqlDatabases",
     ItemType.SQL_ENDPOINT: "sqlEndpoints",
     ItemType.SEMANTIC_MODEL: "semanticModels",
     ItemType.SPARK_JOB_DEFINITION: "sparkJobDefinitions",
@@ -466,7 +491,7 @@ uri_mapping = {
     # ItemType.COPYJOB: "copyjobs",
     # ItemType.EXPLORATION: "explorations",
     ItemType.GRAPHQLAPI: "graphql",
-    # ItemType.MOUNTED_DATA_FACTORY: "mounteddatafactories",
+    ItemType.MOUNTED_DATA_FACTORY: "mounteddatafactories",
     # ItemType.RETAIL_DATA_MANAGER: "retail-data-manager",
     # ItemType.HEALTHCARE_DATA_SOLUTION: "health-data-manager",
     # ItemType.SUSTAINABILITY_DATA_SOLUTION: "sustainability-data-manager",
@@ -490,7 +515,7 @@ uri_mapping = {
     ItemType.REPORT: "reports",
     ItemType.SEMANTIC_MODEL: "datasets",
     ItemType.SPARK_JOB_DEFINITION: "sparkjobdefinitions",
-    # ItemType.SQL_DATABASE: "sqldatabases",
+    ItemType.SQL_DATABASE: "sqldatabases",
     ItemType.SQL_ENDPOINT: "lakewarehouses",
     ItemType.WAREHOUSE: "datawarehouses",
 }

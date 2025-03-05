@@ -153,7 +153,7 @@ $ fab -c "label [subcommand] <path> [flags]"
 
 | Subcommand | Description | Example |
 |---------|-------------|---------|
-| `list-local` | List labels from `fab_local_definition_labels` setting | `label list-local` |
+| `list-local` | List labels from `local_definition_labels` setting | `label list-local` |
 | `set` |  Set a sensitivity label | `label set <path> [-n <label_name>] [-f]` |
 | `rm` (del) | Remove a sensitivity label | `label rm <path> [-f]` |
 
@@ -171,7 +171,7 @@ $ label set /ws1.workspace/nb1.notebook -n Non-Business -f
 # remove label
 $ label rm /ws1.workspace/nb1.notebook
 ```
-**Note**: To use labels seamlessly, the CLI requires a local JSON file mapping label IDs to names. Set its path with: `config set fab_local_definition_labels <json_path>`.
+**Note**: To use labels seamlessly, the CLI requires a local JSON file mapping label IDs to names. Set its path with: `config set local_definition_labels <json_path>`.
 
 See [more usage examples](./examples/label_examples.md).
 
@@ -185,7 +185,7 @@ $ fab -c "job [subcommand] <path> [flags]"
 | Subcommand | Description | Example |
 |---------|-------------|---------|
 | `start` | Start an item (async) | `job start <path> [-i <json_path>]` |
-| `run` | Run an item (sync) | `job run <path> [-i <json_path>]` |
+| `run` | Run an item (sync) | `job run <path> [-i <json_path>] [--timeout <seconds>]` |
 | `run-cancel` | Cancel an item run | `job run-cancel <path> [--id <id>]` |
 | `run-list` | Retrieve the status of an item or sheduled job run | `job run-list <path> [--schedule]` |
 | `run-update` | Update a scheduled job | `job run-update <path> [--id <id>] [-i <json_path>] [--type <type>] [--interval <interval>] [--start <utc_timestamp>] [--end <utc_timestamp>] [--days <days>] [--enable] [--disable]` |
@@ -198,6 +198,7 @@ Flags:
 - `--id` : Job Schedule or Execution ID.
 - `-i, --input` : [Optional] JSON payload, inline or path. *Required for `run-sch`.
 - `--schedule` : [Optional] Schedule runs.
+- `--timeout`: [Optional] Timeout in seconds for synchronous run command.
 - `--type`: [Optional] Type of schedule (cron, daily, weekly) *Required for `run-sch` if input missing.
 - `--interval`: [Optional] Interval in minutes or time list.
 - `--start`: [Optional] Start date and time in UTC.
@@ -313,7 +314,7 @@ $ fab -c "auth [subcommand] [flags]"
 | `logout` | Log out of a Fabric account | `auth logout` |
 | `status` | Display active account and authentication state | `auth status` |
 
-The default authentication mode uses an interactive web-based browser flow. Once complete, the authentication token is stored in an encrypted file in the package's installation directory. If OS encryption isn't available, you can store the token in plain text by setting `config set fab_encryption_fallback_enabled true`. This token enables future requests, so ensure the file has proper permissions to prevent unauthorized access.
+The default authentication mode uses an interactive web-based browser flow. Once complete, the authentication token is stored in an encrypted file in the package's installation directory. If OS encryption isn't available, you can store the token in plain text by setting `config set encryption_fallback_enabled true`. This token enables future requests, so ensure the file has proper permissions to prevent unauthorized access.
 
 Alternatively, fab can use the authentication token found in environment variables. This method is most suitable for "headless" use of fab such as in automation. Set `FAB_TOKEN`, `FAB_TOKEN_ONELAKE`, `FAB_TOKEN_AZURE` and `FAB_TENANT_ID` [environment variables] - see all [environment variables](environment.md#environment-variables).
 
@@ -351,10 +352,10 @@ Examples:
 
 ```
 # get current CLI mode
-$ config get fab_mode
+$ config get mode
 
 # switch to command line mode
-$ config set fab_mode command_line
+$ config set mode command_line
 
 # clear cache
 $ config clear-cache

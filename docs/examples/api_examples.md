@@ -54,7 +54,7 @@ Interact with [Power BI REST API](https://learn.microsoft.com/rest/api/power-bi/
 fab:/$ api -A powerbi groups/addb15df-4af9-44f2-9b8b-c65c0b6086cd/datasets
 
 # list groups
-fab:/$ api -A azure groups
+fab:/$ api -A powerbi groups
 ```
 
 >[See all examples](../examples.md)

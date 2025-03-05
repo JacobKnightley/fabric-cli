@@ -1,14 +1,15 @@
 import argparse
 import time
+
 import pytest
 
-import fabric_cli.fs.fab_fs_get as fab_get
-import fabric_cli.fs.fab_fs_start as fab_start
-import fabric_cli.fs.fab_fs_stop as fab_stop
+import fabric_cli.commands.fs.fab_fs_get as fab_get
+import fabric_cli.commands.fs.fab_fs_start as fab_start
+import fabric_cli.commands.fs.fab_fs_stop as fab_stop
 from fabric_cli.core import fab_constant as constant
+from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.core.fab_types import ItemType, VirtualWorkspaceType
 from fabric_cli.utils import fab_handle_context as handle_context
-from fabric_cli.utils.fab_custom_exception import CustomError
 
 
 class TestStart:
@@ -47,7 +48,7 @@ class TestStart:
         capacity = virtual_workspace_item_factory(VirtualWorkspaceType.CAPACITY)
 
         # Execute command
-        with pytest.raises(CustomError) as e:
+        with pytest.raises(FabricCLIError) as e:
             start(capacity.full_path)
 
         # Assert
@@ -95,7 +96,7 @@ class TestStart:
         # The status is Initializing, so we need to wait until it is Running
         time.sleep(30)
         # Execute command
-        with pytest.raises(CustomError) as e:
+        with pytest.raises(FabricCLIError) as e:
             start(mirrored_db.full_path)
 
         # Assert

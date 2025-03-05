@@ -14,7 +14,7 @@ setup(
     include_package_data=True,
     package_data={
         "fabric_cli.core.fab_config": ["command_support.yaml"],
-        "fabric_cli.fs": ["payloads/*"],
+        "fabric_cli.commands.fs": ["payloads/*"],
     },
     install_requires=[
         "msal",

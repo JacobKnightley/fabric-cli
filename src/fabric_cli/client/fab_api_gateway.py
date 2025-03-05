@@ -8,9 +8,7 @@ def create_gateway(args, payload):
     args.uri = "gateways"
     args.method = "post"
 
-    response = fabric_api.do_request(args, data=payload)
-
-    return response
+    return fabric_api.do_request(args, data=payload)
 
 
 def get_gateway(args):
@@ -19,9 +17,7 @@ def get_gateway(args):
     args.uri = f"gateways/{args.id}"
     args.method = "get"
 
-    response = fabric_api.do_request(args)
-
-    return response
+    return fabric_api.do_request(args)
 
 
 def update_gateway(args, payload):
@@ -30,9 +26,7 @@ def update_gateway(args, payload):
     args.uri = f"gateways/{args.id}"
     args.method = "patch"
 
-    response = fabric_api.do_request(args, data=payload)
-
-    return response
+    return fabric_api.do_request(args, data=payload)
 
 
 def delete_gateway(args, bypass_confirmation=False):
@@ -50,21 +44,19 @@ def list_gateways(args):
     args.uri = "gateways"
     args.method = "get"
 
-    response = fabric_api.do_request(args)
-
-    return response
+    return fabric_api.do_request(args)
 
 
 # Members
+
+
 def update_gateway_member(args, payload):
     """https://learn.microsoft.com/en-us/rest/api/fabric/core/gateways/update-gateway-member?tabs=HTTP"""
 
     args.uri = f"gateways/{args.id}/members/{args.member_id}"
     args.method = "patch"
 
-    response = fabric_api.do_request(args, data=payload)
-
-    return response
+    return fabric_api.do_request(args, data=payload)
 
 
 def list_gateway_members(args):
@@ -73,9 +65,7 @@ def list_gateway_members(args):
     args.uri = f"gateways/{args.id}/members"
     args.method = "get"
 
-    response = fabric_api.do_request(args)
-
-    return response
+    return fabric_api.do_request(args)
 
 
 def delete_gateway_member(args, bypass_confirmation=False):
@@ -88,15 +78,15 @@ def delete_gateway_member(args, bypass_confirmation=False):
 
 
 # ACLs
+
+
 def acl_list_from_gateway(args):
     """https://learn.microsoft.com/en-us/rest/api/fabric/core/gateways/list-gateway-role-assignments?tabs=HTTP"""
 
     args.uri = f"gateways/{args.gw_id}/roleAssignments"
     args.method = "get"
 
-    response = fabric_api.do_request(args)
-
-    return response
+    return fabric_api.do_request(args)
 
 
 def acl_delete_from_gateway(args):
@@ -105,9 +95,7 @@ def acl_delete_from_gateway(args):
     args.uri = f"gateways/{args.gw_id}/roleAssignments/{args.id}"
     args.method = "delete"
 
-    response = fabric_api.do_request(args)
-
-    return response
+    return fabric_api.do_request(args)
 
 
 def acl_add_for_gateway(args, payload):
@@ -116,9 +104,7 @@ def acl_add_for_gateway(args, payload):
     args.uri = f"gateways/{args.gw_id}/roleAssignments"
     args.method = "post"
 
-    response = fabric_api.do_request(args, data=payload)
-
-    return response
+    return fabric_api.do_request(args, data=payload)
 
 
 def acl_update_for_gateway(args, payload):
@@ -127,9 +113,7 @@ def acl_update_for_gateway(args, payload):
     args.uri = f"gateways/{args.gw_id}/roleAssignments/{args.id}"
     args.method = "patch"
 
-    response = fabric_api.do_request(args, data=payload)
-
-    return response
+    return fabric_api.do_request(args, data=payload)
 
 
 def acl_get_for_gateway(args):
@@ -138,6 +122,4 @@ def acl_get_for_gateway(args):
     args.uri = f"gateways/{args.gw_id}/roleAssignments/{args.id}"
     args.method = "get"
 
-    response = fabric_api.do_request(args)
-
-    return response
+    return fabric_api.do_request(args)

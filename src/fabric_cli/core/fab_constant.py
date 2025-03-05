@@ -10,7 +10,7 @@ API_USER_AGENT_TEST = "ms-fabric-cli-test"
 WEB_URI = "https://app.powerbi.com/groups"
 
 # Versioning
-FAB_VERSION = "0.1.6"  # change pyproject.toml version too, this must be aligned
+FAB_VERSION = "0.1.7"  # change pyproject.toml version too, this must be aligned
 
 # Scopes
 SCOPE_FABRIC_DEFAULT = ["https://analysis.windows.net/powerbi/api/.default"]
@@ -41,25 +41,29 @@ AUTH_KEYS = {
 }
 
 # Other constants
-FAB_DEFAULT_EXPERIENCE = "data-engineering"
+FAB_CAPACITY_NAME_NONE = "none"
+FAB_DEFAULT_OPEN_EXPERIENCE_FABRIC = "fabric-developer"
+FAB_DEFAULT_OPEN_EXPERIENCE_POWERBI = "power-bi"
 FAB_DEFAULT_CAPACITY_ID = "fab_default_capacity_id"
 FAB_MODE_INTERACTIVE = "interactive"
 FAB_MODE_COMMANDLINE = "command_line"
 
 # CLI settings
-FAB_MODE = "fab_mode"
-FAB_DEBUG_ENABLED = "fab_debug_enabled"
-FAB_CACHE_ENABLED = "fab_cache_enabled"
-FAB_SHOW_HIDDEN = "fab_show_hidden"
-FAB_ENCRYPTION_FALLBACK_ENABLED = "fab_encryption_fallback_enabled"
-FAB_LOCAL_DEFINITION_LABELS = "fab_local_definition_labels"
-FAB_LOCAL_COMMAND_YAML = "fab_local_command_yaml"
-FAB_DEFAULT_CAPACITY = "fab_default_capacity"
-FAB_DEFAULT_AZ_SUBSCRIPTION_ID = "fab_default_az_subscription_id"
-FAB_DEFAULT_AZ_RESOURCE_GROUP = "fab_default_az_resource_group"
-FAB_DEFAULT_AZ_LOCATION = "fab_default_az_location"
-FAB_DEFAULT_AZ_ADMIN = "fab_default_az_admin"
-# FAB_OUTPUT = "fab_output"
+FAB_MODE = "mode"
+FAB_CACHE_ENABLED = "cache_enabled"
+FAB_DEBUG_ENABLED = "debug_enabled"
+FAB_ENCRYPTION_FALLBACK_ENABLED = "encryption_fallback_enabled"
+FAB_SHOW_HIDDEN = "show_hidden"
+FAB_LOCAL_DEFINITION_LABELS = "local_definition_labels"
+FAB_LOCAL_COMMAND_YAML = "local_command_yaml"
+FAB_DEFAULT_OPEN_EXPERIENCE = "default_open_experience"
+FAB_DEFAULT_CAPACITY = "default_capacity"
+FAB_DEFAULT_AZ_SUBSCRIPTION_ID = "default_az_subscription_id"
+FAB_DEFAULT_AZ_RESOURCE_GROUP = "default_az_resource_group"
+FAB_DEFAULT_AZ_LOCATION = "default_az_location"
+FAB_DEFAULT_AZ_ADMIN = "default_az_admin"
+FAB_JOB_CANCEL_ONTIMEOUT = "job_cancel_ontimeout"
+# FAB_OUTPUT = "output"
 
 CONFIG_KEYS = {
     FAB_MODE: [FAB_MODE_INTERACTIVE, FAB_MODE_COMMANDLINE],
@@ -68,14 +72,26 @@ CONFIG_KEYS = {
     FAB_CACHE_ENABLED: ["false", "true"],
     FAB_SHOW_HIDDEN: ["false", "true"],
     FAB_ENCRYPTION_FALLBACK_ENABLED: ["false", "true"],
+    FAB_JOB_CANCEL_ONTIMEOUT: ["false", "true"],
     FAB_LOCAL_DEFINITION_LABELS: [],
     FAB_LOCAL_COMMAND_YAML: [],
+    FAB_DEFAULT_OPEN_EXPERIENCE: ["fabric", "powerbi"],
     FAB_DEFAULT_CAPACITY: [],
     FAB_DEFAULT_AZ_SUBSCRIPTION_ID: [],
     FAB_DEFAULT_AZ_RESOURCE_GROUP: [],
     FAB_DEFAULT_AZ_LOCATION: [],
     FAB_DEFAULT_AZ_ADMIN: [],
     # Add more keys and their respective allowed values as needed
+}
+
+CONFIG_DEFAULT_VALUES = {
+    FAB_MODE: FAB_MODE_COMMANDLINE,
+    FAB_CACHE_ENABLED: "true",
+    FAB_JOB_CANCEL_ONTIMEOUT: "true",
+    FAB_DEBUG_ENABLED: "false",
+    FAB_SHOW_HIDDEN: "false",
+    FAB_ENCRYPTION_FALLBACK_ENABLED: "false",
+    FAB_DEFAULT_OPEN_EXPERIENCE: "fabric",
 }
 
 # Command descriptions
@@ -125,6 +141,7 @@ WARNING_INVALID_SPECIAL_CHARACTERS = (
     "Special caracters not supported for this item type"
 )
 WARNING_INVALID_LS_ONELAKE = "No more subdirectories supported for this item"
+WARNING_INVALID_JSON_FORMAT = "Invalid JSON format"
 WARNING_MKDIR_INVALID_ONELAKE = "Invalid paths. Only supported within /Files"
 WARNING_OPERATION_NO_RESULT = "Long Running Operation returned no result"
 WARNING_FABRIC_ADMIN_ROLE = "Requires Fabric admin role"
@@ -153,6 +170,12 @@ ERROR_ALREADY_EXISTS = "AlreadyExists"
 ERROR_MAX_RETRIES_EXCEEDED = "MaxRetriesExceeded"
 ERROR_ALREADY_RUNNING = "AlreadyRunning"
 ERROR_NOT_RUNNING = "NotRunning"
+
+# Exit codes
+EXIT_CODE_SUCCESS = 0
+EXIT_CODE_ERROR = 1
+EXIT_CODE_CANCELLED_OR_MISUSE_BUILTINS = 2
+EXIT_CODE_AUTHORIZATION_REQUIRED = 4
 
 # Contextual commands
 OS_COMMANDS = {

@@ -12,9 +12,9 @@ from msal_extensions import (
 from fabric_cli.core import fab_constant as con
 from fabric_cli.core import fab_logger
 from fabric_cli.core import fab_state_config as config
+from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.core.fab_hiearchy import Tenant
 from fabric_cli.utils import fab_ui as utils_ui
-from fabric_cli.utils.fab_custom_exception import CustomError
 
 # https://msal-python.readthedocs.io/en/latest/
 
@@ -74,7 +74,7 @@ class FabAuth:
                 os.environ["FAB_SPN_CLIENT_SECRET"],
             )
         elif "FAB_SPN_CLIENT_ID" in os.environ or "FAB_SPN_CLIENT_SECRET" in os.environ:
-            raise CustomError(
+            raise FabricCLIError(
                 "Both FAB_SPN_CLIENT_ID and FAB_SPN_CLIENT_SECRET should be set",
                 status_code=con.ERROR_AUTHENTICATION_FAILED,
             )
@@ -101,12 +101,11 @@ class FabAuth:
             fab_logger.log_debug(f"Error using encrypted cache: {e}")
 
             if config.get_config(con.FAB_ENCRYPTION_FALLBACK_ENABLED) == "true":
-                # fab_logger.log_warning("Using auth tokens in plain text")
                 # Fallback to non-encrypted file-based token cache
                 persistence = FilePersistence(self.cache_file)
             else:
-                raise CustomError(
-                    "Encrypted cache error. Enable plaintext auth token fallback with 'config set fab_encryption_fallback_enabled true'",
+                raise FabricCLIError(
+                    "Encrypted cache error. Enable plaintext auth token fallback with 'config set encryption_fallback_enabled true'",
                     status_code=con.ERROR_AUTHENTICATION_FAILED,
                 )
 
@@ -153,18 +152,18 @@ class FabAuth:
                     if "FAB_TOKEN_AZURE" in os.environ:
                         return os.environ["FAB_TOKEN_AZURE"]
                     else:
-                        raise CustomError(
+                        raise FabricCLIError(
                             f"You must set FAB_TOKEN_ONELAKE for operations against Azure APIs.",
                             status_code=con.ERROR_AUTHENTICATION_FAILED,
                         )
                 case _:
-                    raise CustomError(
+                    raise FabricCLIError(
                         f"Invalid scope: {scope}",
                         status_code=con.ERROR_AUTHENTICATION_FAILED,
                     )
 
         elif "FAB_TOKEN" in os.environ or "FAB_TOKEN_ONELAKE" in os.environ:
-            raise CustomError(
+            raise FabricCLIError(
                 "Both FAB_TOKEN and FAB_TOKEN_ONELAKE should be set",
                 status_code=con.ERROR_AUTHENTICATION_FAILED,
             )
@@ -189,7 +188,7 @@ class FabAuth:
 
     def set_access_mode(self, mode):
         if mode not in con.AUTH_KEYS[con.FAB_AUTH_MODE]:
-            raise CustomError(
+            raise FabricCLIError(
                 f"Invalid access mode: {mode}. Allowed values are: {con.AUTH_KEYS[con.FAB_AUTH_MODE]}",
                 status_code=con.ERROR_AUTHENTICATION_FAILED,
             )
@@ -254,7 +253,7 @@ class FabAuth:
             case con.SCOPE_AZURE_DEFAULT:
                 return con.FAB_TOKEN_AZURE in self._get_auth_info()
             case _:
-                raise CustomError(
+                raise FabricCLIError(
                     f"Invalid scope: {scope}",
                     status_code=con.ERROR_AUTHENTICATION_FAILED,
                 )
@@ -301,10 +300,22 @@ class FabAuth:
 
         self._save_auth()
 
+        # Reset to default values
+        config.set_config(con.FAB_CACHE_ENABLED,
+                          con.CONFIG_DEFAULT_VALUES[con.FAB_CACHE_ENABLED])
+        config.set_config(con.FAB_DEBUG_ENABLED,
+                          con.CONFIG_DEFAULT_VALUES[con.FAB_DEBUG_ENABLED])
+        config.set_config(con.FAB_SHOW_HIDDEN,
+                          con.CONFIG_DEFAULT_VALUES[con.FAB_SHOW_HIDDEN])
+        config.set_config(con.FAB_JOB_CANCEL_ONTIMEOUT,
+                          con.CONFIG_DEFAULT_VALUES[con.FAB_JOB_CANCEL_ONTIMEOUT])
+        config.set_config(con.FAB_DEFAULT_OPEN_EXPERIENCE,
+                          con.CONFIG_DEFAULT_VALUES[con.FAB_DEFAULT_OPEN_EXPERIENCE])
+
         # Reset settings
+        config.set_config(con.FAB_LOCAL_DEFINITION_LABELS, "")
         config.set_config(con.FAB_DEFAULT_CAPACITY, "")
         config.set_config(con.FAB_DEFAULT_CAPACITY_ID, "")
-        config.set_config(con.FAB_LOCAL_DEFINITION_LABELS, "")
 
         # Reset Azure settings
         config.set_config(con.FAB_DEFAULT_AZ_SUBSCRIPTION_ID, "")
@@ -317,7 +328,7 @@ class FabAuth:
         try:
             uuid.UUID(parameter_value)
         except ValueError:
-            raise CustomError(
+            raise FabricCLIError(
                 f"{parameter_name} must be a valid GUID",
-                status_code=con.ERROR_AUTHENTICATION_FAILED
+                status_code=con.ERROR_AUTHENTICATION_FAILED,
             )

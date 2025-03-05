@@ -2,13 +2,13 @@ import argparse
 
 import pytest
 
-import fabric_cli.fs.fab_fs_assign as fab_assign
-import fabric_cli.fs.fab_fs_unassign as fab_unassign
+import fabric_cli.commands.fs.fab_fs_assign as fab_assign
+import fabric_cli.commands.fs.fab_fs_unassign as fab_unassign
+from fabric_cli.commands.fs import fab_fs_get
 from fabric_cli.core import fab_constant as constant
+from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.core.fab_types import ItemType, VirtualWorkspaceType
-from fabric_cli.fs import fab_fs_get
 from fabric_cli.utils import fab_handle_context as handle_context
-from fabric_cli.utils.fab_custom_exception import CustomError
 from tests.test_commands.data.static_test_data import get_static_data
 
 
@@ -43,7 +43,7 @@ class TestAssign:
         lakehouse = item_factory(ItemType.LAKEHOUSE)
         capacity_full_path = f"/.capacities/{get_static_data().capacity.name}.Capacity"
 
-        with pytest.raises(CustomError) as excinfo:
+        with pytest.raises(FabricCLIError) as excinfo:
             assign(capacity_full_path, lakehouse.full_path)
 
         # Assert
@@ -77,7 +77,7 @@ class TestAssign:
         lakehouse = item_factory(ItemType.LAKEHOUSE)
 
         # Execute command
-        with pytest.raises(CustomError) as excinfo:
+        with pytest.raises(FabricCLIError) as excinfo:
             assign(domain.full_path, lakehouse.full_path)
 
         # Assert

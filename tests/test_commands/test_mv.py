@@ -4,14 +4,14 @@ from unittest.mock import patch
 
 import pytest
 
-import fabric_cli.fs.fab_fs_ln as fab_ln
-import fabric_cli.fs.fab_fs_ls as fab_ls
-import fabric_cli.fs.fab_fs_mv as fab_mv
+import fabric_cli.commands.fs.fab_fs_ln as fab_ln
+import fabric_cli.commands.fs.fab_fs_ls as fab_ls
+import fabric_cli.commands.fs.fab_fs_mv as fab_mv
+from fabric_cli.commands.fs.fab_fs import extract_from_to_paths
 from fabric_cli.core import fab_constant as constant
+from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.core.fab_types import ItemType
-from fabric_cli.fs.fab_fs import extract_from_to_paths
 from fabric_cli.utils import fab_handle_context as handle_context
-from fabric_cli.utils.fab_custom_exception import CustomError
 
 
 class TestMV:
@@ -149,7 +149,7 @@ class TestMV:
     #         assert all(shortcut_display_name not in call.args[0] for call in mock_questionary_print.mock_calls)
 
     def test_mv_workspace_to_workspace_type_mismatch_failure(self, workspace):
-        with pytest.raises(CustomError) as excinfo:
+        with pytest.raises(FabricCLIError) as excinfo:
             mv(workspace.full_path, "My workspace.Personal")
 
         # Assert
@@ -160,7 +160,7 @@ class TestMV:
         # Setup
         notebook = item_factory(ItemType.NOTEBOOK)
 
-        with pytest.raises(CustomError) as excinfo:
+        with pytest.raises(FabricCLIError) as excinfo:
             mv(workspace.full_path, notebook.full_path)
 
         # Assert
@@ -171,7 +171,7 @@ class TestMV:
         notebook = item_factory(ItemType.NOTEBOOK)
         eventhouse = item_factory(ItemType.EVENTHOUSE)
 
-        with pytest.raises(CustomError) as excinfo:
+        with pytest.raises(FabricCLIError) as excinfo:
             mv(eventhouse.full_path, notebook.full_path)
 
         # Assert

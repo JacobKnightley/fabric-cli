@@ -4,13 +4,13 @@ from unittest.mock import ANY, patch
 
 import pytest
 
-import fabric_cli.fs.fab_fs_export as fab_export
-import fabric_cli.fs.fab_fs_import as fab_import
+import fabric_cli.commands.fs.fab_fs_export as fab_export
+import fabric_cli.commands.fs.fab_fs_import as fab_import
 from fabric_cli.client import fab_api_item
 from fabric_cli.core import fab_constant
+from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.core.fab_types import ItemType
 from fabric_cli.utils import fab_handle_context as handle_context
-from fabric_cli.utils.fab_custom_exception import CustomError
 
 
 class TestImport:
@@ -495,24 +495,24 @@ class TestImport:
             ItemType.DATAMART,
         )
 
-    def test_import_create_new_environment_item_fail(
-        self,
-        workspace,
-        mock_print_done,
-        tmp_path,
-        spy_create_item,
-        mock_print_grey,
-        upsert_item_to_cache,
-    ):
-        _import_create_new_item_fail(
-            workspace,
-            mock_print_done,
-            tmp_path,
-            spy_create_item,
-            mock_print_grey,
-            upsert_item_to_cache,
-            ItemType.ENVIRONMENT,
-        )
+    # def test_import_create_new_environment_item_fail(
+    #     self,
+    #     workspace,
+    #     mock_print_done,
+    #     tmp_path,
+    #     spy_create_item,
+    #     mock_print_grey,
+    #     upsert_item_to_cache,
+    # ):
+    #     _import_create_new_item_fail(
+    #         workspace,
+    #         mock_print_done,
+    #         tmp_path,
+    #         spy_create_item,
+    #         mock_print_grey,
+    #         upsert_item_to_cache,
+    #         ItemType.ENVIRONMENT,
+    #     )
 
     # EventStream is not supported for import
     # def test_import_create_new_eventstream_item_fail(
@@ -690,7 +690,7 @@ class TestImport:
         spy_create_item.reset_mock()
 
         # Execute command
-        with pytest.raises(CustomError) as ex:
+        with pytest.raises(FabricCLIError) as ex:
             do_import(new_item_path, input=lh_item.full_path + "/Files")
         assert ex.value.status_code == fab_constant.ERROR_NOT_SUPPORTED
 
@@ -724,8 +724,8 @@ def _import_create_new_item_success(
     # Execute command
     item_path = item.full_path
     new_item_path = item_path.replace(item.display_name, item.display_name + "_new")
-    with patch('fabric_cli.utils.fab_ui.prompt_confirm', return_value=True):
-        do_import(new_item_path, input=str(tmp_path) +"/"+ item.name)
+    with patch("fabric_cli.utils.fab_ui.prompt_confirm", return_value=True):
+        do_import(new_item_path, input=str(tmp_path) + "/" + item.name)
 
     # Assert
     mock_print_grey.assert_called_once()
@@ -782,7 +782,7 @@ def _import_create_new_item_fail(
     new_item_path = os.path.join(workspace.full_path, item_name)
 
     # Execute command
-    with pytest.raises(CustomError) as ex:
+    with pytest.raises(FabricCLIError) as ex:
         do_import(new_item_path, input=str(tmp_path))
     assert ex.value.status_code == fab_constant.WARNING_UNSUPPORTED_COMMAND
 

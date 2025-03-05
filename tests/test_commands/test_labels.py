@@ -1,27 +1,28 @@
 import argparse
 import os
-from unittest.mock import patch
 
 import pytest
 
+import fabric_cli.commands.labels.fab_labels_list_local as fab_labels_list_local
+import fabric_cli.commands.labels.fab_labels_rm as fab_labels_rm
+import fabric_cli.commands.labels.fab_labels_set as fab_labels_set
 import fabric_cli.core.fab_constant as constant
-import fabric_cli.labels.fab_labels_list_local as fab_labels_list_local
-import fabric_cli.labels.fab_labels_rm as fab_labels_rm
-import fabric_cli.labels.fab_labels_set as fab_labels_set
-from fabric_cli.config import fab_config_set
+from fabric_cli.commands.config import fab_config_set
 from fabric_cli.core import fab_state_config
+from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.core.fab_types import ItemType
 from fabric_cli.utils import fab_handle_context as handle_context
-from fabric_cli.utils.fab_custom_exception import CustomError
 from tests.test_commands.data.static_test_data import get_static_data
 
-LABELS_ABS_PATH = os.path.join(os.path.dirname(__file__), "data", "labels.json")
+LABELS_ABS_PATH = os.path.join(
+    os.path.dirname(__file__), "data", "labels.json")
 
 
 class TestLabels:
     @pytest.fixture(scope="class", autouse=True)
     def setup_config_fab_definition_labels(self):
-        old_value = fab_state_config.get_config(constant.FAB_LOCAL_DEFINITION_LABELS)
+        old_value = fab_state_config.get_config(
+            constant.FAB_LOCAL_DEFINITION_LABELS)
 
         config_set(constant.FAB_LOCAL_DEFINITION_LABELS, LABELS_ABS_PATH)
         yield
@@ -45,13 +46,13 @@ class TestLabels:
     #     # Assert
     #     mock_questionary_confirm.assert_called()
 
-
     def test_labels_set_invalid_label_name_failure(self, item_factory):
         lakehouse = item_factory(ItemType.LAKEHOUSE)
 
         # Execute command
-        with pytest.raises(CustomError) as excinfo:
-            labels_set(lakehouse.full_path, get_static_data().labels[0].name + "?")
+        with pytest.raises(FabricCLIError) as excinfo:
+            labels_set(lakehouse.full_path,
+                       get_static_data().labels[0].name + "?")
 
         # Assert
         excinfo.value.status_code == constant.ERROR_INVALID_INPUT

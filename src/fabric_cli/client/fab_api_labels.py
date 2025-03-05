@@ -1,5 +1,7 @@
 from fabric_cli.client import fab_api_client as fabric_api
 
+# [admin]
+
 
 def set_sensi_labels(args, payload):
     """https://learn.microsoft.com/en-us/rest/api/fabric/admin/labels/bulk-set-labels?tabs=HTTP"""
@@ -7,9 +9,7 @@ def set_sensi_labels(args, payload):
     args.uri = f"admin/items/bulkSetLabels"
     args.method = "post"
 
-    response = fabric_api.do_request(args, data=payload)
-
-    return response
+    return fabric_api.do_request(args, data=payload)
 
 
 def remove_sensi_labels(args, payload):
@@ -18,6 +18,4 @@ def remove_sensi_labels(args, payload):
     args.uri = f"admin/items/bulkRemoveLabels"
     args.method = "post"
 
-    response = fabric_api.do_request(args, data=payload)
-
-    return response
+    return fabric_api.do_request(args, data=payload)

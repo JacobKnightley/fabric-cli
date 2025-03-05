@@ -10,20 +10,20 @@ from prompt_toolkit.key_binding import KeyBindings
 from prompt_toolkit.styles import Style
 
 from fabric_cli import __version__
-from fabric_cli.acls import fab_acls_parser as acls_parser
-from fabric_cli.api import fab_api_parser as api_parser
-from fabric_cli.auth import fab_auth as login
-from fabric_cli.auth import fab_auth_parser as auth_parser
-from fabric_cli.config import fab_config_parser as config_parser
+from fabric_cli.commands.auth import fab_auth as login
 from fabric_cli.core import fab_constant, fab_logger, fab_state_config
 from fabric_cli.core.fab_commands import Command
 from fabric_cli.core.fab_context import Context
-from fabric_cli.describe import fab_describe_parser as describe_parser
-from fabric_cli.extension import fab_extension_parser as extension_parser
-from fabric_cli.fs import fab_fs_parser as fs_parser
-from fabric_cli.jobs import fab_jobs_parser as jobs_parser
-from fabric_cli.labels import fab_labels_parser as labels_parser
-from fabric_cli.tables import fab_tables_parser as tables_parser
+from fabric_cli.parsers import fab_acls_parser as acls_parser
+from fabric_cli.parsers import fab_api_parser as api_parser
+from fabric_cli.parsers import fab_auth_parser as auth_parser
+from fabric_cli.parsers import fab_config_parser as config_parser
+from fabric_cli.parsers import fab_describe_parser as describe_parser
+from fabric_cli.parsers import fab_extension_parser as extension_parser
+from fabric_cli.parsers import fab_fs_parser as fs_parser
+from fabric_cli.parsers import fab_jobs_parser as jobs_parser
+from fabric_cli.parsers import fab_labels_parser as labels_parser
+from fabric_cli.parsers import fab_tables_parser as tables_parser
 from fabric_cli.utils import fab_error_parser as utils_error_parser
 from fabric_cli.utils import fab_ui as utils_ui
 
@@ -140,7 +140,8 @@ class CustomHelpFormatter(argparse.HelpFormatter):
             help_message += "\nExamples:\n"
             for example in self.fab_examples:
                 if "#" in example:
-                    help_message += f"  \033[38;5;243m{example}\033[0m\n"  # Grey color
+                    # Grey color
+                    help_message += f"  \033[38;5;243m{example}\033[0m\n"
                 else:
                     help_message += f"  {example}\n"
 
@@ -243,7 +244,8 @@ class InteractiveCLI:
             utils_ui.print("Exiting interactive mode. Goodbye!")
             return True
         elif command in ["help", "h", "fab"]:
-            utils_ui.display_help(commands, "Usage: <command> <subcommand> [flags]")
+            utils_ui.display_help(
+                commands, "Usage: <command> <subcommand> [flags]")
             return False  # Do not exit
         elif command in ["version", "v"]:
             _print_version()
@@ -417,6 +419,7 @@ def main():
             login.status(args)
             return
 
+        last_exit_code = fab_constant.EXIT_CODE_SUCCESS
         if args.command:
             if args.command not in ["auth"]:
                 _print_log_file_path()
@@ -431,7 +434,8 @@ def main():
 
                     if command_parts[0] in subparsers.choices:
                         subparser = subparsers.choices[command_parts[0]]
-                        subparser_args = subparser.parse_args(command_parts[1:])
+                        subparser_args = subparser.parse_args(
+                            command_parts[1:])
                         subparser_args.command = command_parts[0]
                         subparser_args.fab_mode = parser.get_mode()
                         subparser_args.command_path = Command.get_command_path(
@@ -440,25 +444,30 @@ def main():
 
                         if not command_parts[1:]:
                             # Print help
-                            subparser_args.func(subparser_args)
+                            last_exit_code = subparser_args.func(
+                                subparser_args)
                         elif hasattr(subparser_args, "func"):
                             # Call the associated function if it exists
-                            subparser_args.func(subparser_args)
+                            last_exit_code = subparser_args.func(
+                                subparser_args)
 
                         commands_execs = commands_execs + 1
                         if not index == len(args.command) - 1:
-                            utils_ui.print_grey("------------------------------")
+                            utils_ui.print_grey(
+                                "------------------------------")
 
                     else:
-                        # utils_ui.print_error(
-                        #     f"No function associated with the command, use 'fab -c'"
-                        # )
                         parser.error(f"invalid choice: '{command.strip()}'")
                         return
 
                 if commands_execs > 1:
                     utils_ui.print("\n")
-                    utils_ui.print_done(f"{len(args.command)} commands executed.")
+                    utils_ui.print_done(
+                        f"{len(args.command)} commands executed.")
+            if last_exit_code:
+                sys.exit(last_exit_code)
+            else:
+                sys.exit(fab_constant.EXIT_CODE_SUCCESS)
         elif args.version:
             _print_version()
         else:
@@ -467,15 +476,16 @@ def main():
 
     except KeyboardInterrupt:
         utils_ui.print_error("Operation cancelled")
-        return
+        sys.exit(fab_constant.EXIT_CODE_CANCELLED_OR_MISUSE_BUILTINS)
     except Exception as e:
         utils_ui.print_error(str(e))
-        return
+        sys.exit(fab_constant.EXIT_CODE_ERROR)
 
 
 def _print_version():
     utils_ui.print(f"fab version {__version__} (2025)")
-    utils_ui.print("https://github.com/microsoft/fabric-cli/releases/tag/v0.1.6")
+    utils_ui.print(
+        "https://github.com/microsoft/fabric-cli/releases/tag/v0.1.7")
 
 
 def _print_log_file_path():

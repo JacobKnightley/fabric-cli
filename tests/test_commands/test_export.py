@@ -3,13 +3,11 @@ from unittest.mock import ANY, patch
 
 import pytest
 
-import fabric_cli.fs.fab_fs_export as fab_export
+import fabric_cli.commands.fs.fab_fs_export as fab_export
 from fabric_cli.core import fab_constant as constant
-from fabric_cli.core.fab_types import (
-    ItemType,
-)
+from fabric_cli.core.fab_exceptions import FabricCLIError
+from fabric_cli.core.fab_types import ItemType
 from fabric_cli.utils import fab_handle_context as handle_context
-from fabric_cli.utils.fab_custom_exception import CustomError
 
 
 class TestExport:
@@ -43,7 +41,7 @@ class TestExport:
         mock_print_done.reset_mock()
 
         # Execute command
-        with pytest.raises(CustomError) as excinfo:
+        with pytest.raises(FabricCLIError) as excinfo:
             export(notebook.full_path, output=str("/invalid/path"))
 
         assert excinfo.value.status_code == constant.ERROR_INVALID_PATH
@@ -56,7 +54,8 @@ class TestExport:
         spark_job_definition = item_factory(
             ItemType.SPARK_JOB_DEFINITION
         )  # item has a definition
-        ml_model = item_factory(ItemType.ML_MODEL)  # item does not have a definition
+        # item does not have a definition
+        ml_model = item_factory(ItemType.ML_MODEL)
 
         # Reset mock
         mock_print_done.reset_mock()
@@ -84,7 +83,8 @@ class TestExport:
             )
 
             # Assert notebook
-            notebook_export_path = tmp_path / f"{notebook.display_name}.Notebook"
+            notebook_export_path = tmp_path / \
+                f"{notebook.display_name}.Notebook"
             assert notebook_export_path.is_dir()
             files = list(notebook_export_path.iterdir())
             assert len(files) == 2
@@ -93,7 +93,8 @@ class TestExport:
 
             # Assert spark job definition
             sjd_export_path = (
-                tmp_path / f"{spark_job_definition.display_name}.SparkJobDefinition"
+                tmp_path /
+                f"{spark_job_definition.display_name}.SparkJobDefinition"
             )
             assert sjd_export_path.is_dir()
             files = list(sjd_export_path.iterdir())
@@ -118,7 +119,7 @@ class TestExport:
         _ = item_factory(ItemType.ML_MODEL)  # item does not have a definition
 
         # Execute command
-        with pytest.raises(CustomError) as excinfo:
+        with pytest.raises(FabricCLIError) as excinfo:
             export(workspace.full_path, output=str(tmp_path))
 
         assert excinfo.value.status_code == constant.ERROR_NOT_SUPPORTED

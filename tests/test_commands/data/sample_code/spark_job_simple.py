@@ -1,9 +1,8 @@
-import sys
 import os
+import sys
 
 # import Constant
-from pyspark.sql import SparkSession
-from pyspark.sql import Row
+from pyspark.sql import Row, SparkSession
 
 
 def create_dataframe_from_params(spark, params):

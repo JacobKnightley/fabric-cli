@@ -5,11 +5,11 @@ from datetime import datetime
 
 from fabric_cli.client import fab_api_onelake as onelake_api
 from fabric_cli.core import fab_constant
+from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.core.fab_hiearchy import Item, OneLakeItem
 from fabric_cli.core.fab_types import ItemType
 from fabric_cli.utils import fab_handle_context as handle_context
 from fabric_cli.utils import fab_ui as utils_ui
-from fabric_cli.utils.fab_custom_exception import CustomError
 
 
 def write_to_storage(export_path, data, export=False, content_type="application/json"):
@@ -29,7 +29,7 @@ def _write_to_local(file_path, data, export):
     if not os.path.exists(file_dir):
         # parent_dir = os.path.dirname(file_dir)
         # if not os.path.exists(parent_dir):
-        #     raise CustomError(
+        #     raise FabricCLIError(
         #         f"Cannot access '{parent_dir}'. No such file or directory"
         #     )
         os.makedirs(file_dir, exist_ok=False)
@@ -91,7 +91,7 @@ def _write_to_sjd(file_path, data, export, content_type="application/json"):
             onelake_api.append_file(args, data, 0, content_type)
             onelake_api.flush_file(args, len(data))
     except Exception as e:
-        raise CustomError(f"Cannot access '{file_path}'. No such file or directory")
+        raise FabricCLIError(f"Cannot access '{file_path}'. No such file or directory")
 
 
 # Utils
@@ -119,7 +119,7 @@ def get_export_path(output_path):
             if os.path.exists(output_path):
                 return {"type": "local", "path": output_path}
             else:
-                raise CustomError(
+                raise FabricCLIError(
                     "No such file or directory", fab_constant.ERROR_INVALID_PATH
                 )
 
@@ -132,7 +132,7 @@ def get_export_path(output_path):
             item_type != ItemType.LAKEHOUSE
             or not onelake_export_path.get_local_path().startswith("Files")
         ):
-            raise CustomError(
+            raise FabricCLIError(
                 "Only supported for Lakehouse/Files",
                 fab_constant.ERROR_NOT_SUPPORTED,
             )
@@ -141,7 +141,7 @@ def get_export_path(output_path):
             "path": onelake_export_path.get_path().strip("/"),
         }
     else:
-        raise CustomError(
+        raise FabricCLIError(
             "Only supported for Lakehouse/Files",
             fab_constant.ERROR_NOT_SUPPORTED,
         )
@@ -159,7 +159,7 @@ def get_import_path(input_path):
         if os.path.exists(input_path):
             export_path = {"type": "local", "path": input_path}
         else:
-            raise CustomError(
+            raise FabricCLIError(
                 "No such file or directory", fab_constant.ERROR_INVALID_PATH
             )
 
@@ -172,7 +172,7 @@ def get_import_path(input_path):
             item_type != ItemType.LAKEHOUSE
             or not onelake_import_path.get_local_path().startswith("Files/")
         ):
-            raise CustomError(
+            raise FabricCLIError(
                 "Only supported for Lakehouse/Files",
                 fab_constant.ERROR_NOT_SUPPORTED,
             )
@@ -182,7 +182,7 @@ def get_import_path(input_path):
         }
 
     if export_path is None:
-        raise CustomError("Invalid_path: No such file or directory")
+        raise FabricCLIError("Invalid_path: No such file or directory")
 
     return export_path
 

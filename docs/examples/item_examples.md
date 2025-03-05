@@ -148,7 +148,7 @@ fab:/ws1.Workspace$ get lh1.Lakehouse -q properties.sqlEndpointProperties -o /tm
 ```
 
 ### Importing an item (from Local) to a workspace
-Import an item into a workspace. Items supported by import are the same as the [exportable items](#exporting-an-item-to-local). Use `-f `to force, it will overwrite if the item already exists. Use `--format` to import a notebok in `.py` format (`.ipynb` by default).
+Import an item into a workspace. Items supported by import are the same as the [exportable items](#exporting-an-item-to-local), except for Environment. Use `-f `to force, it will overwrite if the item already exists. Use `--format` to import a notebok in `.py` format (`.ipynb` by default).
 
 ```
 # import individual items
@@ -164,6 +164,7 @@ fab:/ws1.Workspace$ import kqldb1_i.Eventhouse -i /tmp/export1/kqldb1_auto.Event
 fab:/ws1.Workspace$ import evs1_i.Eventstream -i /tmp/export1/evs1.Eventstream -f
 fab:/ws1.Workspace$ import mir1_i.MirroredDatabase -i /tmp/export1/mir1.MirroredDatabase -f
 fab:/ws1.Workspace$ import ref1_i.Reflex -i /tmp/export1/ref1.Reflex -f
+fab:/ws1.Workspace$ import env1_i.Environment -i /tmp/export1/env1.Environment -f
 ```
 
 ### Listing items

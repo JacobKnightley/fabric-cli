@@ -1,24 +1,53 @@
 # onelake examples
 
-<!-- - [Copying files and folders](#copying-files-and-folders) -->
+- [Copying files](#copying-files)
+- [Uploading files](#uploading-files)
+- [Downloading files](#downloading-files)
 - [Checking if a file or folder exists](#checking-if-a-file-or-folder-exists)
 - [Querying file or folder details](#querying-file-or-folder-details)
 - [Listing OneLake content](#listing-onelake-content)
-<!-- - [Creating a folder](#creating-a-folder)
-- [Moving files and folders](#moving-files-and-folders)
-- [Renaming a file or folder  ](#renaming-a-file-or-folder)
-- [Removing a file or folder](#removing-a-file-or-folder) -->
-- [Managing shortcuts](#managing-shortcuts)
-- [Managing tables](#managing-tables)
+- [Creating a folder](#creating-a-folder)
+- [Removing a file or folder](#removing-a-file-or-folder)
+<!-- - [Moving files and folders](#moving-files-and-folders)
+- [Renaming a file or folder  ](#renaming-a-file-or-folder) -->
 
-<!-- 
-### Copying files and folders
-Copy a file between folders in `Lakehouse/Files`. The destination folder must exist. Recursive moves are not supported. Use `-f` to force.
+See also:
+- [Managing shortcuts](./shortcut_examples.md)
+- [Managing tables](./table_examples.md)
+
+
+### Copying files
+Copy a file between folders. The destination folder must exist. Recursive copies are not supported. Use `-f` to force.
 
 ```
-# copy file from one folder to another
-fab:/ws1.Workspace/lh1.Lakehouse$ cp Files/csv/fab.csv Files/dest/copy_fab.csv
-``` -->
+# copy file from one folder to another with the same name
+fab:/ws1.Workspace/lh1.Lakehouse$ cp Files/csv/fab.csv Files/dest/
+
+# copy file from one folder to another with new name
+fab:/ws1.Workspace/lh1.Lakehouse$ cp Files/csv/fab.csv Files/dest/renamed_copy_fab.csv
+```
+
+### Uploading files
+Copy a local file to a OneLake folder. The destination folder must exist. Recursive copies are not supported. Use `-f` to force.
+
+```
+# copy file from one folder to another with the same name
+fab:/ws1.Workspace/lh1.Lakehouse$ cp /tmp/mydir/fab.csv Files/dest/
+
+# copy file from one folder to another with new name
+fab:/ws1.Workspace/lh1.Lakehouse$ cp /tmp/mydir/fab.csv Files/dest/renamed_copy_fab.csv
+```
+
+### Downloading files
+Copy a OneLake file to a local folder. The destination folder must exist. Recursive copies are not supported. Use `-f` to force.
+
+```
+# copy file from one folder to another with the same name
+fab:/ws1.Workspace/lh1.Lakehouse$ cp Files/csv/fab.csv /tmp/mydir/
+
+# copy file from one folder to another with new name
+fab:/ws1.Workspace/lh1.Lakehouse$ cp Files/csv/fab.csv /tmp/mydir/renamed_copy_fab.csv
+```
 
 ### Checking if a file or folder exists 
 Verify if a file or folder exists.
@@ -63,6 +92,7 @@ Items currently using OneLake (*requires explicit enablement):
 -  `.MirroredDatabase`
 -  `* .SemanticModel`
 -  `* .KQLDatabase`
+-  `.SQLDatabase`
 
 ```
 # list item content in OneLake - Lakehouse
@@ -87,16 +117,16 @@ fab:/ws1.Workspace$ ls sem1.SemanticModel/Tables -l
 fab:/ws1.Workspace$ ls kql1.KQLDatabase/Tables -l
 fab:/ws1.Workspace$ ls kql1.KQLDatabase/Shortcut -l
 ```
-<!-- 
+
 ### Creating a folder  
-Create a folder in OneLake. Only supported within `Lakehouse/Files`.
+Create a folder in OneLake. Only supported for `Files` in `.Lakehouse`, `Main` and `Libs` folders in `.SparkJobDefinition`.
 
 ```
 fab:/ws1.Workspace/lh1.Lakehouse$ create Files/dir1
 Creating a new Directory...
 * 'Files/dir1' created
 ```
-
+<!-- 
 ### Moving files and folders  
 Move a file between folders in `Lakehouse/Files`. The destination folder must exist. Recursive moves are not supported. Use `-f` to force.
 
@@ -115,9 +145,9 @@ fab:/ws1.Workspace/lh1.Lakehouse$ mv Files/dir1 Files/dir2
 # rename a file
 fab:/ws1.Workspace/lh1.Lakehouse$ mv Files/csv/fabcli.csv Files/csv/fabricli.csv
 ```
-
+-->
 ### Removing a file or folder  
-Remove a file or folder from OneLake. Only supported within `Lakehouse/Files`. Use `-f` to force.
+Remove a file or folder from OneLake. Use `-f` to force.
 
 ```
 # remove a folder
@@ -125,12 +155,6 @@ fab:/ws1.Workspace/lh1.Lakehouse$ rm Files/dir1
 
 # remove a file
 fab:/ws1.Workspace/lh1.Lakehouse$ rm Files/dir1/0000.parquet -f
-``` -->
-
-### Managing shortcuts  
-For shortcuts, see [managing shortcuts](./table_examples.md).
-
-### Managing tables  
-For tables, see [managing tables](./table_examples.md).
+```
 
 >[See all examples](../examples.md)

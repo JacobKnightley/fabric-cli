@@ -5,10 +5,10 @@ import pytest
 
 import fabric_cli.utils.fab_util as utils
 from fabric_cli.client import fab_api_item as item_api
+from fabric_cli.commands.fs import fab_fs_export as fs_export
 from fabric_cli.core import fab_constant, fab_state_config
 from fabric_cli.core.fab_hiearchy import Item, OneLakeItem, Tenant, Workspace
 from fabric_cli.core.fab_types import OneLakeItemType
-from fabric_cli.fs import fab_fs_export as fs_export
 
 
 def test_process_nargs():
@@ -54,11 +54,14 @@ def test_extract_paths():
         parent=workspace,
         item_type="Lakehouse",
     )
-    context = OneLakeItem(item, OneLakeItemType.FILE, "Files/path/to/item/")
-    path_id, path_name = utils.extract_paths(context)
-    assert path_id == "workspace_id/item_id/Files/path/to/item/"
+    root_folder = OneLakeItem("Files", "0000", parent=item, nested_type=OneLakeItemType.FOLDER)
+    lvl1_folder = OneLakeItem("path", "0000", parent=root_folder, nested_type=OneLakeItemType.FOLDER)
+    lvl2_folder = OneLakeItem("to", "0000", parent=lvl1_folder, nested_type=OneLakeItemType.FOLDER)
+    lvl3_folder = OneLakeItem("item", "0000", parent=lvl2_folder, nested_type=OneLakeItemType.FILE)
+    path_id, path_name = utils.extract_paths(lvl3_folder)
+    assert path_id == "workspace_id/item_id/Files/path/to/item"
     assert (
-        path_name == "workspace_name.Workspace/item_name.Lakehouse/Files/path/to/item/"
+        path_name == "workspace_name.Workspace/item_name.Lakehouse/Files/path/to/item"
     )
 
 
@@ -73,20 +76,23 @@ def test_obtain_id_names_for_onelake():
         parent=workspace,
         item_type="Lakehouse",
     )
-    from_context = OneLakeItem(item, OneLakeItemType.FILE, "Files/path/to/item_from/")
-    to_context = OneLakeItem(item, OneLakeItemType.FILE, "Files/path/to/item_to/")
+    root_folder = OneLakeItem("Files", "0000", parent=item, nested_type=OneLakeItemType.FOLDER)
+    lvl1_folder = OneLakeItem("path", "0000", parent=root_folder, nested_type=OneLakeItemType.FOLDER)
+    lvl2_folder = OneLakeItem("to", "0000", parent=lvl1_folder, nested_type=OneLakeItemType.FOLDER)
+    from_item = OneLakeItem("item_from", "0000", parent=lvl2_folder, nested_type=OneLakeItemType.FILE)
+    to_item = OneLakeItem("item_to", "0000", parent=lvl2_folder, nested_type=OneLakeItemType.FILE)
     from_path_id, from_path_name, to_path_id, to_path_name = (
-        utils.obtain_id_names_for_onelake(from_context, to_context)
+        utils.obtain_id_names_for_onelake(from_item, to_item)
     )
-    assert from_path_id == "workspace_id/item_id/Files/path/to/item_from/"
+    assert from_path_id == "workspace_id/item_id/Files/path/to/item_from"
     assert (
         from_path_name
-        == "workspace_name.Workspace/item_name.Lakehouse/Files/path/to/item_from/"
+        == "workspace_name.Workspace/item_name.Lakehouse/Files/path/to/item_from"
     )
-    assert to_path_id == "workspace_id/item_id/Files/path/to/item_to/"
+    assert to_path_id == "workspace_id/item_id/Files/path/to/item_to"
     assert (
         to_path_name
-        == "workspace_name.Workspace/item_name.Lakehouse/Files/path/to/item_to/"
+        == "workspace_name.Workspace/item_name.Lakehouse/Files/path/to/item_to"
     )
 
 
@@ -276,7 +282,7 @@ def test_get_capacity_settings(monkeypatch):
 
     monkeypatch.setattr(fab_state_config, "get_config", mock_get_config)
 
-    with pytest.raises(utils.CustomError) as e:
+    with pytest.raises(utils.FabricCLIError) as e:
         utils.get_capacity_settings()
 
     assert e.value.status_code == fab_constant.ERROR_INVALID_INPUT
@@ -284,7 +290,7 @@ def test_get_capacity_settings(monkeypatch):
 
     _config[fab_constant.FAB_DEFAULT_AZ_SUBSCRIPTION_ID] = "sub_id"
 
-    with pytest.raises(utils.CustomError) as e:
+    with pytest.raises(utils.FabricCLIError) as e:
         utils.get_capacity_settings()
 
     assert e.value.status_code == fab_constant.ERROR_INVALID_INPUT
@@ -292,7 +298,7 @@ def test_get_capacity_settings(monkeypatch):
 
     _config[fab_constant.FAB_DEFAULT_AZ_RESOURCE_GROUP] = "rg"
 
-    with pytest.raises(utils.CustomError) as e:
+    with pytest.raises(utils.FabricCLIError) as e:
         utils.get_capacity_settings()
 
     assert e.value.status_code == fab_constant.ERROR_INVALID_INPUT
@@ -300,7 +306,7 @@ def test_get_capacity_settings(monkeypatch):
 
     _config[fab_constant.FAB_DEFAULT_AZ_LOCATION] = "loc"
 
-    with pytest.raises(utils.CustomError) as e:
+    with pytest.raises(utils.FabricCLIError) as e:
         utils.get_capacity_settings()
 
     assert e.value.status_code == fab_constant.ERROR_INVALID_INPUT

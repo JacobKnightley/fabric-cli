@@ -1,6 +1,6 @@
 import argparse
 
-import fabric_cli.fs.fab_fs_exists as fab_exists
+import fabric_cli.commands.fs.fab_fs_exists as fab_exists
 from fabric_cli.core import fab_constant as constant
 from fabric_cli.core.fab_types import ItemType
 from fabric_cli.utils import fab_handle_context as handle_context

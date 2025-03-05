@@ -5,10 +5,10 @@ from argparse import Namespace
 
 from fabric_cli.client import fab_api_jobs as jobs_api
 from fabric_cli.core import fab_constant, fab_logger
+from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.core.fab_hiearchy import Item
 from fabric_cli.core.fab_types import FabricJobType
 from fabric_cli.utils import fab_ui as utils_ui
-from fabric_cli.utils.fab_custom_exception import CustomError
 
 
 def add_item_props_to_args(args, context: Item):
@@ -26,7 +26,7 @@ def build_config_from_args(args, item: Item, schedule=False):
     if getattr(args, "input", None) and (
         getattr(args, "params", None) or getattr(args, "config", None)
     ):
-        raise CustomError(
+        raise FabricCLIError(
             f"Cannot use input in combination with params or config arguments at the same time.",
             fab_constant.ERROR_NOT_RUNNABLE,
         )
@@ -39,23 +39,31 @@ def build_config_from_args(args, item: Item, schedule=False):
         _process_config(args, item)
 
 
-def wait_for_job_completion(ws_id, item_id, job_ins_id, max_attempts=10):
+def wait_for_job_completion(ws_id, item_id, job_ins_id, timeout=None):
 
     args = Namespace()
     args.ws_id = ws_id
     args.item_id = item_id
     args.instance_id = job_ins_id
     attempts = 0
-    total_wait_time = 0
+    status = "NotStarted"
+    total_wait_time:int = 0
+    content = None
 
     # Wait for 5 second before the first attempt to internal bug in the API
     time.sleep(5)
 
-    while attempts < max_attempts:
-        interval = (2**attempts - 1) / 2 if attempts > 0 else 0
-        total_wait_time += interval
+    start_time = time.time()
+
+    # Retry until the job is completed or the timeout is reached
+    # We use the total_wait_time to check the timeout, since testing invalidates time.sleep
+    while timeout is None or total_wait_time < timeout: 
+        interval = int((2**attempts - 1) / 2 if attempts > 0 else 0)
         time.sleep(interval)
+        _t1 = time.time()
         response = jobs_api.get_item_job_instance(args)
+        # We add the time spent in the API call to the total wait time
+        total_wait_time += interval + int(time.time() - _t1)
 
         if response.status_code == 200:
             content = json.loads(response.text)
@@ -91,10 +99,8 @@ def wait_for_job_completion(ws_id, item_id, job_ins_id, max_attempts=10):
                 return
         attempts += 1
 
-    fab_logger.log_warning(
-        f"Job {job_ins_id} timed out with status {status} after {total_wait_time} seconds"
-    )
-    utils_ui.print_entries_unix_style([content], content.keys(), header=True)
+    raise TimeoutError(f"Job instance '{job_ins_id}' timed out after {total_wait_time} seconds")
+    
 
 
 def _extract_times(times: str) -> list[str]:
@@ -102,7 +108,7 @@ def _extract_times(times: str) -> list[str]:
     time_list = times.strip("[]").split(",")
     for time in time_list:
         if not re.match(r"\d{2}:\d{2}", time):
-            raise CustomError(
+            raise FabricCLIError(
                 f"Invalid time format: {time}. Must be in the format HH:mm",
                 fab_constant.ERROR_NOT_RUNNABLE,
             )
@@ -111,7 +117,7 @@ def _extract_times(times: str) -> list[str]:
 
 def _extract_days(days: str) -> list[str]:
     if not days:
-        raise CustomError(
+        raise FabricCLIError(
             "Days parameter is required for weekly schedule",
             fab_constant.ERROR_NOT_RUNNABLE,
         )
@@ -127,7 +133,7 @@ def _extract_days(days: str) -> list[str]:
             "Saturday",
             "Sunday",
         ]:
-            raise CustomError(
+            raise FabricCLIError(
                 f"Invalid day: {day}. Must be one of Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday",
                 fab_constant.ERROR_NOT_RUNNABLE,
             )
@@ -147,14 +153,14 @@ def _process_schedule_args(args):
             or args.interval
             or args.days
         ):
-            raise CustomError(
+            raise FabricCLIError(
                 "Cannot use input in combination with schedule parameters",
                 fab_constant.ERROR_NOT_RUNNABLE,
             )
         # Do nothing else, the configuration is already set
     elif args.type or args.start or args.end or args.interval or args.days:
         if not (args.type and args.start and args.end and args.interval):
-            raise CustomError(
+            raise FabricCLIError(
                 "`type`, `interval`, `start`, and `end` are required parameters for schedule creation.",
                 fab_constant.ERROR_NOT_RUNNABLE,
             )
@@ -165,7 +171,7 @@ def _process_schedule_args(args):
         match args.type:
             case "Cron":
                 if not re.match(r"^\d+$", args.interval):
-                    raise CustomError(
+                    raise FabricCLIError(
                         f"Invalid format for interval: {args.interval}. Must be an integer.",
                         fab_constant.ERROR_NOT_RUNNABLE,
                     )
@@ -174,7 +180,7 @@ def _process_schedule_args(args):
                 times = _extract_times(args.interval)
                 schedule["times"] = times
             case "Weekly" if not args.days:
-                raise CustomError(
+                raise FabricCLIError(
                     "Weekly schedule requires the days parameter.",
                     fab_constant.ERROR_NOT_RUNNABLE,
                 )
@@ -187,13 +193,13 @@ def _process_schedule_args(args):
         # Raise an error if the startDateTime is not in the format YYYY-MM-DDTHH:MM:SS
         datetime_pattern = r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}$"
         if not re.match(datetime_pattern, args.start):
-            raise CustomError(
+            raise FabricCLIError(
                 f"Invalid timestamp format: {args.start}. Must be in the format yyyy-MM-ddTHH:mm:ss",
                 fab_constant.ERROR_NOT_RUNNABLE,
             )
         schedule["startDateTime"] = args.start
         if not re.match(datetime_pattern, args.end):
-            raise CustomError(
+            raise FabricCLIError(
                 f"Invalid timestamp format: {args.end}. Must be in the format yyyy-MM-ddTHH:mm:ss",
                 fab_constant.ERROR_NOT_RUNNABLE,
             )
@@ -207,7 +213,7 @@ def _process_schedule_args(args):
         args.configuration = None
     else:
         # No schedule configuration provided
-        raise CustomError(
+        raise FabricCLIError(
             "Schedule configuration is required for schedule creation.",
             fab_constant.ERROR_NOT_RUNNABLE,
         )
@@ -221,7 +227,7 @@ def _process_input(args):
         elif isinstance(args.input, str):
             normalized_content = args.input.strip("\"'")
         else:
-            raise CustomError(
+            raise FabricCLIError(
                 f"Invalid JSON content: {args.input}.",
                 fab_constant.ERROR_NOT_RUNNABLE,
             )
@@ -235,7 +241,7 @@ def _process_input(args):
                 with open(normalized_content, "r") as file:
                     configuration = json.load(file)
             except Exception as e:
-                raise CustomError(
+                raise FabricCLIError(
                     f"Invalid JSON content: {normalized_content}. Error: {str(e)}",
                     fab_constant.ERROR_NOT_RUNNABLE,
                 )
@@ -247,7 +253,7 @@ def _process_input(args):
 def _process_config(args, item: Item):
     if getattr(args, "config", None):
         if item.get_job_type() != FabricJobType.RUN_NOTEBOOK:
-            raise CustomError(
+            raise FabricCLIError(
                 f"Configuration payload not supported for job type: {item.get_job_type().value}.",
                 fab_constant.ERROR_NOT_RUNNABLE,
             )
@@ -256,7 +262,7 @@ def _process_config(args, item: Item):
         elif isinstance(args.config, str):
             normalized_content = args.config.strip("\"'")
         else:
-            raise CustomError(
+            raise FabricCLIError(
                 f"Invalid JSON content: {args.config}.",
                 fab_constant.ERROR_NOT_RUNNABLE,
             )
@@ -270,7 +276,7 @@ def _process_config(args, item: Item):
                 with open(normalized_content, "r") as file:
                     config = json.load(file)
             except Exception as e:
-                raise CustomError(
+                raise FabricCLIError(
                     f"Invalid JSON content: {normalized_content}. Error: {str(e)}",
                     fab_constant.ERROR_NOT_RUNNABLE,
                 )
@@ -300,7 +306,7 @@ def _process_notebook_param(type, value):
         case "bool":
             return {"type": type, "value": value.lower() == "true"}
         case _:
-            raise CustomError(
+            raise FabricCLIError(
                 f"Invalid parameter type: {type}. Supported types: string, int, float, bool.",
                 fab_constant.ERROR_NOT_RUNNABLE,
             )
@@ -322,7 +328,7 @@ def _process_pipeline_param(type, value):
         case "array" | "object":
             return json.loads(value)
         case _:
-            raise CustomError(
+            raise FabricCLIError(
                 f"Invalid parameter type: {type}. Supported types: string, secureString, int, float, bool, array, object.",
                 fab_constant.ERROR_NOT_RUNNABLE,
             )
@@ -341,7 +347,7 @@ def _process_params(args, item: Item):
         pattern = r"((?:\w+:\w+=.+?)(?=(?:,\s*\w+:\w+=)|$))"
         matches = re.findall(pattern, norm_params)
         if not matches:
-            raise CustomError(
+            raise FabricCLIError(
                 f"Invalid parameter format: {norm_params}",
                 fab_constant.ERROR_NOT_RUNNABLE,
             )
@@ -359,17 +365,17 @@ def _process_params(args, item: Item):
                     # Unsupported, see https://github.com/microsoft/fabric-cli/issues/42#issuecomment-2522849959
                     # params[name] = _process_spark_job_param(_type, value)
                     case _:
-                        raise CustomError(
+                        raise FabricCLIError(
                             f"Parameters not supported for job type: {job_type.value}. Please use the input argument instead",
                             fab_constant.ERROR_NOT_RUNNABLE,
                         )
             except ValueError as e:
-                raise CustomError(
+                raise FabricCLIError(
                     f"Invalid value for parameter {name} of type {_type}: {value}. Error: {str(e)}",
                     fab_constant.ERROR_NOT_RUNNABLE,
                 )
             except json.JSONDecodeError as e:
-                raise CustomError(
+                raise FabricCLIError(
                     f"Invalid value for parameter {name} of type {_type}: {value}. Error: {str(e)}",
                     fab_constant.ERROR_NOT_RUNNABLE,
                 )

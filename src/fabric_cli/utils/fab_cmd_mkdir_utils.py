@@ -3,16 +3,14 @@ import json
 import os
 from argparse import Namespace
 
-from fabric_cli.client import fab_api_subscriptions as subscriptions_api
-from fabric_cli.client import fab_api_vnet as vnet_api
+from fabric_cli.client import fab_api_azure as azure_api
 from fabric_cli.client import fab_api_managedPrivateEndpoint as mpe_api
+from fabric_cli.commands.fs import fab_fs_mkdir as fs_mkdir
 from fabric_cli.core import fab_constant, fab_logger
+from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.core.fab_hiearchy import Item
 from fabric_cli.core.fab_types import ItemType
-from fabric_cli.fs import fab_fs_mkdir as fs_mkdir
 from fabric_cli.utils import fab_ui as utils_ui
-from fabric_cli.utils import fab_util as utils
-from fabric_cli.utils.fab_custom_exception import CustomError
 
 
 def add_type_specific_payload(item: Item, args, payload):
@@ -113,12 +111,14 @@ def add_type_specific_payload(item: Item, args, payload):
 
             payload_path = os.path.join(
                 project_root,
+                "commands",
                 "fs",
                 "payloads",
                 payload_folder,
             )
 
-            payload_dict["definition"] = _create_payload(payload_path, params, _type)
+            payload_dict["definition"] = _create_payload(
+                payload_path, params, _type)
 
         case ItemType.REPORT:
             payload_folder = "Blank.Report"
@@ -137,16 +137,19 @@ def add_type_specific_payload(item: Item, args, payload):
                     item.get_parent(),
                     "SemanticModel",
                 )
-                _semantic_model_id = fs_mkdir._mkdir_item(_semantic_model, args)
+                _semantic_model_id = fs_mkdir._mkdir_item(
+                    _semantic_model, args)
 
-            payload_path = os.path.join(project_root, "fs", "payloads", payload_folder)
+            payload_path = os.path.join(
+                project_root, "commands", "fs", "payloads", payload_folder)
             payload_dict["definition"] = _create_payload(
                 payload_path, params, semantic_model_id=_semantic_model_id
             )
 
         case ItemType.SEMANTIC_MODEL:
             payload_folder = "Blank.SemanticModel"
-            payload_path = os.path.join(project_root, "fs", "payloads", payload_folder)
+            payload_path = os.path.join(
+                project_root, "commands", "fs", "payloads", payload_folder)
             payload_dict["definition"] = _create_payload(payload_path, params)
 
         case ItemType.NOTEBOOK:
@@ -156,6 +159,28 @@ def add_type_specific_payload(item: Item, args, payload):
                     {
                         "path": "notebook-content.py",
                         "payload": "IyBGYWJyaWMgbm90ZWJvb2sgc291cmNlCgojIE1FVEFEQVRBICoqKioqKioqKioqKioqKioqKioqCgojIE1FVEEgewojIE1FVEEgICAia2VybmVsX2luZm8iOiB7CiMgTUVUQSAgICAgIm5hbWUiOiAic3luYXBzZV9weXNwYXJrIgojIE1FVEEgICB9LAojIE1FVEEgICAiZGVwZW5kZW5jaWVzIjoge30KIyBNRVRBIH0KCiMgQ0VMTCAqKioqKioqKioqKioqKioqKioqKgoKIyBXZWxjb21lIHRvIHlvdXIgbmV3IG5vdGVib29rCiMgVHlwZSBoZXJlIGluIHRoZSBjZWxsIGVkaXRvciB0byBhZGQgY29kZSEKCgojIE1FVEFEQVRBICoqKioqKioqKioqKioqKioqKioqCgojIE1FVEEgewojIE1FVEEgICAibGFuZ3VhZ2UiOiAicHl0aG9uIiwKIyBNRVRBICAgImxhbmd1YWdlX2dyb3VwIjogInN5bmFwc2VfcHlzcGFyayIKIyBNRVRBIH0K",
+                        "payloadType": "InlineBase64",
+                    }
+                ]
+            }
+
+        case ItemType.MOUNTED_DATA_FACTORY:
+            subscription_id = params.get("subscriptionid")
+            resource_group = params.get("resourcegroup")
+            factory_name = params.get("factoryname")
+
+            data = {
+                "dataFactoryResourceId": f"/subscriptions/{subscription_id}/resourceGroups/{resource_group}/providers/Microsoft.DataFactory/factories/{factory_name}"
+            }
+            json_str = json.dumps(data)
+            encoded_content = base64.b64encode(
+                json_str.encode("utf-8")).decode("utf-8")
+
+            payload_dict["definition"] = {
+                "parts": [
+                    {
+                        "path": "mountedDataFactory-content.json",
+                        "payload": encoded_content,
                         "payloadType": "InlineBase64",
                     }
                 ]
@@ -224,7 +249,8 @@ def _create_payload(directory, params, type=None, semantic_model_id=None, encode
                 with open(full_path, "rb") as file:
                     content = file.read()
                     encoded_content = (
-                        base64.b64encode(content).decode("utf-8") if encode else content
+                        base64.b64encode(content).decode(
+                            "utf-8") if encode else content
                     )
 
             # Add file data to parts
@@ -244,8 +270,8 @@ def _create_payload(directory, params, type=None, semantic_model_id=None, encode
 
 
 def get_params_per_item_type(item: Item):
-    required_params = None
-    optional_params = None
+    required_params = []
+    optional_params = []
 
     match item.get_item_type():
         case ItemType.LAKEHOUSE:
@@ -253,11 +279,15 @@ def get_params_per_item_type(item: Item):
         case ItemType.WAREHOUSE:
             optional_params = ["enableCaseInsensitive"]
         case ItemType.KQL_DATABASE:
-            optional_params = ["dbType", "eventhouseId", "clusterUri", "databaseName"]
+            optional_params = ["dbType", "eventhouseId",
+                               "clusterUri", "databaseName"]
         case ItemType.MIRRORED_DATABASE:
             optional_params = ["mirrorType", "connectionId", "defaultSchema"]
         case ItemType.REPORT:
             optional_params = ["semanticModelId"]
+        case ItemType.MOUNTED_DATA_FACTORY:
+            required_params = ["subscriptionId",
+                               "resourceGroup", "factoryName"]
 
     return required_params, optional_params
 
@@ -265,8 +295,10 @@ def get_params_per_item_type(item: Item):
 def show_params_desc(params, type, required_params=None, optional_params=None):
 
     if not params:
-        required_params_filtered = [p for p in (required_params or []) if p is not None]
-        optional_params_filtered = [p for p in (optional_params or []) if p is not None]
+        required_params_filtered = [p for p in (
+            required_params or []) if p is not None]
+        optional_params_filtered = [p for p in (
+            optional_params or []) if p is not None]
 
         # Construct the parts of the message conditionally
         required_param_list = "\n  ".join(sorted(required_params_filtered))
@@ -280,15 +312,38 @@ def show_params_desc(params, type, required_params=None, optional_params=None):
             ]
 
             if required_param_list:
-                message_parts.append(f"\n\nRequired params:\n  {required_param_list}")
+                message_parts.append(
+                    f"\n\nRequired params:\n  {required_param_list}")
             if optional_param_list:
-                message_parts.append(f"\n\nOptional params:\n  {optional_param_list}")
+                message_parts.append(
+                    f"\n\nOptional params:\n  {optional_param_list}")
 
         utils_ui.print("".join(message_parts) + "\n")
 
         return True
     elif params.get("run"):
         return False
+
+
+def check_required_params(params, required_params):
+
+    for mandatory_param in required_params:
+        if "." in mandatory_param:
+            a, b = mandatory_param.split(".")
+
+            if (
+                params.get(a.lower(), None) == None
+                or params.get(a.lower()).get(b.lower()) == None
+            ):
+                raise FabricCLIError(
+                    f"Missing mandatory params '{required_params}'. Please provide using -P/--params",
+                    fab_constant.ERROR_INVALID_INPUT,
+                )
+        elif params.get(mandatory_param.lower(), None) == None:
+            raise FabricCLIError(
+                f"Missing mandatory params '{required_params}'. Please provide using -P/--params",
+                fab_constant.ERROR_INVALID_INPUT,
+            )
 
 
 def _validate_credential_params(cred_type, provided_cred_params):
@@ -303,7 +358,7 @@ def _validate_credential_params(cred_type, provided_cred_params):
         case "Key":
             param_keys = ["key"]
         case "OAuth2":
-            raise CustomError(
+            raise FabricCLIError(
                 "OAuth2 credential type is not supported.",
                 fab_constant.ERROR_NOT_SUPPORTED,
             )
@@ -320,14 +375,20 @@ def _validate_credential_params(cred_type, provided_cred_params):
                 f"Unsupported credential type {cred_type}. Skipping validation"
             )
 
-    missing_params = [key for key in param_keys if key.lower() not in provided_cred_params]
+    missing_params = [
+        key for key in param_keys if key.lower() not in provided_cred_params
+    ]
     if len(missing_params) > 0:
-        raise CustomError(
+        raise FabricCLIError(
             f"Missing parameters for credential type {cred_type}: {missing_params}",
             fab_constant.ERROR_INVALID_INPUT,
         )
 
-    ignored_params = [key for key in provided_cred_params if key not in [k.lower() for k in param_keys]]
+    ignored_params = [
+        key
+        for key in provided_cred_params
+        if key not in [k.lower() for k in param_keys]
+    ]
     if len(ignored_params) > 0:
         utils_ui.print_warning(
             f"Ignoring unsupported parameters for credential type {cred_type}: {ignored_params}"
@@ -346,7 +407,7 @@ def get_connection_config_from_params(payload, con_type, con_type_def, params):
     supported_privacy_levels = ["None", "Organizational", "Private", "Public"]
     privacy_level = params.get("privacylevel", "None")
     if privacy_level not in supported_privacy_levels:
-        raise CustomError(
+        raise FabricCLIError(
             f"Invalid privacy level. Supported privacy levels are {supported_privacy_levels}",
             fab_constant.ERROR_INVALID_INPUT,
         )
@@ -370,14 +431,13 @@ def get_connection_config_from_params(payload, con_type, con_type_def, params):
     #   ]
     # }
     if not params.get("connectiondetails"):
-        raise CustomError(
+        raise FabricCLIError(
             "Connection details are required", fab_constant.ERROR_INVALID_INPUT
         )
     provided_params = params.get("connectiondetails").get("parameters")
 
-    supported_creation_methods = [
-            m["name"] for m in con_type_def["creationMethods"]
-        ]
+    supported_creation_methods = [m["name"]
+                                  for m in con_type_def["creationMethods"]]
     if not params.get("connectiondetails").get("creationmethod"):
         if provided_params:
             # We default to pick the first creation method that matches the provided parameters
@@ -393,12 +453,14 @@ def get_connection_config_from_params(payload, con_type, con_type_def, params):
                 ),
                 None,
             )
-            utils_ui.print_info(f"Inferred creation method '{creation_method['name']}' from provided parameters")
+            utils_ui.print_info(
+                f"Inferred creation method '{creation_method['name']}' from provided parameters"
+            )
         else:
-            raise CustomError(
-            f"Missing Connection Creation Method and Parameters. Please indicate either one of the following creation methods: {supported_creation_methods}, or provide parameters for automatic selection",
-            fab_constant.ERROR_INVALID_INPUT,
-        )
+            raise FabricCLIError(
+                f"Missing Connection Creation Method and Parameters. Please indicate either one of the following creation methods: {supported_creation_methods}, or provide parameters for automatic selection",
+                fab_constant.ERROR_INVALID_INPUT,
+            )
     else:
         provided_method = params.get("connectiondetails").get("creationmethod")
         creation_method = next(
@@ -411,7 +473,7 @@ def get_connection_config_from_params(payload, con_type, con_type_def, params):
         )
 
     if creation_method is None:
-        raise CustomError(
+        raise FabricCLIError(
             f"Invalid creation method. Supported creation methods for {con_type} are {supported_creation_methods}",
             fab_constant.ERROR_INVALID_INPUT,
         )
@@ -419,10 +481,14 @@ def get_connection_config_from_params(payload, con_type, con_type_def, params):
     parsed_params = []
     missing_params = []
     if not provided_params:
-        #Get required and optional parameters from the creation method
-        req_params_str = ", ".join([p["name"] for p in creation_method["parameters"] if p["required"]])
-        opt_params_str = ", ".join([p["name"] for p in creation_method["parameters"] if not p["required"]])
-        raise CustomError(
+        # Get required and optional parameters from the creation method
+        req_params_str = ", ".join(
+            [p["name"] for p in creation_method["parameters"] if p["required"]]
+        )
+        opt_params_str = ", ".join(
+            [p["name"] for p in creation_method["parameters"] if not p["required"]]
+        )
+        raise FabricCLIError(
             f"Parameters are required for the connection creation method. Required parameters are: {req_params_str}. Optional parameters are: {opt_params_str}",
             fab_constant.ERROR_INVALID_INPUT,
         )
@@ -445,13 +511,20 @@ def get_connection_config_from_params(payload, con_type, con_type_def, params):
             utils_ui.print_warning(
                 f"Parameter {param} is not used by the creation method {c_method} and will be ignored"
             )
-    
+
     if missing_params:
         missing_params_str = ", ".join(missing_params)
-        raise CustomError(
-                f"Missing parameter(s) {missing_params_str} for creation method {c_method}",
-                fab_constant.ERROR_INVALID_INPUT,
-            )
+        raise FabricCLIError(
+            f"Missing parameter(s) {missing_params_str} for creation method {c_method}",
+            fab_constant.ERROR_INVALID_INPUT,
+        )
+
+    if missing_params:
+        missing_params_str = ", ".join(missing_params)
+        raise FabricCLIError(
+            f"Missing parameter(s) {missing_params_str} for creation method {c_method}",
+            fab_constant.ERROR_INVALID_INPUT,
+        )
 
     connection_request["connectionDetails"] = {
         "type": con_type,
@@ -474,13 +547,15 @@ def get_connection_config_from_params(payload, con_type, con_type_def, params):
     # }
     sup_cred_types = ", ".join(con_type_def["supportedCredentialTypes"])
     if not params.get("credentialdetails"):
-        raise CustomError(
-            f"Credential details are required. Supported credential types: {sup_cred_types}", fab_constant.ERROR_INVALID_INPUT
+        raise FabricCLIError(
+            f"Credential details are required. Supported credential types: {sup_cred_types}",
+            fab_constant.ERROR_INVALID_INPUT,
         )
     provided_cred_type = params.get("credentialdetails").get("type")
     if not provided_cred_type:
-        raise CustomError(
-            f"Credential type is required. Supported credential types: {sup_cred_types}", fab_constant.ERROR_INVALID_INPUT
+        raise FabricCLIError(
+            f"Credential type is required. Supported credential types: {sup_cred_types}",
+            fab_constant.ERROR_INVALID_INPUT,
         )
     cred_type = next(
         (
@@ -491,7 +566,7 @@ def get_connection_config_from_params(payload, con_type, con_type_def, params):
         None,
     )
     if cred_type is None:
-        raise CustomError(
+        raise FabricCLIError(
             f"Invalid credential type. Supoported Credentials for {con_type}: {sup_cred_types}",
             fab_constant.ERROR_INVALID_INPUT,
         )
@@ -510,7 +585,8 @@ def get_connection_config_from_params(payload, con_type, con_type_def, params):
     if "skipTestConnection" in provided_cred_params:
         provided_cred_params.pop("skipTestConnection")
 
-    connection_params = _validate_credential_params(cred_type, provided_cred_params)
+    connection_params = _validate_credential_params(
+        cred_type, provided_cred_params)
 
     connection_request["credentialDetails"] = {
         "singleSignOnType": singleSignOnType,
@@ -525,19 +601,21 @@ def get_connection_config_from_params(payload, con_type, con_type_def, params):
 
 def find_vnet_subnet(vnet_name, subnet_name) -> tuple:
     args = type("", (), {})()
-    subscriptions = subscriptions_api.list_subscriptions_azure(args)
+    subscriptions = azure_api.list_subscriptions_azure(args)
     if subscriptions.status_code != 200:
-        raise CustomError("Failed to list subscriptions", fab_constant.ERROR_NOT_FOUND)
+        raise FabricCLIError("Failed to list subscriptions",
+                             fab_constant.ERROR_NOT_FOUND)
     subscriptions = json.loads(subscriptions.text)["value"]
     for sub in subscriptions:
         sub_id = sub["id"].split("/")[-1]
         sub_name = sub["displayName"]
         _args = type("", (), {})()
         _args.subscription_id = sub_id
-        vnet_req = vnet_api.list_vnets_azure(_args)
+        vnet_req = azure_api.list_vnets_azure(_args)
         vnets = json.loads(vnet_req.text)["value"]
         vnet = next(
-            (item for item in vnets if item["name"].lower() == vnet_name.lower()),
+            (item for item in vnets if item["name"].lower(
+            ) == vnet_name.lower()),
             None,
         )
         if vnet:
@@ -577,7 +655,7 @@ def validate_spark_pool_params(params):
     if params.get("nodesize"):
         nodesize = params.get("nodesize").lower()
         if nodesize not in allowed_node_sizes:
-            raise CustomError(
+            raise FabricCLIError(
                 f"Invalid nodesize '{nodesize}'. Allowed values are: {', '.join(allowed_node_sizes)}",
                 fab_constant.ERROR_INVALID_INPUT,
             )
@@ -587,7 +665,7 @@ def validate_spark_pool_params(params):
         if int(params.get("autoscale.maxnodecount")) < int(
             params.get("autoscale.minnodecount")
         ):
-            raise CustomError(
+            raise FabricCLIError(
                 "maxNodeCount must be >= minNodeCount",
                 fab_constant.ERROR_INVALID_INPUT,
             )
@@ -606,13 +684,11 @@ def find_mpe_connection(managed_private_endpoint, targetprivatelinkresourceid):
             (
                 item
                 for item in connections
-                if item["properties"]["privateEndpoint"]["id"]
-                .lower()
-                .split("/")[-1]
+                if item["properties"]["privateEndpoint"]["id"].lower().split("/")[-1]
                 == conn_name.lower()
             ),
             None,
         )
         return conn
-    
+
     return None

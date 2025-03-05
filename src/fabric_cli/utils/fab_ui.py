@@ -3,44 +3,47 @@ import html
 import json
 import platform
 import unicodedata
+from typing import Any, Optional, Sequence
 
 import questionary
 from prompt_toolkit import HTML, print_formatted_text
 from questionary import Style
 
 from fabric_cli.core import fab_constant, fab_state_config
-from fabric_cli.utils.fab_custom_exception import CustomError
+from fabric_cli.core.fab_exceptions import FabricCLIError
 
 custom_style = Style(
     [
         ("qmark", "fg:#49C5B1"),
         ("question", ""),
         ("answer", "fg:#6c6c6c"),
-        ("pointer", "fg:#49C5B1"),  # add bold
+        ("pointer", "fg:#49C5B1"),
         ("highlighted", "fg:#49C5B1"),
-        ("selected", "fg:#49C5B1"),  # 5f819d
+        ("selected", "fg:#49C5B1"),
         ("separator", "fg:#6c6c6c"),
-        ("instruction", "fg:#49C5B1"),  # ff9d00
+        ("instruction", "fg:#49C5B1"),
         ("text", ""),
         ("disabled", "fg:#858585 italic"),
     ]
 )
 
+# Prompts - Questionary
 
-def prompt_ask(text="Question"):
+
+def prompt_ask(text: str = "Question") -> Any:
     return questionary.text(text, style=custom_style).ask()
 
 
-def prompt_password(text="password"):
+def prompt_password(text: str = "password") -> Any:
     return questionary.password(text, style=custom_style).ask()
 
 
-def prompt_confirm(text="Are you sure?"):
+def prompt_confirm(text: str = "Are you sure?") -> Any:
     return questionary.confirm(text, style=custom_style).ask()
 
 
-def prompt_select_items(question, choices):
-    """Prompt the user to select multiple items from a checkbox."""
+def prompt_select_items(question: str, choices: Sequence) -> Any:
+    # Prompt the user to select multiple items from a checkbox
     selected_items = questionary.checkbox(
         question, choices=choices, pointer=">", style=custom_style
     ).ask()
@@ -48,8 +51,8 @@ def prompt_select_items(question, choices):
     return selected_items
 
 
-def prompt_select_item(question, choices):
-    """Prompt the user to select a single item from a list of choices."""
+def prompt_select_item(question: str, choices: Sequence) -> Any:
+    # Prompt the user to select a single item from a list of choices
     selected_item = questionary.select(
         question, choices=choices, pointer=">", style=custom_style
     ).ask()
@@ -57,84 +60,108 @@ def prompt_select_item(question, choices):
     return selected_item
 
 
-def safe_print(text, style=None):
-    """Wrapper for questionary.print() with a fallback to built-in print()."""
-    try:
-        if style:
-            questionary.print(text, style=style)
-        else:
-            questionary.print(text)
-    except (RuntimeError, AttributeError, Exception) as e:
-        # Fallback print due to https://github.com/prompt-toolkit/python-prompt-toolkit/issues/406
-        builtins.print(text)
-        if isinstance(e, AttributeError):  # Only re-raise AttributeError (pytest)
-            raise
+# Prints - Questionary
 
 
-def print(text):
-    safe_print(text)
+def print(text: str) -> None:
+    _safe_print(text)
 
 
-def print_fabric(text):
-    safe_print(text, style="fg:#49C5B1")
+def print_fabric(text: str) -> None:
+    _safe_print(text, style="fg:#49C5B1")
 
 
-def print_grey(text):
-    safe_print(text, style="fg:grey")
+def print_grey(text: str) -> None:
+    _safe_print(text, style="fg:grey")
 
 
-def print_done(text):
-    # Escape the text to avoid HTML injection and parsing issues
-    escaped_text = html.escape(text)
-    print_formatted_text(HTML(f"<ansigreen>*</ansigreen> {escaped_text}"))
-
-
-def print_warning(text, command=None):
-    # Escape the text to avoid HTML injection and parsing issues
-    text = text.rstrip(".")
-    escaped_text = html.escape(text)
-    print_formatted_text(
-        HTML(f"<ansiyellow>!</ansiyellow> {command}: {escaped_text}")
-        if command
-        else HTML(f"<ansiyellow>!</ansiyellow> {escaped_text}")
-    )
-
-
-def print_error(text_or_exception, command=None):
-    escaped_text = ""
-    if isinstance(text_or_exception, CustomError):
-        debug = fab_state_config.get_config(fab_constant.FAB_DEBUG_ENABLED) == "true"
-        escaped_text = text_or_exception.formatted_message(debug)
-    else:
-        # Escape the text to avoid HTML injection and parsing issues
-        text_or_exception = text_or_exception.rstrip(".")
-        escaped_text = html.escape(text_or_exception)
-
-    print_formatted_text(
-        HTML(f"<ansired>x</ansired> {command}: {escaped_text}")
-        if command
-        else HTML(f"<ansired>x</ansired> {escaped_text}")
-    )
-
-
-def print_info(text, command=None):
-    # Escape the text to avoid HTML injection and parsing issues
-    escaped_text = html.escape(text.rstrip("."))
-    if command:
-        print_formatted_text(HTML(f"<ansiblue>*</ansiblue> {command}: {escaped_text}"))
-    else:
-        print_formatted_text(HTML(f"<ansiblue>*</ansiblue> {escaped_text}"))
-
-
-def print_progress(text, progress=None):
+def print_progress(text, progress: Optional[str] = None) -> None:
     if progress:
         print_grey(f"∟ {text}: {progress}%")
     else:
         print_grey(f"∟ {text}")
 
 
-def display_help(commands, custom_header=None):
-    """Display all available commands organized by category with descriptions."""
+def print_api_response(response: Any, headers: Optional[bool] = False) -> None:
+    # Prints the API response in a readable format
+    print_grey(f"Status code: {response.status_code}")
+    if headers:
+        print_grey("Headers:")
+        pretty_headers = json.dumps(dict(response.headers), indent=2)
+        print_grey(pretty_headers)
+    if response.text.strip():  # Ensure it's not empty or just whitespace
+        data = json.loads(response.text)
+        pretty_json = json.dumps(data, indent=2)
+        print_grey("Response:")
+        print_grey(pretty_json)
+    else:
+        print_grey("Response: (Empty)")
+
+
+# Prints - prompt_toolkit
+
+
+def print_done(text: str) -> None:
+    # Escape the text to avoid HTML injection and parsing issues
+    escaped_text = html.escape(text)
+    _safe_print_formatted_text(
+        f"<ansigreen>*</ansigreen> {escaped_text}", escaped_text)
+
+
+def print_warning(text: str, command: Optional[str] = None) -> None:
+    # Escape the text to avoid HTML injection and parsing issues
+    text = text.rstrip(".")
+    escaped_text = html.escape(text)
+    if command:
+        _safe_print_formatted_text(
+            f"<ansiyellow>!</ansiyellow> {command}: {escaped_text}", escaped_text
+        )
+    else:
+        _safe_print_formatted_text(
+            f"<ansiyellow>!</ansiyellow> {escaped_text}", escaped_text
+        )
+
+
+def print_error(text_or_exception, command: Optional[str] = None) -> None:
+    escaped_text = ""
+    if isinstance(text_or_exception, FabricCLIError):
+        debug = fab_state_config.get_config(
+            fab_constant.FAB_DEBUG_ENABLED) == "true"
+        escaped_text = text_or_exception.formatted_message(debug)
+    else:
+        # Escape the text to avoid HTML injection and parsing issues
+        text_or_exception = text_or_exception.rstrip(".")
+        escaped_text = html.escape(text_or_exception)
+
+    if command:
+        _safe_print_formatted_text(
+            f"<ansired>x</ansired> {command}: {escaped_text}", escaped_text
+        )
+    else:
+        _safe_print_formatted_text(
+            f"<ansired>x</ansired> {escaped_text}", escaped_text)
+
+
+def print_info(text, command: Optional[str] = None) -> None:
+    # Escape the text to avoid HTML injection and parsing issues
+    escaped_text = html.escape(text.rstrip("."))
+    if command:
+        _safe_print_formatted_text(
+            f"<ansiblue>*</ansiblue> {command}: {escaped_text}", escaped_text
+        )
+    else:
+        _safe_print_formatted_text(
+            f"<ansiblue>*</ansiblue> {escaped_text}", escaped_text
+        )
+
+
+# Display
+
+
+# Display all available commands organized by category with descriptions
+def display_help(
+    commands: dict[str, dict[str, str]], custom_header: Optional[str] = None
+) -> None:
     if not commands or len(commands) == 0:
         print("No commands available.")
         return
@@ -156,24 +183,92 @@ def display_help(commands, custom_header=None):
         print("")
 
 
-def print_api_response(response, headers=False):
-    """Prints the API response in a readable format."""
-    print_grey(f"Status code: {response.status_code}")
-    if headers:
-        print_grey("Headers:")
-        pretty_headers = json.dumps(dict(response.headers), indent=2)
-        print_grey(pretty_headers)
-    if response.text.strip():  # Ensure it's not empty or just whitespace
-        data = json.loads(response.text)
-        pretty_json = json.dumps(data, indent=2)
-        print_grey("Response:")
-        print_grey(pretty_json)
+# ascii Display
+
+
+def get_visual_length(entry: Any, field: Any) -> int:
+    return _get_visual_length(str(entry.get(field, "")))
+
+
+# Prints a list of entries in Unix-like format based on specified fields
+def print_entries_unix_style(
+    entries: Any, fields: Any, header: Optional[bool] = False
+) -> None:
+    if isinstance(entries, dict):
+        _entries = [entries]
+    elif isinstance(entries, list):
+        if len(entries) == 0:
+            # Putting an empty dictionary to avoid errors and print a blank line instead
+            # This way in case of headers, the header will be printed
+            _entries = [{}]
+        else:
+            _entries = entries
     else:
-        print_grey("Response: (Empty)")
+        raise FabricCLIError("Invalid entries format provided.")
+
+    if header:
+        widths = [
+            max(len(field), max(get_visual_length(entry, field)
+                for entry in _entries))
+            for field in fields
+        ]
+
+    else:
+        widths = [
+            max(len(str(entry.get(field, ""))) for entry in _entries)
+            for field in fields
+        ]
+    # Add extra space for better alignment
+    # Adjust this value for more space if needed
+    widths = [w + 2 for w in widths]
+    if header:
+        print_grey(_format_unix_style_field(fields, widths))
+        # Print a separator line, offset of 1 for each field
+        print_grey("-" * (sum(widths) + len(widths)))
+
+    for entry in _entries:
+        print_grey(_format_unix_style_entry(entry, fields, widths))
 
 
-def format_unix_style_field(fields, widths):
-    """Formats a single field based on the specified width in Unix-like style."""
+# Others
+
+
+def get_os_specific_command(command: str) -> str:
+    if platform.system() == "Windows":
+        return fab_constant.OS_COMMANDS.get(command, {}).get("windows", command)
+    else:
+        return fab_constant.OS_COMMANDS.get(command, {}).get("unix", command)
+
+
+# Utils
+
+
+def _safe_print(text: str, style: Optional[str] = None) -> None:
+    try:
+        if style:
+            questionary.print(text, style=style)
+        else:
+            questionary.print(text)
+    except (RuntimeError, AttributeError, Exception) as e:
+        _print_fallback(text, e)
+
+
+def _safe_print_formatted_text(formatted_text: str, escaped_text: str) -> None:
+    try:
+        print_formatted_text(HTML(formatted_text))
+    except (RuntimeError, AttributeError, Exception) as e:
+        _print_fallback(escaped_text, e)
+
+
+def _print_fallback(text: str, e: Exception) -> None:
+    # Fallback print
+    # https://github.com/prompt-toolkit/python-prompt-toolkit/issues/406
+    builtins.print(text)
+    if isinstance(e, AttributeError):  # Only re-raise AttributeError (pytest)
+        raise
+
+
+def _format_unix_style_field(fields: list[str], widths: list[int]) -> str:
     formatted = ""
     # Dynamically format based on the fields provided
     for i, field in enumerate(fields):
@@ -183,8 +278,9 @@ def format_unix_style_field(fields, widths):
     return formatted.strip()
 
 
-def format_unix_style_entry(entry, fields, widths):
-    """Formats a single entry based on the specified fields in Unix-like style."""
+def _format_unix_style_entry(
+    entry: dict[str, str], fields: list[str], widths: list[int]
+) -> str:
     formatted = ""
     # Dynamically format based on the fields provided
     for i, field in enumerate(fields):
@@ -200,11 +296,7 @@ def format_unix_style_entry(entry, fields, widths):
     return formatted.strip()
 
 
-def get_visual_length(entry, field):
-    return _get_visual_length(str(entry.get(field, "")))
-
-
-def _get_visual_length(string):
+def _get_visual_length(string: str) -> int:
     length = 0
     for char in string:
         # Check if the character is wide or normal
@@ -216,47 +308,3 @@ def _get_visual_length(string):
         else:
             length += 1
     return length
-
-
-def print_entries_unix_style(entries, fields, header=False):
-    """Prints a list of entries in Unix-like format based on specified fields."""
-    if isinstance(entries, dict):
-        _entries = [entries]
-    elif isinstance(entries, list):
-        if len(entries) == 0:
-            # Putting an empty dictionary to avoid errors and print a blank line instead
-            # This way in case of headers, the header will be printed
-            _entries = [{}]
-        else:
-            _entries = entries
-    else:
-        raise CustomError("Invalid entries format provided.")
-
-    if header:
-        widths = [
-            max(len(field), max(get_visual_length(entry, field) for entry in _entries))
-            for field in fields
-        ]
-
-    else:
-        widths = [
-            max(len(str(entry.get(field, ""))) for entry in _entries)
-            for field in fields
-        ]
-    # Add extra space for better alignment
-    # Adjust this value for more space if needed
-    widths = [w + 2 for w in widths]
-    if header:
-        print_grey(format_unix_style_field(fields, widths))
-        # Print a separator line, offset of 1 for each field
-        print_grey("-" * (sum(widths) + len(widths)))
-
-    for entry in _entries:
-        print_grey(format_unix_style_entry(entry, fields, widths))
-
-
-def get_os_specific_command(command):
-    if platform.system() == "Windows":
-        return fab_constant.OS_COMMANDS.get(command, {}).get("windows", command)
-    else:
-        return fab_constant.OS_COMMANDS.get(command, {}).get("unix", command)

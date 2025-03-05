@@ -10,6 +10,7 @@ from fabric_cli.client import fab_api_domain as domain_api
 from fabric_cli.client import fab_api_gateway as gateway_api
 from fabric_cli.client import fab_api_workspace as workspace_api
 from fabric_cli.core import fab_constant as con
+from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.core.fab_hiearchy import (
     Item,
     Tenant,
@@ -17,9 +18,8 @@ from fabric_cli.core.fab_hiearchy import (
     VirtualItemContainer,
     VirtualWorkspace,
     VirtualWorkspaceItem,
-    Workspace,
+    Workspace
 )
-from fabric_cli.utils.fab_custom_exception import CustomError
 
 
 def test_add_worspace_to_cache(monkeypatch):
@@ -97,7 +97,7 @@ def test_update_worspace_to_cache(monkeypatch):
         == workspace_updated.get_id()
     )
     # Check that the previous name is not in the cache
-    with pytest.raises(CustomError) as e:
+    with pytest.raises(FabricCLIError) as e:
         mem_store.get_workspace_id(tenant, workspace.get_name())
     assert e.value.status_code == con.ERROR_NOT_FOUND
 
@@ -127,7 +127,7 @@ def test_delete_workspace_from_cache(monkeypatch):
     # Delete the workspace from the cache
     mem_store.delete_workspace_from_cache(workspace)
     # Check that the workspace is deleted from the cache
-    with pytest.raises(CustomError) as e:
+    with pytest.raises(FabricCLIError) as e:
         mem_store.get_workspace_id(tenant, workspace.get_name())
     assert e.value.status_code == con.ERROR_NOT_FOUND
 
@@ -195,7 +195,7 @@ def test_delete_item_from_cache(monkeypatch):
     _items_from_api = {"value": []}
 
     # Check that the item is deleted from the cache
-    with pytest.raises(CustomError) as e:
+    with pytest.raises(FabricCLIError) as e:
         mem_store.get_item_id(workspace, item.get_name())
     assert e.value.status_code == con.ERROR_NOT_FOUND
 
@@ -301,7 +301,7 @@ def test_delete_spark_pool_from_cache(monkeypatch):
     _spark_pools_from_api = {"value": []}
 
     # Check that the item is deleted from the cache
-    with pytest.raises(CustomError) as e:
+    with pytest.raises(FabricCLIError) as e:
         mem_store.get_spark_pool_id(container, spark_pool.get_name())
     assert e.value.status_code == con.ERROR_NOT_FOUND
 
@@ -381,7 +381,7 @@ def test_delete_managed_identity_from_cache(monkeypatch):
     _managed_identities_reply = []
 
     # Check that the item is deleted from the cache
-    with pytest.raises(CustomError) as e:
+    with pytest.raises(FabricCLIError) as e:
         mem_store.get_managed_identity_id(container, managed_identity.get_name())
     assert e.value.status_code == con.ERROR_NOT_FOUND
 
@@ -477,7 +477,7 @@ def test_delete_managed_private_endpoint_from_cache(monkeypatch):
     _managed_private_endpoints_reply = []
 
     # Check that the item is deleted from the cache
-    with pytest.raises(CustomError) as e:
+    with pytest.raises(FabricCLIError) as e:
         mem_store.get_managed_private_endpoint_id(
             container, managed_private_endpoint.get_name()
         )
@@ -523,7 +523,7 @@ def test_gateways(monkeypatch):
         == gateway.get_id()
     )
 
-    with pytest.raises(CustomError) as e:
+    with pytest.raises(FabricCLIError) as e:
         mem_store.get_gateway_id(virtual_ws, "non_existent")
     assert e.value.status_code == con.ERROR_NOT_FOUND
 
@@ -571,7 +571,7 @@ def test_connections(monkeypatch):
         == new_connection.get_id()
     )
 
-    with pytest.raises(CustomError) as e:
+    with pytest.raises(FabricCLIError) as e:
         mem_store.get_connection_id(virtual_ws, "non_existent")
     assert e.value.status_code == con.ERROR_NOT_FOUND
 
@@ -604,7 +604,7 @@ def test_domains(monkeypatch):
     assert mem_store.get_domains(virtual_ws) == _domains_reply
     assert mem_store.get_domain_id(virtual_ws, domain.get_name()) == new_domain.get_id()
 
-    with pytest.raises(CustomError) as e:
+    with pytest.raises(FabricCLIError) as e:
         mem_store.get_domain_id(virtual_ws, "non_existent")
     assert e.value.status_code == con.ERROR_NOT_FOUND
 
@@ -644,7 +644,7 @@ def test_capacities(monkeypatch):
         == new_capacity.get_id()
     )
 
-    with pytest.raises(CustomError) as e:
+    with pytest.raises(FabricCLIError) as e:
         mem_store.get_capacity_id(virtual_ws, "non_existent")
     assert e.value.status_code == con.ERROR_NOT_FOUND
 

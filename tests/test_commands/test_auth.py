@@ -3,12 +3,12 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
-from fabric_cli.auth import fab_auth
+from fabric_cli.commands.auth import fab_auth
 from fabric_cli.core import fab_constant, fab_state_config
-from fabric_cli.core.fab_context import Context
-from fabric_cli.core.fab_hiearchy import Tenant
 from fabric_cli.core.fab_auth import FabAuth
-from fabric_cli.utils.fab_custom_exception import CustomError
+from fabric_cli.core.fab_context import Context
+from fabric_cli.core.fab_exceptions import FabricCLIError
+from fabric_cli.core.fab_hiearchy import Tenant
 
 
 class TestFabricCLI:
@@ -62,7 +62,8 @@ class TestFabricCLI:
                 "fabric_cli.utils.fab_ui.prompt_select_item",
                 return_value="Service principal authentication",
             ),
-            patch("fabric_cli.utils.fab_ui.prompt_ask", side_effect=mock_prompt_ask),
+            patch("fabric_cli.utils.fab_ui.prompt_ask",
+                  side_effect=mock_prompt_ask),
             patch(
                 "fabric_cli.utils.fab_ui.prompt_password", return_value="mock_password"
             ),
@@ -82,7 +83,8 @@ class TestFabricCLI:
             mock_fab_auth_instance.set_access_mode.assert_called_with(
                 "service_principal"
             )
-            mock_fab_auth_instance.set_tenant.assert_called_with("mocked_tenant_id")
+            mock_fab_auth_instance.set_tenant.assert_called_with(
+                "mocked_tenant_id")
             mock_fab_auth_instance.set_spn.assert_called_with(
                 "mocked_client_id", "mock_password"
             )
@@ -116,7 +118,8 @@ class TestFabricCLI:
 
         # Assert
         mock_fab_auth_instance = mock_fab_auth.get("instance")
-        mock_fab_auth_instance.set_access_mode.assert_called_with("service_principal")
+        mock_fab_auth_instance.set_access_mode.assert_called_with(
+            "service_principal")
         mock_fab_auth_instance.set_tenant.assert_called_with("mock_tenant")
         mock_fab_auth_instance.set_spn.assert_called_with(
             "mock_user_name", "mock_password"
@@ -146,7 +149,7 @@ class TestFabricCLI:
         )
 
         # Act
-        with pytest.raises(CustomError) as ex:
+        with pytest.raises(FabricCLIError) as ex:
             fab_auth.init(args_without_tenant)
         assert ex.value.status_code == fab_constant.ERROR_INVALID_INPUT
 
@@ -157,7 +160,7 @@ class TestFabricCLI:
         )
 
         # Act
-        with pytest.raises(CustomError) as ex:
+        with pytest.raises(FabricCLIError) as ex:
             fab_auth.init(args_without_password)
         assert ex.value.status_code == fab_constant.ERROR_INVALID_INPUT
 
@@ -168,7 +171,7 @@ class TestFabricCLI:
         )
 
         # Act
-        with pytest.raises(CustomError) as ex:
+        with pytest.raises(FabricCLIError) as ex:
             fab_auth.init(args_without_user)
         assert ex.value.status_code == fab_constant.ERROR_INVALID_INPUT
 
@@ -214,7 +217,7 @@ class TestFabricCLI:
         # Arrange
         args = MagicMock()
         with patch(
-            "fabric_cli.auth.fab_auth._get_token_info_from_bearer_token",
+            "fabric_cli.commands.auth.fab_auth._get_token_info_from_bearer_token",
             return_value={"upn": "mocked_upn", "oid": "mocke_oid"},
         ):
             # Act

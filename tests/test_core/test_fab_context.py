@@ -1,11 +1,6 @@
-import pytest
-import os
-import pickle
-
+import fabric_cli.core.fab_auth as auth
 from fabric_cli.core import fab_hiearchy as hierarchy
 from fabric_cli.core.fab_context import Context
-
-import fabric_cli.core.fab_auth as auth
 
 
 def test_context_tenant(monkeypatch):
@@ -46,7 +41,8 @@ def test_context_workspace():
 
 def test_context_virtual_workspace():
     _tenant = hierarchy.Tenant(name="tenant_name", id="0000")
-    _workspace = hierarchy.VirtualWorkspace(name=".capacities", id=None, parent=_tenant)
+    _workspace = hierarchy.VirtualWorkspace(
+        name=".capacities", id=None, parent=_tenant)
 
     Context().set_context(_workspace)
 

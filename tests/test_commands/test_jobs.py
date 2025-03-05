@@ -6,20 +6,20 @@ import time
 
 import pytest
 
+import fabric_cli.commands.fs.fab_fs_set as fab_fs_set
+import fabric_cli.commands.jobs.fab_jobs_run as fab_jobs_run
+import fabric_cli.commands.jobs.fab_jobs_run_cancel as fab_jobs_run_cancel
+import fabric_cli.commands.jobs.fab_jobs_run_list as fab_jobs_run_list
+import fabric_cli.commands.jobs.fab_jobs_run_sch as fab_jobs_run_sch
+import fabric_cli.commands.jobs.fab_jobs_run_status as fab_jobs_run_status
+import fabric_cli.commands.jobs.fab_jobs_run_update as fab_jobs_run_update
 import fabric_cli.core.fab_state_config as state_config
-import fabric_cli.fs.fab_fs_set as fab_fs_set
-import fabric_cli.jobs.fab_jobs_run as fab_jobs_run
-import fabric_cli.jobs.fab_jobs_run_cancel as fab_jobs_run_cancel
-import fabric_cli.jobs.fab_jobs_run_list as fab_jobs_run_list
-import fabric_cli.jobs.fab_jobs_run_sch as fab_jobs_run_sch
-import fabric_cli.jobs.fab_jobs_run_status as fab_jobs_run_status
-import fabric_cli.jobs.fab_jobs_run_update as fab_jobs_run_update
 import fabric_cli.utils.fab_cmd_job_utils as utils_job
 from fabric_cli.core import fab_constant as constant
+from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.core.fab_types import ItemType, VirtualItemContainerType
 from fabric_cli.utils import fab_handle_context as handle_context
 from fabric_cli.utils import fab_storage as utils_storage
-from fabric_cli.utils.fab_custom_exception import CustomError
 
 
 class TestJobs:
@@ -46,6 +46,8 @@ class TestJobs:
         assert re.match(regex, calls[1].args[0])
         job_instance_id = re.match(regex, calls[1].args[0]).group(1)
 
+        assert calls[2].args[0] == "∟ Timeout: no timeout specified"
+
         # All the calls in between are NotStarted or Running status
 
         # Assert that the last call to the mock was the completition message
@@ -60,6 +62,104 @@ class TestJobs:
         assert calls[-1].args[0].split()[2] == "RunNotebook"
         assert calls[-1].args[0].split()[3] == "Manual"
         assert calls[-1].args[0].split()[4] == "Completed"
+    
+    def test_run_job_notebook_timeout(self, item_factory, mock_questionary_print, mock_print_warning):
+        # Get the current path of the notebook
+        nb_path = os.path.join(
+            os.path.dirname(os.path.realpath(__file__)),
+            "data/sample_items/example.Notebook",
+        )
+        notebook = item_factory(ItemType.NOTEBOOK, content_path=nb_path)
+        # Execute command
+        job_run(notebook.full_path, timeout=2)
+
+        # Extract the arguments passed to the mock
+        calls = mock_questionary_print.call_args_list
+        mock_questionary_print.assert_called()
+
+        # Assert that the first call to the mock was to create the Notebook
+        assert calls[0].args[0] == f"Importing '{nb_path}' → '{notebook.full_path}'..."
+
+        # Assert that the second call to the mock was to run the Notebook
+        regex = r"∟ Job instance '(.*)' created"
+        assert re.match(regex, calls[1].args[0])
+        job_instance_id = re.match(regex, calls[1].args[0]).group(1)
+
+        assert calls[2].args[0] == "∟ Timeout: 2 seconds"
+
+        # All the calls in between are NotStarted or Running status
+
+        # Assert that the a single call to the warning mock was the timeout message
+        mock_print_warning.assert_called_once()
+        w_calls = mock_print_warning.call_args_list
+        regex = r"Job instance '(.*)' timed out after (.*) seconds"
+        match = re.match(regex, w_calls[-1].args[0])
+        assert match
+        instance_id = match.group(1)
+        assert job_instance_id == instance_id
+        timeout_sec = int(match.group(2))
+        assert timeout_sec >= 1
+
+
+        # Get the job runs
+        job_run_status(notebook.full_path, job_instance_id)
+
+        calls = mock_questionary_print.call_args_list
+
+        # Assert that the last call to the mock was the completition message
+        assert calls[-1].args[0].split()[2] == "RunNotebook"
+        assert calls[-1].args[0].split()[3] == "Manual"
+        assert calls[-1].args[0].split()[4] == "Cancelled"
+
+    
+    def test_run_job_notebook_timeout_zero_sec(self, item_factory, mock_questionary_print, mock_print_warning):
+        # Get the current path of the notebook
+        nb_path = os.path.join(
+            os.path.dirname(os.path.realpath(__file__)),
+            "data/sample_items/example.Notebook",
+        )
+        notebook = item_factory(ItemType.NOTEBOOK, content_path=nb_path)
+        # Execute command
+        job_run(notebook.full_path, timeout=0)
+
+        # Extract the arguments passed to the mock
+        calls = mock_questionary_print.call_args_list
+        mock_questionary_print.assert_called()
+
+        # Assert that the first call to the mock was to create the Notebook
+        assert calls[0].args[0] == f"Importing '{nb_path}' → '{notebook.full_path}'..."
+
+        # Assert that the second call to the mock was to run the Notebook
+        regex = r"∟ Job instance '(.*)' created"
+        assert re.match(regex, calls[1].args[0])
+        job_instance_id = re.match(regex, calls[1].args[0]).group(1)
+
+        assert calls[2].args[0] == "∟ Timeout: 0 seconds"
+
+        # All the calls in between are NotStarted or InProgress status
+
+        # Assert that the a single call to the warning mock was the timeout message
+         # Assert that the a single call to the warning mock was the timeout message
+        mock_print_warning.assert_called_once()
+        w_calls = mock_print_warning.call_args_list
+        regex = r"Job instance '(.*)' timed out after (.*) seconds"
+        match = re.match(regex, w_calls[-1].args[0])
+        assert match
+        instance_id = match.group(1)
+        assert job_instance_id == instance_id
+        timeout_sec = int(match.group(2))
+        assert timeout_sec == 0
+
+
+        # Get the job runs
+        job_run_status(notebook.full_path, job_instance_id)
+
+        calls = mock_questionary_print.call_args_list
+
+        # Assert that the last call to the mock was the completition message
+        assert calls[-1].args[0].split()[2] == "RunNotebook"
+        assert calls[-1].args[0].split()[3] == "Manual"
+        assert calls[-1].args[0].split()[4] in ["Cancelled", "NotStarted"]
 
     def test_start_job_notebook_and_cancel(self, item_factory, mock_questionary_print):
         # Get the current path of the notebook
@@ -122,7 +222,7 @@ class TestJobs:
         )
         notebook = item_factory(ItemType.NOTEBOOK, content_path=nb_path)
         # Execute command
-        with pytest.raises(CustomError) as excinfo:
+        with pytest.raises(FabricCLIError) as excinfo:
             job_sch(notebook.full_path)
         assert "Schedule configuration is required for schedule creation" in str(
             excinfo.value
@@ -192,7 +292,7 @@ class TestJobs:
 
         # Execute command
         config = "{'type': 'Cron', 'startDateTime': '2024-04-28T00:00:00', 'endDateTime': '2024-04-30T23:59:00', 'localTimeZoneId': 'Central Standard Time', 'interval': 10}"
-        with pytest.raises(CustomError) as excinfo:
+        with pytest.raises(FabricCLIError) as excinfo:
             job_sch(
                 notebook.full_path,
                 input="{'enabled': true, 'configuration': " + config + "}",
@@ -202,14 +302,14 @@ class TestJobs:
             excinfo.value
         )
 
-        with pytest.raises(CustomError) as excinfo:
+        with pytest.raises(FabricCLIError) as excinfo:
             job_sch(notebook.full_path, type="Weekly", interval="19:43,22:00")
         assert (
             "`type`, `interval`, `start`, and `end` are required parameters for schedule creation"
             in str(excinfo.value)
         )
 
-        with pytest.raises(CustomError) as excinfo:
+        with pytest.raises(FabricCLIError) as excinfo:
             job_sch(
                 notebook.full_path,
                 type="Cron",
@@ -221,7 +321,7 @@ class TestJobs:
             excinfo.value
         )
 
-        with pytest.raises(CustomError) as excinfo:
+        with pytest.raises(FabricCLIError) as excinfo:
             job_sch(
                 notebook.full_path,
                 type="Cron",
@@ -234,7 +334,7 @@ class TestJobs:
             in str(excinfo.value)
         )
 
-        with pytest.raises(CustomError) as excinfo:
+        with pytest.raises(FabricCLIError) as excinfo:
             job_sch(
                 notebook.full_path,
                 type="Cron",
@@ -276,7 +376,7 @@ class TestJobs:
 
         # Execute command
         config = "{'type': 'Cron', 'startDateTime': '2024-04-28T00:00:00', 'endDateTime': '2024-04-30T23:59:00', 'localTimeZoneId': 'Central Standard Time', 'interval': 10}"
-        with pytest.raises(CustomError) as excinfo:
+        with pytest.raises(FabricCLIError) as excinfo:
             job_update(
                 notebook.full_path,
                 schedule_id,
@@ -287,7 +387,7 @@ class TestJobs:
             excinfo.value
         )
 
-        with pytest.raises(CustomError) as excinfo:
+        with pytest.raises(FabricCLIError) as excinfo:
             job_update(
                 notebook.full_path, schedule_id, type="Weekly", interval="19:43,22:00"
             )
@@ -296,7 +396,7 @@ class TestJobs:
             in str(excinfo.value)
         )
 
-        with pytest.raises(CustomError) as excinfo:
+        with pytest.raises(FabricCLIError) as excinfo:
             job_update(
                 notebook.full_path,
                 schedule_id,
@@ -309,7 +409,7 @@ class TestJobs:
             excinfo.value
         )
 
-        with pytest.raises(CustomError) as excinfo:
+        with pytest.raises(FabricCLIError) as excinfo:
             job_update(
                 notebook.full_path,
                 schedule_id,
@@ -323,7 +423,7 @@ class TestJobs:
             in str(excinfo.value)
         )
 
-        with pytest.raises(CustomError) as excinfo:
+        with pytest.raises(FabricCLIError) as excinfo:
             job_update(
                 notebook.full_path,
                 schedule_id,
@@ -535,12 +635,12 @@ class TestJobs:
         notebook = item_factory(ItemType.NOTEBOOK, content_path=nb_path)
 
         _params = ["string_param:string=new_value", "wrong_param:nonvalid=10"]
-        with pytest.raises(CustomError) as excinfo:
+        with pytest.raises(FabricCLIError) as excinfo:
             job_run(notebook.full_path, params=",".join(_params))
         assert "Invalid parameter type: nonvalid" in str(excinfo.value)
 
         _params = ["int_param:int=string_value"]
-        with pytest.raises(CustomError) as excinfo:
+        with pytest.raises(FabricCLIError) as excinfo:
             job_run(notebook.full_path, params=",".join(_params))
         assert "Invalid value for parameter int_param of type int: string_value" in str(
             excinfo.value
@@ -571,13 +671,13 @@ class TestJobs:
         pipeline = item_factory(ItemType.DATA_PIPELINE, content_path=pipeline_path)
 
         _params = ["string_param:string=new_value", "wrong_param:nonvalid=10"]
-        with pytest.raises(CustomError) as excinfo:
+        with pytest.raises(FabricCLIError) as excinfo:
             job_run(pipeline.full_path, params=",".join(_params))
         assert "Invalid parameter type: nonvalid" in str(excinfo.value)
 
         # Unformatted json object
         _params = ['obj_param:object={"key":{"key":2},"key":"value"']
-        with pytest.raises(CustomError) as excinfo:
+        with pytest.raises(FabricCLIError) as excinfo:
             job_run(pipeline.full_path, params=",".join(_params))
         assert (
             'Invalid value for parameter obj_param of type object: {"key":{"key":2},"key":"value"'
@@ -649,24 +749,24 @@ class TestJobs:
 
 
 # region Helper Methods
-def job_run(path, params=None, config=None, input=None):
-    job_exec(path, params, config, input, wait=True)
+def job_run(path, params=None, config=None, input=None, timeout=None):
+    job_exec(path, params, config, input, wait=True, timeout=timeout)
 
 
 def job_start(path, params=None, config=None, input=None):
     job_exec(path, params, config, input, wait=False)
 
 
-def job_exec(path, params=None, config=None, input=None, wait=False):
+def job_exec(path, params=None, config=None, input=None, wait=False, timeout=None):
     state_config.set_config(constant.FAB_CACHE_ENABLED, "false")
-    args = _build_job_run_args(path, params, config, input, wait)
+    args = _build_job_run_args(path, params, config, input, wait, timeout)
     context = handle_context.get_command_context(args.path)
     utils_job.add_item_props_to_args(args, context)
     utils_job.build_config_from_args(args, context)
     fab_jobs_run.exec_command(args, context)
 
 
-def _build_job_run_args(path, params, config, input, wait=False):
+def _build_job_run_args(path, params, config, input, wait=False, timeout=None):
     command = "run" if wait else "start"
     return argparse.Namespace(
         command="job",
@@ -677,6 +777,7 @@ def _build_job_run_args(path, params, config, input, wait=False):
         config=config,
         input=input,
         wait=wait,
+        timeout=timeout,
     )
 
 

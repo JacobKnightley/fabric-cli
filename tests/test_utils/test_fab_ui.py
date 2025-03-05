@@ -4,8 +4,8 @@ from json import JSONDecodeError
 import pytest
 
 from fabric_cli.core import fab_constant
+from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.utils import fab_ui as ui
-from fabric_cli.utils.fab_custom_exception import CustomError
 
 
 def test_print():
@@ -67,7 +67,7 @@ def test_print_error():
     with pytest.raises(AttributeError):
         ui.print_error(None, command="command")
 
-    custom_error = CustomError("error", fab_constant.ERROR_ALREADY_EXISTS)
+    custom_error = FabricCLIError("error", fab_constant.ERROR_ALREADY_EXISTS)
     ui.print_error(custom_error)
     ui.print_error(custom_error, command="command")
 

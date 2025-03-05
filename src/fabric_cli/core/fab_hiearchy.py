@@ -1,12 +1,15 @@
+import os
 import re
 from typing import Any, List
 
 from fabric_cli.core import fab_commands as cmd
 from fabric_cli.core import fab_constant
 from fabric_cli.core.fab_commands import Command
+from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.core.fab_types import (
     FabricElementType,
     FabricJobType,
+    ItemFoldersMap,
     ItemType,
     ITJobMap,
     ITMutablePropMap,
@@ -17,31 +20,30 @@ from fabric_cli.core.fab_types import (
     VirtualWorkspaceItemType,
     VirtualWorkspaceType,
     VWIMap,
-    WorkspaceType,
+    WorkspaceType
 )
-from fabric_cli.utils.fab_custom_exception import CustomError
 
-###########################################################################################
-# Fabric Element Hiearchy Classes                                                         #
-###########################################################################################
-#                                                                        (FabricElement)  #
-###########################################################################################
-#                   Tenant                                             |                  #
-#           __________|__________ _ _ _ _ _ _ _ _ _ _ _                |                  #
-#          |                    |                      |               |                  #
-#  Virtual Workspace        Workspace ----->  Virtual Item Container   | (_BaseWorkspace) #
-#          |                    | _ _ _ _ _ _ _ _ _ _ _|               |                  #
-#          |                    |                      |               |                  #
-#  Virtual Ws Item            Item               Virtual Item          | (_BaseItem)      #
-#                               |                                      |                  #
-#                            OneLake                                   | (_BaseSubItem)   #
-#                                                                      |                  #
-###########################################################################################
+##########################################################################################################
+# Fabric Element Hiearchy Classes                                                                        #
+##########################################################################################################
+#                                                                                       (FabricElement)  #
+##########################################################################################################
+#                   Tenant                                             LocalPath      |                  #
+#           __________|__________ _ _ _ _ _ _ _ _ _ _ _                               |                  #
+#          |                    |                      |                              |                  #
+#  Virtual Workspace        Workspace ----->  Virtual Item Container                  | (_BaseWorkspace) #
+#          |                    | _ _ _ _ _ _ _ _ _ _ _|                              |                  #
+#          |                    |                      |                              |                  #
+#  Virtual Ws Item            Item               Virtual Item                         | (_BaseItem)      #
+#                               |                                                     |                  #
+#                            OneLake                                                  | (_BaseSubItem)   #
+#                                                                                     |                  #
+##########################################################################################################
 
 
-####################################################################################################
-# Fabric Element Classes                                                                           #
-####################################################################################################
+##########################################################################################################
+# Fabric Element Classes                                                                                 #
+##########################################################################################################
 
 
 class FabricElement:
@@ -103,7 +105,7 @@ class FabricElement:
         """Check if the element type supports the command."""
         is_supported = self.get_type() in cmd.get_supported_elements(commmand)
         if not is_supported:
-            raise CustomError(
+            raise FabricCLIError(
                 # f"{self.get_type()} is not supported for command '{commmand.value}'",
                 f"not supported for command '{commmand.value}'",
                 fab_constant.WARNING_UNSUPPORTED_COMMAND,
@@ -123,6 +125,24 @@ class FabricElement:
 class Tenant(FabricElement):
     def __init__(self, name, id):
         super().__init__(name, id, FabricElementType.TENANT)
+
+
+class LocalPath(FabricElement):
+    def __init__(self, name, id, path):
+        super().__init__(name, id, FabricElementType.LOCAL_PATH)
+        self._path = path
+
+    def get_path(self) -> str:
+        return self._path
+
+    def is_file(self) -> bool:
+        return os.path.isfile(self._path)
+
+    def is_directory(self) -> bool:
+        return os.path.isdir(self._path)
+
+    def get_name(self) -> str:
+        return os.path.basename(self._path)
 
 
 class _BaseWorkspace(FabricElement):
@@ -155,7 +175,7 @@ class Workspace(_BaseWorkspace):
             _type = WorkspaceType.from_string(match.group(2))
             return (_name, _type)
         else:
-            raise CustomError(
+            raise FabricCLIError(
                 f"Invalid workspace name '{name}'",
                 fab_constant.WARNING_INVALID_WORKSPACE_NAME,
             )
@@ -188,8 +208,8 @@ class VirtualWorkspace(_BaseWorkspace):
         """Normalize the virtual workspace name."""
         try:
             vws_type = VirtualWorkspaceType.from_string(name)
-        except CustomError:
-            raise CustomError(
+        except FabricCLIError:
+            raise FabricCLIError(
                 f"Invalid type '{name}'",
                 fab_constant.WARNING_INVALID_WORKSPACE_TYPE,
             )
@@ -224,8 +244,8 @@ class VirtualItemContainer(FabricElement):
         """Normalize the virtual item container name."""
         try:
             vic_type = VirtualItemContainerType.from_string(name)
-        except CustomError:
-            raise CustomError(
+        except FabricCLIError:
+            raise FabricCLIError(
                 f"Invalid type '{name}'",
                 fab_constant.WARNING_INVALID_ITEM_TYPE,
             )
@@ -291,13 +311,13 @@ class _BaseItem(FabricElement):
                 re.search(strict_name_pattern, match.group(1))
                 and item_type in unsupported_types
             ):
-                raise CustomError(
+                raise FabricCLIError(
                     f"{item_type} name '{match.group(1)}' contains unsupported special characters",
                     fab_constant.WARNING_INVALID_SPECIAL_CHARACTERS,
                 )
             return (match.group(1), item_type)
         else:
-            raise CustomError(
+            raise FabricCLIError(
                 f"Invalid item name '{name}'",
                 fab_constant.WARNING_INVALID_ITEM_NAME,
             )
@@ -338,7 +358,7 @@ class _BaseItem(FabricElement):
         is_unsupported = self.get_item_type() in cmd.get_unsupported_items(commmand)
         is_supported = self.get_item_type() in cmd.get_supported_items(commmand)
         if is_unsupported:
-            raise CustomError(
+            raise FabricCLIError(
                 # f"{self.get_item_type()} is not supported for command '{commmand.value}'",
                 f"not supported for command '{commmand.value}'",
                 fab_constant.WARNING_UNSUPPORTED_COMMAND,
@@ -347,8 +367,8 @@ class _BaseItem(FabricElement):
             return True
         try:
             super().check_command_support(commmand)
-        except CustomError:
-            raise CustomError(
+        except FabricCLIError:
+            raise FabricCLIError(
                 # f"{self.get_item_type()} is not supported for command '{commmand.value}'",
                 f"not supported for command '{commmand.value}'",
                 fab_constant.WARNING_UNSUPPORTED_COMMAND,
@@ -382,7 +402,8 @@ class Item(_BaseItem):
         properties = []
 
         if item_type in ITMutablePropMap:
-            properties = [list(prop.keys())[0] for prop in ITMutablePropMap[item_type]]
+            properties = [list(prop.keys())[0]
+                          for prop in ITMutablePropMap[item_type]]
         return properties + ["displayName", "description"]
 
     def get_property_value(self, key: str) -> str:
@@ -399,7 +420,8 @@ class Item(_BaseItem):
             if key in prop:
                 return prop[key]
 
-        raise CustomError(f"Key '{key}' not found in item mutable properties")
+        raise FabricCLIError(
+            f"Key '{key}' not found in item mutable properties")
 
     def get_parent(self) -> Workspace:
         return super().get_parent()
@@ -444,6 +466,7 @@ class Item(_BaseItem):
                 | ItemType.MIRRORED_DATABASE
                 | ItemType.REFLEX
                 | ItemType.EVENTSTREAM
+                | ItemType.MOUNTED_DATA_FACTORY
             ):
                 return {
                     "type": str(self.get_item_type()),
@@ -452,10 +475,13 @@ class Item(_BaseItem):
                     "definition": definition,
                 }
             case _:
-                raise CustomError(
+                raise FabricCLIError(
                     f"{self.get_item_type()} doesn't support definition payload",
                     fab_constant.WARNING_UNSUPPORTED_COMMAND,
                 )
+
+    def get_folders(self) -> List[str]:
+        return ItemFoldersMap.get(self.get_item_type(), [])
 
 
 class VirtualItem(_BaseItem):
@@ -522,9 +548,11 @@ class _BaseSubItem(FabricElement):
         name,
         id,
         element_type: FabricElementType,
-        parent: _BaseItem,
+        parent: FabricElement,
         nested_type=None,
     ):
+        assert isinstance(parent, _BaseItem) or isinstance(
+            parent, _BaseSubItem)
         super().__init__(name, id, element_type, parent)
         self.nested_type = nested_type
 
@@ -546,11 +574,23 @@ class _BaseSubItem(FabricElement):
     def get_workspace_name(self) -> str:
         return self.get_parent().get_workspace_name()
 
+    def get_item(self) -> Item:
+        if isinstance(self.get_parent(), Item):
+            return self.get_parent()
+        else:
+            return self.get_parent().get_item()
+
     def get_item_id(self) -> str:
-        return self.get_parent().get_id()
+        if isinstance(self.get_parent(), Item):
+            return self.get_parent().get_id()
+        else:
+            return self.get_parent().get_item_id()
 
     def get_item_name(self) -> str:
-        return self.get_parent().get_name()
+        if isinstance(self.get_parent(), Item):
+            return self.get_parent().get_name()
+        else:
+            return self.get_parent().get_item_name()
 
     def get_item_type(self) -> ItemType:
         return self.get_parent().get_item_type()
@@ -560,9 +600,11 @@ class _BaseSubItem(FabricElement):
 
 
 class OneLakeItem(_BaseSubItem):
-    def __init__(self, parent: Item, nested_type: OneLakeItemType, local_path: str):
-        super().__init__(None, None, FabricElementType.ONELAKE, parent, nested_type)
-        self.local_path = local_path
+    def __init__(self, name, id, parent: FabricElement, nested_type: OneLakeItemType):
+        assert isinstance(parent, Item) or isinstance(parent, OneLakeItem)
+        super().__init__(name, id, FabricElementType.ONELAKE, parent, nested_type)
+        if isinstance(parent, Item):
+            self.root_folder = name
 
     def __eq__(self, value):
         if not isinstance(value, OneLakeItem):
@@ -570,14 +612,41 @@ class OneLakeItem(_BaseSubItem):
         _eq_local_path = self.get_path().rstrip("/") == value.get_path().rstrip("/")
         return super().__eq__(value) and _eq_local_path
 
+    def get_parent_item(self) -> Item:
+        if isinstance(self.get_parent(), Item):
+            return self.get_parent()
+        elif isinstance(self.get_parent(), OneLakeItem):
+            return self.get_parent().get_parent_item()
+        else:
+            raise FabricCLIError(
+                f"Invalid parent type: {type(self.get_parent())}")
+
     def get_full_name(self):
-        return super().get_short_name()
+        if self.nested_type == OneLakeItemType.SHORTCUT:
+            return f"{self.get_short_name()}.Shortcut"
+        else:
+            return self.get_short_name()
 
     def get_local_path(self):
-        return self.local_path
+        if isinstance(self.get_parent(), Item):
+            return f"{self.get_short_name()}"
+        else:
+            return f"{self.get_parent().get_local_path()}/{self.get_short_name()}"
 
     def get_path(self):
-        return f"{self.get_parent().get_path()}/{self.local_path}"
+        return f"{self.get_parent().get_path()}/{self.get_full_name()}"
 
     def get_path_id(self):
-        return f"{self.get_parent().get_path_id()}/{self.local_path}"
+        return f"{self.get_parent().get_path_id()}/{self.get_short_name()}"
+
+    def get_root_folder(self):
+        if isinstance(self.get_parent(), Item):
+            return self.root_folder
+        else:
+            return self.get_parent().get_root_folder()
+
+    def is_shortcut_path(self):
+        if isinstance(self.get_parent(), Item):
+            return self.nested_type == OneLakeItemType.SHORTCUT
+        elif isinstance(self.get_parent(), OneLakeItem):
+            return self.nested_type == OneLakeItemType.SHORTCUT or self.get_parent().is_shortcut_path()

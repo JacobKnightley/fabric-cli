@@ -1,13 +1,13 @@
 from fabric_cli.core import fab_constant
+from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.core.fab_hiearchy import OneLakeItem
 from fabric_cli.core.fab_types import OneLakeItemType
-from fabric_cli.utils.fab_custom_exception import CustomError
 
 
 def add_table_props_to_args(args, context):
 
     if not isinstance(context, OneLakeItem):
-        raise CustomError(
+        raise FabricCLIError(
             "Invalid path. Please provide a valid table path",
             fab_constant.ERROR_INVALID_PATH,
         )
@@ -22,7 +22,7 @@ def add_table_props_to_args(args, context):
         OneLakeItemType.TABLE,
         OneLakeItemType.SHORTCUT,
     ]:
-        raise CustomError(
+        raise FabricCLIError(
             f"Invalid path. Please provide a valid table path",
             fab_constant.ERROR_INVALID_PATH,
         )
@@ -50,13 +50,13 @@ def parse_table_format_argument(format_arg):
             continue  # Skip empty parts
 
         if "=" not in part:
-            raise CustomError(f"Invalid format argument: '{part}' (missing '=')")
+            raise FabricCLIError(f"Invalid format argument: '{part}' (missing '=')")
 
         k, v = part.split("=", 1)
         k, v = k.strip(), v.strip()
 
         if k not in allowed_keys:
-            raise CustomError(f"Invalid key: '{k}'. Allowed keys are: {allowed_keys}")
+            raise FabricCLIError(f"Invalid key: '{k}'. Allowed keys are: {allowed_keys}")
 
         # Strip quotes if present
         if (v.startswith("'") and v.endswith("'")) or (

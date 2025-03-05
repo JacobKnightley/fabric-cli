@@ -1,6 +1,6 @@
-import sys
 import re
 import subprocess
+import sys
 
 """
 Usage:
@@ -18,9 +18,10 @@ files_to_update = [
     'src/fabric_cli/main.py'
 ]
 
+
 def increment_version(version, part):
     major, minor, patch = map(int, version.split('.'))
-    
+
     if part == 'major':
         major += 1
         minor = 0
@@ -32,17 +33,19 @@ def increment_version(version, part):
         patch += 1
     else:
         raise ValueError("Part must be one of 'major', 'minor', or 'patch'")
-    
+
     return f"{major}.{minor}.{patch}"
+
 
 def update_file(file_path, old_version, new_version):
     with open(file_path, 'r') as file:
         content = file.read()
-    
+
     content = re.sub(old_version, new_version, content)
-    
+
     with open(file_path, 'w') as file:
         file.write(content)
+
 
 if __name__ == "__main__":
     # Default to "patch" if part is not provided
@@ -55,15 +58,16 @@ if __name__ == "__main__":
     # Get the current version from pyproject.toml
     with open('pyproject.toml', 'r') as file:
         content = file.read()
-        current_version = re.search(r'version\s*=\s*"(\d+\.\d+\.\d+)"', content).group(1)
-    
+        current_version = re.search(
+            r'version\s*=\s*"(\d+\.\d+\.\d+)"', content).group(1)
+
     new_version = increment_version(current_version, part)
-    
+
     # Update all files with the new version
     for file_path in files_to_update:
         update_file(file_path, current_version, new_version)
-    
+
     # Run the build command
     subprocess.run(['python', '-m', 'build'])
-    
+
     print(f"Version updated to {new_version} and build completed.")

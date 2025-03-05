@@ -1,20 +1,19 @@
 import argparse
 import os
+import shutil
+import tempfile
 from unittest.mock import patch
 
 import pytest
 
-import fabric_cli.fs.fab_fs_cp as fab_cp
-import fabric_cli.fs.fab_fs_ls as fab_ls
+import fabric_cli.commands.fs.fab_fs_cp as fab_cp
+import fabric_cli.commands.fs.fab_fs_ls as fab_ls
+from fabric_cli.commands.fs.fab_fs import extract_from_to_paths
 from fabric_cli.core import fab_constant as constant
-from fabric_cli.core.fab_types import (
-    ItemType,
-    VirtualWorkspaceType,
-)
-from fabric_cli.fs.fab_fs import extract_from_to_paths
+from fabric_cli.core.fab_exceptions import FabricCLIError
+from fabric_cli.core.fab_hiearchy import LocalPath, OneLakeItem
+from fabric_cli.core.fab_types import ItemType, VirtualWorkspaceType
 from fabric_cli.utils import fab_handle_context as handle_context
-from fabric_cli.utils.fab_custom_exception import CustomError
-from tests.test_commands.data.static_test_data import get_static_data
 
 
 class TestCP:
@@ -25,8 +24,10 @@ class TestCP:
         ws1 = workspace_factory()
         ws2 = workspace_factory()
         # Create 2 items in ws1
-        notebook = item_factory(ItemType.NOTEBOOK, workspace_path=ws1.full_path)
-        eventhouse = item_factory(ItemType.EVENTHOUSE, workspace_path=ws1.full_path)
+        notebook = item_factory(
+            ItemType.NOTEBOOK, workspace_path=ws1.full_path)
+        eventhouse = item_factory(
+            ItemType.EVENTHOUSE, workspace_path=ws1.full_path)
 
         # Reset mock
         mock_print_done.reset_mock()
@@ -93,7 +94,8 @@ class TestCP:
             # Execute command
             cp(
                 notebook.full_path,
-                os.path.join(ws2.full_path, notebook.display_name + ".Notebook"),
+                os.path.join(
+                    ws2.full_path, notebook.display_name + ".Notebook"),
             )
 
             # Assert
@@ -113,33 +115,8 @@ class TestCP:
                 for call in mock_questionary_print.mock_calls
             )
 
-    # TODO: https://github.com/microsoft/fabric-cli/issues/337
-    # def test_cp_onelake_to_onelake_success(self, item_factory, mock_print_done, mock_questionary_print):
-    #     # Setup
-    #     lakehouse1 = item_factory(ItemType.LAKEHOUSE)
-    #     lakehouse2 = item_factory(ItemType.LAKEHOUSE)
-    #     lakehouse1_onelake_full_path = os.path.join(lakehouse1.full_path, "Files")
-    #     lakehouse2_onelake_full_path = os.path.join(lakehouse2.full_path, "Files")
-
-    #     # Reset mock
-    #     mock_print_done.reset_mock()
-
-    #     with patch("questionary.confirm") as mock_confirm:
-
-    #         mock_confirm.return_value.ask.return_value = True
-
-    #         # Execute command
-    #         cp(lakehouse1_onelake_full_path, lakehouse2_onelake_full_path)
-
-    #         # Assert
-    #         mock_print_done.assert_called()
-
-    #         mock_questionary_print.reset_mock()
-    #         ls(lakehouse2.full_path)
-    #         assert any("Files" in call.args[0] for call in mock_questionary_print.mock_calls)
-
     def test_cp_workspace_to_workspace_type_mismatch_failure(self, workspace):
-        with pytest.raises(CustomError) as excinfo:
+        with pytest.raises(FabricCLIError) as excinfo:
             cp(workspace.full_path, "My workspace.Personal")
 
         # Assert
@@ -149,7 +126,7 @@ class TestCP:
         # Setup
         notebook = item_factory(ItemType.NOTEBOOK)
 
-        with pytest.raises(CustomError) as excinfo:
+        with pytest.raises(FabricCLIError) as excinfo:
             cp(workspace.full_path, notebook.full_path)
 
         # Assert
@@ -160,7 +137,7 @@ class TestCP:
         notebook = item_factory(ItemType.NOTEBOOK)
         eventhouse = item_factory(ItemType.EVENTHOUSE)
 
-        with pytest.raises(CustomError) as excinfo:
+        with pytest.raises(FabricCLIError) as excinfo:
             cp(eventhouse.full_path, notebook.full_path)
 
         # Assert
@@ -172,11 +149,187 @@ class TestCP:
         # Setup
         domain = virtual_workspace_item_factory(VirtualWorkspaceType.DOMAIN)
 
-        with pytest.raises(CustomError) as excinfo:
+        with pytest.raises(FabricCLIError) as excinfo:
             cp(domain.full_path, domain.full_path)
 
         # Assert
         assert excinfo.value.status_code == constant.ERROR_NOT_SUPPORTED
+
+    def test_cp_onelake_to_onelake_success(self, item_factory, mock_print_done, mock_questionary_print):
+        # Setup
+        lakehouse1 = item_factory(ItemType.LAKEHOUSE)
+        lakehouse2 = item_factory(ItemType.LAKEHOUSE)
+        # Upload local file to lakehouse1
+        with tempfile.TemporaryDirectory() as tmp_dir:
+            file_name = "test_cp_ol2ol.txt"
+            file_path = os.path.join(tmp_dir, file_name)
+            with open(file_path, "wb") as fp:
+                fp.write(b'Hello world!\n')
+
+            lakehouse1_onelake_full_path = os.path.join(
+                lakehouse1.full_path, "Files", file_name)
+            lakehouse2_onelake_full_path = os.path.join(
+                lakehouse2.full_path, "Files")
+
+            # Reset mock
+            mock_print_done.reset_mock()
+
+            with patch("questionary.confirm") as mock_confirm:
+
+                mock_confirm.return_value.ask.return_value = True
+
+                # Upload local file to lakehouse1
+                _upload_local_file_to_onelake(
+                    file_path, lakehouse1_onelake_full_path)
+                # Delete the temporary file
+                os.remove(file_path)
+
+                # Execute command
+                cp(lakehouse1_onelake_full_path, lakehouse2_onelake_full_path)
+                # Assert
+                mock_print_done.assert_called()
+                mock_questionary_print.reset_mock()
+                ls(lakehouse2_onelake_full_path)
+                assert any(file_name in call.args[0]
+                           for call in mock_questionary_print.mock_calls)
+
+                # Execute command on renamed file
+                renamed_file_name = "renamed_" + file_name
+                lakehouse2_onelake_full_path_rn = os.path.join(
+                    lakehouse2.full_path, "Files", renamed_file_name)
+                cp(lakehouse1_onelake_full_path, lakehouse2_onelake_full_path_rn)
+                # Assert
+                mock_print_done.assert_called()
+                mock_questionary_print.reset_mock()
+                ls(lakehouse2_onelake_full_path)
+                assert any(
+                    renamed_file_name in call.args[0] for call in mock_questionary_print.mock_calls)
+
+    def test_cp_from_onelake_recursive_unsupported(self, item_factory, mock_print_done, mock_questionary_print):
+        # Setup
+        lakehouse1 = item_factory(ItemType.LAKEHOUSE)
+        lakehouse2 = item_factory(ItemType.LAKEHOUSE)
+        lakehouse1_onelake_full_path = os.path.join(
+            lakehouse1.full_path, "Files")
+        lakehouse2_onelake_full_path = os.path.join(
+            lakehouse2.full_path, "Files")
+
+        # Reset mock
+        mock_print_done.reset_mock()
+
+        with patch("questionary.confirm") as mock_confirm:
+
+            mock_confirm.return_value.ask.return_value = True
+
+            # Execute command
+            with pytest.raises(FabricCLIError) as excinfo:
+                cp(lakehouse1_onelake_full_path, lakehouse2_onelake_full_path)
+
+            assert excinfo.value.status_code == constant.ERROR_NOT_SUPPORTED
+
+    def test_cp_local_to_onelake_success(self, item_factory, mock_print_done, mock_questionary_print):
+        # Setup
+        lakehouse = item_factory(ItemType.LAKEHOUSE)
+        lakehouse_onelake_full_path = os.path.join(
+            lakehouse.full_path, "Files")
+
+        # Reset mock
+        mock_print_done.reset_mock()
+
+        with patch("questionary.confirm") as mock_confirm:
+
+            mock_confirm.return_value.ask.return_value = True
+
+            with tempfile.TemporaryDirectory() as tmp_dir:
+                file_name = "test_cp_lo2ol.txt"
+                file_path = os.path.join(tmp_dir, file_name)
+                with open(file_path, "wb") as fp:
+                    fp.write(b'Hello world!\n')
+
+                # Execute command
+                cp(file_path, lakehouse_onelake_full_path)
+                # Assert
+                mock_print_done.assert_called()
+                mock_questionary_print.reset_mock()
+                ls(lakehouse_onelake_full_path)
+                # Extract the file name from the path
+                assert any(file_name in call.args[0]
+                           for call in mock_questionary_print.mock_calls)
+
+                # Execute command on renamed file
+                renamed_file_name = "renamed_" + file_name
+                lakehouse_onelake_full_path_rn = os.path.join(
+                    lakehouse.full_path, "Files", renamed_file_name)
+                cp(file_path, lakehouse_onelake_full_path_rn)
+                # Assert
+                mock_print_done.assert_called()
+                mock_questionary_print.reset_mock()
+                ls(lakehouse_onelake_full_path)
+                assert any(
+                    renamed_file_name in call.args[0] for call in mock_questionary_print.mock_calls)
+
+                # Delete the temporary file
+                os.remove(file_path)
+
+    def test_cp_from_local_recursive_unsupported(self, item_factory, mock_print_done, mock_questionary_print):
+        # Setup
+        lakehouse = item_factory(ItemType.LAKEHOUSE)
+        lakehouse_onelake_full_path = os.path.join(
+            lakehouse.full_path, "Files")
+        td = tempfile.TemporaryDirectory()
+        # Reset mock
+        mock_print_done.reset_mock()
+        with patch("questionary.confirm") as mock_confirm:
+            mock_confirm.return_value.ask.return_value = True
+
+            # Execute command
+            with pytest.raises(FabricCLIError) as excinfo:
+                cp(td.name, lakehouse_onelake_full_path)
+
+            assert excinfo.value.status_code == constant.ERROR_NOT_SUPPORTED
+
+        shutil.rmtree(td.name, ignore_errors=True)
+
+    def test_cp_onelake_to_local_success(self, item_factory, mock_print_done, mock_questionary_print):
+        # Setup
+        lakehouse = item_factory(ItemType.LAKEHOUSE)
+        lakehouse_onelake_full_path = os.path.join(
+            lakehouse.full_path, "Files")
+        with tempfile.TemporaryDirectory() as td:
+            file_name = "test_cp_ol2lo.txt"
+            file_path = os.path.join(td, file_name)
+            with open(file_path, "wb") as fp:
+                fp.write(b'Hello world!\n')
+
+            # Upload local file to lakehouse
+            _upload_local_file_to_onelake(
+                file_path, lakehouse_onelake_full_path)
+
+            with patch("questionary.confirm") as mock_confirm:
+                mock_confirm.return_value.ask.return_value = True
+
+                source_file_path = os.path.join(
+                    lakehouse_onelake_full_path, file_name)
+                # Reset mock
+                mock_print_done.reset_mock()
+                # Execute command
+                cp(source_file_path, td)
+                # Assert
+                mock_print_done.assert_called()
+                # Check that the file exists in the temporary directory
+                assert os.path.exists(os.path.join(td, file_name))
+
+                # Execute command on renamed file
+                renamed_file_name = "renamed_" + file_name
+                dest_file_path_rn = os.path.join(td, renamed_file_name)
+                # Reset mock
+                mock_print_done.reset_mock()
+                # Execute command
+                cp(source_file_path, dest_file_path_rn)
+                # Assert
+                mock_print_done.assert_called()
+                # Check that the file exists in the temporary directory
+                assert os.path.exists(dest_file_path_rn)
 
 
 # region Helper Methods
@@ -207,5 +360,19 @@ def _build_ls_args(path, long, all):
         command="ls", command_path="ls", path=path, long=long, all=all
     )
 
+
+def _upload_local_file_to_onelake(local_file_path: str, onelake_path: str):
+    from_ctxt: LocalPath = handle_context.get_command_context(
+        local_file_path, supports_local_path=True)
+    to_ctxt: OneLakeItem = handle_context.get_command_context(
+        onelake_path, raise_error=False)
+    args = argparse.Namespace(
+        command="cp",
+        command_path="cp",
+        from_path=[local_file_path],
+        to_path=[onelake_path],
+        force=True,
+    )
+    fab_cp.exec_command(args, from_ctxt, to_ctxt)
 
 # endregion

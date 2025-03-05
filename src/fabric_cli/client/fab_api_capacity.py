@@ -1,6 +1,8 @@
 from fabric_cli.client import fab_api_client as fabric_api
 from fabric_cli.client import fab_api_utils as api_utils
 
+# Fabric API
+
 
 def list_capacities(args):
     """https://learn.microsoft.com/en-us/rest/api/fabric/core/capacities/list-capacities?tabs=HTTP"""
@@ -9,6 +11,9 @@ def list_capacities(args):
     args.method = "get"
 
     return fabric_api.do_request(args)
+
+
+# Fabric ARM API
 
 
 def list_capacities_azure(args):

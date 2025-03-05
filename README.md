@@ -1,6 +1,9 @@
 # fabric-cli
 
-[![fab:build](https://github.com/microsoft/fabric-cli/actions/workflows/fab-build.yml/badge.svg)](https://github.com/microsoft/fabric-cli/actions/workflows/fab-build.yml) [![Code style: black](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black)
+[![fab:build](https://github.com/microsoft/fabric-cli/actions/workflows/fab-build.yml/badge.svg)](https://github.com/microsoft/fabric-cli/actions/workflows/fab-build.yml)
+[![Code style: black](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black)
+[![License: EULA](https://img.shields.io/badge/License-EULA-green.svg)](LICENSE)
+
 
 Fabric CLI, or `fab`, is a command-line interface to Microsoft Fabric for use in your terminal or your scripts.
 
@@ -29,7 +32,7 @@ TODO container.
 ## Configuration
 
 - Run `fab auth login` to authenticate to Fabric. Alternatively, `fab` will respect the `FAB_TOKEN`, `FAB_TOKEN_ONELAKE` and `FAB_TOKEN_AZURE` [environment variables](/docs/environment.md).
-- `fab` supports two different usage modes: **interactive mode** and **command line mode** (default). In command line mode, you can run various commands by using `fab -c "<command>" -c "<command>"`. To enter interactive mode, set `fab -c "config set fab_mode interactive"` and run `fab auth login`.
+- `fab` supports two different usage modes: **interactive mode** and **command line mode** (default). In command line mode, you can run various commands by using `fab -c "<command>" -c "<command>"`. To enter interactive mode, set `fab -c "config set mode interactive"` and run `fab auth login`.
 - To set other setttings, use `fab config set <key> <value>`. Read more about [`fab config`](/docs/cheatsheet.md#fab-config) and [environment variables](/docs/environment.md).
 
 ## Authentication

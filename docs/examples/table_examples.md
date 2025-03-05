@@ -8,7 +8,7 @@ Supported commands: `table -h`
 - [Vacuuming Lakehouse Delta tables](#vacuuming-lakehouse-delta-tables)
 
 ### Checking Delta table schema
-Display the schema of a Delta table in `.Lakehouse`, `.Warehouse`, `.MirroredDatabase`, `.SemanticModel` (requires enable), and `.KQLDatabase` (requires enable).
+Display the schema of a Delta table in `.Lakehouse`, `.Warehouse`, `.MirroredDatabase`, `.SemanticModel` (requires enable), `.SQLDatabase` and `.KQLDatabase` (requires enable).
 
 ```
 fab:/ws1.Workspace$ table schema lh1.Lakehouse/Tables/dbo/tdelta

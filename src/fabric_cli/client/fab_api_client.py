@@ -2,7 +2,6 @@ import json
 import platform
 import time
 from argparse import Namespace
-from typing import Optional
 
 import requests
 from requests.adapters import HTTPAdapter, Retry
@@ -11,14 +10,14 @@ from requests.structures import CaseInsensitiveDict
 from fabric_cli.core import fab_constant, fab_logger
 from fabric_cli.core.fab_auth import FabAuth
 from fabric_cli.core.fab_context import Context as FabContext
-from fabric_cli.utils import fab_files as files_utils
-from fabric_cli.utils import fab_ui as utils_ui
-from fabric_cli.utils.fab_custom_exception import (
+from fabric_cli.core.fab_exceptions import (
     AzureAPIError,
-    CustomError,
     FabricAPIError,
+    FabricCLIError,
     OnelakeAPIError,
 )
+from fabric_cli.utils import fab_files as files_utils
+from fabric_cli.utils import fab_ui as utils_ui
 
 
 class ApiResponse:
@@ -42,7 +41,7 @@ class ApiResponse:
 
             self.text = json.dumps(original_text)
         except json.JSONDecodeError as e:
-            raise CustomError(f"Error decoding JSON: {e}")
+            raise FabricCLIError(f"Error decoding JSON: {e}")
 
     def json(self):
         return json.loads(self.text)
@@ -55,7 +54,7 @@ def do_request(
     files=None,
     timeout_sec=240,
     continuation_token=None,
-) -> requests.Response | ApiResponse:
+) -> ApiResponse:
     json_file = getattr(args, "json_file", None)
     audience_value = getattr(args, "audience", None)
     headers_value = getattr(args, "headers", None)
@@ -65,7 +64,8 @@ def do_request(
     request_params = getattr(args, "request_params", {})
     uri = args.uri.split("?")[0]
     # Get query parameters from URI and add them to request_params extracted from args
-    _params_from_uri = args.uri.split("?")[1] if len(args.uri.split("?")) > 1 else None
+    _params_from_uri = args.uri.split("?")[1] if len(
+        args.uri.split("?")) > 1 else None
     if _params_from_uri:
         _params = _params_from_uri.split("&")
         for _param in _params:
@@ -104,15 +104,17 @@ def do_request(
     ctxt_cmd = FabContext().get_command()
     headers = {
         "Authorization": "Bearer " + str(token),
-        "Content-Type": "application/json",
         "User-Agent": f"{fab_constant.API_USER_AGENT}/{fab_constant.FAB_VERSION} ({ctxt_cmd}; {platform.system()}; {platform.machine()}; {platform.release()})",
     }
+
+    if files is None:
+        headers["Content-Type"] = "application/json"
 
     if headers_value is not None:
         if isinstance(args.headers, dict):
             headers.update(args.headers)
         else:
-            raise CustomError(
+            raise FabricCLIError(
                 "Invalid headers format. Expected dictionary.", fab_constant
             )
 
@@ -144,24 +146,34 @@ def do_request(
                 method, url, headers, timeout_sec, attempt, json, data, files
             )
             start_time = time.time()
-            response = session.request(method=method, url=url, **request_params)
+            response = session.request(
+                method=method, url=url, **request_params)
             fab_logger.log_debug_http_response(
                 response.status_code, response.headers, response.text, start_time
             )
 
             if raw_response:
-                return response
+                return ApiResponse(
+                    status_code=response.status_code,
+                    text=response.text,
+                    headers=response.headers,
+                )
 
             match response.status_code:
                 case 401:
-                    raise CustomError(
+                    raise FabricCLIError(
                         "Unauthorized access - please check your credentials",
                         fab_constant.ERROR_UNAUTHORIZED,
                     )
                 case 403:
-                    raise CustomError(
+                    raise FabricCLIError(
                         "Forbidden access - you do not have permission to access this resource",
                         fab_constant.ERROR_FORBIDDEN,
+                    )
+                case 404:
+                    raise FabricCLIError(
+                        "Resource not found - please check the resource name",
+                        fab_constant.ERROR_NOT_FOUND,
                     )
                 case 429:
                     retry_after = int(response.headers["Retry-After"])
@@ -182,7 +194,8 @@ def do_request(
                         text=response.text,
                         headers=response.headers,
                     )
-                    fab_logger.log_debug(f"Operation started. Polling for result...")
+                    fab_logger.log_debug(
+                        f"Operation started. Polling for result...")
                     return handle_fab_long_running_op(api_response)
                 case 201 | 202 if wait and scope == fab_constant.SCOPE_AZURE_DEFAULT:
                     # Track Azure API asynchronous operations
@@ -191,7 +204,8 @@ def do_request(
                         text=response.text,
                         headers=response.headers,
                     )
-                    fab_logger.log_debug(f"Operation started. Polling for result...")
+                    fab_logger.log_debug(
+                        f"Operation started. Polling for result...")
                     return handle_azure_async_op(api_response)
                 case c if c in [200, 201, 202, 204]:
                     api_response = ApiResponse(
@@ -207,19 +221,19 @@ def do_request(
                         raise OnelakeAPIError(response.text)
                     elif fab_constant.API_ENDPOINT_AZURE in url:
                         raise AzureAPIError(response.text)
-                    raise CustomError(
+                    raise FabricCLIError(
                         f"Unexpected error: {response.status_code} - {response.text}",
                         response.status_code,
                     )
 
-        raise CustomError(
+        raise FabricCLIError(
             f"Max retries exceeded ({retries_count})",
             fab_constant.ERROR_MAX_RETRIES_EXCEEDED,
         )
 
     except requests.RequestException as ex:
         fab_logger.log_debug_http_request_exception(ex)
-        raise CustomError(f"Unexpected error: {ex}")
+        raise FabricCLIError(f"Unexpected error: {ex}")
 
 
 def handle_successful_response(args, response: ApiResponse):
@@ -275,7 +289,7 @@ def handle_fab_long_running_op(response: ApiResponse, max_attempts=10) -> ApiRes
     # https://learn.microsoft.com/en-us/rest/api/fabric/articles/long-running-operation
     if response.headers.get("x-ms-operation-id") is None:
         if not response.headers.get("Location"):
-            # raise CustomError(
+            # raise FabricCLIError(
             #     f"Unexpected response: {response.status_code} - {response.text}",
             #     response.status_code,
             # )
@@ -285,13 +299,13 @@ def handle_fab_long_running_op(response: ApiResponse, max_attempts=10) -> ApiRes
         # The default endpoint is "api.fabric.microsoft.com" but it can be different in some cases (e.g. "msit.fabric.microsoft.com")
         _endpoint = fab_constant.API_ENDPOINT_FABRIC.replace("api.", "")
         if not _endpoint in uri:
-            # raise CustomError(
+            # raise FabricCLIError(
             #     f"Unexpected response: {response.status_code} - {response.text}",
             #     response.status_code,
             # )
             return response
         _api_version = fab_constant.API_VERSION_FABRIC
-        uri = uri[uri.find(_endpoint) + len(f"{_endpoint}/{_api_version}") :]
+        uri = uri[uri.find(_endpoint) + len(f"{_endpoint}/{_api_version}"):]
     else:
         uri = f"operations/{response.headers['x-ms-operation-id']}"
     # ignore Retry-After header for now and use exponential backoff
@@ -313,7 +327,7 @@ def handle_azure_async_op(response: ApiResponse, max_attempts=10) -> ApiResponse
 
     # If no header is found or the URI doesn't match the expected pattern, raise an error
     if uri is None or not fab_constant.API_ENDPOINT_AZURE in uri:
-        raise CustomError(
+        raise FabricCLIError(
             f"Unexpected response: {response.status_code} - {response.text}",
             response.status_code,
         )
@@ -321,7 +335,7 @@ def handle_azure_async_op(response: ApiResponse, max_attempts=10) -> ApiResponse
     # Match the URI with the fab_constant.API_ENDPOINT_AZURE and remove it and all previous characters from the URI
     uri = uri[
         uri.find(fab_constant.API_ENDPOINT_AZURE)
-        + len(fab_constant.API_ENDPOINT_AZURE) :
+        + len(fab_constant.API_ENDPOINT_AZURE):
     ]
     # ignore Retry-After header for now and use exponential backoff
     # interval = int(response.headers.get("Retry-After", "15"))
@@ -365,13 +379,13 @@ def poll_operation(
                         )
                 elif status == "Failed":
                     fab_logger.log_progress(status)
-                    raise CustomError(
+                    raise FabricCLIError(
                         f"Operation failed: {result_json.get('error')}",
                         fab_constant.ERROR_OPERATION_FAILED,
                     )
                 elif status == "Cancelled":
                     fab_logger.log_progress(status)
-                    raise CustomError(
+                    raise FabricCLIError(
                         f"Operation cancelled: {result_json.get('error')}",
                         fab_constant.ERROR_OPERATION_CANCELLED,
                     )
@@ -387,7 +401,7 @@ def poll_operation(
             time.sleep(interval)
             attempts += 1
         else:
-            raise CustomError(
+            raise FabricCLIError(
                 f"Unexpected error: {response.status_code} - {response.text}",
                 response.status_code,
             )

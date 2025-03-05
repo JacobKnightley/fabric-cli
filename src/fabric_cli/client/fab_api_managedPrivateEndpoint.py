@@ -1,7 +1,7 @@
 import json
 
-from fabric_cli.client import fab_api_item as item_api
 from fabric_cli.client import fab_api_client as fabric_api
+from fabric_cli.client import fab_api_item as item_api
 from fabric_cli.client import fab_api_utils as api_utils
 
 
@@ -29,6 +29,9 @@ def delete_managed_private_endpoint(args, bypass_confirmation=False, debug=True)
     return item_api.delete_item(
         args, bypass_confirmation=bypass_confirmation, item_uri=True, debug=debug
     )
+
+
+# Azure API
 
 
 def list_private_endpoints_by_azure_resource(args):

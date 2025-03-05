@@ -1,11 +1,17 @@
 import json
+from argparse import Namespace
+from typing import Optional
 
 from fabric_cli.client import fab_api_client as fabric_api
 from fabric_cli.client import fab_api_utils as api_utils
+from fabric_cli.client.fab_api_client import ApiResponse
+from fabric_cli.core.fab_exceptions import FabricCLIError
 
 
-def create_item(args, payload=None, item_uri=False):
-    """https://learn.microsoft.com/en-us/rest/api/fabric/core/items/create-item?tabs=HTTP"""
+def create_item(
+    args: Namespace, payload: Optional[str] = None, item_uri: Optional[bool] = False
+) -> ApiResponse:
+    """https://learn.microsoft.com/en-us/rest/api/fabric/core/items/create-item"""
 
     if item_uri:
         args.uri = f"workspaces/{args.ws_id}/{args.item_uri}"
@@ -24,14 +30,14 @@ def create_item(args, payload=None, item_uri=False):
 
 
 def delete_item(
-    args,
-    bypass_confirmation=False,
-    item_uri=False,
-    debug=True,
-    override_method=None,
-    operation=None,
-):
-    """https://learn.microsoft.com/en-us/rest/api/fabric/core/items/delete-item?tabs=HTTP"""
+    args: Namespace,
+    bypass_confirmation: Optional[bool] = False,
+    item_uri: Optional[bool] = False,
+    debug: Optional[bool] = True,
+    override_method: Optional[str] = None,
+    operation: Optional[str] = None,
+) -> bool:
+    """https://learn.microsoft.com/en-us/rest/api/fabric/core/items/delete-item"""
 
     if not hasattr(args, "uri") or not args.uri:
         if item_uri:
@@ -46,13 +52,10 @@ def delete_item(
     return api_utils.delete_resource(args, bypass_confirmation, debug)
 
 
-def get_item_withdefinition(args):
-    """https://learn.microsoft.com/en-us/rest/api/fabric/core/items/get-item-definition?tabs=HTTP"""
+def get_item_withdefinition(args: Namespace, item_uri: Optional[bool] = False) -> dict:
+    """https://learn.microsoft.com/en-us/rest/api/fabric/core/items/get-item-definition"""
 
-    args.uri = f"workspaces/{args.ws_id}/items/{args.id}"
-    args.method = "get"
-
-    response = fabric_api.do_request(args)
+    response = get_item(args, item_uri)
     item = json.loads(response.text)
 
     args.uri = f"workspaces/{args.ws_id}/items/{args.id}/getDefinition{args.format}"
@@ -60,17 +63,18 @@ def get_item_withdefinition(args):
     args.wait = True  # Wait for the details to be retrieved
 
     def_response = fabric_api.do_request(args)
+    definition = json.loads(def_response.text)
+    if isinstance(definition, dict):
+        item.update(definition)
+        return item
+    else:
+        raise FabricCLIError("Response payload is not a dictionary")
 
-    if def_response.status_code == 200:
-        definition = json.loads(def_response.text)
-        if isinstance(definition, dict):
-            item.update(definition)
 
-            return item
-
-
-def get_item(args, item_uri=False, ext_uri=False):
-    """https://learn.microsoft.com/en-us/rest/api/fabric/core/items/get-item?tabs=HTTP"""
+def get_item(
+    args: Namespace, item_uri: Optional[bool] = False, ext_uri: Optional[bool] = False
+) -> ApiResponse:
+    """https://learn.microsoft.com/en-us/rest/api/fabric/core/items/get-item"""
 
     if item_uri:
         args.uri = f"workspaces/{args.ws_id}/{args.item_uri}/{args.id}"
@@ -81,26 +85,23 @@ def get_item(args, item_uri=False, ext_uri=False):
         args.uri = args.uri + args.ext_uri
 
     args.method = "get"
-
-    response = fabric_api.do_request(args)
-
-    if response.status_code == 200:
-        return response
+    return fabric_api.do_request(args)
 
 
-def update_item_definition(args, payload):
+def update_item_definition(args: Namespace, payload: str) -> ApiResponse:
     """https://learn.microsoft.com/en-us/rest/api/fabric/core/items/update-item-definition"""
 
     args.uri = f"workspaces/{args.ws_id}/items/{args.id}/updateDefinition"
     args.method = "post"
-
-    response = fabric_api.do_request(args, data=payload)
-
-    if response.status_code == 200:
-        return response
+    return fabric_api.do_request(args, data=payload)
 
 
-def update_item(args, payload, item_uri=False):
+def update_item(
+    args: Namespace,
+    payload: str,
+    item_uri: Optional[bool] = False,
+    ext_uri: Optional[bool] = False,
+) -> ApiResponse:
     """https://learn.microsoft.com/en-us/rest/api/fabric/core/items/update-item"""
 
     if item_uri:
@@ -108,74 +109,74 @@ def update_item(args, payload, item_uri=False):
     else:
         args.uri = f"workspaces/{args.ws_id}/items/{args.id}"
 
+    if ext_uri:
+        args.uri = args.uri + args.ext_uri
+
     args.method = "patch"
-
-    response = fabric_api.do_request(args, data=payload)
-
-    if response.status_code == 200:
-        return response
-
-
-# ACLs
-def acl_list_from_item(args):
-    """https://learn.microsoft.com/en-us/rest/api/fabric/admin/items/list-item-access-details?tabs=HTTP"""
-
-    args.uri = f"admin/workspaces/{args.ws_id}/items/{args.id}/users"
-    args.method = "get"
-
-    response = fabric_api.do_request(args)
-
-    return response
-
-
-# Connections
-def get_item_connections(args):
-    """https://learn.microsoft.com/en-us/rest/api/fabric/core/items/list-item-connections?tabs=HTTP"""
-
-    args.uri = f"workspaces/{args.ws_id}/items/{args.id}/connections"
-    args.method = "get"
-
-    response = fabric_api.do_request(args)
-
-    if response.status_code == 200:
-        return response
-
-
-# External Data Shares
-def create_item_external_data_share(args, payload=None):
-    """https://learn.microsoft.com/en-us/rest/api/fabric/core/external-data-shares/create-external-data-share?tabs=HTTP"""
-
-    args.uri = f"workspaces/{args.ws_id}/items/{args.item_id}/externalDataShares"
-
-    args.method = "post"
-    args.wait = True  # Wait for the item to be created in order to get the details
-
     return fabric_api.do_request(args, data=payload)
 
 
-def get_item_external_data_share(args):
-    """https://learn.microsoft.com/en-us/rest/api/fabric/core/external-data-shares/get-external-data-share?tabs=HTTP"""
+# ACLs
+
+
+# [admin]
+def acl_list_from_item(args: Namespace) -> ApiResponse:
+    """https://learn.microsoft.com/en-us/rest/api/fabric/admin/items/list-item-access-details"""
+
+    args.uri = f"admin/workspaces/{args.ws_id}/items/{args.id}/users"
+    args.method = "get"
+    return fabric_api.do_request(args)
+
+
+# Connections
+
+
+def get_item_connections(args: Namespace) -> ApiResponse:
+    """https://learn.microsoft.com/en-us/rest/api/fabric/core/items/list-item-connections"""
+
+    args.uri = f"workspaces/{args.ws_id}/items/{args.id}/connections"
+    args.method = "get"
+    return fabric_api.do_request(args)
+
+
+# External Data Shares
+
+
+def create_item_external_data_share(
+    args: Namespace, payload: Optional[str] = None
+) -> ApiResponse:
+    """https://learn.microsoft.com/en-us/rest/api/fabric/core/external-data-shares/create-external-data-share"""
+
+    args.uri = f"workspaces/{args.ws_id}/items/{args.item_id}/externalDataShares"
+    args.method = "post"
+    args.wait = True  # Wait for the item to be created in order to get the details
+    return fabric_api.do_request(args, data=payload)
+
+
+def get_item_external_data_share(args: Namespace) -> ApiResponse:
+    """https://learn.microsoft.com/en-us/rest/api/fabric/core/external-data-shares/get-external-data-share"""
 
     args.uri = (
         f"workspaces/{args.ws_id}/items/{args.item_id}/externalDataShares/{args.id}"
     )
-
     args.method = "get"
-
     return fabric_api.do_request(args)
 
 
-def list_item_external_data_shares(args):
-    """https://learn.microsoft.com/en-us/rest/api/fabric/core/external-data-shares/list-external-data-shares-in-item?tabs=HTTP"""
+def list_item_external_data_shares(args: Namespace) -> ApiResponse:
+    """https://learn.microsoft.com/en-us/rest/api/fabric/core/external-data-shares/list-external-data-shares-in-item"""
 
     args.uri = f"workspaces/{args.ws_id}/items/{args.item_id}/externalDataShares"
     args.method = "get"
-
     return fabric_api.do_request(args)
 
 
-def revoke_item_external_data_share(args, bypass_confirmation=False, debug=True):
-    """https://learn.microsoft.com/en-us/rest/api/fabric/core/external-data-shares/revoke-external-data-share?tabs=HTTP"""
+def revoke_item_external_data_share(
+    args: Namespace,
+    bypass_confirmation: Optional[bool] = False,
+    debug: Optional[bool] = True,
+) -> bool:
+    """https://learn.microsoft.com/en-us/rest/api/fabric/core/external-data-shares/revoke-external-data-share"""
 
     args.uri = f"workspaces/{args.ws_id}/items/{args.item_id}/externalDataShares/{args.id}/revoke"
     # Using Overrides since Revoke API is a POST api without object id in the URI.
@@ -187,3 +188,32 @@ def revoke_item_external_data_share(args, bypass_confirmation=False, debug=True)
         override_method=override_method,
         operation="revoke",
     )
+
+
+# Environments
+
+
+def environment_upload_staging_library(args: Namespace, payload: dict) -> ApiResponse:
+    """https://learn.microsoft.com/en-us/rest/api/fabric/environment/spark-libraries/upload-staging-library"""
+
+    args.uri = f"workspaces/{args.ws_id}/environments/{args.id}/staging/libraries"
+    args.method = "post"
+    return fabric_api.do_request(args, files=payload)
+
+
+def environment_publish(args: Namespace) -> ApiResponse:
+    """https://learn.microsoft.com/en-us/rest/api/fabric/environment/spark-libraries/publish-environment"""
+
+    args.uri = f"workspaces/{args.ws_id}/environments/{args.id}/staging/publish"
+    args.method = "post"
+    return fabric_api.do_request(args)
+
+
+def environment_delete_library_staging(
+    args: Namespace, library_name: str
+) -> ApiResponse:
+    """https://learn.microsoft.com/en-us/rest/api/fabric/environment/spark-libraries/delete-staging-library"""
+
+    args.uri = f"workspaces/{args.ws_id}/environments/{args.id}/staging/libraries?libraryToDelete={library_name}"
+    args.method = "delete"
+    return fabric_api.do_request(args)

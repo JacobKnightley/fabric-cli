@@ -4,6 +4,8 @@ from os.path import exists, expanduser
 
 from cryptography.fernet import Fernet
 
+from fabric_cli.core import fab_constant
+
 
 def config_location():
     _location = expanduser("~/.config/fab/")
@@ -20,8 +22,7 @@ auth_file = os.path.join(config_location(), "auth.json")
 
 # Store the key in memory, only valid for the current session
 _key = Fernet.generate_key()
-
-
+    
 def read_config(file_path) -> dict:
     try:
         with open(file_path, "r") as file:
@@ -30,7 +31,6 @@ def read_config(file_path) -> dict:
         return {}
     except json.JSONDecodeError:
         return {}
-
 
 def write_config(data):
     with open(config_file, "w") as file:
@@ -66,6 +66,23 @@ def get_secure_config(key):
 
 def list_configs():
     config = read_config(config_file)
-    # auth_config = read_config(auth_file)
-    # return {**config, **auth_config}
     return {**config}
+
+def init_defaults():
+    """
+    Ensures that all known config keys have default values if they are not already set.
+    """
+    current_config = read_config(config_file)
+    
+    for key in fab_constant.CONFIG_KEYS:
+        # TODO: Remove old_key code once we go public
+        old_key = f"fab_{key}"
+        if old_key in current_config:
+            # Transfer value if not already set under the new key
+            if key not in current_config:
+                current_config[key] = current_config[old_key]
+            del current_config[old_key]
+        if key not in current_config and key in fab_constant.CONFIG_DEFAULT_VALUES:
+            current_config[key] = fab_constant.CONFIG_DEFAULT_VALUES[key]
+    
+    write_config(current_config)
