@@ -378,6 +378,7 @@ def register_ln_parser(subparsers):
     )
     ln_parser.add_argument(
         "--target",
+        nargs="+",
         required=False,
         metavar="",
         type=str,
