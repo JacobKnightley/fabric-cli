@@ -1,4 +1,6 @@
 import os
+from argparse import Namespace
+from typing import Optional
 
 from fabric_cli.client import fab_api_capacity as capacity_api
 from fabric_cli.client import fab_api_connection as connection_api
@@ -6,8 +8,9 @@ from fabric_cli.client import fab_api_domain as domain_api
 from fabric_cli.client import fab_api_gateway as gateway_api
 from fabric_cli.client import fab_api_item as item_api
 from fabric_cli.client import fab_api_managedIdentity as managed_identity_api
-from fabric_cli.client import \
-    fab_api_managedPrivateEndpoint as managed_private_endpoint_api
+from fabric_cli.client import (
+    fab_api_managedPrivateEndpoint as managed_private_endpoint_api,
+)
 from fabric_cli.client import fab_api_onelake as onelake_api
 from fabric_cli.client import fab_api_shortcuts as shortcut_api
 from fabric_cli.client import fab_api_sparkpool as sparkpool_api
@@ -21,23 +24,26 @@ from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.core.fab_hiearchy import (
     Item,
     OneLakeItem,
+    Tenant,
     VirtualItem,
     VirtualWorkspaceItem,
-    Workspace
+    Workspace,
 )
 from fabric_cli.core.fab_types import (
     OneLakeItemType,
     VirtualItemType,
-    VirtualWorkspaceItemType
+    VirtualWorkspaceItemType,
 )
 from fabric_cli.utils import fab_mem_store as utils_mem_store
 from fabric_cli.utils import fab_ui as utils_ui
 from fabric_cli.utils import fab_util as utils
 
 
-def exec_command(args, context):
+def exec_command(args: Namespace, context) -> None:
     force_delete = bool(args.force)
 
+    if isinstance(context, Tenant):
+        _rm_workspaces(context, args, force_delete)
     if isinstance(context, Workspace):
         _rm_workspace(context, args, force_delete)
     elif isinstance(context, Item):
@@ -49,12 +55,54 @@ def exec_command(args, context):
     elif isinstance(context, OneLakeItem):
         _rm_onelake(context, args, force_delete)
 
-    if Context().get_context().is_ascendent(context):
+    if not isinstance(context, Tenant) and Context().get_context().is_ascendent(
+        context
+    ):
         fs_cd.exec_command(args, context.get_parent())
 
 
-# Workspaces
-def _rm_workspace(workspace: Workspace, args, force_delete):
+def _rm_workspaces(tenant: Tenant, args: Namespace, force_delete: bool) -> None:
+
+    workspaces: list[Workspace] = utils_mem_store.get_workspaces(tenant)
+    sorted_workspaces: list[Workspace] = sorted(
+        workspaces, key=lambda ws: ws.get_name()
+    )
+
+    names = [workspace.get_name() for workspace in sorted_workspaces]
+    selected_workspaces = utils_ui.prompt_select_items("Select workspaces:", names)
+    if selected_workspaces:
+        for workspace_str in selected_workspaces:
+            utils_ui.print_grey(workspace_str)
+        utils_ui.print_grey("------------------------------")
+        filtered_workspaces = [
+            workspace
+            for workspace in sorted_workspaces
+            if workspace.get_name() in selected_workspaces
+        ]
+        if utils_ui.prompt_confirm():
+
+            deleted_workspaces = 0
+
+            for workspace in filtered_workspaces:
+                args.ws_id = workspace.get_id()
+                args.name = workspace.get_name()
+
+                # Reset args for subsequent calls
+                args.uri = None
+                args.method = None
+
+                if workspace_api.delete_workspace(args, bypass_confirmation=True):
+                    deleted_workspaces = deleted_workspaces + 1
+
+                    # Remove from mem_store
+                    utils_mem_store.delete_workspace_from_cache(workspace)
+
+            utils_ui.print("")
+            utils_ui.print_done(f"{deleted_workspaces} workspaces deleted successfully")
+
+
+# Single Workspace (-f) workspace items
+def _rm_workspace(workspace: Workspace, args: Namespace, force_delete: bool) -> None:
 
     args.ws_id = workspace.get_id()
     args.name = workspace.get_name()
@@ -78,8 +126,7 @@ def _rm_workspace(workspace: Workspace, args, force_delete):
             pass
 
     if force_delete:
-        utils_ui.print_grey(
-            f"This will delete {len(ws_items)} underlying items")
+        utils_ui.print_grey(f"This will delete {len(ws_items)} underlying items")
 
         if workspace_api.delete_workspace(args, force_delete):
             # Remove from mem_store
@@ -92,14 +139,11 @@ def _rm_workspace(workspace: Workspace, args, force_delete):
                 fab_constant.ERROR_NOT_SUPPORTED,
             )
         else:
-            sorted_items = [item for item in ws_items]
-            sorted_items = sorted(
-                sorted_items, key=lambda item: item.get_name())
+            # Sort output by config
+            sorted_items = utils.sort_items_by_config(supported_items)
 
             names = [item.get_name() for item in sorted_items]
-            selected_items = utils_ui.prompt_select_items(
-                "Select the items to delete:", names
-            )
+            selected_items = utils_ui.prompt_select_items("Select items:", names)
             if selected_items:
                 for item_str in selected_items:
                     utils_ui.print_grey(item_str)
@@ -130,12 +174,11 @@ def _rm_workspace(workspace: Workspace, args, force_delete):
                             utils_mem_store.delete_item_from_cache(item)
 
                     utils_ui.print("")
-                    utils_ui.print_done(
-                        f"{deleted_items} items deleted successfully")
+                    utils_ui.print_done(f"{deleted_items} items deleted successfully")
 
 
 # Items
-def _rm_item(item: Item, args, force_delete):
+def _rm_item(item: Item, args: Namespace, force_delete: bool) -> None:
 
     args.ws_id = item.get_workspace_id()
     args.id = item.get_id()
@@ -148,7 +191,9 @@ def _rm_item(item: Item, args, force_delete):
 
 
 # Virtual Item
-def _rm_virtual_item(virtual_item: VirtualItem, args, force_delete):
+def _rm_virtual_item(
+    virtual_item: VirtualItem, args: Namespace, force_delete: bool
+) -> None:
 
     if virtual_item.get_item_type() == VirtualItemType.SPARK_POOL:
         args.ws_id = virtual_item.get_workspace_id()
@@ -187,8 +232,7 @@ def _rm_virtual_item(virtual_item: VirtualItem, args, force_delete):
             args, force_delete
         ):
             # Remove from mem_store
-            utils_mem_store.delete_managed_private_endpoint_from_cache(
-                virtual_item)
+            utils_mem_store.delete_managed_private_endpoint_from_cache(virtual_item)
         return
 
     if virtual_item.get_item_type() == VirtualItemType.EXTERNAL_DATA_SHARE:
@@ -210,7 +254,9 @@ def _rm_virtual_item(virtual_item: VirtualItem, args, force_delete):
 
 
 # Virtual Workspace Item
-def _rm_virtual_ws_item(virtual_ws_item: VirtualWorkspaceItem, args, force_delete):
+def _rm_virtual_ws_item(
+    virtual_ws_item: VirtualWorkspaceItem, args: Namespace, force_delete: bool
+) -> None:
 
     if virtual_ws_item.get_item_type() == VirtualWorkspaceItemType.CAPACITY:
         fs.fill_capacity_args(virtual_ws_item, args)
@@ -241,7 +287,9 @@ def _rm_virtual_ws_item(virtual_ws_item: VirtualWorkspaceItem, args, force_delet
         fab_logger.log_warning("Deletion is not supported", args.command_path)
 
 
-def _rm_domain(virtual_ws_item: VirtualWorkspaceItem, args, force_delete):
+def _rm_domain(
+    virtual_ws_item: VirtualWorkspaceItem, args: Namespace, force_delete: bool
+) -> None:
     fab_logger.log_warning(fab_constant.WARNING_FABRIC_ADMIN_ROLE)
     args.id = virtual_ws_item.get_id()
     args.name = virtual_ws_item.get_name()
@@ -252,14 +300,18 @@ def _rm_domain(virtual_ws_item: VirtualWorkspaceItem, args, force_delete):
 
 
 # OneLake - Shortcut, File and Folder
-def _rm_onelake(onelake: OneLakeItem, args, force_delete, debug=True):
+def _rm_onelake(
+    onelake: OneLakeItem,
+    args: Namespace,
+    force_delete: bool,
+    debug: Optional[bool] = True,
+) -> None:
 
     # Remove shortcut
     if onelake.get_nested_type() == OneLakeItemType.SHORTCUT:
         args.ws_id = onelake.get_workspace_id()
         args.id = onelake.get_item_id()
-        args.path, args.sc_name = os.path.split(
-            onelake.get_local_path().rstrip("/"))
+        args.path, args.sc_name = os.path.split(onelake.get_local_path().rstrip("/"))
         args.name = onelake.get_full_name()  # the name that is displayed in the UI
 
         shortcut_api.delete_shortcut(args, force_delete, debug)

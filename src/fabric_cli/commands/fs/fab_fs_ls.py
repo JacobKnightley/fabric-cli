@@ -16,12 +16,9 @@ from fabric_cli.core.fab_hiearchy import (
     Tenant,
     VirtualItemContainer,
     VirtualWorkspace,
-    Workspace
+    Workspace,
 )
-from fabric_cli.core.fab_types import (
-    VirtualItemContainerType,
-    VirtualWorkspaceType
-)
+from fabric_cli.core.fab_types import VirtualItemContainerType, VirtualWorkspaceType
 from fabric_cli.utils import fab_cmd_ls_utils as utils_ls
 from fabric_cli.utils import fab_mem_store as utils_mem_store
 from fabric_cli.utils import fab_ui as utils_ui
@@ -98,8 +95,7 @@ def _ls_capacities(vws: VirtualWorkspace, args, show_details):
     capacities = utils_mem_store.get_capacities(vws.get_tenant())
     sorted_capacities = sorted(
         [
-            {"name": c.get_name(), "id": c.get_id(),
-             "displayName": c.get_short_name()}
+            {"name": c.get_name(), "id": c.get_id(), "displayName": c.get_short_name()}
             for c in capacities
         ],
         key=lambda item: item["name"],
@@ -150,8 +146,7 @@ def _ls_capacities(vws: VirtualWorkspace, args, show_details):
         if show_details
         else ["name"]
     )
-    utils_ui.print_entries_unix_style(
-        sorted_capacities, columns, header=show_details)
+    utils_ui.print_entries_unix_style(sorted_capacities, columns, header=show_details)
 
 
 # Virtual Workspace Items - Gateway
@@ -161,8 +156,7 @@ def _ls_gateways(vws: VirtualWorkspace, args, show_details):
     gateways = utils_mem_store.get_gateways(vws.get_tenant())
     sorted_gateways = sorted(
         [
-            {"name": g.get_name(), "id": g.get_id(),
-             "displayName": g.get_short_name()}
+            {"name": g.get_name(), "id": g.get_id(), "displayName": g.get_short_name()}
             for g in gateways
         ],
         key=lambda item: item["name"],
@@ -180,8 +174,7 @@ def _ls_gateways(vws: VirtualWorkspace, args, show_details):
                     gateway[col] = gateway_details.get(col, "Unknown")
 
     columns = _base_cols + _details_cols if show_details else ["name"]
-    utils_ui.print_entries_unix_style(
-        sorted_gateways, columns, header=show_details)
+    utils_ui.print_entries_unix_style(sorted_gateways, columns, header=show_details)
 
 
 # Virtual Workspace Items - Domain
@@ -219,8 +212,7 @@ def _ls_domains(vws: VirtualWorkspace, args, show_details):
         domains_detail_cols.insert(3, "parentDomainName")
 
     columns = base_cols + domains_detail_cols if show_details else base_cols
-    utils_ui.print_entries_unix_style(
-        sorted_domains, columns, header=show_details)
+    utils_ui.print_entries_unix_style(sorted_domains, columns, header=show_details)
 
 
 # Virtual Workspace Items - Connection
@@ -238,8 +230,7 @@ def _ls_connections(vws: VirtualWorkspace, args, show_details):
     connections = utils_mem_store.get_connections(vws.get_tenant())
     sorted_connections = sorted(
         [
-            {"name": c.get_name(), "id": c.get_id(),
-             "displayName": c.get_short_name()}
+            {"name": c.get_name(), "id": c.get_id(), "displayName": c.get_short_name()}
             for c in connections
         ],
         key=lambda item: item["name"],
@@ -251,8 +242,7 @@ def _ls_connections(vws: VirtualWorkspace, args, show_details):
             _connections: list = json.loads(fab_response.text)["value"]
             for connection in sorted_connections:
                 connection_details: dict[str, Any] = next(
-                    (c for c in _connections if c["id"]
-                     == connection["id"]), {}
+                    (c for c in _connections if c["id"] == connection["id"]), {}
                 )
                 for col, alias in _details_cols.items():
                     cols = col.split(".")
@@ -263,22 +253,18 @@ def _ls_connections(vws: VirtualWorkspace, args, show_details):
                             _value = _value.get(cols[i], {})
                         connection[alias] = _value.get(cols[-1], "Unknown")
                     else:
-                        connection[alias] = connection_details.get(
-                            col, "Unknown")
+                        connection[alias] = connection_details.get(col, "Unknown")
 
         _gateways = utils_mem_store.get_gateways(vws.get_tenant())
         for connection in sorted_connections:
             gateway_id = connection.get("gatewayId")
             gateway_name = next(
-                (g.get_name()
-                 for g in _gateways if g.get_id() == gateway_id), "Unknown"
+                (g.get_name() for g in _gateways if g.get_id() == gateway_id), "Unknown"
             )
             connection["gatewayName"] = gateway_name
 
-    columns = _base_cols + \
-        list(_details_cols.values()) if show_details else ["name"]
-    utils_ui.print_entries_unix_style(
-        sorted_connections, columns, header=show_details)
+    columns = _base_cols + list(_details_cols.values()) if show_details else ["name"]
+    utils_ui.print_entries_unix_style(sorted_connections, columns, header=show_details)
 
 
 # Items
@@ -288,20 +274,19 @@ def _ls_workspace_items(workspace: Workspace, args):
     ws_items: list[Item] = utils_mem_store.get_workspace_items(workspace)
 
     if ws_items:
-        sorted_items = sorted(
-            [{"name": item.get_name(), "id": item.get_id()}
-             for item in ws_items],
-            key=lambda item: item["name"],
-        )
+        sorted_items = utils.sort_items_by_config(ws_items)
+        sorted_items_dict = [
+            {"name": item.get_name(), "id": item.get_id()} for item in sorted_items
+        ]
 
         columns = ["name", "id"] if show_details else ["name"]
         utils_ui.print_entries_unix_style(
-            sorted_items, columns, header=show_details)
+            sorted_items_dict, columns, header=show_details
+        )
 
     if show_all or fab_state_config.get_config(fab_constant.FAB_SHOW_HIDDEN) == "true":
         utils_ui.print_grey("------------------------------")
-        sorted_vic = sorted(VirtualItemContainerType,
-                            key=lambda vic: vic.value)
+        sorted_vic = sorted(VirtualItemContainerType, key=lambda vic: vic.value)
         for vic in sorted_vic:
             utils_ui.print_grey(vic.value)
 
@@ -315,11 +300,9 @@ def _ls_virtual_item_container(virtual_item_container: VirtualItemContainer, arg
         case VirtualItemContainerType.MANAGED_IDENTITY:
             _ls_managed_identities(virtual_item_container, args, show_details)
         case VirtualItemContainerType.MANAGED_PRIVATE_ENDPOINT:
-            _ls_managed_private_endpoints(
-                virtual_item_container, args, show_details)
+            _ls_managed_private_endpoints(virtual_item_container, args, show_details)
         case VirtualItemContainerType.EXTERNAL_DATA_SHARE:
-            _ls_external_data_shares(
-                virtual_item_container, args, show_details)
+            _ls_external_data_shares(virtual_item_container, args, show_details)
         case _:
             utils_ui.print_grey("Not Supported")
 
@@ -351,8 +334,7 @@ def _ls_spark_pools(vic: VirtualItemContainer, args, show_details):
                 _spark_pools: list = json.loads(response.text)["value"]
                 for spark_pool in sorted_spark_pools:
                     sp_details: dict[str, str] = next(
-                        (c for c in _spark_pools if c["id"]
-                         == spark_pool["id"]), {}
+                        (c for c in _spark_pools if c["id"] == spark_pool["id"]), {}
                     )
                     for col in sp_detail_cols:
                         spark_pool[col] = sp_details.get(col, "Unknown")
@@ -369,8 +351,7 @@ def _ls_managed_identities(vic: VirtualItemContainer, args, show_details):
 
     if managed_identities:
         sorted_managed_identities = sorted(
-            [{"name": mi.get_name(), "id": mi.get_id()}
-             for mi in managed_identities],
+            [{"name": mi.get_name(), "id": mi.get_id()} for mi in managed_identities],
             key=lambda item: item["name"],
         )
         base_cols = ["name"]
@@ -424,11 +405,9 @@ def _ls_managed_private_endpoints(vic: VirtualItemContainer, args, show_details)
             ]
 
             args.ws_id = vic.get_workspace_id()
-            response = workspace_api.ls_workspace_managed_private_endpoints(
-                args)
+            response = workspace_api.ls_workspace_managed_private_endpoints(args)
             if response.status_code in {200, 201}:
-                _managed_private_endpoints: list = json.loads(response.text)[
-                    "value"]
+                _managed_private_endpoints: list = json.loads(response.text)["value"]
                 for managed_private_endpoint in sorted_managed_private_endpoints:
                     mpe_details: dict[str, str] = next(
                         (
@@ -439,8 +418,7 @@ def _ls_managed_private_endpoints(vic: VirtualItemContainer, args, show_details)
                         {},
                     )
                     for col in mpe_detail_cols:
-                        managed_private_endpoint[col] = mpe_details.get(
-                            col, "Unknown")
+                        managed_private_endpoint[col] = mpe_details.get(col, "Unknown")
 
         columns = base_cols + mpe_detail_cols if show_details else base_cols
         utils_ui.print_entries_unix_style(
@@ -450,8 +428,7 @@ def _ls_managed_private_endpoints(vic: VirtualItemContainer, args, show_details)
 
 # Virtual Item - External Data Share
 def _ls_external_data_shares(vic: VirtualItemContainer, args, show_details):
-    external_data_shares = utils_mem_store.get_external_data_shares(
-        vic.get_parent())
+    external_data_shares = utils_mem_store.get_external_data_shares(vic.get_parent())
 
     if external_data_shares:
         sorted_external_data_shares = sorted(
@@ -521,12 +498,10 @@ def _ls_item_folders(item: Item, args):
 
         for entry in paths:
             entry["name"] = (
-                entry["name"].split(
-                    "/")[1] if "/" in entry["name"] else entry["name"]
+                entry["name"].split("/")[1] if "/" in entry["name"] else entry["name"]
             )
 
-        columns = ["permissions", "lastModified",
-                   "name"] if show_details else ["name"]
+        columns = ["permissions", "lastModified", "name"] if show_details else ["name"]
         utils_ui.print_entries_unix_style(paths, columns, header=show_details)
 
 
@@ -556,7 +531,6 @@ def _ls_onelake(onelake: OneLakeItem, args):
                     if show_details
                     else ["name"]
                 )
-                utils_ui.print_entries_unix_style(
-                    paths, columns, header=show_details)
+                utils_ui.print_entries_unix_style(paths, columns, header=show_details)
             else:
                 utils_ui.print_grey("[]")

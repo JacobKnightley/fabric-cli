@@ -49,9 +49,12 @@ def _export_workspace_items(workspace: Workspace, args):
     # Add path validation before item selection
     export_path = utils_storage.get_export_path(args.output)
 
+    # Sort output by config
+    sorted_supported_items = utils.sort_items_by_config(supported_items)
+
     selected_items = utils_ui.prompt_select_items(
-        "Select the items to export:",
-        [item.get_name() for item in supported_items],
+        "Select items:",
+        [item.get_name() for item in sorted_supported_items],
     )
 
     if selected_items:
@@ -69,8 +72,7 @@ def _export_workspace_items(workspace: Workspace, args):
                 if _export_item(item, args):
                     successful_exports = successful_exports + 1
             utils_ui.print("")
-            utils_ui.print_done(
-                f"{successful_exports} items exported successfully")
+            utils_ui.print_done(f"{successful_exports} items exported successfully")
 
 
 # Items
@@ -82,8 +84,7 @@ def _export_item(item: Item, args, do_export=True, decode=True, item_uri=False):
         item_type = item.get_item_type()
 
         args.from_path = item.get_path().strip("/")
-        args.ws_id, args.id, args.item_type = workspace_id, item_id, str(
-            item_type)
+        args.ws_id, args.id, args.item_type = workspace_id, item_id, str(item_type)
         args.format = definition_format_mapping.get(item_type, "")
 
         item_def = item_api.get_item_withdefinition(args, item_uri)
@@ -92,8 +93,7 @@ def _export_item(item: Item, args, do_export=True, decode=True, item_uri=False):
             item_def = utils_export.decode_payload(item_def)
             if item.get_item_type() == ItemType.NOTEBOOK:
                 tags_to_clean = ["outputs"]
-                item_def = utils_export.clean_notebook_cells(
-                    item_def, tags_to_clean)
+                item_def = utils_export.clean_notebook_cells(item_def, tags_to_clean)
 
         if do_export:
             export_path = utils_storage.get_export_path(args.output)
@@ -104,8 +104,7 @@ def _export_item(item: Item, args, do_export=True, decode=True, item_uri=False):
 
             if export_path["type"] == "local":
                 os.makedirs(_to_path, exist_ok=True)
-            utils_ui.print_grey(
-                f"Exporting '{args.from_path}' → '{_to_path}'...")
+            utils_ui.print_grey(f"Exporting '{args.from_path}' → '{_to_path}'...")
             utils_export.export_json_parts(item_def["definition"], export_path)
             utils_ui.print_done(f"'{item.get_full_name()}' exported")
 

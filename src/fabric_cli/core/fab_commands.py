@@ -12,7 +12,7 @@ from fabric_cli.core.fab_types import (
     ItemType,
     VirtualItemType,
     VirtualWorkspaceItemType,
-    _BaseItemType
+    _BaseItemType,
 )
 
 
@@ -120,18 +120,26 @@ def _snake_to_camel(snake_str):
     return snake_str.title().replace("_", "")
 
 
+mem_dictionary = None
+
+
 def get_command_support_dict():
-    default_yaml_file = os.path.join(
-        os.path.dirname(os.path.abspath(__file__)), "fab_config", "command_support.yaml"
-    )
-    yaml_file = fab_state_config.get_config(fab_constant.FAB_LOCAL_COMMAND_YAML)
-    if not yaml_file:
-        yaml_file = default_yaml_file
+    global mem_dictionary
+    if mem_dictionary is None:
+        default_yaml_file = os.path.join(
+            os.path.dirname(os.path.abspath(__file__)),
+            "fab_config",
+            "command_support.yaml",
+        )
+        yaml_file = fab_state_config.get_config(fab_constant.FAB_LOCAL_COMMAND_YAML)
+        if not yaml_file:
+            yaml_file = default_yaml_file
 
-    stream = open(yaml_file, "r")
-    dictionary = yaml.load(stream, Loader=Loader)
+        stream = open(yaml_file, "r")
+        dictionary = yaml.load(stream, Loader=Loader)
+        mem_dictionary = dictionary
 
-    return dictionary
+    return mem_dictionary
 
 
 def get_all_supported_commands() -> list[Command]:

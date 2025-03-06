@@ -53,6 +53,9 @@ fab:/$ config set encryption_fallback_enabled true
 # cancel jobs when timeout
 fab:/$ config set job_cancel_ontimeout false
 
+# list items in certain order for ls
+fab:/$ config set output_item_sort_criteria bytype
+
 # set Labels definition for CLI
 fab:/$ config set local_definition_labels /tmp/labels.json
 

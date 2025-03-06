@@ -124,6 +124,18 @@ def remove_keys_from_dict(_dict, keys):
     return _dict
 
 
+def sort_items_by_config(ws_items: list[Item]) -> list[Item]:
+    if (
+        fab_state_config.get_config(fab_constant.FAB_OUTPUT_ITEM_SORT_CRITERIA)
+        == "bytype"
+    ):
+        return sorted(
+            ws_items,
+            key=lambda item: (str(item.get_item_type().name), item.get_short_name()),
+        )
+    return sorted(ws_items, key=lambda item: item.get_short_name())
+
+
 # Item utils
 def get_item_with_definition(item: Item, args, decode=True, obtain_definition=True):
 
@@ -158,17 +170,14 @@ def get_capacity_settings(params={}):
 
     az_subscription_id = params.get(
         "subscriptionid",
-        fab_state_config.get_config(
-            fab_constant.FAB_DEFAULT_AZ_SUBSCRIPTION_ID),
+        fab_state_config.get_config(fab_constant.FAB_DEFAULT_AZ_SUBSCRIPTION_ID),
     )
     az_resource_group = params.get(
         "resourcegroup",
-        fab_state_config.get_config(
-            fab_constant.FAB_DEFAULT_AZ_RESOURCE_GROUP),
+        fab_state_config.get_config(fab_constant.FAB_DEFAULT_AZ_RESOURCE_GROUP),
     )
     az_default_location = params.get(
-        "location", fab_state_config.get_config(
-            fab_constant.FAB_DEFAULT_AZ_LOCATION)
+        "location", fab_state_config.get_config(fab_constant.FAB_DEFAULT_AZ_LOCATION)
     )
     az_default_admin = params.get(
         "admin", fab_state_config.get_config(fab_constant.FAB_DEFAULT_AZ_ADMIN)

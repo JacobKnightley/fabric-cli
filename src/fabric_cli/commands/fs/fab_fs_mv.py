@@ -11,7 +11,7 @@ from fabric_cli.core.fab_hiearchy import (
     Item,
     ItemType,
     OneLakeItem,
-    Workspace
+    Workspace,
 )
 from fabric_cli.utils import fab_mem_store as utils_mem_store
 from fabric_cli.utils import fab_ui as utils_ui
@@ -79,12 +79,12 @@ def _move_workspace_items(
             fab_constant.ERROR_NOT_SUPPORTED,
         )
 
+    # Sort output by config
+    sorted_supported_items = utils.sort_items_by_config(supported_items)
+
     selected_items = utils_ui.prompt_select_items(
         "Select items:",
-        [
-            item.get_name()
-            for item in sorted(supported_items, key=lambda item: item.get_full_name())
-        ],
+        [item.get_name() for item in sorted_supported_items],
     )
 
     if selected_items:

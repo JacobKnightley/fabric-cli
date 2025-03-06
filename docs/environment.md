@@ -19,6 +19,7 @@ Current respected settings:
 | `encryption_fallback_enabled`  | Enable fallback to plain text tokens storage    | `BOOLEAN`  | `false` |
 | `show_hidden`                  | Show all Fabric elements                        | `BOOLEAN`  | `false` |
 | `job_cancel_ontimeout`         | Cancel job runs on timeout                      | `BOOLEAN`  | `true`  |
+| `output_item_sort_criteria`    | Output items in certain order (`byname` or `bytype`)                    | `VARCHAR`  | `byname`|
 | `local_definition_labels`      | Local JSON path for label definition            | `VARCHAR`  |         |
 | `local_command_yaml`           | Local path to custom fab YAML                   | `VARCHAR`  |         |
 | `default_open_experience`      | UX experience (`fabric` or `powerbi`)           | `VARCHAR`  | `fabric` |

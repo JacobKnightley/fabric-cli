@@ -63,6 +63,7 @@ FAB_DEFAULT_AZ_RESOURCE_GROUP = "default_az_resource_group"
 FAB_DEFAULT_AZ_LOCATION = "default_az_location"
 FAB_DEFAULT_AZ_ADMIN = "default_az_admin"
 FAB_JOB_CANCEL_ONTIMEOUT = "job_cancel_ontimeout"
+FAB_OUTPUT_ITEM_SORT_CRITERIA = "output_item_sort_criteria"
 # FAB_OUTPUT = "output"
 
 CONFIG_KEYS = {
@@ -73,6 +74,7 @@ CONFIG_KEYS = {
     FAB_SHOW_HIDDEN: ["false", "true"],
     FAB_ENCRYPTION_FALLBACK_ENABLED: ["false", "true"],
     FAB_JOB_CANCEL_ONTIMEOUT: ["false", "true"],
+    FAB_OUTPUT_ITEM_SORT_CRITERIA: ["byname", "bytype"],
     FAB_LOCAL_DEFINITION_LABELS: [],
     FAB_LOCAL_COMMAND_YAML: [],
     FAB_DEFAULT_OPEN_EXPERIENCE: ["fabric", "powerbi"],
@@ -92,6 +94,7 @@ CONFIG_DEFAULT_VALUES = {
     FAB_SHOW_HIDDEN: "false",
     FAB_ENCRYPTION_FALLBACK_ENABLED: "false",
     FAB_DEFAULT_OPEN_EXPERIENCE: "fabric",
+    FAB_OUTPUT_ITEM_SORT_CRITERIA: "byname",
 }
 
 # Command descriptions
