@@ -8,7 +8,8 @@ from tests.test_commands.data.models import (
     ServicePrincipal,
     SQLServer,
     User,
-    VNet
+    VNet,
+    CredentialDetails
 )
 
 # Define a static, pre-determined path at the module level
@@ -35,6 +36,8 @@ class StaticTestData:
         self._azure_location = str(raw_data.get("azureLocation", uuid.uuid4()))
         self._sql_server = SQLServer(raw_data.get("sqlServer", {}))
         self._vnet = VNet(raw_data.get("vnet", {}))
+        self._credential_details = CredentialDetails(
+            raw_data.get("credentialDetails", {}))
 
     @property
     def admin(self):
@@ -75,6 +78,10 @@ class StaticTestData:
     @property
     def vnet(self):
         return self._vnet
+
+    @property
+    def credential_details(self):
+        return self._credential_details
 
 
 def get_static_data() -> StaticTestData:

@@ -79,7 +79,7 @@ class EntityMetadata:
 
 class SQLServer:
     def __init__(self, sql_server_data: dict):
-        # Expecting keys: "id", "name"
+        # Expecting keys: "server", "database"
         self._server = sql_server_data.get("server")
         self._database = sql_server_data.get("database")
 
@@ -105,3 +105,18 @@ class VNet:
     @property
     def subnet(self):
         return self._subnet
+
+
+class CredentialDetails:
+    def __init__(self, credential_data: dict):
+        # Expecting keys: "username", "password"
+        self._username = credential_data.get("username")
+        self._password = credential_data.get("password")
+
+    @property
+    def username(self):
+        return self._username
+
+    @property
+    def password(self):
+        return self._password

@@ -1162,7 +1162,7 @@ class TestMkdir:
         mkdir(
             connection_full_path,
             params=[
-                f"connectionDetails.type=SQL,connectionDetails.parameters.server={get_static_data().sql_server.server}.database.windows.net,connectionDetails.parameters.database={get_static_data().sql_server.database},credentialDetails.type=Basic,credentialDetails.username=sqladmin,credentialDetails.password=v3r1Str0ngP4ssw0rd$"
+                f"connectionDetails.type=SQL,connectionDetails.parameters.server={get_static_data().sql_server.server}.database.windows.net,connectionDetails.parameters.database={get_static_data().sql_server.database},credentialDetails.type=Basic,credentialDetails.username={get_static_data().credential_details.username},credentialDetails.password={get_static_data().credential_details.password}"
             ],
         )
 
