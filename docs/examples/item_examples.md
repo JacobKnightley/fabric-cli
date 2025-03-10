@@ -198,7 +198,7 @@ Items supporting custom parameters:
 - `.Lakehouse`: `enableSchemas`
 - `.KQLDatabase`: `dbtype` (readwrite, shortcut), `eventhouseId`, `clusterUri` (type=shortcut), and `databaseName` (type=shortcut)
 - `.Warehouse`: `enableCaseInsensitive`
-- `.MirroredDatabase`: `mirrorType` (azuresql, azuresqlmi, snowflake, cosmosdb, genericmirrow - default), `connectionId`, `defaultSchema` (default: dbo)
+- `.MirroredDatabase`: `mirrorType` (azuresql, azuresqlmi, snowflake, cosmosdb, genericmirrow - default), `connectionId`, `defaultSchema` (default: dbo), `database` (for CosmosDB), `mountedTables` (list of schema.table tables to synch)
 - `.Report`: `semanticModelId`
 
 Unsupported items for creation:
@@ -224,7 +224,13 @@ fab:/ws1.Workspace$ create kqldb2.KQLDatabase -P dbtype=shortcut,eventhouseid=a3
 fab:/ws1.Workspace$ create wh2.Warehouse -P enableCaseInsensitive=true
 
 # [parameters] AzureSQL MirroredDatabase 
-fab:/ws1.Workspace$  create mir2.MirroredDatabase -P mirrortype=azuresql,connectionid=8b9129e8-dec0-43a8-938c-6653f32988e2
+fab:/ws1.Workspace$ create mir2.MirroredDatabase -P mirrortype=azuresql,connectionid=8b9129e8-dec0-43a8-938c-6653f32988e2
+
+# [parameters] AzureSQL MirroredDatabase 
+fab:/ws1.Workspace$ create mir2.MirroredDatabase -P mirrortype=azuresql,connectionid=8b9129e8-dec0-43a8-938c-6653f32988e2,mountedtables=dbo.table1,dbo.table2
+
+# [parameters] CosmosDB MirroredDatabase 
+fab:/ws1.Workspace$ create mir2.MirroredDatabase -P mirrortype=CosmosDb,connectionid=8b9129e8-dec0-43a8-938c-6653f32988e2,database=dbname
 
 # [parameters] create a report linked to a semantic model
 fab:/ws1.Workspace$ create rep1.Report -P semanticModelId=01b11be6-837a-4aa9-9354-3048bf2f79d8

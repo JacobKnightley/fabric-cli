@@ -224,6 +224,7 @@ def _create_payload(directory, params, type=None, semantic_model_id=None, encode
                     "utf-8"
                 )
 
+            # Mirrored database
             elif type and type.lower() != "genericmirror":
 
                 # Change payload based on params
@@ -233,9 +234,29 @@ def _create_payload(directory, params, type=None, semantic_model_id=None, encode
                 data["properties"]["source"]["typeProperties"]["connection"] = (
                     params.get("connectionid")
                 )
+                if params.get("database"):
+                    data["properties"]["source"]["typeProperties"]["database"] = (
+                        params.get("database")
+                    )
                 data["properties"]["target"]["typeProperties"]["defaultSchema"] = (
-                    params.get("defaultschema")
+                    params.get("defaultschema", "dbo")
                 )
+                # Mounted Tables Parameter in form of 'schema.table,schema.table'
+                if params.get("mountedtables"):
+                    _mounted_tables = []
+                    for table in params.get("mountedtables").split(","):
+                        schema_name, table_name = table.split(".")
+                        _mounted_tables.append(
+                            {
+                                "source": {
+                                    "typeProperties": {
+                                        "schemaName": schema_name,
+                                        "tableName": table_name
+                                    }
+                                }
+                            }
+                        )
+                    data["properties"]["mountedTables"] = _mounted_tables
 
                 # Encode the file content to base64
                 json_str = json.dumps(data)
@@ -282,7 +303,8 @@ def get_params_per_item_type(item: Item):
             optional_params = ["dbType", "eventhouseId",
                                "clusterUri", "databaseName"]
         case ItemType.MIRRORED_DATABASE:
-            optional_params = ["mirrorType", "connectionId", "defaultSchema"]
+            optional_params = ["mirrorType", "connectionId", "database",
+                               "defaultSchema", "mountedTables"]
         case ItemType.REPORT:
             optional_params = ["semanticModelId"]
         case ItemType.MOUNTED_DATA_FACTORY:
