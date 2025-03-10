@@ -16,7 +16,12 @@ from tests.test_commands.data.static_test_data import get_static_data
 
 LABELS_ABS_PATH = os.path.join(
     os.path.dirname(__file__), "data", "labels.json")
-
+MISSING_LABELS_ABS_PATH = os.path.join(
+    os.path.dirname(__file__), "data", "missing_labels.json")
+INVALID_ENTRIES_LABELS_ABS_PATH = os.path.join(
+    os.path.dirname(__file__), "data", "invalid_labels_entries.json")
+INVALID_JSON_LABELS_ABS_PATH = os.path.join(
+    os.path.dirname(__file__), "data", "invalid_json_labels.json")
 
 class TestLabels:
     @pytest.fixture(scope="class", autouse=True)
@@ -87,6 +92,30 @@ class TestLabels:
                 label.name in call.args[0] for call in mock_questionary_print.mock_calls
             )
 
+    def test_labels_list_local_invalid_path_failure(self):
+        # Execute command
+        with pytest.raises(FabricCLIError) as excinfo:
+            labels_list_local(MISSING_LABELS_ABS_PATH)
+
+        # Assert
+        assert excinfo.value.status_code == constant.ERROR_INVALID_PATH
+
+    def test_labels_list_local_invalid_entries_failure(self):
+        # Execute command
+        with pytest.raises(FabricCLIError) as excinfo:
+            labels_list_local(INVALID_ENTRIES_LABELS_ABS_PATH)
+
+        # Assert
+        assert excinfo.value.status_code == constant.ERROR_INVALID_ENTRIES_FORMAT
+
+    def test_labels_list_local_invalid_json_failure(self):
+        # Execute command
+        with pytest.raises(FabricCLIError) as excinfo:
+            labels_list_local(INVALID_JSON_LABELS_ABS_PATH)
+
+        # Assert
+        assert excinfo.value.status_code == constant.ERROR_INVALID_JSON
+
     # endregion
 
 
@@ -126,17 +155,17 @@ def _build_labels_rm(path, force):
     )
 
 
-def labels_list_local():
-    args = _build_labels_list_local()
+def labels_list_local(labels_path=LABELS_ABS_PATH):
+    args = _build_labels_list_local(labels_path)
     fab_labels_list_local.exec_command(args)
 
 
-def _build_labels_list_local():
+def _build_labels_list_local(labels_path):
     return argparse.Namespace(
         command="labels",
         labels_command="list-local",
         command_path="labels list-local",
-        input=LABELS_ABS_PATH,
+        input=labels_path,
     )
 
 
