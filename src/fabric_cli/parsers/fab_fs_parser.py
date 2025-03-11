@@ -226,6 +226,13 @@ def register_export_parser(subparsers):
         help="Output path for export",
     )
     export_parser.add_argument(
+        "-a",
+        "--all",
+        required=False,
+        action="store_true",
+        help="Export all. Optional",
+    )
+    export_parser.add_argument(
         "-f", "--force", required=False, action="store_true", help="Force. Optional"
     )
 

@@ -54,7 +54,7 @@ $ fab -c "[command] <args> [flags]"
 | `assign` | Assign a resource to a workspace | `assign <path> [-W] [-f]` |
 | `cd` | Change to the specified directory | `cd <path>` |
 | `cp` (copy) | Copy an item or file | `cp <from_path> <to_path> [-f]` |
-| `export` | Export an item | `export <path> [-o <output_path>*] [-f] ` |
+| `export` | Export an item | `export <path> [-o <output_path>*] [-a] [-f] ` |
 | `exists` | Check if a workspace, item, or file exists | `exists <path>` |
 | `import` | Import an item (create/modify) | `import <path> [-i <input_path>*] [-f]` |
 | `ln` (mklink) | Create a shortcut | `ln <path> [--type <type>] [--target <target>] [-i <input>] [-f]` |
@@ -72,6 +72,7 @@ $ fab -c "[command] <args> [flags]"
 
 Flags:
 
+- `-a, --all` : [Optional] All, no selection. Optional for `export`.
 - `-f, --force` : [Optional] Force, no confirmation. Use with caution.
 - `-i, --input` : [Optional] Input, specify input file path. *Required for `import` and `set`.
 - `-l, --long` : [Optional] List details.

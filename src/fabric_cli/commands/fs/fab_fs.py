@@ -2,6 +2,7 @@ import json
 import os
 import re
 from argparse import Namespace
+from typing import Optional
 
 from fabric_cli.client import fab_api_azure as azure_api
 from fabric_cli.client import fab_api_capacity as capacity_api
@@ -31,6 +32,7 @@ from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.core.fab_hiearchy import (
     Item,
     OneLakeItem,
+    Tenant,
     VirtualWorkspaceItem,
     Workspace,
 )
@@ -117,7 +119,7 @@ def pwd_command(args):
 @set_command_context()
 def export_command(args):
     context = handle_context.get_command_context(args.path)
-    _check_command_line_support(args.fab_mode, context, False)
+    _check_command_line_support(args.fab_mode, context, (args.force or args.all))
     context.check_command_support(Command.FS_EXPORT)
     fs_export.exec_command(args, context)
 
@@ -193,10 +195,12 @@ def extract_from_to_paths(args):
     if len(args.from_path) == len(args.to_path) == 1:
         args.path = args.from_path
         from_context = handle_context.get_command_context(
-            args.path, supports_local_path=True)
+            args.path, supports_local_path=True
+        )
         args.path = args.to_path
         to_context = handle_context.get_command_context(
-            args.path, raise_error=False, supports_local_path=True)
+            args.path, raise_error=False, supports_local_path=True
+        )
         return from_context, to_context
     else:
         combined_paths = args.from_path + args.to_path
@@ -205,15 +209,15 @@ def extract_from_to_paths(args):
             args.path = combined_paths[:i]
             try:
                 from_context = handle_context.get_command_context(
-                    args.path, supports_local_path=True)
+                    args.path, supports_local_path=True
+                )
                 args.path = combined_paths[i:]
                 to_context = handle_context.get_command_context(
                     args.path, raise_error=False, supports_local_path=True
                 )
                 # Check that all paths are of type OneLakeItem
                 if all(
-                    isinstance(context, OneLakeItem) or isinstance(
-                        context, Item)
+                    isinstance(context, OneLakeItem) or isinstance(context, Item)
                     for context in (from_context, to_context)
                 ):
                     return from_context, to_context
@@ -223,7 +227,7 @@ def extract_from_to_paths(args):
         raise FabricCLIError("Invalid path", fab_constant.ERROR_INVALID_PATH)
 
 
-def _print_context():
+def _print_context() -> None:
     context = Context().get_context()
 
     full_name = context.get_name()
@@ -237,10 +241,16 @@ def _print_context():
     utils_ui.print_grey(json.dumps(data, indent=4))
 
 
-def _check_command_line_support(mode, context, force):
+def _check_command_line_support(mode: str, context: Context, force: bool) -> None:
+    if mode == fab_constant.FAB_MODE_COMMANDLINE and isinstance(context, Tenant):
+        raise FabricCLIError(
+            f"Not supported in '{mode}' mode",
+            fab_constant.ERROR_NOT_SUPPORTED,
+        )
+
     # Only supported in Interactive mode
     if (
-        (mode == fab_constant.FAB_MODE_COMMANDLINE)
+        mode == fab_constant.FAB_MODE_COMMANDLINE
         and isinstance(context, Workspace)
         and not force
     ):
@@ -256,8 +266,9 @@ def _search_capacity_id(capacity_name: str) -> str | None:
     args = Namespace()
     subscriptions = azure_api.list_subscriptions_azure(args)
     if subscriptions.status_code != 200:
-        raise FabricCLIError("Failed to list subscriptions",
-                             fab_constant.ERROR_NOT_FOUND)
+        raise FabricCLIError(
+            "Failed to list subscriptions", fab_constant.ERROR_NOT_FOUND
+        )
     subscriptions = json.loads(subscriptions.text)["value"]
     for sub in subscriptions:
         sub_id = sub["id"].split("/")[-1]
@@ -267,8 +278,7 @@ def _search_capacity_id(capacity_name: str) -> str | None:
         capacities_req = capacity_api.list_capacities_azure(_args)
         capacities = json.loads(capacities_req.text)["value"]
         capacity = next(
-            (item for item in capacities if item["name"].lower(
-            ) == cp_name.lower()),
+            (item for item in capacities if item["name"].lower() == cp_name.lower()),
             None,
         )
         if capacity:
@@ -306,8 +316,9 @@ def _get_all_az_capacities() -> list:
     args = Namespace()
     subscriptions = azure_api.list_subscriptions_azure(args)
     if subscriptions.status_code != 200:
-        raise FabricCLIError("Failed to list subscriptions",
-                             fab_constant.ERROR_NOT_FOUND)
+        raise FabricCLIError(
+            "Failed to list subscriptions", fab_constant.ERROR_NOT_FOUND
+        )
     subscriptions = json.loads(subscriptions.text)["value"]
     capacities = []
     for sub in subscriptions:
@@ -320,20 +331,18 @@ def _get_all_az_capacities() -> list:
     return capacities
 
 
-def fill_capacity_args(virtual_ws_item: VirtualWorkspaceItem, args):
+def fill_capacity_args(virtual_ws_item: VirtualWorkspaceItem, args: Namespace) -> None:
     cp_name = virtual_ws_item.get_short_name()
 
     if hasattr(args, "subscription_id"):
         sub_id = args.subscription_id
     else:
-        sub_id = state_config.get_config(
-            fab_constant.FAB_DEFAULT_AZ_SUBSCRIPTION_ID)
+        sub_id = state_config.get_config(fab_constant.FAB_DEFAULT_AZ_SUBSCRIPTION_ID)
 
     if hasattr(args, "resource_group_name"):
         rg_name = args.resource_group_name
     else:
-        rg_name = state_config.get_config(
-            fab_constant.FAB_DEFAULT_AZ_RESOURCE_GROUP)
+        rg_name = state_config.get_config(fab_constant.FAB_DEFAULT_AZ_RESOURCE_GROUP)
 
     cp_id = _get_capacity_id(cp_name, sub_id, rg_name)
 
@@ -361,7 +370,7 @@ def _find_capacity(virtual_ws_item: VirtualWorkspaceItem, capacities: list) -> d
     )
 
 
-def _check_fabric_capacity(virtual_ws_item: VirtualWorkspaceItem):
+def _check_fabric_capacity(virtual_ws_item: VirtualWorkspaceItem) -> None:
     _args = Namespace()
     fab_response = capacity_api.list_capacities(_args)
     if fab_response.status_code in {200, 201}:

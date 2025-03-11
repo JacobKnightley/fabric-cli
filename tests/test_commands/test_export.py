@@ -83,8 +83,7 @@ class TestExport:
             )
 
             # Assert notebook
-            notebook_export_path = tmp_path / \
-                f"{notebook.display_name}.Notebook"
+            notebook_export_path = tmp_path / f"{notebook.display_name}.Notebook"
             assert notebook_export_path.is_dir()
             files = list(notebook_export_path.iterdir())
             assert len(files) == 2
@@ -93,8 +92,7 @@ class TestExport:
 
             # Assert spark job definition
             sjd_export_path = (
-                tmp_path /
-                f"{spark_job_definition.display_name}.SparkJobDefinition"
+                tmp_path / f"{spark_job_definition.display_name}.SparkJobDefinition"
             )
             assert sjd_export_path.is_dir()
             files = list(sjd_export_path.iterdir())
@@ -134,7 +132,7 @@ def export(path, output, force=True):
     fab_export.exec_command(args, context)
 
 
-def _build_export_args(path, output, force=True):
+def _build_export_args(path, output, force=True, all=False):
     return argparse.Namespace(
         command="export",
         acls_command="export",
@@ -142,6 +140,7 @@ def _build_export_args(path, output, force=True):
         path=path,
         output=output,
         force=force,
+        all=all,
     )
 
 

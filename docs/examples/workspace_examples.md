@@ -62,11 +62,14 @@ fab:/$ exists ws1_.Workspace
 ```
 
 ### Exporting workspace items to Local
-Export items from a workspace to local directory. Only items with supporting definitions are included. See [items supported by export](./item_examples.md#exporting-an-item-to-local). Only works in `mode = interactive`. Use `-f` to force.
+Export items from a workspace to local directory. Only items with supporting definitions are included. See [items supported by export](./item_examples.md#exporting-an-item-to-local). Only works in `mode = interactive`, except export all with `-a`. Use `-f` to force.
 
 ```
 # interactive mode
 fab:/$ export ws1.Workspace -o /tmp
+
+# export all
+fab:/$ export ws1.Workspace -o /tmp -f -a
 
 # command-line mode
 ~$ fab -c "export ws1.Workspace -o /tmp"
@@ -74,11 +77,14 @@ x export: [NotSupported] Not supported in 'command_line' mode
 ```
 
 ### Exporting workspace items to Lakehouse
-Export items from a workspace to lakehouse. Only [items supported by export](./item_examples.md#exporting-an-item-to-lakehouse) are included. Only works in `mode = interactive`. Use `-f` to force.
+Export items from a workspace to lakehouse. Only [items supported by export](./item_examples.md#exporting-an-item-to-lakehouse) are included. Only works in `mode = interactive`, except export all with `-a`. Use `-f` to force.
 
 ```
 # interactive mode
 fab:/$ export ws1.Workspace -o /ws1.Workspace/lh1.Lakehouse/Files
+
+# export all
+fab:/$ export ws1.Workspace -o /ws1.Workspace/lh1.Lakehouse/Files -a
 
 # command-line mode
 ~$ fab -c "export ws1.Workspace -o /ws1.Workspace/lh1.Lakehouse/Files"

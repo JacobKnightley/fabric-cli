@@ -52,10 +52,13 @@ def _export_workspace_items(workspace: Workspace, args):
     # Sort output by config
     sorted_supported_items = utils.sort_items_by_config(supported_items)
 
-    selected_items = utils_ui.prompt_select_items(
-        "Select items:",
-        [item.get_name() for item in sorted_supported_items],
-    )
+    if args.all:
+        selected_items = [item.get_name() for item in sorted_supported_items]
+    else:
+        selected_items = utils_ui.prompt_select_items(
+            "Select items:",
+            [item.get_name() for item in sorted_supported_items],
+        )
 
     if selected_items:
         utils_ui.print_grey("\n".join(selected_items))
