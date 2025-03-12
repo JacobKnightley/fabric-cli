@@ -131,7 +131,8 @@ def sort_items_by_config(ws_items: list[Item]) -> list[Item]:
     ):
         return sorted(
             ws_items,
-            key=lambda item: (str(item.get_item_type().name), item.get_short_name()),
+            key=lambda item: (str(item.get_item_type().name),
+                              item.get_short_name()),
         )
     return sorted(ws_items, key=lambda item: item.get_short_name())
 
@@ -170,14 +171,17 @@ def get_capacity_settings(params={}):
 
     az_subscription_id = params.get(
         "subscriptionid",
-        fab_state_config.get_config(fab_constant.FAB_DEFAULT_AZ_SUBSCRIPTION_ID),
+        fab_state_config.get_config(
+            fab_constant.FAB_DEFAULT_AZ_SUBSCRIPTION_ID),
     )
     az_resource_group = params.get(
         "resourcegroup",
-        fab_state_config.get_config(fab_constant.FAB_DEFAULT_AZ_RESOURCE_GROUP),
+        fab_state_config.get_config(
+            fab_constant.FAB_DEFAULT_AZ_RESOURCE_GROUP),
     )
     az_default_location = params.get(
-        "location", fab_state_config.get_config(fab_constant.FAB_DEFAULT_AZ_LOCATION)
+        "location", fab_state_config.get_config(
+            fab_constant.FAB_DEFAULT_AZ_LOCATION)
     )
     az_default_admin = params.get(
         "admin", fab_state_config.get_config(fab_constant.FAB_DEFAULT_AZ_ADMIN)
@@ -230,15 +234,3 @@ def item_types_supporting_external_data_shares():
 
 def replace_bypath_to_byconnection():
     return True
-
-
-def set_command_context():
-    def decorator(func):
-        @wraps(func)
-        def wrapper(*args, **kwargs):
-            Context().set_command(args[0].command_path)
-            return func(*args, **kwargs)
-
-        return wrapper
-
-    return decorator

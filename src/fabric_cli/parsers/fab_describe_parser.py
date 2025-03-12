@@ -13,7 +13,6 @@ from fabric_cli.utils import fab_error_parser as utils_error_parser
 from fabric_cli.utils import fab_handle_context as handle_context
 from fabric_cli.utils import fab_ui as utils_ui
 from fabric_cli.utils import fab_util as utils
-from fabric_cli.utils.fab_util import set_command_context
 
 
 def register_parser(subparsers):
