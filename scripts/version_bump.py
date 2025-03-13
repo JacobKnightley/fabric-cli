@@ -1,3 +1,5 @@
+import glob
+import os
 import re
 import subprocess
 import sys
@@ -66,6 +68,10 @@ if __name__ == "__main__":
     # Update all files with the new version
     for file_path in files_to_update:
         update_file(file_path, current_version, new_version)
+
+    # Remove old whl files in dist/
+    for whl_file in glob.glob('dist/*.whl'):
+        os.remove(whl_file)
 
     # Run the build command
     subprocess.run(['python', '-m', 'build'])
