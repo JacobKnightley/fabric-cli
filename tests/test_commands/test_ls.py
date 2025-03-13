@@ -41,6 +41,24 @@ class TestLS:
 
     _domain_long_columns = ["id", "contributorsScope", "description", "parentDomainId"]
 
+    _connection_long_columns = [
+        "name",
+        "id",
+        "type",
+        "connectivityType",
+        "gatewayName",
+        "gatewayId",
+        "privacyLevel",
+    ]
+
+    _gateways_long_columns = [
+        "name",
+        "id",
+        "type",
+        "capacityId",
+        "numberOfMemberGateways",
+        "version"
+    ]
     _sparkpools_long_columns = [
         "id",
         "nodeFamily",
@@ -555,6 +573,95 @@ class TestLS:
 
     # endregion
 
+# region Connection
+    def test_ls_connection_success(
+        self,
+        virtual_workspace_item_factory,
+        mock_questionary_print,
+    ):
+        # Setup
+        connection = virtual_workspace_item_factory(
+            VirtualWorkspaceType.CONNECTION)
+
+        # Test 1: without args
+        ls(str(VirtualWorkspaceType.CONNECTION))
+        # Assert
+        mock_questionary_print.assert_called()
+        _assert_strings_in_mock_calls(
+            [connection.display_name], True, mock_questionary_print.mock_calls
+        )
+        _assert_strings_in_mock_calls(
+            self._connection_long_columns, False, mock_questionary_print.mock_calls
+        )
+
+        mock_questionary_print.reset_mock()
+
+        # Test 2: with long
+        ls(str(VirtualWorkspaceType.CONNECTION), long=True)
+        # Assert
+        mock_questionary_print.assert_called()
+        _assert_strings_in_mock_calls(
+            [
+                connection.display_name,
+                "SQL",
+                "ShareableCloud",
+            ],
+            True,
+            mock_questionary_print.mock_calls,
+            require_all_in_same_args=True,
+        )
+        _assert_strings_in_mock_calls(
+            self._connection_long_columns,
+            True,
+            mock_questionary_print.mock_calls,
+            require_all_in_same_args=True,
+        )
+
+    # endregion
+
+    # region Gateways
+    def test_ls_gateways_success(
+        self,
+        virtual_workspace_item_factory,
+        mock_questionary_print,
+    ):
+        # Setup
+        gateway = virtual_workspace_item_factory(VirtualWorkspaceType.GATEWAY)
+
+        # Test 1: without args
+        ls(str(VirtualWorkspaceType.GATEWAY))
+        # Assert
+        mock_questionary_print.assert_called()
+        _assert_strings_in_mock_calls(
+            [gateway.display_name], True, mock_questionary_print.mock_calls
+        )
+        _assert_strings_in_mock_calls(
+            self._gateways_long_columns, False, mock_questionary_print.mock_calls
+        )
+
+        mock_questionary_print.reset_mock()
+
+        # Test 2: with long
+        ls(str(VirtualWorkspaceType.GATEWAY), long=True)
+        # Assert
+        mock_questionary_print.assert_called()
+        _assert_strings_in_mock_calls(
+            [
+                gateway.display_name,
+                "VirtualNetwork",
+            ],
+            True,
+            mock_questionary_print.mock_calls,
+            require_all_in_same_args=True,
+        )
+        _assert_strings_in_mock_calls(
+            self._gateways_long_columns,
+            True,
+            mock_questionary_print.mock_calls,
+            require_all_in_same_args=True,
+        )
+
+    # endregion
 
 # region Helper Methods
 def ls(path=[], long=False, all=False):

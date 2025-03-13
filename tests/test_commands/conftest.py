@@ -353,8 +353,19 @@ def virtual_workspace_item_factory(vcr_instance, cassette_name):
         virtual_workspace_name = f"{generated_name}.{str(VWIMap[type])}"
         virtual_workspace_item_path = os.path.join(
             str(type), virtual_workspace_name)
+        params = None
 
-        mkdir(virtual_workspace_item_path)
+        match type:
+            case VirtualWorkspaceType.CONNECTION:
+                params = [
+                    f"connectionDetails.type=SQL,connectionDetails.parameters.server={get_static_data().sql_server.server}.database.windows.net,connectionDetails.parameters.database={get_static_data().sql_server.database},credentialDetails.type=Basic,credentialDetails.username={get_static_data().credential_details.username},credentialDetails.password={get_static_data().credential_details.password}"
+                ]
+            case VirtualWorkspaceType.GATEWAY:
+                params = [
+                    f"capacity={get_static_data().capacity.name},virtualNetworkName={get_static_data().vnet.name},subnetName={get_static_data().vnet.subnet}"
+                ]
+
+        mkdir(virtual_workspace_item_path, params=params)
 
         # Build the metadata for the created resource
         metadata = EntityMetadata(
