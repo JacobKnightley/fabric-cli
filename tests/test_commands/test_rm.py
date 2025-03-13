@@ -60,6 +60,38 @@ class TestRM:
 
         _assert_not_found(notebook.full_path)
 
+    def test_rm_empty_workspace_without_force_failure(
+        self,
+        mock_questionary_print,
+        mock_print_warning,
+        mock_print_done,
+        vcr_instance,
+        cassette_name,
+    ):
+        # Setup
+        # Create workspace
+        workspace_display_name = generate_random_string(
+            vcr_instance, cassette_name)
+        workspace_name = f"{workspace_display_name}.Workspace"
+        workspace_full_path = f"/{workspace_name}"
+        workspace = EntityMetadata(
+            workspace_display_name, workspace_name, workspace_full_path
+        )
+        mkdir(
+            workspace_full_path,
+            params=[f"capacityName={get_static_data().capacity.name}"],
+        )
+
+        mock_questionary_print.reset_mock()
+        mock_print_done.reset_mock()
+
+        # Execute command
+        with pytest.raises(FabricCLIError) as ex:
+            rm(workspace.full_path, force=False)
+
+        assert ex.value.status_code == constant.ERROR_NOT_SUPPORTED
+        assert ex.value.args[0] == "Empty workspace. Use -f to remove it"
+
     # endregion
 
     # region WORKSPACE
