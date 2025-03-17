@@ -171,6 +171,7 @@ def _mkdir_capacity(capacity: VirtualWorkspaceItem, args):
     # Params
     optional_params = ["subscriptionId",
                        "resourceGroup", "location", "admin", "sku"]
+
     if mkdir_utils.show_params_desc(
         args.params, capacity.get_item_type(), optional_params=optional_params
     ):

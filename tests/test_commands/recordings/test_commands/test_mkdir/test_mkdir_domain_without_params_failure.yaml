@@ -1,0 +1,67 @@
+interactions:
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test/0.1.7
+    method: GET
+    uri: https://api.fabric.microsoft.com/v1/admin/domains
+  response:
+    body:
+      string: '{"domains": [{"id": "9217cbbe-fa77-49d3-a236-c0132a18253b", "displayName":
+        "aasa", "description": "", "parentDomainId": null, "contributorsScope": "AdminsOnly"},
+        {"id": "d2b6a0bd-b7ae-4ced-88a4-55c43e55a498", "displayName": "parent", "description":
+        "", "parentDomainId": null, "contributorsScope": "AllTenant"}, {"id": "0c4e024c-d4e6-444a-840f-56407f03c1fb",
+        "displayName": "child", "description": "", "parentDomainId": "d2b6a0bd-b7ae-4ced-88a4-55c43e55a498",
+        "contributorsScope": "AllTenant"}, {"id": "b1280b79-d833-4812-8012-14031757180f",
+        "displayName": "child2", "description": "test child domain", "parentDomainId":
+        "d2b6a0bd-b7ae-4ced-88a4-55c43e55a498", "contributorsScope": "AllTenant"},
+        {"id": "cd9cebb0-ce13-497f-aa29-58bc6453e92b", "displayName": "fabcli_68vYRfRK36",
+        "description": "", "parentDomainId": null, "contributorsScope": "AllTenant"},
+        {"id": "c8ee2559-5bc7-4084-8d30-5870a171898b", "displayName": "erandom", "description":
+        "", "parentDomainId": null, "contributorsScope": "AllTenant"}, {"id": "432b08ce-01cb-4e3a-b228-affe62aa3185",
+        "displayName": "domain2", "description": "", "parentDomainId": "c8ee2559-5bc7-4084-8d30-5870a171898b",
+        "contributorsScope": "AllTenant"}, {"id": "e0393e47-c42a-4352-9bcf-cd83daaaffa4",
+        "displayName": "fabcliuyvndl7sw2_new", "description": "", "parentDomainId":
+        null, "contributorsScope": "AllTenant"}, {"id": "e590853b-973a-4885-8556-a93f62dbeeb2",
+        "displayName": "fabclizxr8veycfh_new", "description": "", "parentDomainId":
+        null, "contributorsScope": "AllTenant"}]}'
+    headers:
+      Access-Control-Expose-Headers:
+      - RequestId
+      Cache-Control:
+      - no-store, must-revalidate, no-cache
+      Content-Encoding:
+      - gzip
+      Content-Length:
+      - '461'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Thu, 13 Mar 2025 11:50:48 GMT
+      Pragma:
+      - no-cache
+      RequestId:
+      - 6e104373-477a-4e09-912e-e96f09ef5799
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      home-cluster-uri:
+      - https://wabi-west-europe-redirect.analysis.windows.net/
+      request-redirected:
+      - 'true'
+    status:
+      code: 200
+      message: OK
+version: 1

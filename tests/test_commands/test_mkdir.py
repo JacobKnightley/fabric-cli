@@ -24,6 +24,7 @@ from fabric_cli.core.fab_types import (
     VirtualWorkspaceType
 )
 from fabric_cli.utils import fab_handle_context as handle_context
+from tests.test_commands.data.models import EntityMetadata
 from tests.test_commands.data.static_test_data import get_static_data
 from tests.test_commands.processors import generate_random_string
 
@@ -39,6 +40,25 @@ class TestMkdir:
 
         # Assert
         assert ex.value.status_code == constant.ERROR_ALREADY_EXISTS
+
+    def test_mkdir_unsupported_item_failure(self, workspace_factory, vcr_instance, cassette_name):
+        workspace = workspace_factory()
+
+        # Create paginatedReport
+        paginatedReport_display_name = generate_random_string(
+            vcr_instance, cassette_name)
+        paginatedReport_name = f"{paginatedReport_display_name}.{ItemType.PAGINATED_REPORT}"
+        paginatedReport_full_path = os.path.join(
+            workspace.full_path, paginatedReport_name)
+        paginatedReport = EntityMetadata(
+            paginatedReport_display_name, paginatedReport_name, paginatedReport_full_path
+        )
+
+        with pytest.raises(FabricCLIError) as ex:
+            mkdir(paginatedReport.full_path)
+
+        assert ex.value.status_code == constant.UNSUPPORTED_ITEM_TYPE
+        assert ex.value.message == "Requested item type 'PaginatedReport' is unsupported"
 
     def test_mkdir_lakehouse_with_creation_payload_success(
         self,
@@ -574,6 +594,19 @@ class TestMkdir:
             constant.FAB_DEFAULT_AZ_SUBSCRIPTION_ID, fab_default_az_subscription_id
         )
 
+    def test_mkdir_capacity_without_params_failure(self, mock_questionary_print):
+
+        capacity_display_name = "capacityNoParams"
+        capacity_full_path = os.path.join(
+            ".capacities", capacity_display_name + ".Capacity"
+        )
+
+        # We simulate -P without args when passing params=[]
+        mkdir(capacity_full_path, [])
+
+        no_params_message = "Params for '.Capacity'. Use key=value separated by commas."
+        assert no_params_message in mock_questionary_print.call_args[0][0]
+
     def test_mkdir_capacity_missing_resource_group_failure(self):
         # Setup
         fab_default_az_subscription_id = state_config.get_config(
@@ -878,6 +911,19 @@ class TestMkdir:
 
         # Cleanup
         rm(domain_full_path)
+
+    def test_mkdir_domain_without_params_failure(self, mock_questionary_print):
+
+        domain_display_name = "domainNoParams"
+        domain_full_path = os.path.join(
+            ".domains", domain_display_name + ".Domain"
+        )
+
+        # with params=[] we simulate -P without args
+        mkdir(domain_full_path, [])
+
+        no_params_message = "Params for '.Domain'. Use key=value separated by commas."
+        assert no_params_message in mock_questionary_print.call_args[0][0]
 
     def test_mkdir_domain_name_already_exists_failure(
         self, virtual_workspace_item_factory
@@ -1184,20 +1230,18 @@ class TestMkdir:
             f'"path": "{get_static_data().sql_server.server}.database.windows.net;{get_static_data().sql_server.database}",'
             in mock_questionary_print.call_args[0][0]
         )
+
         # Cleanup
         rm(connection_full_path)
 
-    # endregion
-
-    # region Gateways
-
-    def test_mkdir_gateway_with_params_success(
+    def test_mkdir_connection_with_gateway_params_success(
         self,
         mock_print_done,
         mock_questionary_print,
         vcr_instance,
         cassette_name,
     ):
+        # Create a gateway for the connection
         gateway_display_name = generate_random_string(
             vcr_instance, cassette_name)
         gateway_full_path = os.path.join(
@@ -1209,6 +1253,76 @@ class TestMkdir:
             ],
         )
 
+        # Execute command
+        connection_display_name = generate_random_string(
+            vcr_instance, cassette_name)
+        connection_full_path = os.path.join(
+            ".connections", connection_display_name + ".Connection"
+        )
+        mkdir(
+            connection_full_path,
+            params=[
+                f"gateway={gateway_display_name},connectionDetails.type=SQL,connectionDetails.parameters.server={get_static_data().sql_server.server}.database.windows.net,connectionDetails.parameters.database={get_static_data().sql_server.database},credentialDetails.type=Basic,credentialDetails.username={get_static_data().credential_details.username},credentialDetails.password={get_static_data().credential_details.password}"
+            ],
+        )
+
+        # Assert
+        mock_print_done.assert_called()
+        assert mock_print_done.call_count == 2
+        assert connection_display_name in mock_print_done.call_args[0][0]
+
+        get(connection_full_path, query=".")
+        assert (
+            f'"displayName": "{connection_display_name}"'
+            in mock_questionary_print.call_args[0][0]
+        )
+        assert f'"type": "SQL"' in mock_questionary_print.call_args[0][0]
+        assert (
+            f'"connectivityType": "VirtualNetworkGateway"'
+            in mock_questionary_print.call_args[0][0]
+        )
+        assert (
+            f'"path": "{get_static_data().sql_server.server}.database.windows.net;{get_static_data().sql_server.database}",'
+            in mock_questionary_print.call_args[0][0]
+        )
+
+        # Cleanup
+        rm(connection_full_path)
+        rm(gateway_full_path)
+
+    def test_mkdir_connection_no_required_params_failure(self, mock_questionary_print):
+
+        connection_display_name = "connectionNoRequiredParams"
+        capacity_full_path = os.path.join(
+            ".connections", connection_display_name + ".Connection"
+        )
+
+        # with params=[] we simulate -P without args
+        mkdir(capacity_full_path, [])
+
+        no_params_message = "Params for '.Connection'. Use key=value separated by commas.\n\nRequired params:\n  connectionDetails.parameters.*\n  connectionDetails.type\n  credentialDetails.*\n  credentialDetails.type"
+        assert no_params_message in mock_questionary_print.call_args[0][0]
+
+    # endregion
+
+    # region Gateways
+
+    def test_mkdir_gateway_with_params_success(
+        self,
+        mock_print_done,
+        mock_questionary_print,
+        vcr_instance, cassette_name
+    ):
+        gateway_display_name = generate_random_string(
+            vcr_instance, cassette_name)
+        gateway_full_path = os.path.join(
+            ".gateways", gateway_display_name + ".Gateway")
+        mkdir(
+            gateway_full_path,
+            params=[
+                f"capacity={get_static_data().capacity.name},virtualNetworkName={get_static_data().vnet.name},subnetName={get_static_data().vnet.subnet}"
+            ],
+        )
         # Assert
         mock_print_done.assert_called_once()
         assert gateway_display_name in mock_print_done.call_args[0][0]
@@ -1230,11 +1344,24 @@ class TestMkdir:
             f'"subnetName": "{get_static_data().vnet.subnet}"'
             in mock_questionary_print.call_args[0][0]
         )
+
         # Cleanup
         rm(gateway_full_path)
 
-    # endregion
+    def test_mkdir_getaways_no_required_params_failure(self, mock_questionary_print):
 
+        gateway_display_name = "getewaysNoRequiredParams"
+        gateway_full_path = os.path.join(
+            ".gateways", gateway_display_name + ".Gateway"
+        )
+
+        # with params=[] we simulate -P without args
+        mkdir(gateway_full_path, [])
+
+        no_params_message = "Params for '.Gateway'. Use key=value separated by commas.\n\nRequired params:\n  capacity|capacityId\n  subnetName\n  virtualNetworkName"
+        assert no_params_message in mock_questionary_print.call_args[0][0]
+
+    # endregion
 
 # region Helper Methods
 def mkdir(path, params=["run=true"]):

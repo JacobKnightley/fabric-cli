@@ -174,6 +174,7 @@ ERROR_ALREADY_EXISTS = "AlreadyExists"
 ERROR_MAX_RETRIES_EXCEEDED = "MaxRetriesExceeded"
 ERROR_ALREADY_RUNNING = "AlreadyRunning"
 ERROR_NOT_RUNNING = "NotRunning"
+UNSUPPORTED_ITEM_TYPE = "UnsupportedItemType"
 
 # Exit codes
 EXIT_CODE_SUCCESS = 0
