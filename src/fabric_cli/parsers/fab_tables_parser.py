@@ -1,3 +1,5 @@
+from argparse import Namespace, _SubParsersAction
+
 from fabric_cli.commands.tables import fab_tables as tables
 from fabric_cli.core import fab_constant
 from fabric_cli.utils import fab_error_parser as utils_error_parser
@@ -13,7 +15,7 @@ commands = {
 }
 
 
-def register_parser(subparsers):
+def register_parser(subparsers: _SubParsersAction) -> None:
     parser = subparsers.add_parser(
         "table", help=fab_constant.COMMAND_TABLES_DESCRIPTION
     )
@@ -33,7 +35,8 @@ def register_parser(subparsers):
         help="Shows the schema of a Delta Lake table",
         fab_examples=schema_examples,
     )
-    schema_parser.add_argument("path", nargs="+", help="Path to the Delta Lake table")
+    schema_parser.add_argument(
+        "path", nargs="+", help="Path to the Delta Lake table")
 
     schema_parser.usage = f"{utils_error_parser.get_usage_prog(schema_parser)}"
     schema_parser.set_defaults(func=tables.schema_command)
@@ -129,7 +132,7 @@ def register_parser(subparsers):
     optimize_parser.set_defaults(func=tables.optimize_command)
 
 
-def show_help(args):
+def show_help(args: Namespace) -> None:
     utils_ui.display_help(
         commands, custom_header=fab_constant.COMMAND_TABLES_DESCRIPTION
     )

@@ -1,5 +1,7 @@
 import json
 import os
+from argparse import Namespace
+from typing import Any
 
 from fabric_cli.client import fab_api_capacity as capacity_api
 from fabric_cli.core import fab_constant, fab_state_config
@@ -8,7 +10,7 @@ from fabric_cli.utils import fab_ui as utils_ui
 from fabric_cli.utils import fab_util as utils
 
 
-def exec_command(args):
+def exec_command(args: Namespace) -> None:
     key = _normalize_key(args.key.lower())
     value = args.value.strip().strip("'").strip('"')
 
@@ -32,7 +34,7 @@ def exec_command(args):
 
 
 # Utils
-def _can_key_contain_value(key, value):
+def _can_key_contain_value(key: str, value: str) -> bool:
     if key in fab_constant.CONFIG_KEYS:
         allowed_values = fab_constant.CONFIG_KEYS[key]
         if allowed_values == []:  # Empty list means it can accept any value
@@ -40,8 +42,9 @@ def _can_key_contain_value(key, value):
         return value in allowed_values
     return False
 
+
 # TODO: Remove normalize when bumping breaking change version
-def _normalize_key(key):
+def _normalize_key(key: str) -> str:
     """
     Removes the 'fab_' prefix from the key if it exists.
     Otherwise returns the original key.
@@ -50,8 +53,8 @@ def _normalize_key(key):
         return key[4:]
     return key
 
-def _set_config(key, value, debug=True):
 
+def _set_config(key: str, value: Any, debug: bool = True) -> None:
     # Check if path exists
     if key in (
         fab_constant.FAB_LOCAL_DEFINITION_LABELS,
@@ -80,7 +83,7 @@ def _set_config(key, value, debug=True):
         os._exit(0)
 
 
-def _set_capacity(args, value):
+def _set_capacity(args: Namespace, value: str) -> None:
     # Remove .Capacity from name if provided
     value = utils.remove_dot_suffix(value, ".Capacity")
 

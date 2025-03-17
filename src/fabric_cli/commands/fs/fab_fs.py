@@ -2,7 +2,6 @@ import json
 import os
 import re
 from argparse import Namespace
-from typing import Optional
 
 from fabric_cli.client import fab_api_azure as azure_api
 from fabric_cli.client import fab_api_capacity as capacity_api
@@ -44,7 +43,7 @@ COMMAND_GROUP = "fs"
 
 @handle_exceptions()
 @set_command_context()
-def ls_command(args):
+def ls_command(args: Namespace) -> None:
     context = handle_context.get_command_context(args.path)
     context.check_command_support(Command.FS_LS)
     fs_ls.exec_command(args, context)
@@ -52,7 +51,7 @@ def ls_command(args):
 
 @handle_exceptions()
 @set_command_context()
-def cd_command(args):
+def cd_command(args: Namespace) -> None:
     context = handle_context.get_command_context(args.path)
     context.check_command_support(Command.FS_CD)
     fs_cd.exec_command(args, context)
@@ -60,7 +59,7 @@ def cd_command(args):
 
 @handle_exceptions()
 @set_command_context()
-def mkdir_command(args):
+def mkdir_command(args: Namespace) -> None:
     context = handle_context.get_command_context(args.path, False)
     context.check_command_support(Command.FS_MKDIR)
     fs_mkdir.exec_command(args, context)
@@ -68,7 +67,7 @@ def mkdir_command(args):
 
 @handle_exceptions()
 @set_command_context()
-def rm_command(args):
+def rm_command(args: Namespace) -> None:
     context = handle_context.get_command_context(args.path)
     _check_command_line_support(args.fab_mode, context, args.force)
     context.check_command_support(Command.FS_RM)
@@ -77,7 +76,7 @@ def rm_command(args):
 
 @handle_exceptions()
 @set_command_context()
-def mv_command(args):
+def mv_command(args: Namespace) -> None:
     from_context, to_context = extract_from_to_paths(args)
     _check_command_line_support(args.fab_mode, from_context, False)
     from_context.check_command_support(Command.FS_MV)
@@ -86,7 +85,7 @@ def mv_command(args):
 
 @handle_exceptions()
 @set_command_context()
-def cp_command(args):
+def cp_command(args: Namespace) -> None:
     from_context, to_context = extract_from_to_paths(args)
     _check_command_line_support(args.fab_mode, from_context, False)
     from_context.check_command_support(Command.FS_CP)
@@ -95,7 +94,7 @@ def cp_command(args):
 
 @handle_exceptions()
 @set_command_context()
-def exists_command(args):
+def exists_command(args: Namespace) -> None:
     context = handle_context.get_command_context(args.path, False)
     context.check_command_support(Command.FS_EXISTS)
     fs_exists.exec_command(args, context)
@@ -103,7 +102,7 @@ def exists_command(args):
 
 @handle_exceptions()
 @set_command_context()
-def open_command(args):
+def open_command(args: Namespace) -> None:
     context = handle_context.get_command_context(args.path)
     context.check_command_support(Command.FS_OPEN)
     fs_open.exec_command(args, context)
@@ -111,13 +110,13 @@ def open_command(args):
 
 @handle_exceptions()
 @set_command_context()
-def pwd_command(args):
+def pwd_command(args: Namespace) -> None:
     _print_context()
 
 
 @handle_exceptions()
 @set_command_context()
-def export_command(args):
+def export_command(args: Namespace) -> None:
     context = handle_context.get_command_context(args.path)
     _check_command_line_support(args.fab_mode, context, (args.force or args.all))
     context.check_command_support(Command.FS_EXPORT)
@@ -126,7 +125,7 @@ def export_command(args):
 
 @handle_exceptions()
 @set_command_context()
-def get_command(args):
+def get_command(args: Namespace) -> None:
     context = handle_context.get_command_context(args.path)
     context.check_command_support(Command.FS_GET)
     fs_get.exec_command(args, context)
@@ -134,7 +133,7 @@ def get_command(args):
 
 @handle_exceptions()
 @set_command_context()
-def import_command(args):
+def import_command(args: Namespace) -> None:
     context = handle_context.get_command_context(args.path, raise_error=False)
     context.check_command_support(Command.FS_IMPORT)
     fs_import.exec_command(args, context)
@@ -142,7 +141,7 @@ def import_command(args):
 
 @handle_exceptions()
 @set_command_context()
-def set_command(args):
+def set_command(args: Namespace) -> None:
     context = handle_context.get_command_context(args.path)
     context.check_command_support(Command.FS_SET)
     fs_set.exec_command(args, context)
@@ -150,7 +149,7 @@ def set_command(args):
 
 @handle_exceptions()
 @set_command_context()
-def ln_command(args):
+def ln_command(args: Namespace) -> None:
     context = handle_context.get_command_context(args.path, False)
     context.check_command_support(Command.FS_LN)
     fs_ln.exec_command(args, context)
@@ -158,7 +157,7 @@ def ln_command(args):
 
 @handle_exceptions()
 @set_command_context()
-def start_command(args):
+def start_command(args: Namespace) -> None:
     context = handle_context.get_command_context(args.path)
     context.check_command_support(Command.FS_START)
     fs_start.exec_command(args, context)
@@ -166,7 +165,7 @@ def start_command(args):
 
 @handle_exceptions()
 @set_command_context()
-def stop_command(args):
+def stop_command(args: Namespace) -> None:
     context = handle_context.get_command_context(args.path)
     context.check_command_support(Command.FS_STOP)
     fs_stop.exec_command(args, context)
@@ -174,7 +173,7 @@ def stop_command(args):
 
 @handle_exceptions()
 @set_command_context()
-def assign_command(args):
+def assign_command(args: Namespace) -> None:
     from_context = handle_context.get_command_context(args.path)
     from_context.check_command_support(Command.FS_ASSIGN)
     to_context = handle_context.get_command_context(args.workspace)
@@ -183,7 +182,7 @@ def assign_command(args):
 
 @handle_exceptions()
 @set_command_context()
-def unassign_command(args):
+def unassign_command(args: Namespace) -> None:
     from_context = handle_context.get_command_context(args.path)
     from_context.check_command_support(Command.FS_UNASSIGN)
     to_context = handle_context.get_command_context(args.workspace)
@@ -191,7 +190,9 @@ def unassign_command(args):
 
 
 # Utils
-def extract_from_to_paths(args):
+def extract_from_to_paths(
+    args: Namespace,
+):
     if len(args.from_path) == len(args.to_path) == 1:
         args.path = args.from_path
         from_context = handle_context.get_command_context(
@@ -264,12 +265,12 @@ def _check_command_line_support(mode: str, context: Context, force: bool) -> Non
 def _search_capacity_id(capacity_name: str) -> str | None:
     cp_name = capacity_name
     args = Namespace()
-    subscriptions = azure_api.list_subscriptions_azure(args)
-    if subscriptions.status_code != 200:
+    api_response = azure_api.list_subscriptions_azure(args)
+    if api_response.status_code != 200:
         raise FabricCLIError(
             "Failed to list subscriptions", fab_constant.ERROR_NOT_FOUND
         )
-    subscriptions = json.loads(subscriptions.text)["value"]
+    subscriptions = json.loads(api_response.text)["value"]
     for sub in subscriptions:
         sub_id = sub["id"].split("/")[-1]
         sub_name = sub["displayName"]
@@ -312,14 +313,14 @@ def _get_capacity_id(
         return _search_capacity_id(capacity_name)
 
 
-def _get_all_az_capacities() -> list:
+def get_all_az_capacities() -> list:
     args = Namespace()
-    subscriptions = azure_api.list_subscriptions_azure(args)
-    if subscriptions.status_code != 200:
+    api_response = azure_api.list_subscriptions_azure(args)
+    if api_response.status_code != 200:
         raise FabricCLIError(
             "Failed to list subscriptions", fab_constant.ERROR_NOT_FOUND
         )
-    subscriptions = json.loads(subscriptions.text)["value"]
+    subscriptions = json.loads(api_response.text)["value"]
     capacities = []
     for sub in subscriptions:
         sub_id = sub["id"].split("/")[-1]

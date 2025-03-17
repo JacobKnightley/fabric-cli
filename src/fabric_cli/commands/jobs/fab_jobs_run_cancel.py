@@ -1,11 +1,12 @@
+from argparse import Namespace
+
 from fabric_cli.client import fab_api_jobs as jobs_api
 from fabric_cli.core.fab_hiearchy import Item
 from fabric_cli.utils import fab_cmd_job_utils as utils_job
 from fabric_cli.utils import fab_ui as utils_ui
 
 
-def exec_command(args, item: Item):
-
+def exec_command(args: Namespace, item: Item) -> None:
     # if args.schedule:
     #    utils_ui.print_grey(
     #        f"Disabling job schedule for item {item.get_path()} with id: '{args.id}'..."

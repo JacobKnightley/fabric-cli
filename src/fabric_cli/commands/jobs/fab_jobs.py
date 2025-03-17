@@ -1,3 +1,5 @@
+from argparse import Namespace
+
 from fabric_cli.commands.jobs import fab_jobs_run as jobs_run
 from fabric_cli.commands.jobs import fab_jobs_run_cancel as jobs_run_cancel
 from fabric_cli.commands.jobs import fab_jobs_run_list as jobs_run_list
@@ -13,7 +15,7 @@ from fabric_cli.utils import fab_ui as utils_ui
 
 @handle_exceptions()
 @set_command_context()
-def run_command(args):
+def run_command(args: Namespace) -> None:
     context = handle_context.get_command_context(args.path)
     context.check_command_support(Command.JOB_RUN)
     utils_job.add_item_props_to_args(args, context)
@@ -29,7 +31,7 @@ def run_command(args):
 
 @handle_exceptions()
 @set_command_context()
-def run_list_command(args):
+def run_list_command(args: Namespace) -> None:
     context = handle_context.get_command_context(args.path)
     context.check_command_support(Command.JOB_RUN_LIST)
     utils_job.add_item_props_to_args(args, context)
@@ -38,7 +40,7 @@ def run_list_command(args):
 
 @handle_exceptions()
 @set_command_context()
-def run_cancel_command(args):
+def run_cancel_command(args: Namespace) -> None:
     context = handle_context.get_command_context(args.path)
     context.check_command_support(Command.JOB_RUN_CANCEL)
     utils_job.add_item_props_to_args(args, context)
@@ -47,7 +49,7 @@ def run_cancel_command(args):
 
 @handle_exceptions()
 @set_command_context()
-def run_sch_command(args):
+def run_sch_command(args: Namespace) -> None:
     context = handle_context.get_command_context(args.path)
     context.check_command_support(Command.JOB_RUN_SCH)
     utils_job.add_item_props_to_args(args, context)
@@ -57,7 +59,7 @@ def run_sch_command(args):
 
 @handle_exceptions()
 @set_command_context()
-def run_status_command(args):
+def run_status_command(args: Namespace) -> None:
     context = handle_context.get_command_context(args.path)
     context.check_command_support(Command.JOB_RUN_STATUS)
     utils_job.add_item_props_to_args(args, context)
@@ -66,7 +68,7 @@ def run_status_command(args):
 
 @handle_exceptions()
 @set_command_context()
-def run_update_command(args):
+def run_update_command(args: Namespace) -> None:
     context = handle_context.get_command_context(args.path)
     context.check_command_support(Command.JOB_RUN_UPDATE)
     utils_job.add_item_props_to_args(args, context)

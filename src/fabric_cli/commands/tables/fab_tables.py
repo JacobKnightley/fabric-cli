@@ -1,4 +1,5 @@
 import json
+from argparse import Namespace
 
 from fabric_cli.commands.tables import fab_tables_load as tables_load
 from fabric_cli.commands.tables import fab_tables_opt as tables_opt
@@ -12,7 +13,7 @@ from fabric_cli.utils import fab_ui as utils_ui
 
 @handle_exceptions()
 @set_command_context()
-def schema_command(args):
+def schema_command(args: Namespace) -> None:
     context = handle_context.get_command_context(args.path)
     context.check_command_support(Command.TABLE_SCHEMA)
     utils_table.add_table_props_to_args(args, context)
@@ -22,25 +23,23 @@ def schema_command(args):
 
 @handle_exceptions()
 @set_command_context()
-def load_command(args):
+def load_command(args: Namespace) -> None:
     context = handle_context.get_command_context(args.path)
     context.check_command_support(Command.TABLE_LOAD)
     args.wait = True
     utils_table.add_table_props_to_args(args, context)
-    utils_ui.print_grey(
-        f"Loading '{args.table_name}' table. It may take some time...")
+    utils_ui.print_grey(f"Loading '{args.table_name}' table. It may take some time...")
     tables_load.exec_command(args, context)
 
 
 @handle_exceptions()
 @set_command_context()
-def vacuum_command(args):
+def vacuum_command(args: Namespace) -> None:
     context = handle_context.get_command_context(args.path)
     context.check_command_support(Command.TABLE_VACUUM)
     args.wait = True
     utils_table.add_table_props_to_args(args, context)
-    retention_period = utils_table.convert_hours_to_dhhmmss(
-        args.retain_n_hours)
+    retention_period = utils_table.convert_hours_to_dhhmmss(args.retain_n_hours)
     vacuum_config = {
         "vacuumSettings": {"retentionPeriod": retention_period},
     }
@@ -53,12 +52,12 @@ def vacuum_command(args):
 
 @handle_exceptions()
 @set_command_context()
-def optimize_command(args):
+def optimize_command(args: Namespace) -> None:
     context = handle_context.get_command_context(args.path)
     context.check_command_support(Command.TABLE_OPTIMIZE)
     args.wait = True
     utils_table.add_table_props_to_args(args, context)
-    optimize_config = {"optimizeSettings": {}}
+    optimize_config: dict = {"optimizeSettings": {}}
 
     if args.vorder:
         optimize_config["optimizeSettings"]["vOrder"] = args.vorder

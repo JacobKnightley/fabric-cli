@@ -5,15 +5,13 @@ from fabric_cli.client import fab_api_domain as domain_api
 from fabric_cli.client import fab_api_workspace as workspace_api
 from fabric_cli.core import fab_constant, fab_logger
 from fabric_cli.core.fab_exceptions import FabricCLIError
-from fabric_cli.core.fab_hiearchy import (
-    FabricElement,
-    VirtualWorkspaceItem,
-    Workspace
-)
+from fabric_cli.core.fab_hiearchy import FabricElement, VirtualWorkspaceItem, Workspace
 from fabric_cli.core.fab_types import VirtualWorkspaceItemType
 
 
-def exec_command(args, from_context: FabricElement, to_context: FabricElement):
+def exec_command(
+    args: Namespace, from_context: FabricElement, to_context: FabricElement
+) -> None:
     force_unassign = bool(args.force)
     if isinstance(from_context, VirtualWorkspaceItem):
         _unassign_virtual_ws_item(from_context, to_context, args, force_unassign)
@@ -21,8 +19,11 @@ def exec_command(args, from_context: FabricElement, to_context: FabricElement):
 
 # Virtual Workspace Items
 def _unassign_virtual_ws_item(
-    virtual_ws_item: VirtualWorkspaceItem, ws: FabricElement, args, force_unassign
-):
+    virtual_ws_item: VirtualWorkspaceItem,
+    ws: FabricElement,
+    args: Namespace,
+    force_unassign: bool,
+) -> None:
     if virtual_ws_item.get_item_type() == VirtualWorkspaceItemType.CAPACITY:
         _unassign_capacity(virtual_ws_item, ws, args, force_unassign)
     if virtual_ws_item.get_item_type() == VirtualWorkspaceItemType.DOMAIN:
@@ -31,8 +32,11 @@ def _unassign_virtual_ws_item(
 
 # Virtual Workspace Items - Capacity
 def _unassign_capacity(
-    virtual_ws_item: VirtualWorkspaceItem, ws: FabricElement, args, force_unassign
-):
+    virtual_ws_item: VirtualWorkspaceItem,
+    ws: FabricElement,
+    args: Namespace,
+    force_unassign: bool,
+) -> None:
     if isinstance(ws, Workspace):
 
         get_args = Namespace()
@@ -64,8 +68,11 @@ def _unassign_capacity(
 
 # Virtual Workspace Items - Domain
 def _unassign_domain(
-    virtual_ws_item: VirtualWorkspaceItem, ws: FabricElement, args, force_unassign
-):
+    virtual_ws_item: VirtualWorkspaceItem,
+    ws: FabricElement,
+    args: Namespace,
+    force_unassign: bool,
+) -> None:
     fab_logger.log_warning(fab_constant.WARNING_FABRIC_ADMIN_ROLE)
     if isinstance(ws, Workspace):
         args.id = virtual_ws_item.get_id()

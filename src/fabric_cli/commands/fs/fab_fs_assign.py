@@ -1,18 +1,17 @@
 import json
+from argparse import Namespace
 
 from fabric_cli.client import fab_api_domain as domain_api
 from fabric_cli.client import fab_api_workspace as workspace_api
 from fabric_cli.core import fab_constant, fab_logger
 from fabric_cli.core.fab_exceptions import FabricCLIError
-from fabric_cli.core.fab_hiearchy import (
-    FabricElement,
-    VirtualWorkspaceItem,
-    Workspace
-)
+from fabric_cli.core.fab_hiearchy import FabricElement, VirtualWorkspaceItem, Workspace
 from fabric_cli.core.fab_types import VirtualWorkspaceItemType
 
 
-def exec_command(args, from_context: FabricElement, to_context: FabricElement):
+def exec_command(
+    args: Namespace, from_context: FabricElement, to_context: FabricElement
+) -> None:
     force_assign = bool(args.force)
     if isinstance(from_context, VirtualWorkspaceItem):
         _assign_virtual_ws_item(from_context, to_context, args, force_assign)
@@ -20,8 +19,11 @@ def exec_command(args, from_context: FabricElement, to_context: FabricElement):
 
 # Virtual Workspace Items
 def _assign_virtual_ws_item(
-    virtual_ws_item: VirtualWorkspaceItem, ws: FabricElement, args, force_assign
-):
+    virtual_ws_item: VirtualWorkspaceItem,
+    ws: FabricElement,
+    args: Namespace,
+    force_assign: bool,
+) -> None:
     if virtual_ws_item.get_item_type() == VirtualWorkspaceItemType.CAPACITY:
         _assign_capacity(virtual_ws_item, ws, args, force_assign)
     if virtual_ws_item.get_item_type() == VirtualWorkspaceItemType.DOMAIN:
@@ -30,8 +32,11 @@ def _assign_virtual_ws_item(
 
 # Virtual Workspace Items - Capacity
 def _assign_capacity(
-    virtual_ws_item: VirtualWorkspaceItem, ws: FabricElement, args, force_assign
-):
+    virtual_ws_item: VirtualWorkspaceItem,
+    ws: FabricElement,
+    args: Namespace,
+    force_assign: bool,
+) -> None:
     if isinstance(ws, Workspace):
         payload = json.dumps(
             {
@@ -51,8 +56,11 @@ def _assign_capacity(
 
 # Virtual Workspace Items - Domain
 def _assign_domain(
-    virtual_ws_item: VirtualWorkspaceItem, ws: FabricElement, args, force_assign
-):
+    virtual_ws_item: VirtualWorkspaceItem,
+    ws: FabricElement,
+    args: Namespace,
+    force_assign: bool,
+) -> None:
     fab_logger.log_warning(fab_constant.WARNING_FABRIC_ADMIN_ROLE)
     if isinstance(ws, Workspace):
         payload = json.dumps(

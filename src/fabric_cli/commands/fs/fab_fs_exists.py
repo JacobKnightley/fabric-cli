@@ -1,3 +1,5 @@
+from argparse import Namespace
+
 from fabric_cli.client import fab_api_onelake as onelake_api
 from fabric_cli.core import fab_constant
 from fabric_cli.core.fab_exceptions import FabricCLIError
@@ -7,14 +9,13 @@ from fabric_cli.core.fab_hiearchy import (
     OneLakeItem,
     VirtualItem,
     VirtualWorkspaceItem,
-    Workspace
+    Workspace,
 )
 from fabric_cli.utils import fab_ui as utils_ui
 from fabric_cli.utils import fab_util as utils
 
 
-def exec_command(args, context: FabricElement):
-
+def exec_command(args: Namespace, context: FabricElement) -> None:
     if (
         isinstance(context, Workspace)
         or isinstance(context, Item)
@@ -27,8 +28,7 @@ def exec_command(args, context: FabricElement):
 
 
 # Workspaces and Items
-def _check_if_element_exists(element: FabricElement, args):
-
+def _check_if_element_exists(element: FabricElement, args: Namespace) -> None:
     if element.get_id():
         utils_ui.print_done(f"{fab_constant.INFO_EXISTS_TRUE}")
     else:
@@ -36,8 +36,9 @@ def _check_if_element_exists(element: FabricElement, args):
 
 
 # OneLake - Shortcut, File and Folder
-def _check_if_onelake_file_or_directory_exists(context: OneLakeItem, args):
-
+def _check_if_onelake_file_or_directory_exists(
+    context: OneLakeItem, args: Namespace
+) -> None:
     workspace_id = context.get_workspace_id()
     item_id = context.get_item_id()
     local_path = utils.remove_dot_suffix(context.get_local_path())

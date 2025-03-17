@@ -1,46 +1,45 @@
+from argparse import Namespace
+from typing import Optional
+
 from fabric_cli.client import fab_api_client as fabric_api
 from fabric_cli.client import fab_api_utils as api_utils
+from fabric_cli.client.fab_api_client import ApiResponse
 
 
-def get_mirroring_status(args):
+def get_mirroring_status(args: Namespace) -> ApiResponse:
     """https://learn.microsoft.com/en-us/rest/api/fabric/mirroreddatabase/mirroring/get-mirroring-status?tabs=HTTP"""
-
-    ws_id = args.ws_id
-    db_id = args.id
-    args.uri = f"workspaces/{ws_id}/mirroredDatabases/{db_id}/getMirroringStatus"
-    args.method = "post"
-
+    _prepare_args(args, "getMirroringStatus")
     return fabric_api.do_request(args)
 
 
-def get_table_mirroring_status(args):
+def get_table_mirroring_status(args: Namespace) -> ApiResponse:
     """https://learn.microsoft.com/en-us/rest/api/fabric/mirroreddatabase/mirroring/get-tables-mirroring-status?tabs=HTTP"""
-
-    ws_id = args.ws_id
-    db_id = args.id
-    args.uri = f"workspaces/{ws_id}/mirroredDatabases/{db_id}/getTablesMirroringStatus"
-    args.method = "post"
-
+    _prepare_args(args, "getTablesMirroringStatus")
     return fabric_api.do_request(args)
 
 
-def start_mirorring(args, bypass_confirmation=False, debug=True):
+def start_mirroring(
+    args: Namespace,
+    bypass_confirmation: Optional[bool] = False,
+    debug: Optional[bool] = True,
+) -> bool:
     """https://learn.microsoft.com/en-us/rest/api/fabric/mirroreddatabase/mirroring/start-mirroring?tabs=HTTP"""
-
-    ws_id = args.ws_id
-    db_id = args.id
-    args.uri = f"workspaces/{ws_id}/mirroredDatabases/{db_id}/startMirroring"
-    args.method = "post"
-
+    _prepare_args(args, "startMirroring")
     return api_utils.start_resource(args, bypass_confirmation, debug)
 
 
-def stop_mirorring(args, bypass_confirmation=False, debug=True):
+def stop_mirroring(
+    args: Namespace,
+    bypass_confirmation: Optional[bool] = False,
+    debug: Optional[bool] = True,
+) -> bool:
     """https://learn.microsoft.com/en-us/rest/api/fabric/mirroreddatabase/mirroring/stop-mirroring?tabs=HTTP"""
+    _prepare_args(args, "stopMirroring")
+    return api_utils.stop_resource(args, bypass_confirmation, debug)
 
+
+def _prepare_args(args: Namespace, endpoint: str) -> None:
     ws_id = args.ws_id
     db_id = args.id
-    args.uri = f"workspaces/{ws_id}/mirroredDatabases/{db_id}/stopMirroring"
+    args.uri = f"workspaces/{ws_id}/mirroredDatabases/{db_id}/{endpoint}"
     args.method = "post"
-
-    return api_utils.stop_resource(args, bypass_confirmation, debug)

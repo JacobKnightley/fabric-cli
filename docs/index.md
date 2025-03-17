@@ -11,14 +11,14 @@ Fabric CLI, or `fab`, is a command-line interface to Microsoft Fabric for use in
 To install using `pip`, you must have Python version 3.10 or later installed.
 
 ```bash
-$ pip install dist/fabric_cli-0.1.7-py3-none-any.whl
+$ pip install dist/fabric_cli-0.1.8-py3-none-any.whl
 ```
 
 #### pipx
 `pipx` installs into an isolated environment. You must have [pipx](https://github.com/pypa/pipx) installed.
 
 ```bash
-$ pipx install dist/fabric_cli-0.1.7-py3-none-any.whl
+$ pipx install dist/fabric_cli-0.1.8-py3-none-any.whl
 ```
 
 ## Authentication
@@ -39,13 +39,13 @@ $ fab auth login [-u <client_id>] [-p <client_secret>]  [--tenant <tenant_id>]
 Once authenticated, if you get `[AuthenticationFailed] Encrypted cache error` (if not skip this), run:
 
 ```bash
-$ fab -c "config set encryption_fallback_enabled true"
+$ fab config set encryption_fallback_enabled true
 ```
 
 Set interactive mode as default mode for CLI:
 
 ```bash
-$ fab -c "config set mode interactive"
+$ fab config set mode interactive
 ```
 
 Type `fab auth login` again and the same auth method previously used to enter fab.

@@ -1,11 +1,11 @@
 import json
 import tempfile
+from argparse import Namespace
 
 from fabric_cli.commands.jobs import fab_jobs as jobs
 
 
-def exec_command(args):
-
+def exec_command(args: Namespace) -> None:
     args.jobType = "TableMaintenance"
     args.path = args.lakehouse_path
     args.jobs_command = "run"

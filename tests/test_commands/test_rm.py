@@ -11,8 +11,8 @@ import fabric_cli.commands.fs.fab_fs_rm as fab_rm
 import fabric_cli.core.fab_state_config as state_config
 from fabric_cli.client import (
     fab_api_item,
-    fab_api_managedIdentity,
-    fab_api_managedPrivateEndpoint
+    fab_api_managedidentity,
+    fab_api_managedprivateendpoint,
 )
 from fabric_cli.core import fab_constant as constant
 from fabric_cli.core.fab_exceptions import FabricCLIError
@@ -162,7 +162,6 @@ class TestRM:
         # Setup
         workspace = workspace_factory()
         lakehouse = item_factory(ItemType.LAKEHOUSE, workspace.full_path)
-
 
         notebook_display_name = generate_random_string(vcr_instance, cassette_name)
         notebook_name = f"{notebook_display_name}.{ItemType.NOTEBOOK}"
@@ -574,8 +573,8 @@ def delete_managed_identity_from_cache():
 @pytest.fixture()
 def spy_deprovision_managed_identity():
     with patch(
-        "fabric_cli.client.fab_api_managedIdentity.deprovision_managed_identity",
-        side_effect=fab_api_managedIdentity.deprovision_managed_identity,
+        "fabric_cli.client.fab_api_managedidentity.deprovision_managed_identity",
+        side_effect=fab_api_managedidentity.deprovision_managed_identity,
     ) as mock:
         yield mock
 
@@ -591,8 +590,8 @@ def delete_managed_private_endpoint_from_cache():
 @pytest.fixture()
 def spy_delete_managed_private_endpoint():
     with patch(
-        "fabric_cli.client.fab_api_managedPrivateEndpoint.delete_managed_private_endpoint",
-        side_effect=fab_api_managedPrivateEndpoint.delete_managed_private_endpoint,
+        "fabric_cli.client.fab_api_managedprivateendpoint.delete_managed_private_endpoint",
+        side_effect=fab_api_managedprivateendpoint.delete_managed_private_endpoint,
     ) as mock:
         yield mock
 

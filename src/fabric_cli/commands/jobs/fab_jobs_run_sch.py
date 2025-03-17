@@ -1,4 +1,5 @@
 import json
+from argparse import Namespace
 
 from fabric_cli.client import fab_api_jobs as jobs_api
 from fabric_cli.core import fab_constant
@@ -37,8 +38,7 @@ Example of WeeklyScheduleConfig
 """
 
 
-def exec_command(args, context: Item):
-
+def exec_command(args: Namespace, context: Item) -> None:
     utils_ui.print_grey(f"Creating job schedule for '{args.item}'...")
 
     # Build the payload
@@ -48,8 +48,7 @@ def exec_command(args, context: Item):
         payload = args.configuration
     else:
         # If the configuration only provides the schedule, add the enabled key
-        payload = json.dumps(
-            {"configuration": _configuration, "enabled": args.enable})
+        payload = json.dumps({"configuration": _configuration, "enabled": args.enable})
 
     # Catch the special case for the EntityConflict => Cannot create a schedule for a job that is already scheduled
     try:
@@ -63,6 +62,8 @@ def exec_command(args, context: Item):
     except FabricCLIError as e:
         if e.status_code == "EntityConflict":
             raise FabricCLIError(
-                "Only one schedule per item is supported", fab_constant.ERROR_NOT_SUPPORTED)
+                "Only one schedule per item is supported",
+                fab_constant.ERROR_NOT_SUPPORTED,
+            )
         else:
             raise e

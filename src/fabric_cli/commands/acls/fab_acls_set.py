@@ -1,4 +1,5 @@
 import json
+from argparse import Namespace
 
 from fabric_cli.client import fab_api_workspace as api_workspaces
 from fabric_cli.core import fab_constant, fab_logger
@@ -7,17 +8,14 @@ from fabric_cli.core.fab_hiearchy import FabricElement, Workspace
 from fabric_cli.utils import fab_ui as utils_ui
 
 
-def exec_command(args, context: FabricElement):
-
+def exec_command(args: Namespace, context: FabricElement) -> None:
     if isinstance(context, Workspace):
         _set_acls_workspace(context, args)
 
 
 # Workspaces
-def _set_acls_workspace(workspace: Workspace, args):
-
+def _set_acls_workspace(workspace: Workspace, args: Namespace) -> None:
     if args.force or utils_ui.prompt_confirm():
-
         args.ws_id = workspace.get_id()
         identity = args.identity
 

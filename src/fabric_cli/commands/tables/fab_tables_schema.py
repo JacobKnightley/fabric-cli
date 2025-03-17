@@ -1,4 +1,6 @@
 import json
+from argparse import Namespace
+from typing import Optional
 
 from fabric_cli.client import fab_api_onelake as onelake_api
 from fabric_cli.core.fab_exceptions import FabricCLIError
@@ -8,7 +10,7 @@ from fabric_cli.utils import fab_ui as utils_ui
 from fabric_cli.utils import fab_util as utils
 
 
-def exec_command(args):
+def exec_command(args: Namespace) -> None:
     schema = _extract_schema_from_commit_logs(args)
     if schema:
         utils_ui.print_done("Schema extracted successfully")
@@ -17,13 +19,12 @@ def exec_command(args):
         raise FabricCLIError("Failed to extract schema")
 
 
-def _pretty_print_schema(schema):
+def _pretty_print_schema(schema: str) -> None:
     _schema = json.loads(schema)["fields"]
     utils_ui.print_entries_unix_style(_schema, ["name", "type"], header=True)
 
 
-def _get_commit_logs(args):
-
+def _get_commit_logs(args: Namespace) -> Optional[list[str]]:
     _delta_log_path = args.path
     _delta_log_path[-1] = _delta_log_path[-1] + "/_delta_log"
 
@@ -47,11 +48,14 @@ def _get_commit_logs(args):
         ]
         json_files.sort(reverse=True)
         return json_files
+    return None
 
 
-def _extract_schema_from_commit_logs(args):
-
+def _extract_schema_from_commit_logs(args: Namespace) -> Optional[str]:
     commit_logs = _get_commit_logs(args)
+
+    if not commit_logs:
+        return None
 
     for log in commit_logs:
         args.from_path = log

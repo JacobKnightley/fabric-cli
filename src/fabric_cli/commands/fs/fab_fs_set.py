@@ -1,4 +1,5 @@
 import json
+from argparse import Namespace
 
 from fabric_cli.client import fab_api_capacity as capacity_api
 from fabric_cli.client import fab_api_connection as connection_api
@@ -22,12 +23,12 @@ from fabric_cli.core.fab_hiearchy import (
     OneLakeItem,
     VirtualItem,
     VirtualWorkspaceItem,
-    Workspace
+    Workspace,
 )
 from fabric_cli.core.fab_types import (
     OneLakeItemType,
     VirtualItemType,
-    VirtualWorkspaceItemType
+    VirtualWorkspaceItemType,
 )
 from fabric_cli.utils import fab_cmd_set_utils as utils_set
 from fabric_cli.utils import fab_mem_store as utils_mem_store
@@ -49,8 +50,7 @@ JMESPATH_UPDATE_SPARKPOOL = [
 ]
 JMESPATH_UPDATE_CAPACITIES = ["sku.name"]
 JMESPATH_UPDATE_DOMAINS = ["contributorsScope", "description", "displayName"]
-JMESPATH_UPDATE_CONNECTIONS = [
-    "displayName", "privacyLevel", "credentialDetails"]
+JMESPATH_UPDATE_CONNECTIONS = ["displayName", "privacyLevel", "credentialDetails"]
 
 JMESPATH_UPDATE_GATEWAYS = [
     "displayName",
@@ -62,8 +62,7 @@ JMESPATH_UPDATE_GATEWAYS = [
 ]
 
 
-def exec_command(args, context: FabricElement):
-
+def exec_command(args: Namespace, context: FabricElement) -> None:
     args.query = utils.process_nargs(args.query)
     args.input = utils.process_nargs(args.input)
 
@@ -84,8 +83,7 @@ def exec_command(args, context: FabricElement):
         if context.get_nested_type() == OneLakeItemType.SHORTCUT:
             _set_shortcut(context, args)
         else:
-            raise FabricCLIError(
-                "Not supported", fab_constant.ERROR_NOT_SUPPORTED)
+            raise FabricCLIError("Not supported", fab_constant.ERROR_NOT_SUPPORTED)
 
     # If the context has changed, execute the cd command
     if _changed_context and (context.get_path() != _old_path):
@@ -93,8 +91,7 @@ def exec_command(args, context: FabricElement):
 
 
 # Workspaces
-def _set_workspace(workspace: Workspace, args):
-
+def _set_workspace(workspace: Workspace, args: Namespace) -> None:
     query = args.query
 
     utils_set.validate_expression(query, JMESPATH_UPDATE_WORKSPACE)
@@ -104,8 +101,7 @@ def _set_workspace(workspace: Workspace, args):
     args.output = None
     workspace_def = fs_get._get_workspace(workspace, args, debug=False)
 
-    fab_logger.log_warning(
-        "Modifying properties may lead to unintended consequences")
+    fab_logger.log_warning("Modifying properties may lead to unintended consequences")
 
     if args.force or utils_ui.prompt_confirm():
 
@@ -121,8 +117,7 @@ def _set_workspace(workspace: Workspace, args):
         args.ws_id = workspace.get_id()
         update_workspace_payload = json.dumps(name_description_properties)
 
-        utils_ui.print_grey(
-            f"Setting new property for '{workspace.get_name()}'...")
+        utils_ui.print_grey(f"Setting new property for '{workspace.get_name()}'...")
 
         # Update workspace settings
         if query.startswith("sparkSettings"):
@@ -133,8 +128,7 @@ def _set_workspace(workspace: Workspace, args):
             )
         # Update workspace
         else:
-            response = workspace_api.update_workspace(
-                args, update_workspace_payload)
+            response = workspace_api.update_workspace(args, update_workspace_payload)
 
         if response.status_code == 200:
             # Update mem_store
@@ -145,8 +139,9 @@ def _set_workspace(workspace: Workspace, args):
 
 
 # Virtual Workspace Items
-def _set_virtual_ws_item(virtual_ws_item: VirtualWorkspaceItem, args):
-
+def _set_virtual_ws_item(
+    virtual_ws_item: VirtualWorkspaceItem, args: Namespace
+) -> None:
     match virtual_ws_item.get_item_type():
         case VirtualWorkspaceItemType.CAPACITY:
             _set_capacity(virtual_ws_item, args)
@@ -163,8 +158,7 @@ def _set_virtual_ws_item(virtual_ws_item: VirtualWorkspaceItem, args):
 
 
 # Virtual Workspace Items - Capacity
-def _set_capacity(virtual_ws_item: VirtualWorkspaceItem, args):
-
+def _set_capacity(virtual_ws_item: VirtualWorkspaceItem, args: Namespace) -> None:
     fs._check_fabric_capacity(virtual_ws_item)
     fs.fill_capacity_args(virtual_ws_item, args)
 
@@ -172,15 +166,13 @@ def _set_capacity(virtual_ws_item: VirtualWorkspaceItem, args):
 
     utils_set.validate_expression(query, JMESPATH_UPDATE_CAPACITIES)
 
-    fab_logger.log_warning(
-        "Modifying properties may lead to unintended consequences")
+    fab_logger.log_warning("Modifying properties may lead to unintended consequences")
 
     if args.force or utils_ui.prompt_confirm():
 
         args.verbose = True
         args.output = None
-        vwsi_capacity_def = fs_get._get_capacity(
-            virtual_ws_item, args, debug=False)
+        vwsi_capacity_def = fs_get._get_capacity(virtual_ws_item, args, debug=False)
 
         json_payload, updated_def = utils_set.update_fabric_element(
             vwsi_capacity_def, query, args.input, decode_encode=False
@@ -206,20 +198,18 @@ def _set_capacity(virtual_ws_item: VirtualWorkspaceItem, args):
 
 
 # Virtual Workspace Items - Connection
-def _set_connection(connection: VirtualWorkspaceItem, args):
+def _set_connection(connection: VirtualWorkspaceItem, args: Namespace) -> None:
     query = args.query
 
     utils_set.validate_expression(query, JMESPATH_UPDATE_CONNECTIONS)
 
-    fab_logger.log_warning(
-        "Modifying properties may lead to unintended consequences")
+    fab_logger.log_warning("Modifying properties may lead to unintended consequences")
 
     if args.force or utils_ui.prompt_confirm():
 
         args.verbose = True
         args.output = None
-        vwsi_connection_def = fs_get._get_connection(
-            connection, args, debug=False)
+        vwsi_connection_def = fs_get._get_connection(connection, args, debug=False)
 
         json_payload, updated_def = utils_set.update_fabric_element(
             vwsi_connection_def, query, args.input, decode_encode=False
@@ -236,10 +226,8 @@ def _set_connection(connection: VirtualWorkspaceItem, args):
         connection_update_def = _prep_for_updated_def(updated_def)
 
         args.id = connection.get_id()
-        utils_ui.print_grey(
-            f"Setting new property for '{connection.get_name()}'...")
-        response = connection_api.update_connection(
-            args, connection_update_def)
+        utils_ui.print_grey(f"Setting new property for '{connection.get_name()}'...")
+        response = connection_api.update_connection(args, connection_update_def)
 
         if response.status_code == 200:
             # Update mem_store
@@ -250,13 +238,12 @@ def _set_connection(connection: VirtualWorkspaceItem, args):
 
 
 # Virtual Workspace Items - Gateway
-def _set_gateway(gateway: VirtualWorkspaceItem, args):
+def _set_gateway(gateway: VirtualWorkspaceItem, args: Namespace) -> None:
     query = args.query
 
     utils_set.validate_expression(query, JMESPATH_UPDATE_GATEWAYS)
 
-    fab_logger.log_warning(
-        "Modifying properties may lead to unintended consequences")
+    fab_logger.log_warning("Modifying properties may lead to unintended consequences")
 
     if args.force or utils_ui.prompt_confirm():
 
@@ -289,16 +276,14 @@ def _set_gateway(gateway: VirtualWorkspaceItem, args):
                     data["inactivityMinutesBeforeSleep"]
                 )
             if isinstance(data.get("numberOfMemberGateways", 0), str):
-                data["numberOfMemberGateways"] = int(
-                    data["numberOfMemberGateways"])
+                data["numberOfMemberGateways"] = int(data["numberOfMemberGateways"])
 
             return json.dumps(data, indent=4)
 
         gateway_update_def = _prep_for_updated_def(updated_def)
 
         args.id = gateway.get_id()
-        utils_ui.print_grey(
-            f"Setting new property for '{gateway.get_name()}'...")
+        utils_ui.print_grey(f"Setting new property for '{gateway.get_name()}'...")
         response = gateways_api.update_gateway(args, gateway_update_def)
 
         if response.status_code == 200:
@@ -309,20 +294,18 @@ def _set_gateway(gateway: VirtualWorkspaceItem, args):
 
 
 # Virtual Workspace Items - Domain
-def _set_domain(virtual_ws_item: VirtualWorkspaceItem, args):
+def _set_domain(virtual_ws_item: VirtualWorkspaceItem, args: Namespace) -> None:
     query = args.query
 
     utils_set.validate_expression(query, JMESPATH_UPDATE_DOMAINS)
 
-    fab_logger.log_warning(
-        "Modifying properties may lead to unintended consequences")
+    fab_logger.log_warning("Modifying properties may lead to unintended consequences")
 
     if args.force or utils_ui.prompt_confirm():
 
         args.verbose = True
         args.output = None
-        vwsi_domain_def = fs_get._get_domain(
-            virtual_ws_item, args, debug=False)
+        vwsi_domain_def = fs_get._get_domain(virtual_ws_item, args, debug=False)
 
         _, updated_def = utils_set.update_fabric_element(
             vwsi_domain_def, query, args.input, decode_encode=False
@@ -354,8 +337,7 @@ def _set_domain(virtual_ws_item: VirtualWorkspaceItem, args):
 
 
 # Items
-def _set_item(item: Item, args):
-
+def _set_item(item: Item, args: Namespace) -> None:
     force = args.force
     query = args.query
 
@@ -387,8 +369,7 @@ def _set_item(item: Item, args):
 
         args.ws_id = item.get_workspace_id()
         args.id = item.get_id()
-        update_item_definition_payload = json.dumps(
-            definition_base64_to_update)
+        update_item_definition_payload = json.dumps(definition_base64_to_update)
         update_item_payload = json.dumps(name_description_properties)
 
         utils_ui.print_grey(f"Setting new property for '{item.get_name()}'...")
@@ -398,8 +379,7 @@ def _set_item(item: Item, args):
             if query_value.startswith("definition") and item.check_command_support(
                 Command.FS_EXPORT
             ):
-                item_api.update_item_definition(
-                    args, update_item_definition_payload)
+                item_api.update_item_definition(args, update_item_definition_payload)
         except Exception as e:
             utils_ui.print_grey(
                 "Item supports only updating displayName or description, not definition",
@@ -414,8 +394,7 @@ def _set_item(item: Item, args):
 
 
 # Virtual Items
-def _set_virtual_item(virtual_item: VirtualItem, args):
-
+def _set_virtual_item(virtual_item: VirtualItem, args: Namespace) -> None:
     match virtual_item.get_item_type():
         case VirtualItemType.SPARK_POOL:
             _set_spark_pool(virtual_item, args)
@@ -426,21 +405,18 @@ def _set_virtual_item(virtual_item: VirtualItem, args):
 
 
 # Virtual Items - Spark Pool
-def _set_spark_pool(virtual_item: VirtualItem, args):
-
+def _set_spark_pool(virtual_item: VirtualItem, args: Namespace) -> None:
     query = args.query
 
     utils_set.validate_expression(query, JMESPATH_UPDATE_SPARKPOOL)
 
-    fab_logger.log_warning(
-        "Modifying properties may lead to unintended consequences")
+    fab_logger.log_warning("Modifying properties may lead to unintended consequences")
 
     if args.force or utils_ui.prompt_confirm():
 
         args.verbose = True
         args.output = None
-        vi_spark_pool_def = fs_get._get_spark_pool(
-            virtual_item, args, debug=False)
+        vi_spark_pool_def = fs_get._get_spark_pool(virtual_item, args, debug=False)
 
         json_payload, updated_def = utils_set.update_fabric_element(
             vi_spark_pool_def, query, args.input, decode_encode=False
@@ -455,8 +431,7 @@ def _set_spark_pool(virtual_item: VirtualItem, args):
 
         args.ws_id = virtual_item.get_workspace_id()
         args.id = virtual_item.get_id()
-        utils_ui.print_grey(
-            f"Setting new property for '{virtual_item.get_name()}'...")
+        utils_ui.print_grey(f"Setting new property for '{virtual_item.get_name()}'...")
         response = sparkpool_api.update_spark_pool(args, spark_pool_update_def)
 
         if response.status_code == 200:
@@ -468,8 +443,7 @@ def _set_spark_pool(virtual_item: VirtualItem, args):
 
 
 # OneLake - Shortcut
-def _set_shortcut(onelake: OneLakeItem, args):
-
+def _set_shortcut(onelake: OneLakeItem, args: Namespace) -> None:
     query = args.query
 
     utils_set.validate_expression(query, JMESPATH_UPDATE_SHORTCUT)

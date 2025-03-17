@@ -4,7 +4,7 @@ import os
 from argparse import Namespace
 
 from fabric_cli.client import fab_api_azure as azure_api
-from fabric_cli.client import fab_api_managedPrivateEndpoint as mpe_api
+from fabric_cli.client import fab_api_managedprivateendpoint as mpe_api
 from fabric_cli.commands.fs import fab_fs_mkdir as fs_mkdir
 from fabric_cli.core import fab_constant, fab_logger
 from fabric_cli.core.fab_exceptions import FabricCLIError
@@ -117,8 +117,7 @@ def add_type_specific_payload(item: Item, args, payload):
                 payload_folder,
             )
 
-            payload_dict["definition"] = _create_payload(
-                payload_path, params, _type)
+            payload_dict["definition"] = _create_payload(payload_path, params, _type)
 
         case ItemType.REPORT:
             payload_folder = "Blank.Report"
@@ -137,11 +136,11 @@ def add_type_specific_payload(item: Item, args, payload):
                     item.get_parent(),
                     "SemanticModel",
                 )
-                _semantic_model_id = fs_mkdir._mkdir_item(
-                    _semantic_model, args)
+                _semantic_model_id = fs_mkdir._mkdir_item(_semantic_model, args)
 
             payload_path = os.path.join(
-                project_root, "commands", "fs", "payloads", payload_folder)
+                project_root, "commands", "fs", "payloads", payload_folder
+            )
             payload_dict["definition"] = _create_payload(
                 payload_path, params, semantic_model_id=_semantic_model_id
             )
@@ -149,7 +148,8 @@ def add_type_specific_payload(item: Item, args, payload):
         case ItemType.SEMANTIC_MODEL:
             payload_folder = "Blank.SemanticModel"
             payload_path = os.path.join(
-                project_root, "commands", "fs", "payloads", payload_folder)
+                project_root, "commands", "fs", "payloads", payload_folder
+            )
             payload_dict["definition"] = _create_payload(payload_path, params)
 
         case ItemType.NOTEBOOK:
@@ -173,8 +173,7 @@ def add_type_specific_payload(item: Item, args, payload):
                 "dataFactoryResourceId": f"/subscriptions/{subscription_id}/resourceGroups/{resource_group}/providers/Microsoft.DataFactory/factories/{factory_name}"
             }
             json_str = json.dumps(data)
-            encoded_content = base64.b64encode(
-                json_str.encode("utf-8")).decode("utf-8")
+            encoded_content = base64.b64encode(json_str.encode("utf-8")).decode("utf-8")
 
             payload_dict["definition"] = {
                 "parts": [
@@ -251,7 +250,7 @@ def _create_payload(directory, params, type=None, semantic_model_id=None, encode
                                 "source": {
                                     "typeProperties": {
                                         "schemaName": schema_name,
-                                        "tableName": table_name
+                                        "tableName": table_name,
                                     }
                                 }
                             }
@@ -270,8 +269,7 @@ def _create_payload(directory, params, type=None, semantic_model_id=None, encode
                 with open(full_path, "rb") as file:
                     content = file.read()
                     encoded_content = (
-                        base64.b64encode(content).decode(
-                            "utf-8") if encode else content
+                        base64.b64encode(content).decode("utf-8") if encode else content
                     )
 
             # Add file data to parts
@@ -300,16 +298,19 @@ def get_params_per_item_type(item: Item):
         case ItemType.WAREHOUSE:
             optional_params = ["enableCaseInsensitive"]
         case ItemType.KQL_DATABASE:
-            optional_params = ["dbType", "eventhouseId",
-                               "clusterUri", "databaseName"]
+            optional_params = ["dbType", "eventhouseId", "clusterUri", "databaseName"]
         case ItemType.MIRRORED_DATABASE:
-            optional_params = ["mirrorType", "connectionId", "database",
-                               "defaultSchema", "mountedTables"]
+            optional_params = [
+                "mirrorType",
+                "connectionId",
+                "database",
+                "defaultSchema",
+                "mountedTables",
+            ]
         case ItemType.REPORT:
             optional_params = ["semanticModelId"]
         case ItemType.MOUNTED_DATA_FACTORY:
-            required_params = ["subscriptionId",
-                               "resourceGroup", "factoryName"]
+            required_params = ["subscriptionId", "resourceGroup", "factoryName"]
 
     return required_params, optional_params
 
@@ -317,10 +318,8 @@ def get_params_per_item_type(item: Item):
 def show_params_desc(params, type, required_params=None, optional_params=None):
 
     if not params:
-        required_params_filtered = [p for p in (
-            required_params or []) if p is not None]
-        optional_params_filtered = [p for p in (
-            optional_params or []) if p is not None]
+        required_params_filtered = [p for p in (required_params or []) if p is not None]
+        optional_params_filtered = [p for p in (optional_params or []) if p is not None]
 
         # Construct the parts of the message conditionally
         required_param_list = "\n  ".join(sorted(required_params_filtered))
@@ -334,11 +333,9 @@ def show_params_desc(params, type, required_params=None, optional_params=None):
             ]
 
             if required_param_list:
-                message_parts.append(
-                    f"\n\nRequired params:\n  {required_param_list}")
+                message_parts.append(f"\n\nRequired params:\n  {required_param_list}")
             if optional_param_list:
-                message_parts.append(
-                    f"\n\nOptional params:\n  {optional_param_list}")
+                message_parts.append(f"\n\nOptional params:\n  {optional_param_list}")
 
         utils_ui.print("".join(message_parts) + "\n")
 
@@ -458,8 +455,7 @@ def get_connection_config_from_params(payload, con_type, con_type_def, params):
         )
     provided_params = params.get("connectiondetails").get("parameters")
 
-    supported_creation_methods = [m["name"]
-                                  for m in con_type_def["creationMethods"]]
+    supported_creation_methods = [m["name"] for m in con_type_def["creationMethods"]]
     if not params.get("connectiondetails").get("creationmethod"):
         if provided_params:
             # We default to pick the first creation method that matches the provided parameters
@@ -607,8 +603,7 @@ def get_connection_config_from_params(payload, con_type, con_type_def, params):
     if "skipTestConnection" in provided_cred_params:
         provided_cred_params.pop("skipTestConnection")
 
-    connection_params = _validate_credential_params(
-        cred_type, provided_cred_params)
+    connection_params = _validate_credential_params(cred_type, provided_cred_params)
 
     connection_request["credentialDetails"] = {
         "singleSignOnType": singleSignOnType,
@@ -623,11 +618,12 @@ def get_connection_config_from_params(payload, con_type, con_type_def, params):
 
 def find_vnet_subnet(vnet_name, subnet_name) -> tuple:
     args = type("", (), {})()
-    subscriptions = azure_api.list_subscriptions_azure(args)
-    if subscriptions.status_code != 200:
-        raise FabricCLIError("Failed to list subscriptions",
-                             fab_constant.ERROR_NOT_FOUND)
-    subscriptions = json.loads(subscriptions.text)["value"]
+    api_response = azure_api.list_subscriptions_azure(args)
+    if api_response.status_code != 200:
+        raise FabricCLIError(
+            "Failed to list subscriptions", fab_constant.ERROR_NOT_FOUND
+        )
+    subscriptions = json.loads(api_response.text)["value"]
     for sub in subscriptions:
         sub_id = sub["id"].split("/")[-1]
         sub_name = sub["displayName"]
@@ -636,8 +632,7 @@ def find_vnet_subnet(vnet_name, subnet_name) -> tuple:
         vnet_req = azure_api.list_vnets_azure(_args)
         vnets = json.loads(vnet_req.text)["value"]
         vnet = next(
-            (item for item in vnets if item["name"].lower(
-            ) == vnet_name.lower()),
+            (item for item in vnets if item["name"].lower() == vnet_name.lower()),
             None,
         )
         if vnet:

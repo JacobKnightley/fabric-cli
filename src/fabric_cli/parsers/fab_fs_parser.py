@@ -1,11 +1,12 @@
 import os
+from argparse import Namespace, _SubParsersAction
 
 from fabric_cli.commands.fs import fab_fs as fs
 from fabric_cli.utils import fab_error_parser as utils_error_parser
 
 
 # Command for 'ls' ('dir')
-def register_ls_parser(subparsers):
+def register_ls_parser(subparsers: _SubParsersAction) -> None:
     ls_aliases = ["dir"]
     ls_examples = [
         "# list all workspaces with details",
@@ -40,7 +41,7 @@ def register_ls_parser(subparsers):
 
 
 # Command for 'mkdir'
-def register_mkdir_parser(subparsers):
+def register_mkdir_parser(subparsers: _SubParsersAction) -> None:
     mkdir_aliases = ["create"]
     mkdir_examples = [
         "# create an empty notebook",
@@ -59,7 +60,8 @@ def register_mkdir_parser(subparsers):
         fab_aliases=mkdir_aliases,
         fab_learnmore=mkdir_learnmore,
     )
-    mkdir_parser.add_argument("path", nargs="+", type=str, help="Directory path")
+    mkdir_parser.add_argument(
+        "path", nargs="+", type=str, help="Directory path")
     mkdir_parser.add_argument(
         "-P",
         "--params",
@@ -75,7 +77,7 @@ def register_mkdir_parser(subparsers):
 
 
 # Command for 'cd'
-def register_cd_parser(subparsers):
+def register_cd_parser(subparsers: _SubParsersAction) -> None:
     cd_examples = [
         "# using absolute path",
         "$ cd /ws1.Workspace/nb1.Notebook\n",
@@ -93,7 +95,7 @@ def register_cd_parser(subparsers):
 
 
 # Command for 'rm' ('del')
-def register_rm_parser(subparsers):
+def register_rm_parser(subparsers: _SubParsersAction) -> None:
     rm_aliases = ["del"]
     rm_examples = [
         "# remove selected items from a workspace (selective)",
@@ -115,7 +117,7 @@ def register_rm_parser(subparsers):
 
 
 # Command for 'mv' ('move')
-def register_mv_parser(subparsers):
+def register_mv_parser(subparsers: _SubParsersAction) -> None:
     mv_aliases = ["move"]
     mv_examples = [
         "# move items from one workspace to another one",
@@ -129,7 +131,8 @@ def register_mv_parser(subparsers):
     mv_parser = subparsers.add_parser(
         "mv", aliases=mv_aliases, fab_examples=mv_examples, fab_aliases=mv_aliases
     )
-    mv_parser.add_argument("from_path", nargs="+", type=str, help="Source path")
+    mv_parser.add_argument("from_path", nargs="+",
+                           type=str, help="Source path")
     mv_parser.add_argument("to_path", nargs="+", type=str, help="Target path")
     mv_parser.add_argument(
         "-f", "--force", required=False, action="store_true", help="Force. Optional"
@@ -140,7 +143,7 @@ def register_mv_parser(subparsers):
 
 
 # Command for 'cp' ('copy')
-def register_cp_parser(subparsers):
+def register_cp_parser(subparsers: _SubParsersAction) -> None:
     cp_aliases = ["copy"]
     cp_examples = [
         "# copy items from one workspace to another one",
@@ -155,7 +158,8 @@ def register_cp_parser(subparsers):
         "cp", aliases=cp_aliases, fab_examples=cp_examples, fab_aliases=cp_aliases
     )
 
-    cp_parser.add_argument("from_path", nargs="+", type=str, help="Source path")
+    cp_parser.add_argument("from_path", nargs="+",
+                           type=str, help="Source path")
     cp_parser.add_argument("to_path", nargs="+", type=str, help="Target path")
     cp_parser.add_argument(
         "-f", "--force", required=False, action="store_true", help="Force. Optional"
@@ -166,7 +170,7 @@ def register_cp_parser(subparsers):
 
 
 # Command for 'exists'
-def register_exists_parser(subparsers):
+def register_exists_parser(subparsers: _SubParsersAction) -> None:
     exists_examples = [
         "# check if a workspace exists",
         "$ exists /ws1.Workspace\n",
@@ -174,15 +178,17 @@ def register_exists_parser(subparsers):
         "$ exists /ws1.Workspace/lh1.Lakehouse",
     ]
 
-    exists_parser = subparsers.add_parser("exists", fab_examples=exists_examples)
-    exists_parser.add_argument("path", nargs="+", type=str, help="Directory path")
+    exists_parser = subparsers.add_parser(
+        "exists", fab_examples=exists_examples)
+    exists_parser.add_argument(
+        "path", nargs="+", type=str, help="Directory path")
 
     exists_parser.usage = f"{utils_error_parser.get_usage_prog(exists_parser)}"
     exists_parser.set_defaults(func=fs.exists_command)
 
 
 # Command for 'pwd'
-def register_pwd_parser(subparsers):
+def register_pwd_parser(subparsers: _SubParsersAction) -> None:
     pwd_examples = ["# print working directory", "$ pwd"]
     pwd_parser = subparsers.add_parser("pwd", fab_examples=pwd_examples)
 
@@ -191,7 +197,7 @@ def register_pwd_parser(subparsers):
 
 
 # Command for 'open'
-def register_open_parser(subparsers):
+def register_open_parser(subparsers: _SubParsersAction) -> None:
     open_examples = [
         "# open a workspace in the browser",
         "$ open ws1.Workspace\n",
@@ -200,14 +206,15 @@ def register_open_parser(subparsers):
     ]
 
     open_parser = subparsers.add_parser("open", fab_examples=open_examples)
-    open_parser.add_argument("path", nargs="+", type=str, help="Directory path")
+    open_parser.add_argument(
+        "path", nargs="+", type=str, help="Directory path")
 
     open_parser.usage = f"{utils_error_parser.get_usage_prog(open_parser)}"
     open_parser.set_defaults(func=fs.open_command)
 
 
 # Command for 'export'
-def register_export_parser(subparsers):
+def register_export_parser(subparsers: _SubParsersAction) -> None:
     export_examples = [
         "# export multiple items from a workspace to local",
         "$ export ws1.Workspace -o /tmp\n",
@@ -215,8 +222,10 @@ def register_export_parser(subparsers):
         "$ export ws1.Workspace/rep1.Report -o /ws1.Workspace/lh1.Lakehouse/Files/export -f",
     ]
 
-    export_parser = subparsers.add_parser("export", fab_examples=export_examples)
-    export_parser.add_argument("path", nargs="+", type=str, help="Directory path")
+    export_parser = subparsers.add_parser(
+        "export", fab_examples=export_examples)
+    export_parser.add_argument(
+        "path", nargs="+", type=str, help="Directory path")
     export_parser.add_argument(
         "-o",
         "--output",
@@ -241,7 +250,7 @@ def register_export_parser(subparsers):
 
 
 # Command for 'get'
-def register_get_parser(subparsers):
+def register_get_parser(subparsers: _SubParsersAction) -> None:
     get_examples = [
         "# get workspace properties",
         "$ get ws1.Workspace -q .\n",
@@ -285,7 +294,7 @@ def register_get_parser(subparsers):
 
 
 # Command for 'import'
-def register_import_parser(subparsers):
+def register_import_parser(subparsers: _SubParsersAction) -> None:
     import_examples = [
         "# import a notebook from a local directory",
         "$ import imp.Notebook -i /tmp/nb1.Notebook\n",
@@ -293,7 +302,8 @@ def register_import_parser(subparsers):
         "$ import pip.Notebook -i /tmp/pip1.DataPipeline -f",
     ]
 
-    import_parser = subparsers.add_parser("import", fab_examples=import_examples)
+    import_parser = subparsers.add_parser(
+        "import", fab_examples=import_examples)
     import_parser.add_argument(
         "path", nargs="+", type=str, help="Directory path (item name to import)"
     )
@@ -314,7 +324,7 @@ def register_import_parser(subparsers):
 
 
 # Command for 'set'
-def register_set_parser(subparsers):
+def register_set_parser(subparsers: _SubParsersAction) -> None:
     set_examples = [
         "# rename a workspace",
         "$ set ws2.Workspace -q displayName -i ws2r\n",
@@ -349,14 +359,14 @@ def register_set_parser(subparsers):
 
 
 # Command for 'clear'
-def register_clear_parser(subparsers):
+def register_clear_parser(subparsers: _SubParsersAction) -> None:
     clear_parser = subparsers.add_parser("clear", aliases=["cls"])
     clear_parser.usage = f"{utils_error_parser.get_usage_prog(clear_parser)}"
     clear_parser.set_defaults(func=do_clear)
 
 
 # Command for 'ln' ('mklink')
-def register_ln_parser(subparsers):
+def register_ln_parser(subparsers: _SubParsersAction) -> None:
     ln_aliases = ["mklink"]
     ln_examples = [
         "# create a shortcut in the /Files section",
@@ -403,7 +413,7 @@ def register_ln_parser(subparsers):
 
 
 # Command for 'start'
-def register_start_parser(subparsers):
+def register_start_parser(subparsers: _SubParsersAction) -> None:
     start_examples = [
         "# start a capacity",
         "$ start .capacities/capac1.Capacity .\n",
@@ -412,7 +422,8 @@ def register_start_parser(subparsers):
     ]
 
     start_parser = subparsers.add_parser("start", fab_examples=start_examples)
-    start_parser.add_argument("path", nargs="+", type=str, help="Directory path")
+    start_parser.add_argument(
+        "path", nargs="+", type=str, help="Directory path")
     start_parser.add_argument(
         "-f", "--force", required=False, action="store_true", help="Force. Optional"
     )
@@ -422,7 +433,7 @@ def register_start_parser(subparsers):
 
 
 # Command for 'stop'
-def register_stop_parser(subparsers):
+def register_stop_parser(subparsers: _SubParsersAction) -> None:
     stop_examples = [
         "# stop a capacity",
         "$ stop .capacities/capac1.Capacity .\n",
@@ -431,7 +442,8 @@ def register_stop_parser(subparsers):
     ]
 
     stop_parser = subparsers.add_parser("stop", fab_examples=stop_examples)
-    stop_parser.add_argument("path", nargs="+", type=str, help="Directory path")
+    stop_parser.add_argument(
+        "path", nargs="+", type=str, help="Directory path")
     stop_parser.add_argument(
         "-f", "--force", required=False, action="store_true", help="Force. Optional"
     )
@@ -441,7 +453,7 @@ def register_stop_parser(subparsers):
 
 
 # Command for 'assign'
-def register_assign_parser(subparsers):
+def register_assign_parser(subparsers: _SubParsersAction) -> None:
     assign_examples = [
         "# assign a capacity to a workspace",
         "$ assign .capacities/capac1.Capacity -W ws1.Workspace\n",
@@ -449,8 +461,10 @@ def register_assign_parser(subparsers):
         "$ assign .domains/domain1.Domain -W ws1.Workspace -f",
     ]
 
-    assign_parser = subparsers.add_parser("assign", fab_examples=assign_examples)
-    assign_parser.add_argument("path", nargs="+", type=str, help="Directory path")
+    assign_parser = subparsers.add_parser(
+        "assign", fab_examples=assign_examples)
+    assign_parser.add_argument(
+        "path", nargs="+", type=str, help="Directory path")
     assign_parser.add_argument(
         "-W",
         "--workspace",
@@ -467,7 +481,7 @@ def register_assign_parser(subparsers):
 
 
 # Command for 'unassign'
-def register_unassign_parser(subparsers):
+def register_unassign_parser(subparsers: _SubParsersAction) -> None:
     unassign_examples = [
         "# unassign a capacity from a workspace",
         "$ unassign .capacities/capac1.Capacity -W ws1.Workspace\n",
@@ -475,8 +489,10 @@ def register_unassign_parser(subparsers):
         "$ unassign .domains/domain1.Domain -W ws1.Workspace -f",
     ]
 
-    unassign_parser = subparsers.add_parser("unassign", fab_examples=unassign_examples)
-    unassign_parser.add_argument("path", nargs="+", type=str, help="Directory path")
+    unassign_parser = subparsers.add_parser(
+        "unassign", fab_examples=unassign_examples)
+    unassign_parser.add_argument(
+        "path", nargs="+", type=str, help="Directory path")
     unassign_parser.add_argument(
         "-W",
         "--workspace",
@@ -493,5 +509,5 @@ def register_unassign_parser(subparsers):
 
 
 # Command for 'clear'
-def do_clear(args):
+def do_clear(args: Namespace) -> None:
     os.system("cls" if os.name == "nt" else "clear")

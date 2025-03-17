@@ -1,9 +1,11 @@
+from argparse import Namespace
+
 from fabric_cli.core import fab_constant, fab_state_config
 from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.utils import fab_ui as utils_ui
 
 
-def exec_command(args):
+def exec_command(args: Namespace) -> None:
     key = _normalize_key(args.key.lower())
     if key not in fab_constant.CONFIG_KEYS:
         raise FabricCLIError(
@@ -15,8 +17,9 @@ def exec_command(args):
         if value:
             utils_ui.print_grey(value)
 
+
 # TODO: Remove normalize when bumping breaking change version
-def _normalize_key(key):
+def _normalize_key(key: str) -> str:
     """
     Removes the 'fab_' prefix from the key if it exists.
     Otherwise returns the original key.

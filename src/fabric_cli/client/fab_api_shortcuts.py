@@ -1,19 +1,21 @@
+from argparse import Namespace
+from typing import Optional
+
 from fabric_cli.client import fab_api_client as fabric_api
 from fabric_cli.client import fab_api_utils as api_utils
+from fabric_cli.client.fab_api_client import ApiResponse
 
 
-def create_shortcut(args, payload):
+def create_shortcut(args: Namespace, payload: dict) -> ApiResponse:
     """https://learn.microsoft.com/en-us/rest/api/fabric/core/onelake-shortcuts/create-shortcut?tabs=HTTP"""
-
     args.uri = f"workspaces/{args.ws_id}/items/{args.id}/shortcuts?shortcutConflictPolicy={args.shortcutConflictPolicy}"
     args.method = "post"
 
     return fabric_api.do_request(args, json=payload)
 
 
-def get_shortcut(args):
+def get_shortcut(args: Namespace) -> ApiResponse:
     """https://learn.microsoft.com/en-us/rest/api/fabric/core/onelake-shortcuts/get-shortcut?tabs=HTTP"""
-
     args.uri = (
         f"workspaces/{args.ws_id}/items/{args.id}/shortcuts/{args.path}/{args.name}"
     )
@@ -22,9 +24,10 @@ def get_shortcut(args):
     return fabric_api.do_request(args)
 
 
-def delete_shortcut(args, bypass_confirmation, debug=True):
+def delete_shortcut(
+    args: Namespace, bypass_confirmation: bool, debug: Optional[bool] = True
+) -> bool:
     """https://learn.microsoft.com/en-us/rest/api/fabric/core/onelake-shortcuts/delete-shortcut?tabs=HTTP"""
-
     args.uri = (
         f"workspaces/{args.ws_id}/items/{args.id}/shortcuts/{args.path}/{args.sc_name}"
     )

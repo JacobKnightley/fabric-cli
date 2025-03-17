@@ -1,3 +1,5 @@
+from argparse import Namespace, _SubParsersAction
+
 from fabric_cli.commands.config import fab_config as config
 from fabric_cli.core import fab_constant
 from fabric_cli.utils import fab_error_parser as utils_error_parser
@@ -15,7 +17,7 @@ commands = {
 }
 
 
-def register_parser(subparsers):
+def register_parser(subparsers: _SubParsersAction) -> None:
     parser = subparsers.add_parser(
         "config", help=fab_constant.COMMAND_CONFIG_DESCRIPTION
     )
@@ -36,7 +38,8 @@ def register_parser(subparsers):
         fab_examples=set_examples,
     )
     parser_set.add_argument("key", metavar="<key>", help="Configuration key")
-    parser_set.add_argument("value", metavar="<value>", help="Configuration value")
+    parser_set.add_argument("value", metavar="<value>",
+                            help="Configuration value")
 
     parser_set.usage = f"{utils_error_parser.get_usage_prog(parser_set)}"
     parser_set.set_defaults(func=config.set_config)
@@ -87,7 +90,7 @@ def register_parser(subparsers):
     parser_clear_cache.set_defaults(func=config.clear_cache)
 
 
-def show_help(args):
+def show_help(args: Namespace) -> None:
     utils_ui.display_help(
         commands, custom_header=fab_constant.COMMAND_CONFIG_DESCRIPTION
     )

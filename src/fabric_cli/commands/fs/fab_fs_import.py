@@ -22,8 +22,7 @@ def exec_command(args: Namespace, context: Context) -> None:
 
 
 # Items
-def _import_item(item: Item, args):
-
+def _import_item(item: Item, args: Namespace) -> None:
     # Validate --format
     _input_format = None
     if args.format:
@@ -73,8 +72,7 @@ def _import_item(item: Item, args):
         else:
 
             # Create
-            utils_ui.print_grey(
-                f"Importing '{_input_path}' → '{item.get_path()}'...")
+            utils_ui.print_grey(f"Importing '{_input_path}' → '{item.get_path()}'...")
 
             # Environment item type, not supporting definition yet
             if item.get_item_type() == ItemType.ENVIRONMENT:

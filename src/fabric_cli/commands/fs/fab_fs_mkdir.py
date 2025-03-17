@@ -3,16 +3,16 @@ import re
 import time
 from argparse import Namespace
 from collections.abc import MutableMapping
-from typing import Dict
+from typing import Any, Dict
 
 from fabric_cli.client import fab_api_capacity as capacity_api
 from fabric_cli.client import fab_api_connection as connection_api
 from fabric_cli.client import fab_api_domain as domain_api
 from fabric_cli.client import fab_api_gateway as gateway_api
 from fabric_cli.client import fab_api_item as item_api
-from fabric_cli.client import fab_api_managedIdentity as managed_identity_api
+from fabric_cli.client import fab_api_managedidentity as managed_identity_api
 from fabric_cli.client import (
-    fab_api_managedPrivateEndpoint as managed_private_endpoint_api,
+    fab_api_managedprivateendpoint as managed_private_endpoint_api,
 )
 from fabric_cli.client import fab_api_onelake as onelake_api
 from fabric_cli.client import fab_api_sparkpool as sparkpool_api
@@ -41,8 +41,7 @@ from fabric_cli.utils import fab_ui as utils_ui
 from fabric_cli.utils import fab_util as utils
 
 
-def exec_command(args, context: FabricElement):
-
+def exec_command(args: Namespace, context: FabricElement) -> None:
     if (
         isinstance(context, VirtualItem)
         and context.get_item_type() == VirtualItemType.SPARK_POOL
@@ -73,8 +72,7 @@ def exec_command(args, context: FabricElement):
 
 
 # Workspaces
-def _mkdir_workspace(workspace: Workspace, args):
-
+def _mkdir_workspace(workspace: Workspace, args: Namespace) -> None:
     # Params
     optional_params = ["capacityName"]
     if mkdir_utils.show_params_desc(
@@ -97,8 +95,7 @@ def _mkdir_workspace(workspace: Workspace, args):
     if _capacity_name:
         if _capacity_name != fab_constant.FAB_CAPACITY_NAME_NONE:
             # In case .Capacity is provided, remove it
-            _capacity_name = utils.remove_dot_suffix(
-                _capacity_name, ".Capacity")
+            _capacity_name = utils.remove_dot_suffix(_capacity_name, ".Capacity")
             capacity = handle_context.get_command_context(
                 f"/.capacities/{_capacity_name}.Capacity"
             )
@@ -143,8 +140,9 @@ def _mkdir_workspace(workspace: Workspace, args):
 
 
 # Virtual Workspace Items
-def _mkdir_virtual_ws_item(virtual_ws_item: VirtualWorkspaceItem, args):
-
+def _mkdir_virtual_ws_item(
+    virtual_ws_item: VirtualWorkspaceItem, args: Namespace
+) -> None:
     if virtual_ws_item.get_id() is not None:
         raise FabricCLIError(
             "An element with the same name exists", fab_constant.ERROR_ALREADY_EXISTS
@@ -166,12 +164,9 @@ def _mkdir_virtual_ws_item(virtual_ws_item: VirtualWorkspaceItem, args):
 
 
 # Virtual Workspace Items - Capacity
-def _mkdir_capacity(capacity: VirtualWorkspaceItem, args):
-
+def _mkdir_capacity(capacity: VirtualWorkspaceItem, args: Namespace) -> None:
     # Params
-    optional_params = ["subscriptionId",
-                       "resourceGroup", "location", "admin", "sku"]
-
+    optional_params = ["subscriptionId", "resourceGroup", "location", "admin", "sku"]
     if mkdir_utils.show_params_desc(
         args.params, capacity.get_item_type(), optional_params=optional_params
     ):
@@ -255,8 +250,7 @@ def _mkdir_capacity(capacity: VirtualWorkspaceItem, args):
 
 
 # Virtual Workspace Items - Connection
-def _mkdir_connection(connection: VirtualWorkspaceItem, args):
-
+def _mkdir_connection(connection: VirtualWorkspaceItem, args: Namespace) -> None:
     # Params
     required_params = [
         "connectionDetails.type",
@@ -290,8 +284,7 @@ def _mkdir_connection(connection: VirtualWorkspaceItem, args):
         gateway_name = params.get("gateway")
         if not gateway_name.endswith(".Gateway"):
             gateway_name = f"{gateway_name}.Gateway"
-        gateway = handle_context.get_command_context(
-            f"/.gateways/{gateway_name}")
+        gateway = handle_context.get_command_context(f"/.gateways/{gateway_name}")
         params["gatewayid"] = gateway.get_id()
 
     if params.get("gatewayid"):
@@ -339,8 +332,7 @@ def _mkdir_connection(connection: VirtualWorkspaceItem, args):
         )
 
     con_type_def = next(
-        (item for item in supp_con_types if item["type"].lower(
-        ) == con_type.lower()),
+        (item for item in supp_con_types if item["type"].lower() == con_type.lower()),
         None,
     )
 
@@ -377,8 +369,7 @@ def _mkdir_connection(connection: VirtualWorkspaceItem, args):
 
 
 # Virtual Workspace Items - Domain
-def _mkdir_domain(domain: VirtualWorkspaceItem, args):
-
+def _mkdir_domain(domain: VirtualWorkspaceItem, args: Namespace) -> None:
     optional_params = ["description", "parentDomainName"]
     if mkdir_utils.show_params_desc(
         args.params, domain.get_item_type(), optional_params=optional_params
@@ -404,8 +395,7 @@ def _mkdir_domain(domain: VirtualWorkspaceItem, args):
                 )
                 domain_name += ".Domain"
 
-                value = utils_mem_store.get_domain_id(
-                    domain.get_tenant(), domain_name)
+                value = utils_mem_store.get_domain_id(domain.get_tenant(), domain_name)
                 optional_payload["parentDomainId"] = value
             else:
                 value = params[lowercase_key]
@@ -426,8 +416,7 @@ def _mkdir_domain(domain: VirtualWorkspaceItem, args):
 
 
 # Virtual Workspace Items - Gateway
-def _mkdir_gateway(gateway: VirtualWorkspaceItem, args):
-
+def _mkdir_gateway(gateway: VirtualWorkspaceItem, args: Namespace) -> None:
     # Params
     required_params = [
         "capacity|capacityId",
@@ -459,8 +448,7 @@ def _mkdir_gateway(gateway: VirtualWorkspaceItem, args):
         capacity_name = params.get("capacity")
         if not capacity_name.endswith(".Capacity"):
             capacity_name = f"{capacity_name}.Capacity"
-        capacity = handle_context.get_command_context(
-            f"/.capacities/{capacity_name}")
+        capacity = handle_context.get_command_context(f"/.capacities/{capacity_name}")
         params["capacityid"] = capacity.get_id()
 
     if not params.get("capacityid"):
@@ -518,12 +506,10 @@ def _mkdir_gateway(gateway: VirtualWorkspaceItem, args):
 
 
 # Items
-def _mkdir_item(item: Item, args):
-
+def _mkdir_item(item: Item, args: Namespace) -> str | None:
     # Params
     params = args.params
-    required_params, optional_params = mkdir_utils.get_params_per_item_type(
-        item)
+    required_params, optional_params = mkdir_utils.get_params_per_item_type(item)
 
     if mkdir_utils.show_params_desc(
         params,
@@ -531,7 +517,7 @@ def _mkdir_item(item: Item, args):
         required_params=required_params,
         optional_params=optional_params,
     ):
-        return
+        return None
 
     if item.get_id() is not None:
         raise FabricCLIError(
@@ -574,11 +560,11 @@ def _mkdir_item(item: Item, args):
             # If the response does not contain an id, invalidate the cache
             utils_mem_store.invalidate_item_cache(item.get_workspace())
             return None
+    return None
 
 
 # Virtual Items
-def _mkdir_virtual_item(virtual_item: VirtualItem, args):
-
+def _mkdir_virtual_item(virtual_item: VirtualItem, args: Namespace) -> None:
     if virtual_item.get_id() is not None:
         raise FabricCLIError(
             "An element with the same name exists", fab_constant.ERROR_ALREADY_EXISTS
@@ -600,8 +586,7 @@ def _mkdir_virtual_item(virtual_item: VirtualItem, args):
 
 
 # Virtual Items - Spark Pool
-def _mkdir_spark_pool(spark_pool: VirtualItem, args):
-
+def _mkdir_spark_pool(spark_pool: VirtualItem, args: Namespace) -> None:
     # Params
     optional_params = [
         "autoScale.maxNodeCount",
@@ -678,8 +663,7 @@ def _mkdir_spark_pool(spark_pool: VirtualItem, args):
 
 
 # Virtual Items - Managed Identity
-def _mkdir_managed_identity(managed_identity: VirtualItem, args):
-
+def _mkdir_managed_identity(managed_identity: VirtualItem, args: Namespace) -> None:
     # Params
     if mkdir_utils.show_params_desc(args.params, managed_identity.get_item_type()):
         return
@@ -703,8 +687,9 @@ def _mkdir_managed_identity(managed_identity: VirtualItem, args):
 
 
 # Virtual Items - Managed Private Endpoint
-def _mkdir_managed_private_endpoint(managed_private_endpoint: VirtualItem, args):
-
+def _mkdir_managed_private_endpoint(
+    managed_private_endpoint: VirtualItem, args: Namespace
+) -> None:
     # Params
     params = args.params
     required_params = ["targetPrivateLinkResourceId", "targetSubresourceType"]
@@ -793,8 +778,7 @@ def _mkdir_managed_private_endpoint(managed_private_endpoint: VirtualItem, args)
             # Try to approve it
             try:
                 connection = mkdir_utils.find_mpe_connection(
-                    managed_private_endpoint, params.get(
-                        "targetprivatelinkresourceid")
+                    managed_private_endpoint, params.get("targetprivatelinkresourceid")
                 )
                 if (
                     connection
@@ -822,8 +806,9 @@ def _mkdir_managed_private_endpoint(managed_private_endpoint: VirtualItem, args)
 
 
 # Virtual Items - External Data Share
-def _mkdir_external_data_share(external_data_share: VirtualItem, args):
-
+def _mkdir_external_data_share(
+    external_data_share: VirtualItem, args: Namespace
+) -> None:
     # Params
     params = args.params
     required_params = [
@@ -862,8 +847,7 @@ def _mkdir_external_data_share(external_data_share: VirtualItem, args):
     args.ws_id = external_data_share.get_workspace_id()
     args.item_id = item_path.get_id()
 
-    response = item_api.create_item_external_data_share(
-        args, payload=json_payload)
+    response = item_api.create_item_external_data_share(args, payload=json_payload)
     if response.status_code in (200, 201):
         data = json.loads(response.text)
         external_data_share._id = data["id"]
@@ -879,8 +863,7 @@ def _mkdir_external_data_share(external_data_share: VirtualItem, args):
 
 
 # OneLake - Folder
-def _mkdir_onelake_directory(onelake: OneLakeItem, args):
-
+def _mkdir_onelake_directory(onelake: OneLakeItem, args: Namespace) -> None:
     # Params
     if mkdir_utils.show_params_desc(args.params, onelake.get_type()):
         return

@@ -11,8 +11,7 @@ from fabric_cli.utils import fab_handle_context as handle_context
 from fabric_cli.utils import fab_ui as utils_ui
 
 
-def exec_command(args, context: OneLakeItem):
-
+def exec_command(args: Namespace, context: OneLakeItem) -> None:
     file_context = handle_context.get_command_context(args.file, False)
 
     # Check if the path is a file or a folder

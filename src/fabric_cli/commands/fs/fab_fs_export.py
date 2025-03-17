@@ -1,4 +1,6 @@
 import os
+from argparse import Namespace
+from typing import Optional
 
 from fabric_cli.client import fab_api_item as item_api
 from fabric_cli.core import fab_constant, fab_logger
@@ -13,8 +15,7 @@ from fabric_cli.utils import fab_ui as utils_ui
 from fabric_cli.utils import fab_util as utils
 
 
-def exec_command(args, context: FabricElement):
-
+def exec_command(args: Namespace, context: FabricElement) -> None:
     args.output = utils.process_nargs(args.output)
 
     if isinstance(context, Workspace):
@@ -24,8 +25,7 @@ def exec_command(args, context: FabricElement):
 
 
 # Workspace Items (not workspace itself, multi-item selection)
-def _export_workspace_items(workspace: Workspace, args):
-
+def _export_workspace_items(workspace: Workspace, args: Namespace) -> None:
     ws_items = utils_mem_store.get_workspace_items(workspace)
 
     if not ws_items:
@@ -79,7 +79,14 @@ def _export_workspace_items(workspace: Workspace, args):
 
 
 # Items
-def _export_item(item: Item, args, do_export=True, decode=True, item_uri=False):
+def _export_item(
+    item: Item,
+    args: Namespace,
+    do_export: Optional[bool] = True,
+    decode: Optional[bool] = True,
+    item_uri: Optional[bool] = False,
+) -> dict:
+    item_def = {}
 
     if args.force or utils_ui.prompt_confirm():
         workspace_id = item.get_workspace_id()
@@ -111,4 +118,4 @@ def _export_item(item: Item, args, do_export=True, decode=True, item_uri=False):
             utils_export.export_json_parts(item_def["definition"], export_path)
             utils_ui.print_done(f"'{item.get_full_name()}' exported")
 
-        return item_def
+    return item_def

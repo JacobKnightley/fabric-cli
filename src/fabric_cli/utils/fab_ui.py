@@ -104,8 +104,7 @@ def print_api_response(response: Any, headers: Optional[bool] = False) -> None:
 def print_done(text: str) -> None:
     # Escape the text to avoid HTML injection and parsing issues
     escaped_text = html.escape(text)
-    _safe_print_formatted_text(
-        f"<ansigreen>*</ansigreen> {escaped_text}", escaped_text)
+    _safe_print_formatted_text(f"<ansigreen>*</ansigreen> {escaped_text}", escaped_text)
 
 
 def print_warning(text: str, command: Optional[str] = None) -> None:
@@ -125,8 +124,7 @@ def print_warning(text: str, command: Optional[str] = None) -> None:
 def print_error(text_or_exception, command: Optional[str] = None) -> None:
     escaped_text = ""
     if isinstance(text_or_exception, FabricCLIError):
-        debug = fab_state_config.get_config(
-            fab_constant.FAB_DEBUG_ENABLED) == "true"
+        debug = fab_state_config.get_config(fab_constant.FAB_DEBUG_ENABLED) == "true"
         escaped_text = text_or_exception.formatted_message(debug)
     else:
         # Escape the text to avoid HTML injection and parsing issues
@@ -138,8 +136,7 @@ def print_error(text_or_exception, command: Optional[str] = None) -> None:
             f"<ansired>x</ansired> {command}: {escaped_text}", escaped_text
         )
     else:
-        _safe_print_formatted_text(
-            f"<ansired>x</ansired> {escaped_text}", escaped_text)
+        _safe_print_formatted_text(f"<ansired>x</ansired> {escaped_text}", escaped_text)
 
 
 def print_info(text, command: Optional[str] = None) -> None:
@@ -169,7 +166,7 @@ def display_help(
         print(f"{custom_header} \n")
     else:
         print("Work seamlessly with Fabric from the command line.\n")
-        print("Usage: fab auth | -c '<command> <subcommand> [flags]'\n")
+        print("Usage: fab <command> <subcommand> [flags]\n")
 
     max_command_length = max(
         len(cmd) for cmd_dict in commands.values() for cmd in cmd_dict
@@ -181,6 +178,14 @@ def display_help(
             padded_command = f"{command:<{max_command_length}}"
             print(f"  {padded_command}: {description}")
         print("")
+
+    # Learn more
+    print("Learn More:")
+    print(
+        "  Use `fab <command> <subcommand> --help` for more information about a command."
+    )
+    print("  Use `fab config set mode interactive` to enable interactive mode.")
+    print("  Read the docs at https://aka.ms/fabric-cli.\n")
 
 
 # ascii Display
@@ -208,8 +213,7 @@ def print_entries_unix_style(
 
     if header:
         widths = [
-            max(len(field), max(get_visual_length(entry, field)
-                for entry in _entries))
+            max(len(field), max(get_visual_length(entry, field) for entry in _entries))
             for field in fields
         ]
 

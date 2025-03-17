@@ -26,7 +26,6 @@ from fabric_cli.utils import fab_util as utils
 
 
 def exec_command(args, context: FabricElement):
-
     if isinstance(context, Tenant):
         _ls_workspaces(context, args)
     elif isinstance(context, VirtualWorkspace):
@@ -114,7 +113,7 @@ def _ls_capacities(vws: VirtualWorkspace, args, show_details):
                 cap["state"] = capacity_details.get("state", "Unknown")
 
         # Azure details
-        _az_capacities: list = fs._get_all_az_capacities()
+        _az_capacities: list = fs.get_all_az_capacities()
         unknown_capacity = {
             "id": "/subscriptions/Unknown/resourceGroups/Unknown/providers/Microsoft.Fabric/capacities/Unknown",
             "properties": {"administration": {"members": []}},

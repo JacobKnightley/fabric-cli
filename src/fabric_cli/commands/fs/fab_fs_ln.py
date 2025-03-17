@@ -1,5 +1,6 @@
 import json
 import os
+from argparse import Namespace
 
 from fabric_cli.client import fab_api_shortcuts as shortcut_api
 from fabric_cli.core import fab_constant
@@ -11,10 +12,8 @@ from fabric_cli.utils import fab_handle_context as handle_context
 from fabric_cli.utils import fab_ui as utils_ui
 
 
-def exec_command(args, context: OneLakeItem):
-
+def exec_command(args: Namespace, context: OneLakeItem) -> None:
     if args.force or utils_ui.prompt_confirm():
-
         args.directory = context.get_path()
         args.ws_id = context.get_workspace_id()
         args.id = context.get_item_id()
@@ -68,12 +67,13 @@ def exec_command(args, context: OneLakeItem):
                 target_json = json.loads(args.target_json)
             except json.JSONDecodeError:
                 raise FabricCLIError(
-                    fab_constant.WARNING_INVALID_JSON_FORMAT, fab_constant.ERROR_INVALID_JSON
+                    fab_constant.WARNING_INVALID_JSON_FORMAT,
+                    fab_constant.ERROR_INVALID_JSON,
                 )
             _create_shortcut_from_json(args, target_json)
 
 
-def _create_shortcut_from_target(args):
+def _create_shortcut_from_target(args: Namespace) -> None:
     target_context = handle_context.get_command_context(args.target)
 
     workspace_id = target_context.get_workspace_id()
@@ -85,7 +85,7 @@ def _create_shortcut_from_target(args):
     _create_shortcut_from_json(args, target_json)
 
 
-def _create_shortcut_from_json(args, target_json):
+def _create_shortcut_from_json(args: Namespace, target_json: dict) -> None:
     payload = {
         "path": args.path,
         "name": args.name,

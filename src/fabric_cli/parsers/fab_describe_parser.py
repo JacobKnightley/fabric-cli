@@ -1,7 +1,10 @@
+from argparse import Namespace, _SubParsersAction
+from typing import Any
+
 from fabric_cli.core import fab_commands as cmd
 from fabric_cli.core import fab_logger
 from fabric_cli.core.fab_decorators import set_command_context
-from fabric_cli.core.fab_hiearchy import _BaseItem
+from fabric_cli.core.fab_hiearchy import FabricElement, _BaseItem
 from fabric_cli.core.fab_types import (
     FabricElementType,
     ItemType,
@@ -15,7 +18,7 @@ from fabric_cli.utils import fab_ui as utils_ui
 from fabric_cli.utils import fab_util as utils
 
 
-def register_parser(subparsers):
+def register_parser(subparsers: _SubParsersAction) -> None:
     desc_examples = [
         "# check command support for .Capacity (using extension)",
         "$ desc .capacity\n",
@@ -40,8 +43,9 @@ def register_parser(subparsers):
     describe_parser.set_defaults(func=_show_commands_supported)
 
 
+# Utils
 @set_command_context()
-def _show_commands_supported(args):
+def _show_commands_supported(args: Namespace) -> None:
     try:
         context = handle_context.get_command_context(args.path)
         commands = cmd.get_all_supported_commands()
@@ -66,7 +70,7 @@ def _show_commands_supported(args):
             utils_ui.print(custom_message)
 
 
-def _print_supported_commands_by_element(element_or_path):
+def _print_supported_commands_by_element(element_or_path: str) -> None:
     enum_class, item_type = _get_enum_type_from_string_element(element_or_path)
 
     element_type = None
@@ -93,7 +97,7 @@ def _print_supported_commands_by_element(element_or_path):
     _print_available_commands(f".{item_type}", available_commands)
 
 
-def _get_enum_type_from_string_element(s):
+def _get_enum_type_from_string_element(s: str) -> tuple:
     s_lower = s.lower()
     for enum_class in [
         ItemType,
@@ -107,7 +111,7 @@ def _get_enum_type_from_string_element(s):
     return None, None
 
 
-def _print_available_commands(element_or_path, available_commands):
+def _print_available_commands(element_or_path: str, available_commands: list) -> None:
     command_list = "\n  ".join(sorted(available_commands))
     custom_message = (
         f"Commands for '{element_or_path}'. Type '<command> -h' for help.\n\n"
@@ -116,7 +120,7 @@ def _print_available_commands(element_or_path, available_commands):
     utils_ui.print(custom_message)
 
 
-def _get_available_commands(context, commands):
+def _get_available_commands(context: FabricElement, commands: Any) -> list:
     available_commands = []
     for command in commands:
         try:
@@ -127,7 +131,7 @@ def _get_available_commands(context, commands):
     return available_commands
 
 
-def _get_available_elements():
+def _get_available_elements() -> list:
     available_elements = []
     for enum_class in [
         ItemType,

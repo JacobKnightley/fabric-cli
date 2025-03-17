@@ -1,4 +1,5 @@
 import webbrowser
+from argparse import Namespace
 
 from fabric_cli.core import fab_constant, fab_logger, fab_state_config
 from fabric_cli.core.fab_auth import FabAuth
@@ -9,8 +10,7 @@ from fabric_cli.utils import fab_ui as utils_ui
 COMMAND = "open"
 
 
-def exec_command(args, context: FabricElement):
-
+def exec_command(args: Namespace, context: FabricElement) -> None:
     if isinstance(context, Workspace):
         _open_workspace(context)
     elif isinstance(context, Item):
@@ -18,7 +18,7 @@ def exec_command(args, context: FabricElement):
 
 
 # Workspaces
-def _open_workspace(workspace: Workspace):
+def _open_workspace(workspace: Workspace) -> None:
     workspace_id = workspace.get_id()
     experience = _get_ux_experience()
 
@@ -28,7 +28,7 @@ def _open_workspace(workspace: Workspace):
 
 
 # Items
-def _open_item(item: Item):
+def _open_item(item: Item) -> None:
     workspace_id = item.get_workspace_id()
     item_id = item.get_id()
     experience = _get_ux_experience()
@@ -39,13 +39,12 @@ def _open_item(item: Item):
 
 
 # Utils
-def _open_in_browser(url, name):
+def _open_in_browser(url: str, name: str) -> None:
     utils_ui.print_grey(f"Opening '{name}' in the web browser...")
     utils_ui.print_done(f"{url}")
 
     if FabAuth()._get_auth_property(fab_constant.FAB_AUTH_MODE) != "user":
-        fab_logger.log_error(
-            "Only supported with user authentication", COMMAND)
+        fab_logger.log_error("Only supported with user authentication", COMMAND)
         return
     else:
         upn = FabAuth().get_token_claim(fab_constant.SCOPE_FABRIC_DEFAULT, "upn")
@@ -56,7 +55,7 @@ def _open_in_browser(url, name):
         webbrowser.open_new(url)
 
 
-def _get_ux_experience():
+def _get_ux_experience() -> str:
     if (
         fab_state_config.get_config(fab_constant.FAB_DEFAULT_OPEN_EXPERIENCE)
         == "powerbi"

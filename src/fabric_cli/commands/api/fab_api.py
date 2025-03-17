@@ -1,4 +1,6 @@
 import json
+from argparse import Namespace
+from typing import Optional
 
 from fabric_cli.commands.api import fab_api_request as api_request
 from fabric_cli.core import fab_constant
@@ -9,7 +11,7 @@ from fabric_cli.utils import fab_util as utils
 
 @handle_exceptions()
 @set_command_context()
-def request_command(args):
+def request_command(args: Namespace) -> None:
     args.headers = utils.process_nargs(args.headers)
     args.params = utils.process_nargs(args.params)
     args.endpoint = utils.process_nargs(args.endpoint)
@@ -21,7 +23,9 @@ def request_command(args):
 
 
 # Utils
-def _build_key_value_pairs(input_str, error_message):
+def _build_key_value_pairs(
+    input_str: Optional[str], error_message: str
+) -> dict[str, str]:
     result = {}
     if input_str:
         try:
@@ -33,21 +37,21 @@ def _build_key_value_pairs(input_str, error_message):
     return result
 
 
-def _build_query_parameters(args):
+def _build_query_parameters(args: Namespace) -> None:
     args.request_params = _build_key_value_pairs(
         args.params,
         "Invalid format for query parameters. Use key=value pairs separated by commas.",
     )
 
 
-def _build_headers(args):
+def _build_headers(args: Namespace) -> None:
     args.headers = _build_key_value_pairs(
         args.headers,
         "Invalid format for headers. Use key=value pairs separated by commas.",
     )
 
 
-def _parse_config_args(args):
+def _parse_config_args(args: Namespace) -> None:
     # Helper function to parse the execution data into a correct json format
     if not args.input:
         return

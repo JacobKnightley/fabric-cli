@@ -1,3 +1,5 @@
+from argparse import Namespace, _SubParsersAction
+
 from fabric_cli.commands.acls import fab_acls as acls
 from fabric_cli.core import fab_constant
 from fabric_cli.utils import fab_error_parser as utils_error_parser
@@ -15,8 +17,9 @@ commands = {
 }
 
 
-def register_parser(subparsers):
-    parser = subparsers.add_parser("acl", help=fab_constant.COMMAND_ACLS_DESCRIPTION)
+def register_parser(subparsers: _SubParsersAction) -> None:
+    parser = subparsers.add_parser(
+        "acl", help=fab_constant.COMMAND_ACLS_DESCRIPTION)
     parser.set_defaults(func=show_help)
     acls_subparsers = parser.add_subparsers(dest="acls_command")
 
@@ -62,7 +65,8 @@ def register_parser(subparsers):
         required=True,
         help="Entra identity upn, clientId, objectId or groupName",
     )
-    rm_parser.add_argument("-f", "--force", action="store_true", help="Force. Optional")
+    rm_parser.add_argument(
+        "-f", "--force", action="store_true", help="Force. Optional")
 
     rm_parser.usage = f"{utils_error_parser.get_usage_prog(rm_parser)}"
     rm_parser.set_defaults(func=acls.rm_command)
@@ -127,5 +131,6 @@ def register_parser(subparsers):
     set_parser.set_defaults(func=acls.set_command)
 
 
-def show_help(args):
-    utils_ui.display_help(commands, custom_header=fab_constant.COMMAND_ACLS_DESCRIPTION)
+def show_help(args: Namespace) -> None:
+    utils_ui.display_help(
+        commands, custom_header=fab_constant.COMMAND_ACLS_DESCRIPTION)

@@ -1,21 +1,20 @@
 import json
+from argparse import Namespace
 
 from fabric_cli.client import fab_api_labels as api_labels
 from fabric_cli.core import fab_logger
-from fabric_cli.core.fab_hiearchy import Item
+from fabric_cli.core.fab_hiearchy import FabricElement, Item
 from fabric_cli.utils import fab_ui as utils_ui
 
 
-def exec_command(args, context):
+def exec_command(args: Namespace, context: FabricElement) -> None:
     if isinstance(context, Item):
         _rm_label_item(context, args)
 
 
 # Items
-def _rm_label_item(item: Item, args):
-
+def _rm_label_item(item: Item, args: Namespace) -> None:
     if args.force or utils_ui.prompt_confirm():
-
         item_id = item.get_id()
         item_type = item.get_item_type().value
 

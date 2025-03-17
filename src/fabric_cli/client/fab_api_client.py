@@ -196,7 +196,7 @@ def do_request(
                     )
                     fab_logger.log_debug(
                         f"Operation started. Polling for result...")
-                    return handle_fab_long_running_op(api_response)
+                    return _handle_fab_long_running_op(api_response)
                 case 201 | 202 if wait and scope == fab_constant.SCOPE_AZURE_DEFAULT:
                     # Track Azure API asynchronous operations
                     api_response = ApiResponse(
@@ -206,14 +206,14 @@ def do_request(
                     )
                     fab_logger.log_debug(
                         f"Operation started. Polling for result...")
-                    return handle_azure_async_op(api_response)
+                    return _handle_azure_async_op(api_response)
                 case c if c in [200, 201, 202, 204]:
                     api_response = ApiResponse(
                         status_code=response.status_code,
                         text=response.text,
                         headers=response.headers,
                     )
-                    return handle_successful_response(args, api_response)
+                    return _handle_successful_response(args, api_response)
                 case _:
                     if fab_constant.API_ENDPOINT_FABRIC in url:
                         raise FabricAPIError(response.text)
@@ -236,9 +236,11 @@ def do_request(
         raise FabricCLIError(f"Unexpected error: {ex}")
 
 
-def handle_successful_response(args, response: ApiResponse):
+# Utils
+
+def _handle_successful_response(args: Namespace, response: ApiResponse) -> ApiResponse:
     if fab_constant.DEBUG:
-        print_response_details(response)
+        _print_response_details(response)
 
     _continuation_token = None
 
@@ -267,7 +269,7 @@ def handle_successful_response(args, response: ApiResponse):
     return response
 
 
-def print_response_details(response):
+def _print_response_details(response: ApiResponse) -> None:
     response_details = dict(
         {
             "status_code": response.status_code,
@@ -284,7 +286,7 @@ def print_response_details(response):
     fab_logger.log_debug(json.dumps(dict(response_details), indent=4))
 
 
-def handle_fab_long_running_op(response: ApiResponse, max_attempts=10) -> ApiResponse:
+def _handle_fab_long_running_op(response: ApiResponse, max_attempts=10) -> ApiResponse:
     # Poll for the result of a long running operation
     # https://learn.microsoft.com/en-us/rest/api/fabric/articles/long-running-operation
     if response.headers.get("x-ms-operation-id") is None:
@@ -310,12 +312,12 @@ def handle_fab_long_running_op(response: ApiResponse, max_attempts=10) -> ApiRes
         uri = f"operations/{response.headers['x-ms-operation-id']}"
     # ignore Retry-After header for now and use exponential backoff
     # interval = int(response.headers.get("Retry-After", "15"))
-    return poll_operation(
+    return _poll_operation(
         "fabric", uri, response, fab_constant.SCOPE_FABRIC_DEFAULT, True, max_attempts
     )
 
 
-def handle_azure_async_op(response: ApiResponse, max_attempts=10) -> ApiResponse:
+def _handle_azure_async_op(response: ApiResponse, max_attempts=10) -> ApiResponse:
     # First check for the Azure-AsyncOperation header
     uri = response.headers.get("Azure-AsyncOperation")
     if uri is None:
@@ -339,7 +341,7 @@ def handle_azure_async_op(response: ApiResponse, max_attempts=10) -> ApiResponse
     ]
     # ignore Retry-After header for now and use exponential backoff
     # interval = int(response.headers.get("Retry-After", "15"))
-    return poll_operation(
+    return _poll_operation(
         "azure",
         uri,
         response,
@@ -349,7 +351,7 @@ def handle_azure_async_op(response: ApiResponse, max_attempts=10) -> ApiResponse
     )
 
 
-def poll_operation(
+def _poll_operation(
     audience, uri, original_response: ApiResponse, scope, check_status, max_attempts
 ) -> ApiResponse:
     attempts = 0
@@ -374,7 +376,7 @@ def poll_operation(
                         original_response.status_code = 200
                         return original_response
                     elif scope == fab_constant.SCOPE_FABRIC_DEFAULT:
-                        return fetch_operation_result(
+                        return _fetch_operation_result(
                             args, uri, response, original_response
                         )
                 elif status == "Failed":
@@ -391,7 +393,7 @@ def poll_operation(
                     )
                 else:
                     # Any other status is considered running
-                    log_operation_progress(result_json)
+                    _log_operation_progress(result_json)
                     time.sleep(interval)
                     attempts += 1
             else:
@@ -408,7 +410,7 @@ def poll_operation(
     return original_response
 
 
-def fetch_operation_result(args, uri, response, original_response):
+def _fetch_operation_result(args: Namespace, uri: str, response: ApiResponse, original_response: ApiResponse) -> ApiResponse:
     # If it is an Operation API, fetch the result
     if "operations/" in uri:
         try:
@@ -425,7 +427,7 @@ def fetch_operation_result(args, uri, response, original_response):
         return response
 
 
-def log_operation_progress(result_json):
+def _log_operation_progress(result_json: dict) -> None:
     # Common behaviour for Azure and Fabric REST APIs
     status = result_json.get("status")
     percentage_complete = result_json.get("percentageComplete")
@@ -436,7 +438,7 @@ def log_operation_progress(result_json):
         fab_logger.log_progress(status, percentage_complete)
 
 
-def check_token_expired(response):
+def check_token_expired(response: ApiResponse) -> bool:
     if response.status_code == 401:
         try:
             _text = json.loads(response.text)

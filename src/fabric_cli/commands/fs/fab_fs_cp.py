@@ -1,4 +1,5 @@
 import os
+from argparse import Namespace
 
 from fabric_cli.commands.fs import fab_fs_mv as fs_mv
 from fabric_cli.core import fab_constant
@@ -8,7 +9,7 @@ from fabric_cli.core.fab_hiearchy import (
     Item,
     LocalPath,
     OneLakeItem,
-    Workspace
+    Workspace,
 )
 from fabric_cli.core.fab_types import OneLakeItemType
 from fabric_cli.utils import fab_cmd_cp_utils as cp_utils
@@ -16,7 +17,9 @@ from fabric_cli.utils import fab_ui as utils_ui
 from fabric_cli.utils import fab_util as utils
 
 
-def exec_command(args, from_context: FabricElement, to_context: FabricElement):
+def exec_command(
+    args: Namespace, from_context: FabricElement, to_context: FabricElement
+) -> None:
     args.from_path, args.to_path = from_context.get_path(), to_context.get_path()
 
     # Workspaces
@@ -56,8 +59,9 @@ def exec_command(args, from_context: FabricElement, to_context: FabricElement):
 
 
 # OneLake - Files and Folders
-def _copy_onelake_2_onelake(from_context: OneLakeItem, to_context: OneLakeItem, args):
-
+def _copy_onelake_2_onelake(
+    from_context: OneLakeItem, to_context: OneLakeItem, args: Namespace
+) -> None:
     cp_utils.check_onelake_destination(to_context)
 
     match from_context.get_nested_type():
@@ -71,8 +75,7 @@ def _copy_onelake_2_onelake(from_context: OneLakeItem, to_context: OneLakeItem, 
             )
             args.from_path, args.to_path = from_path_id, to_path_id
 
-            utils_ui.print_grey(
-                f"Copying '{from_path_name}' → '{to_path_name}'...")
+            utils_ui.print_grey(f"Copying '{from_path_name}' → '{to_path_name}'...")
             content = cp_utils.get_file_content_onelake(args)
             if not content:
                 raise FabricCLIError(
@@ -89,8 +92,10 @@ def _copy_onelake_2_onelake(from_context: OneLakeItem, to_context: OneLakeItem, 
 
 # Local to OneLake - Files and Folders
 
-def _copy_local_2_onelake(from_context: LocalPath, to_context: OneLakeItem, args):
 
+def _copy_local_2_onelake(
+    from_context: LocalPath, to_context: OneLakeItem, args: Namespace
+) -> None:
     cp_utils.check_onelake_destination(to_context)
 
     # Unsupported copy operations
@@ -113,7 +118,8 @@ def _copy_local_2_onelake(from_context: LocalPath, to_context: OneLakeItem, args
     args.to_path = to_context.get_path_id()
 
     utils_ui.print_grey(
-        f"Copying '{from_context.get_path()}' → '{to_context.get_path()}'...")
+        f"Copying '{from_context.get_path()}' → '{to_context.get_path()}'..."
+    )
 
     # Read the contents of the local file using the file path property
     try:
@@ -134,8 +140,9 @@ def _copy_local_2_onelake(from_context: LocalPath, to_context: OneLakeItem, args
 
 
 # OneLake to Local - Files and Folders
-def _copy_onelake_2_local(from_context: OneLakeItem, to_context: LocalPath, args):
-
+def _copy_onelake_2_local(
+    from_context: OneLakeItem, to_context: LocalPath, args: Namespace
+) -> None:
     match from_context.get_nested_type():
         case OneLakeItemType.FILE:
             # If the destination is a folder, update the context to a new file inside the folder with the same name as the source
@@ -143,13 +150,13 @@ def _copy_onelake_2_local(from_context: OneLakeItem, to_context: LocalPath, args
                 to_context = LocalPath(
                     id=None,
                     name=None,
-                    path=os.path.join(to_context.get_path(),
-                                      from_context.get_name())
+                    path=os.path.join(to_context.get_path(), from_context.get_name()),
                 )
 
             args.from_path = from_context.get_path_id()
             utils_ui.print_grey(
-                f"Copying '{from_context.get_path()}' → '{to_context.get_path()}'...")
+                f"Copying '{from_context.get_path()}' → '{to_context.get_path()}'..."
+            )
             content = cp_utils.get_file_content_onelake(args)
             if not content:
                 raise FabricCLIError(

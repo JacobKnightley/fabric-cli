@@ -1,3 +1,5 @@
+from argparse import Namespace, _SubParsersAction
+
 from fabric_cli.commands.labels import fab_labels as labels
 from fabric_cli.core import fab_constant
 from fabric_cli.utils import fab_error_parser as utils_error_parser
@@ -12,7 +14,7 @@ commands = {
 }
 
 
-def register_parser(subparsers):
+def register_parser(subparsers: _SubParsersAction) -> None:
     parser = subparsers.add_parser(
         "label", help=fab_constant.COMMAND_LABELS_DESCRIPTION
     )
@@ -69,7 +71,7 @@ def register_parser(subparsers):
     listlocal_parser.set_defaults(func=labels.listlocal_command)
 
 
-def show_help(args):
+def show_help(args: Namespace) -> None:
     utils_ui.display_help(
         commands, custom_header=fab_constant.COMMAND_LABELS_DESCRIPTION
     )

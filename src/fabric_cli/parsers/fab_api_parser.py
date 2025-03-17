@@ -1,9 +1,11 @@
+from argparse import _SubParsersAction
+
 from fabric_cli.commands.api import fab_api as api
 from fabric_cli.core import fab_constant
 from fabric_cli.utils import fab_error_parser as utils_error_parser
 
 
-def register_parser(subparsers):
+def register_parser(subparsers: _SubParsersAction) -> None:
     api_examples = [
         "# get workspaces",
         f"$ api -X get workspaces\n",
@@ -14,7 +16,8 @@ def register_parser(subparsers):
     api_parser = subparsers.add_parser(
         "api", help=fab_constant.COMMAND_API_DESCRIPTION, fab_examples=api_examples
     )
-    api_parser.add_argument("endpoint", metavar="<endpoint>", help="API endpoint URI")
+    api_parser.add_argument(
+        "endpoint", metavar="<endpoint>", help="API endpoint URI")
     api_parser.add_argument(
         "-X",
         "--method",

@@ -20,7 +20,7 @@ from fabric_cli.core.fab_types import (
     VirtualWorkspaceItemType,
     VirtualWorkspaceType,
     VWIMap,
-    WorkspaceType
+    WorkspaceType,
 )
 
 ##########################################################################################################
@@ -322,7 +322,7 @@ class _BaseItem(FabricElement):
                 fab_constant.WARNING_INVALID_ITEM_NAME,
             )
 
-    def __init__(self, name, id, element_type, parent: FabricElement, item_type=None):
+    def __init__(self, name, id, element_type, parent, item_type=None):
         super().__init__(name, id, element_type, parent)
         self.item_type = item_type
 

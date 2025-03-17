@@ -7,4 +7,4 @@
 - `2`: Command was cancelled or there was a misuse of shell builtins (e.g., missing keyword, syntax error)
 - `4`: Command requires authentication
 
-NOTE: It is possible that a particular command may have more exit codes, so it is a good practice to check documentation for the command if you are relying on exit codes to control some behavior.
+**Note**: It is possible that a particular command may have more exit codes, so it is a good practice to check documentation for the command if you are relying on exit codes to control some behavior.

@@ -1,20 +1,17 @@
 import json
+from argparse import Namespace
 
 from fabric_cli.client import fab_api_capacity as capacity_api
 from fabric_cli.client import fab_api_mirroring as mirroring_api
 from fabric_cli.commands.fs import fab_fs as fs
 from fabric_cli.core import fab_constant
 from fabric_cli.core.fab_exceptions import FabricCLIError
-from fabric_cli.core.fab_hiearchy import (
-    FabricElement,
-    Item,
-    VirtualWorkspaceItem
-)
+from fabric_cli.core.fab_hiearchy import FabricElement, Item, VirtualWorkspaceItem
 from fabric_cli.core.fab_types import ItemType, VirtualWorkspaceItemType
 from fabric_cli.utils import fab_mem_store as utils_mem_store
 
 
-def exec_command(args, context: FabricElement):
+def exec_command(args: Namespace, context: FabricElement) -> None:
     force_stop = bool(args.force)
     if isinstance(context, VirtualWorkspaceItem):
         _stop_virtual_ws_item(context, args, force_stop)
@@ -23,14 +20,18 @@ def exec_command(args, context: FabricElement):
 
 
 # Virtual Workspace Items
-def _stop_virtual_ws_item(virtual_ws_item: VirtualWorkspaceItem, args, force_stop):
+def _stop_virtual_ws_item(
+    virtual_ws_item: VirtualWorkspaceItem, args: Namespace, force_stop: bool
+) -> None:
 
     if virtual_ws_item.get_item_type() == VirtualWorkspaceItemType.CAPACITY:
         _stop_capacity(virtual_ws_item, args, force_stop)
 
 
 # Virtual Workspace Items - Capacity
-def _stop_capacity(virtual_ws_item: VirtualWorkspaceItem, args, force_stop):
+def _stop_capacity(
+    virtual_ws_item: VirtualWorkspaceItem, args: Namespace, force_stop: bool
+) -> None:
     fs.fill_capacity_args(virtual_ws_item, args)
 
     # Only stop if the capacity is in an acceptable state
@@ -48,8 +49,7 @@ def _stop_capacity(virtual_ws_item: VirtualWorkspaceItem, args, force_stop):
 
 
 # Items - Mirrored Database
-def _stop_item(item: Item, args, force_start):
-
+def _stop_item(item: Item, args: Namespace, force_start: bool) -> None:
     args.ws_id = item.get_workspace_id()
     args.id = item.get_id()
     args.name = item.get_name()
@@ -67,4 +67,4 @@ def _stop_item(item: Item, args, force_start):
             )
 
     if item.get_item_type() == ItemType.MIRRORED_DATABASE:
-        mirroring_api.stop_mirorring(args, force_start)
+        mirroring_api.stop_mirroring(args, force_start)

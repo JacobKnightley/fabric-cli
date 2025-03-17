@@ -1,3 +1,5 @@
+from argparse import Namespace
+
 from fabric_cli.commands.acls import fab_acls_get as acls_get
 from fabric_cli.commands.acls import fab_acls_ls as acls_ls
 from fabric_cli.commands.acls import fab_acls_rm as acls_rm
@@ -9,31 +11,29 @@ from fabric_cli.utils import fab_handle_context as handle_context
 
 @handle_exceptions()
 @set_command_context()
-def ls_command(args):
-    context = handle_context.get_command_context(args.path)
-    context.check_command_support(Command.ACL_LS)
-    acls_ls.exec_command(args, context)
+def ls_command(args: Namespace) -> None:
+    _execute_command(args, Command.ACL_LS, acls_ls.exec_command)
 
 
 @handle_exceptions()
 @set_command_context()
-def rm_command(args):
-    context = handle_context.get_command_context(args.path)
-    context.check_command_support(Command.ACL_RM)
-    acls_rm.exec_command(args, context)
+def rm_command(args: Namespace) -> None:
+    _execute_command(args, Command.ACL_RM, acls_rm.exec_command)
 
 
 @handle_exceptions()
 @set_command_context()
-def get_command(args):
-    context = handle_context.get_command_context(args.path)
-    context.check_command_support(Command.ACL_GET)
-    acls_get.exec_command(args, context)
+def get_command(args: Namespace) -> None:
+    _execute_command(args, Command.ACL_GET, acls_get.exec_command)
 
 
 @handle_exceptions()
 @set_command_context()
-def set_command(args):
+def set_command(args: Namespace) -> None:
+    _execute_command(args, Command.ACL_SET, acls_set.exec_command)
+
+
+def _execute_command(args: Namespace, command: Command, exec_func) -> None:
     context = handle_context.get_command_context(args.path)
-    context.check_command_support(Command.ACL_SET)
-    acls_set.exec_command(args, context)
+    context.check_command_support(command)
+    exec_func(args, context)

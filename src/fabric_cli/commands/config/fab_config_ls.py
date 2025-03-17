@@ -1,8 +1,10 @@
+from argparse import Namespace
+
 from fabric_cli.core import fab_constant, fab_state_config
 from fabric_cli.utils import fab_ui as utils_ui
 
 
-def exec_command(args):
+def exec_command(args: Namespace) -> None:
     configs = fab_state_config.list_configs()
 
     all_configs = [

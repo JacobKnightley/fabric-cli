@@ -1,3 +1,5 @@
+from argparse import Namespace, _SubParsersAction
+
 from fabric_cli.commands.auth import fab_auth as auth
 from fabric_cli.core import fab_constant
 from fabric_cli.utils import fab_error_parser as utils_error_parser
@@ -12,7 +14,7 @@ commands = {
 }
 
 
-def register_parser(subparsers):
+def register_parser(subparsers: _SubParsersAction) -> None:
     parser = subparsers.add_parser(
         "auth", help=fab_constant.COMMAND_AUTH_DESCRIPTION)
     parser.set_defaults(func=show_help)
@@ -105,6 +107,6 @@ def register_parser(subparsers):
     status_parser.set_defaults(func=auth.status)
 
 
-def show_help(args):
+def show_help(args: Namespace) -> None:
     utils_ui.display_help(
         commands, custom_header=fab_constant.COMMAND_AUTH_DESCRIPTION)

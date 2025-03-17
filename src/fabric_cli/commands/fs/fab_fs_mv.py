@@ -1,5 +1,7 @@
 import json
 import re
+from argparse import Namespace
+from typing import Optional
 
 from fabric_cli.client import fab_api_item as item_api
 from fabric_cli.client import fab_api_onelake as onelake_api
@@ -18,8 +20,9 @@ from fabric_cli.utils import fab_ui as utils_ui
 from fabric_cli.utils import fab_util as utils
 
 
-def exec_command(args, from_context: FabricElement, to_context: FabricElement):
-
+def exec_command(
+    args: Namespace, from_context: FabricElement, to_context: FabricElement
+) -> None:
     args.from_path = from_context.get_path()
     args.to_path = to_context.get_path()
 
@@ -40,8 +43,11 @@ def exec_command(args, from_context: FabricElement, to_context: FabricElement):
 
 # Workspace Items (not workspace itself, multi-item selection)
 def _move_workspace_items_if_types_match(
-    from_context: Workspace, to_context: Workspace, args, delete_from_item=True
-):
+    from_context: Workspace,
+    to_context: Workspace,
+    args: Namespace,
+    delete_from_item: Optional[bool] = True,
+) -> None:
     wstype_from = from_context.get_ws_type()
     wstype_to = to_context.get_ws_type()
 
@@ -56,8 +62,11 @@ def _move_workspace_items_if_types_match(
 
 
 def _move_workspace_items(
-    from_context: Workspace, to_context: Workspace, args, delete_from_item=True
-):
+    from_context: Workspace,
+    to_context: Workspace,
+    args: Namespace,
+    delete_from_item: Optional[bool] = True,
+) -> None:
 
     ws_items: list[Item] = utils_mem_store.get_workspace_items(from_context)
     if not ws_items:
@@ -119,9 +128,11 @@ def _move_workspace_items(
 
 # Items
 def _move_item_if_types_match(
-    from_context: Item, to_context: Item, args, delete_from_item=True
-):
-
+    from_context: Item,
+    to_context: Item,
+    args: Namespace,
+    delete_from_item: Optional[bool] = True,
+) -> None:
     if from_context.get_item_type() == to_context.get_item_type():
         _move_item(from_context, to_context, args, delete_from_item=delete_from_item)
     else:
@@ -130,8 +141,12 @@ def _move_item_if_types_match(
         )
 
 
-def _move_item(from_context: Item, to_context: Item, args, delete_from_item=True):
-
+def _move_item(
+    from_context: Item,
+    to_context: Item,
+    args: Namespace,
+    delete_from_item: Optional[bool] = True,
+) -> bool:
     # Check supported for mv or if it's a Lakehouse.
     # A Lakehouse is whitelisted to support underlying OneLake move and copy operations
     if (
@@ -172,15 +187,17 @@ def _move_item(from_context: Item, to_context: Item, args, delete_from_item=True
 
             # Move including definition, cross ws
             _move_item_with_definition(args, from_context, to_context, delete_from_item)
+            return True
+        else:
+            return False
     except FabricCLIError as e:
         raise e
 
-    return True
-
 
 # Onelake - File
-def _move_onelake(from_context: OneLakeItem, to_context: OneLakeItem, args):
-
+def _move_onelake(
+    from_context: OneLakeItem, to_context: OneLakeItem, args: Namespace
+) -> None:
     # Only supported in Lakehouse
     item: Item = from_context.get_parent()
     item_type = item.get_item_type()
@@ -218,20 +235,20 @@ def _move_onelake(from_context: OneLakeItem, to_context: OneLakeItem, args):
 
 
 # Utils
-def _confirm_move(bypass_confirmation):
+def _confirm_move(bypass_confirmation: bool) -> bool:
     if not bool(bypass_confirmation):
         return utils_ui.prompt_confirm()
     return True
 
 
 def _move_item_with_definition(
-    args,
-    from_item,
-    to_item,
-    delete_from_item,
-    definition=True,
-    item_already_items=False,
-):
+    args: Namespace,
+    from_item: Item,
+    to_item: Item,
+    delete_from_item: Optional[bool],
+    definition: Optional[bool] = True,
+    item_already_items: Optional[bool] = False,
+) -> None:
 
     # Obtain the source
     args.id = from_item.get_id()

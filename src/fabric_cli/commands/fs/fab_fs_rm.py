@@ -7,9 +7,9 @@ from fabric_cli.client import fab_api_connection as connection_api
 from fabric_cli.client import fab_api_domain as domain_api
 from fabric_cli.client import fab_api_gateway as gateway_api
 from fabric_cli.client import fab_api_item as item_api
-from fabric_cli.client import fab_api_managedIdentity as managed_identity_api
+from fabric_cli.client import fab_api_managedidentity as managed_identity_api
 from fabric_cli.client import (
-    fab_api_managedPrivateEndpoint as managed_private_endpoint_api,
+    fab_api_managedprivateendpoint as managed_private_endpoint_api,
 )
 from fabric_cli.client import fab_api_onelake as onelake_api
 from fabric_cli.client import fab_api_shortcuts as shortcut_api
@@ -22,6 +22,7 @@ from fabric_cli.core.fab_commands import Command
 from fabric_cli.core.fab_context import Context
 from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.core.fab_hiearchy import (
+    FabricElement,
     Item,
     OneLakeItem,
     Tenant,
@@ -39,7 +40,7 @@ from fabric_cli.utils import fab_ui as utils_ui
 from fabric_cli.utils import fab_util as utils
 
 
-def exec_command(args: Namespace, context) -> None:
+def exec_command(args: Namespace, context: FabricElement) -> None:
     force_delete = bool(args.force)
 
     if isinstance(context, Tenant):
@@ -62,7 +63,6 @@ def exec_command(args: Namespace, context) -> None:
 
 
 def _rm_workspaces(tenant: Tenant, args: Namespace, force_delete: bool) -> None:
-
     workspaces: list[Workspace] = utils_mem_store.get_workspaces(tenant)
     sorted_workspaces: list[Workspace] = sorted(
         workspaces, key=lambda ws: ws.get_name()
@@ -103,7 +103,6 @@ def _rm_workspaces(tenant: Tenant, args: Namespace, force_delete: bool) -> None:
 
 # Single Workspace (-f) workspace items
 def _rm_workspace(workspace: Workspace, args: Namespace, force_delete: bool) -> None:
-
     args.ws_id = workspace.get_id()
     args.name = workspace.get_name()
 
@@ -179,7 +178,6 @@ def _rm_workspace(workspace: Workspace, args: Namespace, force_delete: bool) -> 
 
 # Items
 def _rm_item(item: Item, args: Namespace, force_delete: bool) -> None:
-
     args.ws_id = item.get_workspace_id()
     args.id = item.get_id()
     args.name = item.get_name()
@@ -194,7 +192,6 @@ def _rm_item(item: Item, args: Namespace, force_delete: bool) -> None:
 def _rm_virtual_item(
     virtual_item: VirtualItem, args: Namespace, force_delete: bool
 ) -> None:
-
     if virtual_item.get_item_type() == VirtualItemType.SPARK_POOL:
         args.ws_id = virtual_item.get_workspace_id()
         args.id = virtual_item.get_id()
@@ -257,7 +254,6 @@ def _rm_virtual_item(
 def _rm_virtual_ws_item(
     virtual_ws_item: VirtualWorkspaceItem, args: Namespace, force_delete: bool
 ) -> None:
-
     if virtual_ws_item.get_item_type() == VirtualWorkspaceItemType.CAPACITY:
         fs.fill_capacity_args(virtual_ws_item, args)
 
@@ -306,7 +302,6 @@ def _rm_onelake(
     force_delete: bool,
     debug: Optional[bool] = True,
 ) -> None:
-
     # Remove shortcut
     if onelake.get_nested_type() == OneLakeItemType.SHORTCUT:
         args.ws_id = onelake.get_workspace_id()

@@ -1,3 +1,6 @@
+from argparse import Namespace
+from typing import Any
+
 import jwt
 
 from fabric_cli.core import fab_constant, fab_logger, fab_state_config
@@ -8,8 +11,7 @@ from fabric_cli.utils import fab_mem_store as utils_mem_store
 from fabric_cli.utils import fab_ui as utils_ui
 
 
-def init(args):
-
+def init(args: Namespace) -> Any:
     auth_options = [
         "Interactive with a web browser",
         "Service principal authentication with secret",
@@ -117,7 +119,7 @@ def init(args):
         return True
 
 
-def logout(args):
+def logout(args: Namespace) -> None:
     FabAuth().logout()
 
     # Clear cache and context
@@ -127,7 +129,7 @@ def logout(args):
     utils_ui.print_done("Logged out of Fabric account")
 
 
-def status(args):
+def status(args: Namespace) -> None:
     auth = FabAuth()
     tenant_id = auth.get_tenant_id()
 
@@ -174,7 +176,7 @@ def status(args):
 
 
 # Utils
-def _get_token_info_from_bearer_token(bearer_token: str):
+def _get_token_info_from_bearer_token(bearer_token: str) -> dict[str, str]:
     payload = jwt.decode(bearer_token, options={"verify_signature": False})
 
     # https://learn.microsoft.com/en-us/entra/identity-platform/access-token-claims-reference

@@ -46,7 +46,7 @@ For a list of flags available in the CLI, see the [Flags page](flags.md).
 Workspace, item and file system operations.
 
 ```bash
-$ fab -c "[command] <args> [flags]"
+$ fab [command] <args> [flags]
 ```
 
 | Command | Description | Example |
@@ -108,7 +108,7 @@ See more usage examples:
  Manage permissions.
 
 ```bash
-$ fab -c "acl [subcommand] <path> [flags]"
+$ fab acl [subcommand] <path> [flags]
 ```
 
 | Subcommand | Description | Example |
@@ -149,7 +149,7 @@ See [more usage examples](./examples/acl_examples.md).
 Manage sensitivity labels.
 
 ```bash
-$ fab -c "label [subcommand] <path> [flags]"
+$ fab label [subcommand] <path> [flags]
 ```
 
 | Subcommand | Description | Example |
@@ -180,7 +180,7 @@ See [more usage examples](./examples/label_examples.md).
 Manage tasks and jobs.
 
 ```bash
-$ fab -c "job [subcommand] <path> [flags]"
+$ fab job [subcommand] <path> [flags]
 ```
 
 | Subcommand | Description | Example |
@@ -235,7 +235,7 @@ See [more usage examples](./examples/job_examples.md).
 Manage tables.
 
 ```bash
-$ fab -c "table [subcommand] <path> [flags]"
+$ fab table [subcommand] <path> [flags]
 ```
 
 | Subcommand | Description | Example |
@@ -282,7 +282,7 @@ Make an authenticated API request.
 
 
 ```bash
-$ fab -c "api <endpoint> [flags]"
+$ fab api <endpoint> [flags]
 ```
 
 Flags:
@@ -306,7 +306,7 @@ See [more usage examples](./examples/api_examples.md).
 Authenticate fab with Microsoft Fabric.
 
 ```bash
-$ fab -c "auth [subcommand] [flags]"
+$ fab auth [subcommand] [flags]
 ```
 
 | Subcommand | Description | Example |
@@ -329,7 +329,7 @@ $ auth login
 $ fab auth login
 
 # command_line mode using service principal auth
-$ fab -c 'auth login -u <client_id> -p <client_secret> --tenant <tenant_id>'
+$ fab auth login -u <client_id> -p <client_secret> --tenant <tenant_id>
 ```
 **Note**: For Service Principal auth, ensure the following tenant settings are enabled: *"Allow service principals to use Power BI APIs"* and *"Users can access data stored in OneLake with external apps"*. The service principal must also have access to at least one workspace with an assigned role.
 
@@ -339,7 +339,7 @@ See [more usage examples](./examples/auth_examples.md).
 Manage configuration settings.
 
 ```bash
-$ fab -c "config [subcommand] <args>"
+$ fab config [subcommand] <args>
 ```
 
 | Subcommand | Description | Example |
@@ -368,7 +368,7 @@ See [more usage examples](./examples/config_examples.md). See also respected [en
 Show commands supported by each Fabric element or path.
 
 ```bash
-$ fab -c "desc <args>"
+$ fab desc <args>
 ```
 
 Examples:

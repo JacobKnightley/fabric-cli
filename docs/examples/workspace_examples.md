@@ -46,7 +46,7 @@ Copy items from one workspace to another. Only [items supported by export](./ite
 fab:/$ cp ws1.Workspace ws2.Workspace
 
 # command-line mode
-~$ fab -c "cp ws1.Workspace ws2.Workspace"
+~$ fab cp ws1.Workspace ws2.Workspace
 x cp: [NotSupported] Not supported in 'command_line' mode
 ```
 
@@ -72,7 +72,7 @@ fab:/$ export ws1.Workspace -o /tmp
 fab:/$ export ws1.Workspace -o /tmp -f -a
 
 # command-line mode
-~$ fab -c "export ws1.Workspace -o /tmp"
+~$ fab export ws1.Workspace -o /tmp
 x export: [NotSupported] Not supported in 'command_line' mode
 ```
 
@@ -87,7 +87,7 @@ fab:/$ export ws1.Workspace -o /ws1.Workspace/lh1.Lakehouse/Files
 fab:/$ export ws1.Workspace -o /ws1.Workspace/lh1.Lakehouse/Files -a
 
 # command-line mode
-~$ fab -c "export ws1.Workspace -o /ws1.Workspace/lh1.Lakehouse/Files"
+~$ fab export ws1.Workspace -o /ws1.Workspace/lh1.Lakehouse/Files
 x export: [NotSupported] Not supported in 'command_line' mode
 ```
 
@@ -156,7 +156,7 @@ Move items from one workspace to another. Only [items supported by export](./ite
 fab:/$ mv ws1.Workspace ws2.Workspace
 
 # command-line mode
-~$ fab -c "mv ws1.Workspace ws2.Workspace"
+~$ fab mv ws1.Workspace ws2.Workspace
 x mv: [NotSupported] Not supported in 'command_line' mode
 ```
 
@@ -179,11 +179,11 @@ fab:/$ rm ws1.Workspace
 fab:/$ rm ws1.Workspace -f
 
 # command-line mode, multi-item selection
-~$ fab -c "rm ws1.Workspace"
+~$ fab rm ws1.Workspace
 x rm: [NotSupported] Not supported in 'command_line' mode
 
 # command-line mode, force workspace deletion
-~$ fab -c "rm ws1.Workspace -f"
+~$ fab rm ws1.Workspace -f
 ```
 
 ### Setting and updating workspace properties

@@ -65,6 +65,10 @@ commands = {
         "desc": fab_constant.COMMAND_DESCRIBE_DESCRIPTION,
         # "extension": fab_constant.COMMAND_EXTENSIONS_DESCRIPTION,
     },
+    "Flags": {
+        "--help": "Show help for command.",
+        "--version": "Show version.",
+    },
 }
 
 
@@ -197,21 +201,15 @@ class CustomArgumentParser(argparse.ArgumentParser):
         return self.fab_mode
 
     def error(self, message):
-        if self.fab_mode == fab_constant.FAB_MODE_COMMANDLINE and sys.argv[1] not in (
-            "-c",
-            "auth",
-        ):
-            utils_error_parser.invalid_for_command_line_mode()
+        if "invalid choice" in message:
+            utils_error_parser.invalid_choice(self, message)
+        elif "unrecognized arguments" in message:
+            utils_error_parser.unrecognized_arguments(message)
+        elif "the following arguments are required" in message:
+            utils_error_parser.missing_required_arguments(message)
         else:
-            if "invalid choice" in message:
-                utils_error_parser.invalid_choice(self, message)
-            elif "unrecognized arguments" in message:
-                utils_error_parser.unrecognized_arguments(message)
-            elif "the following arguments are required" in message:
-                utils_error_parser.missing_required_arguments(message)
-            else:
-                # Add more custom error parsers here
-                fab_logger.log_warning(message)
+            # Add more custom error parsers here
+            fab_logger.log_warning(message)
 
         if self.fab_mode == fab_constant.FAB_MODE_COMMANDLINE:
             sys.exit(2)
@@ -243,11 +241,10 @@ class InteractiveCLI:
         if command in ["quit", "q", "exit"]:
             utils_ui.print("Exiting interactive mode. Goodbye!")
             return True
-        elif command in ["help", "h", "fab"]:
-            utils_ui.display_help(
-                commands, "Usage: <command> <subcommand> [flags]")
+        elif command in ["help", "h", "fab", "-h", "--help"]:
+            utils_ui.display_help(commands, "Usage: <command> <subcommand> [flags]")
             return False  # Do not exit
-        elif command in ["version", "v"]:
+        elif command in ["version", "v", "-v", "--version"]:
             _print_version()
             return False
 
@@ -337,7 +334,7 @@ class InteractiveCLI:
 def main():
     parser = CustomArgumentParser(description="Fabric CLI")
 
-    # Add the -c option for command line execution
+    # -c option for command line execution
     parser.add_argument(
         "-c",
         "--command",
@@ -423,51 +420,35 @@ def main():
         if args.command:
             if args.command not in ["auth"]:
                 _print_log_file_path()
-
-                # Command line mode
                 parser.set_mode(fab_constant.FAB_MODE_COMMANDLINE)
 
-                commands_execs = 0
-                for index, command in enumerate(args.command):
-
-                    command_parts = command.strip().split()
-
-                    if command_parts[0] in subparsers.choices:
+                # Non-intective mode with multi -c option
+                if isinstance(args.command, list):
+                    commands_execs = 0
+                    for index, command in enumerate(args.command):
+                        command_parts = command.strip().split()
                         subparser = subparsers.choices[command_parts[0]]
-                        subparser_args = subparser.parse_args(
-                            command_parts[1:])
+                        subparser_args = subparser.parse_args(command_parts[1:])
                         subparser_args.command = command_parts[0]
-                        subparser_args.fab_mode = parser.get_mode()
-                        subparser_args.command_path = Command.get_command_path(
-                            subparser_args
+                        last_exit_code = _execute_command(
+                            subparser_args, subparsers, parser
                         )
+                        commands_execs += 1
+                        if index != len(args.command) - 1:
+                            utils_ui.print_grey("------------------------------")
+                    if commands_execs > 1:
+                        utils_ui.print("\n")
+                        utils_ui.print_done(f"{len(args.command)} commands executed.")
 
-                        if not command_parts[1:]:
-                            # Print help
-                            last_exit_code = subparser_args.func(
-                                subparser_args)
-                        elif hasattr(subparser_args, "func"):
-                            # Call the associated function if it exists
-                            last_exit_code = subparser_args.func(
-                                subparser_args)
+                # Non-interactive mode without -c
+                else:
+                    last_exit_code = _execute_command(args, subparsers, parser)
 
-                        commands_execs = commands_execs + 1
-                        if not index == len(args.command) - 1:
-                            utils_ui.print_grey(
-                                "------------------------------")
+                if last_exit_code:
+                    sys.exit(last_exit_code)
+                else:
+                    sys.exit(fab_constant.EXIT_CODE_SUCCESS)
 
-                    else:
-                        parser.error(f"invalid choice: '{command.strip()}'")
-                        return
-
-                if commands_execs > 1:
-                    utils_ui.print("\n")
-                    utils_ui.print_done(
-                        f"{len(args.command)} commands executed.")
-            if last_exit_code:
-                sys.exit(last_exit_code)
-            else:
-                sys.exit(fab_constant.EXIT_CODE_SUCCESS)
         elif args.version:
             _print_version()
         else:
@@ -482,16 +463,31 @@ def main():
         sys.exit(fab_constant.EXIT_CODE_ERROR)
 
 
-def _print_version():
+def _execute_command(args, subparsers, parser):
+    if args.command in subparsers.choices:
+        subparser_args = args
+        subparser_args.command = args.command
+        subparser_args.fab_mode = parser.get_mode()
+        subparser_args.command_path = Command.get_command_path(subparser_args)
+
+        if hasattr(subparser_args, "func"):
+            return subparser_args.func(subparser_args)
+        else:
+            return None
+    else:
+        parser.error(f"invalid choice: '{args.command.strip()}'")
+        return None
+
+
+def _print_version(args=None):
     utils_ui.print(f"fab version {__version__} (2025)")
-    utils_ui.print(
-        "https://github.com/microsoft/fabric-cli/releases/tag/v0.1.8")
+    utils_ui.print("https://github.com/microsoft/fabric-cli/releases/tag/v0.1.8")
 
 
 def _print_log_file_path():
     if fab_state_config.get_config(fab_constant.FAB_DEBUG_ENABLED) == "true":
         log_file_path = fab_logger.get_log_file_path()
-        fab_logger.log_warning(f"FAB_DEBUG is enabled ({log_file_path})\n")
+        fab_logger.log_warning(f"'debug_enabled' is on ({log_file_path})\n")
 
 
 if __name__ == "__main__":

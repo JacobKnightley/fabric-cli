@@ -1,4 +1,5 @@
 import json
+from argparse import Namespace
 
 from fabric_cli.client import fab_api_jobs as jobs_api
 from fabric_cli.core.fab_exceptions import FabricCLIError
@@ -6,8 +7,7 @@ from fabric_cli.core.fab_hiearchy import Item
 from fabric_cli.utils import fab_ui as utils_ui
 
 
-def exec_command(args, context: Item):
-
+def exec_command(args: Namespace, context: Item) -> None:
     # Both enabled and disabled cannot be provided
     if args.enable and not (args.disable):
         raise FabricCLIError("You must specify one of --enable --disable")

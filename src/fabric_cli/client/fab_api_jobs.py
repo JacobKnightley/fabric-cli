@@ -1,9 +1,14 @@
+from argparse import Namespace
+from typing import Any, Optional
+
 from fabric_cli.client import fab_api_client as fabric_api
+from fabric_cli.client.fab_api_client import ApiResponse
 
 
-def run_on_demand_item_job(args, payload=None):
+def run_on_demand_item_job(
+    args: Namespace, payload: Optional[str] = None
+) -> tuple[ApiResponse, Any]:
     """https://learn.microsoft.com/en-us/rest/api/fabric/core/job-scheduler/run-on-demand-item-job?tabs=HTTP"""
-
     args.uri = f"workspaces/{args.ws_id}/items/{args.item_id}/jobs/instances?jobType={args.jobType}"
     args.method = "post"
 
@@ -13,7 +18,7 @@ def run_on_demand_item_job(args, payload=None):
         response = fabric_api.do_request(args)
 
     if response.status_code == 202:
-        job_instance_url = response.headers.get("Location")
+        job_instance_url = response.headers.get("Location", "")
         # The location parameter is in the format:
         # https://api.fabric.microsoft.com/v1/workspaces/{workspaceId}/items/{itemId}/jobs/instances/{jobInstanceId}
         instance_id = job_instance_url.split("/")[-1]
@@ -23,82 +28,61 @@ def run_on_demand_item_job(args, payload=None):
     return (response, instance_id)
 
 
-def get_item_job_instance(args):
+def get_item_job_instance(args: Namespace) -> ApiResponse:
     """https://learn.microsoft.com/en-us/rest/api/fabric/core/job-scheduler/get-item-job-instance?tabs=HTTP"""
-
     args.uri = f"workspaces/{args.ws_id}/items/{args.item_id}/jobs/instances/{args.instance_id}"
     args.method = "get"
 
-    response = fabric_api.do_request(args)
-
-    return response
+    return fabric_api.do_request(args)
 
 
-def cancel_item_job_instance(args):
+def cancel_item_job_instance(args: Namespace) -> ApiResponse:
     """https://learn.microsoft.com/en-us/rest/api/fabric/core/job-scheduler/cancel-item-job-instance?tabs=HTTP"""
-
     args.uri = f"workspaces/{args.ws_id}/items/{args.item_id}/jobs/instances/{args.instance_id}/cancel"
     args.method = "post"
 
-    response = fabric_api.do_request(args)
-
-    return response
+    return fabric_api.do_request(args)
 
 
-def create_item_schedule(args, payload):
+def create_item_schedule(args: Namespace, payload: str) -> ApiResponse:
     """https://learn.microsoft.com/en-us/rest/api/fabric/core/job-scheduler/create-item-schedule?tabs=HTTP"""
-
     args.uri = (
         f"workspaces/{args.ws_id}/items/{args.item_id}/jobs/{args.jobType}/schedules"
     )
     args.method = "post"
 
-    response = fabric_api.do_request(args, data=payload)
-
-    return response
+    return fabric_api.do_request(args, data=payload)
 
 
-def update_item_schedule(args, payload):
+def update_item_schedule(args: Namespace, payload: str) -> ApiResponse:
     """https://learn.microsoft.com/en-us/rest/api/fabric/core/job-scheduler/update-item-schedule?tabs=HTTP"""
-
     args.uri = f"workspaces/{args.ws_id}/items/{args.item_id}/jobs/{args.jobType}/schedules/{args.schedule_id}"
     args.method = "patch"
 
-    response = fabric_api.do_request(args, data=payload)
-
-    return response
+    return fabric_api.do_request(args, data=payload)
 
 
-def get_item_schedule(args):
+def get_item_schedule(args: Namespace) -> ApiResponse:
     """https://learn.microsoft.com/en-us/rest/api/fabric/core/job-scheduler/get-item-schedule?tabs=HTTP"""
-
     args.uri = f"workspaces/{args.ws_id}/items/{args.item_id}/jobs/{args.jobType}/schedules/{args.schedule_id}"
     args.method = "get"
 
-    response = fabric_api.do_request(args)
-
-    return response
+    return fabric_api.do_request(args)
 
 
-def list_item_schedules(args):
+def list_item_schedules(args: Namespace) -> ApiResponse:
     """https://learn.microsoft.com/en-us/rest/api/fabric/core/job-scheduler/list-item-schedules?tabs=HTTP"""
-
     args.uri = (
         f"workspaces/{args.ws_id}/items/{args.item_id}/jobs/{args.jobType}/schedules"
     )
     args.method = "get"
 
-    response = fabric_api.do_request(args)
-
-    return response
+    return fabric_api.do_request(args)
 
 
-def list_item_runs(args):
+def list_item_runs(args: Namespace) -> ApiResponse:
     """https://github.com/MicrosoftDocs/fabric-rest-apis-docs/blob/live/docs-ref-autogen/fabric/core/Job-Scheduler/List-Item-Job-Instances.yml"""
-
     args.uri = f"workspaces/{args.ws_id}/items/{args.item_id}/jobs/instances"
     args.method = "get"
 
-    response = fabric_api.do_request(args)
-
-    return response
+    return fabric_api.do_request(args)

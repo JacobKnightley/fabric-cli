@@ -1,3 +1,5 @@
+from argparse import Namespace, _SubParsersAction
+
 from fabric_cli.commands.jobs import fab_jobs as jobs
 from fabric_cli.core import fab_constant
 from fabric_cli.utils import fab_error_parser as utils_error_parser
@@ -16,8 +18,9 @@ commands = {
 }
 
 
-def register_parser(subparsers):
-    parser = subparsers.add_parser("job", help=fab_constant.COMMAND_JOBS_DESCRIPTION)
+def register_parser(subparsers: _SubParsersAction) -> None:
+    parser = subparsers.add_parser(
+        "job", help=fab_constant.COMMAND_JOBS_DESCRIPTION)
     parser.set_defaults(func=show_help)
     jobs_subparsers = parser.add_subparsers(dest="jobs_command")
 
@@ -136,9 +139,9 @@ def register_parser(subparsers):
         dest="id",
         help="Job Schedule or Execution ID",
     )
-    #run_cancel_parser.add_argument(
+    # run_cancel_parser.add_argument(
     #    "--schedule", action="store_true", help="Schedule runs. Optional"
-    #)
+    # )
     run_cancel_parser.add_argument(
         "-w", "--wait", action="store_true", help="Wait for the job to cancel. Optional"
     )
@@ -186,7 +189,8 @@ def register_parser(subparsers):
     run_sch_parser.add_argument(
         "--end", metavar="", help="End date and time in UTC. Optional"
     )
-    run_sch_parser.add_argument("--days", metavar="", help="Days of the week. Optional")
+    run_sch_parser.add_argument(
+        "--days", metavar="", help="Days of the week. Optional")
     run_sch_parser.usage = f"{utils_error_parser.get_usage_prog(run_sch_parser)}"
     run_sch_parser.set_defaults(func=jobs.run_sch_command)
 
@@ -275,5 +279,6 @@ def register_parser(subparsers):
     run_status_parser.set_defaults(func=jobs.run_status_command)
 
 
-def show_help(args):
-    utils_ui.display_help(commands, custom_header=fab_constant.COMMAND_JOBS_DESCRIPTION)
+def show_help(args: Namespace) -> None:
+    utils_ui.display_help(
+        commands, custom_header=fab_constant.COMMAND_JOBS_DESCRIPTION)
