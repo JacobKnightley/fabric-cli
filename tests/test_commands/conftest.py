@@ -498,6 +498,25 @@ def mock_get_access_token(vcr_mode):
         yield
 
 
+@pytest.fixture(autouse=True)
+def mock_get_token_claim(request, vcr_mode):
+    if vcr_mode == "none":
+        # Use a marker "custom_upn" from the test node to override the default.
+        marker = request.node.get_closest_marker("token_claim")
+        token_claim = marker.args[0] if marker else "some claim"
+
+        def fake_get_token_claim(scope, claim_name):
+            return token_claim
+
+        fab_auth_instance = FabAuth()  # Singleton
+        with patch.object(
+            fab_auth_instance, "get_token_claim", side_effect=fake_get_token_claim
+        ) as mock:
+            yield mock
+    else:
+        yield
+
+
 @pytest.fixture(scope="class", autouse=True)
 def mock_time_sleep(vcr_mode):
     """

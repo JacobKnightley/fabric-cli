@@ -12,7 +12,11 @@ from fabric_cli.utils import fab_handle_context as handle_context
 
 
 class TestOpen:
+
+    mocked_upn = "my.upn@example.com"
     # region Workspace
+
+    @pytest.mark.token_claim(mocked_upn)
     def test_open_workspace_success(
         self, workspace, mock_webbrowser_open_new, mock_questionary_print
     ):
@@ -25,12 +29,13 @@ class TestOpen:
 
         # Assert
         mock_webbrowser_open_new.assert_called_once_with(
-            f"{constant.WEB_URI}/{workspace_id}/list?experience={constant.FAB_DEFAULT_OPEN_EXPERIENCE_FABRIC}"
+            f"{constant.WEB_URI}/{workspace_id}/list?experience={constant.FAB_DEFAULT_OPEN_EXPERIENCE_FABRIC}&upn={self.mocked_upn}"
         )
 
     # endregion
 
     # region Item
+    @pytest.mark.token_claim(mocked_upn)
     def test_open_notebook_success(
         self, item_factory, mock_webbrowser_open_new, mock_questionary_print
     ):
@@ -46,7 +51,7 @@ class TestOpen:
 
         # Assert
         mock_webbrowser_open_new.assert_called_once_with(
-            f"{constant.WEB_URI}/{workspace_id}/{uri_mapping.get(ItemType.NOTEBOOK)}/{item_id}/?experience={constant.FAB_DEFAULT_OPEN_EXPERIENCE_FABRIC}"
+            f"{constant.WEB_URI}/{workspace_id}/{uri_mapping.get(ItemType.NOTEBOOK)}/{item_id}/?experience={constant.FAB_DEFAULT_OPEN_EXPERIENCE_FABRIC}&upn={self.mocked_upn}"
         )
 
     # endregion

@@ -1,6 +1,7 @@
 import json
 import os
 import uuid
+import jwt
 
 import msal
 from msal_extensions import (
@@ -322,6 +323,18 @@ class FabAuth:
         config.set_config(con.FAB_DEFAULT_AZ_ADMIN, "")
         config.set_config(con.FAB_DEFAULT_AZ_RESOURCE_GROUP, "")
         config.set_config(con.FAB_DEFAULT_AZ_LOCATION, "")
+
+    def get_token_claim(self, scope, claim_name):
+        token = self.get_access_token(scope, interactive_renew=False)
+
+        claim_value = None
+        if isinstance(token, str):
+            token = token.encode()  # Ensure bytes type
+            payload = jwt.decode(token, options={"verify_signature": False})
+            # https://learn.microsoft.com/en-us/entra/identity-platform/access-token-claims-reference
+            claim_value = payload.get(claim_name)
+
+        return claim_value
 
     @staticmethod
     def _verify_valid_guid_parameter(parameter_value, parameter_name):

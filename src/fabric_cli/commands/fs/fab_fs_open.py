@@ -48,6 +48,11 @@ def _open_in_browser(url, name):
             "Only supported with user authentication", COMMAND)
         return
     else:
+        upn = FabAuth().get_token_claim(fab_constant.SCOPE_FABRIC_DEFAULT, "upn")
+        if upn:
+            separator = "&" if "?" in url else "?"
+            url = f"{url}{separator}upn={upn}"
+
         webbrowser.open_new(url)
 
 
