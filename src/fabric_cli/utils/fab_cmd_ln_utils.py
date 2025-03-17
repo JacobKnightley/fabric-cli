@@ -1,14 +1,14 @@
 import json
 import re
+from argparse import Namespace
 from xml.sax.saxutils import escape
 
 from fabric_cli.core import fab_constant
 from fabric_cli.core.fab_exceptions import FabricCLIError
 
 
-def parse_json(args):
+def parse_json(args: Namespace) -> None:
     """Helper function to parse the --input argument into a correct json format"""
-
     # Normalize the content array to a single string without quotes
     normalized_content = " ".join(args.input).strip("\"'")
 
@@ -24,7 +24,7 @@ def parse_json(args):
         )
 
 
-def validate_shortcut_name(name):
+def validate_shortcut_name(name: str) -> None:
     invalid_chars = r"[\"\\:|<>*?.%+]"
     if re.search(invalid_chars, name):
         raise FabricCLIError(

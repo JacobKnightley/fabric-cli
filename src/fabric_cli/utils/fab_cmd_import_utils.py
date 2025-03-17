@@ -153,8 +153,7 @@ def _build_environment_payload(input_path: Any) -> dict:
             if "Setting" in full_path:
                 with open(full_path, "r") as file:
                     yaml_body = yaml.safe_load(file)
-                parts["sparkCompute"] = _convert_environment_compute_to_camel(
-                    yaml_body)
+                parts["sparkCompute"] = _convert_environment_compute_to_camel(yaml_body)
 
             # Spark libraries
             elif "Libraries" in full_path:
@@ -176,8 +175,7 @@ def _convert_environment_compute_to_camel(input_dict: dict) -> dict:
             # Convert the key to camelCase
             key_components = key.split("_")
             # Capitalize the first letter of each component except the first one
-            new_key = key_components[0] + \
-                "".join(x.title() for x in key_components[1:])
+            new_key = key_components[0] + "".join(x.title() for x in key_components[1:])
 
         # Recursively update dictionary values if they are dictionaries
         if isinstance(value, dict):

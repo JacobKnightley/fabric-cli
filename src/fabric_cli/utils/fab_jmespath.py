@@ -1,4 +1,5 @@
 import json
+from typing import Any, Optional
 
 import jmespath
 
@@ -8,10 +9,7 @@ from fabric_cli.core import fab_logger
 # https://redis.io/docs/latest/integrate/redis-data-integration/reference/jmespath-custom-functions/
 
 
-# Search
-
-
-def search(data, expression, verbose=False):
+def search(data: Any, expression: str, verbose: Optional[bool] = False) -> str | None:
     if not expression:
         max_depth = float("inf") if verbose else 4
         paths = _get_json_paths(data, max_depth=max_depth)
@@ -32,10 +30,7 @@ def search(data, expression, verbose=False):
                 return None
 
 
-# Replace
-
-
-def replace(data, expression, new_value):
+def replace(data: Any, expression: Any, new_value: Any) -> Any:
     """
     Replace the value of a property or subtree in a JSON structure using JMESPath.
 
@@ -98,6 +93,7 @@ def replace(data, expression, new_value):
     return data
 
 
+# Utils
 def _get_json_paths(json_obj, current_path="", depth=0, max_depth=4):
     paths = []
 

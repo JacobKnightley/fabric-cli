@@ -1,10 +1,10 @@
 import argparse
 
 import fabric_cli.commands.fs.fab_fs_cd as fab_cd
+from fabric_cli.core import fab_handle_context as handle_context
 from fabric_cli.core.fab_context import Context
 from fabric_cli.core.fab_hiearchy import Item, Tenant, Workspace
 from fabric_cli.core.fab_types import ItemType
-from fabric_cli.utils import fab_handle_context as handle_context
 
 
 class TestCD:

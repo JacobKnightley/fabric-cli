@@ -16,9 +16,9 @@ import fabric_cli.commands.jobs.fab_jobs_run_update as fab_jobs_run_update
 import fabric_cli.core.fab_state_config as state_config
 import fabric_cli.utils.fab_cmd_job_utils as utils_job
 from fabric_cli.core import fab_constant as constant
+from fabric_cli.core import fab_handle_context as handle_context
 from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.core.fab_types import ItemType, VirtualItemContainerType
-from fabric_cli.utils import fab_handle_context as handle_context
 from fabric_cli.utils import fab_storage as utils_storage
 
 
@@ -62,8 +62,10 @@ class TestJobs:
         assert calls[-1].args[0].split()[2] == "RunNotebook"
         assert calls[-1].args[0].split()[3] == "Manual"
         assert calls[-1].args[0].split()[4] == "Completed"
-    
-    def test_run_job_notebook_timeout(self, item_factory, mock_questionary_print, mock_print_warning):
+
+    def test_run_job_notebook_timeout(
+        self, item_factory, mock_questionary_print, mock_print_warning
+    ):
         # Get the current path of the notebook
         nb_path = os.path.join(
             os.path.dirname(os.path.realpath(__file__)),
@@ -100,7 +102,6 @@ class TestJobs:
         timeout_sec = int(match.group(2))
         assert timeout_sec >= 1
 
-
         # Get the job runs
         job_run_status(notebook.full_path, job_instance_id)
 
@@ -111,8 +112,9 @@ class TestJobs:
         assert calls[-1].args[0].split()[3] == "Manual"
         assert calls[-1].args[0].split()[4] == "Cancelled"
 
-    
-    def test_run_job_notebook_timeout_zero_sec(self, item_factory, mock_questionary_print, mock_print_warning):
+    def test_run_job_notebook_timeout_zero_sec(
+        self, item_factory, mock_questionary_print, mock_print_warning
+    ):
         # Get the current path of the notebook
         nb_path = os.path.join(
             os.path.dirname(os.path.realpath(__file__)),
@@ -139,7 +141,7 @@ class TestJobs:
         # All the calls in between are NotStarted or InProgress status
 
         # Assert that the a single call to the warning mock was the timeout message
-         # Assert that the a single call to the warning mock was the timeout message
+        # Assert that the a single call to the warning mock was the timeout message
         mock_print_warning.assert_called_once()
         w_calls = mock_print_warning.call_args_list
         regex = r"Job instance '(.*)' timed out after (.*) seconds"
@@ -149,7 +151,6 @@ class TestJobs:
         assert job_instance_id == instance_id
         timeout_sec = int(match.group(2))
         assert timeout_sec == 0
-
 
         # Get the job runs
         job_run_status(notebook.full_path, job_instance_id)
@@ -463,7 +464,9 @@ class TestJobs:
                 "type": "sparkJobDefinition",
                 "path": f"{fb_sjd.get_path_id()}/Main/{os.path.basename(exec_file_path)}",
             }
-            utils_storage.write_to_storage(export_path, payload, export=False, content_type="text/plain")
+            utils_storage.write_to_storage(
+                export_path, payload, export=False, content_type="text/plain"
+            )
         # Ref: https://learn.microsoft.com/en-us/fabric/data-engineering/spark-job-definition-api#update-the-spark-job-definition-item-with-the-onelake-url-of-the-main-definition-file-and-other-lib-files
         abfss_path = f"abfss://{fb_workspace.get_id()}@onelake.dfs.fabric.microsoft.com/{fb_sjd.get_id()}/Main/{os.path.basename(exec_file_path)}"
         set_cmd(

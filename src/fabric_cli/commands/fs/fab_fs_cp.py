@@ -92,7 +92,6 @@ def _copy_onelake_2_onelake(
 
 # Local to OneLake - Files and Folders
 
-
 def _copy_local_2_onelake(
     from_context: LocalPath, to_context: OneLakeItem, args: Namespace
 ) -> None:

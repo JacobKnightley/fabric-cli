@@ -3,7 +3,7 @@ from argparse import Namespace
 import pytest
 
 import fabric_cli.core.fab_auth as auth
-import fabric_cli.utils.fab_handle_context as handle_context
+import fabric_cli.core.fab_handle_context as handle_context
 import fabric_cli.utils.fab_mem_store as mem_store
 from fabric_cli.core import fab_constant
 from fabric_cli.core import fab_hiearchy as hierarchy
@@ -222,8 +222,7 @@ def test_get_command_context_absolute_invalid_item_name(monkeypatch):
 
     with pytest.raises(FabricCLIError) as e:
         handle_context.get_command_context(path)
-    assert str(
-        e.value.status_code) == fab_constant.WARNING_INVALID_SPECIAL_CHARACTERS
+    assert str(e.value.status_code) == fab_constant.WARNING_INVALID_SPECIAL_CHARACTERS
 
 
 def test_get_command_context_absolute_onelake(monkeypatch):
@@ -234,25 +233,22 @@ def test_get_command_context_absolute_onelake(monkeypatch):
         response.status_code = 200
         match path.split("/")[-1]:
             case "Tables" | "Files" | "TableMaintenance" | "MyDir" | "MyTable":
-                response.headers = {
-                    "x-ms-resource-type": "directory"
-                }
+                response.headers = {"x-ms-resource-type": "directory"}
             case "MySht":
                 response.headers = {
                     "x-ms-resource-type": "directory",
-                    "x-ms-onelake-shortcut-path": "true"
+                    "x-ms-onelake-shortcut-path": "true",
                 }
             case "MyFile.csv":
-                response.headers = {
-                    "x-ms-resource-type": "file"
-                }
+                response.headers = {"x-ms-resource-type": "file"}
             case _:
                 raise Exception("Invalid path")
 
         return response
 
     monkeypatch.setattr(
-        handle_context, "_get_onelake_details", mock_get_onelake_details)
+        handle_context, "_get_onelake_details", mock_get_onelake_details
+    )
 
     path = "/cliws4.Workspace/item1.Lakehouse/Tables/MyTable"
     local_context = handle_context.get_command_context(path)
@@ -412,8 +408,7 @@ def test_get_command_context_relative_workspace(monkeypatch):
 def test_get_command_context_relative_home_workspace_spn(monkeypatch):
     mock_get_fabric_ids(monkeypatch)
 
-    monkeypatch.setattr(auth.FabAuth(), "get_auth_mode",
-                        lambda: "service_principal")
+    monkeypatch.setattr(auth.FabAuth(), "get_auth_mode", lambda: "service_principal")
 
     path = "~"
     with pytest.raises(FabricCLIError) as e:
@@ -885,8 +880,7 @@ def test_get_command_context_missing_ws(monkeypatch):
     monkeypatch.setattr(auth.FabAuth(), "get_tenant", mock_get_tenant)
 
     def mock_get_workspace_id(tenant, workspace_name):
-        raise FabricCLIError("Workspace not found",
-                             fab_constant.ERROR_NOT_FOUND)
+        raise FabricCLIError("Workspace not found", fab_constant.ERROR_NOT_FOUND)
 
     monkeypatch.setattr(mem_store, "get_workspace_id", mock_get_workspace_id)
 
@@ -1069,8 +1063,7 @@ def test_virtual_items_missing(monkeypatch):
     mock_get_fabric_ids(monkeypatch)
 
     def mock_get_missing_virtual_item_id(virtual_item_container, sparkpool_name):
-        raise FabricCLIError("Sparkpool not found",
-                             fab_constant.ERROR_NOT_FOUND)
+        raise FabricCLIError("Sparkpool not found", fab_constant.ERROR_NOT_FOUND)
 
     monkeypatch.setattr(
         mem_store, "get_spark_pool_id", mock_get_missing_virtual_item_id

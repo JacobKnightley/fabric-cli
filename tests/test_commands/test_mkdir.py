@@ -16,6 +16,7 @@ from fabric_cli.client import (
     fab_api_managedprivateendpoint,
 )
 from fabric_cli.core import fab_constant as constant
+from fabric_cli.core import fab_handle_context as handle_context
 from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.core.fab_types import (
     ItemType,
@@ -23,7 +24,6 @@ from fabric_cli.core.fab_types import (
     VirtualItemContainerType,
     VirtualWorkspaceType,
 )
-from fabric_cli.utils import fab_handle_context as handle_context
 from tests.test_commands.data.models import EntityMetadata
 from tests.test_commands.data.static_test_data import get_static_data
 from tests.test_commands.processors import generate_random_string
@@ -1210,7 +1210,6 @@ class TestMkdir:
         vcr_instance,
         cassette_name,
     ):
-        # Create a gateway for the connection
         gateway_display_name = generate_random_string(vcr_instance, cassette_name)
         gateway_full_path = os.path.join(".gateways", gateway_display_name + ".Gateway")
         mkdir(

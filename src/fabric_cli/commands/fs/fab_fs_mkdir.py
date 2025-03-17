@@ -17,7 +17,9 @@ from fabric_cli.client import (
 from fabric_cli.client import fab_api_onelake as onelake_api
 from fabric_cli.client import fab_api_sparkpool as sparkpool_api
 from fabric_cli.client import fab_api_workspace as workspace_api
-from fabric_cli.core import fab_constant, fab_logger, fab_state_config
+from fabric_cli.core import fab_constant
+from fabric_cli.core import fab_handle_context as handle_context
+from fabric_cli.core import fab_logger, fab_state_config
 from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.core.fab_hiearchy import (
     FabricElement,
@@ -35,7 +37,6 @@ from fabric_cli.core.fab_types import (
     format_mapping,
 )
 from fabric_cli.utils import fab_cmd_mkdir_utils as mkdir_utils
-from fabric_cli.utils import fab_handle_context as handle_context
 from fabric_cli.utils import fab_mem_store as utils_mem_store
 from fabric_cli.utils import fab_ui as utils_ui
 from fabric_cli.utils import fab_util as utils

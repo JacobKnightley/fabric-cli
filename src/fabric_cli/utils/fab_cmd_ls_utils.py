@@ -1,4 +1,5 @@
 import json
+from argparse import Namespace
 
 from fabric_cli.client import fab_api_capacity as capacity_api
 from fabric_cli.client import fab_api_workspace as workspace_api
@@ -12,7 +13,7 @@ def get_sorted_workspaces(workspaces: list[Workspace]) -> list[dict[str, str]]:
     return sorted(sorted_workspaces, key=lambda item: item["name"])
 
 
-def get_capacities_and_workspaces(args):
+def get_capacities_and_workspaces(args: Namespace) -> tuple:
     capacities_response = capacity_api.list_capacities(args)
     capacities = {c["id"]: c for c in json.loads(capacities_response.text)["value"]}
 
@@ -36,7 +37,7 @@ def enrich_workspaces_with_details(
     return sorted_workspaces
 
 
-def update_entry_name_and_type(entry, local_path):
+def update_entry_name_and_type(entry: dict, local_path: str) -> None:
     original_name = entry["name"].split(f"/{local_path}")[-1].lstrip("/")
 
     if entry.get("isShortcut"):
@@ -53,9 +54,11 @@ def update_entry_name_and_type(entry, local_path):
         entry["type"] = "File"
 
 
-def get_domain_name_by_id(domains: list[VirtualWorkspaceItem], domain_id):
+def get_domain_name_by_id(
+    domains: list[VirtualWorkspaceItem], domain_id: str | None
+) -> str:
     if domain_id == None:
-        return None
+        return ""
     for domain in domains:
         if domain.get_id() == domain_id:
             return domain.get_short_name()

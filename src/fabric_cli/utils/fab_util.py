@@ -1,51 +1,51 @@
 import json
 import re
-from functools import wraps
+from argparse import Namespace
+from typing import Any, Optional
 
 from fabric_cli.client import fab_api_item as item_api
 from fabric_cli.commands.fs import fab_fs_export as fs_export
 from fabric_cli.core import fab_constant, fab_state_config
 from fabric_cli.core.fab_commands import Command
-from fabric_cli.core.fab_context import Context
 from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.core.fab_hiearchy import FabricElement, Item, OneLakeItem
 from fabric_cli.core.fab_types import ItemType, format_mapping
 
 
 # General utils
-def process_nargs(arg):
+def process_nargs(arg: str | list[str]) -> str:
     if isinstance(arg, list):
         return " ".join(arg).strip("\"'")
     return arg
 
 
-def remove_dot_suffix(path, dot_string_to_rm=".Shortcut"):
+def remove_dot_suffix(path: str, dot_string_to_rm: str = ".Shortcut") -> str:
     return path.replace(dot_string_to_rm, "").replace(dot_string_to_rm.lower(), "")
 
 
-def obtain_id_names_for_onelake(from_context: OneLakeItem, to_context: OneLakeItem):
+def obtain_id_names_for_onelake(
+    from_context: OneLakeItem, to_context: OneLakeItem
+) -> tuple:
     from_path_id, from_path_name = extract_paths(from_context)
     to_path_id, to_path_name = extract_paths(to_context)
 
     return from_path_id, from_path_name, to_path_id, to_path_name
 
 
-def extract_paths(context: FabricElement):
-
+def extract_paths(context: FabricElement) -> tuple:
     path_id = context.get_path_id().lstrip("/")
     path_name = context.get_path().lstrip("/")
-
     return path_id, path_name
 
 
-def get_dict_from_params(params, max_depth=2):
+def get_dict_from_params(params: str | list[str], max_depth: int = 2) -> dict:
     """
     Convert args to dict with a specified max nested level.
     Example:
     args.params = "key1.key2=value2,key1.key3=value3,key4=value4" -> {"key1": {"key2": "value2", "key3": "value3"}, "key4": "value4"}
     """
 
-    params_dict = {}
+    params_dict: dict = {}
     # Split the params using a regular expression that matches a comma that is not inside a pair of quotes, brackets or braces
     # Example key1.key2=hello,key2={"hello":"testing","bye":2},key3=[1,2,3],key4={"key5":"value5"}
     # Result ['key1.key2=hello', 'key2={"hello":"testing","bye":2}', 'key3=[1,2,3]', 'key4={"key5":"value5"}']
@@ -80,7 +80,9 @@ def get_dict_from_params(params, max_depth=2):
     return params_dict
 
 
-def get_dict_from_parameter(param, value, max_depth=2, current_depth=1):
+def get_dict_from_parameter(
+    param: str, value: str, max_depth: int = 2, current_depth: int = 1
+) -> dict:
     """
     Convert args to dict with a specified max nested level.
     Example:
@@ -99,7 +101,7 @@ def get_dict_from_parameter(param, value, max_depth=2, current_depth=1):
         return {param: clean_value}
 
 
-def merge_dicts(dict1, dict2):
+def merge_dicts(dict1: dict, dict2: dict) -> dict:
     """
     Merge two dictionaries.
     """
@@ -117,28 +119,29 @@ def merge_dicts(dict1, dict2):
     return dict1
 
 
-def remove_keys_from_dict(_dict, keys):
+def remove_keys_from_dict(_dict: dict, keys: list) -> dict:
     for key in keys:
         if key in _dict.keys():
             del _dict[key]
     return _dict
 
 
-def sort_items_by_config(ws_items: list[Item]) -> list[Item]:
+def sort_items_by_config(ws_items: list) -> list:
     if (
         fab_state_config.get_config(fab_constant.FAB_OUTPUT_ITEM_SORT_CRITERIA)
         == "bytype"
     ):
         return sorted(
             ws_items,
-            key=lambda item: (str(item.get_item_type().name),
-                              item.get_short_name()),
+            key=lambda item: (str(item.get_item_type().name), item.get_short_name()),
         )
     return sorted(ws_items, key=lambda item: item.get_short_name())
 
 
 # Item utils
-def get_item_with_definition(item: Item, args, decode=True, obtain_definition=True):
+def get_item_with_definition(
+    item: Item, args: Namespace, decode: Optional[bool] = True, obtain_definition: bool = True
+) -> dict:
 
     args.force = True
     args.ws_id = item.get_workspace_id()
@@ -167,21 +170,20 @@ def get_item_with_definition(item: Item, args, decode=True, obtain_definition=Tr
     return item_def
 
 
-def get_capacity_settings(params={}):
+def get_capacity_settings(
+    params: dict = {},
+) -> tuple:
 
     az_subscription_id = params.get(
         "subscriptionid",
-        fab_state_config.get_config(
-            fab_constant.FAB_DEFAULT_AZ_SUBSCRIPTION_ID),
+        fab_state_config.get_config(fab_constant.FAB_DEFAULT_AZ_SUBSCRIPTION_ID),
     )
     az_resource_group = params.get(
         "resourcegroup",
-        fab_state_config.get_config(
-            fab_constant.FAB_DEFAULT_AZ_RESOURCE_GROUP),
+        fab_state_config.get_config(fab_constant.FAB_DEFAULT_AZ_RESOURCE_GROUP),
     )
     az_default_location = params.get(
-        "location", fab_state_config.get_config(
-            fab_constant.FAB_DEFAULT_AZ_LOCATION)
+        "location", fab_state_config.get_config(fab_constant.FAB_DEFAULT_AZ_LOCATION)
     )
     az_default_admin = params.get(
         "admin", fab_state_config.get_config(fab_constant.FAB_DEFAULT_AZ_ADMIN)
@@ -218,19 +220,19 @@ def get_capacity_settings(params={}):
     )
 
 
-def get_external_data_share_name(item_name, eds_id):
+def get_external_data_share_name(item_name: str, eds_id: str) -> str:
     return item_name + "_" + eds_id.split("-")[0]
 
 
-def get_item_name_from_eds_name(eds_name):
+def get_item_name_from_eds_name(eds_name) -> str:
     parts = eds_name.split("_")
     item_name = "_".join(parts[:-1])
     return item_name
 
 
-def item_types_supporting_external_data_shares():
+def item_types_supporting_external_data_shares() -> list:
     return [ItemType.LAKEHOUSE, ItemType.KQL_DATABASE, ItemType.WAREHOUSE]
 
 
-def replace_bypath_to_byconnection():
+def replace_bypath_to_byconnection() -> bool:
     return True

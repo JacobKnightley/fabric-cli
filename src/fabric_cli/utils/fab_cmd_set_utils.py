@@ -6,7 +6,7 @@ from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.utils import fab_jmespath as utils_jmespath
 
 
-def validate_expression(expression, allowed_keys):
+def validate_expression(expression: str, allowed_keys: list[str]) -> None:
     if not any(
         expression == key or expression.startswith(f"{key}.") for key in allowed_keys
     ):
@@ -17,7 +17,7 @@ def validate_expression(expression, allowed_keys):
         )
 
 
-def ensure_notebook_dependency(decoded_item_def, query):
+def ensure_notebook_dependency(decoded_item_def: dict, query: str) -> dict:
     dependency_types = ["lakehouse", "warehouse", "environment"]
 
     for dep in dependency_types:
@@ -31,8 +31,9 @@ def ensure_notebook_dependency(decoded_item_def, query):
     return decoded_item_def
 
 
-def update_fabric_element(resource_def, query, input, decode_encode=False):
-
+def update_fabric_element(
+    resource_def: dict, query: str, input: str, decode_encode: bool = False
+) -> tuple[str, dict]:
     try:
         input = json.loads(input)
     except (TypeError, json.JSONDecodeError):
@@ -53,7 +54,7 @@ def update_fabric_element(resource_def, query, input, decode_encode=False):
     return json_payload, updated_def
 
 
-def extract_json_schema(schema, definition=True):
+def extract_json_schema(schema: dict, definition: bool = True) -> tuple:
     name_description_properties = {
         "displayName": schema.get("displayName", ""),
         "description": schema.get("description", ""),
@@ -67,8 +68,7 @@ def extract_json_schema(schema, definition=True):
     return definition_properties, name_description_properties
 
 
-def _encode_payload(item_def):
-
+def _encode_payload(item_def: dict) -> dict:
     is_ipynb = False
 
     # Check if item_def has the required structure
@@ -114,7 +114,7 @@ def _encode_payload(item_def):
     return item_def
 
 
-def _decode_payload(item_def):
+def _decode_payload(item_def: dict) -> dict:
     # Check if item_def has the required structure
     if "definition" in item_def and "parts" in item_def["definition"]:
         for part in item_def["definition"]["parts"]:

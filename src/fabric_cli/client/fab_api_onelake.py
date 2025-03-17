@@ -95,7 +95,7 @@ def touch_file(args: Namespace) -> ApiResponse:
 def append_file(
     args: Namespace,
     content: str,
-    position: str,
+    position: int,
     content_type: Optional[str] = "application/json",
 ) -> ApiResponse:
     """https://learn.microsoft.com/en-us/rest/api/storageservices/datalakestoragegen2/path/update?view=rest-storageservices-datalakestoragegen2-2019-12-12"""
@@ -107,7 +107,7 @@ def append_file(
     return fabric_api.do_request(args, data=content)
 
 
-def flush_file(args: Namespace, position: str) -> ApiResponse:
+def flush_file(args: Namespace, position: int) -> ApiResponse:
     """https://learn.microsoft.com/en-us/rest/api/storageservices/datalakestoragegen2/path/update?view=rest-storageservices-datalakestoragegen2-2019-12-12"""
     args.uri = f"{args.to_path}?action=flush&position={position}"
     args.method = "patch"

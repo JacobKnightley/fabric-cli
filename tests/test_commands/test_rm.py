@@ -15,9 +15,9 @@ from fabric_cli.client import (
     fab_api_managedprivateendpoint,
 )
 from fabric_cli.core import fab_constant as constant
+from fabric_cli.core import fab_handle_context as handle_context
 from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.core.fab_types import ItemType, VirtualItemContainerType
-from fabric_cli.utils import fab_handle_context as handle_context
 from tests.test_commands.data.models import EntityMetadata
 from tests.test_commands.data.static_test_data import get_static_data
 from tests.test_commands.processors import generate_random_string
@@ -70,8 +70,7 @@ class TestRM:
     ):
         # Setup
         # Create workspace
-        workspace_display_name = generate_random_string(
-            vcr_instance, cassette_name)
+        workspace_display_name = generate_random_string(vcr_instance, cassette_name)
         workspace_name = f"{workspace_display_name}.Workspace"
         workspace_full_path = f"/{workspace_name}"
         workspace = EntityMetadata(

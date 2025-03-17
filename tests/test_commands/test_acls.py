@@ -9,9 +9,9 @@ import fabric_cli.commands.acls.fab_acls_ls as fab_acls_ls
 import fabric_cli.commands.acls.fab_acls_rm as fab_acls_rm
 import fabric_cli.commands.acls.fab_acls_set as fab_acls_set
 from fabric_cli.core import fab_constant as constant
+from fabric_cli.core import fab_handle_context as handle_context
 from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.core.fab_types import ItemType
-from fabric_cli.utils import fab_handle_context as handle_context
 from tests.test_commands.data.static_test_data import get_static_data
 
 

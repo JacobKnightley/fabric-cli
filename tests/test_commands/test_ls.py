@@ -3,12 +3,12 @@ import os
 import time
 
 import fabric_cli.commands.fs.fab_fs_ls as fab_ls
+from fabric_cli.core import fab_handle_context as handle_context
 from fabric_cli.core.fab_types import (
     ItemType,
     VirtualItemContainerType,
-    VirtualWorkspaceType
+    VirtualWorkspaceType,
 )
-from fabric_cli.utils import fab_handle_context as handle_context
 from tests.test_commands.data.static_test_data import get_static_data
 
 
@@ -57,7 +57,7 @@ class TestLS:
         "type",
         "capacityId",
         "numberOfMemberGateways",
-        "version"
+        "version",
     ]
     _sparkpools_long_columns = [
         "id",
@@ -573,15 +573,14 @@ class TestLS:
 
     # endregion
 
-# region Connection
+    # region Connection
     def test_ls_connection_success(
         self,
         virtual_workspace_item_factory,
         mock_questionary_print,
     ):
         # Setup
-        connection = virtual_workspace_item_factory(
-            VirtualWorkspaceType.CONNECTION)
+        connection = virtual_workspace_item_factory(VirtualWorkspaceType.CONNECTION)
 
         # Test 1: without args
         ls(str(VirtualWorkspaceType.CONNECTION))
@@ -662,6 +661,7 @@ class TestLS:
         )
 
     # endregion
+
 
 # region Helper Methods
 def ls(path=[], long=False, all=False):

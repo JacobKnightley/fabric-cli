@@ -8,9 +8,9 @@ import fabric_cli.commands.fs.fab_fs_export as fab_export
 import fabric_cli.commands.fs.fab_fs_import as fab_import
 from fabric_cli.client import fab_api_item
 from fabric_cli.core import fab_constant
+from fabric_cli.core import fab_handle_context as handle_context
 from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.core.fab_types import ItemType
-from fabric_cli.utils import fab_handle_context as handle_context
 
 
 class TestImport:

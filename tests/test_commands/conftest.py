@@ -13,21 +13,21 @@ import fabric_cli.commands.fs.fab_fs_mkdir as fab_fs_mkdir
 import fabric_cli.commands.fs.fab_fs_rm as fab_fs_rm
 import fabric_cli.core.fab_state_config as state_config
 from fabric_cli.core import fab_constant
+from fabric_cli.core import fab_handle_context as handle_context
 from fabric_cli.core.fab_auth import FabAuth
 from fabric_cli.core.fab_types import (
     ItemType,
     VICMap,
     VirtualItemContainerType,
     VirtualWorkspaceType,
-    VWIMap
+    VWIMap,
 )
-from fabric_cli.utils import fab_handle_context as handle_context
 from tests.test_commands.data.models import EntityMetadata
 from tests.test_commands.data.static_test_data import get_static_data
 from tests.test_commands.processors import (
     generate_random_string,
     replace_names_in_request,
-    replace_names_in_response
+    replace_names_in_response,
 )
 
 FILTER_HEADERS = [
@@ -133,7 +133,9 @@ def _json_body_matcher(r1, r2):
     b2_definition = b2.get("definition", {})
     if isinstance(b1_definition, dict) and isinstance(b2_definition, dict):
         for definition_obj in (b1_definition, b2_definition):
-            if definition_obj.get("parts") and isinstance(definition_obj["parts"], list):
+            if definition_obj.get("parts") and isinstance(
+                definition_obj["parts"], list
+            ):
                 definition_obj["parts"].sort(key=lambda x: x.get("path", ""))
 
     assert b1 == b2, f"JSON body mismatch!\nGot: {b1}\nExpected: {b2}"
@@ -177,8 +179,7 @@ def workspace(vcr_instance):
         workspace_path = f"/{workspace_name}"
 
         mkdir(
-            workspace_path, params=[
-                f"capacityName={get_static_data().capacity.name}"]
+            workspace_path, params=[f"capacityName={get_static_data().capacity.name}"]
         )
         yield EntityMetadata(display_name, workspace_name, workspace_path)
         rm(workspace_path)
@@ -239,8 +240,7 @@ def virtual_item_factory(
         """
         generated_name = generate_random_string(vcr_instance, cassette_name)
         virtual_item_name = f"{generated_name}.{str(VICMap[type])}"
-        virtual_item_path = os.path.join(
-            workspace_path, str(type), virtual_item_name)
+        virtual_item_path = os.path.join(workspace_path, str(type), virtual_item_name)
 
         match type:
 
@@ -294,8 +294,7 @@ def virtual_item_factory(
                 mkdir(virtual_item_path, params)
 
         # Build the metadata for the created resource
-        metadata = EntityMetadata(
-            generated_name, virtual_item_name, virtual_item_path)
+        metadata = EntityMetadata(generated_name, virtual_item_name, virtual_item_path)
         if should_clean:
             created_virtual_items.append(metadata)
         return metadata
@@ -322,13 +321,11 @@ def workspace_factory(vcr_instance, cassette_name):
         workspace_path = f"/{workspace_name}"
 
         mkdir(
-            workspace_path, params=[
-                f"capacityName={get_static_data().capacity.name}"]
+            workspace_path, params=[f"capacityName={get_static_data().capacity.name}"]
         )
 
         # Build the metadata for the created resource
-        metadata = EntityMetadata(
-            generated_name, workspace_name, workspace_path)
+        metadata = EntityMetadata(generated_name, workspace_name, workspace_path)
         created_workspaces.append(metadata)
         return metadata
 
@@ -351,8 +348,7 @@ def virtual_workspace_item_factory(vcr_instance, cassette_name):
         # Use the test's specific recording file
         generated_name = generate_random_string(vcr_instance, cassette_name)
         virtual_workspace_name = f"{generated_name}.{str(VWIMap[type])}"
-        virtual_workspace_item_path = os.path.join(
-            str(type), virtual_workspace_name)
+        virtual_workspace_item_path = os.path.join(str(type), virtual_workspace_name)
         params = None
 
         match type:
@@ -427,8 +423,7 @@ def delete_cassette_if_record_mode_all(vcr_instance, cassette_name):
     :param cassette_name: The name of the cassette file.
     """
     if vcr_instance.record_mode == "all":
-        cassette_path = os.path.join(
-            vcr_instance.cassette_library_dir, cassette_name)
+        cassette_path = os.path.join(vcr_instance.cassette_library_dir, cassette_name)
         if os.path.exists(cassette_path):
             os.remove(cassette_path)
 
@@ -546,8 +541,7 @@ def setup_config_values_for_capacity():
     fab_default_az_location = state_config.get_config(
         fab_constant.FAB_DEFAULT_AZ_LOCATION
     )
-    fab_default_az_admin = state_config.get_config(
-        fab_constant.FAB_DEFAULT_AZ_ADMIN)
+    fab_default_az_admin = state_config.get_config(fab_constant.FAB_DEFAULT_AZ_ADMIN)
 
     # Setup new values
     state_config.set_config(
@@ -577,8 +571,7 @@ def setup_config_values_for_capacity():
     state_config.set_config(
         fab_constant.FAB_DEFAULT_AZ_LOCATION, fab_default_az_location
     )
-    state_config.set_config(
-        fab_constant.FAB_DEFAULT_AZ_ADMIN, fab_default_az_admin)
+    state_config.set_config(fab_constant.FAB_DEFAULT_AZ_ADMIN, fab_default_az_admin)
 
 
 # endregion

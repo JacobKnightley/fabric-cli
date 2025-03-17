@@ -3,10 +3,10 @@ from argparse import Namespace
 from fabric_cli.commands.labels import fab_labels_list_local as labels_list_local
 from fabric_cli.commands.labels import fab_labels_rm as labels_rm
 from fabric_cli.commands.labels import fab_labels_set as labels_set
+from fabric_cli.core import fab_handle_context as handle_context
 from fabric_cli.core.fab_commands import Command
 from fabric_cli.core.fab_decorators import handle_exceptions, set_command_context
 from fabric_cli.utils import fab_cmd_label_utils as utils_label
-from fabric_cli.utils import fab_handle_context as handle_context
 from fabric_cli.utils import fab_util as utils
 
 

@@ -4,7 +4,7 @@ from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.utils import fab_ui as utils_ui
 
 
-def load_json_from_path(file_path):
+def load_json_from_path(file_path: str) -> dict:
     try:
         with open(file_path, "r") as file:
             data = json.load(file)

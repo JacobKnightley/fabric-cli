@@ -6,10 +6,10 @@ from fabric_cli.commands.jobs import fab_jobs_run_list as jobs_run_list
 from fabric_cli.commands.jobs import fab_jobs_run_sch as jobs_run_sch
 from fabric_cli.commands.jobs import fab_jobs_run_status as jobs_run_status
 from fabric_cli.commands.jobs import fab_jobs_run_update as jobs_run_update
+from fabric_cli.core import fab_handle_context as handle_context
 from fabric_cli.core.fab_commands import Command
 from fabric_cli.core.fab_decorators import handle_exceptions, set_command_context
 from fabric_cli.utils import fab_cmd_job_utils as utils_job
-from fabric_cli.utils import fab_handle_context as handle_context
 from fabric_cli.utils import fab_ui as utils_ui
 
 

@@ -1,11 +1,12 @@
+from typing import Any, Dict
+
 from fabric_cli.core import fab_constant
 from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.core.fab_hiearchy import OneLakeItem
 from fabric_cli.core.fab_types import OneLakeItemType
 
 
-def add_table_props_to_args(args, context):
-
+def add_table_props_to_args(args: Any, context: OneLakeItem) -> None:
     if not isinstance(context, OneLakeItem):
         raise FabricCLIError(
             "Invalid path. Please provide a valid table path",
@@ -30,9 +31,8 @@ def add_table_props_to_args(args, context):
     args.schema = table_path[-2] if len(table_path) == 3 else None
 
 
-def convert_hours_to_dhhmmss(hours):
+def convert_hours_to_dhhmmss(hours: int) -> str:
     hours = int(hours)
-
     days = hours // 24
     hours_left = hours % 24
     minutes = 0
@@ -40,7 +40,7 @@ def convert_hours_to_dhhmmss(hours):
     return f"{days}:{hours_left:02}:{minutes:02}:{seconds:02}"
 
 
-def parse_table_format_argument(format_arg):
+def parse_table_format_argument(format_arg: str) -> dict:
     allowed_keys = {"format", "header", "delimiter"}
     parsed_values = {}
 
@@ -56,7 +56,9 @@ def parse_table_format_argument(format_arg):
         k, v = k.strip(), v.strip()
 
         if k not in allowed_keys:
-            raise FabricCLIError(f"Invalid key: '{k}'. Allowed keys are: {allowed_keys}")
+            raise FabricCLIError(
+                f"Invalid key: '{k}'. Allowed keys are: {allowed_keys}"
+            )
 
         # Strip quotes if present
         if (v.startswith("'") and v.endswith("'")) or (

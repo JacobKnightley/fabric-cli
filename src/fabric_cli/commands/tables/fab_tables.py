@@ -4,10 +4,10 @@ from argparse import Namespace
 from fabric_cli.commands.tables import fab_tables_load as tables_load
 from fabric_cli.commands.tables import fab_tables_opt as tables_opt
 from fabric_cli.commands.tables import fab_tables_schema as tables_schema
+from fabric_cli.core import fab_handle_context as handle_context
 from fabric_cli.core.fab_commands import Command
 from fabric_cli.core.fab_decorators import handle_exceptions, set_command_context
 from fabric_cli.utils import fab_cmd_table_utils as utils_table
-from fabric_cli.utils import fab_handle_context as handle_context
 from fabric_cli.utils import fab_ui as utils_ui
 
 

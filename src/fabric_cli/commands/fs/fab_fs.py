@@ -23,6 +23,7 @@ from fabric_cli.commands.fs import fab_fs_start as fs_start
 from fabric_cli.commands.fs import fab_fs_stop as fs_stop
 from fabric_cli.commands.fs import fab_fs_unassign as fs_unassign
 from fabric_cli.core import fab_constant
+from fabric_cli.core import fab_handle_context as handle_context
 from fabric_cli.core import fab_state_config as state_config
 from fabric_cli.core.fab_commands import Command
 from fabric_cli.core.fab_context import Context
@@ -35,7 +36,6 @@ from fabric_cli.core.fab_hiearchy import (
     VirtualWorkspaceItem,
     Workspace,
 )
-from fabric_cli.utils import fab_handle_context as handle_context
 from fabric_cli.utils import fab_ui as utils_ui
 
 COMMAND_GROUP = "fs"

@@ -1,4 +1,6 @@
 import json
+from argparse import Namespace
+from typing import Any, Optional
 
 from fabric_cli.client import fab_api_item as item_api
 from fabric_cli.client import fab_api_mirroring as mirroring_api
@@ -7,8 +9,9 @@ from fabric_cli.utils import fab_storage as utils_storage
 from fabric_cli.utils import fab_ui as utils_ui
 
 
-def query_and_export(data, args, file_name, debug=True):
-
+def query_and_export(
+    data: Any, args: Namespace, file_name: str, debug: Optional[bool] = True
+) -> None:
     json_path_response = utils_jmespath.search(data, args.query, args.verbose)
 
     if args.output:
@@ -17,8 +20,7 @@ def query_and_export(data, args, file_name, debug=True):
         utils_ui.print_grey(json_path_response)
 
 
-def get_environment_metadata(item_def, args):
-
+def get_environment_metadata(item_def: dict, args: Namespace) -> dict:
     # Fetch libraries for published
     args.ext_uri = "/libraries"
     try:
@@ -66,8 +68,7 @@ def get_environment_metadata(item_def, args):
     return item_def
 
 
-def get_mirroreddb_metadata(item_def, args):
-
+def get_mirroreddb_metadata(item_def: dict, args: Namespace) -> dict:
     # Fetch status
     try:
         status = mirroring_api.get_mirroring_status(args)

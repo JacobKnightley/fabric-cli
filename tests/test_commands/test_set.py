@@ -10,14 +10,14 @@ import fabric_cli.commands.fs.fab_fs_rm as fab_fs_rm
 import fabric_cli.commands.fs.fab_fs_set as fab_set
 import fabric_cli.core.fab_state_config as state_config
 from fabric_cli.core import fab_constant as constant
+from fabric_cli.core import fab_handle_context as handle_context
 from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.core.fab_types import (
     ItemType,
     ITMutablePropMap,
     VirtualItemContainerType,
-    VirtualWorkspaceType
+    VirtualWorkspaceType,
 )
-from fabric_cli.utils import fab_handle_context as handle_context
 from tests.test_commands.data.models import EntityMetadata
 
 

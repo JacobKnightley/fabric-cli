@@ -2,6 +2,7 @@ import json
 import re
 import time
 from argparse import Namespace
+from typing import Any, Optional
 
 from fabric_cli.client import fab_api_jobs as jobs_api
 from fabric_cli.core import fab_constant, fab_logger
@@ -11,7 +12,7 @@ from fabric_cli.core.fab_types import FabricJobType
 from fabric_cli.utils import fab_ui as utils_ui
 
 
-def add_item_props_to_args(args, context: Item):
+def add_item_props_to_args(args: Namespace, context: Item) -> None:
     # Add the item properties to the args
     args.ws_id = context.get_workspace_id()
     args.item_id = context.get_id()
@@ -20,8 +21,9 @@ def add_item_props_to_args(args, context: Item):
     args.jobType = context.get_job_type().value
 
 
-def build_config_from_args(args, item: Item, schedule=False):
-
+def build_config_from_args(
+    args: Namespace, item: Item, schedule: Optional[bool] = False
+):
     # Input and Params cannot be used at the same time because they affect the same property
     if getattr(args, "input", None) and (
         getattr(args, "params", None) or getattr(args, "config", None)
@@ -39,15 +41,16 @@ def build_config_from_args(args, item: Item, schedule=False):
         _process_config(args, item)
 
 
-def wait_for_job_completion(ws_id, item_id, job_ins_id, timeout=None):
-
+def wait_for_job_completion(
+    ws_id: str, item_id: str, job_ins_id: str, timeout: Optional[int] = None
+) -> None:
     args = Namespace()
     args.ws_id = ws_id
     args.item_id = item_id
     args.instance_id = job_ins_id
     attempts = 0
     status = "NotStarted"
-    total_wait_time:int = 0
+    total_wait_time: int = 0
     content = None
 
     # Wait for 5 second before the first attempt to internal bug in the API
@@ -57,7 +60,7 @@ def wait_for_job_completion(ws_id, item_id, job_ins_id, timeout=None):
 
     # Retry until the job is completed or the timeout is reached
     # We use the total_wait_time to check the timeout, since testing invalidates time.sleep
-    while timeout is None or total_wait_time < timeout: 
+    while timeout is None or total_wait_time < timeout:
         interval = int((2**attempts - 1) / 2 if attempts > 0 else 0)
         time.sleep(interval)
         _t1 = time.time()
@@ -99,8 +102,9 @@ def wait_for_job_completion(ws_id, item_id, job_ins_id, timeout=None):
                 return
         attempts += 1
 
-    raise TimeoutError(f"Job instance '{job_ins_id}' timed out after {total_wait_time} seconds")
-    
+    raise TimeoutError(
+        f"Job instance '{job_ins_id}' timed out after {total_wait_time} seconds"
+    )
 
 
 def _extract_times(times: str) -> list[str]:
@@ -140,7 +144,7 @@ def _extract_days(days: str) -> list[str]:
     return day_list
 
 
-def _process_schedule_args(args):
+def _process_schedule_args(args: Namespace) -> None:
     if getattr(args, "configuration", None):
         if (
             args.enable
@@ -219,7 +223,7 @@ def _process_schedule_args(args):
         )
 
 
-def _process_input(args):
+def _process_input(args: Namespace) -> None:
     # Normalize the content array to a single string without quotes in case is an list
     if getattr(args, "input", None):
         if isinstance(args.input, list):
@@ -250,7 +254,7 @@ def _process_input(args):
         args.input = None
 
 
-def _process_config(args, item: Item):
+def _process_config(args: Namespace, item: Item) -> None:
     if getattr(args, "config", None):
         if item.get_job_type() != FabricJobType.RUN_NOTEBOOK:
             raise FabricCLIError(
@@ -292,7 +296,7 @@ def _process_config(args, item: Item):
         args.config = None
 
 
-def _process_notebook_param(type, value):
+def _process_notebook_param(type: str, value: str) -> dict:
     # Cast the value to the correct type
     # https://learn.microsoft.com/en-us/fabric/data-engineering/author-execute-notebook#reference-run-a-notebook
     # Supported types: string, int, float, bool
@@ -312,7 +316,7 @@ def _process_notebook_param(type, value):
             )
 
 
-def _process_pipeline_param(type, value):
+def _process_pipeline_param(type: str, value: str) -> Any:
     # Cast the value to the correct type
     # https://learn.microsoft.com/en-us/fabric/data-engineering/author-execute-pipeline#reference-run-a-pipeline
     # Supported types: string, int, float, bool, array, object, secureString
@@ -334,7 +338,7 @@ def _process_pipeline_param(type, value):
             )
 
 
-def _process_params(args, item: Item):
+def _process_params(args: Namespace, item: Item) -> None:
     if getattr(args, "params", None):
         if isinstance(args.params, list):
             norm_params = " ".join(args.params)

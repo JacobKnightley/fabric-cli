@@ -2,17 +2,23 @@ import json
 import os
 from argparse import Namespace
 from datetime import datetime
+from typing import Any, Optional
 
 from fabric_cli.client import fab_api_onelake as onelake_api
 from fabric_cli.core import fab_constant
+from fabric_cli.core import fab_handle_context as handle_context
 from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.core.fab_hiearchy import Item, OneLakeItem
 from fabric_cli.core.fab_types import ItemType
-from fabric_cli.utils import fab_handle_context as handle_context
 from fabric_cli.utils import fab_ui as utils_ui
 
 
-def write_to_storage(export_path, data, export=False, content_type="application/json"):
+def write_to_storage(
+    export_path: dict,
+    data: Any,
+    export: Optional[bool] = False,
+    content_type: Optional[str] = "application/json",
+) -> None:
     if export_path["type"] == "lakehouse":
         _write_to_lakehouse(export_path["path"], data, export)
     elif export_path["type"] == "local":
@@ -21,8 +27,7 @@ def write_to_storage(export_path, data, export=False, content_type="application/
         _write_to_sjd(export_path["path"], data, export, content_type)
 
 
-def _write_to_local(file_path, data, export):
-
+def _write_to_local(file_path: str, data: Any, export: Optional[bool] = True) -> None:
     file_path = os.path.normpath(file_path)
     file_dir = os.path.dirname(file_path)
 
@@ -56,8 +61,9 @@ def _write_to_local(file_path, data, export):
         raise IOError(f"Failed to write to local file: {e}")
 
 
-def _write_to_lakehouse(file_path, data, export):
-
+def _write_to_lakehouse(
+    file_path: str, data: Any, export: Optional[bool] = True
+) -> None:
     processed_data, is_json = _validate_json(data)
     if is_json:
         data = json.dumps(processed_data)
@@ -80,7 +86,12 @@ def _write_to_lakehouse(file_path, data, export):
         raise e
 
 
-def _write_to_sjd(file_path, data, export, content_type="application/json"):
+def _write_to_sjd(
+    file_path: str,
+    data: Any,
+    export: Optional[bool] = True,
+    content_type: Optional[str] = "application/json",
+) -> None:
 
     args = Namespace()
     args.to_path = file_path
@@ -95,7 +106,7 @@ def _write_to_sjd(file_path, data, export, content_type="application/json"):
 
 
 # Utils
-def _validate_json(data):
+def _validate_json(data: Any) -> tuple:
     try:
         if isinstance(data, str):
             return json.loads(data), True
@@ -107,7 +118,7 @@ def _validate_json(data):
         return data, False
 
 
-def get_export_path(output_path):
+def get_export_path(output_path: str) -> dict:
     onelake_export_path = None
 
     try:
@@ -147,7 +158,7 @@ def get_export_path(output_path):
         )
 
 
-def get_import_path(input_path):
+def get_import_path(input_path: str) -> dict:
     onelake_import_path = None
     export_path = None
 
@@ -187,7 +198,7 @@ def get_import_path(input_path):
     return export_path
 
 
-def do_output(data, file_name, args):
+def do_output(data: Any, file_name: str, args: Namespace) -> None:
     export_path = get_export_path(args.output)
 
     export_path["path"] = _create_get_export_file_name(
@@ -203,7 +214,7 @@ def do_output(data, file_name, args):
     write_to_storage(export_path, data)
 
 
-def _create_get_export_file_name(path):
+def _create_get_export_file_name(path: str) -> str:
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
     file_name = f"get_{timestamp}"
     return os.path.join(path, file_name)

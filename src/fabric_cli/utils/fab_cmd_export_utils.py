@@ -5,7 +5,7 @@ import os
 from fabric_cli.utils import fab_storage as utils_storage
 
 
-def decode_payload(item_def):
+def decode_payload(item_def: dict) -> dict:
     # Check if item_def has the required structure
     if "definition" in item_def and "parts" in item_def["definition"]:
         for part in item_def["definition"]["parts"]:
@@ -31,7 +31,7 @@ def decode_payload(item_def):
                                 decoded_payload = json.loads(decoded_payload)
                         except UnicodeDecodeError:
                             # If it's binary, store the raw bytes
-                            decoded_payload = decoded_bytes
+                            decoded_payload = decoded_bytes  # type: ignore[assignment]
 
                         part["payload"] = decoded_payload
                         part["payloadType"] = "DecodeBase64"
@@ -48,12 +48,11 @@ def decode_payload(item_def):
     return item_def
 
 
-def export_json_parts(definition, export_path):
+def export_json_parts(definition: dict, export_path: dict) -> None:
     """
     Export each 'payload' in the 'parts' array to a file named based on 'path' in 'parts'.
     The 'payload' content will be saved as the file's content.
     """
-
     original_path = export_path["path"]
 
     if export_path["type"] == "local":
@@ -70,7 +69,7 @@ def export_json_parts(definition, export_path):
         utils_storage.write_to_storage(export_path, payload, export=True)
 
 
-def clean_notebook_cells(ntbk_json, tags_to_clean):
+def clean_notebook_cells(ntbk_json: dict, tags_to_clean: list) -> dict:
     for cell in ntbk_json["definition"]["parts"][0]["payload"]["cells"]:
         for tag in tags_to_clean:
             if tag in cell:

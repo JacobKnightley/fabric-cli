@@ -1,10 +1,11 @@
 import argparse
+from typing import Optional
 
 from fabric_cli.core import fab_logger
 from fabric_cli.utils import fab_ui as utils_ui
 
 
-def invalid_choice(self, message=None):
+def invalid_choice(self, message: Optional[str] = None) -> None:
     try:
         # Get the current subparser command from the context
         command_name = self.prog.split()[-1]
@@ -44,17 +45,17 @@ def invalid_choice(self, message=None):
             fab_logger.log_warning(message)
 
 
-def unrecognized_arguments(message):
+def unrecognized_arguments(message: str) -> None:
     _, unrecognized_args = message.split(":", 1)
     fab_logger.log_warning(f"unknown shorthand flag: {unrecognized_args}")
 
 
-def missing_required_arguments(message):
+def missing_required_arguments(message: str) -> None:
     _, required_args = message.split(":", 1)
     fab_logger.log_warning(f"missing arg(s): {required_args}")
 
 
-def invalid_for_command_line_mode():
+def invalid_for_command_line_mode() -> None:
     fab_logger.log_warning("invalid command usage")
     custom_message = (
         f"Usage:  fab -c '<command> <subcommand> [flags]' or enter interactive mode\n"
@@ -62,7 +63,7 @@ def invalid_for_command_line_mode():
     utils_ui.print(custom_message)
 
 
-def get_usage_prog(parser):
+def get_usage_prog(parser: argparse.ArgumentParser) -> str:
     # Removes 'fab' from %(prog)s
     # Start with the command (like "acl ls" or "acl dir")
     command_part = " ".join(parser.prog.split()[1:])
