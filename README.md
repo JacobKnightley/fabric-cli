@@ -43,10 +43,34 @@ Fabric CLI supports interactive and service principal [authentication](./docs/ex
 $ fab auth login (command line mode) or auth login (interactive mode)
 ```
 
-To use service principal authentication, run:
+To use service principal authentication with secret, run:
 
 ```bash
-fab auth login [-u <client_id>] [-p <client_secret>]  [--tenant <tenant_id>]
+fab auth login [-u <client_id>] [-p <client_secret>] [--tenant <tenant_id>]
+```
+
+To use service principal authentication with certificate, run:
+
+```bash
+fab auth login [-u <client_id>] [--certificate </path/to/certificate.[pem|p12|pfx]>] [--tenant <tenant_id>]
+```
+
+To use service principal authentication with certificate and certificate password, run:
+
+```bash
+fab auth login [-u <client_id>] [--certificate </path/to/certificate.[pem|p12|pfx]>] [-p <certificate_secret>] [--tenant <tenant_id>]
+```
+
+To use system assigned managed identity authentication, run:
+
+```bash
+fab auth login --identity
+```
+
+To use user assigned managed identity authentication, run:
+
+```bash
+fab auth login --identity [-u <client_id>]
 ```
 
 ## Support

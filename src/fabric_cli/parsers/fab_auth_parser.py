@@ -26,7 +26,11 @@ def register_parser(subparsers):
         "# command_line mode",
         "$ fab auth login\n",
         "# command_line mode using service principal auth",
-        "$ fab -c 'auth login -u <client_id> -p <client_secret> --tenant <tenant_id>'",
+        "$ fab -c 'auth login -u <client_id> -p <client_secret> --tenant <tenant_id>'\n",
+        "# command_line mode using system assigned managed identity auth",
+        "$ fab -c 'auth login --identity'\n",
+        "# command_line mode using user assigned managed identity auth",
+        "$ fab -c 'auth login -i -u <client_id>",
     ]
 
     login_parser = auth_subparsers.add_parser(
@@ -39,14 +43,14 @@ def register_parser(subparsers):
         "--username",
         metavar="",
         required=False,
-        help="Service principal ID. Optional, only for service principal auth",
+        help="Client ID. Optional, only for service principal or system assigned managed identity auth",
     )
     login_parser.add_argument(
         "-p",
         "--password",
         metavar="",
         required=False,
-        help="Service principal secret. Optional, only for service principal auth",
+        help="Client password. Optional, only for service principal auth",
     )
     login_parser.add_argument(
         "-t",
@@ -54,6 +58,19 @@ def register_parser(subparsers):
         metavar="",
         required=False,
         help="Tenant ID. Optional, only for  service principal auth",
+    )
+    login_parser.add_argument(
+        "-i",
+        "--identity",
+        required=False,
+        action="store_true",
+        help="Use managed identity. Optional, only for managed identity auth",
+    )
+    login_parser.add_argument(
+        "--certificate",
+        metavar="",
+        required=False,
+        help="Path to the pem certificate file. Optional, only for service principal auth",
     )
 
     login_parser.usage = f"{utils_error_parser.get_usage_prog(login_parser)}"

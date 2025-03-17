@@ -28,6 +28,8 @@ FAB_TOKEN_ONELAKE = "fab_token_onelake"
 FAB_TOKEN_AZURE = "fab_token_azure"
 FAB_SPN_CLIENT_ID = "fab_spn_client_id"
 FAB_SPN_CLIENT_SECRET = "fab_spn_client_secret"
+FAB_SPN_CERT_PATH = "fab_spn_cert_path"
+FAB_SPN_CERT_PASSWORD = "fab_spn_cert_password"
 FAB_TENANT_ID = "fab_tenant_id"
 
 FAB_REFRESH_TOKEN = "fab_refresh_token"
@@ -37,7 +39,7 @@ FAB_AUTH_MODE = "fab_auth_mode"
 AUTH_KEYS = {
     FAB_TENANT_ID: [],
     FAB_AUTHORITY: [],
-    FAB_AUTH_MODE: ["user", "service_principal"],
+    FAB_AUTH_MODE: ["user", "service_principal", "managed_identity"],
 }
 
 # Other constants
@@ -174,6 +176,11 @@ ERROR_ALREADY_EXISTS = "AlreadyExists"
 ERROR_MAX_RETRIES_EXCEEDED = "MaxRetriesExceeded"
 ERROR_ALREADY_RUNNING = "AlreadyRunning"
 ERROR_NOT_RUNNING = "NotRunning"
+ERROR_INVALID_ACCESS_MODE = "InvalidAccessMode"
+ERROR_ENCRYPTION_FAILED = "EncryptionFailed"
+ERROR_INVALID_CERTIFICATE = "InvalidCertificate"
+ERROR_INVALID_CERTIFICATE_PATH = "InvalidCertificatePath"
+ERROR_INVALID_GIUD = "InvalidGuid"
 UNSUPPORTED_ITEM_TYPE = "UnsupportedItemType"
 
 # Exit codes

@@ -1,0 +1,183 @@
+import pytest
+from fabric_cli.core.fab_auth import FabAuth
+from tempfile import TemporaryDirectory
+
+from fabric_cli.core import fab_constant as con
+from fabric_cli.core.fab_exceptions import FabricCLIError
+
+
+def clear_environment_variables(monkeypatch):
+    monkeypatch.delenv("FAB_TENANT_ID", raising=False)
+    monkeypatch.delenv("FAB_SPN_CLIENT_ID", raising=False)
+    monkeypatch.delenv("FAB_SPN_CLIENT_SECRET", raising=False)
+    monkeypatch.delenv("FAB_SPN_CERT_PATH", raising=False)
+    monkeypatch.delenv("FAB_SPN_CERT_PASSWORD", raising=False)
+    monkeypatch.delenv("FAB_TOKEN", raising=False)
+    monkeypatch.delenv("FAB_TOKEN_ONELAKE", raising=False)
+    monkeypatch.delenv("FAB_TOKEN_AZURE", raising=False)
+
+
+def test_load_pem_certificate(monkeypatch):
+    # This test is to check if the function loads the certificate correctly
+    cert_path = "tests/test_core/data/sample_cert.pem"
+    cert_password = None
+    # Clear environment variables
+    clear_environment_variables(monkeypatch)
+
+    with TemporaryDirectory() as temp_dir:
+        # Path the config.config_location to the temp_dir
+        monkeypatch.setattr("fabric_cli.core.fab_state_config.config_location", lambda: temp_dir)        
+
+        auth = FabAuth()
+
+        cert = auth._parse_certificate(cert_path, cert_password)
+        assert "private_key" in cert
+        assert "thumbprint" in cert
+
+
+def test_load_pem_certificate_invalid(monkeypatch):
+    # This test is to check if the function raises an error when loading the certificate with an invalid password
+    cert_path = "tests/test_core/data/invalid_cert_pass.pem"
+    cert_password = "abcd"
+    expected_exception = FabricCLIError(
+        status_code=con.ERROR_INVALID_CERTIFICATE,
+        message="Failed to read certificate file: Valid PEM but no BEGIN CERTIFICATE/END CERTIFICATE delimiters. Are you sure this is a certificate?",
+    )
+    # Clear environment variables
+    clear_environment_variables(monkeypatch)
+    with TemporaryDirectory() as temp_dir:
+        # Path the config.config_location to the temp_dir
+        monkeypatch.setattr("fabric_cli.core.fab_state_config.config_location", lambda: temp_dir)        
+
+        auth = FabAuth()
+
+        with pytest.raises(FabricCLIError) as e:
+            auth._parse_certificate(cert_path, cert_password)
+        
+        assert e.value.status_code == expected_exception.status_code
+        assert e.value.message == expected_exception.message
+
+
+def test_load_pem_certificate_with_password(monkeypatch):
+    # This test is to check if the function loads the certificate correctly with password
+    # To generate the sample_cert_pass.pem file, use the following command:
+    # openssl req -x509 -newkey rsa:4096 -keyout key.pem -out cert.pem
+    # cat key.pem cert.pem > sample_cert_pass.pem
+    cert_path = "tests/test_core/data/sample_cert_pass.pem"
+    cert_password = "abcd"
+    # Clear environment variables
+    clear_environment_variables(monkeypatch)
+    with TemporaryDirectory() as temp_dir:
+        # Path the config.config_location to the temp_dir
+        monkeypatch.setattr("fabric_cli.core.fab_state_config.config_location", lambda: temp_dir)        
+
+        auth = FabAuth()
+
+        cert = auth._parse_certificate(cert_path, cert_password)
+        assert "private_key" in cert
+        assert "thumbprint" in cert
+
+
+def test_load_pem_certificate_with_invalid_password(monkeypatch):
+    # This test is to check if the function raises an error when loading the certificate with an invalid password
+    cert_path = "tests/test_core/data/sample_cert.pem"
+    cert_password = "invalid_password"
+    expected_exception = FabricCLIError(
+        status_code=con.ERROR_INVALID_CERTIFICATE,
+        message="Failed to read certificate file: Password was given but private key is not encrypted.",
+    )
+    # Clear environment variables
+    clear_environment_variables(monkeypatch)
+    with TemporaryDirectory() as temp_dir:
+        # Path the config.config_location to the temp_dir
+        monkeypatch.setattr("fabric_cli.core.fab_state_config.config_location", lambda: temp_dir)        
+
+        auth = FabAuth()
+
+        with pytest.raises(FabricCLIError) as e:
+            auth._parse_certificate(cert_path, cert_password)
+        
+        assert e.value.status_code == expected_exception.status_code
+        assert e.value.message == expected_exception.message
+
+
+def test_load_pem_certificate_with_invalid_path(monkeypatch):
+    # This test is to check if the function raises an error when loading the certificate with an invalid path
+    cert_path = "invalid_path/sample_cert.pem"
+    cert_password = None
+    excepted_exception = FabricCLIError(
+        status_code=con.ERROR_INVALID_CERTIFICATE,
+        message="Failed to read certificate file: [Errno 2] No such file or directory: 'invalid_path/sample_cert.pem'",
+    )
+    # Clear environment variables
+    clear_environment_variables(monkeypatch)
+    with TemporaryDirectory() as temp_dir:
+        # Path the config.config_location to the temp_dir
+        monkeypatch.setattr("fabric_cli.core.fab_state_config.config_location", lambda: temp_dir)        
+
+        auth = FabAuth()
+
+        with pytest.raises(FabricCLIError) as e:
+            auth._parse_certificate(cert_path, cert_password)
+        
+        assert str(e.value.status_code) == excepted_exception.status_code
+        assert e.value.message == excepted_exception.message
+
+
+def test_load_pfx_certificate(monkeypatch):
+    # This test is to check if the function loads the certificate correctly
+    cert_path = "tests/test_core/data/sample_cert.pfx"
+    cert_password = None
+    # Clear environment variables
+    clear_environment_variables(monkeypatch)
+    with TemporaryDirectory() as temp_dir:
+        # Path the config.config_location to the temp_dir
+        monkeypatch.setattr("fabric_cli.core.fab_state_config.config_location", lambda: temp_dir)        
+
+        auth = FabAuth()
+
+        cert = auth._parse_certificate(cert_path, cert_password)
+        assert "private_key" in cert
+        assert "thumbprint" in cert
+
+
+def test_load_pfx_certificate_with_password(monkeypatch):
+    # This test is to check if the function loads the certificate correctly with password
+    # To generate the sample_cert.pfx file, use the following command:
+    # openssl pkcs12 -export -in cert.pem -inkey key.pem -out sample_cert_pass.p12
+    cert_path = "tests/test_core/data/sample_cert_pass.p12"
+    cert_password = "abcd"
+    # Clear environment variables
+    clear_environment_variables(monkeypatch)
+    with TemporaryDirectory() as temp_dir:
+        # Path the config.config_location to the temp_dir
+        monkeypatch.setattr("fabric_cli.core.fab_state_config.config_location", lambda: temp_dir)        
+
+        auth = FabAuth()
+
+        cert = auth._parse_certificate(cert_path, cert_password)
+        assert "private_key" in cert
+        assert "thumbprint" in cert
+
+
+def test_load_pfx_certificate_with_invalid_password(monkeypatch):
+    # This test is to check if the function raises an error when loading the certificate with an invalid password
+    cert_path = "tests/test_core/data/sample_cert.pfx"
+    cert_password = "invalid_password"
+    expected_exception = FabricCLIError(
+        status_code=con.ERROR_INVALID_CERTIFICATE,
+        message="Failed to read certificate file: Failed to deserialize certificate in PEM or PKCS12 format",
+    )
+    # Clear environment variables
+    clear_environment_variables(monkeypatch)
+    with TemporaryDirectory() as temp_dir:
+        # Path the config.config_location to the temp_dir
+        monkeypatch.setattr("fabric_cli.core.fab_state_config.config_location", lambda: temp_dir)        
+
+        auth = FabAuth()
+
+        with pytest.raises(FabricCLIError) as e:
+            auth._parse_certificate(cert_path, cert_password)
+        
+        assert e.value.status_code == expected_exception.status_code
+        assert e.value.message == expected_exception.message
