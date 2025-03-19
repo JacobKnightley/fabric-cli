@@ -22,7 +22,7 @@ $ pipx install dist/fabric_cli-0.1.8-py3-none-any.whl
 ```
 
 ## Authentication
-Fabric CLI supports interactive and service principal [authentication](./docs/examples/auth_examples.md). To authenticate using user identity, run:
+Fabric CLI supports interactive, service principal and managed identity [authentication](./docs/examples/auth_examples.md). To authenticate using user identity, run:
 
 ```bash
 $ fab auth login
@@ -33,6 +33,11 @@ To use service principal authentication, run:
 
 ```bash
 $ fab auth login [-u <client_id>] [-p <client_secret>]  [--tenant <tenant_id>]
+```
+
+To use managed identity authentication, run:
+```bash
+$ fab auth login --identity
 ```
 
 ## Running your first command

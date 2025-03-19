@@ -328,8 +328,14 @@ $ auth login
 # command_line mode
 $ fab auth login
 
-# command_line mode using service principal auth
+# command_line mode using service principal auth with client secret
 $ fab auth login -u <client_id> -p <client_secret> --tenant <tenant_id>
+
+# command_line mode using service principal auth with certificate
+$ fab auth login [-u <client_id>] [--certificate </path/to/certificate.[pem|p12|pfx]>] [--tenant <tenant_id>]
+
+# command_line mode using managed identity auth
+$ fab auth login --identity
 ```
 **Note**: For Service Principal auth, ensure the following tenant settings are enabled: *"Allow service principals to use Power BI APIs"* and *"Users can access data stored in OneLake with external apps"*. The service principal must also have access to at least one workspace with an assigned role.
 

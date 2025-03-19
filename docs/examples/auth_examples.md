@@ -3,7 +3,9 @@
 Supported commands: `auth -h`
 
 - [Authenticating with User Credentials](#authenticating-with-user-credentials)
-- [Authenticating with Service Principal](#authenticating-with-service-principal)
+- [Authenticating with Service Principal and Secret](#authenticating-with-service-principal-and-secret)
+- [Authenticating with Service Principal and Certificate](#authenticating-with-service-principal-and-certificate)
+- [Authenticating with Managed Identity](#authenticating-with-managed-identity)
 - [Logging out](#logging-out)
 - [Checking authentication state](#checking-authentication-state)
 
@@ -20,17 +22,49 @@ fab:/$ auth login
 ? How would you like to authenticate Fabric CLI? Interactive with a web browser
 ```
 
-### Authenticating with Service Principal
-Log in to a Fabric account using Service Principal.
+### Authenticating with Service Principal and Secret
+Log in to a Fabric account using Service Principal and client secret.
 
 ```
 # interactive mode
 fab:/$ auth login
-? How would you like to authenticate Fabric CLI? Service principal authentication
+? How would you like to authenticate Fabric CLI? Service principal authentication with secret
 ! Ensure tenant setting is enabled for Service Principal auth
 
 # command_line mode
 ~$ fab auth login -u <client_id> -p <client_secret> --tenant <tenant_id>
+```
+
+### Authenticating with Service Principal and Certificate
+Log in to a Fabric account using Service Principal and certificate.
+
+```
+# interactive mode
+fab:/$ auth login
+? How would you like to authenticate Fabric CLI? Service principal authentication with certificate
+! Ensure tenant setting is enabled for Service Principal auth
+
+# command_line mode (without certificate password)
+~$ fab auth login [-u <client_id>] [--certificate </path/to/certificate.[pem|p12|pfx]>] [--tenant <tenant_id>]
+
+# command_line mode (with certificate password)
+~$ fab auth login [-u <client_id>] [--certificate </path/to/certificate.[pem|p12|pfx]>] [-p <certificate_secret>] [--tenant <tenant_id>]
+```
+
+### Authenticating with Managed Identity
+Log in to a Fabric account using System or User Assigned Managed Identity.
+
+```
+# interactive mode
+fab:/$ auth login
+? How would you like to authenticate Fabric CLI? Managed identity authentication
+! Ensure tenant setting is enabled for Service Principal auth
+
+# command_line mode (System Assigned)
+~$ fab auth login --identity
+
+# command_line mode (User Assigned)
+~$ fab auth login --identity [-u <client_id>]
 ```
 
 ### Logging out
