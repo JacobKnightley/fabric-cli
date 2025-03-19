@@ -70,9 +70,14 @@ def export_json_parts(definition: dict, export_path: dict) -> None:
 
 
 def clean_notebook_cells(ntbk_json: dict, tags_to_clean: list) -> dict:
-    for cell in ntbk_json["definition"]["parts"][0]["payload"]["cells"]:
-        for tag in tags_to_clean:
-            if tag in cell:
-                cell[tag] = []
+    if ("definition" in ntbk_json and
+            "parts" in ntbk_json["definition"] and
+            len(ntbk_json["definition"]["parts"]) > 0 and
+            "payload" in ntbk_json["definition"]["parts"][0] and
+            "cells" in ntbk_json["definition"]["parts"][0]["payload"]):
+        for cell in ntbk_json["definition"]["parts"][0]["payload"]["cells"]:
+            for tag in tags_to_clean:
+                if tag in cell:
+                    cell[tag] = []
 
     return ntbk_json
