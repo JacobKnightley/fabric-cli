@@ -64,7 +64,7 @@ def _set_config(key: str, value: Any, debug: bool = True) -> None:
             raise FabricCLIError("The provided path for valueis None, which is invalid")
 
         if not os.path.exists(value):
-            raise FabricCLIError("Invalid_path: No such file or directory")
+            raise FabricCLIError("No such file or directory", fab_constant.ERROR_INVALID_PATH)
 
     previous_mode = fab_state_config.get_config(key)
     fab_state_config.set_config(key, value)

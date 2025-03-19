@@ -69,6 +69,15 @@ class TestConfig:
         mock_print_done.assert_not_called()
         assert excinfo.value.status_code == constant.ERROR_INVALID_INPUT
 
+    def test_config_set_invalid_path_failure(self, mock_print_done):
+        # Execute command
+        with pytest.raises(FabricCLIError) as excinfo:
+            config_set(constant.FAB_LOCAL_DEFINITION_LABELS, "Invalid path")
+
+        # Assert
+        mock_print_done.assert_not_called()
+        assert excinfo.value.status_code == constant.ERROR_INVALID_PATH
+
     # endregion
 
     # region config GET
