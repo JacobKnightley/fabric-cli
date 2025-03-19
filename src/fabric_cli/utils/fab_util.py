@@ -1,7 +1,7 @@
 import json
 import re
 from argparse import Namespace
-from typing import Any, Optional
+from typing import Optional
 
 from fabric_cli.client import fab_api_item as item_api
 from fabric_cli.commands.fs import fab_fs_export as fs_export
@@ -133,7 +133,8 @@ def sort_items_by_config(ws_items: list) -> list:
     ):
         return sorted(
             ws_items,
-            key=lambda item: (str(item.get_item_type().name), item.get_short_name()),
+            key=lambda item: (str(item.get_item_type().name),
+                              item.get_short_name()),
         )
     return sorted(ws_items, key=lambda item: item.get_short_name())
 
@@ -176,14 +177,17 @@ def get_capacity_settings(
 
     az_subscription_id = params.get(
         "subscriptionid",
-        fab_state_config.get_config(fab_constant.FAB_DEFAULT_AZ_SUBSCRIPTION_ID),
+        fab_state_config.get_config(
+            fab_constant.FAB_DEFAULT_AZ_SUBSCRIPTION_ID),
     )
     az_resource_group = params.get(
         "resourcegroup",
-        fab_state_config.get_config(fab_constant.FAB_DEFAULT_AZ_RESOURCE_GROUP),
+        fab_state_config.get_config(
+            fab_constant.FAB_DEFAULT_AZ_RESOURCE_GROUP),
     )
     az_default_location = params.get(
-        "location", fab_state_config.get_config(fab_constant.FAB_DEFAULT_AZ_LOCATION)
+        "location", fab_state_config.get_config(
+            fab_constant.FAB_DEFAULT_AZ_LOCATION)
     )
     az_default_admin = params.get(
         "admin", fab_state_config.get_config(fab_constant.FAB_DEFAULT_AZ_ADMIN)

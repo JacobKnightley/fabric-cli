@@ -105,29 +105,22 @@ def test_display_help():
     }
 
     ui.display_help(commands)
-    ui.display_help(commands, custom_header=fab_constant.COMMAND_TABLES_DESCRIPTION)
+    ui.display_help(
+        commands, custom_header=fab_constant.COMMAND_TABLES_DESCRIPTION)
     ui.display_help([])
     ui.display_help(None)
 
 
 def test_print_api_response():
-    _response = Namespace()
-    _response.status_code = 200
-    _response.text = '{"key": "value"}'
+    _payload = Namespace()
+    _payload.status_code = 200
+    _payload.text = '{"key": "value"}'
+    _payload.headers = {"header": "value"}
 
-    ui.print_api_response(_response)
+    ui.print_api_response(_payload)
 
-    _response.headers = {"header": "value"}
-
-    ui.print_api_response(_response, headers=True)
-
-    with pytest.raises(JSONDecodeError):
-        _response.text = '{"malfored_json}'
-        ui.print_api_response(_response)
-
-    with pytest.raises(AttributeError):
-        del _response.status_code
-        ui.print_api_response(_response)
+    _payload_str = "guid"
+    ui.print_api_response(_payload_str)
 
 
 def test_print_entries_unix_style():

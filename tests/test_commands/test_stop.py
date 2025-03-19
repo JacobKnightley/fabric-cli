@@ -23,7 +23,8 @@ class TestStop:
         mock_questionary_confirm,
     ):
         # Setup
-        capacity = virtual_workspace_item_factory(VirtualWorkspaceType.CAPACITY)
+        capacity = virtual_workspace_item_factory(
+            VirtualWorkspaceType.CAPACITY)
         mock_print_done.reset_mock()
 
         # Execute command
@@ -44,7 +45,8 @@ class TestStop:
         self, virtual_workspace_item_factory, setup_config_values_for_capacity
     ):
         # Setup
-        capacity = virtual_workspace_item_factory(VirtualWorkspaceType.CAPACITY)
+        capacity = virtual_workspace_item_factory(
+            VirtualWorkspaceType.CAPACITY)
         stop(capacity.full_path)
 
         # Execute command
@@ -71,6 +73,8 @@ class TestStop:
         start(mirrored_db.full_path)
         mock_print_done.reset_mock()
 
+        # The status is starting, so we need to wait until it is running
+        time.sleep(30)
         # Execute command
         stop(mirrored_db.full_path)
 

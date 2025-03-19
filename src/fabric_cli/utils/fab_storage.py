@@ -44,12 +44,12 @@ def _write_to_local(file_path: str, data: Any, export: Optional[bool] = True) ->
         if is_json:
             if not export:
                 file_path += ".json"
-            with open(file_path, "w") as f:
-                json.dump(processed_data, f, indent=4)
+            with open(file_path, "w", encoding="utf-8") as f:
+                json.dump(processed_data, f, indent=4, ensure_ascii=False)
             if not export:
                 utils_ui.print_done("Export completed")
         else:
-            with open(file_path, "w") as f:
+            with open(file_path, "w", encoding="utf-8") as f:
                 f.write(
                     processed_data
                     if isinstance(processed_data, str)
@@ -70,7 +70,8 @@ def _write_to_lakehouse(
         if not export:
             file_path += ".json"
 
-    file_path = file_path.replace(".Workspace", "", 1).replace(".workspace", "", 1)
+    file_path = file_path.replace(
+        ".Workspace", "", 1).replace(".workspace", "", 1)
     args = Namespace()
     args.to_path = file_path
 
@@ -102,7 +103,8 @@ def _write_to_sjd(
             onelake_api.append_file(args, data, 0, content_type)
             onelake_api.flush_file(args, len(data))
     except Exception as e:
-        raise FabricCLIError(f"Cannot access '{file_path}'. No such file or directory")
+        raise FabricCLIError(
+            f"Cannot access '{file_path}'. No such file or directory")
 
 
 # Utils

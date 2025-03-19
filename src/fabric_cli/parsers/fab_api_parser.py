@@ -55,6 +55,14 @@ def register_parser(subparsers: _SubParsersAction) -> None:
         help="Additional headers in key=value format, separated by commas. Optional",
     )
     api_parser.add_argument(
+        "-q",
+        "--query",
+        metavar="",
+        nargs="+",
+        required=False,
+        help="JMESPath query to filter. Optional",
+    )
+    api_parser.add_argument(
         "--show_headers",
         action="store_true",
         help="Include headers in output. Optional",

@@ -135,6 +135,13 @@ def register_mv_parser(subparsers: _SubParsersAction) -> None:
                            type=str, help="Source path")
     mv_parser.add_argument("to_path", nargs="+", type=str, help="Target path")
     mv_parser.add_argument(
+        "-a",
+        "--all",
+        required=False,
+        action="store_true",
+        help="Move all. Optional",
+    )
+    mv_parser.add_argument(
         "-f", "--force", required=False, action="store_true", help="Force. Optional"
     )
 
@@ -161,6 +168,13 @@ def register_cp_parser(subparsers: _SubParsersAction) -> None:
     cp_parser.add_argument("from_path", nargs="+",
                            type=str, help="Source path")
     cp_parser.add_argument("to_path", nargs="+", type=str, help="Target path")
+    cp_parser.add_argument(
+        "-a",
+        "--all",
+        required=False,
+        action="store_true",
+        help="Copy all. Optional",
+    )
     cp_parser.add_argument(
         "-f", "--force", required=False, action="store_true", help="Force. Optional"
     )

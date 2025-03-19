@@ -17,14 +17,14 @@ Fabric CLI, or `fab`, is a command-line interface to Microsoft Fabric for use in
 To install using `pip`, you must have Python version 3.10 or later installed.
 
 ```bash
-$ pip install dist/fabric_cli-0.1.7-py3-none-any.whl
+$ pip install dist/fabric_cli-0.1.8-py3-none-any.whl
 ```
 
 #### pipx
 `pipx` installs into an isolated environment. You must have [pipx](https://github.com/pypa/pipx) installed.
 
 ```bash
-$ pipx install dist/fabric_cli-0.1.7-py3-none-any.whl
+$ pipx install dist/fabric_cli-0.1.8-py3-none-any.whl
 ```
 
 TODO container.
@@ -32,7 +32,7 @@ TODO container.
 ## Configuration
 
 - Run `fab auth login` to authenticate to Fabric. Alternatively, `fab` will respect the `FAB_TOKEN`, `FAB_TOKEN_ONELAKE` and `FAB_TOKEN_AZURE` [environment variables](/docs/environment.md).
-- `fab` supports two different usage modes: **interactive mode** and **command line mode** (default). In command line mode, you can run various commands by using `fab -c "<command>" -c "<command>"`. To enter interactive mode, set `fab -c "config set mode interactive"` and run `fab auth login`.
+- `fab` supports two different usage modes: **interactive mode** and **command line mode** (default). In command line mode, you can run various commands by using `fab <command> <subcommand> [flags]`. To enter interactive mode, set `fab config set mode interactive` and run `fab auth login`.
 - To set other setttings, use `fab config set <key> <value>`. Read more about [`fab config`](/docs/cheatsheet.md#fab-config) and [environment variables](/docs/environment.md).
 
 ## Authentication

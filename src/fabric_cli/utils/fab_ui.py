@@ -82,20 +82,14 @@ def print_progress(text, progress: Optional[str] = None) -> None:
         print_grey(f"∟ {text}")
 
 
-def print_api_response(response: Any, headers: Optional[bool] = False) -> None:
-    # Prints the API response in a readable format
-    print_grey(f"Status code: {response.status_code}")
-    if headers:
-        print_grey("Headers:")
-        pretty_headers = json.dumps(dict(response.headers), indent=2)
-        print_grey(pretty_headers)
-    if response.text.strip():  # Ensure it's not empty or just whitespace
-        data = json.loads(response.text)
-        pretty_json = json.dumps(data, indent=2)
-        print_grey("Response:")
+def print_api_response(payload: Any) -> None:
+    # Print the JSON payload in a readable format
+    try:
+        pretty_json = json.dumps(payload, indent=2)
         print_grey(pretty_json)
-    else:
-        print_grey("Response: (Empty)")
+    except (TypeError, json.JSONDecodeError):
+        # If the payload is not JSON, print it as plain text
+        print_grey(str(payload))
 
 
 # Prints - prompt_toolkit
@@ -104,7 +98,8 @@ def print_api_response(response: Any, headers: Optional[bool] = False) -> None:
 def print_done(text: str) -> None:
     # Escape the text to avoid HTML injection and parsing issues
     escaped_text = html.escape(text)
-    _safe_print_formatted_text(f"<ansigreen>*</ansigreen> {escaped_text}", escaped_text)
+    _safe_print_formatted_text(
+        f"<ansigreen>*</ansigreen> {escaped_text}", escaped_text)
 
 
 def print_warning(text: str, command: Optional[str] = None) -> None:
@@ -124,7 +119,8 @@ def print_warning(text: str, command: Optional[str] = None) -> None:
 def print_error(text_or_exception, command: Optional[str] = None) -> None:
     escaped_text = ""
     if isinstance(text_or_exception, FabricCLIError):
-        debug = fab_state_config.get_config(fab_constant.FAB_DEBUG_ENABLED) == "true"
+        debug = fab_state_config.get_config(
+            fab_constant.FAB_DEBUG_ENABLED) == "true"
         escaped_text = text_or_exception.formatted_message(debug)
     else:
         # Escape the text to avoid HTML injection and parsing issues
@@ -136,7 +132,8 @@ def print_error(text_or_exception, command: Optional[str] = None) -> None:
             f"<ansired>x</ansired> {command}: {escaped_text}", escaped_text
         )
     else:
-        _safe_print_formatted_text(f"<ansired>x</ansired> {escaped_text}", escaped_text)
+        _safe_print_formatted_text(
+            f"<ansired>x</ansired> {escaped_text}", escaped_text)
 
 
 def print_info(text, command: Optional[str] = None) -> None:
@@ -213,7 +210,8 @@ def print_entries_unix_style(
 
     if header:
         widths = [
-            max(len(field), max(get_visual_length(entry, field) for entry in _entries))
+            max(len(field), max(get_visual_length(entry, field)
+                for entry in _entries))
             for field in fields
         ]
 

@@ -57,7 +57,7 @@ FAB_DEBUG_ENABLED = "debug_enabled"
 FAB_ENCRYPTION_FALLBACK_ENABLED = "encryption_fallback_enabled"
 FAB_SHOW_HIDDEN = "show_hidden"
 FAB_LOCAL_DEFINITION_LABELS = "local_definition_labels"
-FAB_LOCAL_COMMAND_YAML = "local_command_yaml"
+# FAB_LOCAL_COMMAND_YAML = "local_command_yaml"
 FAB_DEFAULT_OPEN_EXPERIENCE = "default_open_experience"
 FAB_DEFAULT_CAPACITY = "default_capacity"
 FAB_DEFAULT_AZ_SUBSCRIPTION_ID = "default_az_subscription_id"
@@ -69,7 +69,6 @@ FAB_OUTPUT_ITEM_SORT_CRITERIA = "output_item_sort_criteria"
 # FAB_OUTPUT = "output"
 
 CONFIG_KEYS = {
-    # FAB_OUTPUT: ["json", "markdown", "plain"],
     FAB_CACHE_ENABLED: ["false", "true"],
     FAB_DEBUG_ENABLED: ["false", "true"],
     FAB_ENCRYPTION_FALLBACK_ENABLED: ["false", "true"],
@@ -78,7 +77,7 @@ CONFIG_KEYS = {
     FAB_MODE: [FAB_MODE_INTERACTIVE, FAB_MODE_COMMANDLINE],
     FAB_OUTPUT_ITEM_SORT_CRITERIA: ["byname", "bytype"],
     FAB_SHOW_HIDDEN: ["false", "true"],
-    FAB_LOCAL_COMMAND_YAML: [],
+    # FAB_LOCAL_COMMAND_YAML: [],
     FAB_DEFAULT_AZ_SUBSCRIPTION_ID: [],
     FAB_DEFAULT_AZ_RESOURCE_GROUP: [],
     FAB_DEFAULT_AZ_LOCATION: [],

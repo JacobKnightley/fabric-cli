@@ -179,7 +179,8 @@ def workspace(vcr_instance):
         workspace_path = f"/{workspace_name}"
 
         mkdir(
-            workspace_path, params=[f"capacityName={get_static_data().capacity.name}"]
+            workspace_path, params=[
+                f"capacityName={get_static_data().capacity.name}"]
         )
         yield EntityMetadata(display_name, workspace_name, workspace_path)
         rm(workspace_path)
@@ -240,7 +241,8 @@ def virtual_item_factory(
         """
         generated_name = generate_random_string(vcr_instance, cassette_name)
         virtual_item_name = f"{generated_name}.{str(VICMap[type])}"
-        virtual_item_path = os.path.join(workspace_path, str(type), virtual_item_name)
+        virtual_item_path = os.path.join(
+            workspace_path, str(type), virtual_item_name)
 
         match type:
 
@@ -294,7 +296,8 @@ def virtual_item_factory(
                 mkdir(virtual_item_path, params)
 
         # Build the metadata for the created resource
-        metadata = EntityMetadata(generated_name, virtual_item_name, virtual_item_path)
+        metadata = EntityMetadata(
+            generated_name, virtual_item_name, virtual_item_path)
         if should_clean:
             created_virtual_items.append(metadata)
         return metadata
@@ -321,11 +324,13 @@ def workspace_factory(vcr_instance, cassette_name):
         workspace_path = f"/{workspace_name}"
 
         mkdir(
-            workspace_path, params=[f"capacityName={get_static_data().capacity.name}"]
+            workspace_path, params=[
+                f"capacityName={get_static_data().capacity.name}"]
         )
 
         # Build the metadata for the created resource
-        metadata = EntityMetadata(generated_name, workspace_name, workspace_path)
+        metadata = EntityMetadata(
+            generated_name, workspace_name, workspace_path)
         created_workspaces.append(metadata)
         return metadata
 
@@ -348,7 +353,8 @@ def virtual_workspace_item_factory(vcr_instance, cassette_name):
         # Use the test's specific recording file
         generated_name = generate_random_string(vcr_instance, cassette_name)
         virtual_workspace_name = f"{generated_name}.{str(VWIMap[type])}"
-        virtual_workspace_item_path = os.path.join(str(type), virtual_workspace_name)
+        virtual_workspace_item_path = os.path.join(
+            str(type), virtual_workspace_name)
         params = None
 
         match type:
@@ -423,7 +429,8 @@ def delete_cassette_if_record_mode_all(vcr_instance, cassette_name):
     :param cassette_name: The name of the cassette file.
     """
     if vcr_instance.record_mode == "all":
-        cassette_path = os.path.join(vcr_instance.cassette_library_dir, cassette_name)
+        cassette_path = os.path.join(
+            vcr_instance.cassette_library_dir, cassette_name)
         if os.path.exists(cassette_path):
             os.remove(cassette_path)
 
@@ -495,21 +502,18 @@ def mock_get_access_token(vcr_mode):
 
 @pytest.fixture(autouse=True)
 def mock_get_token_claim(request, vcr_mode):
-    if vcr_mode == "none":
-        # Use a marker "custom_upn" from the test node to override the default.
-        marker = request.node.get_closest_marker("token_claim")
-        token_claim = marker.args[0] if marker else "some claim"
+    # Use a marker "custom_upn" from the test node to override the default.
+    marker = request.node.get_closest_marker("token_claim")
+    token_claim = marker.args[0] if marker else "some claim"
 
-        def fake_get_token_claim(scope, claim_name):
-            return token_claim
+    def fake_get_token_claim(scope, claim_name):
+        return token_claim
 
-        fab_auth_instance = FabAuth()  # Singleton
-        with patch.object(
-            fab_auth_instance, "get_token_claim", side_effect=fake_get_token_claim
-        ) as mock:
-            yield mock
-    else:
-        yield
+    fab_auth_instance = FabAuth()  # Singleton
+    with patch.object(
+        fab_auth_instance, "get_token_claim", side_effect=fake_get_token_claim
+    ) as mock:
+        yield mock
 
 
 @pytest.fixture(scope="class", autouse=True)
@@ -541,7 +545,8 @@ def setup_config_values_for_capacity():
     fab_default_az_location = state_config.get_config(
         fab_constant.FAB_DEFAULT_AZ_LOCATION
     )
-    fab_default_az_admin = state_config.get_config(fab_constant.FAB_DEFAULT_AZ_ADMIN)
+    fab_default_az_admin = state_config.get_config(
+        fab_constant.FAB_DEFAULT_AZ_ADMIN)
 
     # Setup new values
     state_config.set_config(
@@ -571,7 +576,8 @@ def setup_config_values_for_capacity():
     state_config.set_config(
         fab_constant.FAB_DEFAULT_AZ_LOCATION, fab_default_az_location
     )
-    state_config.set_config(fab_constant.FAB_DEFAULT_AZ_ADMIN, fab_default_az_admin)
+    state_config.set_config(
+        fab_constant.FAB_DEFAULT_AZ_ADMIN, fab_default_az_admin)
 
 
 # endregion

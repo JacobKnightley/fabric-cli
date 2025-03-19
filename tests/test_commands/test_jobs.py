@@ -69,11 +69,11 @@ class TestJobs:
         # Get the current path of the notebook
         nb_path = os.path.join(
             os.path.dirname(os.path.realpath(__file__)),
-            "data/sample_items/example.Notebook",
+            "data/sample_items/example_wait.Notebook",
         )
         notebook = item_factory(ItemType.NOTEBOOK, content_path=nb_path)
         # Execute command
-        job_run(notebook.full_path, timeout=2)
+        job_run(notebook.full_path, timeout=10)
 
         # Extract the arguments passed to the mock
         calls = mock_questionary_print.call_args_list
@@ -87,7 +87,7 @@ class TestJobs:
         assert re.match(regex, calls[1].args[0])
         job_instance_id = re.match(regex, calls[1].args[0]).group(1)
 
-        assert calls[2].args[0] == "∟ Timeout: 2 seconds"
+        assert calls[2].args[0] == "∟ Timeout: 10 seconds"
 
         # All the calls in between are NotStarted or Running status
 
@@ -166,7 +166,7 @@ class TestJobs:
         # Get the current path of the notebook
         nb_path = os.path.join(
             os.path.dirname(os.path.realpath(__file__)),
-            "data/sample_items/example.Notebook",
+            "data/sample_items/example_wait.Notebook",
         )
         notebook = item_factory(ItemType.NOTEBOOK, content_path=nb_path)
         # Execute command
@@ -186,7 +186,7 @@ class TestJobs:
 
         # Get the job status
         # Sleep to avoid rely => No notebook execution state found in database for the runId ...
-        time.sleep(2)
+        time.sleep(10)
         job_run_status(notebook.full_path, job_instance_id)
         # Assert that the last call to the mock was the completition message
         calls = mock_questionary_print.call_args_list
@@ -439,23 +439,27 @@ class TestJobs:
         )
 
     def test_run_spark_job(self, item_factory, mock_questionary_print):
-        data_path = os.path.join(os.path.dirname(os.path.realpath(__file__)), "data")
+        data_path = os.path.join(os.path.dirname(
+            os.path.realpath(__file__)), "data")
         sj_path = os.path.join(
             data_path, "sample_items", "Param_Test_SparkJob.SparkJobDefinition"
         )
-        spark_jd = item_factory(ItemType.SPARK_JOB_DEFINITION, content_path=sj_path)
+        spark_jd = item_factory(
+            ItemType.SPARK_JOB_DEFINITION, content_path=sj_path)
         fb_sjd = handle_context.get_command_context(spark_jd.full_path)
         fb_workspace = fb_sjd.get_parent()
 
         lakehouse = item_factory(ItemType.LAKEHOUSE)
-        lakehouse_id = handle_context.get_command_context(lakehouse.full_path).get_id()
+        lakehouse_id = handle_context.get_command_context(
+            lakehouse.full_path).get_id()
         set_cmd(
             spark_jd.full_path,
             "definition.parts[0].payload.defaultLakehouseArtifactId",
             lakehouse_id,
         )
         # Upload the main executable file to the Lakehouse
-        exec_file_path = os.path.join(data_path, "sample_code", "spark_job_simple.py")
+        exec_file_path = os.path.join(
+            data_path, "sample_code", "spark_job_simple.py")
         # Load the content of the file
         # Ref: https://learn.microsoft.com/en-us/fabric/data-engineering/spark-job-definition-api#upload-the-main-definition-file-and-other-lib-files
         with open(exec_file_path, "r") as file:
@@ -508,8 +512,10 @@ class TestJobs:
         notebook_id = fb_notebook.get_id()
         ws_id = fb_notebook.get_parent().get_id()
 
-        pipeline_path = os.path.join(items_path, "Param_Test_Pipeline.DataPipeline")
-        pipeline_content_path = os.path.join(pipeline_path, "pipeline-content.json")
+        pipeline_path = os.path.join(
+            items_path, "Param_Test_Pipeline.DataPipeline")
+        pipeline_content_path = os.path.join(
+            pipeline_path, "pipeline-content.json")
 
         # Load the pipeline json file, and update the notebookId and workspace
         pipeline_json = json.loads(open(pipeline_content_path).read())
@@ -521,7 +527,8 @@ class TestJobs:
         ] = ws_id
         json.dump(pipeline_json, open(pipeline_content_path, "w"))
 
-        pipeline = item_factory(ItemType.DATA_PIPELINE, content_path=pipeline_path)
+        pipeline = item_factory(ItemType.DATA_PIPELINE,
+                                content_path=pipeline_path)
 
         job_run(pipeline.full_path)
 
@@ -579,7 +586,8 @@ class TestJobs:
             os.path.dirname(os.path.realpath(__file__)),
             "data/sample_items/Param_Test_Pipeline.DataPipeline",
         )
-        pipeline_content_path = os.path.join(pipeline_path, "pipeline-content.json")
+        pipeline_content_path = os.path.join(
+            pipeline_path, "pipeline-content.json")
 
         # Load the pipeline json file, and update the notebookId and workspace
         pipeline_json = json.loads(open(pipeline_content_path).read())
@@ -591,7 +599,8 @@ class TestJobs:
         ] = ws_id
         json.dump(pipeline_json, open(pipeline_content_path, "w"))
 
-        pipeline = item_factory(ItemType.DATA_PIPELINE, content_path=pipeline_path)
+        pipeline = item_factory(ItemType.DATA_PIPELINE,
+                                content_path=pipeline_path)
 
         _params = [
             "string_param:string=new_value",
@@ -659,7 +668,8 @@ class TestJobs:
             os.path.dirname(os.path.realpath(__file__)),
             "data/sample_items/Param_Test_Pipeline.DataPipeline",
         )
-        pipeline_content_path = os.path.join(pipeline_path, "pipeline-content.json")
+        pipeline_content_path = os.path.join(
+            pipeline_path, "pipeline-content.json")
 
         # Load the pipeline json file, and update the notebookId and workspace
         pipeline_json = json.loads(open(pipeline_content_path).read())
@@ -671,7 +681,8 @@ class TestJobs:
         ] = ws_id
         json.dump(pipeline_json, open(pipeline_content_path, "w"))
 
-        pipeline = item_factory(ItemType.DATA_PIPELINE, content_path=pipeline_path)
+        pipeline = item_factory(ItemType.DATA_PIPELINE,
+                                content_path=pipeline_path)
 
         _params = ["string_param:string=new_value", "wrong_param:nonvalid=10"]
         with pytest.raises(FabricCLIError) as excinfo:
@@ -695,7 +706,8 @@ class TestJobs:
         lakehouse_id = fb_lakehouse.get_id()
         workspace_id = fb_lakehouse.get_parent().get_id()
         environment = item_factory(ItemType.ENVIRONMENT)
-        fb_environment = handle_context.get_command_context(environment.full_path)
+        fb_environment = handle_context.get_command_context(
+            environment.full_path)
         environment_id = fb_environment.get_id()
         spark_pool = virtual_item_factory(VirtualItemContainerType.SPARK_POOL)
 
