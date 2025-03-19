@@ -65,7 +65,7 @@ class TestMkdir:
         with pytest.raises(FabricCLIError) as ex:
             mkdir(paginatedReport.full_path)
 
-        assert ex.value.status_code == constant.UNSUPPORTED_ITEM_TYPE
+        assert ex.value.status_code == constant.ERROR_UNSUPPORTED_ITEM_TYPE
         assert (
             ex.value.message == "Requested item type 'PaginatedReport' is unsupported"
         )

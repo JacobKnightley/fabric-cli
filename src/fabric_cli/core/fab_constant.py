@@ -181,7 +181,8 @@ ERROR_ENCRYPTION_FAILED = "EncryptionFailed"
 ERROR_INVALID_CERTIFICATE = "InvalidCertificate"
 ERROR_INVALID_CERTIFICATE_PATH = "InvalidCertificatePath"
 ERROR_INVALID_GIUD = "InvalidGuid"
-UNSUPPORTED_ITEM_TYPE = "UnsupportedItemType"
+ERROR_UNSUPPORTED_ITEM_TYPE = "UnsupportedItemType"
+ERROR_DUPLICATE_GATEWAY_NAME = "DuplicateGatewayName"
 
 # Exit codes
 EXIT_CODE_SUCCESS = 0

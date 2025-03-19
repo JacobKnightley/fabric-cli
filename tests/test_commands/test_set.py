@@ -256,7 +256,7 @@ class TestSET:
         virtual_workspace_item_factory,
         mock_questionary_print,
         mock_print_done,
-        setup_config_values_for_capacity,
+        setup_config_values_for_capacity
     ):
         # Setup
         capacity = virtual_workspace_item_factory(VirtualWorkspaceType.CAPACITY)
@@ -342,9 +342,91 @@ class TestSET:
     # endregion
 
     # region Connection
+    @pytest.mark.parametrize("query, input", [("displayName", "randomConnection")])
+    def test_set_connection_success(
+        self,
+        query,
+        input,
+        virtual_workspace_item_factory,
+        mock_questionary_print,
+        mock_print_done,
+    ):
+        # Setup
+        connection = virtual_workspace_item_factory(
+            VirtualWorkspaceType.CONNECTION)
+
+        # Reset mocks
+        mock_questionary_print.reset_mock()
+        mock_print_done.reset_mock()
+
+        # Execute command
+        set(connection.full_path, query=query, input=input)
+
+        full_path_new = connection.full_path.replace(
+            connection.display_name, input)
+        # Assert
+        mock_print_done.assert_called_once()
+
+        get(full_path_new, query=query)
+        assert mock_questionary_print.call_args[0][0].lower() == input.lower()
+
+        # Clean up - update the full path of the renamed entities so the factory can clean them up
+        set(full_path_new, query=query, input=connection.display_name)
+
     # endregion
 
     # region Gateway
+    @pytest.mark.parametrize("query, input", [("displayName", "RandomGateway")])
+    def test_set_gateway_virtualNetwork_success(
+        self,
+        query,
+        input,
+        virtual_workspace_item_factory,
+        mock_questionary_print,
+        mock_print_done,
+    ):
+        # Setup
+        gateway = virtual_workspace_item_factory(VirtualWorkspaceType.GATEWAY)
+
+        # Reset mocks
+        mock_questionary_print.reset_mock()
+        mock_print_done.reset_mock()
+
+        # Execute command
+        set(gateway.full_path, query=query, input=input)
+
+        full_path_new = gateway.full_path.replace(gateway.display_name, input)
+        # Assert
+        mock_print_done.assert_called_once()
+
+        get(full_path_new, query=query)
+        assert mock_questionary_print.call_args[0][0].lower() == input.lower()
+
+        # Clean up - update the full path of the renamed entities so the factory can clean them up
+        set(full_path_new, query=query, input=gateway.display_name)
+
+    def test_set_gateway_duplicate_name_failure(
+        self,
+        virtual_workspace_item_factory,
+        mock_questionary_print,
+        mock_print_done,
+    ):
+        # Setup
+        gateway1 = virtual_workspace_item_factory(VirtualWorkspaceType.GATEWAY)
+        gateway2 = virtual_workspace_item_factory(VirtualWorkspaceType.GATEWAY)
+
+        # Reset mocks
+        mock_questionary_print.reset_mock()
+        mock_print_done.reset_mock()
+
+        with pytest.raises(FabricCLIError) as ex:
+            set(gateway1.full_path, query="displayName",
+                input=gateway2.display_name)
+
+        # Assert
+        assert ex.value.status_code == constant.ERROR_DUPLICATE_GATEWAY_NAME
+        assert ex.value.message == "The gateway DisplayName input is already being used by another gateway"
+
     # endregion
 
     # region Shortcuts
