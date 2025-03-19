@@ -2,8 +2,8 @@
 
 Fabric CLI, or `fab`, is a command-line interface to Microsoft Fabric for use in your terminal or your scripts.
 
-- [Available commands](/docs/cheatsheet.md)
-- [Usage examples](/docs/examples.md)
+- [Available commands](./cheatsheet.md)
+- [Usage examples](./examples.md)
 
 ## Installation
 
@@ -11,18 +11,18 @@ Fabric CLI, or `fab`, is a command-line interface to Microsoft Fabric for use in
 To install using `pip`, you must have Python version 3.10 or later installed.
 
 ```bash
-$ pip install dist/fabric_cli-0.1.8-py3-none-any.whl
+$ pip install fabric-cli
 ```
 
 #### pipx
 `pipx` installs into an isolated environment. You must have [pipx](https://github.com/pypa/pipx) installed.
 
 ```bash
-$ pipx install dist/fabric_cli-0.1.8-py3-none-any.whl
+$ pipx install fabric-cli
 ```
 
 ## Authentication
-Fabric CLI supports interactive, service principal and managed identity [authentication](./docs/examples/auth_examples.md). To authenticate using user identity, run:
+Fabric CLI supports interactive, service principal and managed identity [authentication](./examples/auth_examples.md). To authenticate using user identity, run:
 
 ```bash
 $ fab auth login
@@ -72,4 +72,4 @@ Run your first command:
 fab:/$ ls
 ```
 
-See [cheatsheet](./cheatsheet.md) and [usage examples](./examples/).
+See [cheatsheet](./cheatsheet.md) and [usage examples](./examples.md).

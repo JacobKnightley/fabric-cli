@@ -13,8 +13,8 @@ For a list of flags available in the CLI, see the [Flags page](flags.md).
 - [fab exists](#fab-fs)
 - [fab get](#fab-fs)
 - [fab import](#fab-fs)
-- [fab ls (alias: dir)](#fab-fs)
 - [fab ln (alias: mklink)](#fab-fs)
+- [fab ls (alias: dir)](#fab-fs)
 - [fab mkdir (alias: create)](#fab-fs)
 - [fab mv (alias: move)](#fab-fs)
 - [fab open](#fab-fs)
@@ -53,35 +53,38 @@ $ fab [command] <args> [flags]
 |---------|-------------|---------|
 | `assign` | Assign a resource to a workspace | `assign <path> [-W] [-f]` |
 | `cd` | Change to the specified directory | `cd <path>` |
-| `cp` (copy) | Copy an item or file | `cp <from_path> <to_path> [-f]` |
+| `cp` (copy) | Copy an item or file | `cp <from_path> <to_path> [-a] [-f]` |
 | `export` | Export an item | `export <path> [-o <output_path>*] [-a] [-f] ` |
 | `exists` | Check if a workspace, item, or file exists | `exists <path>` |
-| `import` | Import an item (create/modify) | `import <path> [-i <input_path>*] [-f]` |
+| `get` | Get a workspace or item property | `get <path> [-q <jmespath_query>] [-o <output_path>] [-v]` |
+| `import` | Import an item (create/modify) | `import <path> [-i <input_path>*] [--format <format>] [-f]` |
 | `ln` (mklink) | Create a shortcut | `ln <path> [--type <type>] [--target <target>] [-i <input>] [-f]` |
-| `ls` (dir) | List workspaces, items, and files | `ls <path> [-l]` |
+| `ls` (dir) | List workspaces, items, and files | `ls <path> [-l] [-a]` |
 | `mkdir` (create) | Create a new workspace, item, or directory | `mkdir <ws_name>.workspace [-P <params>]`|
-| `mv` (move) | Move an item or file | `mv <from_path> <to_path> [-f]` |
+| `mv` (move) | Move an item or file | `mv <from_path> <to_path> [-a] [-f]` |
 | `open` | Open a workspace or item in browser | `open <path>` |
 | `pwd` | Print the current working directory | `pwd` |
 | `rm` (del) | Delete a workspace, item, or file | `rm <path> [-f]` |
 | `set` | Set a workspace or item property | `set <path> [-q <jmespath_query>*] [-i <input_to_replace>*] [-f]` |
-| `get` | Get a workspace or item property | `get <path> [-q <jmespath_query>] [-o <output_path>] [-v]` |
 | `start` | Start a resource | `start <path> [-f]` |
 | `stop` | Stop a resource | `stop <path> [-f]` |
 | `unassign` | Unassign a resource from a workspace | `unassign <path> [-W] [-f]` |
 
 Flags:
 
-- `-a, --all` : [Optional] All, no selection. Optional for `export`.
+- `-a, --all` : [Optional] Show or select all. Optional for `cp`, `export`, `ls` and `mv`.
 - `-f, --force` : [Optional] Force, no confirmation. Use with caution.
-- `-i, --input` : [Optional] Input, specify input file path. *Required for `import` and `set`.
+- `-i, --input` : [Optional] Input, specify input file path or value. *Required for `import` and `set`.
 - `-l, --long` : [Optional] List details.
 - `-o, --ouput` : [Optional] Output, specify output file path. *Required for `export`.
 - `-P, --params`: [Optional] Parameters in key=value format, separated by commas. Using `-P` only shows required and optional parameters.
 - `-q, --query` : [Optional] [JMESPath](https://jmespath.org/) query to filter. *Required for `set`.
 - `-v, --verbose` : Verbose output, all JSON properties.
-- `--type`: Shortcut type (adlsGen2, amazonS3, dataverse, googleCloudStorage, oneLake, s3Compatible).
+- `-W, --workspace` : Workspace name for `assign` and `unassign`.
+- `--format` : [Optional] Input format. Only supported for Notebooks (.ipynb, .py). Default .ipynb.
+- `--type` : Shortcut type (adlsGen2, amazonS3, dataverse, googleCloudStorage, oneLake, s3Compatible).
 - `--target`: [Optional] Required for external shortcuts.
+
 
 Examples:
 
@@ -185,9 +188,9 @@ $ fab job [subcommand] <path> [flags]
 
 | Subcommand | Description | Example |
 |---------|-------------|---------|
-| `start` | Start an item (async) | `job start <path> [-i <json_path>]` |
-| `run` | Run an item (sync) | `job run <path> [-i <json_path>] [--timeout <seconds>]` |
-| `run-cancel` | Cancel an item run | `job run-cancel <path> [--id <id>]` |
+| `start` | Start an item (async) | `job start <path> [-P <params>] [-C <config>] [-i <json_path>]` |
+| `run` | Run an item (sync) | `job run <path> [-P <params>] [-C <config>] [-i <json_path>] [--timeout <seconds>]` |
+| `run-cancel` | Cancel an item run | `job run-cancel <path> [--id <id>] [-w]` |
 | `run-list` | Retrieve the status of an item or sheduled job run | `job run-list <path> [--schedule]` |
 | `run-update` | Update a scheduled job | `job run-update <path> [--id <id>] [-i <json_path>] [--type <type>] [--interval <interval>] [--start <utc_timestamp>] [--end <utc_timestamp>] [--days <days>] [--enable] [--disable]` |
 | `run-sch` | Schedule a job for an item | `job run-sch <path> [-i <json_path>*] [--type <type>] [--interval <interval>] [--start <utc_timestamp>] [--end <utc_timestamp>] [--days <days>] [--enable]` |
@@ -195,16 +198,19 @@ $ fab job [subcommand] <path> [flags]
 
 Flags:
 
-- `--enable` | `--disable`: Enable or disable a schedule. Optional
-- `--id` : Job Schedule or Execution ID.
+- `-C, --config` : [Optional] JSON payload for configuration of a Notebook, inline or path.
 - `-i, --input` : [Optional] JSON payload, inline or path. *Required for `run-sch`.
+- `-P, --params` : [Optional] Parameters in name:type=value format, separated by commas.
+- `-w, --wait` : [Optional]  Wait for the job to cancel.
+- `--days` : [Optional] Days of the week.
+- `--enable` | `--disable` : Enable or disable a schedule. Optional
+- `--end` : [Optional] End date and time in UTC
+- `--id` : Job Schedule or Execution ID.
+- `--interval` : [Optional] Interval in minutes or time list.
 - `--schedule` : [Optional] Schedule runs.
-- `--timeout`: [Optional] Timeout in seconds for synchronous run command.
-- `--type`: [Optional] Type of schedule (cron, daily, weekly) *Required for `run-sch` if input missing.
-- `--interval`: [Optional] Interval in minutes or time list.
-- `--start`: [Optional] Start date and time in UTC.
-- `--end`: [Optional] End date and time in UTC
-- `--days`: [Optional] Days of the week.
+- `--start` : [Optional] Start date and time in UTC.
+- `--timeout` : [Optional] Timeout in seconds for synchronous run command.
+- `--type` : [Optional] Type of schedule (cron, daily, weekly) *Required for `run-sch` if input missing.
 
 Examples:
 
@@ -287,12 +293,13 @@ $ fab api <endpoint> [flags]
 
 Flags:
 
-- `-A, --audience`: [Optional] Audience for token (fabric, storage, azure, powerbi). Default: fabric.
-- `-H, --headers`: [Optional] Additional request headers in key=value format, separated by commas.
-- `-i, --input`: [Optional] Request body (if applicable).
-- `-P, --params`: [Optional] Query parameters in key=value format, separated by commas.
-- `-X, --method`: [Optional] HTTP method (get, post, delete, put, patch). Default: get.
-- `--show_headers`: [Optional] Include headers in the response.
+- `-A, --audience` : [Optional] Audience for token (fabric, storage, azure, powerbi). Default: fabric.
+- `-H, --headers` : [Optional] Additional request headers in key=value format, separated by commas.
+- `-i, --input` : [Optional] Request body (if applicable).
+- `-P, --params` : [Optional] Query parameters in key=value format, separated by commas.
+- `-q, --query` : [Optional] JMESPath query to filter the response.
+- `-X, --method` : [Optional] HTTP method (get, post, delete, put, patch). Default: get.
+- `--show_headers` : [Optional] Include headers in the response.
 
 Examples:
 
@@ -314,6 +321,14 @@ $ fab auth [subcommand] [flags]
 | `login` | Log in to a Fabric account | `auth login` |
 | `logout` | Log out of a Fabric account | `auth logout` |
 | `status` | Display active account and authentication state | `auth status` |
+
+Flags:
+
+- `-I, --identity` : [Optional] Use managed identity, only for managed identity auth.
+- `-p, --password` : [Optional] Client password, only for service principal auth.
+- `-u, --username` : [Optional] Client ID, only for service principal or system assigned managed identity auth.
+- `-t, --tenant` : [Optional] Tenant ID.
+- `--certificate` : [Optional] Path to the pem certificate file, only for service principal auth.
 
 The default authentication mode uses an interactive web-based browser flow. Once complete, the authentication token is stored in an encrypted file in the package's installation directory. If OS encryption isn't available, you can store the token in plain text by setting `config set encryption_fallback_enabled true`. This token enables future requests, so ensure the file has proper permissions to prevent unauthorized access.
 
@@ -337,6 +352,7 @@ $ fab auth login [-u <client_id>] [--certificate </path/to/certificate.[pem|p12|
 # command_line mode using managed identity auth
 $ fab auth login --identity
 ```
+
 **Note**: For Service Principal auth, ensure the following tenant settings are enabled: *"Allow service principals to use Power BI APIs"* and *"Users can access data stored in OneLake with external apps"*. The service principal must also have access to at least one workspace with an assigned role.
 
 See [more usage examples](./examples/auth_examples.md).

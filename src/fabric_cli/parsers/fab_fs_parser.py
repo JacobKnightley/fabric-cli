@@ -313,7 +313,7 @@ def register_import_parser(subparsers: _SubParsersAction) -> None:
     import_parser.add_argument(
         "--format",
         metavar="",
-        help="Input format. Optional, default for notebook ipynb",
+        help="Input format. Optional, supported for notebooks (.ipynb, .py)",
     )
     import_parser.add_argument(
         "-f", "--force", required=False, action="store_true", help="Force. Optional"

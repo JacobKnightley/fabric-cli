@@ -69,22 +69,22 @@ FAB_OUTPUT_ITEM_SORT_CRITERIA = "output_item_sort_criteria"
 # FAB_OUTPUT = "output"
 
 CONFIG_KEYS = {
-    FAB_MODE: [FAB_MODE_INTERACTIVE, FAB_MODE_COMMANDLINE],
     # FAB_OUTPUT: ["json", "markdown", "plain"],
-    FAB_DEBUG_ENABLED: ["false", "true"],
     FAB_CACHE_ENABLED: ["false", "true"],
-    FAB_SHOW_HIDDEN: ["false", "true"],
+    FAB_DEBUG_ENABLED: ["false", "true"],
     FAB_ENCRYPTION_FALLBACK_ENABLED: ["false", "true"],
     FAB_JOB_CANCEL_ONTIMEOUT: ["false", "true"],
-    FAB_OUTPUT_ITEM_SORT_CRITERIA: ["byname", "bytype"],
     FAB_LOCAL_DEFINITION_LABELS: [],
+    FAB_MODE: [FAB_MODE_INTERACTIVE, FAB_MODE_COMMANDLINE],
+    FAB_OUTPUT_ITEM_SORT_CRITERIA: ["byname", "bytype"],
+    FAB_SHOW_HIDDEN: ["false", "true"],
     FAB_LOCAL_COMMAND_YAML: [],
-    FAB_DEFAULT_OPEN_EXPERIENCE: ["fabric", "powerbi"],
-    FAB_DEFAULT_CAPACITY: [],
     FAB_DEFAULT_AZ_SUBSCRIPTION_ID: [],
     FAB_DEFAULT_AZ_RESOURCE_GROUP: [],
     FAB_DEFAULT_AZ_LOCATION: [],
     FAB_DEFAULT_AZ_ADMIN: [],
+    FAB_DEFAULT_CAPACITY: [],
+    FAB_DEFAULT_OPEN_EXPERIENCE: ["fabric", "powerbi"],
     # Add more keys and their respective allowed values as needed
 }
 

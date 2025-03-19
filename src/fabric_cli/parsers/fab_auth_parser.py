@@ -28,11 +28,11 @@ def register_parser(subparsers: _SubParsersAction) -> None:
         "# command_line mode",
         "$ fab auth login\n",
         "# command_line mode using service principal auth",
-        "$ fab -c 'auth login -u <client_id> -p <client_secret> --tenant <tenant_id>'\n",
+        "$ fab auth login -u <client_id> -p <client_secret> --tenant <tenant_id>\n",
         "# command_line mode using system assigned managed identity auth",
-        "$ fab -c 'auth login --identity'\n",
+        "$ fab auth login --identity\n",
         "# command_line mode using user assigned managed identity auth",
-        "$ fab -c 'auth login -i -u <client_id>",
+        "$ fab auth login -i -u <client_id>",
     ]
 
     login_parser = auth_subparsers.add_parser(
@@ -59,10 +59,10 @@ def register_parser(subparsers: _SubParsersAction) -> None:
         "--tenant",
         metavar="",
         required=False,
-        help="Tenant ID. Optional, only for  service principal auth",
+        help="Tenant ID. Optional.",
     )
     login_parser.add_argument(
-        "-i",
+        "-I",
         "--identity",
         required=False,
         action="store_true",
@@ -83,7 +83,7 @@ def register_parser(subparsers: _SubParsersAction) -> None:
         "# interactive mode",
         "$ auth logout\n",
         "# command_line mode",
-        "$ fab -c 'auth logout'",
+        "$ fab auth logout",
     ]
 
     logout_parser = auth_subparsers.add_parser(
@@ -98,7 +98,7 @@ def register_parser(subparsers: _SubParsersAction) -> None:
         "# interactive mode",
         "$ auth status\n",
         "# command_line mode",
-        "$ fab -c 'auth status'",
+        "$ fab auth status",
     ]
     status_parser = auth_subparsers.add_parser(
         "status", fab_examples=status_examples)
