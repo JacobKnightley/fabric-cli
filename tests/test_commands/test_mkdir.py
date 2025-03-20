@@ -1203,7 +1203,6 @@ class TestMkdir:
     # endregion
 
     # region Connections
-
     def test_mkdir_connection_with_params_success(
         self,
         mock_print_done,

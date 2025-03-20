@@ -35,12 +35,8 @@ class TestRM:
         cassette_name,
     ):
         # Setup
-        notebook_display_name = generate_random_string(vcr_instance, cassette_name)
-        notebook_name = f"{notebook_display_name}.{ItemType.NOTEBOOK}"
-        notebook_full_path = os.path.join(workspace.full_path, notebook_name)
-        notebook = EntityMetadata(
-            notebook_display_name, notebook_name, notebook_full_path
-        )
+        notebook = set_entity_metadata(
+            vcr_instance, cassette_name, "Notebook", workspace.full_path)
         mkdir(notebook.full_path)
         mock_print_done.reset_mock()
 
@@ -60,37 +56,6 @@ class TestRM:
 
         _assert_not_found(notebook.full_path)
 
-    def test_rm_empty_workspace_without_force_failure(
-        self,
-        mock_questionary_print,
-        mock_print_warning,
-        mock_print_done,
-        vcr_instance,
-        cassette_name,
-    ):
-        # Setup
-        # Create workspace
-        workspace_display_name = generate_random_string(vcr_instance, cassette_name)
-        workspace_name = f"{workspace_display_name}.Workspace"
-        workspace_full_path = f"/{workspace_name}"
-        workspace = EntityMetadata(
-            workspace_display_name, workspace_name, workspace_full_path
-        )
-        mkdir(
-            workspace_full_path,
-            params=[f"capacityName={get_static_data().capacity.name}"],
-        )
-
-        mock_questionary_print.reset_mock()
-        mock_print_done.reset_mock()
-
-        # Execute command
-        with pytest.raises(FabricCLIError) as ex:
-            rm(workspace.full_path, force=False)
-
-        assert ex.value.status_code == constant.ERROR_NOT_SUPPORTED
-        assert ex.value.args[0] == "Empty workspace. Use -f to remove it"
-
     # endregion
 
     # region WORKSPACE
@@ -104,24 +69,16 @@ class TestRM:
     ):
         # Setup
         # Create workspace
-        workspace_display_name = generate_random_string(vcr_instance, cassette_name)
-        workspace_name = f"{workspace_display_name}.Workspace"
-        workspace_full_path = f"/{workspace_name}"
-        workspace = EntityMetadata(
-            workspace_display_name, workspace_name, workspace_full_path
-        )
+        workspace = set_entity_metadata(
+            vcr_instance, cassette_name, "Workspace", "/")
         mkdir(
-            workspace_full_path,
+            workspace.full_path,
             params=[f"capacityName={get_static_data().capacity.name}"],
         )
 
         # Create notebook
-        notebook_display_name = generate_random_string(vcr_instance, cassette_name)
-        notebook_name = f"{notebook_display_name}.{ItemType.NOTEBOOK}"
-        notebook_full_path = os.path.join(workspace.full_path, notebook_name)
-        notebook = EntityMetadata(
-            notebook_display_name, notebook_name, notebook_full_path
-        )
+        notebook = set_entity_metadata(
+            vcr_instance, cassette_name, "Notebook", workspace.full_path)
         mkdir(notebook.full_path)
 
         mock_questionary_print.reset_mock()
@@ -149,6 +106,57 @@ class TestRM:
         _assert_not_found(workspace.full_path)
         _assert_not_found(notebook.full_path)
 
+    def test_rm_workspace_tenant_level_success(
+        self,
+        mock_questionary_print,
+        mock_print_warning,
+        mock_print_done,
+        vcr_instance,
+        cassette_name,
+    ):
+        # Setup
+        # Create workspace
+        workspace = set_entity_metadata(
+            vcr_instance, cassette_name, "Workspace", "/")
+        mkdir(
+            workspace.full_path,
+            params=[f"capacityName={get_static_data().capacity.name}"],
+        )
+
+        # Create notebook
+        notebook = set_entity_metadata(
+            vcr_instance, cassette_name, "Notebook", workspace.full_path)
+        mkdir(notebook.full_path)
+
+        mock_questionary_print.reset_mock()
+        mock_print_done.reset_mock()
+
+        with (
+            patch("questionary.checkbox") as mock_checkbox,
+            patch("questionary.confirm") as mock_confirm,
+        ):
+
+            mock_checkbox.return_value.ask.return_value = [
+                workspace.name,
+            ]
+            mock_confirm.return_value.ask.return_value = True
+
+            # Execute command
+            rm(".")
+
+            # Assert
+            mock_print_warning.assert_called()
+            mock_questionary_print.assert_called()
+            mock_print_done.assert_called()
+
+            assert any(
+                str(f"Deleting '{workspace.name}'") in call.args[0] for call in mock_questionary_print.mock_calls
+            )
+            assert "1 workspaces deleted successfully" in mock_print_done.call_args[0][0]
+
+            _assert_not_found(workspace.full_path)
+            _assert_not_found(notebook.full_path)
+
     def test_rm_workspace_without_force_success(
         self,
         workspace_factory,
@@ -161,13 +169,8 @@ class TestRM:
         # Setup
         workspace = workspace_factory()
         lakehouse = item_factory(ItemType.LAKEHOUSE, workspace.full_path)
-
-        notebook_display_name = generate_random_string(vcr_instance, cassette_name)
-        notebook_name = f"{notebook_display_name}.{ItemType.NOTEBOOK}"
-        notebook_full_path = os.path.join(workspace.full_path, notebook_name)
-        notebook = EntityMetadata(
-            notebook_display_name, notebook_name, notebook_full_path
-        )
+        notebook = set_entity_metadata(
+            vcr_instance, cassette_name, "Notebook", workspace.full_path)
         mkdir(notebook.full_path)
         mock_print_done.reset_mock()
 
@@ -199,6 +202,36 @@ class TestRM:
 
             _assert_not_found(notebook.full_path)
             _assert_found(lakehouse.full_path)
+
+    def test_rm_empty_workspace_without_force_failure(
+        self,
+        mock_questionary_print,
+        mock_print_warning,
+        mock_print_done,
+        vcr_instance,
+        cassette_name,
+    ):
+        # Setup
+        # Create workspace
+        workspace = set_entity_metadata(
+            vcr_instance, cassette_name, "Workspace", "/")
+        mkdir(
+            workspace.full_path,
+            params=[f"capacityName={get_static_data().capacity.name}"],
+        )
+
+        mock_questionary_print.reset_mock()
+        mock_print_done.reset_mock()
+
+        # Execute command
+        with pytest.raises(FabricCLIError) as ex:
+            rm(workspace.full_path, force=False)
+
+        assert ex.value.status_code == constant.ERROR_NOT_SUPPORTED
+        assert ex.value.args[0] == "Empty workspace. Use -f to remove it"
+
+        # cleanup
+        rm(workspace.full_path, force=True)
 
     # endregion
 
@@ -245,7 +278,8 @@ class TestRM:
         cassette_name,
     ):
         # Setup
-        sparkpool_display_name = generate_random_string(vcr_instance, cassette_name)
+        sparkpool_display_name = generate_random_string(
+            vcr_instance, cassette_name)
         sparkpool_name = f"{sparkpool_display_name}.SparkPool"
         sparkpool_full_path = os.path.join(
             workspace.full_path, ".sparkpools", sparkpool_name
@@ -399,12 +433,8 @@ class TestRM:
         cassette_name,
     ):
         # Setup
-        capacity_display_name = generate_random_string(vcr_instance, cassette_name)
-        capacity_name = f"{capacity_display_name}.Capacity"
-        capacity_full_path = os.path.join(".capacities", capacity_name)
-        capacity = EntityMetadata(
-            capacity_display_name, capacity_name, capacity_full_path
-        )
+        capacity = set_entity_metadata(
+            vcr_instance, cassette_name, "Capacity", ".capacities")
         mkdir(capacity.full_path)
 
         mock_print_done.reset_mock()
@@ -437,10 +467,8 @@ class TestRM:
         cassette_name,
     ):
         # Setup
-        domain_display_name = generate_random_string(vcr_instance, cassette_name)
-        domain_name = f"{domain_display_name}.Domain"
-        domain_full_path = os.path.join(".domains", domain_name)
-        domain = EntityMetadata(domain_display_name, domain_name, domain_full_path)
+        domain = set_entity_metadata(
+            vcr_instance, cassette_name, "Domain", ".domains")
         mkdir(domain.full_path)
 
         mock_print_done.reset_mock()
@@ -460,6 +488,80 @@ class TestRM:
         )
 
         _assert_not_found(domain.full_path)
+
+    # endregion
+
+    # region Connection
+    def test_rm_connection_success(
+        self,
+        mock_questionary_print,
+        mock_print_warning,
+        mock_print_done,
+        vcr_instance,
+        cassette_name
+    ):
+        # Setup
+        connection = set_entity_metadata(
+            vcr_instance, cassette_name, "Connection", ".connections")
+
+        mkdir(connection.full_path, params=[
+            f"connectionDetails.type=SQL,connectionDetails.parameters.server={get_static_data().sql_server.server}.database.windows.net,connectionDetails.parameters.database={get_static_data().sql_server.database},credentialDetails.type=Basic,credentialDetails.username={get_static_data().credential_details.username},credentialDetails.password={get_static_data().credential_details.password}"
+        ],)
+
+        mock_print_done.reset_mock()
+        mock_questionary_print.reset_mock()
+        # Execute command
+        rm(connection.full_path)
+
+        # Assert
+        mock_print_warning.assert_called()
+        mock_questionary_print.assert_called()
+        mock_print_done.assert_called_once()
+        _assert_strings_in_mock_calls(
+            [connection.display_name], True, mock_questionary_print.mock_calls
+        )
+        _assert_strings_in_mock_calls(
+            [f"'{connection.name}' deleted"], True, mock_print_done.mock_calls
+        )
+
+        _assert_not_found(connection.full_path)
+
+    # endregion
+
+    # region Gateway
+    def test_rm_gateway_success(
+        self,
+        mock_questionary_print,
+        mock_print_warning,
+        mock_print_done,
+        vcr_instance,
+        cassette_name,
+    ):
+        # Setup
+        gateway = set_entity_metadata(
+            vcr_instance, cassette_name, "Gateway", ".gateways")
+
+        mkdir(gateway.full_path, params=[
+            f"capacity={get_static_data().capacity.name},virtualNetworkName={get_static_data().vnet.name},subnetName={get_static_data().vnet.subnet}"
+        ],)
+
+        mock_print_done.reset_mock()
+        mock_questionary_print.reset_mock()
+        # Execute command
+        rm(gateway.full_path)
+
+        # Assert
+        mock_print_warning.assert_called()
+        mock_questionary_print.assert_called()
+        mock_print_done.assert_called_once()
+        _assert_strings_in_mock_calls(
+            [gateway.display_name], True, mock_questionary_print.mock_calls
+        )
+        _assert_strings_in_mock_calls(
+            [f"'{gateway.name}' deleted"], True, mock_print_done.mock_calls
+        )
+
+        _assert_not_found(gateway.full_path)
 
     # endregion
 
@@ -520,6 +622,17 @@ def _assert_found(full_path: str):
         get(full_path)
     except FabricCLIError as e:
         pytest.fail(f"Expected {full_path} to exist, but got error: {e}")
+
+
+def set_entity_metadata(vcr_instance, cassette_name, type, path=""):
+    display_name = generate_random_string(
+        vcr_instance, cassette_name)
+    name = f"{display_name}.{type}"
+    full_path = os.path.join(path, name)
+    entity = EntityMetadata(
+        display_name, name, full_path)
+
+    return entity
 
 
 def _assert_strings_in_mock_calls(
