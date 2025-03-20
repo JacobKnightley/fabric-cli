@@ -52,6 +52,9 @@ def init(args: Namespace) -> Any:
         selected_auth = utils_ui.prompt_select_item(
             "How would you like to authenticate Fabric CLI?", auth_options
         )
+        # When user cancels the prompt, selected_auth will be None
+        if selected_auth is None:
+            return False
 
         try:
             if selected_auth == "Interactive with a web browser":
@@ -105,7 +108,8 @@ def init(args: Namespace) -> Any:
                 fab_logger.log_warning(
                     "Ensure tenant setting is enabled for Service Principal auth"
                 )
-                client_id = utils_ui.prompt_ask("Enter client ID (only for User Assigned):")
+                client_id = utils_ui.prompt_ask(
+                    "Enter client ID (only for User Assigned):")
                 FabAuth().set_access_mode("managed_identity")
                 FabAuth().set_managed_identity(client_id)
                 FabAuth().get_access_token(scope=fab_constant.SCOPE_FABRIC_DEFAULT)
@@ -115,6 +119,7 @@ def init(args: Namespace) -> Any:
                 fab_state_config.init_defaults()
 
         except KeyboardInterrupt:
+            # User cancelled the authentication process
             return False
         return True
 
