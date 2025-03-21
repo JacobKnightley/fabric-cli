@@ -13,5 +13,16 @@
     "editor.codeActionsOnSave": {
         "source.organizeImports": true
     },
-    "isort.args": ["--profile", "black", "--multi-line", "3", "--lines-between-types", "0", "--remove-redundant-aliases"]
+    "isort.args": [
+        "--profile",
+        "black",
+        "--multi-line",
+        "3",
+        "--lines-between-types",
+        "0",
+        "--remove-redundant-aliases"
+    ],
+    "[python]": {
+        "editor.defaultFormatter": "ms-python.black-formatter"
+    }
 }

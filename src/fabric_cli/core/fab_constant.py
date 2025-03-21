@@ -1,9 +1,40 @@
+import os
+import re
+import sys
+
+from fabric_cli.utils import fab_ui as utils_ui
+
+# Define a regular expression for valid domains with wildcards
+VALID_DOMAIN_REGEX = re.compile(
+    r"^([\w-]+\.)?(fabric\.microsoft\.com|dfs\.fabric\.microsoft\.com|powerbi\.com|management\.[\w-]+\.[\w-]+)$"
+)
+
+
+def _validate_and_get_env_variable(env_var_name: str, default_value: str) -> str:
+    value = os.environ.get(env_var_name, default_value)
+    value = value.split("/")[0]  # Extract the domain part (before any path)
+
+    if not VALID_DOMAIN_REGEX.match(value):
+        utils_ui.print_error(f"Invalid domain for '{env_var_name}'")
+        sys.exit(1)
+    return value
+
+
 # Endpoints
-API_ENDPOINT_FABRIC = "api.fabric.microsoft.com"
+API_ENDPOINT_FABRIC = _validate_and_get_env_variable(
+    "FAB_API_ENDPOINT_FABRIC", "api.fabric.microsoft.com"
+)
 API_VERSION_FABRIC = "v1"
-API_ENDPOINT_ONELAKE = "onelake.dfs.fabric.microsoft.com"
-API_ENDPOINT_AZURE = "management.azure.com"
-API_ENDPOINT_POWER_BI = "api.powerbi.com/v1.0/myorg"
+API_ENDPOINT_ONELAKE = _validate_and_get_env_variable(
+    "FAB_API_ENDPOINT_ONELAKE", "onelake.dfs.fabric.microsoft.com"
+)
+API_ENDPOINT_AZURE = _validate_and_get_env_variable(
+    "FAB_API_ENDPOINT_AZURE", "management.azure.com"
+)
+API_ENDPOINT_POWER_BI = (
+    _validate_and_get_env_variable("FAB_API_ENDPOINT_POWER_BI", "api.powerbi.com")
+    + "/v1.0/myorg"
+)
 
 API_USER_AGENT = "ms-fabric-cli"
 API_USER_AGENT_TEST = "ms-fabric-cli-test"
