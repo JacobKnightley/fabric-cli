@@ -213,6 +213,7 @@ ERROR_INVALID_CERTIFICATE_PATH = "InvalidCertificatePath"
 ERROR_INVALID_GIUD = "InvalidGuid"
 ERROR_UNSUPPORTED_ITEM_TYPE = "UnsupportedItemType"
 ERROR_DUPLICATE_GATEWAY_NAME = "DuplicateGatewayName"
+ERROR_ITEM_DISPLAY_NAME_ALREADY_IN_USE = "ItemDisplayNameAlreadyInUse"
 
 # Exit codes
 EXIT_CODE_SUCCESS = 0
