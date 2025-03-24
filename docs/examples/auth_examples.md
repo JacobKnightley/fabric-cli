@@ -67,6 +67,8 @@ fab:/$ auth login
 ~$ fab auth login --identity [-u <client_id>]
 ```
 
+> **Note**: This authentication approach has been tested and validated only on Azure Virtual Machine resources. Behavior in other environments may vary.
+
 ### Logging out
 Log out of a Fabric account.
 

@@ -31,3 +31,27 @@ Current respected settings:
 | `default_az_subscription_id`   | Azure subscription for capacities               | `VARCHAR`  |         |
 | `default_capacity`             | Default Fabric capacity (used in `mkdir`)       | `VARCHAR`  |         |
 | `default_open_experience`      | UX experience (`fabric` or `powerbi`)           | `VARCHAR`  | `fabric` |
+
+### Caching
+
+The Fabric CLI provides two types of caching for better experience and security:
+
+1. Token Caching: Tokens are managed via Microsoft Authentication Library (MSAL) extensions. 
+   By default the tokens are securely encrypted and stored as in 
+   the user’s home directory under `.config/fab/cache.bin` file. The platforms that support encryption are: Windows, MacOS and Linux. Maintain caution when handling or sharing 
+   this file, especially on systems without encryption support.
+
+2. HTTP Response Caching: Certain endpoints are cached by default to diminish network traffic 
+   and improve overall responsiveness.
+
+   You can disable this feature by running (the default value is `true`):
+
+    ```bash
+    fab config set cache_enabled false
+    ```
+
+   To clear cached HTTP responses, run:
+
+   ```bash
+   fab config clear-cache
+   ```
