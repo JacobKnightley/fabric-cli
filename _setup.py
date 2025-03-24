@@ -3,7 +3,7 @@ from setuptools import find_packages, setup
 from src.fabric_cli import __version__
 
 setup(
-    name="fabric-cli",
+    name="ms-fabric-cli",
     version=__version__,
     description="Command-line tool for Microsoft Fabric",
     author="Microsoft Corporation",

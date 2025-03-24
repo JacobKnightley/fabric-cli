@@ -245,7 +245,8 @@ class InteractiveCLI:
             utils_ui.print("Exiting interactive mode. Goodbye!")
             return True
         elif command in ["help", "h", "fab", "-h", "--help"]:
-            utils_ui.display_help(commands, "Usage: <command> <subcommand> [flags]")
+            utils_ui.display_help(
+                commands, "Usage: <command> <subcommand> [flags]")
             return False  # Do not exit
         elif command in ["version", "v", "-v", "--version"]:
             _print_version()
@@ -431,17 +432,20 @@ def main():
                     for index, command in enumerate(args.command):
                         command_parts = command.strip().split()
                         subparser = subparsers.choices[command_parts[0]]
-                        subparser_args = subparser.parse_args(command_parts[1:])
+                        subparser_args = subparser.parse_args(
+                            command_parts[1:])
                         subparser_args.command = command_parts[0]
                         last_exit_code = _execute_command(
                             subparser_args, subparsers, parser
                         )
                         commands_execs += 1
                         if index != len(args.command) - 1:
-                            utils_ui.print_grey("------------------------------")
+                            utils_ui.print_grey(
+                                "------------------------------")
                     if commands_execs > 1:
                         utils_ui.print("\n")
-                        utils_ui.print_done(f"{len(args.command)} commands executed.")
+                        utils_ui.print_done(
+                            f"{len(args.command)} commands executed.")
 
                 # Non-interactive mode without -c
                 else:
@@ -484,7 +488,8 @@ def _execute_command(args, subparsers, parser):
 
 def _print_version(args=None):
     utils_ui.print(f"fab version {__version__} (2025)")
-    utils_ui.print("https://github.com/microsoft/fabric-cli/releases/tag/v0.1.8")
+    utils_ui.print(
+        "https://github.com/microsoft/fabric-cli/releases/tag/v0.1.8")
 
 
 def _print_log_file_path():

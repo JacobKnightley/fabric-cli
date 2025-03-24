@@ -1,15 +1,12 @@
 # fabric-cli
 
-[![fab:build](https://github.com/microsoft/fabric-cli/actions/workflows/fab-build.yml/badge.svg)](https://github.com/microsoft/fabric-cli/actions/workflows/fab-build.yml)
 [![Code style: black](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black)
-[![License: EULA](https://img.shields.io/badge/License-EULA-green.svg)](LICENSE)
-
+[![license: EULA](https://img.shields.io/badge/License-EULA-green.svg)](LICENSE)
 
 Fabric CLI, or `fab`, is a command-line interface to Microsoft Fabric for use in your terminal or your scripts.
 
 - [Available commands](/docs/cheatsheet.md)
 - [Usage examples](/docs/examples.md)
-- Community extensions
 
 ## Installation
 
@@ -17,17 +14,15 @@ Fabric CLI, or `fab`, is a command-line interface to Microsoft Fabric for use in
 To install using `pip`, you must have Python version 3.10 or later installed.
 
 ```bash
-$ pip install dist/fabric_cli-0.1.8-py3-none-any.whl
+$ pip install dist/ms_fabric_cli-0.1.8-py3-none-any.whl
 ```
 
 #### pipx
 `pipx` installs into an isolated environment. You must have [pipx](https://github.com/pypa/pipx) installed.
 
 ```bash
-$ pipx install dist/fabric_cli-0.1.8-py3-none-any.whl
+$ pipx install dist/ms_fabric_cli-0.1.8-py3-none-any.whl
 ```
-
-TODO container.
 
 ## Configuration
 
@@ -74,6 +69,4 @@ fab auth login --identity [-u <client_id>]
 ```
 
 ## Support
-
-- Ask usage questions and send us feedback in Discussions
-- Report bugs or search for existing feature requests in our [issue tracker](https://github.com/microsoft/fabric-cli/issues)
+For any questions, feedback, feature requests, or bug reports, please contact fabcli@microsoft.com.

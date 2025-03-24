@@ -145,10 +145,10 @@ jobs:
       - name: Move built package to build folder
         run: |
           mkdir -p build
-          mv dist/fabric_cli-*.whl build/
+          mv dist/ms_fabric_cli-*.whl build/
 
       - name: Upload built package
         uses: actions/upload-artifact@v4
         with:
           name: fabric-cli-package
-          path: build/fabric_cli-*.whl
+          path: build/ms_fabric_cli-*.whl

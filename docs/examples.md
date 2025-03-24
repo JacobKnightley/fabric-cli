@@ -1,4 +1,4 @@
-# usage examples
+# Usage examples
 
 Usage examples demonstrating the use of Fabric CLI commands.
 

@@ -1,4 +1,4 @@
-# fab
+# Cheatsheet
 
 Work seamlessly with Microsoft Fabric from the command line.
 

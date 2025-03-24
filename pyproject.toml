@@ -3,7 +3,7 @@ requires = ["setuptools>=65.5.1"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name="fabric-cli"
+name="ms-fabric-cli"
 authors = [
     { name = "Microsoft Corporation" },
 ]
@@ -38,6 +38,3 @@ where = ["src"]
 test = [
     "pytest>=8.2.1",
 ]
-
-[project.urls]
-Repository = "https://github.com/microsoft/fabric-cli"
