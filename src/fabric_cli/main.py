@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the EULA license.
+
 import argparse
 import re
 import sys

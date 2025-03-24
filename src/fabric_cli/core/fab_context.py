@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the EULA license.
+
 from fabric_cli.core.fab_auth import FabAuth
 from fabric_cli.core.fab_hiearchy import FabricElement, Tenant
 from fabric_cli.core.fab_types import FabricElementType

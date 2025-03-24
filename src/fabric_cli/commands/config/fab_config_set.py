@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the EULA license.
+
 import json
 import os
 from argparse import Namespace
@@ -61,11 +64,12 @@ def _set_config(key: str, value: Any, debug: bool = True) -> None:
         # fab_constant.FAB_LOCAL_COMMAND_YAML,
     ):
         if value is None:
-            raise FabricCLIError(
-                "The provided path for valueis None, which is invalid")
+            raise FabricCLIError("The provided path for valueis None, which is invalid")
 
         if not os.path.exists(value):
-            raise FabricCLIError("No such file or directory", fab_constant.ERROR_INVALID_PATH)
+            raise FabricCLIError(
+                "No such file or directory", fab_constant.ERROR_INVALID_PATH
+            )
 
     previous_mode = fab_state_config.get_config(key)
     fab_state_config.set_config(key, value)
@@ -94,8 +98,7 @@ def _set_capacity(args: Namespace, value: str) -> None:
         for item in data.get("value", []):
             if item.get("displayName", "").lower() == value.lower():
                 _set_config(fab_constant.FAB_DEFAULT_CAPACITY, value)
-                _set_config(fab_constant.FAB_DEFAULT_CAPACITY_ID,
-                            item.get("id"), False)
+                _set_config(fab_constant.FAB_DEFAULT_CAPACITY_ID, item.get("id"), False)
                 return
         raise FabricCLIError(
             f"'{value}' not a valid capacity", fab_constant.ERROR_INVALID_INPUT

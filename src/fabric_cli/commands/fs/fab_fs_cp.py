@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the EULA license.
+
 from argparse import Namespace
 
 from fabric_cli.commands.fs.cp import fab_fs_cp_item as cp_item
@@ -22,7 +25,7 @@ def exec_command(
     if isinstance(from_context, Workspace) and isinstance(to_context, Workspace):
         cp_item.cp_bulk_items(args, from_context, to_context)
 
-     # Items
+    # Items
     elif isinstance(from_context, Item) and isinstance(to_context, Item):
         cp_item.cp_single_item(args, from_context, to_context)
 

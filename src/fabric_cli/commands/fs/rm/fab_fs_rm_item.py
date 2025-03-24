@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the EULA license.
+
 from argparse import Namespace
 
 from fabric_cli.client import fab_api_item as item_api

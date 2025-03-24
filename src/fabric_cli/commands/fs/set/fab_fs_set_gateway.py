@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the EULA license.
+
 import json
 from argparse import Namespace
 
@@ -25,8 +28,7 @@ def exec(gateway: VirtualWorkspaceItem, args: Namespace) -> None:
 
     utils_set.validate_expression(query, JMESPATH_UPDATE_GATEWAYS)
 
-    fab_logger.log_warning(
-        "Modifying properties may lead to unintended consequences")
+    fab_logger.log_warning("Modifying properties may lead to unintended consequences")
 
     if args.force or utils_ui.prompt_confirm():
 
@@ -59,16 +61,14 @@ def exec(gateway: VirtualWorkspaceItem, args: Namespace) -> None:
                     data["inactivityMinutesBeforeSleep"]
                 )
             if isinstance(data.get("numberOfMemberGateways", 0), str):
-                data["numberOfMemberGateways"] = int(
-                    data["numberOfMemberGateways"])
+                data["numberOfMemberGateways"] = int(data["numberOfMemberGateways"])
 
             return json.dumps(data, indent=4)
 
         gateway_update_def = _prep_for_updated_def(updated_def)
 
         args.id = gateway.get_id()
-        utils_ui.print_grey(
-            f"Setting new property for '{gateway.get_name()}'...")
+        utils_ui.print_grey(f"Setting new property for '{gateway.get_name()}'...")
         response = gateways_api.update_gateway(args, gateway_update_def)
 
         if response.status_code == 200:

@@ -1,17 +1,19 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the EULA license.
+
 import json
 import os
 import uuid
-import requests
 from binascii import hexlify
-from typing import NamedTuple, Optional, Any
+from typing import Any, NamedTuple, Optional
 
+import jwt
+import msal
+import requests
 from cryptography import x509
+from cryptography.hazmat.backends import default_backend
 from cryptography.hazmat.primitives import hashes, serialization
 from cryptography.hazmat.primitives.asymmetric.rsa import RSAPrivateKey
-from cryptography.hazmat.backends import default_backend
-import jwt
-
-import msal
 from msal_extensions import (
     FilePersistence,
     PersistedTokenCache,
@@ -66,10 +68,10 @@ class FabAuth:
             self._auth_info = {
                 con.FAB_AUTHORITY: con.AUTH_DEFAULT_AUTHORITY,
             }
-    
+
     def _validate_environment_variables(self):
         # We ignore the FAB_TENANT_ID since it can be used for a user to login in a different tenant through interactive login
-        # and we don't want to block that. 
+        # and we don't want to block that.
         auth_env_vars = [
             "FAB_SPN_CLIENT_ID",
             "FAB_SPN_CLIENT_SECRET",
@@ -80,9 +82,14 @@ class FabAuth:
 
         # Start the check if any of the auth env vars are set
         if any(var in os.environ for var in auth_env_vars):
-            if "FAB_MANAGED_IDENTITY" in os.environ and os.environ["FAB_MANAGED_IDENTITY"].lower() in ["true", "1"]:
+            if "FAB_MANAGED_IDENTITY" in os.environ and os.environ[
+                "FAB_MANAGED_IDENTITY"
+            ].lower() in ["true", "1"]:
                 # Managed Identity is set, password or cert path should not be set
-                if any(var in os.environ for var in ["FAB_SPN_CLIENT_SECRET", "FAB_SPN_CERT_PATH"]):
+                if any(
+                    var in os.environ
+                    for var in ["FAB_SPN_CLIENT_SECRET", "FAB_SPN_CERT_PATH"]
+                ):
                     raise FabricCLIError(
                         "FAB_MANAGED_IDENTITY enabled is incompatible with FAB_SPN_CLIENT_SECRET or FAB_SPN_CERT_PATH",
                         status_code=con.ERROR_AUTHENTICATION_FAILED,
@@ -94,7 +101,9 @@ class FabAuth:
                         status_code=con.ERROR_AUTHENTICATION_FAILED,
                     )
                 # Xor check for FAB_SPN_CLIENT_SECRET and FAB_SPN_CERT_PATH
-                if ("FAB_SPN_CLIENT_SECRET" in os.environ) == ("FAB_SPN_CERT_PATH" in os.environ):
+                if ("FAB_SPN_CLIENT_SECRET" in os.environ) == (
+                    "FAB_SPN_CERT_PATH" in os.environ
+                ):
                     raise FabricCLIError(
                         "Either FAB_SPN_CLIENT_SECRET or FAB_SPN_CERT_PATH must be set",
                         status_code=con.ERROR_AUTHENTICATION_FAILED,
@@ -128,12 +137,13 @@ class FabAuth:
                 cert_path=cert_path,
                 password=cert_password,
             )
-        elif "FAB_MANAGED_IDENTITY" in os.environ and os.environ["FAB_MANAGED_IDENTITY"].lower() in ["true", "1"]:
+        elif "FAB_MANAGED_IDENTITY" in os.environ and os.environ[
+            "FAB_MANAGED_IDENTITY"
+        ].lower() in ["true", "1"]:
             client_id = os.environ.get("FAB_SPN_CLIENT_ID", None)
             if client_id:
                 self._verify_valid_guid_parameter(client_id, "FAB_SPN_CLIENT_ID")
             self.set_managed_identity(client_id)
-
 
     def _get_auth_property(self, key):
         return self._auth_info.get(key, None)
@@ -189,14 +199,16 @@ class FabAuth:
             if self.get_auth_mode() == "managed_identity":
                 client_id = self._get_auth_property(con.FAB_SPN_CLIENT_ID)
                 if client_id:
-                    managed_identity = msal.UserAssignedManagedIdentity(client_id=client_id)
+                    managed_identity = msal.UserAssignedManagedIdentity(
+                        client_id=client_id
+                    )
                 else:
                     managed_identity = msal.SystemAssignedManagedIdentity()
 
                 self.app = msal.ManagedIdentityClient(
                     managed_identity,
                     http_client=requests.Session(),
-                    token_cache=self.cache
+                    token_cache=self.cache,
                 )
                 self._set_auth_properties(
                     {
@@ -306,8 +318,7 @@ class FabAuth:
         self.cache = PersistedTokenCache(persistence)
 
         if cert_path:
-            credential = self._parse_certificate(
-                    cert_path, password)
+            credential = self._parse_certificate(cert_path, password)
             p_auth_properties = {
                 con.FAB_SPN_CERT_PATH: cert_path,
                 con.FAB_SPN_CERT_PASSWORD: password,
@@ -333,15 +344,12 @@ class FabAuth:
                 f"Client ID already set to {self._get_auth_property(con.FAB_SPN_CLIENT_ID)}. Overwriting with {client_id} and clearing the existing auth tokens"
             )
             self.logout()
-        
+
         auth_properties = {
             con.FAB_SPN_CLIENT_ID: client_id,
             con.FAB_AUTH_MODE: "service_principal",
         }
-        self._set_auth_properties(
-            {**p_auth_properties, **auth_properties}
-        )
-
+        self._set_auth_properties({**p_auth_properties, **auth_properties})
 
     def set_managed_identity(self, client_id=None):
         persistence = self._get_persistence()
@@ -350,11 +358,9 @@ class FabAuth:
             managed_identity = msal.UserAssignedManagedIdentity(client_id=client_id)
         else:
             managed_identity = msal.SystemAssignedManagedIdentity()
-        
+
         self.app = self.app = msal.ManagedIdentityClient(
-            managed_identity,
-            http_client=requests.Session(),
-            token_cache=self.cache
+            managed_identity, http_client=requests.Session(), token_cache=self.cache
         )
         # if the client ID and secret are set and are different, then clear the existing tokens
         if (
@@ -432,7 +438,8 @@ class FabAuth:
 
         if token is None:
             raise FabricCLIError(
-                "Failed to get access token", status_code=con.ERROR_AUTHENTICATION_FAILED
+                "Failed to get access token",
+                status_code=con.ERROR_AUTHENTICATION_FAILED,
             )
         if token.get("error"):
             raise FabricCLIError(
@@ -441,11 +448,11 @@ class FabAuth:
             )
         if not token.get("access_token"):
             raise FabricCLIError(
-                "Failed to get access token", status_code=con.ERROR_AUTHENTICATION_FAILED
+                "Failed to get access token",
+                status_code=con.ERROR_AUTHENTICATION_FAILED,
             )
 
         return token.get("access_token")
-
 
     def logout(self):
         self._auth_info = {
@@ -459,16 +466,23 @@ class FabAuth:
         self._save_auth()
 
         # Reset to default values
-        config.set_config(con.FAB_CACHE_ENABLED,
-                          con.CONFIG_DEFAULT_VALUES[con.FAB_CACHE_ENABLED])
-        config.set_config(con.FAB_DEBUG_ENABLED,
-                          con.CONFIG_DEFAULT_VALUES[con.FAB_DEBUG_ENABLED])
-        config.set_config(con.FAB_SHOW_HIDDEN,
-                          con.CONFIG_DEFAULT_VALUES[con.FAB_SHOW_HIDDEN])
-        config.set_config(con.FAB_JOB_CANCEL_ONTIMEOUT,
-                          con.CONFIG_DEFAULT_VALUES[con.FAB_JOB_CANCEL_ONTIMEOUT])
-        config.set_config(con.FAB_DEFAULT_OPEN_EXPERIENCE,
-                          con.CONFIG_DEFAULT_VALUES[con.FAB_DEFAULT_OPEN_EXPERIENCE])
+        config.set_config(
+            con.FAB_CACHE_ENABLED, con.CONFIG_DEFAULT_VALUES[con.FAB_CACHE_ENABLED]
+        )
+        config.set_config(
+            con.FAB_DEBUG_ENABLED, con.CONFIG_DEFAULT_VALUES[con.FAB_DEBUG_ENABLED]
+        )
+        config.set_config(
+            con.FAB_SHOW_HIDDEN, con.CONFIG_DEFAULT_VALUES[con.FAB_SHOW_HIDDEN]
+        )
+        config.set_config(
+            con.FAB_JOB_CANCEL_ONTIMEOUT,
+            con.CONFIG_DEFAULT_VALUES[con.FAB_JOB_CANCEL_ONTIMEOUT],
+        )
+        config.set_config(
+            con.FAB_DEFAULT_OPEN_EXPERIENCE,
+            con.CONFIG_DEFAULT_VALUES[con.FAB_DEFAULT_OPEN_EXPERIENCE],
+        )
 
         # Reset settings
         config.set_config(con.FAB_LOCAL_DEFINITION_LABELS, "")
@@ -502,7 +516,7 @@ class FabAuth:
                 f"{parameter_name} must be a valid GUID",
                 status_code=con.ERROR_INVALID_GIUD,
             )
-    
+
     @staticmethod
     def _verify_valid_cert_parameter(parameter_value, parameter_name):
         if not os.path.exists(parameter_value):
@@ -515,13 +529,19 @@ class FabAuth:
                 f"{parameter_name} must be a valid path to a certificate file",
                 status_code=con.ERROR_INVALID_CERTIFICATE_PATH,
             )
-        if not parameter_value.endswith(".pem") and not parameter_value.endswith(".pfx") and not parameter_value.endswith(".p12"):
+        if (
+            not parameter_value.endswith(".pem")
+            and not parameter_value.endswith(".pfx")
+            and not parameter_value.endswith(".p12")
+        ):
             raise FabricCLIError(
                 f"{parameter_name} must be a valid path to a PEM or PKCS12 certificate file",
                 status_code=con.ERROR_INVALID_CERTIFICATE,
             )
 
-    def _parse_certificate(self, cert_file_path: str, password: str | None = None) -> dict:
+    def _parse_certificate(
+        self, cert_file_path: str, password: str | None = None
+    ) -> dict:
         """
         Parses a certificate file and returns its content as a json with three properties: private_key, thumbprint, passphrase.
         Ref: https://learn.microsoft.com/en-us/python/api/msal/msal.application.confidentialclientapplication?view=msal-py-latest
@@ -534,18 +554,22 @@ class FabAuth:
                 if cert_file_path.endswith(".pfx") or cert_file_path.endswith(".p12"):
                     # PKCS12 format
                     cert = self._load_pkcs12_certificate(
-                        cert_content, password.encode() if password else None)
+                        cert_content, password.encode() if password else None
+                    )
                 elif cert_file_path.endswith(".pem"):
                     # PEM format
                     cert = self._load_pem_certificate(
-                        cert_content, password.encode() if password else None)
+                        cert_content, password.encode() if password else None
+                    )
                 else:
                     raise FabricCLIError(
                         "The certificate file must be in PEM (.pem) or PKCS12 (.pfx or .p12) format.",
                         con.ERROR_INVALID_CERTIFICATE,
                     )
-                client_credential = {"private_key": cert.pem_bytes, "thumbprint": hexlify(
-                    cert.fingerprint).decode("utf-8")}
+                client_credential = {
+                    "private_key": cert.pem_bytes,
+                    "thumbprint": hexlify(cert.fingerprint).decode("utf-8"),
+                }
                 return client_credential
         except Exception as e:
             raise FabricCLIError(
@@ -553,21 +577,29 @@ class FabAuth:
                 con.ERROR_INVALID_CERTIFICATE,
             )
 
+    _Cert = NamedTuple(
+        "_Cert", [("pem_bytes", bytes), ("private_key", "Any"), ("fingerprint", bytes)]
+    )
 
-    _Cert = NamedTuple("_Cert", [("pem_bytes", bytes),
-                    ("private_key", "Any"), ("fingerprint", bytes)])
-
-
-    def _load_pem_certificate(self, certificate_data: bytes, password: Optional[bytes] = None) -> _Cert:
+    def _load_pem_certificate(
+        self, certificate_data: bytes, password: Optional[bytes] = None
+    ) -> _Cert:
         private_key = serialization.load_pem_private_key(
-            certificate_data, password, backend=default_backend())
+            certificate_data, password, backend=default_backend()
+        )
         cert = x509.load_pem_x509_certificate(certificate_data, default_backend())
         fingerprint = cert.fingerprint(hashes.SHA1())  # nosec
         return self._Cert(certificate_data, private_key, fingerprint)
 
-
-    def _load_pkcs12_certificate(self, certificate_data: bytes, password: Optional[bytes] = None) -> _Cert:
-        from cryptography.hazmat.primitives.serialization import Encoding, NoEncryption, pkcs12, PrivateFormat
+    def _load_pkcs12_certificate(
+        self, certificate_data: bytes, password: Optional[bytes] = None
+    ) -> _Cert:
+        from cryptography.hazmat.primitives.serialization import (
+            Encoding,
+            NoEncryption,
+            PrivateFormat,
+            pkcs12,
+        )
 
         try:
             private_key, cert, additional_certs = pkcs12.load_key_and_certificates(
@@ -576,20 +608,24 @@ class FabAuth:
         except ValueError as ex:
             # mentioning PEM here because we raise this error when certificate_data is garbage
             raise ValueError(
-                "Failed to deserialize certificate in PEM or PKCS12 format") from ex
+                "Failed to deserialize certificate in PEM or PKCS12 format"
+            ) from ex
         if not private_key:
             raise ValueError("The certificate must include its private key")
         if not cert:
             raise ValueError(
-                "Failed to deserialize certificate in PEM or PKCS12 format")
+                "Failed to deserialize certificate in PEM or PKCS12 format"
+            )
 
         # This serializes the private key without any encryption it may have had. Doing so doesn't violate security
         # boundaries because this representation of the key is kept in memory. We already have the key and its
         # password, if any, in memory.
         key_bytes = private_key.private_bytes(
-            Encoding.PEM, PrivateFormat.PKCS8, NoEncryption())
-        pem_sections = [key_bytes] + \
-            [c.public_bytes(Encoding.PEM) for c in [cert] + additional_certs]
+            Encoding.PEM, PrivateFormat.PKCS8, NoEncryption()
+        )
+        pem_sections = [key_bytes] + [
+            c.public_bytes(Encoding.PEM) for c in [cert] + additional_certs
+        ]
         pem_bytes = b"".join(pem_sections)
 
         fingerprint = cert.fingerprint(hashes.SHA1())  # nosec

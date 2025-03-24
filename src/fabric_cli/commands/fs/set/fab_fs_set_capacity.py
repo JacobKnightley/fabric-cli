@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the EULA license.
+
 import json
 from argparse import Namespace
 
@@ -20,15 +23,13 @@ def exec(virtual_ws_item: VirtualWorkspaceItem, args: Namespace) -> None:
 
     utils_set.validate_expression(query, JMESPATH_UPDATE_CAPACITIES)
 
-    fab_logger.log_warning(
-        "Modifying properties may lead to unintended consequences")
+    fab_logger.log_warning("Modifying properties may lead to unintended consequences")
 
     if args.force or utils_ui.prompt_confirm():
 
         args.verbose = True
         args.output = None
-        vwsi_capacity_def = get_capacity.exec(
-            virtual_ws_item, args, debug=False)
+        vwsi_capacity_def = get_capacity.exec(virtual_ws_item, args, debug=False)
 
         json_payload, updated_def = utils_set.update_fabric_element(
             vwsi_capacity_def, query, args.input, decode_encode=False

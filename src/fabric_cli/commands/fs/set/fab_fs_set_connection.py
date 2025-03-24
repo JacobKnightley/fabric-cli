@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the EULA license.
+
 import json
 from argparse import Namespace
 
@@ -9,8 +12,7 @@ from fabric_cli.utils import fab_cmd_set_utils as utils_set
 from fabric_cli.utils import fab_mem_store as utils_mem_store
 from fabric_cli.utils import fab_ui as utils_ui
 
-JMESPATH_UPDATE_CONNECTIONS = [
-    "displayName", "privacyLevel", "credentialDetails"]
+JMESPATH_UPDATE_CONNECTIONS = ["displayName", "privacyLevel", "credentialDetails"]
 
 
 def exec(connection: VirtualWorkspaceItem, args: Namespace) -> None:
@@ -18,15 +20,13 @@ def exec(connection: VirtualWorkspaceItem, args: Namespace) -> None:
 
     utils_set.validate_expression(query, JMESPATH_UPDATE_CONNECTIONS)
 
-    fab_logger.log_warning(
-        "Modifying properties may lead to unintended consequences")
+    fab_logger.log_warning("Modifying properties may lead to unintended consequences")
 
     if args.force or utils_ui.prompt_confirm():
 
         args.verbose = True
         args.output = None
-        vwsi_connection_def = get_connection.exec(
-            connection, args, debug=False)
+        vwsi_connection_def = get_connection.exec(connection, args, debug=False)
 
         json_payload, updated_def = utils_set.update_fabric_element(
             vwsi_connection_def, query, args.input, decode_encode=False
@@ -43,10 +43,8 @@ def exec(connection: VirtualWorkspaceItem, args: Namespace) -> None:
         connection_update_def = _prep_for_updated_def(updated_def)
 
         args.id = connection.get_id()
-        utils_ui.print_grey(
-            f"Setting new property for '{connection.get_name()}'...")
-        response = connection_api.update_connection(
-            args, connection_update_def)
+        utils_ui.print_grey(f"Setting new property for '{connection.get_name()}'...")
+        response = connection_api.update_connection(args, connection_update_def)
 
         if response.status_code == 200:
             # Update mem_store

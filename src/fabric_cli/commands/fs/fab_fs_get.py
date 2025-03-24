@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the EULA license.
+
 from argparse import Namespace
 
 from fabric_cli.commands.fs.get import fab_fs_get_capacity as get_capacity

@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the EULA license.
+
 from argparse import Namespace, _SubParsersAction
 
 from fabric_cli.commands.auth import fab_auth as auth
@@ -15,11 +18,9 @@ commands = {
 
 
 def register_parser(subparsers: _SubParsersAction) -> None:
-    parser = subparsers.add_parser(
-        "auth", help=fab_constant.COMMAND_AUTH_DESCRIPTION)
+    parser = subparsers.add_parser("auth", help=fab_constant.COMMAND_AUTH_DESCRIPTION)
     parser.set_defaults(func=show_help)
-    auth_subparsers = parser.add_subparsers(
-        dest="auth_command", required=False)
+    auth_subparsers = parser.add_subparsers(dest="auth_command", required=False)
 
     # Subcommand for 'login'
     login_examples = [
@@ -100,13 +101,11 @@ def register_parser(subparsers: _SubParsersAction) -> None:
         "# command_line mode",
         "$ fab auth status",
     ]
-    status_parser = auth_subparsers.add_parser(
-        "status", fab_examples=status_examples)
+    status_parser = auth_subparsers.add_parser("status", fab_examples=status_examples)
 
     status_parser.usage = f"{utils_error_parser.get_usage_prog(status_parser)}"
     status_parser.set_defaults(func=auth.status)
 
 
 def show_help(args: Namespace) -> None:
-    utils_ui.display_help(
-        commands, custom_header=fab_constant.COMMAND_AUTH_DESCRIPTION)
+    utils_ui.display_help(commands, custom_header=fab_constant.COMMAND_AUTH_DESCRIPTION)

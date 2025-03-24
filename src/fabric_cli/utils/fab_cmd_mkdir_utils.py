@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the EULA license.
+
 import base64
 import json
 import os
@@ -117,8 +120,7 @@ def add_type_specific_payload(item: Item, args, payload):
                 payload_folder,
             )
 
-            payload_dict["definition"] = _create_payload(
-                payload_path, params, _type)
+            payload_dict["definition"] = _create_payload(payload_path, params, _type)
 
         case ItemType.REPORT:
             payload_folder = "Blank.Report"
@@ -137,8 +139,7 @@ def add_type_specific_payload(item: Item, args, payload):
                     item.get_parent(),
                     "SemanticModel",
                 )
-                _semantic_model_id = mkdir_item.exec(
-                    _semantic_model, args)
+                _semantic_model_id = mkdir_item.exec(_semantic_model, args)
 
             payload_path = os.path.join(
                 project_root, "commands", "fs", "payloads", payload_folder
@@ -175,8 +176,7 @@ def add_type_specific_payload(item: Item, args, payload):
                 "dataFactoryResourceId": f"/subscriptions/{subscription_id}/resourceGroups/{resource_group}/providers/Microsoft.DataFactory/factories/{factory_name}"
             }
             json_str = json.dumps(data)
-            encoded_content = base64.b64encode(
-                json_str.encode("utf-8")).decode("utf-8")
+            encoded_content = base64.b64encode(json_str.encode("utf-8")).decode("utf-8")
 
             payload_dict["definition"] = {
                 "parts": [
@@ -272,8 +272,7 @@ def _create_payload(directory, params, type=None, semantic_model_id=None, encode
                 with open(full_path, "rb") as file:
                     content = file.read()
                     encoded_content = (
-                        base64.b64encode(content).decode(
-                            "utf-8") if encode else content
+                        base64.b64encode(content).decode("utf-8") if encode else content
                     )
 
             # Add file data to parts
@@ -302,8 +301,7 @@ def get_params_per_item_type(item: Item):
         case ItemType.WAREHOUSE:
             optional_params = ["enableCaseInsensitive"]
         case ItemType.KQL_DATABASE:
-            optional_params = ["dbType", "eventhouseId",
-                               "clusterUri", "databaseName"]
+            optional_params = ["dbType", "eventhouseId", "clusterUri", "databaseName"]
         case ItemType.MIRRORED_DATABASE:
             optional_params = [
                 "mirrorType",
@@ -315,8 +313,7 @@ def get_params_per_item_type(item: Item):
         case ItemType.REPORT:
             optional_params = ["semanticModelId"]
         case ItemType.MOUNTED_DATA_FACTORY:
-            required_params = ["subscriptionId",
-                               "resourceGroup", "factoryName"]
+            required_params = ["subscriptionId", "resourceGroup", "factoryName"]
 
     return required_params, optional_params
 
@@ -324,10 +321,8 @@ def get_params_per_item_type(item: Item):
 def show_params_desc(params, type, required_params=None, optional_params=None):
 
     if not params:
-        required_params_filtered = [p for p in (
-            required_params or []) if p is not None]
-        optional_params_filtered = [p for p in (
-            optional_params or []) if p is not None]
+        required_params_filtered = [p for p in (required_params or []) if p is not None]
+        optional_params_filtered = [p for p in (optional_params or []) if p is not None]
 
         # Construct the parts of the message conditionally
         required_param_list = "\n  ".join(sorted(required_params_filtered))
@@ -341,11 +336,9 @@ def show_params_desc(params, type, required_params=None, optional_params=None):
             ]
 
             if required_param_list:
-                message_parts.append(
-                    f"\n\nRequired params:\n  {required_param_list}")
+                message_parts.append(f"\n\nRequired params:\n  {required_param_list}")
             if optional_param_list:
-                message_parts.append(
-                    f"\n\nOptional params:\n  {optional_param_list}")
+                message_parts.append(f"\n\nOptional params:\n  {optional_param_list}")
 
         utils_ui.print("".join(message_parts) + "\n")
 
@@ -442,31 +435,32 @@ def get_connection_config_from_params(payload, con_type, con_type_def, params):
         )
     connection_request["privacyLevel"] = privacy_level
 
-    # Check and build the connection details
-    # "connectionDetails": {
-    #   "type": "SQL",
-    #   "creationMethod": "SQL",
-    #   "parameters": [
-    #     {
-    #       "dataType": "Text",
-    #       "name": "server",
-    #       "value": "contoso.database.windows.net"
-    #     },
-    #     {
-    #       "dataType": "Text",
-    #       "name": "database",
-    #       "value": "sales"
-    #     }
-    #   ]
-    # }
+    """
+    Check and build the connection details:
+     "connectionDetails": {
+       "type": "SQL",
+       "creationMethod": "SQL",
+       "parameters": [
+         {
+           "dataType": "Text",
+           "name": "server",
+           "value": "contoso.database.windows.net"
+         },
+         {
+           "dataType": "Text",
+           "name": "database",
+           "value": "sales"
+         }
+       ]
+     }
+    """
     if not params.get("connectiondetails"):
         raise FabricCLIError(
             "Connection details are required", fab_constant.ERROR_INVALID_INPUT
         )
     provided_params = params.get("connectiondetails").get("parameters")
 
-    supported_creation_methods = [m["name"]
-                                  for m in con_type_def["creationMethods"]]
+    supported_creation_methods = [m["name"] for m in con_type_def["creationMethods"]]
     if not params.get("connectiondetails").get("creationmethod"):
         if provided_params:
             # We default to pick the first creation method that matches the provided parameters
@@ -561,19 +555,20 @@ def get_connection_config_from_params(payload, con_type, con_type_def, params):
         "parameters": parsed_params,
     }
 
-    # Check that the provided credential type is supported by the connection type
-    # Format:
-    # "credentialDetails": {
-    #   "credentialType": "Basic",
-    #   "singleSignOnType": "None",
-    #   "connectionEncryption": "NotEncrypted",
-    #   "skipTestConnection": false,
-    #   "credentials": {
-    #     "credentialType": "Basic",
-    #     "username": "admin",
-    #     "password": "********"
-    #   }
-    # }
+    """
+    Check that the provided credential type is supported by the connection type:
+     "credentialDetails": {
+      "credentialType": "Basic",
+       "singleSignOnType": "None",
+       "connectionEncryption": "NotEncrypted",
+       "skipTestConnection": false,
+       "credentials": {
+         "credentialType": "Basic",
+         "username": "admin",
+         "password": "********"
+       }
+    }
+    """
     sup_cred_types = ", ".join(con_type_def["supportedCredentialTypes"])
     if not params.get("credentialdetails"):
         raise FabricCLIError(
@@ -596,7 +591,7 @@ def get_connection_config_from_params(payload, con_type, con_type_def, params):
     )
     if cred_type is None:
         raise FabricCLIError(
-            f"Invalid credential type. Supoported Credentials for {con_type}: {sup_cred_types}",
+            f"Invalid credential type. Supported Credentials for {con_type}: {sup_cred_types}",
             fab_constant.ERROR_INVALID_INPUT,
         )
     provided_cred_params = params.get("credentialdetails", {})
@@ -614,8 +609,7 @@ def get_connection_config_from_params(payload, con_type, con_type_def, params):
     if "skipTestConnection" in provided_cred_params:
         provided_cred_params.pop("skipTestConnection")
 
-    connection_params = _validate_credential_params(
-        cred_type, provided_cred_params)
+    connection_params = _validate_credential_params(cred_type, provided_cred_params)
 
     connection_request["credentialDetails"] = {
         "singleSignOnType": singleSignOnType,
@@ -644,8 +638,7 @@ def find_vnet_subnet(vnet_name, subnet_name) -> tuple:
         vnet_req = azure_api.list_vnets_azure(_args)
         vnets = json.loads(vnet_req.text)["value"]
         vnet = next(
-            (item for item in vnets if item["name"].lower(
-            ) == vnet_name.lower()),
+            (item for item in vnets if item["name"].lower() == vnet_name.lower()),
             None,
         )
         if vnet:

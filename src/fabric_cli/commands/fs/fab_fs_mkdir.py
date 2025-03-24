@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the EULA license.
+
 from argparse import Namespace
 
 from fabric_cli.commands.fs.mkdir import fab_fs_mkdir_capacity as mkdir_capacity

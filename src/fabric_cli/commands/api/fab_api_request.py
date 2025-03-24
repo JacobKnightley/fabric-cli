@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the EULA license.
+
 import json
 from argparse import Namespace
 
@@ -19,7 +22,7 @@ def exec_command(args: Namespace) -> None:
     payload = {
         "status_code": response.status_code,
         "headers": dict(response.headers) if args.show_headers else None,
-        "text": json.loads(response.text) if response.text.strip() else "(Empty)"
+        "text": json.loads(response.text) if response.text.strip() else "(Empty)",
     }
 
     # Filter based on JMESPath

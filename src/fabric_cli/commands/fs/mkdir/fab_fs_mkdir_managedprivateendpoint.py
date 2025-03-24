@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the EULA license.
+
 import json
 import time
 from argparse import Namespace
@@ -13,9 +16,7 @@ from fabric_cli.utils import fab_mem_store as utils_mem_store
 from fabric_cli.utils import fab_ui as utils_ui
 
 
-def exec(
-    managed_private_endpoint: VirtualItem, args: Namespace
-) -> None:
+def exec(managed_private_endpoint: VirtualItem, args: Namespace) -> None:
     # Params
     params = args.params
     required_params = ["targetPrivateLinkResourceId", "targetSubresourceType"]
@@ -104,8 +105,7 @@ def exec(
             # Try to approve it
             try:
                 connection = mkdir_utils.find_mpe_connection(
-                    managed_private_endpoint, params.get(
-                        "targetprivatelinkresourceid")
+                    managed_private_endpoint, params.get("targetprivatelinkresourceid")
                 )
                 if (
                     connection

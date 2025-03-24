@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the EULA license.
+
 import json
 from argparse import Namespace
 from typing import Optional
@@ -66,13 +69,14 @@ def move_bulk_items(
             for item in filtered_items:
 
                 name = item.get_name().split(".")[0]
-                new_item = Item(name, None, to_context,
-                                str(item.get_item_type()))
+                new_item = Item(name, None, to_context, str(item.get_item_type()))
                 args.force = True
                 args.from_path = f"{from_workspace_path}/{item.get_name()}"
                 args.to_path = f"{to_workspace_path}/{item.get_name()}"
 
-                if move_single_item(item, new_item, args, delete_from_item=delete_from_item):
+                if move_single_item(
+                    item, new_item, args, delete_from_item=delete_from_item
+                ):
                     successful_moves = successful_moves + 1
 
             utils_ui.print("")
@@ -126,8 +130,7 @@ def move_single_item(
                 # item_already_items = True
 
             # Move including definition, cross ws
-            _move_item_with_definition(
-                args, from_context, to_context, delete_from_item)
+            _move_item_with_definition(args, from_context, to_context, delete_from_item)
             return True
         else:
             return False
@@ -188,5 +191,4 @@ def _move_item_with_definition(
         utils_mem_store.upsert_item_to_cache(to_item)
 
         if definition:
-            utils_ui.print_done(
-                f"{'Move' if delete_from_item else 'Copy'} completed")
+            utils_ui.print_done(f"{'Move' if delete_from_item else 'Copy'} completed")

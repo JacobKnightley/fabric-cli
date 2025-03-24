@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the EULA license.
+
 import json
 
 from fabric_cli.client import fab_api_workspace as workspace_api
@@ -32,8 +35,7 @@ def exec(vic: VirtualItemContainer, args, show_details):
                 _spark_pools: list = json.loads(response.text)["value"]
                 for spark_pool in sorted_spark_pools:
                     sp_details: dict[str, str] = next(
-                        (c for c in _spark_pools if c["id"]
-                         == spark_pool["id"]), {}
+                        (c for c in _spark_pools if c["id"] == spark_pool["id"]), {}
                     )
                     for col in sp_detail_cols:
                         spark_pool[col] = sp_details.get(col, "Unknown")

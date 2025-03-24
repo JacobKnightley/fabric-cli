@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the EULA license.
+
 import json
 from argparse import Namespace
 
@@ -43,8 +46,7 @@ def exec(item: Item, args: Namespace) -> None:
 
         args.ws_id = item.get_workspace_id()
         args.id = item.get_id()
-        update_item_definition_payload = json.dumps(
-            definition_base64_to_update)
+        update_item_definition_payload = json.dumps(definition_base64_to_update)
         update_item_payload = json.dumps(name_description_properties)
 
         utils_ui.print_grey(f"Setting new property for '{item.get_name()}'...")
@@ -54,8 +56,7 @@ def exec(item: Item, args: Namespace) -> None:
             if query_value.startswith("definition") and item.check_command_support(
                 Command.FS_EXPORT
             ):
-                item_api.update_item_definition(
-                    args, update_item_definition_payload)
+                item_api.update_item_definition(args, update_item_definition_payload)
         except Exception as e:
             utils_ui.print_grey(
                 "Item supports only updating displayName or description, not definition",

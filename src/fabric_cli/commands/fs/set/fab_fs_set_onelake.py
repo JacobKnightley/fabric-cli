@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the EULA license.
+
 from argparse import Namespace
 
 from fabric_cli.client import fab_api_shortcuts as shortcut_api
@@ -53,5 +56,6 @@ def onelake_shortcut(onelake: OneLakeItem, args: Namespace) -> None:
 
         # Delete the old shortcut
         rm_onelake.shortcut_file_or_folder(
-            onelake, args, force_delete=True, debug=False)
+            onelake, args, force_delete=True, debug=False
+        )
         utils_ui.print_done("Shortcut updated")

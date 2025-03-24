@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the EULA license.
+
 import os
 from argparse import Namespace
 from typing import Optional
@@ -20,8 +23,7 @@ def shortcut_file_or_folder(
     if onelake.get_nested_type() == OneLakeItemType.SHORTCUT:
         args.ws_id = onelake.get_workspace_id()
         args.id = onelake.get_item_id()
-        args.path, args.sc_name = os.path.split(
-            onelake.get_local_path().rstrip("/"))
+        args.path, args.sc_name = os.path.split(onelake.get_local_path().rstrip("/"))
         args.name = onelake.get_full_name()  # the name that is displayed in the UI
 
         shortcut_api.delete_shortcut(args, force_delete, debug)

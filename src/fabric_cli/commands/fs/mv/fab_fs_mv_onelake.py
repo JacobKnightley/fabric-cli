@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the EULA license.
+
 import re
 from argparse import Namespace
 
@@ -37,8 +40,7 @@ def move_onelake_file(
         args.to_path = to_path_id
 
         if _confirm_move(args.force):
-            utils_ui.print_grey(
-                f"Moving '{from_path_name}' → '{to_path_name}'...")
+            utils_ui.print_grey(f"Moving '{from_path_name}' → '{to_path_name}'...")
 
             response = onelake_api.move_rename(args)
             if response.status_code in (200, 201):

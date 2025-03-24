@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the EULA license.
+
 import json
 from argparse import Namespace
 
@@ -43,8 +46,7 @@ def exec(gateway: VirtualWorkspaceItem, args: Namespace) -> None:
         capacity_name = params.get("capacity")
         if not capacity_name.endswith(".Capacity"):
             capacity_name = f"{capacity_name}.Capacity"
-        capacity = handle_context.get_command_context(
-            f"/.capacities/{capacity_name}")
+        capacity = handle_context.get_command_context(f"/.capacities/{capacity_name}")
         params["capacityid"] = capacity.get_id()
 
     if not params.get("capacityid"):

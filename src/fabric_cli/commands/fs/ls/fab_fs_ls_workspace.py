@@ -1,3 +1,5 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the EULA license.
 
 from fabric_cli.core import fab_constant, fab_state_config
 from fabric_cli.core.fab_hiearchy import Tenant

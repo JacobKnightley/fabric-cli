@@ -1,3 +1,5 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the EULA license.
 
 import os
 from argparse import Namespace
@@ -28,8 +30,7 @@ def copy_onelake_2_onelake(
             )
             args.from_path, args.to_path = from_path_id, to_path_id
 
-            utils_ui.print_grey(
-                f"Copying '{from_path_name}' → '{to_path_name}'...")
+            utils_ui.print_grey(f"Copying '{from_path_name}' → '{to_path_name}'...")
             content = cp_utils.get_file_content_onelake(args)
             if not content:
                 raise FabricCLIError(
@@ -45,6 +46,7 @@ def copy_onelake_2_onelake(
 
 
 # Local to OneLake - Files and Folders
+
 
 def copy_local_2_onelake(
     from_context: LocalPath, to_context: OneLakeItem, args: Namespace
@@ -103,8 +105,7 @@ def copy_onelake_2_local(
                 to_context = LocalPath(
                     id=None,
                     name=None,
-                    path=os.path.join(to_context.get_path(),
-                                      from_context.get_name()),
+                    path=os.path.join(to_context.get_path(), from_context.get_name()),
                 )
 
             args.from_path = from_context.get_path_id()

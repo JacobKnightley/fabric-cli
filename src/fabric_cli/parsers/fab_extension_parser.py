@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the EULA license.
+
 from argparse import Namespace, _SubParsersAction
 
 from fabric_cli.core import fab_constant, fab_logger

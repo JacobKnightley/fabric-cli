@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the EULA license.
+
 import json
 from argparse import Namespace
 
@@ -36,8 +39,7 @@ def exec(workspace: Workspace, args: Namespace) -> None:
     if _capacity_name:
         if _capacity_name != fab_constant.FAB_CAPACITY_NAME_NONE:
             # In case .Capacity is provided, remove it
-            _capacity_name = utils.remove_dot_suffix(
-                _capacity_name, ".Capacity")
+            _capacity_name = utils.remove_dot_suffix(_capacity_name, ".Capacity")
             capacity = handle_context.get_command_context(
                 f"/.capacities/{_capacity_name}.Capacity"
             )

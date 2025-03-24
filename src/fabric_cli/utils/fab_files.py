@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the EULA license.
+
 import json
 
 from fabric_cli.core.fab_exceptions import FabricCLIError

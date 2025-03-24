@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the EULA license.
+
 import json
 
 from fabric_cli.client import fab_api_workspace as workspace_api
@@ -28,11 +31,9 @@ def exec(vic: VirtualItemContainer, args, show_details):
             ]
 
             args.ws_id = vic.get_workspace_id()
-            response = workspace_api.ls_workspace_managed_private_endpoints(
-                args)
+            response = workspace_api.ls_workspace_managed_private_endpoints(args)
             if response.status_code in {200, 201}:
-                _managed_private_endpoints: list = json.loads(response.text)[
-                    "value"]
+                _managed_private_endpoints: list = json.loads(response.text)["value"]
                 for managed_private_endpoint in sorted_managed_private_endpoints:
                     mpe_details: dict[str, str] = next(
                         (
@@ -43,8 +44,7 @@ def exec(vic: VirtualItemContainer, args, show_details):
                         {},
                     )
                     for col in mpe_detail_cols:
-                        managed_private_endpoint[col] = mpe_details.get(
-                            col, "Unknown")
+                        managed_private_endpoint[col] = mpe_details.get(col, "Unknown")
 
         columns = base_cols + mpe_detail_cols if show_details else base_cols
         utils_ui.print_entries_unix_style(

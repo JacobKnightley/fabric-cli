@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the EULA license.
+
 import json
 
 from fabric_cli.client import fab_api_domain as domain_api
@@ -42,5 +45,4 @@ def exec(vws: VirtualWorkspace, args, show_details):
         domains_detail_cols.insert(3, "parentDomainName")
 
     columns = base_cols + domains_detail_cols if show_details else base_cols
-    utils_ui.print_entries_unix_style(
-        sorted_domains, columns, header=show_details)
+    utils_ui.print_entries_unix_style(sorted_domains, columns, header=show_details)

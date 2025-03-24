@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the EULA license.
+
 import json
 import re
 from argparse import Namespace
@@ -15,8 +18,7 @@ from fabric_cli.utils import fab_util as utils
 
 def exec(capacity: VirtualWorkspaceItem, args: Namespace) -> None:
     # Params
-    optional_params = ["subscriptionId",
-                       "resourceGroup", "location", "admin", "sku"]
+    optional_params = ["subscriptionId", "resourceGroup", "location", "admin", "sku"]
     if mkdir_utils.show_params_desc(
         args.params, capacity.get_item_type(), optional_params=optional_params
     ):

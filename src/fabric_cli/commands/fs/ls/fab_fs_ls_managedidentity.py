@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the EULA license.
+
 import json
 
 from fabric_cli.client import fab_api_workspace as workspace_api
@@ -11,8 +14,7 @@ def exec(vic: VirtualItemContainer, args, show_details):
 
     if managed_identities:
         sorted_managed_identities = sorted(
-            [{"name": mi.get_name(), "id": mi.get_id()}
-             for mi in managed_identities],
+            [{"name": mi.get_name(), "id": mi.get_id()} for mi in managed_identities],
             key=lambda item: item["name"],
         )
         base_cols = ["name"]

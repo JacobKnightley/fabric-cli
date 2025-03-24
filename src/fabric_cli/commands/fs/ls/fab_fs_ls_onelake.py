@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the EULA license.
+
 import json
 
 from fabric_cli.client import fab_api_onelake as onelake_api
@@ -19,12 +22,10 @@ def list_item_folders(item: Item, args):
 
         for entry in paths:
             entry["name"] = (
-                entry["name"].split(
-                    "/")[1] if "/" in entry["name"] else entry["name"]
+                entry["name"].split("/")[1] if "/" in entry["name"] else entry["name"]
             )
 
-        columns = ["permissions", "lastModified",
-                   "name"] if show_details else ["name"]
+        columns = ["permissions", "lastModified", "name"] if show_details else ["name"]
         utils_ui.print_entries_unix_style(paths, columns, header=show_details)
     return None
 
@@ -54,7 +55,6 @@ def list_onelake(onelake: OneLakeItem, args):
                     if show_details
                     else ["name"]
                 )
-                utils_ui.print_entries_unix_style(
-                    paths, columns, header=show_details)
+                utils_ui.print_entries_unix_style(paths, columns, header=show_details)
             else:
                 utils_ui.print_grey("[]")

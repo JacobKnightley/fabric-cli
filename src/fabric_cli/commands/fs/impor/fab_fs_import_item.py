@@ -1,3 +1,5 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the EULA license.
 
 import json
 from argparse import Namespace
@@ -63,8 +65,7 @@ def import_single_item(item: Item, args: Namespace) -> None:
         else:
 
             # Create
-            utils_ui.print_grey(
-                f"Importing '{_input_path}' → '{item.get_path()}'...")
+            utils_ui.print_grey(f"Importing '{_input_path}' → '{item.get_path()}'...")
 
             # Environment item type, not supporting definition yet
             if item.get_item_type() == ItemType.ENVIRONMENT:

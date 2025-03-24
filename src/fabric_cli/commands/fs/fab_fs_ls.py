@@ -1,3 +1,5 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the EULA license.
 
 from fabric_cli.commands.fs.ls import fab_fs_ls_capacity as ls_capacity
 from fabric_cli.commands.fs.ls import fab_fs_ls_connection as ls_connection

@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the EULA license.
+
 import os
 from argparse import Namespace
 from typing import Optional
@@ -66,8 +69,7 @@ def export_bulk_items(workspace: Workspace, args: Namespace) -> None:
                 if export_single_item(item, args):
                     successful_exports = successful_exports + 1
             utils_ui.print("")
-            utils_ui.print_done(
-                f"{successful_exports} items exported successfully")
+            utils_ui.print_done(f"{successful_exports} items exported successfully")
 
 
 # Items
@@ -86,8 +88,7 @@ def export_single_item(
         item_type = item.get_item_type()
 
         args.from_path = item.get_path().strip("/")
-        args.ws_id, args.id, args.item_type = workspace_id, item_id, str(
-            item_type)
+        args.ws_id, args.id, args.item_type = workspace_id, item_id, str(item_type)
         args.format = definition_format_mapping.get(item_type, "")
 
         item_def = item_api.get_item_withdefinition(args, item_uri)
@@ -96,8 +97,7 @@ def export_single_item(
             item_def = utils_export.decode_payload(item_def)
             if item.get_item_type() == ItemType.NOTEBOOK:
                 tags_to_clean = ["outputs"]
-                item_def = utils_export.clean_notebook_cells(
-                    item_def, tags_to_clean)
+                item_def = utils_export.clean_notebook_cells(item_def, tags_to_clean)
 
         if do_export:
             export_path = utils_storage.get_export_path(args.output)
@@ -108,8 +108,7 @@ def export_single_item(
 
             if export_path["type"] == "local":
                 os.makedirs(_to_path, exist_ok=True)
-            utils_ui.print_grey(
-                f"Exporting '{args.from_path}' → '{_to_path}'...")
+            utils_ui.print_grey(f"Exporting '{args.from_path}' → '{_to_path}'...")
             utils_export.export_json_parts(item_def["definition"], export_path)
             utils_ui.print_done(f"'{item.get_full_name()}' exported")
 

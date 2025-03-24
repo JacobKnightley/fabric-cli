@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the EULA license.
+
 import json
 
 from fabric_cli.client import fab_api_gateway as gateway_api
@@ -12,8 +15,7 @@ def exec(vws: VirtualWorkspace, args, show_details):
     gateways = utils_mem_store.get_gateways(vws.get_tenant())
     sorted_gateways = sorted(
         [
-            {"name": g.get_name(), "id": g.get_id(),
-             "displayName": g.get_short_name()}
+            {"name": g.get_name(), "id": g.get_id(), "displayName": g.get_short_name()}
             for g in gateways
         ],
         key=lambda item: item["name"],
@@ -31,5 +33,4 @@ def exec(vws: VirtualWorkspace, args, show_details):
                     gateway[col] = gateway_details.get(col, "Unknown")
 
     columns = _base_cols + _details_cols if show_details else ["name"]
-    utils_ui.print_entries_unix_style(
-        sorted_gateways, columns, header=show_details)
+    utils_ui.print_entries_unix_style(sorted_gateways, columns, header=show_details)

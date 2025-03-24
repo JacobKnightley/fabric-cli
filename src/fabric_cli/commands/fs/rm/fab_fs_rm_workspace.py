@@ -1,3 +1,5 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the EULA license.
 
 from argparse import Namespace
 
@@ -19,8 +21,7 @@ def bulk(tenant: Tenant, args: Namespace, force_delete: bool) -> None:
     )
 
     names = [workspace.get_name() for workspace in sorted_workspaces]
-    selected_workspaces = utils_ui.prompt_select_items(
-        "Select workspaces:", names)
+    selected_workspaces = utils_ui.prompt_select_items("Select workspaces:", names)
     if selected_workspaces:
         for workspace_str in selected_workspaces:
             utils_ui.print_grey(workspace_str)
@@ -49,8 +50,7 @@ def bulk(tenant: Tenant, args: Namespace, force_delete: bool) -> None:
                     utils_mem_store.delete_workspace_from_cache(workspace)
 
             utils_ui.print("")
-            utils_ui.print_done(
-                f"{deleted_workspaces} workspaces deleted successfully")
+            utils_ui.print_done(f"{deleted_workspaces} workspaces deleted successfully")
 
 
 # Single Workspace (-f) workspace items
@@ -77,8 +77,7 @@ def single(workspace: Workspace, args: Namespace, force_delete: bool) -> None:
             pass
 
     if force_delete:
-        utils_ui.print_grey(
-            f"This will delete {len(ws_items)} underlying items")
+        utils_ui.print_grey(f"This will delete {len(ws_items)} underlying items")
 
         if workspace_api.delete_workspace(args, force_delete):
             # Remove from mem_store
@@ -95,8 +94,7 @@ def single(workspace: Workspace, args: Namespace, force_delete: bool) -> None:
             sorted_items = utils.sort_items_by_config(supported_items)
 
             names = [item.get_name() for item in sorted_items]
-            selected_items = utils_ui.prompt_select_items(
-                "Select items:", names)
+            selected_items = utils_ui.prompt_select_items("Select items:", names)
             if selected_items:
                 for item_str in selected_items:
                     utils_ui.print_grey(item_str)
@@ -127,5 +125,4 @@ def single(workspace: Workspace, args: Namespace, force_delete: bool) -> None:
                             utils_mem_store.delete_item_from_cache(item)
 
                     utils_ui.print("")
-                    utils_ui.print_done(
-                        f"{deleted_items} items deleted successfully")
+                    utils_ui.print_done(f"{deleted_items} items deleted successfully")

@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the EULA license.
+
 from argparse import Namespace
 from typing import Any
 
@@ -31,7 +34,9 @@ def init(args: Namespace) -> Any:
         fab_state_config.init_defaults()
 
     elif any([args.username, args.password]):
-        if not (all([args.username, args.tenant]) and any([args.password, args.certificate])):
+        if not (
+            all([args.username, args.tenant]) and any([args.password, args.certificate])
+        ):
             raise FabricCLIError(
                 "-u/--username and -t/--tenant all must be provided. -p/--password or --certificate must be provided.",
                 fab_constant.ERROR_INVALID_INPUT,
@@ -40,7 +45,9 @@ def init(args: Namespace) -> Any:
             FabAuth().set_access_mode("service_principal")
             FabAuth().set_tenant(args.tenant)
             if args.certificate:
-                FabAuth().set_spn(args.username, cert_path=args.certificate, password=args.password)
+                FabAuth().set_spn(
+                    args.username, cert_path=args.certificate, password=args.password
+                )
             elif args.password:
                 FabAuth().set_spn(args.username, password=args.password)
             FabAuth().get_access_token(scope=fab_constant.SCOPE_FABRIC_DEFAULT)
@@ -81,22 +88,25 @@ def init(args: Namespace) -> Any:
 
                 if selected_auth == "Service principal authentication with certificate":
                     cert_path = utils_ui.prompt_ask(
-                        "Enter certificate path (PEM, PKCS12 formats):")
+                        "Enter certificate path (PEM, PKCS12 formats):"
+                    )
                     if not cert_path:
                         return
                     cert_password = utils_ui.prompt_password(
-                        "Enter certificate password (optional):")
+                        "Enter certificate password (optional):"
+                    )
                 elif selected_auth == "Service principal authentication with secret":
                     cert_path = None
-                    client_secret = utils_ui.prompt_password(
-                        "Enter client secret:")
+                    client_secret = utils_ui.prompt_password("Enter client secret:")
                     if not client_secret:
                         return
 
                 FabAuth().set_access_mode("service_principal")
                 FabAuth().set_tenant(tenant_id)
                 if cert_path:
-                    FabAuth().set_spn(client_id, cert_path=cert_path, password=cert_password)
+                    FabAuth().set_spn(
+                        client_id, cert_path=cert_path, password=cert_password
+                    )
                 elif client_secret:
                     FabAuth().set_spn(client_id, password=client_secret)
                 FabAuth().get_access_token(scope=fab_constant.SCOPE_FABRIC_DEFAULT)
@@ -109,7 +119,8 @@ def init(args: Namespace) -> Any:
                     "Ensure tenant setting is enabled for Service Principal auth"
                 )
                 client_id = utils_ui.prompt_ask(
-                    "Enter client ID (only for User Assigned):")
+                    "Enter client ID (only for User Assigned):"
+                )
                 FabAuth().set_access_mode("managed_identity")
                 FabAuth().set_managed_identity(client_id)
                 FabAuth().get_access_token(scope=fab_constant.SCOPE_FABRIC_DEFAULT)

@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the EULA license.
+
 import json
 from argparse import Namespace
 
@@ -10,9 +13,7 @@ from fabric_cli.utils import fab_ui as utils_ui
 from fabric_cli.utils import fab_util as utils
 
 
-def exec(
-    external_data_share: VirtualItem, args: Namespace
-) -> None:
+def exec(external_data_share: VirtualItem, args: Namespace) -> None:
     # Params
     params = args.params
     required_params = [
@@ -51,8 +52,7 @@ def exec(
     args.ws_id = external_data_share.get_workspace_id()
     args.item_id = item_path.get_id()
 
-    response = item_api.create_item_external_data_share(
-        args, payload=json_payload)
+    response = item_api.create_item_external_data_share(args, payload=json_payload)
     if response.status_code in (200, 201):
         data = json.loads(response.text)
         external_data_share._id = data["id"]

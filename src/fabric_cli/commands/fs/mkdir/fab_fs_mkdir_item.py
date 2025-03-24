@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the EULA license.
+
 import json
 from argparse import Namespace
 
@@ -15,8 +18,7 @@ from fabric_cli.utils import fab_util as utils
 def exec(item: Item, args: Namespace) -> str | None:
     # Params
     params = args.params
-    required_params, optional_params = mkdir_utils.get_params_per_item_type(
-        item)
+    required_params, optional_params = mkdir_utils.get_params_per_item_type(item)
 
     if mkdir_utils.show_params_desc(
         params,

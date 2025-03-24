@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the EULA license.
+
 from functools import wraps
 
 import fabric_cli.core.fab_logger as fab_logger

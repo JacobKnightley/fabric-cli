@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the EULA license.
+
 import json
 from argparse import Namespace
 
@@ -46,8 +49,7 @@ def exec(connection: VirtualWorkspaceItem, args: Namespace) -> None:
         gateway_name = params.get("gateway")
         if not gateway_name.endswith(".Gateway"):
             gateway_name = f"{gateway_name}.Gateway"
-        gateway = handle_context.get_command_context(
-            f"/.gateways/{gateway_name}")
+        gateway = handle_context.get_command_context(f"/.gateways/{gateway_name}")
         params["gatewayid"] = gateway.get_id()
 
     if params.get("gatewayid"):
@@ -95,8 +97,7 @@ def exec(connection: VirtualWorkspaceItem, args: Namespace) -> None:
         )
 
     con_type_def = next(
-        (item for item in supp_con_types if item["type"].lower(
-        ) == con_type.lower()),
+        (item for item in supp_con_types if item["type"].lower() == con_type.lower()),
         None,
     )
 

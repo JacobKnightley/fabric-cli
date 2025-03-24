@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the EULA license.
+
 import json
 from typing import Any
 
@@ -21,8 +24,7 @@ def exec(vws: VirtualWorkspace, args, show_details):
     connections = utils_mem_store.get_connections(vws.get_tenant())
     sorted_connections = sorted(
         [
-            {"name": c.get_name(), "id": c.get_id(),
-             "displayName": c.get_short_name()}
+            {"name": c.get_name(), "id": c.get_id(), "displayName": c.get_short_name()}
             for c in connections
         ],
         key=lambda item: item["name"],
@@ -34,8 +36,7 @@ def exec(vws: VirtualWorkspace, args, show_details):
             _connections: list = json.loads(fab_response.text)["value"]
             for connection in sorted_connections:
                 connection_details: dict[str, Any] = next(
-                    (c for c in _connections if c["id"]
-                     == connection["id"]), {}
+                    (c for c in _connections if c["id"] == connection["id"]), {}
                 )
                 for col, alias in _details_cols.items():
                     cols = col.split(".")
@@ -46,19 +47,15 @@ def exec(vws: VirtualWorkspace, args, show_details):
                             _value = _value.get(cols[i], {})
                         connection[alias] = _value.get(cols[-1], "Unknown")
                     else:
-                        connection[alias] = connection_details.get(
-                            col, "Unknown")
+                        connection[alias] = connection_details.get(col, "Unknown")
 
         _gateways = utils_mem_store.get_gateways(vws.get_tenant())
         for connection in sorted_connections:
             gateway_id = connection.get("gatewayId")
             gateway_name = next(
-                (g.get_name()
-                 for g in _gateways if g.get_id() == gateway_id), "Unknown"
+                (g.get_name() for g in _gateways if g.get_id() == gateway_id), "Unknown"
             )
             connection["gatewayName"] = gateway_name
 
-    columns = _base_cols + \
-        list(_details_cols.values()) if show_details else ["name"]
-    utils_ui.print_entries_unix_style(
-        sorted_connections, columns, header=show_details)
+    columns = _base_cols + list(_details_cols.values()) if show_details else ["name"]
+    utils_ui.print_entries_unix_style(sorted_connections, columns, header=show_details)

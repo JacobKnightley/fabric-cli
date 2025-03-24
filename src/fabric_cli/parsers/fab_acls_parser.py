@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the EULA license.
+
 from argparse import Namespace, _SubParsersAction
 
 from fabric_cli.commands.acls import fab_acls as acls

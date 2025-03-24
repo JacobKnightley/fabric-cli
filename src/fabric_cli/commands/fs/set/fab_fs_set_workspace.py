@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the EULA license.
+
 import json
 from argparse import Namespace
 
@@ -26,8 +29,7 @@ def exec(workspace: Workspace, args: Namespace) -> None:
     args.output = None
     workspace_def = get_workspace.exec(workspace, args, debug=False)
 
-    fab_logger.log_warning(
-        "Modifying properties may lead to unintended consequences")
+    fab_logger.log_warning("Modifying properties may lead to unintended consequences")
 
     if args.force or utils_ui.prompt_confirm():
 
@@ -43,8 +45,7 @@ def exec(workspace: Workspace, args: Namespace) -> None:
         args.ws_id = workspace.get_id()
         update_workspace_payload = json.dumps(name_description_properties)
 
-        utils_ui.print_grey(
-            f"Setting new property for '{workspace.get_name()}'...")
+        utils_ui.print_grey(f"Setting new property for '{workspace.get_name()}'...")
 
         # Update workspace settings
         if query.startswith("sparkSettings"):
@@ -55,8 +56,7 @@ def exec(workspace: Workspace, args: Namespace) -> None:
             )
         # Update workspace
         else:
-            response = workspace_api.update_workspace(
-                args, update_workspace_payload)
+            response = workspace_api.update_workspace(args, update_workspace_payload)
 
         if response.status_code == 200:
             # Update mem_store

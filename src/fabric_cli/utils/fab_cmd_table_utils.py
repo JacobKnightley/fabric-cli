@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the EULA license.
+
 from typing import Any, Dict
 
 from fabric_cli.core import fab_constant

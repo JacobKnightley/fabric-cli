@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the EULA license.
+
 from argparse import _SubParsersAction
 
 from fabric_cli.commands.api import fab_api as api

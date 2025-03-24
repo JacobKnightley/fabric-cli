@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the EULA license.
+
 import json
 from argparse import Namespace
 from typing import Any
@@ -15,8 +18,7 @@ def exec(vws: VirtualWorkspace, args, show_details):
     capacities = utils_mem_store.get_capacities(vws.get_tenant())
     sorted_capacities = sorted(
         [
-            {"name": c.get_name(), "id": c.get_id(),
-             "displayName": c.get_short_name()}
+            {"name": c.get_name(), "id": c.get_id(), "displayName": c.get_short_name()}
             for c in capacities
         ],
         key=lambda item: item["name"],
@@ -67,8 +69,7 @@ def exec(vws: VirtualWorkspace, args, show_details):
         if show_details
         else ["name"]
     )
-    utils_ui.print_entries_unix_style(
-        sorted_capacities, columns, header=show_details)
+    utils_ui.print_entries_unix_style(sorted_capacities, columns, header=show_details)
 
 
 # Utils

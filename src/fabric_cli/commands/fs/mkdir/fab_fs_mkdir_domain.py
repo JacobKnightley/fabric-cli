@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the EULA license.
+
 import json
 from argparse import Namespace
 
@@ -35,8 +38,7 @@ def exec(domain: VirtualWorkspaceItem, args: Namespace) -> None:
                 )
                 domain_name += ".Domain"
 
-                value = utils_mem_store.get_domain_id(
-                    domain.get_tenant(), domain_name)
+                value = utils_mem_store.get_domain_id(domain.get_tenant(), domain_name)
                 optional_payload["parentDomainId"] = value
             else:
                 value = params[lowercase_key]

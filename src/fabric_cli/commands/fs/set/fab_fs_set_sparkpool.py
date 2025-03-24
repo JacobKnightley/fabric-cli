@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the EULA license.
+
 import json
 from argparse import Namespace
 
@@ -22,15 +25,13 @@ def exec(virtual_item: VirtualItem, args: Namespace) -> None:
     query = args.query
     utils_set.validate_expression(query, JMESPATH_UPDATE_SPARKPOOL)
 
-    fab_logger.log_warning(
-        "Modifying properties may lead to unintended consequences")
+    fab_logger.log_warning("Modifying properties may lead to unintended consequences")
 
     if args.force or utils_ui.prompt_confirm():
 
         args.verbose = True
         args.output = None
-        vi_spark_pool_def = get_sparkpool.exec(
-            virtual_item, args, debug=False)
+        vi_spark_pool_def = get_sparkpool.exec(virtual_item, args, debug=False)
 
         json_payload, updated_def = utils_set.update_fabric_element(
             vi_spark_pool_def, query, args.input, decode_encode=False
@@ -45,8 +46,7 @@ def exec(virtual_item: VirtualItem, args: Namespace) -> None:
 
         args.ws_id = virtual_item.get_workspace_id()
         args.id = virtual_item.get_id()
-        utils_ui.print_grey(
-            f"Setting new property for '{virtual_item.get_name()}'...")
+        utils_ui.print_grey(f"Setting new property for '{virtual_item.get_name()}'...")
         response = sparkpool_api.update_spark_pool(args, spark_pool_update_def)
 
         if response.status_code == 200:
