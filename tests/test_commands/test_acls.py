@@ -11,7 +11,7 @@ import fabric_cli.commands.acls.fab_acls_set as fab_acls_set
 from fabric_cli.core import fab_constant as constant
 from fabric_cli.core import fab_handle_context as handle_context
 from fabric_cli.core.fab_exceptions import FabricCLIError
-from fabric_cli.core.fab_types import ItemType
+from fabric_cli.core.fab_types import ItemType, VirtualWorkspaceType
 from tests.test_commands.data.static_test_data import get_static_data
 
 
@@ -91,6 +91,92 @@ class TestACLs:
             "principal" in call.args[0] for call in mock_questionary_print.mock_calls
         )
 
+    # Region vistual workspace
+    # connection
+    def test_acls_get_connection_success(self, virtual_workspace_item_factory, mock_questionary_print):
+        # Setup
+        connection = virtual_workspace_item_factory(VirtualWorkspaceType.CONNECTION)
+
+        # Reset mock
+        mock_questionary_print.reset_mock()
+
+        # Execute command
+        # get JSON properties
+        acl_get(connection.full_path)
+
+        # Assert
+        mock_questionary_print.assert_called()
+        assert any("id" in call.args[0] for call in mock_questionary_print.mock_calls)
+        assert any(
+            "principal" in call.args[0] for call in mock_questionary_print.mock_calls
+        )
+        assert any(
+            "role" in call.args[0] for call in mock_questionary_print.mock_calls
+        )
+
+        # Reset mock
+        mock_questionary_print.reset_mock()
+
+        # query using JMESPath
+        acl_get(connection.full_path, query="[*].principal")
+
+        # Assert
+        assert any("id" in call.args[0] for call in mock_questionary_print.mock_calls)
+        assert any(
+            "type" in call.args[0] for call in mock_questionary_print.mock_calls
+        )
+
+    # gateway
+    def test_acls_get_gateway_success(self, virtual_workspace_item_factory, mock_questionary_print):
+        # Setup
+        gateway = virtual_workspace_item_factory(VirtualWorkspaceType.GATEWAY)
+
+        # Reset mock
+        mock_questionary_print.reset_mock()
+
+        # Execute command
+        # get JSON properties
+        acl_get(gateway.full_path)
+
+        # Assert
+        mock_questionary_print.assert_called()
+        assert any("id" in call.args[0] for call in mock_questionary_print.mock_calls)
+        assert any(
+            "principal" in call.args[0] for call in mock_questionary_print.mock_calls
+        )
+        assert any(
+            "role" in call.args[0] for call in mock_questionary_print.mock_calls
+        )
+
+        # Reset mock
+        mock_questionary_print.reset_mock()
+
+        # query using JMESPath
+        acl_get(gateway.full_path, query="[*].principal")
+
+        # Assert
+        assert any("id" in call.args[0] for call in mock_questionary_print.mock_calls)
+        assert any(
+            "type" in call.args[0] for call in mock_questionary_print.mock_calls
+        )
+
+    def test_acls_get_vws_not_supported_type_failure(self, virtual_workspace_item_factory, mock_questionary_print, mock_fab_logger_log_error):
+        # Setup
+        domain = virtual_workspace_item_factory(VirtualWorkspaceType.DOMAIN)
+
+        # Reset mock
+        mock_questionary_print.reset_mock()
+
+        # Execute command
+        with pytest.raises(FabricCLIError) as ex:
+            acl_get(domain.full_path)
+
+         # Assert
+         
+        assert ex.value.status_code == constant.ERROR_NOT_SUPPORTED
+        assert ex.value.args[0] == "Not supported"
+
+    # endregion
     def test_acls_get_onelake_failure(self, item_factory, mock_fab_logger_log_error):
         # Execute command
         lakehouse = item_factory(ItemType.LAKEHOUSE)
