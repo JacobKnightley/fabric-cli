@@ -44,7 +44,7 @@ API_USER_AGENT_TEST = "ms-fabric-cli-test"
 WEB_URI = "https://app.powerbi.com/groups"
 
 # Versioning
-FAB_VERSION = "0.1.8"  # change pyproject.toml version too, this must be aligned
+FAB_VERSION = "0.1.9"  # change pyproject.toml version too, this must be aligned
 
 # Scopes
 SCOPE_FABRIC_DEFAULT = ["https://analysis.windows.net/powerbi/api/.default"]
