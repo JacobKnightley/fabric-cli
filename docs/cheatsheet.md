@@ -140,7 +140,7 @@ $ acl rm ws1.workspace -I fabgroup1 -f
 $ acl set ws1.workspace -I 45376d08-6d94-4875-89e9-ec4020ee4830 -R contributor -f
 ```
 
-See [more Usage examples](./examples/acl_examples.md).
+See more [Usage examples](./examples/acl_examples.md).
 
 ### fab label
 Manage sensitivity labels.
@@ -172,7 +172,7 @@ $ label rm /ws1.workspace/nb1.notebook
 
 **Note**: To use labels seamlessly, the CLI requires a local JSON file mapping label IDs to names. Set its path with: `config set local_definition_labels <json_path>`.
 
-See [more Usage examples](./examples/label_examples.md).
+See more [Usage examples](./examples/label_examples.md).
 
 ### fab job
 Manage tasks and jobs.
@@ -229,7 +229,7 @@ $ job run-cancel nb1.notebook --id 45376d08-6d94-4875-89e9-ec4020ee4830
 $ job run-sch nb1.notebook --type weekly --interval 19:43,22:00 --days Monday,Tuesday --start 2024-12-15T09:00:00 --end 2025-12-15T09:00:00 --enable
 ```
 
-See [more Usage examples](./examples/job_examples.md).
+See more [Usage examples](./examples/job_examples.md).
 
 
 ### fab table
@@ -269,13 +269,13 @@ $ table load Tables/tdeltacsv --file Files/csv/employees.csv --mode append
 $ table load Tables/tdeltaparquet --file Files/parquet --format format=parquet --mode append
 
 # run table optimize with vorder and zorder
-$ table optimize Tables/tdelta --vorder --zorder col1,
+$ table optimize Tables/tdelta --vorder --zorder col1,col2
 
 # vacuum a table (defaul 7 days)
 $ table vacuum Tables/tdelta
 ```
 
-See [more Usage examples](./examples/table_examples.md).
+See more [Usage examples](./examples/table_examples.md).
 
 
 ### fab api
@@ -292,7 +292,7 @@ Flags:
 - `-H, --headers` : [Optional] Additional request headers in key=value format, separated by commas.
 - `-i, --input` : [Optional] Request body (if applicable).
 - `-P, --params` : [Optional] Query parameters in key=value format, separated by commas.
-- `-q, --query` : [Optional] JMESPath query to filter the response.
+- `-q, --query` : [Optional] [JMESPath](https://jmespath.org/) query to filter the response.
 - `-X, --method` : [Optional] HTTP method (get, post, delete, put, patch). Default: get.
 - `--show_headers` : [Optional] Include headers in the response.
 
@@ -302,7 +302,7 @@ Examples:
 $ api -X get workspaces --show_headers
 ```
 
-See [more Usage examples](./examples/api_examples.md).
+See more [Usage examples](./examples/api_examples.md).
 
 ### fab auth
 Authenticate fab with Microsoft Fabric.
@@ -327,7 +327,7 @@ Flags:
 
 The default authentication mode uses an interactive web-based browser flow. Once complete, the authentication token is stored in an encrypted file in the package's installation directory. If OS encryption isn't available, you can store the token in plain text by setting `config set encryption_fallback_enabled true`. This token enables future requests, so ensure the file has proper permissions to prevent unauthorized access.
 
-Alternatively, fab can use the authentication token found in environment variables. This method is most suitable for "headless" use of fab such as in automation. Set `FAB_TOKEN`, `FAB_TOKEN_ONELAKE`, `FAB_TOKEN_AZURE` and `FAB_TENANT_ID` [environment variables] - see all [environment variables](environment.md#environment-variables).
+Alternatively, `fab` can use the authentication token found in environment variables. This method is most suitable for "headless" use of `fab` such as in automation. Set `FAB_TOKEN`, `FAB_TOKEN_ONELAKE`, `FAB_TOKEN_AZURE` and `FAB_TENANT_ID`. See all [Environment variables](./environment.md#environment-variables).
 
 Examples:
 
@@ -347,7 +347,7 @@ $ fab auth login --identity
 
 **Note**: For Service Principal auth, ensure the following tenant settings are enabled: *"Allow service principals to use Power BI APIs"* and *"Users can access data stored in OneLake with external apps"*. The service principal must also have access to at least one workspace with an assigned role.
 
-See [more Usage examples](./examples/auth_examples.md).
+See more [Usage examples](./examples/auth_examples.md).
 
 ### fab config
 Manage configuration settings.
@@ -376,7 +376,7 @@ $ config set mode command_line
 $ config clear-cache
 ```
 
-See [more Usage examples](./examples/config_examples.md). See also respected [Environment variables and settings](./environment.md).
+See more [Usage examples](./examples/config_examples.md). See also respected [Environment variables and settings](./environment.md).
 
 ### fab desc
 Show commands supported by each Fabric element or path.
@@ -394,4 +394,4 @@ $ desc .workspace
 $ desc /ws1.Workspace/nb1.Notebook
 ```
 
-See [more Usage examples](./examples/desc_examples.md).
+See more [Usage examples](./examples/desc_examples.md).
