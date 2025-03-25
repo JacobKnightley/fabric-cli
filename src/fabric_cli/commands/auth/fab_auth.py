@@ -150,7 +150,13 @@ def status(args: Namespace) -> None:
     tenant_id = auth.get_tenant_id()
 
     def __get_token_info(scope):
-        token = auth.get_access_token(scope, interactive_renew=False)
+        try:
+            token = auth.get_access_token(scope, interactive_renew=False)
+        except FabricCLIError as e:
+            if e.status_code == fab_constant.ERROR_UNAUTHORIZED:
+                return {}
+            else:
+                raise e
         if isinstance(token, str):
             token = token.encode()  # Ensure bytes type
         return _get_token_info_from_bearer_token(token) if token else {}
@@ -161,7 +167,13 @@ def status(args: Namespace) -> None:
     oid = token_info.get("oid") or "N/A"
 
     def __mask_token(scope):
-        token = auth.get_access_token(scope, interactive_renew=False)
+        try:
+            token = auth.get_access_token(scope, interactive_renew=False)
+        except FabricCLIError as e:
+            if e.status_code == fab_constant.ERROR_UNAUTHORIZED:
+                return "N/A"
+            else:
+                raise e
         if isinstance(token, str):
             token = token.encode()  # Ensure bytes type
         return (

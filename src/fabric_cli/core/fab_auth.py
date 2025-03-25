@@ -226,7 +226,7 @@ class FabAuth:
                         con.FAB_AUTH_MODE: "service_principal",
                     }
                 )
-            else:
+            elif self.get_auth_mode() == "user":
                 # Load the cache into the MSAL application
                 self.app = msal.PublicClientApplication(
                     client_id=con.AUTH_DEFAULT_CLIENT_ID,
@@ -422,7 +422,7 @@ class FabAuth:
             token = {
                 "access_token": env_var_token,
             }
-        else:
+        elif self._get_auth_property(con.FAB_AUTH_MODE) == "user":
             # Use the cache to get the token
             accounts = self._get_app().get_accounts()
             account = None
@@ -430,29 +430,28 @@ class FabAuth:
                 account = accounts[0]
             token = self._get_app().acquire_token_silent(scopes=scope, account=account)
 
-            if token is None and interactive_renew:
+            if (
+                token is None
+                and interactive_renew
+                and self._get_auth_property(con.FAB_AUTH_MODE) == "user"
+            ):
                 token = self._get_app().acquire_token_interactive(
                     scopes=scope, prompt="select_account"
                 )
                 self.set_tenant(token.get("id_token_claims")["tid"])
 
-        if token is None:
+        if token is None or not token.get("access_token"):
             raise FabricCLIError(
-                "Failed to get access token",
-                status_code=con.ERROR_AUTHENTICATION_FAILED,
+                "Failed to get access token. Please log in again",
+                status_code=con.ERROR_UNAUTHORIZED,
             )
         if token.get("error"):
             raise FabricCLIError(
                 f"Failed to get access token: {token.get('error_description')}",
                 status_code=con.ERROR_AUTHENTICATION_FAILED,
             )
-        if not token.get("access_token"):
-            raise FabricCLIError(
-                "Failed to get access token",
-                status_code=con.ERROR_AUTHENTICATION_FAILED,
-            )
 
-        return token.get("access_token")
+        return token.get("access_token", None)
 
     def logout(self):
         self._auth_info = {
