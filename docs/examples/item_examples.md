@@ -210,6 +210,7 @@ Unsupported items for creation:
 - `.MirroredWarehouse`
 - `.PaginatedReport`
 - `.SQLEndpoint`
+
 ```
 # check available parameters
 fab:/ws1.Workspace$ create lh2.Lakehouse -P
@@ -309,6 +310,7 @@ Unsupported items for deletion:
 fab:/ws1.Workspace$ rm nb2.Notebook
 fab:/ws1.Workspace$ rm lh2.Lakehouse -f
 ```
+
 Note: do not delete the item, but delete the parent if a `KQLDatabase` or `SemanticModel` has one.
 
 ### Setting and updating item properties
