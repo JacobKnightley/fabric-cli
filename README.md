@@ -6,13 +6,8 @@
 Fabric CLI, or `fab`, is a command-line interface to Microsoft Fabric for use in your terminal or your scripts.
 
 - [Installation options](#installation)
-- [Authentication](/docs/index.md#authentication)
-- [Running your first command](/docs/index.md#running-your-first-command)
-- [Available commands](/docs/cheatsheet.md)
-- [Usage examples](/docs/examples.md)
-- [Flags](/docs/flags.md)
-- [Exit codes](/docs/exit-codes.md)
-- [Environment variables and settings](/docs/environment.md)
+- [Documentation](https://aka.ms/fabric-cli)
+- [Release notes](https://aka.ms/fabric-cli/release-notes)
 
 ## Installation
 
@@ -44,7 +39,7 @@ Run your first command:
 $ fab ls
 ```
 
-See [Cheatsheet](./docs/cheatsheet.md) and [Usage examples](./docs/examples.md).
+See [Usage examples](https://aka.ms/fabric-cli).
 
 
 ## Support
