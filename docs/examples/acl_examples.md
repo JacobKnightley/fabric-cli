@@ -97,7 +97,7 @@ Remove a user, service principal or security group from a workspace. Use the use
 fab:/$ acl rm ws1.Workspace -I fabgroup1 -f
 
 # remove user
-fab:/$ acl rm ws1.Workspace -I fab@microsoft.com
+fab:/$ acl rm ws1.Workspace -I fabcli@microsoft.com
 ```
 
 ### Adding workspace permission

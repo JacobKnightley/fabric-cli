@@ -48,7 +48,7 @@ Copy items from one workspace to another. Only [items supported by export](./ite
 # interactive mode, copy items from one workspace to another one
 fab:/$ cp ws1.Workspace ws2.Workspace
 
-# command-line mode
+# command_line mode
 ~$ fab cp ws1.Workspace ws2.Workspace -f -a
 ```
 
@@ -64,7 +64,7 @@ fab:/$ exists ws1_.Workspace
 ```
 
 ### Exporting workspace items to Local
-Export items from a workspace to local directory. Only items with supporting definitions are included. See [items supported by export](./item_examples.md#exporting-an-item-to-local). Use `-f` to force and `-a` for all.
+Export items from a workspace to local directory. Only [items supported by export](./item_examples.md#exporting-an-item-to-lakehouse) are included. Use `-f` to force and `-a` for all.
 
 ```
 # interactive mode
@@ -73,7 +73,7 @@ fab:/$ export ws1.Workspace -o /tmp
 # export all
 fab:/$ export ws1.Workspace -o /tmp -f -a
 
-# command-line mode
+# command_line mode
 ~$ fab export ws1.Workspace -o /tmp -f -a
 ```
 
@@ -87,7 +87,7 @@ fab:/$ export ws1.Workspace -o /ws1.Workspace/lh1.Lakehouse/Files
 # export all
 fab:/$ export ws1.Workspace -o /ws1.Workspace/lh1.Lakehouse/Files -a
 
-# command-line mode
+# command_line mode
 ~$ fab export ws1.Workspace -o /ws1.Workspace/lh1.Lakehouse/Files -f -a
 ```
 
@@ -134,7 +134,7 @@ fab:/$ ls ws1.Workspace -l
 fab:/$ ls ws1.Workspace -la
 ```
 
-**Note**: to keep those hidden elements always visible, use `config set show_hidden true`, this eliminates the need for `-a` flag. 
+> **Note**: to keep those hidden elements always visible, use `config set show_hidden true`, this eliminates the need for `-a` flag. 
 
 ### Creating a workspace
 Create a workspace. Use `capacityName` to specify inline capacity (default: CLI-configured capacity `config set default_capacity <>`). 
@@ -159,7 +159,7 @@ Move items from one workspace to another. Only [items supported by export](./ite
 # interactive mode, move items from one workspace to another one
 fab:/$ mv ws1.Workspace ws2.Workspace
 
-# command-line mode
+# command_line mode
 ~$ fab mv ws1.Workspace ws2.Workspace -f -a
 ```
 
@@ -172,7 +172,7 @@ Opening 'ws1.Workspace' in the web browser...
 ```
 
 ### Removing multiple workspaces
-Remove needless workspaces. Multi-workspace deletion works only in `mode = interactive`.
+Remove needless workspaces. This works in `interactive` mode.
 
 ```
 # interactive mode, select workspaces to remove
@@ -180,7 +180,7 @@ fab:/$ rm .
 ```
 
 ### Removing a workspace and underlying items
-Remove a workspace and its items. Use `-f` to delete the entire workspace, including all items (use with caution). Without `-f`, select specific items to remove. Multi-item deletion works only in `mode = interactive`.
+Remove a workspace and its items. Use `-f` to delete the entire workspace, including all items (use with caution). Without `-f`, select specific items to remove. Multi-item deletion only works `interactive` mode.
 
 ```
 # interactive mode, select items to remove
@@ -189,11 +189,11 @@ fab:/$ rm ws1.Workspace
 # interactive mode, force workspace deletion, including all items
 fab:/$ rm ws1.Workspace -f
 
-# command-line mode, multi-item selection
+# command_line mode, multi-item selection
 ~$ fab rm ws1.Workspace
 x rm: [NotSupported] Not supported in 'command_line' mode
 
-# command-line mode, force workspace deletion
+# command_line mode, force workspace deletion
 ~$ fab rm ws1.Workspace -f
 ```
 

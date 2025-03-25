@@ -16,7 +16,7 @@ fab:/ws1.Workspace$ table schema wh1.Warehouse/Tables/dbo/tdelta
 fab:/ws1.Workspace$ table schema mir1.MirroredDatabase/Tables/dbo/tdelta
 fab:/ws1.Workspace$ table schema sm1.SemanticModel/Tables/tdelta
 fab:/ws1.Workspace$ table schema sql1.SQLDatabase/Tables/dbo/tdelta
-fab:/ws1.Workspace$ table schema eh1.KQLDatabase/Tables/tdelta
+fab:/ws1.Workspace$ table schema kql1.KQLDatabase/Tables/tdelta
 ```
 
 ### Loading parquet/csv data into a Lakehouse Delta table

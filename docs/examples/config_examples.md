@@ -12,7 +12,6 @@ Delete all CLI caches.
 
 ```
 fab:/$ config clear-cache
-* Cleared the cache
 ```
 
 ### Getting a configuration setting
@@ -20,7 +19,6 @@ Print the value of a given configuration key.
 
 ```
 fab:/$ config get mode
-interactive
 ```
 
 ### Listing CLI configuration settings
@@ -51,7 +49,6 @@ fab:/$ config set local_definition_labels /tmp/labels.json
 
 # switch fab mode
 fab:/$ config set mode command_line (allowed values: interactive, command_line)
-* Configuration 'mode' set to 'command_line'
 
 # list items in certain order for ls (allowed values: byname, bytype)
 fab:/$ config set output_item_sort_criteria bytype
@@ -69,7 +66,7 @@ fab:/$ config set default_az_resource_group myresourcegroup
 fab:/$ config set default_az_location westeurope
 
 # set Fabric admin 
-fab:/$ config set default_az_admin fab@microsoft.com
+fab:/$ config set default_az_admin fabcli@microsoft.com
 
 # set Fabric capacity
 fab:/$ config set default_capacity Trial-0000

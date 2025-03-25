@@ -11,6 +11,8 @@ Supported commands: `fab desc .Gateway`
 - [Creating a gateway](#creating-a-gateway)
 - [Removing a gateway](#removing-a-gateway)
 - [Setting and updating gateway properties](#setting-and-updating-gateway-properties)
+
+Permissions:
 - [Getting and querying gateway permissions](#getting-and-querying-gateway-permissions)
 - [Listing gateway permissions](#listing-gateway-permissions)
 
@@ -64,13 +66,6 @@ Create a gateway synchronously. Use optional parameters with `-P` as needed; def
 
 - Optional params:  `inactivityMinutesBeforeSleep` (default: 30), `numberOfMemberGateways` (default: 1), `resourceGroupName`, `subscriptionId`.
 
-> [!NOTE]
-> If `resourceGroupName` and `subscriptionId`are not provided, the CLI will use the users Azure credentials to search for them using the provided vnet/subnet names.
-
-> [!IMPORTANT]
-> Before creating a VNet Gateway, be sure to check all necessary requirements. Amongst them you should check that the feature is suported in your region and that the subnet follows all requirements and its properly delegated.
-> Check the [docs](https://learn.microsoft.com/en-us/data-integration/vnet/create-data-gateways) for more information.
-
 ```
 # use only required params
 fab:/$ create .gateways/conn2.Connection -P capacity=mycapacityname,virtualNetworkName=west-us-2-fabric-test-vnet,subnetName=vnet-gateway
@@ -78,6 +73,10 @@ fab:/$ create .gateways/conn2.Connection -P capacity=mycapacityname,virtualNetwo
 # inline params
 fab:/$ create .gateways/conn4.Connection -P capacity=mycapacityname,resourceGroupName=my-rg,subscriptionId=25bdf70e-..f192,virtualNetworkName=fabric-vnet-name,subnetName=fabric-subnet-name,inactivityMinutesBeforeSleep=60,numberOfMemberGateways=2,
 ```
+
+> **Note**: If `resourceGroupName` and `subscriptionId`are not provided, the CLI will use the users Azure credentials to search for them using the provided vnet/subnet names.
+
+> **Important**: Before creating a VNet Gateway, be sure to check all necessary requirements. Amongst them you should check that the feature is suported in your region and that the subnet follows all requirements and its properly delegated. Check the [documentation](https://learn.microsoft.com/en-us/data-integration/vnet/create-data-gateways) for more information.
 
 ### Removing a gateway
 Remove a gateway synchronously. Use `-f` to force.

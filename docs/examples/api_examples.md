@@ -4,11 +4,11 @@ Supported commands: `fab api -h`
 
 - [Interacting with Fabric API](#interacting-with-fabric-api)
 - [Interactive with OneLake API](#interacting-with-onelake-api)
-- [Interacting with ARM API for Fabric Capacities](#interacting-with-arm-api-for-fabric-capacities)
+- [Interacting with ARM API for Fabric capacities](#interacting-with-arm-api-for-fabric-capacities)
 - [Interacting with Power BI API](#interacting-with-power-bi-api)
 
 ### Interacting with Fabric API
-Interact with [Fabric REST API](https://learn.microsoft.com/rest/api/fabric/articles/) from CLI. See supported flags [here](../cheatsheet.md#fab-api).
+Interact with [Fabric REST API](https://learn.microsoft.com/rest/api/fabric/articles/) from CLI. See supported [Flags](../cheatsheet.md#fab-api).
 
 ```
 # get Fabric workspaces
@@ -35,7 +35,7 @@ fab:/$ api -A storage ws1/lh1.Lakehouse/Files?resource=filesystem&recursive=fals
 fab:/$ api -A storage ws1/lh1.Lakehouse/Files -P resource=filesystem,recursive=false --show_headers
 ```
 
-### Interacting with ARM API for Fabric Capacities
+### Interacting with ARM API for Fabric capacities
 Interact with [Azure Resource Manager (ARM) REST API for Fabric capacities](https://learn.microsoft.com/rest/api/microsoftfabric/) from CLI with `azure` audience.
 
 ```

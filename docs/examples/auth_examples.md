@@ -3,8 +3,8 @@
 Supported commands: `fab auth -h`
 
 - [Authenticating with User Credentials](#authenticating-with-user-credentials)
-- [Authenticating with Service Principal and Secret](#authenticating-with-service-principal-and-secret)
-- [Authenticating with Service Principal and Certificate](#authenticating-with-service-principal-and-certificate)
+- [Authenticating with Service Principal and secret](#authenticating-with-service-principal-and-secret)
+- [Authenticating with Service Principal and certificate](#authenticating-with-service-principal-and-certificate)
 - [Authenticating with Managed Identity](#authenticating-with-managed-identity)
 - [Logging out](#logging-out)
 - [Checking authentication state](#checking-authentication-state)
@@ -18,11 +18,11 @@ fab:/$ auth login
 ? How would you like to authenticate Fabric CLI? Interactive with a web browser
 
 # command_line mode
-~$ fab auth login
+$ fab auth login
 ? How would you like to authenticate Fabric CLI? Interactive with a web browser
 ```
 
-### Authenticating with Service Principal and Secret
+### Authenticating with Service Principal and secret
 Log in to a Fabric account using Service Principal and client secret.
 
 ```
@@ -32,10 +32,10 @@ fab:/$ auth login
 ! Ensure tenant setting is enabled for Service Principal auth
 
 # command_line mode
-~$ fab auth login -u <client_id> -p <client_secret> --tenant <tenant_id>
+$ fab auth login -u <client_id> -p <client_secret> --tenant <tenant_id>
 ```
 
-### Authenticating with Service Principal and Certificate
+### Authenticating with Service Principal and certificate
 Log in to a Fabric account using Service Principal and certificate.
 
 ```
@@ -45,10 +45,10 @@ fab:/$ auth login
 ! Ensure tenant setting is enabled for Service Principal auth
 
 # command_line mode (without certificate password)
-~$ fab auth login [-u <client_id>] [--certificate </path/to/certificate.[pem|p12|pfx]>] [--tenant <tenant_id>]
+$ fab auth login [-u <client_id>] [--certificate </path/to/certificate.[pem|p12|pfx]>] [--tenant <tenant_id>]
 
 # command_line mode (with certificate password)
-~$ fab auth login [-u <client_id>] [--certificate </path/to/certificate.[pem|p12|pfx]>] [-p <certificate_secret>] [--tenant <tenant_id>]
+$ fab auth login [-u <client_id>] [--certificate </path/to/certificate.[pem|p12|pfx]>] [-p <certificate_secret>] [--tenant <tenant_id>]
 ```
 
 ### Authenticating with Managed Identity
@@ -61,10 +61,10 @@ fab:/$ auth login
 ! Ensure tenant setting is enabled for Service Principal auth
 
 # command_line mode (System Assigned)
-~$ fab auth login --identity
+$ fab auth login --identity
 
 # command_line mode (User Assigned)
-~$ fab auth login --identity [-u <client_id>]
+$ fab auth login --identity [-u <client_id>]
 ```
 
 > **Note**: This authentication approach has been tested and validated only on Azure Virtual Machine resources. Behavior in other environments may vary.
@@ -78,7 +78,7 @@ fab:/$ auth logout
 * Logged out of Fabric account
 
 # command_line mode
-~$ fab auth logout
+$ fab auth logout
 * Logged out of Fabric account
 ```
 
@@ -90,7 +90,7 @@ Display active account and authentication state.
 fab:/$ auth status
 
 # command_line mode
-~$ fab auth status
+$ fab auth status
 ```
 
 >[See all examples](../examples.md)

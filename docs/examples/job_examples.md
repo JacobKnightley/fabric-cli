@@ -3,27 +3,27 @@
 Supported commands: `fab job -h`
 
 Job **instances**:
-- [Running Jobs synchronously](#running-jobs-synchronously)
-- [Running Jobs asynchronously](#running-jobs-asynchronously)
-- [Running Jobs](#running-jobs-with-parameters)
+- [Running jobs synchronously](#running-jobs-synchronously)
+- [Running jobs asynchronously](#running-jobs-asynchronously)
+- [Running jobs](#running-jobs-with-parameters)
     - [Running Notebooks](#running-notebooks)
     - [Running Pipelines](#running-pipelines)
     - [Running Spark Job Definitions ](#running-spark-job-definitions)
-    - [Running Table Maintenance Jobs](#running-table-maintenance-jobs)
-- [Listing Job Runs](#listing-job-runs)
-- [Getting Job Instance status](#getting-job-instance-status)
-- [Cancelling a Job Instance](#cancelling-a-job-instance)
+    - [Running Table Maintenance jobs](#running-table-maintenance-jobs)
+- [Listing job runs](#listing-job-runs)
+- [Getting job instance status](#getting-job-instance-status)
+- [Cancelling a job instance](#cancelling-a-job-instance)
 
 Job **scheduling**:
-- [Scheduling a Job](#scheduling-a-job)
-- [Updating a Job Schedule](#updating-a-job-schedule)
-- [Listing Schedule Job Runs](#listing-schedule-job-runs)
-- [Gettting Job Schedule status](#gettting-job-schedule-status)
-- [Disable a Job Schedule](#disable-a-job-schedule)
+- [Scheduling a job](#scheduling-a-job)
+- [Updating a job schedule](#updating-a-job-schedule)
+- [Listing schedule job runs](#listing-schedule-job-runs)
+- [Gettting job schedule status](#gettting-job-schedule-status)
+- [Disable a job schedule](#disable-a-job-schedule)
 <!-- - [Cancelling Schedule Job Run](#cancelling-schedule-job-run) -->
 
 
-### Running Jobs synchronously
+### Running jobs synchronously
 Run jobs synchronously, waiting for completion. 
 You can specify the cli wait timeout in seconds using the `--timeout` flag.
 
@@ -41,7 +41,7 @@ fab:/$ config set job_cancel_ontimeout false
 fab:/$ job run ws1.Workspace/sjd1.SparkJobDefinition --timeout 120
 ```
 
-### Running Jobs asynchronously
+### Running jobs asynchronously
 Run jobs asynchronously, without waiting for completion.
 
 ```
@@ -50,7 +50,7 @@ fab:/$ job start ws1.Workspace/pip1.DataPipeline
 fab:/$ job start ws1.Workspace/sjd1.SparkJobDefinition
 ```
 
-### Running Jobs
+### Running jobs
 Run `.Notebook` or `.DataPipeline` jobs using parameters `-P`.
 
 Supported parameter types:
@@ -122,7 +122,7 @@ $ job run ws1.Workspace/sjd1.SparkJobDefinition
 $ job start ws1.Workspace/sjd1.SparkJobDefinition -i { "commandLineArguments": "param01 TEST param02 1234", "environmentArtifactId": "<environment-id>", "defaultLakehouseArtifactId": "<lakehouse-id>", "additionalLakehouseIds": ["<lakehouse-id>"] }
 ```
 
-### Running Table Maintenance Jobs
+### Running Table Maintenance jobs
 Run synchronous or asynchronous table jobs with input `-i`.
 
 ```
@@ -137,7 +137,7 @@ $ job run ws1.Workspace/lh1.Lakehouse -i {'tableName': 'orders', 'vacuumSettings
 ```
 Note: see [Managing Tables](./table_examples.md) for friendly options (recommended).
 
-### Listing Job Runs
+### Listing job runs
 List job runs for an item.
 
 Supported items:
@@ -150,19 +150,19 @@ Supported items:
 fab:/$ job run-list ws1.Workspace/nb1.Notebook
 ```
 
-### Getting Job Instance status
+### Getting job instance status
 Get job instance status for an item with `--id`.
 ```
 fab:/$ job run-status ws1.Workspace/nb1.Notebook --id 3cf84ce6-3706-4017-a68f-e26b9ca3238c
 ```
 
-### Cancelling a Job Instance
+### Cancelling a job instance
 Cancel job instance for an item with `--id`.
 ```
 fab:/$ job run-cancel ws1.Workspace/nb1.Notebook --id 3cf84ce6-3706-4017-a68f-e26b9ca32300
 ```
 
-### Scheduling a Job
+### Scheduling a job
 Schedule Job for Item (Default: disabled).
 
 ```
@@ -179,7 +179,7 @@ fab:/$ job run-sch pip1.DataPipeline --type weekly --interval 10:00,16:00 --days
 fab:/$ job run-sch pip1.DataPipeline -i {'enabled': true, 'configuration': {'startDateTime': '2024-04-28T00:00:00', 'endDateTime': '2024-04-30T23:59:00', 'localTimeZoneId': 'Central Standard Time', 'type': 'Cron', 'interval': 10}}
 ```
 
-### Updating a Job Schedule
+### Updating a job schedule
 Schedule a job for an item.
 
 ```
@@ -199,19 +199,19 @@ fab:/$ job run-update pip1.DataPipeline --id <schedule_id> --type weekly --inter
 fab:/$ job run-update pip1.DataPipeline --id <schedule_id> -i {'enabled': true, 'configuration': {'startDateTime': '2024-04-28T00:00:00', 'endDateTime': '2024-04-30T23:59:00', 'localTimeZoneId': 'Central Standard Time', 'type': 'Cron', 'interval': 10}}
 ```
 
-### Listing Schedule Job Runs
+### Listing schedule job runs
 Listing scheduled job runs with `--schedule` flag.
 ```
 fab:/$ job run-list ws1.Workspace/nb1.Notebook --schedule
 ```
 
-### Gettting Job Schedule status
+### Gettting job schedule status
 Get the status of a schedule job with schedule id `--id` and `--schedule` flag.
 ```
 fab:/$ job run-status ws1.Workspace/nb1.Notebook --id 2cf34ce6-3706-4347-a68f-e26b9ca3567n --schedule
 ```
 
-### Disable a Job Schedule
+### Disable a job schedule
 For disabling a Job schedule, issue a `run-update` command with schedule id `--id` and `--disable` flag.
 
 ```

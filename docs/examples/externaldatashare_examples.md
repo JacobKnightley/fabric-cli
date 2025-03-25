@@ -61,7 +61,7 @@ Create an external data share with required parameters. Note that "External data
 
 ```
 # create an external data share
-fab:/ws1.Workspace$ create .externaldatashares/eds1.ExternalDataShare -P item=lh1.lakehouse,paths=[Files/csv],recipient.tenantId=00000000-0000-0000-0000-000000000000,recipient.userPrincipalName=fab@microsoft.com
+fab:/ws1.Workspace$ create .externaldatashares/eds1.ExternalDataShare -P item=lh1.lakehouse,paths=[Files/csv],recipient.tenantId=00000000-0000-0000-0000-000000000000,recipient.userPrincipalName=fabcli@microsoft.com
 ! Ensure tenant setting is enabled for External data sharing
 ! External Data Share will use the Item name and the ExternalDataShare id - provided name is ignored
 Creating a new External Data Share...

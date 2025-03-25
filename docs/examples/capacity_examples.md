@@ -41,7 +41,7 @@ fab:/$ exists .capacities/capac1_.Capacity
 ```
 
 ### Getting and querying capacity details
-Retrieve and query capacity details with `-q` ([JMESPath](https://jmespath.org/) query). Output the result to a local path or `Lakehouse/Files` with `-o`. Only works with F SKUs.
+Retrieve and query capacity details with `-q` ([JMESPath](https://jmespath.org/) query). Output the result to a local path or `Lakehouse/Files` with `-o`. It works with F SKUs.
 
 ```
 # get JSON properties
@@ -65,14 +65,14 @@ Create a capacity synchronously. Use optional parameters with `-P` as needed; de
 - Optional params: `sku` (default: F2), `admin`, `location`, `resourceGroup`, `subscriptionId`. Parameters are case insensitive.
 
 ```
-# use default configs
+# use default config
 fab:/$ create .capacities/capac2.Capacity
 
 # specify sku
 fab:/$ create .capacities/capac3.Capacity -P sku=F4
 
 # inline params
-fab:/$ create .capacities/capac4.Capacity -P sku=F2,admin=fab@microsoft.com,location=westeurope,resourcegroup=rg-fab-cli,subscriptionid=b1cd297b-e573-483f-ae53-1b8a08014120
+fab:/$ create .capacities/capac4.Capacity -P sku=F2,admin=fabcli@microsoft.com,location=westeurope,resourcegroup=rg-fab-cli,subscriptionid=b1cd297b-e573-483f-ae53-1b8a08014120
 ```
 
 ### Removing a capacity

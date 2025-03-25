@@ -170,7 +170,7 @@ $ label set /ws1.workspace/nb1.notebook -n Non-Business -f
 $ label rm /ws1.workspace/nb1.notebook
 ```
 
-**Note**: To use labels seamlessly, the CLI requires a local JSON file mapping label IDs to names. Set its path with: `config set local_definition_labels <json_path>`.
+> **Note**: To use labels seamlessly, the CLI requires a local JSON file mapping label IDs to names. Set its path with: `config set local_definition_labels <json_path>`.
 
 See more [Usage examples](./examples/label_examples.md).
 
@@ -305,7 +305,7 @@ $ api -X get workspaces --show_headers
 See more [Usage examples](./examples/api_examples.md).
 
 ### fab auth
-Authenticate fab with Microsoft Fabric.
+Authenticate `fab` with Microsoft Fabric.
 
 ```bash
 $ fab auth [subcommand] [flags]
@@ -345,7 +345,7 @@ $ fab auth login [-u <client_id>] [--certificate </path/to/certificate.[pem|p12|
 $ fab auth login --identity
 ```
 
-**Note**: For Service Principal auth, ensure the following tenant settings are enabled: *"Allow service principals to use Power BI APIs"* and *"Users can access data stored in OneLake with external apps"*. The service principal must also have access to at least one workspace with an assigned role.
+> **Note**: For Service Principal auth, ensure the following tenant settings are enabled: *"Allow service principals to use Power BI APIs"* and *"Users can access data stored in OneLake with external apps"*. The service principal must also have access to at least one workspace with an assigned role.
 
 See more [Usage examples](./examples/auth_examples.md).
 

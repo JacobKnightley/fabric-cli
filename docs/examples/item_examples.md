@@ -17,7 +17,7 @@ Supported commands: `fab desc .<item_type>`. See all [item extensions](./desc_ex
 - [Opening an item in the web browser](#opening-an-item-in-the-web-browser)
 - [Removing an item](#removing-an-item)
 - [Setting and updating item properties](#setting-and-updating-item-properties)
-- [Starting a mirrored database](#starting-an-mirrored-database)
+- [Starting a mirrored database](#starting-a-mirrored-database)
 - [Stopping a mirrored database](#stopping-a-mirrored-database)
 
 See also:
@@ -41,8 +41,6 @@ fab:/ws1.Workspace/nb1.Notebook$ cd ../lh1.Lakehouse
 ### Copying an item to a workspace
 Copy an item to a workspace (same or different workspace). Use `-f` to force.
 
-Note that some items with dependencies may not work as expected. In such cases, export the item, modify its metadata, and then re-import the updated item.
-
 ```
 # same workspace
 fab:/ws1.Workspace$ cp nb1.Notebook cp_nb1.Notebook -f
@@ -54,14 +52,16 @@ fab:/ws1.Workspace$ cp kqldb1.KQLDatabase cp_kqldb1.KQLDatabase -f
 fab:/ws1.Workspace$ cp kqldh1.KQLDashboard cp_kqldh1.KQLDashboard -f
 fab:/ws1.Workspace$ cp kqlqs1.KQLQueryset cp_kqlqs1.KQLQueryset -f
 fab:/ws1.Workspace$ cp eh1.Eventhouse cp_eh1.Eventhouse -f
-fab:/ws1.Workspace$ cp evs1.Eventstream cp_evs1.Eventhouse -f
-fab:/ws1.Workspace$ cp mir1.MirroredDatabase cp_mir1.Eventhouse -f
-fab:/ws1.Workspace$ cp ref1.Reflex cp_ref1.Eventhouse -f
-fab:/ws1.Workspace$ cp adf1.MountedDataFactory cp_adf1.Eventhouse -f
+fab:/ws1.Workspace$ cp evs1.Eventstream cp_evs1.Eventstream -f
+fab:/ws1.Workspace$ cp mir1.MirroredDatabase cp_mir1.MirroredDatabase -f
+fab:/ws1.Workspace$ cp ref1.Reflex cp_ref1.Reflex -f
+fab:/ws1.Workspace$ cp adf1.MountedDataFactory cp_adf1.MountedDataFactory -f
 
 # different workspace (use relative or absolute paths)
 fab:/ws1.Workspace$ cp nb1.Notebook /ws2.Workspace/cp_nb1.Notebook -f
 ```
+
+> **Note**: some items with dependencies may not work as expected. In such cases, export the item, modify its metadata, and then re-import the updated item.
 
 ### Checking if an item exists
 Verify if an item exists.
@@ -102,8 +102,8 @@ fab:/ws1.Workspace$ export rep1.Report -o /tmp -f
 fab:/ws1.Workspace$ export sem1.SemanticModel -o /tmp -f
 fab:/ws1.Workspace$ export kqldb1.KQLDatabase -o /tmp -f
 fab:/ws1.Workspace$ export kqlqs1.KQLQueryset -o /tmp -f
-fab:/ws1.Workspace$ export kqldash1_i.KQLDashboard -o /tmp -f
-fab:/ws1.Workspace$ export kqldb1_auto.Eventhouse -o /tmp -f
+fab:/ws1.Workspace$ export kqldh1.KQLDashboard -o /tmp -f
+fab:/ws1.Workspace$ export evh1.Eventhouse -o /tmp -f
 fab:/ws1.Workspace$ export evs1.Eventstream -o /tmp -f
 fab:/ws1.Workspace$ export mir1.MirroredDatabase -o /tmp -f
 fab:/ws1.Workspace$ export ref1.Reflex -o /tmp -f
@@ -116,18 +116,6 @@ Export an item to `Lakehouse/Files` (use relative or absolute paths). Use `-f` t
 ```
 # export to lakehouse
 fab:/ws1.Workspace$ export nb1.Notebook -o /ws1.Workspace/lh1.Lakehouse/Files/export1 -f
-fab:/ws1.Workspace$ export sjd1.SparkJobDefinition -o /ws1.Workspace/lh1.Lakehouse/Files/export1 -f
-fab:/ws1.Workspace$ export pip1.DataPipeline -o /ws1.Workspace/lh1.Lakehouse/Files/export1 -f
-fab:/ws1.Workspace$ export rep1.Report -o /ws1.Workspace/lh1.Lakehouse/Files/export1 -f
-fab:/ws1.Workspace$ export sem1.SemanticModel -o /ws1.Workspace/lh1.Lakehouse/Files/export1 -f
-fab:/ws1.Workspace$ export kqldb1.KQLDatabase -o /ws1.Workspace/lh1.Lakehouse/Files/export1 -f
-fab:/ws1.Workspace$ export kqlqs1.KQLQueryset -o /ws1.Workspace/lh1.Lakehouse/Files/export1 -f
-fab:/ws1.Workspace$ export kqldash1_i.KQLDashboard -o /ws1.Workspace/lh1.Lakehouse/Files/export1 -f
-fab:/ws1.Workspace$ export kqldb1_auto.Eventhouse -o /ws1.Workspace/lh1.Lakehouse/Files/export1 -f
-fab:/ws1.Workspace$ export evs1.Eventstream -o /ws1.Workspace/lh1.Lakehouse/Files/export1 -f
-fab:/ws1.Workspace$ export mir1.MirroredDatabase -o /ws1.Workspace/lh1.Lakehouse/Files/export1 -f
-fab:/ws1.Workspace$ export ref1.Reflex -o /ws1.Workspace/lh1.Lakehouse/Files/export1 -f
-fab:/ws1.Workspace$ export adf1.MountedDataFactory -o /ws1.Workspace/lh1.Lakehouse/Files/export1 -f
 ```
 
 ### Getting and querying item details
@@ -156,9 +144,7 @@ fab:/ws1.Workspace$ get lh1.Lakehouse -q properties.sqlEndpointProperties -o /tm
 ```
 
 ### Importing an item (from Local) to a workspace
-Import an item into a workspace. Items supported by import are the same as the [exportable items](#exporting-an-item-to-local), except for Environment. Use `-f `to force, it will overwrite if the item already exists. Use `--format` to import a notebok in `.py` format (`.ipynb` by default).
-
-Note that some items with dependencies may not work as expected. In such cases, export the item, modify its metadata, and then re-import the updated item.
+Import an item into a workspace. Items supported by import are the same as the [exportable items](#exporting-an-item-to-local), except for `Environment`. Use `-f `to force, it will overwrite if the item already exists. Use `--format` to import a notebok in `.py` format (`.ipynb` by default).
 
 ```
 # import individual items
@@ -169,14 +155,15 @@ fab:/ws1.Workspace$ import rep1_i.Report -i /tmp/export1/rep1.Report -f
 fab:/ws1.Workspace$ import sem1_i.SemanticModel -i /tmp/export1/sem1.SemanticModel -f
 fab:/ws1.Workspace$ import kqldb1_i.KQLDatabase -i /tmp/export1/kqldb1.KQLDatabase -f
 fab:/ws1.Workspace$ import kqlqs1_i.KQLQueryset -i /tmp/export1/kqlqs1.KQLQueryset -f
-fab:/ws1.Workspace$ import kqldash1_i.KQLDashboard -i /tmp/export1/kqldash1.KQLDashboard -f
-fab:/ws1.Workspace$ import kqldb1_i.Eventhouse -i /tmp/export1/kqldb1_auto.Eventhouse -f
+fab:/ws1.Workspace$ import kqldh1_i.KQLDashboard -i /tmp/export1/kqldh1.KQLDashboard -f
+fab:/ws1.Workspace$ import evh1_i.Eventhouse -i /tmp/export1/evh1.Eventhouse -f
 fab:/ws1.Workspace$ import evs1_i.Eventstream -i /tmp/export1/evs1.Eventstream -f
 fab:/ws1.Workspace$ import mir1_i.MirroredDatabase -i /tmp/export1/mir1.MirroredDatabase -f
 fab:/ws1.Workspace$ import ref1_i.Reflex -i /tmp/export1/ref1.Reflex -f
 fab:/ws1.Workspace$ import adf1_i.MountedDataFactory -i /tmp/export1/adf1.MountedDataFactory -f
 fab:/ws1.Workspace$ import env1_i.Environment -i /tmp/export1/env1.Environment -f
 ```
+> **Note**: some items with dependencies may not work as expected. In such cases, export the item, modify its metadata, and then re-import the updated item.
 
 ### Listing items
 List items in a workspace. Use `-l` for details. See also [listing OneLake files and folder](./onelake_examples.md#listing-onelake-content).
@@ -199,6 +186,7 @@ fab:/ws1.Workspace$ ls -l
 fab:/ws1.Workspace$ ls lh1.Lakehouse
 fab:/ws1.Workspace$ ls wh1.Warehouse
 fab:/ws1.Workspace$ ls mir1.MirroredDatabase
+fab:/ws1.Workspace$ ls sql1.SQLDatabase
 fab:/ws1.Workspace$ ls sem1.SemanticModel
 fab:/ws1.Workspace$ ls kql1.KQLDatabase
 ```
@@ -277,8 +265,6 @@ fab:/ws1.Workspace$ create wh1.Warehouse
 ### Moving an item to a workspace
 Move an item to a workspace (same or different workspace). Use `-f` to force. 
 
-Note that some items with dependencies may not work as expected. In such cases, export the item, modify its metadata, and then re-import the updated item.
-
 ```
 # same workspace
 fab:/ws1.Workspace$ mv nb1.Notebook mv_nb1.Notebook -f
@@ -289,15 +275,17 @@ fab:/ws1.Workspace$ mv sem1.SemanticModel mv_sem1.SemanticModel -f
 fab:/ws1.Workspace$ mv kqldb1.KQLDatabase mv_kqldb1.KQLDatabase -f
 fab:/ws1.Workspace$ mv kqldh1.KQLDashboard mv_kqldh1.KQLDashboard -f
 fab:/ws1.Workspace$ mv kqlqs1.KQLQueryset mv_kqlqs1.KQLQueryset -f
-fab:/ws1.Workspace$ mv eh1.Eventhouse mv_eh1.Eventhouse -f
-fab:/ws1.Workspace$ mv evs1.Eventstream mv_evs1.Eventhouse -f
-fab:/ws1.Workspace$ mv mir1.MirroredDatabase mv_mir1.Eventhouse -f
-fab:/ws1.Workspace$ mv ref1.Reflex mv_ref1.Eventhouse -f
-fab:/ws1.Workspace$ mv adf1.MountedDataFactory mv_adf1.Eventhouse -f
+fab:/ws1.Workspace$ mv evh1.Eventhouse mv_evh1.Eventhouse -f
+fab:/ws1.Workspace$ mv evs1.Eventstream mv_evs1.Eventstream -f
+fab:/ws1.Workspace$ mv mir1.MirroredDatabase mv_mir1.MirroredDatabase -f
+fab:/ws1.Workspace$ mv ref1.Reflex mv_ref1.Reflex -f
+fab:/ws1.Workspace$ mv adf1.MountedDataFactory mv_adf1.MountedDataFactory -f
 
 # different workspace (use relative or absolute paths)
 fab:/ws1.Workspace$ mv nb1.Notebook /ws2.Workspace/mv_nb1.Notebook -f
 ```
+
+> **Note**: some items with dependencies may not work as expected. In such cases, export the item, modify its metadata, and then re-import the updated item.
 
 ### Opening an item in the web browser
 Open an item in the web browser. Item directories are not supported.
@@ -352,7 +340,7 @@ fab:/ws1.Workspace$ set nb1.Notebook -q environment -i {"environmentId": "fc238f
 fab:/ws1.Workspace$ set nb1.Notebook -q warehouse -i {"known_warehouses": [{"id": "16871e76-cb30-437f-a41f-2747cf145b8a", "type": "Datawarehouse"}], "default_warehouse": "16871e76-cb30-437f-a41f-2747cf145b8a"} -f
 ```
 
-### Starting an mirrored database
+### Starting a mirrored database
 Start a `.MirroredDatabase` synchronously. Use `-f` to force.
 
 ```
