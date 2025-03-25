@@ -77,22 +77,16 @@ Flags:
 - `-i, --input` : [Optional] Input, specify input file path or value. *Required for `import` and `set`.
 - `-l, --long` : [Optional] List details.
 - `-o, --ouput` : [Optional] Output, specify output file path. *Required for `export`.
-- `-P, --params`: [Optional] Parameters in key=value format, separated by commas. Using `-P` only shows required and optional parameters.
+- `-P, --params`: [Optional] Key=value parameters, comma-separated. `-P` lists required and optional parameters.
 - `-q, --query` : [Optional] [JMESPath](https://jmespath.org/) query to filter. *Required for `set`.
 - `-v, --verbose` : Verbose output, all JSON properties.
 - `-W, --workspace` : Workspace name for `assign` and `unassign`.
 - `--format` : [Optional] Input format. Only supported for Notebooks (.ipynb, .py). Default .ipynb.
 - `--type` : Shortcut type (adlsGen2, amazonS3, dataverse, googleCloudStorage, oneLake, s3Compatible).
-- `--target`: [Optional] Required for external shortcuts.
+- `--target`: Required for external shortcuts.
 
 
-Examples:
-
-```
-TBD Aitor
-```
-
-See more usage examples:
+See usage examples:
 - [Managing Capacities](./examples/capacity_examples.md)
 - [Managing Connections](./examples/connection_examples.md)
 - [Managing Gateways](./examples/gateway_examples.md)
@@ -146,7 +140,7 @@ $ acl rm ws1.workspace -I fabgroup1 -f
 $ acl set ws1.workspace -I 45376d08-6d94-4875-89e9-ec4020ee4830 -R contributor -f
 ```
 
-See [more usage examples](./examples/acl_examples.md).
+See [more Usage examples](./examples/acl_examples.md).
 
 ### fab label
 Manage sensitivity labels.
@@ -178,7 +172,7 @@ $ label rm /ws1.workspace/nb1.notebook
 
 **Note**: To use labels seamlessly, the CLI requires a local JSON file mapping label IDs to names. Set its path with: `config set local_definition_labels <json_path>`.
 
-See [more usage examples](./examples/label_examples.md).
+See [more Usage examples](./examples/label_examples.md).
 
 ### fab job
 Manage tasks and jobs.
@@ -204,7 +198,7 @@ Flags:
 - `-P, --params` : [Optional] Parameters in name:type=value format, separated by commas.
 - `-w, --wait` : [Optional]  Wait for the job to cancel.
 - `--days` : [Optional] Days of the week.
-- `--enable` | `--disable` : Enable or disable a schedule. Optional
+- `--enable` , `--disable` : Enable or disable a schedule. Optional
 - `--end` : [Optional] End date and time in UTC
 - `--id` : Job Schedule or Execution ID.
 - `--interval` : [Optional] Interval in minutes or time list.
@@ -235,7 +229,7 @@ $ job run-cancel nb1.notebook --id 45376d08-6d94-4875-89e9-ec4020ee4830
 $ job run-sch nb1.notebook --type weekly --interval 19:43,22:00 --days Monday,Tuesday --start 2024-12-15T09:00:00 --end 2025-12-15T09:00:00 --enable
 ```
 
-See [more usage examples](./examples/job_examples.md).
+See [more Usage examples](./examples/job_examples.md).
 
 
 ### fab table
@@ -281,7 +275,7 @@ $ table optimize Tables/tdelta --vorder --zorder col1,
 $ table vacuum Tables/tdelta
 ```
 
-See [more usage examples](./examples/table_examples.md).
+See [more Usage examples](./examples/table_examples.md).
 
 
 ### fab api
@@ -308,7 +302,7 @@ Examples:
 $ api -X get workspaces --show_headers
 ```
 
-See [more usage examples](./examples/api_examples.md).
+See [more Usage examples](./examples/api_examples.md).
 
 ### fab auth
 Authenticate fab with Microsoft Fabric.
@@ -353,7 +347,7 @@ $ fab auth login --identity
 
 **Note**: For Service Principal auth, ensure the following tenant settings are enabled: *"Allow service principals to use Power BI APIs"* and *"Users can access data stored in OneLake with external apps"*. The service principal must also have access to at least one workspace with an assigned role.
 
-See [more usage examples](./examples/auth_examples.md).
+See [more Usage examples](./examples/auth_examples.md).
 
 ### fab config
 Manage configuration settings.
@@ -382,7 +376,7 @@ $ config set mode command_line
 $ config clear-cache
 ```
 
-See [more usage examples](./examples/config_examples.md). See also respected [environment variables and settings](./environment.md).
+See [more Usage examples](./examples/config_examples.md). See also respected [Environment variables and settings](./environment.md).
 
 ### fab desc
 Show commands supported by each Fabric element or path.
@@ -400,4 +394,4 @@ $ desc .workspace
 $ desc /ws1.Workspace/nb1.Notebook
 ```
 
-See [more usage examples](./examples/desc_examples.md).
+See [more Usage examples](./examples/desc_examples.md).

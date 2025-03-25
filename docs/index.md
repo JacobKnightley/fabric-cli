@@ -17,13 +17,6 @@ To install using `pip`, you must have Python version 3.10 or later installed.
 $ pip install ms-fabric-cli
 ```
 
-#### pipx
-`pipx` installs into an isolated environment. You must have [pipx](https://github.com/pypa/pipx) installed.
-
-```bash
-$ pipx install ms-fabric-cli
-```
-
 ## Authentication
 Fabric CLI supports interactive, service principal and managed identity [authentication](./examples/auth_examples.md). 
 
@@ -83,7 +76,7 @@ To enter interactive mode, set it as the default mode for the CLI:
 $ fab config set mode interactive
 ```
 
-Type `fab auth login` again and the same auth method previously used to enter fab.
+Type `fab auth login` again and the same auth method previously used to enter `fab`.
 
 ```bash
 $ fab auth login
@@ -93,7 +86,7 @@ $ fab auth login
 Welcome to the Fabric CLI ⚡
 Type 'help' for help.
 
-fab:/$
+fab:/$ help
 ```
 
 Run the same commands in interactive mode:
@@ -102,4 +95,4 @@ Run the same commands in interactive mode:
 fab:/$ ls
 ```
 
-See [cheatsheet](./cheatsheet.md) and [usage examples](./examples.md).
+See [Cheatsheet](./cheatsheet.md) and [Usage examples](./examples.md).
