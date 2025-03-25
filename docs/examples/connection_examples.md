@@ -2,7 +2,7 @@
 
 Type: `.Connection`
 
-Supported commands: `desc .Connection`
+Supported commands: `fab desc .Connection`
 
 - [Navigating to a connection](#navigating-to-a-connection)
 - [Checking if a connection exists](#checking-if-a-connection-exists)

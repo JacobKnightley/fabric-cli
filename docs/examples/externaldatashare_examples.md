@@ -2,7 +2,7 @@
 
 Type: `.ExternalDataShare`
 
-Supported commands: `desc .ExternalDataShare`
+Supported commands: `fab desc .ExternalDataShare`
 
 - [Navigating to an external data share](#navigating-to-an-external-data-share)
 - [Checking if an external data share exists](#checking-if-an-external-data-share-exists)

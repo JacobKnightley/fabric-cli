@@ -19,7 +19,11 @@ def register_ls_parser(subparsers: _SubParsersAction) -> None:
     ]
 
     ls_parser = subparsers.add_parser(
-        "ls", aliases=ls_aliases, fab_examples=ls_examples, fab_aliases=ls_aliases
+        "ls",
+        aliases=ls_aliases,
+        fab_examples=ls_examples,
+        fab_aliases=ls_aliases,
+        fab_learnmore=["_"],
     )
     ls_parser.add_argument(
         "path", nargs="*", type=str, default=None, help="Directory path"
@@ -63,8 +67,7 @@ def register_mkdir_parser(subparsers: _SubParsersAction) -> None:
         fab_aliases=mkdir_aliases,
         fab_learnmore=mkdir_learnmore,
     )
-    mkdir_parser.add_argument(
-        "path", nargs="+", type=str, help="Directory path")
+    mkdir_parser.add_argument("path", nargs="+", type=str, help="Directory path")
     mkdir_parser.add_argument(
         "-P",
         "--params",
@@ -89,7 +92,10 @@ def register_cd_parser(subparsers: _SubParsersAction) -> None:
     ]
 
     cd_parser = subparsers.add_parser(
-        "cd", help="Change directory", fab_examples=cd_examples
+        "cd",
+        help="Change directory",
+        fab_examples=cd_examples,
+        fab_learnmore=["_"],
     )
     cd_parser.add_argument("path", nargs="+", type=str, help="Directory path")
 
@@ -108,7 +114,11 @@ def register_rm_parser(subparsers: _SubParsersAction) -> None:
     ]
 
     rm_parser = subparsers.add_parser(
-        "rm", aliases=rm_aliases, fab_examples=rm_examples, fab_aliases=rm_aliases
+        "rm",
+        aliases=rm_aliases,
+        fab_examples=rm_examples,
+        fab_aliases=rm_aliases,
+        fab_learnmore=["_"],
     )
     rm_parser.add_argument("path", nargs="+", type=str, help="Directory path")
     rm_parser.add_argument(
@@ -132,10 +142,13 @@ def register_mv_parser(subparsers: _SubParsersAction) -> None:
     ]
 
     mv_parser = subparsers.add_parser(
-        "mv", aliases=mv_aliases, fab_examples=mv_examples, fab_aliases=mv_aliases
+        "mv",
+        aliases=mv_aliases,
+        fab_examples=mv_examples,
+        fab_aliases=mv_aliases,
+        fab_learnmore=["_"],
     )
-    mv_parser.add_argument("from_path", nargs="+",
-                           type=str, help="Source path")
+    mv_parser.add_argument("from_path", nargs="+", type=str, help="Source path")
     mv_parser.add_argument("to_path", nargs="+", type=str, help="Target path")
     mv_parser.add_argument(
         "-a",
@@ -165,11 +178,14 @@ def register_cp_parser(subparsers: _SubParsersAction) -> None:
     ]
 
     cp_parser = subparsers.add_parser(
-        "cp", aliases=cp_aliases, fab_examples=cp_examples, fab_aliases=cp_aliases
+        "cp",
+        aliases=cp_aliases,
+        fab_examples=cp_examples,
+        fab_aliases=cp_aliases,
+        fab_learnmore=["_"],
     )
 
-    cp_parser.add_argument("from_path", nargs="+",
-                           type=str, help="Source path")
+    cp_parser.add_argument("from_path", nargs="+", type=str, help="Source path")
     cp_parser.add_argument("to_path", nargs="+", type=str, help="Target path")
     cp_parser.add_argument(
         "-a",
@@ -196,9 +212,11 @@ def register_exists_parser(subparsers: _SubParsersAction) -> None:
     ]
 
     exists_parser = subparsers.add_parser(
-        "exists", fab_examples=exists_examples)
-    exists_parser.add_argument(
-        "path", nargs="+", type=str, help="Directory path")
+        "exists",
+        fab_examples=exists_examples,
+        fab_learnmore=["_"],
+    )
+    exists_parser.add_argument("path", nargs="+", type=str, help="Directory path")
 
     exists_parser.usage = f"{utils_error_parser.get_usage_prog(exists_parser)}"
     exists_parser.set_defaults(func=fs.exists_command)
@@ -207,7 +225,11 @@ def register_exists_parser(subparsers: _SubParsersAction) -> None:
 # Command for 'pwd'
 def register_pwd_parser(subparsers: _SubParsersAction) -> None:
     pwd_examples = ["# print working directory", "$ pwd"]
-    pwd_parser = subparsers.add_parser("pwd", fab_examples=pwd_examples)
+    pwd_parser = subparsers.add_parser(
+        "pwd",
+        fab_examples=pwd_examples,
+        fab_learnmore=["_"],
+    )
 
     pwd_parser.usage = f"{utils_error_parser.get_usage_prog(pwd_parser)}"
     pwd_parser.set_defaults(func=fs.pwd_command)
@@ -222,9 +244,12 @@ def register_open_parser(subparsers: _SubParsersAction) -> None:
         "$ open ws1.Workspace/rep1.Report",
     ]
 
-    open_parser = subparsers.add_parser("open", fab_examples=open_examples)
-    open_parser.add_argument(
-        "path", nargs="+", type=str, help="Directory path")
+    open_parser = subparsers.add_parser(
+        "open",
+        fab_examples=open_examples,
+        fab_learnmore=["_"],
+    )
+    open_parser.add_argument("path", nargs="+", type=str, help="Directory path")
 
     open_parser.usage = f"{utils_error_parser.get_usage_prog(open_parser)}"
     open_parser.set_defaults(func=fs.open_command)
@@ -240,9 +265,11 @@ def register_export_parser(subparsers: _SubParsersAction) -> None:
     ]
 
     export_parser = subparsers.add_parser(
-        "export", fab_examples=export_examples)
-    export_parser.add_argument(
-        "path", nargs="+", type=str, help="Directory path")
+        "export",
+        fab_examples=export_examples,
+        fab_learnmore=["_"],
+    )
+    export_parser.add_argument("path", nargs="+", type=str, help="Directory path")
     export_parser.add_argument(
         "-o",
         "--output",
@@ -320,7 +347,10 @@ def register_import_parser(subparsers: _SubParsersAction) -> None:
     ]
 
     import_parser = subparsers.add_parser(
-        "import", fab_examples=import_examples)
+        "import",
+        fab_examples=import_examples,
+        fab_learnmore=["_"],
+    )
     import_parser.add_argument(
         "path", nargs="+", type=str, help="Directory path (item name to import)"
     )
@@ -393,7 +423,11 @@ def register_ln_parser(subparsers: _SubParsersAction) -> None:
     ]
 
     ln_parser = subparsers.add_parser(
-        "ln", aliases=ln_aliases, fab_examples=ln_examples, fab_aliases=ln_aliases
+        "ln",
+        aliases=ln_aliases,
+        fab_examples=ln_examples,
+        fab_aliases=ln_aliases,
+        fab_learnmore=["_"],
     )
     ln_parser.add_argument("path", nargs="+", type=str, help="Directory path")
     ln_parser.add_argument(
@@ -438,9 +472,12 @@ def register_start_parser(subparsers: _SubParsersAction) -> None:
         "$ start ws1.Workspace/mir1.MirroredDatabase -f",
     ]
 
-    start_parser = subparsers.add_parser("start", fab_examples=start_examples)
-    start_parser.add_argument(
-        "path", nargs="+", type=str, help="Directory path")
+    start_parser = subparsers.add_parser(
+        "start",
+        fab_examples=start_examples,
+        fab_learnmore=["_"],
+    )
+    start_parser.add_argument("path", nargs="+", type=str, help="Directory path")
     start_parser.add_argument(
         "-f", "--force", required=False, action="store_true", help="Force. Optional"
     )
@@ -458,9 +495,12 @@ def register_stop_parser(subparsers: _SubParsersAction) -> None:
         "$ stop ws1.Workspace/mir1.MirroredDatabase -f",
     ]
 
-    stop_parser = subparsers.add_parser("stop", fab_examples=stop_examples)
-    stop_parser.add_argument(
-        "path", nargs="+", type=str, help="Directory path")
+    stop_parser = subparsers.add_parser(
+        "stop",
+        fab_examples=stop_examples,
+        fab_learnmore=["_"],
+    )
+    stop_parser.add_argument("path", nargs="+", type=str, help="Directory path")
     stop_parser.add_argument(
         "-f", "--force", required=False, action="store_true", help="Force. Optional"
     )
@@ -479,9 +519,11 @@ def register_assign_parser(subparsers: _SubParsersAction) -> None:
     ]
 
     assign_parser = subparsers.add_parser(
-        "assign", fab_examples=assign_examples)
-    assign_parser.add_argument(
-        "path", nargs="+", type=str, help="Directory path")
+        "assign",
+        fab_examples=assign_examples,
+        fab_learnmore=["_"],
+    )
+    assign_parser.add_argument("path", nargs="+", type=str, help="Directory path")
     assign_parser.add_argument(
         "-W",
         "--workspace",
@@ -507,9 +549,11 @@ def register_unassign_parser(subparsers: _SubParsersAction) -> None:
     ]
 
     unassign_parser = subparsers.add_parser(
-        "unassign", fab_examples=unassign_examples)
-    unassign_parser.add_argument(
-        "path", nargs="+", type=str, help="Directory path")
+        "unassign",
+        fab_examples=unassign_examples,
+        fab_learnmore=["_"],
+    )
+    unassign_parser.add_argument("path", nargs="+", type=str, help="Directory path")
     unassign_parser.add_argument(
         "-W",
         "--workspace",

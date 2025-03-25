@@ -2,7 +2,7 @@
 
 Type: `.Gateway`
 
-Supported commands: `desc .Gateway`
+Supported commands: `fab desc .Gateway`
 
 - [Navigating to a gateway](#navigating-to-a-gateway)
 - [Checking if a gateway exists](#checking-if-a-gateway-exists)
@@ -78,7 +78,6 @@ fab:/$ create .gateways/conn2.Connection -P capacity=mycapacityname,virtualNetwo
 # inline params
 fab:/$ create .gateways/conn4.Connection -P capacity=mycapacityname,resourceGroupName=my-rg,subscriptionId=25bdf70e-..f192,virtualNetworkName=fabric-vnet-name,subnetName=fabric-subnet-name,inactivityMinutesBeforeSleep=60,numberOfMemberGateways=2,
 ```
-
 
 ### Removing a gateway
 Remove a gateway synchronously. Use `-f` to force.

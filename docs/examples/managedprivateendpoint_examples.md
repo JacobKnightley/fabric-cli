@@ -2,7 +2,7 @@
 
 Type: `.ManagedPrivateEndpoint`
 
-Supported commands: `desc .ManagedPrivateEndpoint`
+Supported commands: `fab desc .ManagedPrivateEndpoint`
 
 - [Navigating to a managed private endpoint](#navigating-to-a-managed-private-endpoint)
 - [Checking if a managed private endpoint exists](#checking-if-a-managed-private-endpoint-exists)
@@ -76,7 +76,7 @@ Approving the Managed Private Endpoint...
 ```
 
 ### Removing a managed private endpoint
-Remove a managed private endpoint. Use `-f` to force.
+Remove a managed private endpoint. MPE cannot be in `Provisioning` state for removal. Use `-f` to force.
 
 ```
 fab:/ws1.Workspace$ rm .managedprivateendpoints/mpe1.ManagedPrivateEndpoint

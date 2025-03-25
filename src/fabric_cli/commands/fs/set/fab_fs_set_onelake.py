@@ -6,7 +6,8 @@ from argparse import Namespace
 from fabric_cli.client import fab_api_shortcuts as shortcut_api
 from fabric_cli.commands.fs.get import fab_fs_get_onelake as get_onelake
 from fabric_cli.commands.fs.rm import fab_fs_rm_onelake as rm_onelake
-from fabric_cli.core import fab_logger
+from fabric_cli.core import fab_constant
+from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.core.fab_hiearchy import OneLakeItem
 from fabric_cli.utils import fab_cmd_set_utils as utils_set
 from fabric_cli.utils import fab_ui as utils_ui
@@ -25,10 +26,7 @@ def onelake_shortcut(onelake: OneLakeItem, args: Namespace) -> None:
     shortcut_def = get_onelake.onelake_shortcut(onelake, args, debug=False)
     current_name = shortcut_def.get("name", "")
 
-    fab_logger.log_warning(
-        "Modifying properties may lead to unintended consequences",
-    )
-
+    utils_set.print_set_warning()
     if args.force or utils_ui.prompt_confirm():
 
         # Read new values from the user and retrieve updated shortcut definition with the new values.
@@ -39,11 +37,10 @@ def onelake_shortcut(onelake: OneLakeItem, args: Namespace) -> None:
         # Check if the new name matches the existing name
         new_name = updated_def.get("name", "")
         if new_name == current_name:
-            fab_logger.log_warning(
-                "The new name matches the existing name. No changes will be made",
-                args.command_path,
+            raise FabricCLIError(
+                f"The new name matches the existing name. No changes will be made",
+                fab_constant.ERROR_INVALID_INPUT,
             )
-            return
 
         # Remove the key-value pair where the key is "target.type"
         if "target" in updated_def and "type" in updated_def["target"]:

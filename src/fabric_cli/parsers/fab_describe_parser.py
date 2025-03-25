@@ -1,6 +1,7 @@
 # Copyright (c) Microsoft Corporation.
 # Licensed under the EULA license.
 
+import sys
 from argparse import Namespace, _SubParsersAction
 from typing import Any
 
@@ -30,7 +31,7 @@ def register_parser(subparsers: _SubParsersAction) -> None:
         "# check command support for .Notebook (using extension)",
         "$ desc .notebook\n",
         "# check command support for an existing notebook (using path)",
-        "$ desc /ws1.Workspace/nb1.Notebook\n",
+        "$ desc /ws1.Workspace/nb1.Notebook",
     ]
     desc_learnmore = ["Tip: Use `desc all` to check all Dot elements"]
 
@@ -71,6 +72,7 @@ def _show_commands_supported(args: Namespace) -> None:
                 f"Usage:  {usage_format}\n\n" f"Available elements:\n  {element_list}\n"
             )
             utils_ui.print(custom_message)
+            sys.exit(2)
 
 
 def _print_supported_commands_by_element(element_or_path: str) -> None:

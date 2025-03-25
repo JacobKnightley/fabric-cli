@@ -17,7 +17,6 @@ from fabric_cli.commands.fs.rm import (
 from fabric_cli.commands.fs.rm import fab_fs_rm_onelake as rm_onelake
 from fabric_cli.commands.fs.rm import fab_fs_rm_sparkpool as rm_sparkpool
 from fabric_cli.commands.fs.rm import fab_fs_rm_workspace as rm_workspace
-from fabric_cli.core import fab_logger
 from fabric_cli.core.fab_context import Context
 from fabric_cli.core.fab_hiearchy import (
     FabricElement,
@@ -69,7 +68,6 @@ def _rm_virtual_item(
     if virtual_item.get_item_type() == VirtualItemType.EXTERNAL_DATA_SHARE:
         rm_extenaldatashare.exec(virtual_item, args, force_delete)
         return
-    fab_logger.log_warning("Deletion is not supported", args.command_path)
 
 
 # Virtual Workspace Items
@@ -88,5 +86,3 @@ def _rm_virtual_ws_item(
     elif virtual_ws_item.get_item_type() == VirtualWorkspaceItemType.DOMAIN:
         rm_domain.exec(virtual_ws_item, args, force_delete)
         return
-    else:
-        fab_logger.log_warning("Deletion is not supported", args.command_path)

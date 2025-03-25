@@ -6,7 +6,6 @@ from argparse import Namespace
 
 from fabric_cli.client import fab_api_workspace as workspace_api
 from fabric_cli.commands.fs.get import fab_fs_get_workspace as get_workspace
-from fabric_cli.core import fab_logger
 from fabric_cli.core.fab_hiearchy import Workspace
 from fabric_cli.utils import fab_cmd_set_utils as utils_set
 from fabric_cli.utils import fab_mem_store as utils_mem_store
@@ -29,8 +28,7 @@ def exec(workspace: Workspace, args: Namespace) -> None:
     args.output = None
     workspace_def = get_workspace.exec(workspace, args, debug=False)
 
-    fab_logger.log_warning("Modifying properties may lead to unintended consequences")
-
+    utils_set.print_set_warning()
     if args.force or utils_ui.prompt_confirm():
 
         json_payload, updated_def = utils_set.update_fabric_element(

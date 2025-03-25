@@ -2,7 +2,7 @@
 
 Type: `.SparkPool`
 
-Supported commands: `desc .SparkPool`
+Supported commands: `fab desc .SparkPool`
 
 - [Navigating to a Spark pool](#navigating-to-a-spark-pool)
 - [Checking if a Spark pool exists](#checking-if-a-spark-pool-exists)

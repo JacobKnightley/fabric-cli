@@ -17,7 +17,6 @@ def exec_command(args: Namespace) -> None:
     key = _normalize_key(args.key.lower())
     value = args.value.strip().strip("'").strip('"')
 
-    utils_ui.print_grey(f"Updating '{key}' value...")
     if key not in fab_constant.CONFIG_KEYS:
         raise FabricCLIError(
             f"'{key}' is not a known configuration key",
@@ -25,6 +24,7 @@ def exec_command(args: Namespace) -> None:
         )
 
     if _can_key_contain_value(key, value):
+        utils_ui.print_grey(f"Updating '{key}' value...")
         if key == fab_constant.FAB_DEFAULT_CAPACITY:
             _set_capacity(args, value)
         else:

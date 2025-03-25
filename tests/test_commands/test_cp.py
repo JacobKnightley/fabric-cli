@@ -355,6 +355,7 @@ def _build_cp_args(from_path, to_path, force):
         from_path=[from_path],
         to_path=[to_path],
         force=force,
+        all=False,
     )
 
 

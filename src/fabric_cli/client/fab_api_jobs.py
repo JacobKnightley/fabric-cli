@@ -81,7 +81,7 @@ def list_item_schedules(args: Namespace) -> ApiResponse:
 
 
 def list_item_runs(args: Namespace) -> ApiResponse:
-    """https://github.com/MicrosoftDocs/fabric-rest-apis-docs/blob/live/docs-ref-autogen/fabric/core/Job-Scheduler/List-Item-Job-Instances.yml"""
+    """https://learn.microsoft.com/en-us/rest/api/fabric/core/job-scheduler/list-item-job-instances?tabs=HTTP"""
     args.uri = f"workspaces/{args.ws_id}/items/{args.item_id}/jobs/instances"
     args.method = "get"
 

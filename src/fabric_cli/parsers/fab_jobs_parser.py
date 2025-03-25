@@ -22,8 +22,7 @@ commands = {
 
 
 def register_parser(subparsers: _SubParsersAction) -> None:
-    parser = subparsers.add_parser(
-        "job", help=fab_constant.COMMAND_JOBS_DESCRIPTION)
+    parser = subparsers.add_parser("job", help=fab_constant.COMMAND_JOBS_DESCRIPTION)
     parser.set_defaults(func=show_help)
     jobs_subparsers = parser.add_subparsers(dest="jobs_command")
 
@@ -36,7 +35,10 @@ def register_parser(subparsers: _SubParsersAction) -> None:
     ]
 
     start_parser = jobs_subparsers.add_parser(
-        "start", help="Start an item", fab_examples=start_examples
+        "start",
+        help="Start an item",
+        fab_examples=start_examples,
+        fab_learnmore=["_"],
     )
     start_parser.add_argument("path", nargs="+", help="Path to the item")
     start_parser.add_argument(
@@ -71,7 +73,10 @@ def register_parser(subparsers: _SubParsersAction) -> None:
     ]
 
     run_parser = jobs_subparsers.add_parser(
-        "run", help="Run an item", fab_examples=run_examples
+        "run",
+        help="Run an item",
+        fab_examples=run_examples,
+        fab_learnmore=["_"],
     )
     run_parser.add_argument("path", nargs="+", help="Path to the item")
     run_parser.add_argument(
@@ -107,7 +112,10 @@ def register_parser(subparsers: _SubParsersAction) -> None:
     ]
 
     run_list_parser = jobs_subparsers.add_parser(
-        "run-list", help="List job runs", fab_examples=list_examples
+        "run-list",
+        help="List job runs",
+        fab_examples=list_examples,
+        fab_learnmore=["_"],
     )
     run_list_parser.add_argument(
         "path",
@@ -133,6 +141,7 @@ def register_parser(subparsers: _SubParsersAction) -> None:
         "run-cancel",
         help="Cancel an item or scheduled run",
         fab_examples=cancel_examples,
+        fab_learnmore=["_"],
     )
     run_cancel_parser.add_argument("path", nargs="+", help="Path to the item")
     run_cancel_parser.add_argument(
@@ -165,7 +174,10 @@ def register_parser(subparsers: _SubParsersAction) -> None:
     ]
 
     run_sch_parser = jobs_subparsers.add_parser(
-        "run-sch", help="Schedule a job for an item.", fab_examples=sch_examples
+        "run-sch",
+        help="Schedule a job for an item.",
+        fab_examples=sch_examples,
+        fab_learnmore=["_"],
     )
     run_sch_parser.add_argument("path", nargs="+", help="Path to the item")
     run_sch_parser.add_argument(
@@ -192,8 +204,7 @@ def register_parser(subparsers: _SubParsersAction) -> None:
     run_sch_parser.add_argument(
         "--end", metavar="", help="End date and time in UTC. Optional"
     )
-    run_sch_parser.add_argument(
-        "--days", metavar="", help="Days of the week. Optional")
+    run_sch_parser.add_argument("--days", metavar="", help="Days of the week. Optional")
     run_sch_parser.usage = f"{utils_error_parser.get_usage_prog(run_sch_parser)}"
     run_sch_parser.set_defaults(func=jobs.run_sch_command)
 
@@ -215,6 +226,7 @@ def register_parser(subparsers: _SubParsersAction) -> None:
         "run-update",
         help="Updated the schedule of an item job",
         fab_examples=update_examples,
+        fab_learnmore=["_"],
     )
     run_update_parser.add_argument("path", nargs="+", help="Path to the item")
     run_update_parser.add_argument(
@@ -265,7 +277,10 @@ def register_parser(subparsers: _SubParsersAction) -> None:
     ]
 
     run_status_parser = jobs_subparsers.add_parser(
-        "run-status", help="List job runs", fab_examples=status_examples
+        "run-status",
+        help="List job runs",
+        fab_examples=status_examples,
+        fab_learnmore=["_"],
     )
     run_status_parser.add_argument("path", nargs="+", help="Path to the item")
     run_status_parser.add_argument(
@@ -283,5 +298,4 @@ def register_parser(subparsers: _SubParsersAction) -> None:
 
 
 def show_help(args: Namespace) -> None:
-    utils_ui.display_help(
-        commands, custom_header=fab_constant.COMMAND_JOBS_DESCRIPTION)
+    utils_ui.display_help(commands, custom_header=fab_constant.COMMAND_JOBS_DESCRIPTION)

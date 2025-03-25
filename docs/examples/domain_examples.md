@@ -2,7 +2,7 @@
 
 Type: `.Domain`
 
-Supported commands: `desc .Domain`
+Supported commands: `fab desc .Domain`
 
 - [Navigating to a domain](#navigating-to-a-domain)
 - [Checking if a domain exists](#checking-if-a-domain-exists)
@@ -71,7 +71,7 @@ fab:/$ create .domains/domain1.Domain
 fab:/$ create .domains/domain2.Domain -P parentdomainname=domain1,description=domain 2
 
 # specify parent
-fab:/$ create .domains/domain3.Domain -P parentDomainName=domain2.Domain
+fab:/$ create .domains/domain3.Domain -P parentDomainName=domain1.Domain
 ```
 
 ### Removing a domain

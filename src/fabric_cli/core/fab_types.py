@@ -140,8 +140,7 @@ class VirtualWorkspaceType(Enum):
 class _BaseItemType(Enum):
     @classmethod
     def from_string(cls, item_type_str):
-        raise NotImplementedError(
-            "This method must be implemented in the subclass.")
+        raise NotImplementedError("This method must be implemented in the subclass.")
 
 
 ##################################
@@ -410,7 +409,13 @@ class SparkJobDefinitionFolders(Enum):
 
 class KQLDatabaseFolders(Enum):
     TABLES = "Tables"
-    SHORTCUT = "Shorcut"
+    SHORTCUT = "Shortcut"
+
+
+class SQLDatabaseFolders(Enum):
+    TABLES = "Tables"
+    FILES = "Files"
+    CODE = "Code"
 
 
 # TODO validate MirroredWarehouse OneLake folders
@@ -423,22 +428,58 @@ ItemFoldersMap: dict[ItemType, List[str]] = {
     ItemType.LAKEHOUSE: [folder.value for folder in LakehouseFolders],
     ItemType.WAREHOUSE: [folder.value for folder in WarehouseFolders],
     ItemType.SEMANTIC_MODEL: [folder.value for folder in SemanticModelFolders],
-    ItemType.SPARK_JOB_DEFINITION: [folder.value for folder in SparkJobDefinitionFolders],
+    ItemType.SPARK_JOB_DEFINITION: [
+        folder.value for folder in SparkJobDefinitionFolders
+    ],
     ItemType.KQL_DATABASE: [folder.value for folder in KQLDatabaseFolders],
     ItemType.MIRRORED_DATABASE: [folder.value for folder in MirroredDatabaseFolders],
     ItemType.MIRRORED_WAREHOUSE: [folder.value for folder in MirroredDatabaseFolders],
+    ItemType.SQL_DATABASE: [folder.value for folder in SQLDatabaseFolders],
 }
 
 OnelakeWritableFolders = ["Files", "Libs", "Main"]
 
 ItemOnelakeWritableFoldersMap: dict[ItemType, List[str]] = {
-    ItemType.LAKEHOUSE: [folder.value for folder in LakehouseFolders if folder.value in OnelakeWritableFolders],
-    ItemType.WAREHOUSE: [folder.value for folder in WarehouseFolders if folder.value in OnelakeWritableFolders],
-    ItemType.SEMANTIC_MODEL: [folder.value for folder in SemanticModelFolders if folder.value in OnelakeWritableFolders],
-    ItemType.SPARK_JOB_DEFINITION: [folder.value for folder in SparkJobDefinitionFolders if folder.value in OnelakeWritableFolders],
-    ItemType.KQL_DATABASE: [folder.value for folder in KQLDatabaseFolders if folder.value in OnelakeWritableFolders],
-    ItemType.MIRRORED_DATABASE: [folder.value for folder in MirroredDatabaseFolders if folder.value in OnelakeWritableFolders],
-    ItemType.MIRRORED_WAREHOUSE: [folder.value for folder in MirroredDatabaseFolders if folder.value in OnelakeWritableFolders],
+    ItemType.LAKEHOUSE: [
+        folder.value
+        for folder in LakehouseFolders
+        if folder.value in OnelakeWritableFolders
+    ],
+    ItemType.WAREHOUSE: [
+        folder.value
+        for folder in WarehouseFolders
+        if folder.value in OnelakeWritableFolders
+    ],
+    ItemType.SEMANTIC_MODEL: [
+        folder.value
+        for folder in SemanticModelFolders
+        if folder.value in OnelakeWritableFolders
+    ],
+    ItemType.SPARK_JOB_DEFINITION: [
+        folder.value
+        for folder in SparkJobDefinitionFolders
+        if folder.value in OnelakeWritableFolders
+    ],
+    ItemType.KQL_DATABASE: [
+        folder.value
+        for folder in KQLDatabaseFolders
+        if folder.value in OnelakeWritableFolders
+    ],
+    ItemType.SQL_DATABASE: [
+        folder.value
+        for folder in SQLDatabaseFolders
+        if folder.value in OnelakeWritableFolders
+    ],
+    ItemType.MIRRORED_DATABASE: [
+        folder.value
+        for folder in MirroredDatabaseFolders
+        if folder.value in OnelakeWritableFolders
+    ],
+    ItemType.MIRRORED_WAREHOUSE: [
+        folder.value
+        for folder in MirroredDatabaseFolders
+        if folder.value in OnelakeWritableFolders
+    ],
 }
 
 ####################################################################################################

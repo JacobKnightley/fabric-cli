@@ -48,6 +48,10 @@ def _build_payload(input_path: Any) -> dict:
                         "Definition includes byPath; switch to byConnection before importing"
                     )
 
+            # Skip files named "cache.abf"
+            if "cache.abf" in full_path:
+                continue
+
             # Encode the file content to base64
             encoded_content = _encode_file_to_base64(full_path)
 

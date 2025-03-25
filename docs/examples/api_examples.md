@@ -1,6 +1,6 @@
 # api examples
 
-Supported commands: `api -h`
+Supported commands: `fab api -h`
 
 - [Interacting with Fabric API](#interacting-with-fabric-api)
 - [Interactive with OneLake API](#interacting-with-onelake-api)

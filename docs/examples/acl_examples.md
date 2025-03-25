@@ -1,6 +1,6 @@
 # acl examples
 
-Supported commands: `acl -h`
+Supported commands: `fab acl -h`
 
 - [Listing workspace permissions](#listing-workspace-permissions)
 - [Listing item permissions](#listing-item-permissions)
@@ -52,7 +52,7 @@ fab:/$ acl get ws1.Workspace -q [*].principal
 # export JMESPath query result
 fab:/$ acl get ws1.Workspace -q [*].principal -o /tmp 
 
-# export to lakehouse using relative path
+# export to Lakehouse using relative path
 fab:/$ cd ws1.Workspace
 * Switched to 'ws1.Workspace'
 fab:/ws1.Workspace$ acl get . -q [*].principal -o lh1.Lakehouse/Files
@@ -71,7 +71,7 @@ fab:/$ acl get ws1.Workspace/lh1.Lakehouse -q [*].principal
 # export JSON properties
 fab:/$ acl get ws1.Workspace/lh1.Lakehouse -o /tmp
 
-# export to lakehouse using absolute path
+# export to Lakehouse using absolute path
 fab:/$ acl get ws1.Workspace/lh1.Lakehouse -o /ws1.Workspace/lh1.Lakehouse/Files
 ```
 

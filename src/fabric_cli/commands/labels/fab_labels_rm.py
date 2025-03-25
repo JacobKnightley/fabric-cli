@@ -5,7 +5,8 @@ import json
 from argparse import Namespace
 
 from fabric_cli.client import fab_api_labels as api_labels
-from fabric_cli.core import fab_logger
+from fabric_cli.core import fab_constant
+from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.core.fab_hiearchy import FabricElement, Item
 from fabric_cli.utils import fab_ui as utils_ui
 
@@ -15,7 +16,6 @@ def exec_command(args: Namespace, context: FabricElement) -> None:
         _rm_label_item(context, args)
 
 
-# Items
 def _rm_label_item(item: Item, args: Namespace) -> None:
     if args.force or utils_ui.prompt_confirm():
         item_id = item.get_id()
@@ -27,9 +27,9 @@ def _rm_label_item(item: Item, args: Namespace) -> None:
         response = api_labels.remove_sensi_labels(args, payload)
 
         if response.status_code == 403:
-            fab_logger.log_warning(
+            raise FabricCLIError(
                 f"Not sufficient permissions to perform this operation",
-                f"label {args.labels_command}",
+                fab_constant.ERROR_FORBIDDEN,
             )
         elif response.status_code == 200:
             utils_ui.print_done("Label removed")

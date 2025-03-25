@@ -6,7 +6,6 @@ from argparse import Namespace
 
 from fabric_cli.client import fab_api_item as item_api
 from fabric_cli.commands.fs.get import fab_fs_get_item as get_item
-from fabric_cli.core import fab_logger
 from fabric_cli.core.fab_commands import Command
 from fabric_cli.core.fab_hiearchy import Item
 from fabric_cli.utils import fab_cmd_set_utils as utils_set
@@ -25,11 +24,7 @@ def exec(item: Item, args: Namespace) -> None:
     args.verbose = True
     item_def = get_item.exec(item, args, debug=False, decode=False)
 
-    fab_logger.log_warning(
-        "Modifying properties may lead to unintended consequences",
-        args.command_path,
-    )
-
+    utils_set.print_set_warning()
     if force or utils_ui.prompt_confirm():
 
         query_value = item.get_property_value(query)

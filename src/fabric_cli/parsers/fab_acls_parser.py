@@ -21,8 +21,7 @@ commands = {
 
 
 def register_parser(subparsers: _SubParsersAction) -> None:
-    parser = subparsers.add_parser(
-        "acl", help=fab_constant.COMMAND_ACLS_DESCRIPTION)
+    parser = subparsers.add_parser("acl", help=fab_constant.COMMAND_ACLS_DESCRIPTION)
     parser.set_defaults(func=show_help)
     acls_subparsers = parser.add_subparsers(dest="acls_command")
 
@@ -36,7 +35,11 @@ def register_parser(subparsers: _SubParsersAction) -> None:
     ]
 
     ls_parser = acls_subparsers.add_parser(
-        "ls", aliases=ls_aliases, fab_examples=ls_examples, fab_aliases=ls_aliases
+        "ls",
+        aliases=ls_aliases,
+        fab_examples=ls_examples,
+        fab_aliases=ls_aliases,
+        fab_learnmore=["_"],
     )
     ls_parser.add_argument("path", nargs="+", type=str, help="Directory path")
     ls_parser.add_argument(
@@ -58,7 +61,11 @@ def register_parser(subparsers: _SubParsersAction) -> None:
     ]
 
     rm_parser = acls_subparsers.add_parser(
-        "rm", aliases=rm_aliases, fab_examples=rm_examples, fab_aliases=rm_aliases
+        "rm",
+        aliases=rm_aliases,
+        fab_examples=rm_examples,
+        fab_aliases=rm_aliases,
+        fab_learnmore=["_"],
     )
     rm_parser.add_argument("path", nargs="+", type=str, help="Directory path")
     rm_parser.add_argument(
@@ -68,8 +75,7 @@ def register_parser(subparsers: _SubParsersAction) -> None:
         required=True,
         help="Entra identity upn, clientId, objectId or groupName",
     )
-    rm_parser.add_argument(
-        "-f", "--force", action="store_true", help="Force. Optional")
+    rm_parser.add_argument("-f", "--force", action="store_true", help="Force. Optional")
 
     rm_parser.usage = f"{utils_error_parser.get_usage_prog(rm_parser)}"
     rm_parser.set_defaults(func=acls.rm_command)
@@ -82,7 +88,11 @@ def register_parser(subparsers: _SubParsersAction) -> None:
         "$ acl get ws1.Workspace -q [*].principal -o /ws1.Workspace/lh1.Lakehouse/Files",
     ]
 
-    get_parser = acls_subparsers.add_parser("get", fab_examples=get_examples)
+    get_parser = acls_subparsers.add_parser(
+        "get",
+        fab_examples=get_examples,
+        fab_learnmore=["_"],
+    )
     get_parser.add_argument("path", nargs="+", type=str, help="Directory path")
     get_parser.add_argument(
         "-q",
@@ -109,7 +119,11 @@ def register_parser(subparsers: _SubParsersAction) -> None:
         "$ acl set ws1.Workspace -I <objectId> -R <member>\n",
     ]
 
-    set_parser = acls_subparsers.add_parser("set", fab_examples=set_examples)
+    set_parser = acls_subparsers.add_parser(
+        "set",
+        fab_examples=set_examples,
+        fab_learnmore=["_"],
+    )
     set_parser.add_argument("path", nargs="+", type=str, help="Directory path")
     set_parser.add_argument(
         "-I",
@@ -135,5 +149,4 @@ def register_parser(subparsers: _SubParsersAction) -> None:
 
 
 def show_help(args: Namespace) -> None:
-    utils_ui.display_help(
-        commands, custom_header=fab_constant.COMMAND_ACLS_DESCRIPTION)
+    utils_ui.display_help(commands, custom_header=fab_constant.COMMAND_ACLS_DESCRIPTION)

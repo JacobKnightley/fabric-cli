@@ -6,10 +6,10 @@ from argparse import Namespace
 from typing import Optional
 
 from fabric_cli.client import fab_api_item as item_api
-from fabric_cli.core import fab_constant, fab_logger
+from fabric_cli.core import fab_constant
 from fabric_cli.core.fab_commands import Command
 from fabric_cli.core.fab_exceptions import FabricCLIError
-from fabric_cli.core.fab_hiearchy import FabricElement, Item, Workspace
+from fabric_cli.core.fab_hiearchy import Item, Workspace
 from fabric_cli.core.fab_types import ItemType, definition_format_mapping
 from fabric_cli.utils import fab_cmd_export_utils as utils_export
 from fabric_cli.utils import fab_mem_store as utils_mem_store
@@ -23,8 +23,10 @@ def export_bulk_items(workspace: Workspace, args: Namespace) -> None:
     ws_items = utils_mem_store.get_workspace_items(workspace)
 
     if not ws_items:
-        fab_logger.log_warning("Your workspace is empty", args.command_path)
-        return
+        raise FabricCLIError(
+            f"Your workspace is empty",
+            fab_constant.ERROR_INVALID_OPERATION,
+        )
 
     supported_items = []
     for item in ws_items:

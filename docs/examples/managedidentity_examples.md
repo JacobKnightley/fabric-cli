@@ -2,7 +2,7 @@
 
 Type: `.ManagedIdentity`
 
-Supported commands: `desc .ManagedIdentity`
+Supported commands: `fab desc .ManagedIdentity`
 
 - [Navigating to a managed identity](#navigating-to-a-managed-identity)  
 - [Checking if a managed identity exists](#checking-if-a-managed-identity-exists)  

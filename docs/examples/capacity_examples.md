@@ -2,7 +2,7 @@
 
 Type: `.Capacity`
 
-Supported commands: `desc .Capacity`
+Supported commands: `fab desc .Capacity`
 
 - [Navigating to a capacity](#navigating-to-a-capacity)
 - [Checking if a capacity exists](#checking-if-a-capacity-exists)

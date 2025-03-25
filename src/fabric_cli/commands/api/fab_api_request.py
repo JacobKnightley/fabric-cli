@@ -3,6 +3,7 @@
 
 import json
 from argparse import Namespace
+from typing import Any
 
 from fabric_cli.client import fab_api_client as fabric_api
 from fabric_cli.utils import fab_jmespath as utils_jmespath
@@ -19,11 +20,14 @@ def exec_command(args: Namespace) -> None:
         response = fabric_api.do_request(args)
 
     # Build the JSON payload
-    payload = {
+    payload: Any = {
         "status_code": response.status_code,
-        "headers": dict(response.headers) if args.show_headers else None,
-        "text": json.loads(response.text) if response.text.strip() else "(Empty)",
     }
+
+    if args.show_headers:
+        payload["headers"] = dict(response.headers)
+
+    payload["text"] = json.loads(response.text) if response.text.strip() else "(Empty)"
 
     # Filter based on JMESPath
     query = utils.process_nargs(args.query)
@@ -37,5 +41,5 @@ def exec_command(args: Namespace) -> None:
             return
 
     # Remove None values from the payload
-    payload = {k: v for k, v in payload.items() if v is not None}
+    # payload = {k: v for k, v in payload.items() if v is not None}
     utils_ui.print_api_response(payload)

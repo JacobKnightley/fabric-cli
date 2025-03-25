@@ -40,6 +40,7 @@ def register_parser(subparsers: _SubParsersAction) -> None:
         "login",
         help="Execute login command.",
         fab_examples=login_examples,
+        fab_learnmore=["_"],
     )
     login_parser.add_argument(
         "-u",
@@ -88,7 +89,10 @@ def register_parser(subparsers: _SubParsersAction) -> None:
     ]
 
     logout_parser = auth_subparsers.add_parser(
-        "logout", help="Execute logout command.", fab_examples=logout_examples
+        "logout",
+        help="Execute logout command.",
+        fab_examples=logout_examples,
+        fab_learnmore=["_"],
     )
 
     logout_parser.usage = f"{utils_error_parser.get_usage_prog(logout_parser)}"
@@ -101,7 +105,11 @@ def register_parser(subparsers: _SubParsersAction) -> None:
         "# command_line mode",
         "$ fab auth status",
     ]
-    status_parser = auth_subparsers.add_parser("status", fab_examples=status_examples)
+    status_parser = auth_subparsers.add_parser(
+        "status",
+        fab_examples=status_examples,
+        fab_learnmore=["_"],
+    )
 
     status_parser.usage = f"{utils_error_parser.get_usage_prog(status_parser)}"
     status_parser.set_defaults(func=auth.status)

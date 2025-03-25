@@ -1,6 +1,6 @@
 # job examples
 
-Supported commands: `job -h`
+Supported commands: `fab job -h`
 
 Job **instances**:
 - [Running Jobs synchronously](#running-jobs-synchronously)

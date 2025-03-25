@@ -4,7 +4,7 @@
 import base64
 import json
 
-from fabric_cli.core import fab_constant
+from fabric_cli.core import fab_constant, fab_logger
 from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.utils import fab_jmespath as utils_jmespath
 
@@ -55,6 +55,10 @@ def update_fabric_element(
         json_payload = json.dumps(updated_def)
 
     return json_payload, updated_def
+
+
+def print_set_warning() -> None:
+    fab_logger.log_warning("Modifying properties may lead to unintended consequences")
 
 
 def extract_json_schema(schema: dict, definition: bool = True) -> tuple:

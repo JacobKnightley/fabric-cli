@@ -17,10 +17,12 @@ def register_parser(subparsers: _SubParsersAction) -> None:
     ]
 
     api_parser = subparsers.add_parser(
-        "api", help=fab_constant.COMMAND_API_DESCRIPTION, fab_examples=api_examples
+        "api",
+        help=fab_constant.COMMAND_API_DESCRIPTION,
+        fab_examples=api_examples,
+        fab_learnmore=["_"],
     )
-    api_parser.add_argument(
-        "endpoint", metavar="<endpoint>", help="API endpoint URI")
+    api_parser.add_argument("endpoint", metavar="<endpoint>", help="API endpoint URI")
     api_parser.add_argument(
         "-X",
         "--method",

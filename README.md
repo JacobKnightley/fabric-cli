@@ -5,8 +5,14 @@
 
 Fabric CLI, or `fab`, is a command-line interface to Microsoft Fabric for use in your terminal or your scripts.
 
+- [Installation options](#installation)
+- [Authentication](/docs/index.md#authentication)
+- [Running your first command](/docs/index.md#running-your-first-command)
 - [Available commands](/docs/cheatsheet.md)
 - [Usage examples](/docs/examples.md)
+- [Flags](/docs/flags.md)
+- [Exit codes](/docs/exit-codes.md)
+- [Environment variables and settings](/docs/environment.md)
 
 ## Installation
 
@@ -14,59 +20,28 @@ Fabric CLI, or `fab`, is a command-line interface to Microsoft Fabric for use in
 To install using `pip`, you must have Python version 3.10 or later installed.
 
 ```bash
-$ pip install dist/ms_fabric_cli-0.1.8-py3-none-any.whl
+$ pip install ms-fabric-cli
 ```
 
-#### pipx
-`pipx` installs into an isolated environment. You must have [pipx](https://github.com/pypa/pipx) installed.
+## Getting started
+
+To enter interactive mode, set it as the default mode for the CLI:
 
 ```bash
-$ pipx install dist/ms_fabric_cli-0.1.8-py3-none-any.whl
+$ fab config set mode interactive
 ```
 
-## Configuration
-
-- Run `fab auth login` to authenticate to Fabric. Alternatively, `fab` will respect the `FAB_TOKEN`, `FAB_TOKEN_ONELAKE` and `FAB_TOKEN_AZURE` [environment variables](/docs/environment.md).
-- `fab` supports two different usage modes: **interactive mode** and **command line mode** (default). In command line mode, you can run various commands by using `fab <command> <subcommand> [flags]`. To enter interactive mode, set `fab config set mode interactive` and run `fab auth login`.
-- To set other setttings, use `fab config set <key> <value>`. Read more about [`fab config`](/docs/cheatsheet.md#fab-config) and [environment variables](/docs/environment.md).
-
-## Authentication
-
-Fabric CLI supports interactive and service principal [authentication](./docs/examples/auth_examples.md). To authenticate using user identity, run:
+To authenticate using user identity, run:
 
 ```bash
-$ fab auth login (command line mode) or auth login (interactive mode)
+$ fab auth login
+? How would you like to authenticate Fabric CLI? Interactive with a web browser
 ```
 
-To use service principal authentication with secret, run:
+Run your first command:
 
 ```bash
-fab auth login [-u <client_id>] [-p <client_secret>] [--tenant <tenant_id>]
+$ fab ls
 ```
 
-To use service principal authentication with certificate, run:
-
-```bash
-fab auth login [-u <client_id>] [--certificate </path/to/certificate.[pem|p12|pfx]>] [--tenant <tenant_id>]
-```
-
-To use service principal authentication with certificate and certificate password, run:
-
-```bash
-fab auth login [-u <client_id>] [--certificate </path/to/certificate.[pem|p12|pfx]>] [-p <certificate_secret>] [--tenant <tenant_id>]
-```
-
-To use system assigned managed identity authentication, run:
-
-```bash
-fab auth login --identity
-```
-
-To use user assigned managed identity authentication, run:
-
-```bash
-fab auth login --identity [-u <client_id>]
-```
-
-## Support
-For any questions, feedback, feature requests, or bug reports, please contact fabcli@microsoft.com.
+See [cheatsheet](./docs/cheatsheet.md) and [usage examples](./docs/examples.md).

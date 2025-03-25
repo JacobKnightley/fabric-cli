@@ -17,7 +17,6 @@ def exec_command(args: Namespace, context: FabricElement) -> None:
         _set_label_item(context, args)
 
 
-# Items
 def _set_label_item(item: Item, args: Namespace) -> None:
     if args.force or utils_ui.prompt_confirm():
         item_id = item.get_id()
@@ -43,7 +42,8 @@ def _set_label_item(item: Item, args: Namespace) -> None:
 
         if response.status_code == 403:
             raise FabricCLIError(
-                f"Not sufficient permissions to perform this operation"
+                f"Not sufficient permissions to perform this operation",
+                fab_constant.ERROR_FORBIDDEN,
             )
         elif response.status_code == 200:
             utils_ui.print_done("Label set")

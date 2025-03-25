@@ -1,6 +1,6 @@
 # label examples
 
-Supported commands: `label -h`
+Supported commands: `fab label -h`
 
 - [Setting up labels local definition for CLI](#setting-up-labels-local-definition-for-cli)
 - [Adding a sensitivity label to an item](#adding-a-sensitivity-label-to-an-item)
@@ -45,10 +45,7 @@ fab:/$ label list-local
 Set a sensitivity label with `-n` (name). Use `-f` to force.
 
 ```
-# set Confidential label notebook
 fab:/$ label set /ws1.workspace/nb1.notebook -n Confidential
-
-# set Non-Business label to a notebook
 fab:/$ label set /ws1.workspace/nb1.notebook -n Non-Business -f
 ```
 

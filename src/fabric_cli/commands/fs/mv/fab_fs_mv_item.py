@@ -24,8 +24,10 @@ def move_bulk_items(
 
     ws_items: list[Item] = utils_mem_store.get_workspace_items(from_context)
     if not ws_items:
-        fab_logger.log_warning("Your workspace is empty", args.command_path)
-        return
+        raise FabricCLIError(
+            f"Your workspace is empty",
+            fab_constant.ERROR_INVALID_OPERATION,
+        )
 
     # Only filter those items supporting definition
     supported_items = []
@@ -60,7 +62,7 @@ def move_bulk_items(
             item for item in supported_items if item.get_name() in selected_items
         ]
 
-        if utils_ui.prompt_confirm():
+        if args.force or utils_ui.prompt_confirm():
 
             successful_moves = 0
             from_workspace_path = args.from_path

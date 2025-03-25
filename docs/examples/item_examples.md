@@ -2,7 +2,7 @@
 
 Type: `.<item_type>`, e.g. `.Notebook`
 
-Supported commands: `desc .<item_type>`. See all [item extensions](./desc_examples.md#checking-commands-supported-for-an-item-using-extension).
+Supported commands: `fab desc .<item_type>`. See all [item extensions](./desc_examples.md#checking-commands-supported-for-an-item-using-extension).
 
 - [Navigating to an item](#navigating-to-an-item)
 - [Copying an item to a workspace](#copying-an-item-to-a-workspace)
@@ -21,9 +21,9 @@ Supported commands: `desc .<item_type>`. See all [item extensions](./desc_exampl
 - [Stopping a mirrored database](#stopping-a-mirrored-database)
 
 See also:
-- [Managing item permissions](#managing-item-permissions)
-- [Managing jobs](#managing-jobs-for-an-item)
-- [Managing labels](#managing-labels)
+- [Managing item permissions](./acl_examples.md)
+- [Managing jobs](./job_examples.md)
+- [Managing labels](./label_examples.md)
 
 ### Navigating to an item
 Navigate to an item using the `cd` command. You can use relative or absolute paths based on current context. Navigating to item folders not supported - see [managing OneLake](./onelake_examples.md).
@@ -41,6 +41,8 @@ fab:/ws1.Workspace/nb1.Notebook$ cd ../lh1.Lakehouse
 ### Copying an item to a workspace
 Copy an item to a workspace (same or different workspace). Use `-f` to force.
 
+Note that some items with dependencies may not work as expected. In such cases, export the item, modify its metadata, and then re-import the updated item.
+
 ```
 # same workspace
 fab:/ws1.Workspace$ cp nb1.Notebook cp_nb1.Notebook -f
@@ -51,8 +53,11 @@ fab:/ws1.Workspace$ cp sem1.SemanticModel cp_sem1.SemanticModel -f
 fab:/ws1.Workspace$ cp kqldb1.KQLDatabase cp_kqldb1.KQLDatabase -f
 fab:/ws1.Workspace$ cp kqldh1.KQLDashboard cp_kqldh1.KQLDashboard -f
 fab:/ws1.Workspace$ cp kqlqs1.KQLQueryset cp_kqlqs1.KQLQueryset -f
-fab:/ws1.Workspace$ cp eh1.EventHouse cp_eh1.EventHouse -f
-fab:/ws1.Workspace$ cp ref1.Reflex cp_ref1.Reflex -f
+fab:/ws1.Workspace$ cp eh1.Eventhouse cp_eh1.Eventhouse -f
+fab:/ws1.Workspace$ cp evs1.Eventstream cp_evs1.Eventhouse -f
+fab:/ws1.Workspace$ cp mir1.MirroredDatabase cp_mir1.Eventhouse -f
+fab:/ws1.Workspace$ cp ref1.Reflex cp_ref1.Eventhouse -f
+fab:/ws1.Workspace$ cp adf1.MountedDataFactory cp_adf1.Eventhouse -f
 
 # different workspace (use relative or absolute paths)
 fab:/ws1.Workspace$ cp nb1.Notebook /ws2.Workspace/cp_nb1.Notebook -f
@@ -82,10 +87,11 @@ Exportable items:
 - `.KQLDatabase`
 - `.KQLDashboard`
 - `.KQLQueryset`
-- `.EventHouse`
-- `.EventStream`
+- `.Eventhouse`
+- `.Eventstream`
 - `.MirroredDatabase`
 - `.Reflex`
+- `.MountedDataFactory`
 
 ```
 # export individual items
@@ -101,6 +107,7 @@ fab:/ws1.Workspace$ export kqldb1_auto.Eventhouse -o /tmp -f
 fab:/ws1.Workspace$ export evs1.Eventstream -o /tmp -f
 fab:/ws1.Workspace$ export mir1.MirroredDatabase -o /tmp -f
 fab:/ws1.Workspace$ export ref1.Reflex -o /tmp -f
+fab:/ws1.Workspace$ export adf1.MountedDataFactory -o /tmp -f
 ```
 
 ### Exporting an item to Lakehouse
@@ -120,6 +127,7 @@ fab:/ws1.Workspace$ export kqldb1_auto.Eventhouse -o /ws1.Workspace/lh1.Lakehous
 fab:/ws1.Workspace$ export evs1.Eventstream -o /ws1.Workspace/lh1.Lakehouse/Files/export1 -f
 fab:/ws1.Workspace$ export mir1.MirroredDatabase -o /ws1.Workspace/lh1.Lakehouse/Files/export1 -f
 fab:/ws1.Workspace$ export ref1.Reflex -o /ws1.Workspace/lh1.Lakehouse/Files/export1 -f
+fab:/ws1.Workspace$ export adf1.MountedDataFactory -o /ws1.Workspace/lh1.Lakehouse/Files/export1 -f
 ```
 
 ### Getting and querying item details
@@ -150,6 +158,8 @@ fab:/ws1.Workspace$ get lh1.Lakehouse -q properties.sqlEndpointProperties -o /tm
 ### Importing an item (from Local) to a workspace
 Import an item into a workspace. Items supported by import are the same as the [exportable items](#exporting-an-item-to-local), except for Environment. Use `-f `to force, it will overwrite if the item already exists. Use `--format` to import a notebok in `.py` format (`.ipynb` by default).
 
+Note that some items with dependencies may not work as expected. In such cases, export the item, modify its metadata, and then re-import the updated item.
+
 ```
 # import individual items
 fab:/ws1.Workspace$ import nb1_i.Notebook -i /tmp/export1/nb1.Notebook -f
@@ -164,6 +174,7 @@ fab:/ws1.Workspace$ import kqldb1_i.Eventhouse -i /tmp/export1/kqldb1_auto.Event
 fab:/ws1.Workspace$ import evs1_i.Eventstream -i /tmp/export1/evs1.Eventstream -f
 fab:/ws1.Workspace$ import mir1_i.MirroredDatabase -i /tmp/export1/mir1.MirroredDatabase -f
 fab:/ws1.Workspace$ import ref1_i.Reflex -i /tmp/export1/ref1.Reflex -f
+fab:/ws1.Workspace$ import adf1_i.MountedDataFactory -i /tmp/export1/adf1.MountedDataFactory -f
 fab:/ws1.Workspace$ import env1_i.Environment -i /tmp/export1/env1.Environment -f
 ```
 
@@ -175,6 +186,7 @@ Items currently using OneLake (*requires explicit enablement):
 -  `.Lakehouse`
 -  `.Warehouse`
 -  `.MirroredDatabase`
+-  `.SQLDatabase`
 -  `* .SemanticModel`
 -  `* .KQLDatabase`
 
@@ -194,7 +206,10 @@ fab:/ws1.Workspace$ ls kql1.KQLDatabase
 ### Creating items
 Create an item. Use `mkdir test.<item_type> -P` to view supported custom parameters. Parameters are case insensitive.
 
-Items supporting custom parameters:
+Items with required parameters:
+- `.MountedDataFactory`: `subscriptionId`, `resourceGroup`, and `factoryName`
+
+Items supporting optional parameters:
 - `.Lakehouse`: `enableSchemas`
 - `.KQLDatabase`: `dbtype` (readwrite, shortcut), `eventhouseId`, `clusterUri` (type=shortcut), and `databaseName` (type=shortcut)
 - `.Warehouse`: `enableCaseInsensitive`
@@ -232,8 +247,11 @@ fab:/ws1.Workspace$ create mir2.MirroredDatabase -P mirrortype=azuresql,connecti
 # [parameters] CosmosDB MirroredDatabase 
 fab:/ws1.Workspace$ create mir2.MirroredDatabase -P mirrortype=CosmosDb,connectionid=8b9129e8-dec0-43a8-938c-6653f32988e2,database=dbname
 
-# [parameters] create a report linked to a semantic model
+# [parameters] create a report linked to a SemanticModel
 fab:/ws1.Workspace$ create rep1.Report -P semanticModelId=01b11be6-837a-4aa9-9354-3048bf2f79d8
+
+# [parameters] create a MountedDataFactory
+fab:/ws1.Workspace$ create adf1.MountedDataFactory -P subscriptionId=b1cd297b-e573-490f-ae53-1b8a08014127,resourceGroup=rg-fab-cli,factoryName=adf-fab-cli-1
 
 # create items without parameters
 fab:/ws1.Workspace$ create pip1.DataPipeline
@@ -252,11 +270,14 @@ fab:/ws1.Workspace$ create ref1.Reflex
 fab:/ws1.Workspace$ create rep1.Report
 fab:/ws1.Workspace$ create sem1.SemanticModel
 fab:/ws1.Workspace$ create sjd1.SparkJobDefinition
+fab:/ws1.Workspace$ create sql1.SQLDatabase
 fab:/ws1.Workspace$ create wh1.Warehouse
 ```
 
 ### Moving an item to a workspace
-Move an item to a workspace (same or different workspace). Use `-f` to force.
+Move an item to a workspace (same or different workspace). Use `-f` to force. 
+
+Note that some items with dependencies may not work as expected. In such cases, export the item, modify its metadata, and then re-import the updated item.
 
 ```
 # same workspace
@@ -268,8 +289,11 @@ fab:/ws1.Workspace$ mv sem1.SemanticModel mv_sem1.SemanticModel -f
 fab:/ws1.Workspace$ mv kqldb1.KQLDatabase mv_kqldb1.KQLDatabase -f
 fab:/ws1.Workspace$ mv kqldh1.KQLDashboard mv_kqldh1.KQLDashboard -f
 fab:/ws1.Workspace$ mv kqlqs1.KQLQueryset mv_kqlqs1.KQLQueryset -f
-fab:/ws1.Workspace$ mv eh1.EventHouse mv_eh1.EventHouse -f
-fab:/ws1.Workspace$ mv ref1.Reflex mv_ref1.Reflex -f
+fab:/ws1.Workspace$ mv eh1.Eventhouse mv_eh1.Eventhouse -f
+fab:/ws1.Workspace$ mv evs1.Eventstream mv_evs1.Eventhouse -f
+fab:/ws1.Workspace$ mv mir1.MirroredDatabase mv_mir1.Eventhouse -f
+fab:/ws1.Workspace$ mv ref1.Reflex mv_ref1.Eventhouse -f
+fab:/ws1.Workspace$ mv adf1.MountedDataFactory mv_adf1.Eventhouse -f
 
 # different workspace (use relative or absolute paths)
 fab:/ws1.Workspace$ mv nb1.Notebook /ws2.Workspace/mv_nb1.Notebook -f
@@ -357,14 +381,5 @@ fab:/ws1.Workspace$ stop mir1.MirroredDatabase -f
 Stopping 'mir1.MirroredDatabase'...
 * 'mir1.MirroredDatabase' stopped
 ```
-
-### Managing item permissions
-For item permissions, see [using ACL for permission management](../examples/acl_examples.md).
-
-### Managing jobs for an item
-For managing jobs, see [using jobs for item execution and scheduling](../examples/job_examples.md).
-
-### Managing labels
-For managing labels, see [using labels](../examples/label_examples.md).
 
 >[See all examples](../examples.md)

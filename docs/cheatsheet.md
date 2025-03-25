@@ -1,4 +1,4 @@
-# Cheatsheet
+# cheatsheet
 
 Work seamlessly with Microsoft Fabric from the command line.
 
@@ -175,6 +175,7 @@ $ label set /ws1.workspace/nb1.notebook -n Non-Business -f
 # remove label
 $ label rm /ws1.workspace/nb1.notebook
 ```
+
 **Note**: To use labels seamlessly, the CLI requires a local JSON file mapping label IDs to names. Set its path with: `config set local_definition_labels <json_path>`.
 
 See [more usage examples](./examples/label_examples.md).
@@ -337,9 +338,6 @@ Alternatively, fab can use the authentication token found in environment variabl
 Examples:
 
 ```
-# interactive mode
-$ auth login
-
 # command_line mode
 $ fab auth login
 
@@ -366,7 +364,7 @@ $ fab config [subcommand] <args>
 
 | Subcommand | Description | Example |
 |---------|-------------|---------|
-| `clear-cache` | Clear the cli cache | `config clear-cache` |
+| `clear-cache` | Clear the CLI cache | `config clear-cache` |
 | `get` | Print the value of a given configuration key | `config get <key>` |
 | `ls` (dir) | Print a list of configuration keys and values | `config ls` |
 | `set` | Update configuration with a value for the given key | `config set <key> <value>` |
@@ -377,7 +375,7 @@ Examples:
 # get current CLI mode
 $ config get mode
 
-# switch to command line mode
+# switch to command_line mode
 $ config set mode command_line
 
 # clear cache

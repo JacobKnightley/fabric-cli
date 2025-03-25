@@ -6,7 +6,6 @@ from argparse import Namespace
 
 from fabric_cli.client import fab_api_domain as domain_api
 from fabric_cli.commands.fs.get import fab_fs_get_domain as get_domain
-from fabric_cli.core import fab_logger
 from fabric_cli.core.fab_hiearchy import VirtualWorkspaceItem
 from fabric_cli.utils import fab_cmd_set_utils as utils_set
 from fabric_cli.utils import fab_mem_store as utils_mem_store
@@ -20,8 +19,7 @@ def exec(virtual_ws_item: VirtualWorkspaceItem, args: Namespace) -> None:
 
     utils_set.validate_expression(query, JMESPATH_UPDATE_DOMAINS)
 
-    fab_logger.log_warning("Modifying properties may lead to unintended consequences")
-
+    utils_set.print_set_warning()
     if args.force or utils_ui.prompt_confirm():
 
         args.verbose = True

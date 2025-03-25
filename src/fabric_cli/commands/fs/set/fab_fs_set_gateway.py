@@ -6,7 +6,7 @@ from argparse import Namespace
 
 from fabric_cli.client import fab_api_gateway as gateways_api
 from fabric_cli.commands.fs.get import fab_fs_get_gateway as get_gateway
-from fabric_cli.core import fab_constant, fab_logger
+from fabric_cli.core import fab_constant
 from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.core.fab_hiearchy import VirtualWorkspaceItem
 from fabric_cli.utils import fab_cmd_set_utils as utils_set
@@ -28,8 +28,7 @@ def exec(gateway: VirtualWorkspaceItem, args: Namespace) -> None:
 
     utils_set.validate_expression(query, JMESPATH_UPDATE_GATEWAYS)
 
-    fab_logger.log_warning("Modifying properties may lead to unintended consequences")
-
+    utils_set.print_set_warning()
     if args.force or utils_ui.prompt_confirm():
 
         args.verbose = True

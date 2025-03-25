@@ -2,7 +2,7 @@
 
 Type: `.Workspace`
 
-Supported commands: `desc .Workspace`
+Supported commands: `fab desc .Workspace`
 
 - [Navigating to a workspace](#navigating-to-a-workspace)
 - [Copying workspace items to another one](#copying-workspace-items-to-another-one)
@@ -14,9 +14,12 @@ Supported commands: `desc .Workspace`
 - [Creating a workspace](#creating-a-workspace)
 - [Moving workspace items to another one](#moving-workspace-items-to-another-one)
 - [Opening a workspace in the web browser](#opening-a-workspace-in-the-web-browser)
-- [Remove a workspace and underlying items](#remove-a-workspace-and-underlying-items)
+- [Removing multiple workspaces](#removing-multiple-workspaces)
+- [Removing a workspace and underlying items](#removing-a-workspace-and-underlying-items)
 - [Setting and updating workspace properties](#setting-and-updating-workspace-properties)
-- [Managing workspace permissions](#managing-workspace-permissions)
+
+See also:
+- [Managing workspace permissions](./acl_examples.md)
 
 ### Navigating to a workspace
 Navigate to a workspace using the `cd` command. You can use relative or absolute paths based on current context.
@@ -39,15 +42,14 @@ fab:/$ cd ~
 ```
 
 ### Copying workspace items to another one
-Copy items from one workspace to another. Only [items supported by export](./item_examples.md#exporting-an-item-to-local) are included. Only works in `mode = interactive`. Use `-f` to force.
+Copy items from one workspace to another. Only [items supported by export](./item_examples.md#exporting-an-item-to-local) are included. Use `-f` to force and `-a` for all.
 
 ```
 # interactive mode, copy items from one workspace to another one
 fab:/$ cp ws1.Workspace ws2.Workspace
 
 # command-line mode
-~$ fab cp ws1.Workspace ws2.Workspace
-x cp: [NotSupported] Not supported in 'command_line' mode
+~$ fab cp ws1.Workspace ws2.Workspace -f -a
 ```
 
 ### Checking if a workspace exists
@@ -62,7 +64,7 @@ fab:/$ exists ws1_.Workspace
 ```
 
 ### Exporting workspace items to Local
-Export items from a workspace to local directory. Only items with supporting definitions are included. See [items supported by export](./item_examples.md#exporting-an-item-to-local). Only works in `mode = interactive`, except export all with `-a`. Use `-f` to force.
+Export items from a workspace to local directory. Only items with supporting definitions are included. See [items supported by export](./item_examples.md#exporting-an-item-to-local). Use `-f` to force and `-a` for all.
 
 ```
 # interactive mode
@@ -72,12 +74,11 @@ fab:/$ export ws1.Workspace -o /tmp
 fab:/$ export ws1.Workspace -o /tmp -f -a
 
 # command-line mode
-~$ fab export ws1.Workspace -o /tmp
-x export: [NotSupported] Not supported in 'command_line' mode
+~$ fab export ws1.Workspace -o /tmp -f -a
 ```
 
 ### Exporting workspace items to Lakehouse
-Export items from a workspace to lakehouse. Only [items supported by export](./item_examples.md#exporting-an-item-to-lakehouse) are included. Only works in `mode = interactive`, except export all with `-a`. Use `-f` to force.
+Export items from a workspace to lakehouse. Only [items supported by export](./item_examples.md#exporting-an-item-to-lakehouse) are included. Use `-f` to force and `-a` for all.
 
 ```
 # interactive mode
@@ -87,8 +88,7 @@ fab:/$ export ws1.Workspace -o /ws1.Workspace/lh1.Lakehouse/Files
 fab:/$ export ws1.Workspace -o /ws1.Workspace/lh1.Lakehouse/Files -a
 
 # command-line mode
-~$ fab export ws1.Workspace -o /ws1.Workspace/lh1.Lakehouse/Files
-x export: [NotSupported] Not supported in 'command_line' mode
+~$ fab export ws1.Workspace -o /ws1.Workspace/lh1.Lakehouse/Files -f -a
 ```
 
 ### Getting and querying workspace details
@@ -104,6 +104,7 @@ fab:/$ get ws1.Workspace -q sparkSettings
 # export JMESPath query result
 fab:/$ get ws1.Workspace -q sparkSettings -o /tmp
 ```
+
 ### Listing workspaces and items
 List workspaces and workspace items. Use `-l` for details and `-a` to include hidden elements.
 
@@ -130,12 +131,15 @@ fab:/$ ls -l -a
 # listing workspace items
 fab:/$ ls ws1.Workspace
 fab:/$ ls ws1.Workspace -l
-fab:/$ ls ws1.Workspace -l -a
+fab:/$ ls ws1.Workspace -la
 ```
-Note: to keep those hidden elements always visible, use `config set show_hidden true`, this eliminates the need for `-a` flag. 
+
+**Note**: to keep those hidden elements always visible, use `config set show_hidden true`, this eliminates the need for `-a` flag. 
 
 ### Creating a workspace
-Create a workspace. Use `capacityName` to specify capacity (default: CLI-configured capacity). To create a workspace without a capacity use `capacityName=none`. Parameters are case insensitive.
+Create a workspace. Use `capacityName` to specify inline capacity (default: CLI-configured capacity `config set default_capacity <>`). 
+
+To create a workspace without a capacity use `capacityName=none`. Parameters are case insensitive.
 
 ```
 # uses CLI config `default_capacity` by default
@@ -149,15 +153,14 @@ fab:/$ create ws4.workspace -P capacityname=none
 ```
 
 ### Moving workspace items to another one
-Move items from one workspace to another. Only [items supported by export](./item_examples.md#exporting-an-item-to-local) are included. Only works in `mode = interactive`. Use `-f` to force.
+Move items from one workspace to another. Only [items supported by export](./item_examples.md#exporting-an-item-to-local) are included. Use `-f` to force and `-a` for all.
 
 ```
 # interactive mode, move items from one workspace to another one
 fab:/$ mv ws1.Workspace ws2.Workspace
 
 # command-line mode
-~$ fab mv ws1.Workspace ws2.Workspace
-x mv: [NotSupported] Not supported in 'command_line' mode
+~$ fab mv ws1.Workspace ws2.Workspace -f -a
 ```
 
 ### Opening a workspace in the web browser
@@ -168,7 +171,15 @@ fab:/$ open ws1.Workspace
 Opening 'ws1.Workspace' in the web browser...
 ```
 
-### Remove a workspace and underlying items
+### Removing multiple workspaces
+Remove needless workspaces. Multi-workspace deletion works only in `mode = interactive`.
+
+```
+# interactive mode, select workspaces to remove
+fab:/$ rm .
+```
+
+### Removing a workspace and underlying items
 Remove a workspace and its items. Use `-f` to delete the entire workspace, including all items (use with caution). Without `-f`, select specific items to remove. Multi-item deletion works only in `mode = interactive`.
 
 ```
@@ -205,8 +216,5 @@ fab:/$ set ws2r.workspace -q sparkSettings.pool.defaultPool -i {"name": "Starter
 # assign a custom pool
 fab:/$ set ws2r.workspace -q sparkSettings.pool.defaultPool -i {"name": "spool1","type": "Workspace","id": "0fa7d7f5-a007-419d-8323-311cc6cc0d3c"} -f
 ```
-
-### Managing workspace permissions
-For workspace permissions, see [using ACL for permission management](../examples/acl_examples.md).
 
 >[See all examples](../examples.md)

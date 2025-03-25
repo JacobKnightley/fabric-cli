@@ -104,11 +104,11 @@ class TestExport:
         self, workspace, mock_print_done, mock_fab_logger_log_warning, tmp_path
     ):
         # Execute command
-        export(workspace.full_path, output=str(tmp_path))
+        with pytest.raises(FabricCLIError) as excinfo:
+            export(workspace.full_path, output=str(tmp_path))
 
         # Assert
-        mock_print_done.assert_not_called()
-        mock_fab_logger_log_warning.assert_called_once()
+        assert excinfo.value.status_code == constant.ERROR_INVALID_OPERATION
 
     def test_export_workspace_with_no_items_supporting_export_failure(
         self, item_factory, workspace, tmp_path

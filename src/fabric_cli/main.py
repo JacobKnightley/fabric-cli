@@ -155,9 +155,10 @@ class CustomHelpFormatter(argparse.HelpFormatter):
         # Add learn more
         if self.fab_learnmore:
             help_message += "\nLearn more:\n"
-            for learn_more in self.fab_learnmore:
-                help_message += f"  {learn_more}\n"
-            help_message += "  For all usage examples, see https://aka.ms/fabric-cli\n"
+            if self.fab_learnmore != ["_"]:
+                for learn_more in self.fab_learnmore:
+                    help_message += f"  {learn_more}\n"
+            help_message += "  For more usage examples, see https://aka.ms/fabric-cli\n"
 
         return help_message + "\n"
 
@@ -245,8 +246,7 @@ class InteractiveCLI:
             utils_ui.print("Exiting interactive mode. Goodbye!")
             return True
         elif command in ["help", "h", "fab", "-h", "--help"]:
-            utils_ui.display_help(
-                commands, "Usage: <command> <subcommand> [flags]")
+            utils_ui.display_help(commands, "Usage: <command> <subcommand> [flags]")
             return False  # Do not exit
         elif command in ["version", "v", "-v", "--version"]:
             _print_version()
@@ -292,22 +292,6 @@ class InteractiveCLI:
         utils_ui.print("\nWelcome to the Fabric CLI ⚡")
         utils_ui.print("Type 'help' for help. \n")
 
-        kb = KeyBindings()
-
-        @kb.add("enter")
-        def _(event):
-            buffer = event.app.current_buffer
-            text = buffer.text
-
-            if text.endswith("\\"):  # If line ends with "\", continue input
-                buffer.insert_text("\n")  # Add a newline for multiline input
-            else:
-                if buffer.validate():  # Finalize input
-                    # Clean up the input text: Remove backslashes, leading/trailing spaces, and commas
-                    formatted_text = text.rstrip("\\").rstrip(",").strip()
-                    buffer.append_to_history()
-                    event.app.exit(result=formatted_text)
-
         while True:
             try:
                 context = Context().get_context()
@@ -321,8 +305,6 @@ class InteractiveCLI:
                     style=self.custom_style,
                     cursor=CursorShape.BLINKING_BEAM,
                     enable_history_search=True,
-                    # multiline=True,
-                    # key_bindings=kb
                 )
                 # TODO review history fab > help > quit > fab
                 # self.history.append_string(user_input)  # Explicitly add the command to history
@@ -432,20 +414,17 @@ def main():
                     for index, command in enumerate(args.command):
                         command_parts = command.strip().split()
                         subparser = subparsers.choices[command_parts[0]]
-                        subparser_args = subparser.parse_args(
-                            command_parts[1:])
+                        subparser_args = subparser.parse_args(command_parts[1:])
                         subparser_args.command = command_parts[0]
                         last_exit_code = _execute_command(
                             subparser_args, subparsers, parser
                         )
                         commands_execs += 1
                         if index != len(args.command) - 1:
-                            utils_ui.print_grey(
-                                "------------------------------")
+                            utils_ui.print_grey("------------------------------")
                     if commands_execs > 1:
                         utils_ui.print("\n")
-                        utils_ui.print_done(
-                            f"{len(args.command)} commands executed.")
+                        utils_ui.print_done(f"{len(args.command)} commands executed.")
 
                 # Non-interactive mode without -c
                 else:
@@ -488,8 +467,7 @@ def _execute_command(args, subparsers, parser):
 
 def _print_version(args=None):
     utils_ui.print(f"fab version {__version__} (2025)")
-    utils_ui.print(
-        "https://github.com/microsoft/fabric-cli/releases/tag/v0.1.8")
+    utils_ui.print("https://aka.ms/fabric-cli/release-notes")
 
 
 def _print_log_file_path():

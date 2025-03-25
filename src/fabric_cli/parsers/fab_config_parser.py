@@ -39,10 +39,10 @@ def register_parser(subparsers: _SubParsersAction) -> None:
         "set",
         help="Set a configuration value",
         fab_examples=set_examples,
+        fab_learnmore=["_"],
     )
     parser_set.add_argument("key", metavar="<key>", help="Configuration key")
-    parser_set.add_argument("value", metavar="<value>",
-                            help="Configuration value")
+    parser_set.add_argument("value", metavar="<value>", help="Configuration value")
 
     parser_set.usage = f"{utils_error_parser.get_usage_prog(parser_set)}"
     parser_set.set_defaults(func=config.set_config)
@@ -59,6 +59,7 @@ def register_parser(subparsers: _SubParsersAction) -> None:
         "get",
         help="Get a configuration value",
         fab_examples=get_examples,
+        fab_learnmore=["_"],
     )
     parser_get.add_argument("key", metavar="<key>", help="Configuration key")
 
@@ -73,6 +74,7 @@ def register_parser(subparsers: _SubParsersAction) -> None:
         help="List all configuration values",
         aliases=["dir"],
         fab_examples=ls_examples,
+        fab_learnmore=["_"],
     )
 
     parser_ls.usage = f"{utils_error_parser.get_usage_prog(parser_ls)}"
@@ -85,6 +87,7 @@ def register_parser(subparsers: _SubParsersAction) -> None:
         "clear-cache",
         help="Clear cache",
         fab_examples=clearcache_examples,
+        fab_learnmore=["_"],
     )
 
     parser_clear_cache.usage = (

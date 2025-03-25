@@ -1,4 +1,4 @@
-# onelake examples
+# Onelake examples
 
 - [Copying files](#copying-files)
 - [Uploading files](#uploading-files)
@@ -8,7 +8,7 @@
 - [Listing OneLake content](#listing-onelake-content)
 - [Creating a folder](#creating-a-folder)
 - [Removing a file or folder](#removing-a-file-or-folder)
-<!-- - [Moving files and folders](#moving-files-and-folders)
+<!-- - [Moving files](#moving-files)
 - [Renaming a file or folder  ](#renaming-a-file-or-folder) -->
 
 See also:
@@ -90,9 +90,10 @@ Items currently using OneLake (*requires explicit enablement):
 -  `.Lakehouse`
 -  `.Warehouse`
 -  `.MirroredDatabase`
+-  `.SQLDatabase`
 -  `* .SemanticModel`
 -  `* .KQLDatabase`
--  `.SQLDatabase`
+
 
 ```
 # list item content in OneLake - Lakehouse
@@ -110,6 +111,9 @@ fab:/ws1.Workspace$ ls wh1.Warehouse/Files -l
 fab:/ws1.Workspace$ ls mir1.MirroredDatabase/Tables -l
 fab:/ws1.Workspace$ ls mir1.MirroredDatabase/Files -l
 
+# list item content in OneLake - SQLDatabase
+fab:/ws1.Workspace$ ls sql1.SQLDatabase/Tables -l
+
 # list item content in OneLake - SemanticModel (explicit enablement)
 fab:/ws1.Workspace$ ls sem1.SemanticModel/Tables -l
 
@@ -126,8 +130,8 @@ fab:/ws1.Workspace/lh1.Lakehouse$ create Files/dir1
 Creating a new Directory...
 * 'Files/dir1' created
 ```
-<!-- 
-### Moving files and folders  
+
+<!-- ### Moving files
 Move a file between folders in `Lakehouse/Files`. The destination folder must exist. Recursive moves are not supported. Use `-f` to force.
 
 ```
@@ -144,8 +148,8 @@ fab:/ws1.Workspace/lh1.Lakehouse$ mv Files/dir1 Files/dir2
 
 # rename a file
 fab:/ws1.Workspace/lh1.Lakehouse$ mv Files/csv/fabcli.csv Files/csv/fabricli.csv
-```
--->
+``` -->
+
 ### Removing a file or folder  
 Remove a file or folder from OneLake. Use `-f` to force.
 

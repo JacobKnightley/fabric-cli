@@ -1,6 +1,6 @@
 # table examples
 
-Supported commands: `table -h`
+Supported commands: `fab table -h`
 
 - [Checking Delta table schema](#checking-delta-table-schema)
 - [Loading parquet/csv data into a Lakehouse Delta table](#loading-parquetcsv-data-into-a-lakehouse-delta-table)
@@ -15,11 +15,12 @@ fab:/ws1.Workspace$ table schema lh1.Lakehouse/Tables/dbo/tdelta
 fab:/ws1.Workspace$ table schema wh1.Warehouse/Tables/dbo/tdelta
 fab:/ws1.Workspace$ table schema mir1.MirroredDatabase/Tables/dbo/tdelta
 fab:/ws1.Workspace$ table schema sm1.SemanticModel/Tables/tdelta
+fab:/ws1.Workspace$ table schema sql1.SQLDatabase/Tables/dbo/tdelta
 fab:/ws1.Workspace$ table schema eh1.KQLDatabase/Tables/tdelta
 ```
 
 ### Loading parquet/csv data into a Lakehouse Delta table
-Load data into a Lakehouse table. Not yet supported in schema-enabled Lakehouse. Lakehouse only.
+Load data into a Lakehouse table. Not yet supported in schema-enabled Lakehouse.
 
 ```
 # [csv] load table from folder

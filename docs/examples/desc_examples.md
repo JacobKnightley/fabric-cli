@@ -1,6 +1,6 @@
 # desc examples
 
-Supported commands: `desc -h`
+Supported commands: `fab desc -h`
 
 - [Checking commands supported for a non-item element (using extension)](#checking-commands-supported-for-a-non-item-element-using-extension)
 - [Checking commands supported for a non-item element (using existing element path)](#checking-commands-supported-for-a-non-item-element-using-existing-element-path)
@@ -27,7 +27,7 @@ Available non-item elements:
   - `.Workspace`
 
 
-### Checking commands supported for a non-item element (using existing element path)
+### Checking commands supported for a non-item element (using existing path)
 Checking command support for an existing element. Use relative or absolute paths.
 
 

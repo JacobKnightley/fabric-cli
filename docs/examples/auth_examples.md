@@ -1,6 +1,6 @@
 # auth examples
 
-Supported commands: `auth -h`
+Supported commands: `fab auth -h`
 
 - [Authenticating with User Credentials](#authenticating-with-user-credentials)
 - [Authenticating with Service Principal and Secret](#authenticating-with-service-principal-and-secret)

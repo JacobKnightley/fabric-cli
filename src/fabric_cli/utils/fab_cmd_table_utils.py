@@ -18,18 +18,19 @@ def add_table_props_to_args(args: Any, context: OneLakeItem) -> None:
     args.ws_id = context.get_workspace_id()
     args.lakehouse_id = context.get_item_id()
     args.item_type = str(context.get_item_type())
-    args.lakehouse_path = context.get_parent().get_path()
+    args.lakehouse_path = context.get_item().get_path()
 
     table_path = context.get_local_path().split("/")
+    # TODO improve underlying delta_log checking and proper error
     # Check if the path starts with "Tables" and has exactly 2 (Tables/table) or 3 components (Tables/schema/table)
-    if context.get_nested_type() not in [
-        OneLakeItemType.TABLE,
-        OneLakeItemType.SHORTCUT,
-    ]:
-        raise FabricCLIError(
-            f"Invalid path. Please provide a valid table path",
-            fab_constant.ERROR_INVALID_PATH,
-        )
+    # if context.get_nested_type() not in [
+    #     OneLakeItemType.TABLE,
+    #     OneLakeItemType.SHORTCUT,
+    # ]:
+    #     raise FabricCLIError(
+    #         f"Invalid path. Please provide a valid table path",
+    #         fab_constant.ERROR_INVALID_PATH,
+    #     )
     args.table_name = table_path[-1]
     args.schema = table_path[-2] if len(table_path) == 3 else None
 

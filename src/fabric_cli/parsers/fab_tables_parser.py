@@ -37,9 +37,9 @@ def register_parser(subparsers: _SubParsersAction) -> None:
         "schema",
         help="Shows the schema of a Delta Lake table",
         fab_examples=schema_examples,
+        fab_learnmore=["_"],
     )
-    schema_parser.add_argument(
-        "path", nargs="+", help="Path to the Delta Lake table")
+    schema_parser.add_argument("path", nargs="+", help="Path to the Delta Lake table")
 
     schema_parser.usage = f"{utils_error_parser.get_usage_prog(schema_parser)}"
     schema_parser.set_defaults(func=tables.schema_command)
@@ -56,6 +56,7 @@ def register_parser(subparsers: _SubParsersAction) -> None:
         "load",
         help="Load data into a new or existing table",
         fab_examples=load_examples,
+        fab_learnmore=["_"],
     )
     load_parser.add_argument(
         "path", nargs="+", help="Path to the Delta Lake table (Lakehouse only)"
@@ -91,7 +92,10 @@ def register_parser(subparsers: _SubParsersAction) -> None:
     ]
 
     vacuum_parser = tables_subparsers.add_parser(
-        "vacuum", help="Vacuum a Delta Lake table", fab_examples=vacuum_examples
+        "vacuum",
+        help="Vacuum a Delta Lake table",
+        fab_examples=vacuum_examples,
+        fab_learnmore=["_"],
     )
     vacuum_parser.add_argument(
         "path", nargs="+", help="Path to the Delta Lake table (Lakehouse only)"
@@ -115,7 +119,10 @@ def register_parser(subparsers: _SubParsersAction) -> None:
     ]
 
     optimize_parser = tables_subparsers.add_parser(
-        "optimize", help="Optimize a Delta Lake table", fab_examples=optimize_examples
+        "optimize",
+        help="Optimize a Delta Lake table",
+        fab_examples=optimize_examples,
+        fab_learnmore=["_"],
     )
     optimize_parser.add_argument(
         "path", nargs="+", help="Path to the Delta Lake table (Lakehouse only)"

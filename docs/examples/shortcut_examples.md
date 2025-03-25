@@ -21,7 +21,7 @@ fab:/ws1.Workspace/lh1.Lakehouse$ exists Files/scut_.Shortcut
 ```
 
 ### Getting and querying shortcut details 
-Retrieve and query item details with `-q` ([JMESPath](https://jmespath.org/) query). Output to Local or Lakehouse with `-o`. Use `v` to show all JSON properties (e.g. for reports).
+Retrieve and query item details with `-q` ([JMESPath](https://jmespath.org/) query). Output to Local or Lakehouse with `-o`.
 
 ```
 # get JSON properties

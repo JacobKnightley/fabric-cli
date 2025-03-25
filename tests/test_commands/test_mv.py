@@ -8,13 +8,13 @@ import fabric_cli.commands.fs.fab_fs_ln as fab_ln
 import fabric_cli.commands.fs.fab_fs_ls as fab_ls
 import fabric_cli.commands.fs.fab_fs_mv as fab_mv
 from fabric_cli.commands.fs.fab_fs import extract_from_to_paths
-
 from fabric_cli.core import fab_constant as constant
 from fabric_cli.core import fab_handle_context as handle_context
 from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.core.fab_types import ItemType
 from tests.test_commands.conftest import mkdir
 from tests.test_commands.data.models import EntityMetadata
+
 
 class TestMV:
     def test_mv_workspace_to_workspace_success(
@@ -127,8 +127,9 @@ class TestMV:
         notebook1 = item_factory(ItemType.NOTEBOOK, ws1.full_path)
         # Create item in ws2
         notebook2 = EntityMetadata(
-            notebook1.display_name, notebook1.name, os.path.join(
-                ws2.full_path, notebook1.name)
+            notebook1.display_name,
+            notebook1.name,
+            os.path.join(ws2.full_path, notebook1.name),
         )
         mkdir(notebook2.full_path)
 
@@ -140,9 +141,7 @@ class TestMV:
             patch("questionary.checkbox") as mock_checkbox,
             patch("questionary.confirm") as mock_confirm,
         ):
-            mock_checkbox.return_value.ask.return_value = [
-                notebook1.name
-            ]
+            mock_checkbox.return_value.ask.return_value = [notebook1.name]
             mock_confirm.return_value.ask.return_value = True
 
             with pytest.raises(FabricCLIError) as ex:
@@ -150,11 +149,21 @@ class TestMV:
                 mv(ws1.full_path, ws2.full_path, False)
 
             # assert
-            assert ex.value.status_code == constant.ERROR_ITEM_DISPLAY_NAME_ALREADY_IN_USE
-            assert ex.value.args[0] == f"Requested '{notebook1.display_name}' is already in use"
+            assert (
+                ex.value.status_code == constant.ERROR_ITEM_DISPLAY_NAME_ALREADY_IN_USE
+            )
+            assert (
+                ex.value.args[0]
+                == f"Requested '{notebook1.display_name}' is already in use"
+            )
 
     def test_mv_item_from_workspace_to_workspace_when_item_already_exists_failure(
-        self, workspace_factory, item_factory, mock_print_done, mock_questionary_print, mock_fab_logger_log_error
+        self,
+        workspace_factory,
+        item_factory,
+        mock_print_done,
+        mock_questionary_print,
+        mock_fab_logger_log_error,
     ):
         # Setup
         ws1 = workspace_factory()
@@ -164,8 +173,9 @@ class TestMV:
         notebook1 = item_factory(ItemType.NOTEBOOK, ws1.full_path)
         # Create item in ws2
         notebook2 = EntityMetadata(
-            notebook1.display_name, notebook1.name, os.path.join(
-                ws2.full_path, notebook1.name)
+            notebook1.display_name,
+            notebook1.name,
+            os.path.join(ws2.full_path, notebook1.name),
         )
         mkdir(notebook2.full_path)
 
@@ -176,8 +186,7 @@ class TestMV:
         with patch("questionary.confirm") as mock_confirm:
             mock_confirm.return_value.ask.return_value = True
             # Execute command
-            mv(notebook1.full_path, os.path.join(
-                ws2.full_path, notebook1.name), False)
+            mv(notebook1.full_path, os.path.join(ws2.full_path, notebook1.name), False)
             # assert
             mock_fab_logger_log_error.assert_called()
             assert any(
@@ -186,7 +195,12 @@ class TestMV:
             )
 
     def test_mv_from_empty_workspace_failure(
-        self, workspace_factory, item_factory, mock_print_done, mock_questionary_print, mock_fab_logger_log_warning
+        self,
+        workspace_factory,
+        item_factory,
+        mock_print_done,
+        mock_questionary_print,
+        mock_fab_logger_log_warning,
     ):
         # Setup
         ws1 = workspace_factory()
@@ -199,17 +213,26 @@ class TestMV:
         with patch("questionary.confirm") as mock_confirm:
             mock_confirm.return_value.ask.return_value = False
             # Execute command
-            mv(ws1.full_path, ws2.full_path, False)
+            with pytest.raises(FabricCLIError) as excinfo:
+                mv(ws1.full_path, ws2.full_path, False)
+
+            # Assert
+            assert excinfo.value.status_code == constant.ERROR_INVALID_OPERATION
 
             # assert
-            mock_fab_logger_log_warning.assert_called_once()
-            assert any(
-                f"Your workspace is empty" in call.args[0]
-                for call in mock_fab_logger_log_warning.mock_calls
-            )
+            # ck_fab_logger_log_warning.assert_called_once()
+            # assert any(
+            #    f"Your workspace is empty" in call.args[0]
+            #    for call in mock_fab_logger_log_warning.mock_calls
+            # )
 
     def test_mv_item_workspace_to_workspace_no_confirmation_failure(
-        self, workspace_factory, item_factory, mock_print_done, mock_questionary_print, mock_fab_logger_log_error
+        self,
+        workspace_factory,
+        item_factory,
+        mock_print_done,
+        mock_questionary_print,
+        mock_fab_logger_log_error,
     ):
         # Setup
         ws1 = workspace_factory()
@@ -226,8 +249,7 @@ class TestMV:
             mock_confirm.return_value.ask.return_value = False
 
             # Execute command
-            mv(notebook1.full_path, os.path.join(
-                ws2.full_path, notebook1.name), False)
+            mv(notebook1.full_path, os.path.join(ws2.full_path, notebook1.name), False)
 
         # assert
         assert mock_questionary_print.call_count == 0
@@ -304,6 +326,7 @@ def mv(from_path, to_path, force=True):
     from_context, to_context = extract_from_to_paths(args)
     fab_mv.exec_command(args, from_context, to_context)
 
+
 def _build_mv_args(from_path, to_path, force):
     return argparse.Namespace(
         command="mv",
@@ -311,7 +334,9 @@ def _build_mv_args(from_path, to_path, force):
         from_path=[from_path],
         to_path=[to_path],
         force=force,
+        all=False,
     )
+
 
 def ls(path, long=False, all=False):
     args = _build_ls_args(path, long, all)

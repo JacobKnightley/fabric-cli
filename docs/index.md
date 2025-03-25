@@ -1,9 +1,12 @@
-# ms-fabric-cli
-
 Fabric CLI, or `fab`, is a command-line interface to Microsoft Fabric for use in your terminal or your scripts.
 
 - [Available commands](./cheatsheet.md)
 - [Usage examples](./examples.md)
+- [Flags](./flags.md)
+- [Exit codes](./exit-codes.md)
+- [Environment variables and settings](./environment.md)
+
+Check the [release notes](./release-notes.md) to see the latest updates and changes.
 
 ## Installation
 
@@ -22,22 +25,43 @@ $ pipx install ms-fabric-cli
 ```
 
 ## Authentication
-Fabric CLI supports interactive, service principal and managed identity [authentication](./examples/auth_examples.md). To authenticate using user identity, run:
+Fabric CLI supports interactive, service principal and managed identity [authentication](./examples/auth_examples.md). 
+
+To authenticate using user identity, run:
 
 ```bash
 $ fab auth login
 ? How would you like to authenticate Fabric CLI? Interactive with a web browser
 ```
 
-To use service principal authentication, run:
+To use service principal authentication with secret, run:
 
 ```bash
-$ fab auth login [-u <client_id>] [-p <client_secret>]  [--tenant <tenant_id>]
+fab auth login [-u <client_id>] [-p <client_secret>] [--tenant <tenant_id>]
 ```
 
-To use managed identity authentication, run:
+To use service principal authentication with certificate, run:
+
 ```bash
-$ fab auth login --identity
+fab auth login [-u <client_id>] [--certificate </path/to/certificate.[pem|p12|pfx]>] [--tenant <tenant_id>]
+```
+
+To use service principal authentication with certificate and certificate password, run:
+
+```bash
+fab auth login [-u <client_id>] [--certificate </path/to/certificate.[pem|p12|pfx]>] [-p <certificate_secret>] [--tenant <tenant_id>]
+```
+
+To use system assigned managed identity authentication, run:
+
+```bash
+fab auth login --identity
+```
+
+To use user assigned managed identity authentication, run:
+
+```bash
+fab auth login --identity [-u <client_id>]
 ```
 
 ## Running your first command
@@ -47,7 +71,13 @@ Once authenticated, if you get `[AuthenticationFailed] Encrypted cache error` (i
 $ fab config set encryption_fallback_enabled true
 ```
 
-Set interactive mode as default mode for CLI:
+Run your first command:
+
+```bash
+$ fab ls
+```
+
+To enter interactive mode, set it as the default mode for the CLI:
 
 ```bash
 $ fab config set mode interactive
@@ -66,7 +96,7 @@ Type 'help' for help.
 fab:/$
 ```
 
-Run your first command:
+Run the same commands in interactive mode:
 
 ```bash
 fab:/$ ls
