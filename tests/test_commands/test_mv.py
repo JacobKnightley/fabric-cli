@@ -116,7 +116,7 @@ class TestMV:
                 for call in mock_questionary_print.mock_calls
             )
 
-    def test_mv_workspace_to_workspace_item_already_exists_failure(
+    def test_mv_workspace_to_workspace_item_already_exists_success(
         self, workspace_factory, item_factory, mock_print_done, mock_questionary_print
     ):
         # Setup
@@ -144,20 +144,32 @@ class TestMV:
             mock_checkbox.return_value.ask.return_value = [notebook1.name]
             mock_confirm.return_value.ask.return_value = True
 
-            with pytest.raises(FabricCLIError) as ex:
-                # Execute command
-                mv(ws1.full_path, ws2.full_path, False)
+            mv(ws1.full_path, ws2.full_path, True)
 
-            # assert
-            assert (
-                ex.value.status_code == constant.ERROR_ITEM_DISPLAY_NAME_ALREADY_IN_USE
-            )
-            assert (
-                ex.value.args[0]
-                == f"Requested '{notebook1.display_name}' is already in use"
+            # Clean up - update the full path of the moved items so the factory can clean them up
+            notebook1.full_path = os.path.join(ws2.full_path, notebook1.name)
+
+            # Assert
+            mock_print_done.assert_called()
+            assert any(
+                call.args[0] == "Move completed" for call in mock_print_done.mock_calls
             )
 
-    def test_mv_item_from_workspace_to_workspace_when_item_already_exists_failure(
+            mock_questionary_print.reset_mock()
+            ls(ws1.full_path)
+            assert all(
+                notebook1.display_name not in call.args[0]
+                for call in mock_questionary_print.mock_calls
+            )
+
+            mock_questionary_print.reset_mock()
+            ls(ws2.full_path)
+            assert any(
+                notebook1.display_name in call.args[0]
+                for call in mock_questionary_print.mock_calls
+            )
+
+    def test_mv_item_from_workspace_to_workspace_when_item_already_exists(
         self,
         workspace_factory,
         item_factory,
@@ -186,12 +198,29 @@ class TestMV:
         with patch("questionary.confirm") as mock_confirm:
             mock_confirm.return_value.ask.return_value = True
             # Execute command
-            mv(notebook1.full_path, os.path.join(ws2.full_path, notebook1.name), False)
-            # assert
-            mock_fab_logger_log_error.assert_called()
+            mv(notebook1.full_path, os.path.join(ws2.full_path, notebook1.name))
+
+            # Clean up - update the full path of the moved items so the factory can clean them up
+            notebook1.full_path = os.path.join(ws2.full_path, notebook1.name)
+
+            # Assert
+            mock_print_done.assert_called()
             assert any(
-                f"Item already exists: '{notebook1.name}'" in call.args[0]
-                for call in mock_fab_logger_log_error.mock_calls
+                call.args[0] == "Move completed" for call in mock_print_done.mock_calls
+            )
+
+            mock_questionary_print.reset_mock()
+            ls(ws1.full_path)
+            assert all(
+                notebook1.display_name not in call.args[0]
+                for call in mock_questionary_print.mock_calls
+            )
+
+            mock_questionary_print.reset_mock()
+            ls(ws2.full_path)
+            assert any(
+                notebook1.display_name in call.args[0]
+                for call in mock_questionary_print.mock_calls
             )
 
     def test_mv_from_empty_workspace_failure(

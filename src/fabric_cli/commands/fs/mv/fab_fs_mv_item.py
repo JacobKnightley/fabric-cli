@@ -6,7 +6,9 @@ from argparse import Namespace
 from typing import Optional
 
 from fabric_cli.client import fab_api_item as item_api
-from fabric_cli.core import fab_constant, fab_logger
+from fabric_cli.core import fab_constant
+from fabric_cli.core import fab_handle_context as handle_context
+from fabric_cli.core import fab_logger
 from fabric_cli.core.fab_commands import Command
 from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.core.fab_hiearchy import Item, ItemType, Workspace
@@ -47,13 +49,10 @@ def move_bulk_items(
     # Sort output by config
     sorted_supported_items = utils.sort_items_by_config(supported_items)
 
-    if args.all:
-        selected_items = [item.get_name() for item in sorted_supported_items]
-    else:
-        selected_items = utils_ui.prompt_select_items(
-            "Select items:",
-            [item.get_name() for item in sorted_supported_items],
-        )
+    selected_items = utils_ui.prompt_select_items(
+        "Select items:",
+        [item.get_name() for item in sorted_supported_items],
+    )
 
     if selected_items:
         utils_ui.print_grey("\n".join(selected_items))
@@ -63,15 +62,16 @@ def move_bulk_items(
         ]
 
         if args.force or utils_ui.prompt_confirm():
-
             successful_moves = 0
             from_workspace_path = args.from_path
             to_workspace_path = args.to_path
 
             for item in filtered_items:
-
                 name = item.get_name().split(".")[0]
-                new_item = Item(name, None, to_context, str(item.get_item_type()))
+                new_item_path = Item(
+                    name, None, to_context, str(item.get_item_type())
+                ).get_path()
+                new_item = handle_context.get_command_context(new_item_path, False)
                 args.force = True
                 args.from_path = f"{from_workspace_path}/{item.get_name()}"
                 args.to_path = f"{to_workspace_path}/{item.get_name()}"
@@ -115,24 +115,30 @@ def move_single_item(
     # Move with definition (across workspaces supported)
     try:
         if _confirm_move(args.force):
-            utils_ui.print_grey(
-                f"{'Moving' if delete_from_item else 'Copying'} '{args.from_path}' → '{args.to_path}'..."
-            )
+            item_already_exists = False
+            # Check if the item already exists
             if any(
                 target_item.get_name() == to_context.get_name()
                 for target_item in ws_items_target
             ):
-                if not args.force:
-                    fab_logger.log_error(
-                        f"Item already exists: '{to_context.get_name()}'",
-                        fab_constant.ERROR_ALREADY_EXISTS,
-                    )
+                item_already_exists = True
+                fab_logger.log_warning("An item with the same name exists")
+                if args.force or utils_ui.prompt_confirm("Overwrite?"):
+                    pass
+                else:
                     return False
 
-                # item_already_items = True
-
+            utils_ui.print_grey(
+                f"{'Moving' if delete_from_item else 'Copying'} '{args.from_path}' → '{args.to_path}'..."
+            )
             # Move including definition, cross ws
-            _move_item_with_definition(args, from_context, to_context, delete_from_item)
+            _move_item_with_definition(
+                args,
+                from_context,
+                to_context,
+                delete_from_item,
+                item_already_exists=item_already_exists,
+            )
             return True
         else:
             return False
@@ -153,7 +159,7 @@ def _move_item_with_definition(
     to_item: Item,
     delete_from_item: Optional[bool],
     definition: Optional[bool] = True,
-    item_already_items: Optional[bool] = False,
+    item_already_exists: Optional[bool] = False,
 ) -> None:
 
     # Obtain the source
@@ -175,22 +181,30 @@ def _move_item_with_definition(
     args.method = "post"
     args.ws_id = to_item.get_workspace_id()
     args.item_type = str(to_item.get_type())
-    response = item_api.create_item(args, payload=payload)
+
+    if item_already_exists:
+        args.id = to_item.get_id()
+        response = item_api.update_item_definition(args, payload=payload)
+    else:
+        response = item_api.create_item(args, payload=payload)
 
     if response.status_code in (200, 201, 202):
         args.ws_id = from_item.get_workspace_id()
 
         if delete_from_item:
+            args.id = from_item.get_id()
             args.uri = None  # empty URI to delete item since it can be completed by a LRO response
             item_api.delete_item(args, bypass_confirmation=True, debug=False)
             # Remove from mem_store
             utils_mem_store.delete_item_from_cache(from_item)
 
-        data = json.loads(response.text)
-        to_item._id = data["id"]
+        # Update the item ID in the target workspace (only for new items)
+        if not item_already_exists:
+            data = json.loads(response.text)
+            to_item._id = data["id"]
 
-        # Add new one to mem_store
-        utils_mem_store.upsert_item_to_cache(to_item)
+            # Add new one to mem_store
+            utils_mem_store.upsert_item_to_cache(to_item)
 
         if definition:
             utils_ui.print_done(f"{'Move' if delete_from_item else 'Copy'} completed")

@@ -36,17 +36,13 @@ Current respected settings:
 
 The Fabric CLI provides two types of caching for better experience and security:
 
-1. **Token caching**: Tokens are managed via Microsoft Authentication Library (MSAL) extensions. 
-   By default the tokens are securely encrypted and stored as in 
-   the user’s home directory under `.config/fab/cache.bin` file. The platforms that support encryption are: Windows, MacOS and Linux. Maintain caution when handling or sharing 
-   this file, especially on systems without encryption support.
+* **Token caching**: Tokens are managed via Microsoft Authentication Library (MSAL) extensions. By default the tokens are securely encrypted and stored as in the user’s home directory under `.config/fab/cache.bin` file. The platforms that support encryption are: Windows, MacOS and Linux. Maintain caution when handling or sharing this file, especially on systems without encryption support.
 
-2. **HTTP response caching**: Certain endpoints are cached by default to diminish network traffic 
-   and improve overall responsiveness.
+* **HTTP response caching**: Certain endpoints are cached by default to diminish network traffic and improve overall responsiveness.
 
    You can disable this feature by running (the default value is `true`):
 
-    ``bash
+   ```bash
    $ fab config set cache_enabled false
     ```
 

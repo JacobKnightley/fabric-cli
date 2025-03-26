@@ -53,7 +53,7 @@ $ fab [command] <args> [flags]
 |---------|-------------|---------|
 | `assign` | Assign a resource to a workspace | `assign <path> [-W] [-f]` |
 | `cd` | Change to the specified directory | `cd <path>` |
-| `cp` (copy) | Copy an item or file | `cp <from_path> <to_path> [-a] [-f]` |
+| `cp` (copy) | Copy an item or file | `cp <from_path> <to_path> [-f]` |
 | `export` | Export an item | `export <path> [-o <output_path>*] [-a] [-f] ` |
 | `exists` | Check if a workspace, item, or file exists | `exists <path>` |
 | `get` | Get a workspace or item property | `get <path> [-q <jmespath_query>] [-o <output_path>] [-v]` |
@@ -61,7 +61,7 @@ $ fab [command] <args> [flags]
 | `ln` (mklink) | Create a shortcut | `ln <path> [--type <type>] [--target <target>] [-i <input>] [-f]` |
 | `ls` (dir) | List workspaces, items, and files | `ls <path> [-l] [-a]` |
 | `mkdir` (create) | Create a new workspace, item, or directory | `mkdir <ws_name>.workspace [-P <params>]`|
-| `mv` (move) | Move an item or file | `mv <from_path> <to_path> [-a] [-f]` |
+| `mv` (move) | Move an item or file | `mv <from_path> <to_path> [-f]` |
 | `open` | Open a workspace or item in browser | `open <path>` |
 | `pwd` | Print the current working directory | `pwd` |
 | `rm` (del) | Delete a workspace, item, or file | `rm <path> [-f]` |

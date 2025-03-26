@@ -81,8 +81,7 @@ def rm_command(args: Namespace) -> None:
 @set_command_context()
 def mv_command(args: Namespace) -> None:
     from_context, to_context = extract_from_to_paths(args)
-    _check_command_line_support(
-        args.fab_mode, from_context, (args.force or args.all))
+    _check_command_line_support(args.fab_mode, from_context, False)
     from_context.check_command_support(Command.FS_MV)
     fs_mv.exec_command(args, from_context, to_context)
 
@@ -91,8 +90,7 @@ def mv_command(args: Namespace) -> None:
 @set_command_context()
 def cp_command(args: Namespace) -> None:
     from_context, to_context = extract_from_to_paths(args)
-    _check_command_line_support(
-        args.fab_mode, from_context, (args.force or args.all))
+    _check_command_line_support(args.fab_mode, from_context, False)
     from_context.check_command_support(Command.FS_CP)
     fs_cp.exec_command(args, from_context, to_context)
 
@@ -123,8 +121,7 @@ def pwd_command(args: Namespace) -> None:
 @set_command_context()
 def export_command(args: Namespace) -> None:
     context = handle_context.get_command_context(args.path)
-    _check_command_line_support(
-        args.fab_mode, context, (args.force or args.all))
+    _check_command_line_support(args.fab_mode, context, (args.force or args.all))
     context.check_command_support(Command.FS_EXPORT)
     fs_export.exec_command(args, context)
 
@@ -224,8 +221,7 @@ def extract_from_to_paths(
                 )
                 # Check that all paths are of type OneLakeItem
                 if all(
-                    isinstance(context, OneLakeItem) or isinstance(
-                        context, Item)
+                    isinstance(context, OneLakeItem) or isinstance(context, Item)
                     for context in (from_context, to_context)
                 ):
                     return from_context, to_context
@@ -286,8 +282,7 @@ def _search_capacity_id(capacity_name: str) -> str | None:
         capacities_req = capacity_api.list_capacities_azure(_args)
         capacities = json.loads(capacities_req.text)["value"]
         capacity = next(
-            (item for item in capacities if item["name"].lower(
-            ) == cp_name.lower()),
+            (item for item in capacities if item["name"].lower() == cp_name.lower()),
             None,
         )
         if capacity:
@@ -346,14 +341,12 @@ def fill_capacity_args(virtual_ws_item: VirtualWorkspaceItem, args: Namespace) -
     if hasattr(args, "subscription_id"):
         sub_id = args.subscription_id
     else:
-        sub_id = state_config.get_config(
-            fab_constant.FAB_DEFAULT_AZ_SUBSCRIPTION_ID)
+        sub_id = state_config.get_config(fab_constant.FAB_DEFAULT_AZ_SUBSCRIPTION_ID)
 
     if hasattr(args, "resource_group_name"):
         rg_name = args.resource_group_name
     else:
-        rg_name = state_config.get_config(
-            fab_constant.FAB_DEFAULT_AZ_RESOURCE_GROUP)
+        rg_name = state_config.get_config(fab_constant.FAB_DEFAULT_AZ_RESOURCE_GROUP)
 
     cp_id = _get_capacity_id(cp_name, sub_id, rg_name)
 

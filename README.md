@@ -1,11 +1,10 @@
 # fabric-cli
 
 [![Code style: black](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black)
-[![license: EULA](https://img.shields.io/badge/License-EULA-green.svg)](LICENSE)
+[![license: EULA](https://img.shields.io/badge/License-EULA-green.svg)](./LICENSE)
 
 Fabric CLI, or `fab`, is a command-line interface to Microsoft Fabric for use in your terminal or your scripts.
 
-- [Installation options](#installation)
 - [Documentation](https://aka.ms/fabric-cli)
 - [Release notes](https://aka.ms/fabric-cli/release-notes)
 

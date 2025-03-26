@@ -42,14 +42,11 @@ fab:/$ cd ~
 ```
 
 ### Copying workspace items to another one
-Copy items from one workspace to another. Only [items supported by export](./item_examples.md#exporting-an-item-to-local) are included. Use `-f` to force and `-a` for all.
+Copy items from one workspace to another. Only [items supported by export](./item_examples.md#exporting-an-item-to-local) are included. This works in `interactive` mode. Use `-f` to force.
 
 ```
 # interactive mode, copy items from one workspace to another one
 fab:/$ cp ws1.Workspace ws2.Workspace
-
-# command_line mode
-~$ fab cp ws1.Workspace ws2.Workspace -f -a
 ```
 
 ### Checking if a workspace exists
@@ -153,14 +150,11 @@ fab:/$ create ws4.workspace -P capacityname=none
 ```
 
 ### Moving workspace items to another one
-Move items from one workspace to another. Only [items supported by export](./item_examples.md#exporting-an-item-to-local) are included. Use `-f` to force and `-a` for all.
+Move items from one workspace to another. Only [items supported by export](./item_examples.md#exporting-an-item-to-local) are included. This works in `interactive` mode. Use `-f` to force.
 
 ```
 # interactive mode, move items from one workspace to another one
 fab:/$ mv ws1.Workspace ws2.Workspace
-
-# command_line mode
-~$ fab mv ws1.Workspace ws2.Workspace -f -a
 ```
 
 ### Opening a workspace in the web browser
