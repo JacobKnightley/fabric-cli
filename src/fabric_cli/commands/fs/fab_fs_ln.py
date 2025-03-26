@@ -36,7 +36,7 @@ def exec_command(args: Namespace, context: OneLakeItem) -> None:
                 fab_constant.ERROR_INVALID_PATH,
             )
 
-        if not context.get_local_path().lower().endswith(".shortcut"):
+        if not context.get_path().lower().endswith(".shortcut"):
             raise FabricCLIError(
                 "Invalid path. The path must end with '.Shortcut'",
                 fab_constant.ERROR_INVALID_PATH,
@@ -98,4 +98,6 @@ def _create_shortcut_from_json(args: Namespace, target_json: dict) -> None:
     response = shortcut_api.create_shortcut(args, payload)
 
     if response.status_code in (200, 201):
-        utils_ui.print_done(f"'{args.name}.Shortcut' created")
+        data = json.loads(response.text)
+        shortcut_name = data.get("name")
+        utils_ui.print_done(f"'{shortcut_name}.Shortcut' created")
