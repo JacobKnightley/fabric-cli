@@ -7,7 +7,7 @@ The following contains all major, minor, and patch version release notes.
 * 📝 Documentation Update
 * ⚡ Internal Optimization
 
-## v0.1.10
+## [v0.1.10](https://pypi.org/project/ms-fabric-cli/0.1.10/)
 
 Release date: 3/27/2025
 
@@ -16,7 +16,7 @@ Release date: 3/27/2025
 * 🔧 Fixed shortcut creation when exists for `ln`
 * 📝 Enhanced settings descriptions
 
-## v0.1.9
+## [v0.1.9](https://pypi.org/project/ms-fabric-cli/0.1.9/)
 
 Release date: 3/25/2025
 
