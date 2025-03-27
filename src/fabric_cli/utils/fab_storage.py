@@ -35,31 +35,37 @@ def _write_to_local(file_path: str, data: Any, export: Optional[bool] = True) ->
     file_dir = os.path.dirname(file_path)
 
     if not os.path.exists(file_dir):
-        # parent_dir = os.path.dirname(file_dir)
-        # if not os.path.exists(parent_dir):
-        #     raise FabricCLIError(
-        #         f"Cannot access '{parent_dir}'. No such file or directory"
-        #     )
         os.makedirs(file_dir, exist_ok=False)
 
-    processed_data, is_json = _validate_json(data)
+    # Check if the data is binary
+    is_binary = isinstance(data, (bytes, bytearray))
+
     try:
-        if is_json:
-            if not export:
-                file_path += ".json"
-            with open(file_path, "w", encoding="utf-8") as f:
-                json.dump(processed_data, f, indent=4, ensure_ascii=False)
+        if is_binary:
+            # Write binary data
+            with open(file_path, "wb") as f:
+                f.write(data)
             if not export:
                 utils_ui.print_done("Export completed")
         else:
-            with open(file_path, "w", encoding="utf-8") as f:
-                f.write(
-                    processed_data
-                    if isinstance(processed_data, str)
-                    else str(processed_data)
-                )
-            if not export:
-                utils_ui.print_done("Export completed")
+            # Process as JSON or text
+            processed_data, is_json = _validate_json(data)
+            if is_json:
+                if not export:
+                    file_path += ".json"
+                with open(file_path, "w", encoding="utf-8") as f:
+                    json.dump(processed_data, f, indent=4, ensure_ascii=False)
+                if not export:
+                    utils_ui.print_done("Export completed")
+            else:
+                with open(file_path, "w", encoding="utf-8") as f:
+                    f.write(
+                        processed_data
+                        if isinstance(processed_data, str)
+                        else str(processed_data)
+                    )
+                if not export:
+                    utils_ui.print_done("Export completed")
     except Exception as e:
         raise IOError(f"Failed to write to local file: {e}")
 
@@ -73,8 +79,7 @@ def _write_to_lakehouse(
         if not export:
             file_path += ".json"
 
-    file_path = file_path.replace(
-        ".Workspace", "", 1).replace(".workspace", "", 1)
+    file_path = file_path.replace(".Workspace", "", 1).replace(".workspace", "", 1)
     args = Namespace()
     args.to_path = file_path
 
@@ -96,7 +101,6 @@ def _write_to_sjd(
     export: Optional[bool] = True,
     content_type: Optional[str] = "application/json",
 ) -> None:
-
     args = Namespace()
     args.to_path = file_path
 
@@ -106,8 +110,7 @@ def _write_to_sjd(
             onelake_api.append_file(args, data, 0, content_type)
             onelake_api.flush_file(args, len(data))
     except Exception as e:
-        raise FabricCLIError(
-            f"Cannot access '{file_path}'. No such file or directory")
+        raise FabricCLIError(f"Cannot access '{file_path}'. No such file or directory")
 
 
 # Utils
