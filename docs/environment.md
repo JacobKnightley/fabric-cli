@@ -15,22 +15,22 @@
 
 Current respected settings:
 
-| Name                           | Description                                     | Type       | Default |
-|--------------------------------|-------------------------------------------------|------------|---------|
-| `cache_enabled`                | Enable CLI cache                                | `BOOLEAN`  | `true`  |
-| `debug_enabled`                | Enable CLI debug                                | `BOOLEAN`  | `false` |
-| `encryption_fallback_enabled`  | Enable fallback to plain text tokens storage    | `BOOLEAN`  | `false` |
-| `job_cancel_ontimeout`         | Cancel job runs on timeout                      | `BOOLEAN`  | `true`  |
-| `local_definition_labels`      | Local JSON path for label definition            | `VARCHAR`  |         |
-| `mode`                         | CLI mode (`interactive` or `command_line`)      | `VARCHAR`  | `command_line` |
-| `output_item_sort_criteria`    | Output items in certain order (`byname` or `bytype`)                    | `VARCHAR`  | `byname`|
-| `show_hidden`                  | Show all Fabric elements                        | `BOOLEAN`  | `false` |
-| `default_az_admin`             | Fabric admin email for capacities               | `VARCHAR`  |         |
-| `default_az_location`          | Azure location for capacities                   | `VARCHAR`  |         |
-| `default_az_resource_group`    | Azure resource group for capacities             | `VARCHAR`  |         |
-| `default_az_subscription_id`   | Azure subscription for capacities               | `VARCHAR`  |         |
-| `default_capacity`             | Default Fabric capacity (used in `mkdir`)       | `VARCHAR`  |         |
-| `default_open_experience`      | UX experience (`fabric` or `powerbi`)           | `VARCHAR`  | `fabric` |
+| Name                           | Description                                                                                 | Type       | Default |
+|--------------------------------|-------------------------------------------------------------------------------------------- |------------|---------|
+| `cache_enabled`                | Toggles caching of CLI HTTP responses                           | `BOOLEAN`  | `true`  |
+| `debug_enabled`                | Toggles additional diagnostic logs for troubleshooting                                   | `BOOLEAN`  | `false` |
+| `encryption_fallback_enabled`  | Permits storing tokens in plain text if secure encryption is unavailable                  | `BOOLEAN`  | `false` |
+| `job_cancel_ontimeout`         | Cancels job runs that exceed the timeout period                                  | `BOOLEAN`  | `true`  |
+| `local_definition_labels`      | Indicates the local JSON file path for label definitions mapping                 | `VARCHAR`  |         |
+| `mode`                         | Determines the CLI mode (`interactive` or `command_line`)              | `VARCHAR`  | `command_line` |
+| `output_item_sort_criteria`    | Defines items output order (`byname` or `bytype`)               | `VARCHAR`  | `byname`|
+| `show_hidden`                  | Displays all Fabric elements                                                               | `BOOLEAN`  | `false` |
+| `default_az_admin`             | Defines the default Fabric administrator email for capacities  | `VARCHAR`  |         |
+| `default_az_location`          | Defines the default Azure location for capacities            | `VARCHAR`  |         |
+| `default_az_resource_group`    | Defines the default Azure resource group for capacities        | `VARCHAR`  |         |
+| `default_az_subscription_id`   | Defines the default Azure subscription for capacities          | `VARCHAR`  |         |
+| `default_capacity`             | Defines the default Fabric capacity for `mkdir`        | `VARCHAR`  |         |
+| `default_open_experience`      | Defines the default Fabric portal user experience (`fabric` or `powerbi`)                 | `VARCHAR`  | `fabric` |
 
 ### Caching
 
