@@ -172,7 +172,7 @@ class TestACLs:
             acl_get(domain.full_path)
 
          # Assert
-         
+
         assert ex.value.status_code == constant.ERROR_NOT_SUPPORTED
         assert ex.value.args[0] == "Not supported"
 
@@ -260,6 +260,43 @@ class TestACLs:
         )
         assert any("name" in call.args[0] for call in mock_questionary_print.mock_calls)
 
+    # connection
+    def test_acls_ls_connection_success(self, virtual_workspace_item_factory, mock_questionary_print):
+        # Setup
+        connection = virtual_workspace_item_factory(VirtualWorkspaceType.CONNECTION)
+
+        # Reset mock
+        mock_questionary_print.reset_mock()
+
+        # Execute command
+        acl_ls(connection.full_path)
+        acls_ls_vws_assestion(mock_questionary_print)
+        
+        # Reset mock
+        mock_questionary_print.reset_mock()
+        
+        # Execute command
+        acl_ls(connection.full_path, long=True)
+        acls_ls_vws_assestion(mock_questionary_print, long=True)
+
+    def test_acls_ls_gateway_success(self, virtual_workspace_item_factory, mock_questionary_print):
+        # Setup
+        gateway = virtual_workspace_item_factory(VirtualWorkspaceType.GATEWAY)
+
+       # Reset mock
+        mock_questionary_print.reset_mock()
+
+        # Execute command
+        acl_ls(gateway.full_path)
+        acls_ls_vws_assestion(mock_questionary_print)
+        
+        # Reset mock
+        mock_questionary_print.reset_mock()
+        
+        # Execute command
+        acl_ls(gateway.full_path, long=True)
+        acls_ls_vws_assestion(mock_questionary_print, long=True)
+
     def test_acls_ls_lakehouse_success(self, item_factory, mock_questionary_print):
         # Execute command
         lakehouse = item_factory(ItemType.LAKEHOUSE)
@@ -303,6 +340,22 @@ class TestACLs:
             "Universal security disabled" in call.args[0]
             for call in mock_fab_logger_log_error.mock_calls
         )
+    
+    def test_acls_ls_vws_not_supported_type_failure(self, virtual_workspace_item_factory, mock_questionary_print, mock_fab_logger_log_error):
+        # Setup
+        domain = virtual_workspace_item_factory(VirtualWorkspaceType.DOMAIN)
+
+        # Reset mock
+        mock_questionary_print.reset_mock()
+
+        # Execute command
+        with pytest.raises(FabricCLIError) as ex:
+            acl_ls(domain.full_path)
+
+         # Assert
+
+        assert ex.value.status_code == constant.ERROR_NOT_SUPPORTED
+        assert ex.value.args[0] == "Not supported"
 
     # MIG Aitor
     # def test_acls_ls_virtual_workspace_item_sparkpools_failure(
@@ -558,5 +611,23 @@ def _build_acl_rm_args(path, identity, force=True):
         force=force,
     )
 
+def acls_ls_vws_assestion(mock_questionary_print, long=False):
+    vws_args = ["principalId", "role", "principalType"]
+   
+    #Assert
+    mock_questionary_print.assert_called()
+    assert all(
+            any(arg in call.args[0] for call in mock_questionary_print.mock_calls) for arg in vws_args
+        )
+   
+    # if -l is passed, `id` should be in the output
+    if(long):
+        assert any(
+            "id" in call.args[0] for call in mock_questionary_print.mock_calls
+        )
+    else:
+        assert not any(
+            "id" in call.args[0] for call in mock_questionary_print.mock_calls
+        )
 
 # endregion
