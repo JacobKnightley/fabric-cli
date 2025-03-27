@@ -1,5 +1,6 @@
 # fabric-cli
 
+[![PyPi version](https://badgen.net/pypi/v/ms-fabric-cli/)](https://pypi.org/project/ms-fabric-cli)
 [![Code style: black](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black)
 [![license: EULA](https://img.shields.io/badge/License-EULA-green.svg)](./LICENSE)
 
