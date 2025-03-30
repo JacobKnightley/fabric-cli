@@ -20,6 +20,8 @@ $ pip install ms-fabric-cli
 ## Authentication
 Fabric CLI supports interactive, service principal and managed identity [authentication](./examples/auth_examples.md). 
 
+> **Note:** Business-to-business (B2B) authentication is not supported.
+
 To authenticate using user identity, run:
 
 ```bash
@@ -56,6 +58,7 @@ To use user assigned managed identity authentication, run:
 ```bash
 $ fab auth login --identity [-u <client_id>]
 ```
+
 
 ## Running your first command
 Once authenticated, if you get `[AuthenticationFailed] Encrypted cache error` (if not skip this), run:
