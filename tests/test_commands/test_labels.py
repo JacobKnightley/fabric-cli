@@ -4,17 +4,14 @@ import os
 import pytest
 
 import fabric_cli.commands.labels.fab_labels_list_local as fab_labels_list_local
-import fabric_cli.commands.labels.fab_labels_rm as fab_labels_rm
-import fabric_cli.commands.labels.fab_labels_set as fab_labels_set
 import fabric_cli.core.fab_constant as constant
-from fabric_cli.commands.config import fab_config_set
-from fabric_cli.core import fab_handle_context as handle_context
 from fabric_cli.core import fab_state_config
 from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.core.fab_types import ItemType
 from tests.test_commands.data.static_test_data import get_static_data
 
-LABELS_ABS_PATH = os.path.join(os.path.dirname(__file__), "data", "labels.json")
+LABELS_ABS_PATH = os.path.join(
+    os.path.dirname(__file__), "data", "labels.json")
 MISSING_LABELS_ABS_PATH = os.path.join(
     os.path.dirname(__file__), "data", "missing_labels.json"
 )
@@ -28,10 +25,12 @@ INVALID_JSON_LABELS_ABS_PATH = os.path.join(
 
 class TestLabels:
     @pytest.fixture(scope="class", autouse=True)
-    def setup_config_fab_definition_labels(self):
-        old_value = fab_state_config.get_config(constant.FAB_LOCAL_DEFINITION_LABELS)
+    def setup_config_fab_definition_labels(self, cli_executor):
+        old_value = fab_state_config.get_config(
+            constant.FAB_LOCAL_DEFINITION_LABELS)
 
-        config_set(constant.FAB_LOCAL_DEFINITION_LABELS, LABELS_ABS_PATH)
+        command_str = f"config set {constant.FAB_LOCAL_DEFINITION_LABELS} {LABELS_ABS_PATH}"
+        cli_executor.exec_command(command_str)
         yield
         # config_set(constant.FAB_LOCAL_DEFINITION_LABELS, old_value)
 
@@ -53,20 +52,27 @@ class TestLabels:
     #     # Assert
     #     mock_questionary_confirm.assert_called()
 
-    def test_labels_set_invalid_label_name_failure(self, item_factory):
+    def test_labels_set_invalid_label_name_failure(self, item_factory, mock_fab_logger_log_error, cli_executor):
         lakehouse = item_factory(ItemType.LAKEHOUSE)
+        invalid_label_name = get_static_data().labels[0].name + "?"
+        mock_fab_logger_log_error.reset_mock()
 
         # Execute command
-        with pytest.raises(FabricCLIError) as excinfo:
-            labels_set(lakehouse.full_path, get_static_data().labels[0].name + "?")
+        command_str = f"label set {lakehouse.full_path} -n {invalid_label_name} -f"
+        cli_executor.exec_command(command_str)
 
         # Assert
-        excinfo.value.status_code == constant.ERROR_INVALID_INPUT
+        mock_fab_logger_log_error.assert_called()
+        error_call = mock_fab_logger_log_error.mock_calls[0]
+        assert isinstance(error_call.args[0], FabricCLIError)
+        assert error_call.args[0].message == f"Id not found for label '{invalid_label_name}'"
+        assert error_call.args[0].status_code == constant.ERROR_INVALID_INPUT
+        assert error_call.args[1] == "label set"
 
     # endregion
 
     # region labels RM
-    def test_labels_rm_lakehouse_success(self, item_factory, mock_print_done):
+    def test_labels_rm_lakehouse_success(self, item_factory, mock_print_done, cli_executor):
         # Setup
         lakehouse = item_factory(ItemType.LAKEHOUSE)
 
@@ -74,7 +80,8 @@ class TestLabels:
         mock_print_done.reset_mock()
 
         # Execute command
-        labels_rm(lakehouse.full_path)
+        command_str = f"label rm {lakehouse.full_path} -f"
+        cli_executor.exec_command(command_str)
 
         # Assert
         mock_print_done.assert_called_once()
@@ -82,9 +89,9 @@ class TestLabels:
     # endregion
 
     # region labels LIST-LOCAL
-    def test_labels_list_local_success(self, mock_questionary_print):
+    def test_labels_list_local_success(self, mock_questionary_print, cli_executor):
         # Execute command
-        labels_list_local()
+        cli_executor.exec_command("label list-local")
 
         for label in get_static_data().labels:
             assert any(
@@ -97,7 +104,7 @@ class TestLabels:
     def test_labels_list_local_invalid_path_failure(self):
         # Execute command
         with pytest.raises(FabricCLIError) as excinfo:
-            labels_list_local(MISSING_LABELS_ABS_PATH)
+            exec_labels_list_local(MISSING_LABELS_ABS_PATH)
 
         # Assert
         assert excinfo.value.status_code == constant.ERROR_INVALID_PATH
@@ -105,7 +112,7 @@ class TestLabels:
     def test_labels_list_local_invalid_entries_failure(self):
         # Execute command
         with pytest.raises(FabricCLIError) as excinfo:
-            labels_list_local(INVALID_ENTRIES_LABELS_ABS_PATH)
+            exec_labels_list_local(INVALID_ENTRIES_LABELS_ABS_PATH)
 
         # Assert
         assert excinfo.value.status_code == constant.ERROR_INVALID_ENTRIES_FORMAT
@@ -113,7 +120,7 @@ class TestLabels:
     def test_labels_list_local_invalid_json_failure(self):
         # Execute command
         with pytest.raises(FabricCLIError) as excinfo:
-            labels_list_local(INVALID_JSON_LABELS_ABS_PATH)
+            exec_labels_list_local(INVALID_JSON_LABELS_ABS_PATH)
 
         # Assert
         assert excinfo.value.status_code == constant.ERROR_INVALID_JSON
@@ -122,42 +129,12 @@ class TestLabels:
 
 
 # region Helper Methods
-def labels_set(path, name, force=True):
-    args = _build_labels_set_args(path, name, force)
-    context = handle_context.get_command_context(args.path)
-    fab_labels_set.exec_command(args, context)
+
+# running using exec_command and not through parser since it will fail before execution.
+# An exaxmple for runing this test - 'label list-local' while the configured yaml was deleted
 
 
-def _build_labels_set_args(path, name, force):
-    return argparse.Namespace(
-        command="labels",
-        labels_command="set",
-        command_path="labels set",
-        input=LABELS_ABS_PATH,
-        path=path,
-        name=name,
-        force=force,
-    )
-
-
-def labels_rm(path, force=True):
-    args = _build_labels_rm(path, force)
-    context = handle_context.get_command_context(args.path)
-    fab_labels_rm.exec_command(args, context)
-
-
-def _build_labels_rm(path, force):
-    return argparse.Namespace(
-        command="labels",
-        labels_command="rm",
-        command_path="labels rm",
-        input=LABELS_ABS_PATH,
-        path=path,
-        force=force,
-    )
-
-
-def labels_list_local(labels_path=LABELS_ABS_PATH):
+def exec_labels_list_local(labels_path=LABELS_ABS_PATH):
     args = _build_labels_list_local(labels_path)
     fab_labels_list_local.exec_command(args)
 
@@ -168,21 +145,6 @@ def _build_labels_list_local(labels_path):
         labels_command="list-local",
         command_path="labels list-local",
         input=labels_path,
-    )
-
-
-def config_set(key, value):
-    args = _build_config_set_args(key, value)
-    fab_config_set.exec_command(args)
-
-
-def _build_config_set_args(key, value):
-    return argparse.Namespace(
-        command="config",
-        config_command="set",
-        command_path="config set",
-        key=key,
-        value=value,
     )
 
 

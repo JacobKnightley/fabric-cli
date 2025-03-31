@@ -1,0 +1,23 @@
+from fabric_cli.main import CustomArgumentParser, InteractiveCLI
+from fabric_cli.parsers.fab_config_parser import register_parser as register_config_parser
+from fabric_cli.parsers.fab_labels_parser import register_parser as register_labels_parser
+from fabric_cli.parsers.fab_fs_parser import register_cd_parser , register_exists_parser
+
+parserHandlers = [
+    register_labels_parser,
+    register_config_parser,
+    register_cd_parser,
+    register_exists_parser,
+]
+
+
+class CLIExecutor:
+    def __init__(self):
+        customArgumentParser = CustomArgumentParser()
+        self._parser = customArgumentParser.add_subparsers()
+        for register_parser_handler in parserHandlers:
+            register_parser_handler(self._parser)
+        self._interactiveCLI = InteractiveCLI(customArgumentParser, self._parser)
+
+    def exec_command(self, command: str) -> None:
+        self._interactiveCLI.handle_command(command)

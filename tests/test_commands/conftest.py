@@ -29,6 +29,7 @@ from tests.test_commands.processors import (
     replace_names_in_request,
     replace_names_in_response,
 )
+from tests.test_commands.commands_parser import CLIExecutor
 
 FILTER_HEADERS = [
     "authorization",
@@ -53,6 +54,11 @@ def pytest_addoption(parser):
         default=False,
         help="Run tests in playback mode (no re-recording of cassettes).",
     )
+
+
+@pytest.fixture(scope="session")
+def cli_executor() -> CLIExecutor:
+    return CLIExecutor()
 
 
 @pytest.fixture(scope="session")
