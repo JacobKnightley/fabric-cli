@@ -700,6 +700,29 @@ class TestImport:
         mock_print_done.assert_not_called()
         upsert_item_to_cache.assert_not_called()
 
+    def test_import_item_wrong_format_fail(
+        self,
+        workspace,
+        mock_print_done,
+        tmp_path,
+        spy_create_item,
+        mock_print_grey,
+        upsert_item_to_cache,):
+        # Setup
+        item_name = f"newName.{str(ItemType.DASHBOARD)}"
+        new_item_path = os.path.join(workspace.full_path, item_name)
+
+        # Execute command
+        with pytest.raises(FabricCLIError) as ex:
+            do_import(new_item_path, input=str(tmp_path), force=False, format="pyt")
+        assert ex.value.status_code == fab_constant.ERROR_INVALID_INPUT
+        assert ex.value.message == "Invalid format. Only '.py' and '.ipynb' are supported"
+
+        # Assert
+        mock_print_grey.assert_not_called()
+        spy_create_item.assert_not_called()
+        mock_print_done.assert_not_called()
+        upsert_item_to_cache.assert_not_called()
 
 # region Helper Methods
 def _import_create_new_item_success(
