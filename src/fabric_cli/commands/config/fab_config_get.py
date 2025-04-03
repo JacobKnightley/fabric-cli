@@ -4,6 +4,7 @@
 from argparse import Namespace
 
 from fabric_cli.core import fab_constant, fab_state_config
+from fabric_cli.errors import ErrorMessages
 from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.utils import fab_ui as utils_ui
 
@@ -12,7 +13,7 @@ def exec_command(args: Namespace) -> None:
     key = _normalize_key(args.key.lower())
     if key not in fab_constant.CONFIG_KEYS:
         raise FabricCLIError(
-            f"'{key}' is not a known configuration key",
+            ErrorMessages.Config.unknown_configuration_key(key),
             fab_constant.ERROR_INVALID_INPUT,
         )
     else:

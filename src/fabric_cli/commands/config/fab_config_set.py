@@ -8,6 +8,7 @@ from typing import Any
 
 from fabric_cli.client import fab_api_capacity as capacity_api
 from fabric_cli.core import fab_constant, fab_state_config
+from fabric_cli.errors import ErrorMessages
 from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.utils import fab_ui as utils_ui
 from fabric_cli.utils import fab_util as utils
@@ -19,7 +20,7 @@ def exec_command(args: Namespace) -> None:
 
     if key not in fab_constant.CONFIG_KEYS:
         raise FabricCLIError(
-            f"'{key}' is not a known configuration key",
+            ErrorMessages.Config.unknown_configuration_key(key),
             fab_constant.ERROR_INVALID_INPUT,
         )
 
@@ -31,7 +32,7 @@ def exec_command(args: Namespace) -> None:
             _set_config(key, value)
     else:
         raise FabricCLIError(
-            f"'{value}' is not a valid value for '{key}'. Allowed values are: {fab_constant.CONFIG_KEYS[key]}",
+            ErrorMessages.Config.invalid_configuration_value(value, key, fab_constant.CONFIG_KEYS[key]),
             fab_constant.ERROR_INVALID_INPUT,
         )
 
@@ -68,7 +69,7 @@ def _set_config(key: str, value: Any, debug: bool = True) -> None:
 
         if not os.path.exists(value):
             raise FabricCLIError(
-                "No such file or directory", fab_constant.ERROR_INVALID_PATH
+                ErrorMessages.Common.file_or_directory_not_exists(), fab_constant.ERROR_INVALID_PATH
             )
 
     previous_mode = fab_state_config.get_config(key)
@@ -101,5 +102,5 @@ def _set_capacity(args: Namespace, value: str) -> None:
                 _set_config(fab_constant.FAB_DEFAULT_CAPACITY_ID, item.get("id"), False)
                 return
         raise FabricCLIError(
-            f"'{value}' not a valid capacity", fab_constant.ERROR_INVALID_INPUT
+            ErrorMessages.Config.invalid_capacity(value), fab_constant.ERROR_INVALID_INPUT
         )

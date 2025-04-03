@@ -8,6 +8,7 @@ from fabric_cli.client import fab_api_workspace as workspace_api
 from fabric_cli.core import fab_constant
 from fabric_cli.core import fab_handle_context as handle_context
 from fabric_cli.core import fab_state_config
+from fabric_cli.errors import ErrorMessages
 from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.core.fab_hiearchy import Workspace
 from fabric_cli.utils import fab_cmd_mkdir_utils as mkdir_utils
@@ -26,7 +27,7 @@ def exec(workspace: Workspace, args: Namespace) -> None:
 
     if workspace.get_id() is not None:
         raise FabricCLIError(
-            "A workspace with the same name exists", fab_constant.ERROR_ALREADY_EXISTS
+            ErrorMessages.Mkdir.workspace_name_exists(), fab_constant.ERROR_ALREADY_EXISTS
         )
 
     default_capacity_id = fab_state_config.get_config(
@@ -56,8 +57,7 @@ def exec(workspace: Workspace, args: Namespace) -> None:
 
     if "capacityId" in params and not params.get("capacityId"):
         raise FabricCLIError(
-            f"Capacity not found or invalid. "
-            f"Use 'config set default_capacity <capacity_name>' or '-P capacityName=<capacity_name>'",
+            ErrorMessages.Mkdir.workspace_capacity_not_found(),
             fab_constant.ERROR_INVALID_INPUT,
         )
 

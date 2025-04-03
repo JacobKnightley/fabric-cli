@@ -6,6 +6,7 @@ import pytest
 import fabric_cli.commands.labels.fab_labels_list_local as fab_labels_list_local
 import fabric_cli.core.fab_constant as constant
 from fabric_cli.core import fab_state_config
+from fabric_cli.errors import ErrorMessages
 from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.core.fab_types import ItemType
 from tests.test_commands.data.static_test_data import get_static_data
@@ -107,6 +108,7 @@ class TestLabels:
             exec_labels_list_local(MISSING_LABELS_ABS_PATH)
 
         # Assert
+        assert excinfo.value.message == ErrorMessages.Common.file_or_directory_not_exists()
         assert excinfo.value.status_code == constant.ERROR_INVALID_PATH
 
     def test_labels_list_local_invalid_entries_failure(self):
@@ -115,6 +117,7 @@ class TestLabels:
             exec_labels_list_local(INVALID_ENTRIES_LABELS_ABS_PATH)
 
         # Assert
+        assert excinfo.value.message == ErrorMessages.Labels.invalid_entries_format()
         assert excinfo.value.status_code == constant.ERROR_INVALID_ENTRIES_FORMAT
 
     def test_labels_list_local_invalid_json_failure(self):
@@ -123,6 +126,7 @@ class TestLabels:
             exec_labels_list_local(INVALID_JSON_LABELS_ABS_PATH)
 
         # Assert
+        assert excinfo.value.message == ErrorMessages.Common.invalid_json_format()
         assert excinfo.value.status_code == constant.ERROR_INVALID_JSON
 
     # endregion

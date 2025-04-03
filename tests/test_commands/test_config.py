@@ -8,6 +8,7 @@ import fabric_cli.commands.config.fab_config_get as fab_config_get
 import fabric_cli.commands.config.fab_config_ls as fab_config_ls
 import fabric_cli.commands.config.fab_config_set as fab_config_set
 import fabric_cli.core.fab_constant as constant
+from fabric_cli.errors import ErrorMessages
 from fabric_cli.core.fab_exceptions import FabricCLIError
 from tests.test_commands.data.static_test_data import get_static_data
 
@@ -41,23 +42,32 @@ class TestConfig:
     def test_config_set_default_capacity_invalid_capacity_failure(
         self, mock_print_done
     ):
+        capacityName = get_static_data().capacity.name + "?"
+        expectedMessage = ErrorMessages.Config.invalid_capacity(capacityName)
+
         # Execute command
         with pytest.raises(FabricCLIError) as excinfo:
             config_set(
-                constant.FAB_DEFAULT_CAPACITY, get_static_data().capacity.name + "?"
+                constant.FAB_DEFAULT_CAPACITY, capacityName
             )
 
         # Assert
         mock_print_done.assert_not_called()
+        assert excinfo.value.message == expectedMessage
         assert excinfo.value.status_code == constant.ERROR_INVALID_INPUT
 
     def test_config_set_unknown_key_failure(self, mock_print_done):
+        # Setup 
+        key = constant.FAB_MODE + "?"
+        expectedMessage = ErrorMessages.Config.unknown_configuration_key(key)
+
         # Execute command
         with pytest.raises(FabricCLIError) as excinfo:
-            config_set(constant.FAB_MODE + "?", constant.FAB_MODE_INTERACTIVE)
+            config_set(key, constant.FAB_MODE_INTERACTIVE)
 
         # Assert
         mock_print_done.assert_not_called()
+        assert excinfo.value.message == expectedMessage
         assert excinfo.value.status_code == constant.ERROR_INVALID_INPUT
 
     def test_config_set_invalid_value_failure(self, mock_print_done):
@@ -70,12 +80,17 @@ class TestConfig:
         assert excinfo.value.status_code == constant.ERROR_INVALID_INPUT
 
     def test_config_set_invalid_path_failure(self, mock_print_done):
+        # Setup 
+        invalidPath = "Invalid path"
+        expectedMessage = ErrorMessages.Common.file_or_directory_not_exists()
+
         # Execute command
         with pytest.raises(FabricCLIError) as excinfo:
-            config_set(constant.FAB_LOCAL_DEFINITION_LABELS, "Invalid path")
+            config_set(constant.FAB_LOCAL_DEFINITION_LABELS, invalidPath)
 
         # Assert
         mock_print_done.assert_not_called()
+        assert excinfo.value.message == expectedMessage
         assert excinfo.value.status_code == constant.ERROR_INVALID_PATH
 
     # endregion
@@ -98,12 +113,17 @@ class TestConfig:
         assert any(value in call.args[0] for call in mock_questionary_print.mock_calls)
 
     def test_config_get_unknown_key_failure(self, mock_questionary_print):
+        # Setup 
+        key = constant.FAB_DEFAULT_AZ_RESOURCE_GROUP + "?"
+        expectedMessage = ErrorMessages.Config.unknown_configuration_key(key)
+
         # Execute command
         with pytest.raises(FabricCLIError) as excinfo:
-            config_get(constant.FAB_DEFAULT_AZ_RESOURCE_GROUP + "?")
+            config_get(key)
 
         # Assert
         mock_questionary_print.assert_not_called()
+        assert excinfo.value.message == expectedMessage
         assert excinfo.value.status_code == constant.ERROR_INVALID_INPUT
 
     # endregion

@@ -7,6 +7,7 @@ from argparse import Namespace
 from fabric_cli.client import fab_api_capacity as capacity_api
 from fabric_cli.commands.fs import fab_fs as fs
 from fabric_cli.core import fab_constant
+from fabric_cli.errors import ErrorMessages
 from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.core.fab_hiearchy import VirtualWorkspaceItem
 from fabric_cli.utils import fab_mem_store as utils_mem_store
@@ -23,7 +24,7 @@ def exec(
         state = json.loads(response.text)["properties"]["state"]
         if state not in ("Active"):
             raise FabricCLIError(
-                f"'{args.name}' is not in a valid state to stop. State: {state}",
+                ErrorMessages.StartStop.invalid_state_stop_capacity(args.name, state),
                 fab_constant.ERROR_NOT_RUNNING,
             )
 

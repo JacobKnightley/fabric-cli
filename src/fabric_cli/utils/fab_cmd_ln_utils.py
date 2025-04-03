@@ -7,6 +7,7 @@ from argparse import Namespace
 from xml.sax.saxutils import escape
 
 from fabric_cli.core import fab_constant
+from fabric_cli.errors import ErrorMessages
 from fabric_cli.core.fab_exceptions import FabricCLIError
 
 
@@ -23,7 +24,7 @@ def parse_json(args: Namespace) -> None:
         args.input = None
     except json.JSONDecodeError:
         raise FabricCLIError(
-            fab_constant.WARNING_INVALID_JSON_FORMAT, fab_constant.ERROR_INVALID_JSON
+            ErrorMessages.Common.invalid_json_format(), fab_constant.ERROR_INVALID_JSON
         )
 
 
