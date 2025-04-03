@@ -15,6 +15,7 @@ import fabric_cli.core.fab_state_config as state_config
 from fabric_cli.core import fab_constant
 from fabric_cli.core import fab_handle_context as handle_context
 from fabric_cli.core.fab_auth import FabAuth
+from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.core.fab_types import (
     ItemType,
     VICMap,
@@ -163,6 +164,20 @@ def set_test_user_agent(monkeypatch):
 
     # Monkeypatch the Session.request method
     monkeypatch.setattr(requests.Session, "request", patched_request)
+
+
+def assert_fabric_cli_error(mock_fab_logger_log_error, expected_error_code: str, expected_message=None):
+        """
+        Assert that a FabricCLIError was catched by log error function before command completed
+        with expected message (if provided) and expected error code
+        """
+        mock_fab_logger_log_error.assert_called()
+        error_call = mock_fab_logger_log_error.mock_calls[0]
+        assert isinstance(error_call.args[0], FabricCLIError)
+        assert error_call.args[0].message != None, "expected error message to not be None"
+        if expected_message is not None:
+            assert error_call.args[0].message == expected_message
+        assert error_call.args[0].status_code == expected_error_code
 
 
 #################### Setup and Teardown Fixtures ####################

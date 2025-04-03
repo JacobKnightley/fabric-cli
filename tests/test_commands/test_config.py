@@ -1,23 +1,18 @@
-import argparse
 from unittest.mock import patch
 
-import pytest
 
-import fabric_cli.commands.config.fab_config_clear_cache as fab_config_clear_cache
-import fabric_cli.commands.config.fab_config_get as fab_config_get
-import fabric_cli.commands.config.fab_config_ls as fab_config_ls
-import fabric_cli.commands.config.fab_config_set as fab_config_set
 import fabric_cli.core.fab_constant as constant
 from fabric_cli.errors import ErrorMessages
-from fabric_cli.core.fab_exceptions import FabricCLIError
+from tests.test_commands.commands_parser import CLIExecutor
+from tests.test_commands.conftest import assert_fabric_cli_error
 from tests.test_commands.data.static_test_data import get_static_data
 
 
 class TestConfig:
     # region config SET
-    def test_config_set_success(self, mock_print_done):
+    def test_config_set_success(self, mock_print_done, cli_executor: CLIExecutor):
         # Execute command
-        config_set(constant.FAB_MODE, constant.FAB_MODE_INTERACTIVE)
+        cli_executor.exec_command(f"config set mode {constant.FAB_MODE_INTERACTIVE}")
 
         # Extract the arguments passed to the mock
         call_args, _ = mock_print_done.call_args
@@ -27,9 +22,9 @@ class TestConfig:
         assert constant.FAB_MODE in call_args[0].lower()
         assert constant.FAB_MODE_INTERACTIVE in call_args[0]
 
-    def test_config_set_default_capacity_success(self, mock_print_done):
+    def test_config_set_default_capacity_success(self, mock_print_done, cli_executor: CLIExecutor):
         # Execute command
-        config_set(constant.FAB_DEFAULT_CAPACITY, get_static_data().capacity.name)
+        cli_executor.exec_command(f"config set {constant.FAB_DEFAULT_CAPACITY} {get_static_data().capacity.name}")
 
         # Extract the arguments passed to the mock
         call_args, _ = mock_print_done.call_args
@@ -40,69 +35,63 @@ class TestConfig:
         assert get_static_data().capacity.name in call_args[0]
 
     def test_config_set_default_capacity_invalid_capacity_failure(
-        self, mock_print_done
+        self, mock_print_done, mock_fab_logger_log_error, cli_executor: CLIExecutor
     ):
-        capacityName = get_static_data().capacity.name + "?"
-        expectedMessage = ErrorMessages.Config.invalid_capacity(capacityName)
+        capacity_name = get_static_data().capacity.name + "?"
+        expected_message = ErrorMessages.Config.invalid_capacity(capacity_name)
 
         # Execute command
-        with pytest.raises(FabricCLIError) as excinfo:
-            config_set(
-                constant.FAB_DEFAULT_CAPACITY, capacityName
-            )
+        cli_executor.exec_command(f"config set {constant.FAB_DEFAULT_CAPACITY} {capacity_name}")
 
         # Assert
         mock_print_done.assert_not_called()
-        assert excinfo.value.message == expectedMessage
-        assert excinfo.value.status_code == constant.ERROR_INVALID_INPUT
+        assert_fabric_cli_error(mock_fab_logger_log_error, constant.ERROR_INVALID_INPUT, expected_message)
 
-    def test_config_set_unknown_key_failure(self, mock_print_done):
+    def test_config_set_unknown_key_failure(self, mock_print_done, mock_fab_logger_log_error, cli_executor: CLIExecutor):
         # Setup 
         key = constant.FAB_MODE + "?"
-        expectedMessage = ErrorMessages.Config.unknown_configuration_key(key)
+        expected_message = ErrorMessages.Config.unknown_configuration_key(key)
 
         # Execute command
-        with pytest.raises(FabricCLIError) as excinfo:
-            config_set(key, constant.FAB_MODE_INTERACTIVE)
+        cli_executor.exec_command(f"config set {key} {constant.FAB_MODE_INTERACTIVE}")
 
         # Assert
         mock_print_done.assert_not_called()
-        assert excinfo.value.message == expectedMessage
-        assert excinfo.value.status_code == constant.ERROR_INVALID_INPUT
+        assert_fabric_cli_error(mock_fab_logger_log_error, constant.ERROR_INVALID_INPUT, expected_message)
 
-    def test_config_set_invalid_value_failure(self, mock_print_done):
+    def test_config_set_invalid_value_failure(self, mock_print_done, mock_fab_logger_log_error, cli_executor: CLIExecutor):
+        # Setup
+        value = constant.FAB_MODE_INTERACTIVE + "?";
+
         # Execute command
-        with pytest.raises(FabricCLIError) as excinfo:
-            config_set(constant.FAB_MODE, constant.FAB_MODE_INTERACTIVE + "?")
+        cli_executor.exec_command(f"config set {constant.FAB_MODE} {value}")
 
         # Assert
         mock_print_done.assert_not_called()
-        assert excinfo.value.status_code == constant.ERROR_INVALID_INPUT
+        assert_fabric_cli_error(mock_fab_logger_log_error, constant.ERROR_INVALID_INPUT)
 
-    def test_config_set_invalid_path_failure(self, mock_print_done):
+    def test_config_set_invalid_path_failure(self, mock_print_done, mock_fab_logger_log_error, cli_executor: CLIExecutor):
         # Setup 
-        invalidPath = "Invalid path"
-        expectedMessage = ErrorMessages.Common.file_or_directory_not_exists()
+        invalidPath = "Invalid_path"
+        expected_message = ErrorMessages.Common.file_or_directory_not_exists()
 
         # Execute command
-        with pytest.raises(FabricCLIError) as excinfo:
-            config_set(constant.FAB_LOCAL_DEFINITION_LABELS, invalidPath)
+        cli_executor.exec_command(f"config set {constant.FAB_LOCAL_DEFINITION_LABELS} {invalidPath}")
 
         # Assert
         mock_print_done.assert_not_called()
-        assert excinfo.value.message == expectedMessage
-        assert excinfo.value.status_code == constant.ERROR_INVALID_PATH
+        assert_fabric_cli_error(mock_fab_logger_log_error, constant.ERROR_INVALID_PATH, expected_message)
 
     # endregion
 
     # region config GET
-    def test_config_get_success(self, mock_questionary_print):
+    def test_config_get_success(self, mock_questionary_print, cli_executor: CLIExecutor):
         # Setup
         value = "myresourcegroup"
-        config_set(constant.FAB_DEFAULT_AZ_RESOURCE_GROUP, value)
+        cli_executor.exec_command(f"config set {constant.FAB_DEFAULT_AZ_RESOURCE_GROUP} {value}")
 
         # Execute command
-        config_get(constant.FAB_DEFAULT_AZ_RESOURCE_GROUP)
+        cli_executor.exec_command(f"config get {constant.FAB_DEFAULT_AZ_RESOURCE_GROUP}")
 
         # Extract the arguments passed to the mock
         call_args, _ = mock_questionary_print.call_args
@@ -112,26 +101,24 @@ class TestConfig:
         mock_questionary_print.assert_called()
         assert any(value in call.args[0] for call in mock_questionary_print.mock_calls)
 
-    def test_config_get_unknown_key_failure(self, mock_questionary_print):
+    def test_config_get_unknown_key_failure(self, mock_questionary_print, mock_fab_logger_log_error, cli_executor: CLIExecutor):
         # Setup 
         key = constant.FAB_DEFAULT_AZ_RESOURCE_GROUP + "?"
-        expectedMessage = ErrorMessages.Config.unknown_configuration_key(key)
+        expected_message = ErrorMessages.Config.unknown_configuration_key(key)
 
         # Execute command
-        with pytest.raises(FabricCLIError) as excinfo:
-            config_get(key)
+        cli_executor.exec_command(f"config get {key}")
 
         # Assert
         mock_questionary_print.assert_not_called()
-        assert excinfo.value.message == expectedMessage
-        assert excinfo.value.status_code == constant.ERROR_INVALID_INPUT
+        assert_fabric_cli_error(mock_fab_logger_log_error, constant.ERROR_INVALID_INPUT, expected_message)
 
     # endregion
 
     # region config LS
-    def test_config_ls_success(self, mock_questionary_print):
+    def test_config_ls_success(self, mock_questionary_print, cli_executor: CLIExecutor):
         # Execute command
-        config_ls()
+        cli_executor.exec_command("config ls")
 
         # Assert
         for key in constant.CONFIG_KEYS:
@@ -142,67 +129,13 @@ class TestConfig:
     # endregion
 
     # region config CLEAR-CACHE
-    def test_config_clear_cache_success(self, mock_print_done):
+    def test_config_clear_cache_success(self, mock_print_done, cli_executor: CLIExecutor):
         # Execute command
         with patch("fabric_cli.utils.fab_mem_store.clear_caches") as mock_clear_caches:
-            config_clear_cache()
+            cli_executor.exec_command("config clear-cache")
 
             # Assert
             mock_clear_caches.assert_called_once()
             mock_print_done.assert_called_once()
 
     # endregion
-
-
-# region Helper Methods
-def config_get(key):
-    args = _build_config_get_args(key)
-    fab_config_get.exec_command(args)
-
-
-def _build_config_get_args(key):
-    return argparse.Namespace(
-        command="config", config_command="get", command_path="config get", key=key
-    )
-
-
-def config_ls():
-    args = _build_config_ls_args()
-    fab_config_ls.exec_command(args)
-
-
-def _build_config_ls_args():
-    return argparse.Namespace(
-        command="config", config_command="ls", command_path="config ls"
-    )
-
-
-def config_set(key, value):
-    args = _build_config_set_args(key, value)
-    fab_config_set.exec_command(args)
-
-
-def _build_config_set_args(key, value):
-    return argparse.Namespace(
-        command="config",
-        config_command="set",
-        command_path="config set",
-        key=key,
-        value=value,
-    )
-
-
-def config_clear_cache():
-    args = _build_config_clear_cache_args()
-    fab_config_clear_cache.exec_command(args)
-
-
-def _build_config_clear_cache_args():
-    return argparse.Namespace(
-        command="config",
-        config_command="clear-cache",
-        command_path="config clear-cache",
-    )
-
-
-# endregion
