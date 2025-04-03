@@ -1,13 +1,19 @@
 from fabric_cli.main import CustomArgumentParser, InteractiveCLI
-from fabric_cli.parsers.fab_config_parser import register_parser as register_config_parser
-from fabric_cli.parsers.fab_labels_parser import register_parser as register_labels_parser
-from fabric_cli.parsers.fab_fs_parser import register_cd_parser , register_exists_parser
+from fabric_cli.parsers.fab_acls_parser import register_parser as register_acls_parser
+from fabric_cli.parsers.fab_config_parser import (
+    register_parser as register_config_parser,
+)
+from fabric_cli.parsers.fab_fs_parser import register_cd_parser, register_exists_parser
+from fabric_cli.parsers.fab_labels_parser import (
+    register_parser as register_labels_parser,
+)
 
 parserHandlers = [
     register_labels_parser,
     register_config_parser,
     register_cd_parser,
     register_exists_parser,
+    register_acls_parser,
 ]
 
 

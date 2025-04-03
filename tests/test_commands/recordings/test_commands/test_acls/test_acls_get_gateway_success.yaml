@@ -11,7 +11,7 @@ interactions:
       Content-Type:
       - application/json
       User-Agent:
-      - ms-fabric-cli-test/0.1.8
+      - ms-fabric-cli-test/0.1.10
     method: GET
     uri: https://api.fabric.microsoft.com/v1/gateways
   response:
@@ -174,11 +174,11 @@ interactions:
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Sun, 23 Mar 2025 14:36:40 GMT
+      - Wed, 02 Apr 2025 14:00:44 GMT
       Pragma:
       - no-cache
       RequestId:
-      - 66f56352-af5a-4ef9-a536-2673b2483b28
+      - 02b4e2d0-4e08-40ff-acf1-a0a93ae2eb4a
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -204,7 +204,7 @@ interactions:
       Content-Type:
       - application/json
       User-Agent:
-      - ms-fabric-cli-test/0.1.8
+      - ms-fabric-cli-test/0.1.10
     method: GET
     uri: https://api.fabric.microsoft.com/v1/capacities
   response:
@@ -245,11 +245,11 @@ interactions:
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Sun, 23 Mar 2025 14:36:45 GMT
+      - Wed, 02 Apr 2025 14:00:47 GMT
       Pragma:
       - no-cache
       RequestId:
-      - da559e39-63c6-49ef-b04b-f39141e9c58e
+      - 156897f4-7ba2-4b30-85c2-34985cffaabf
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -275,7 +275,7 @@ interactions:
       Content-Type:
       - application/json
       User-Agent:
-      - ms-fabric-cli-test/0.1.8
+      - ms-fabric-cli-test/0.1.10
     method: GET
     uri: https://management.azure.com/subscriptions?api-version=2022-12-01
   response:
@@ -295,7 +295,7 @@ interactions:
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Sun, 23 Mar 2025 14:36:46 GMT
+      - Wed, 02 Apr 2025 14:00:47 GMT
       Expires:
       - '-1'
       Pragma:
@@ -307,15 +307,15 @@ interactions:
       X-Content-Type-Options:
       - nosniff
       X-MSEdge-Ref:
-      - 'Ref A: B9A55BACB98A4230BB0BB9A1AD3A8FA0 Ref B: MRS211050619037 Ref C: 2025-03-23T14:36:46Z'
+      - 'Ref A: 40745B4BE1BD48DA89815CEF4ED429C1 Ref B: MRS211050618009 Ref C: 2025-04-02T14:00:47Z'
       x-ms-correlation-request-id:
-      - 51ab6513-ad7a-4120-89d8-0d7b41bbfc30
+      - 7e47173f-5e0d-4c0d-aded-3fba883acf03
       x-ms-ratelimit-remaining-tenant-reads:
       - '249'
       x-ms-request-id:
-      - 51ab6513-ad7a-4120-89d8-0d7b41bbfc30
+      - 7e47173f-5e0d-4c0d-aded-3fba883acf03
       x-ms-routing-request-id:
-      - ISRAELCENTRAL:20250323T143646Z:51ab6513-ad7a-4120-89d8-0d7b41bbfc30
+      - ISRAELCENTRAL:20250402T140047Z:7e47173f-5e0d-4c0d-aded-3fba883acf03
     status:
       code: 200
       message: OK
@@ -331,7 +331,7 @@ interactions:
       Content-Type:
       - application/json
       User-Agent:
-      - ms-fabric-cli-test/0.1.8
+      - ms-fabric-cli-test/0.1.10
     method: GET
     uri: https://management.azure.com/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/providers/Microsoft.Network/virtualNetworks?api-version=2024-05-01
   response:
@@ -343,9 +343,11 @@ interactions:
         {"addressPrefixes": ["10.0.0.0/16"]}, "privateEndpointVNetPolicies": "Disabled",
         "subnets": [{"name": "default", "id": "/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/resourceGroups/fabric-cli-tests/providers/Microsoft.Network/virtualNetworks/fabric-cli/subnets/default",
         "etag": "W/\"d2de5cbd-d306-436a-9c6c-1985f4dec0c5\"", "properties": {"provisioningState":
-        "Succeeded", "addressPrefixes": ["10.0.0.0/24"], "delegations": [], "privateEndpointNetworkPolicies":
-        "Disabled", "privateLinkServiceNetworkPolicies": "Enabled"}, "type": "Microsoft.Network/virtualNetworks/subnets"},
-        {"name": "cli-vnet-gw", "id": "/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/resourceGroups/fabric-cli-tests/providers/Microsoft.Network/virtualNetworks/fabric-cli/subnets/cli-vnet-gw",
+        "Succeeded", "addressPrefixes": ["10.0.0.0/24"], "ipConfigurations": [{"id":
+        "/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/resourceGroups/FABRIC-CLI-TESTS/providers/Microsoft.Network/networkInterfaces/TEST-FABRIC-CLI-MI52_Z1/ipConfigurations/IPCONFIG1"}],
+        "delegations": [], "privateEndpointNetworkPolicies": "Disabled", "privateLinkServiceNetworkPolicies":
+        "Enabled"}, "type": "Microsoft.Network/virtualNetworks/subnets"}, {"name":
+        "cli-vnet-gw", "id": "/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/resourceGroups/fabric-cli-tests/providers/Microsoft.Network/virtualNetworks/fabric-cli/subnets/cli-vnet-gw",
         "etag": "W/\"d2de5cbd-d306-436a-9c6c-1985f4dec0c5\"", "properties": {"provisioningState":
         "Succeeded", "addressPrefixes": ["10.0.2.0/24"], "serviceAssociationLinks":
         [{"name": "PowerPlatformSAL", "id": "/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/resourceGroups/fabric-cli-tests/providers/Microsoft.Network/virtualNetworks/fabric-cli/subnets/cli-vnet-gw/serviceAssociationLinks/PowerPlatformSAL",
@@ -365,11 +367,11 @@ interactions:
       Cache-Control:
       - no-cache
       Content-Length:
-      - '2802'
+      - '3013'
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Sun, 23 Mar 2025 14:36:46 GMT
+      - Wed, 02 Apr 2025 14:00:47 GMT
       Expires:
       - '-1'
       Pragma:
@@ -381,21 +383,21 @@ interactions:
       X-Content-Type-Options:
       - nosniff
       X-MSEdge-Ref:
-      - 'Ref A: D8E57DB286E642D2ADBBBCD7D89A697D Ref B: MRS211050619033 Ref C: 2025-03-23T14:36:46Z'
+      - 'Ref A: C49C04FEE8BD46548BB80C050E2F3AC8 Ref B: MRS211050313035 Ref C: 2025-04-02T14:00:48Z'
       x-ms-arm-service-request-id:
-      - 4918b300-59bf-4add-afae-2a551a85faa1
+      - 1346d3a9-71e5-4934-b936-5e60af1ac236
       x-ms-correlation-request-id:
-      - cb5b595b-9772-46f0-a2d8-612b073881bb
+      - 84792b11-aa82-4005-b349-3c095caefc95
       x-ms-original-request-ids:
-      - 746ffa25-dbc3-4f0d-aaf0-f9665e8215bd
+      - 6f80789a-b130-4f68-9506-e9dd867b25af
       x-ms-ratelimit-remaining-subscription-global-reads:
       - '3749'
       x-ms-ratelimit-remaining-subscription-reads:
       - '249'
       x-ms-request-id:
-      - cb5b595b-9772-46f0-a2d8-612b073881bb
+      - 84792b11-aa82-4005-b349-3c095caefc95
       x-ms-routing-request-id:
-      - ISRAELCENTRAL:20250323T143647Z:cb5b595b-9772-46f0-a2d8-612b073881bb
+      - ISRAELCENTRAL:20250402T140048Z:84792b11-aa82-4005-b349-3c095caefc95
     status:
       code: 200
       message: OK
@@ -417,7 +419,7 @@ interactions:
       Content-Type:
       - application/json
       User-Agent:
-      - ms-fabric-cli-test/0.1.8
+      - ms-fabric-cli-test/0.1.10
     method: POST
     uri: https://api.fabric.microsoft.com/v1/gateways
   response:
@@ -426,7 +428,7 @@ interactions:
         "virtualNetworkAzureResource": {"virtualNetworkName": "fabric-cli", "subnetName":
         "cli-vnet-gw", "resourceGroupName": "fabric-cli-tests", "subscriptionId":
         "b31abcb5-3b4c-4d34-9904-544330153631"}, "inactivityMinutesBeforeSleep": 30,
-        "numberOfMemberGateways": 1, "id": "4a438121-214d-4c19-8fe3-3f332634c033",
+        "numberOfMemberGateways": 1, "id": "cdc00c58-41f0-4b55-920b-c32917d96702",
         "type": "VirtualNetwork"}'
     headers:
       Access-Control-Expose-Headers:
@@ -436,17 +438,17 @@ interactions:
       Content-Encoding:
       - gzip
       Content-Length:
-      - '286'
+      - '287'
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Sun, 23 Mar 2025 14:36:52 GMT
+      - Wed, 02 Apr 2025 14:00:59 GMT
       Location:
-      - https://api.fabric.microsoft.com/v1/gateways/4a438121-214d-4c19-8fe3-3f332634c033
+      - https://api.fabric.microsoft.com/v1/gateways/cdc00c58-41f0-4b55-920b-c32917d96702
       Pragma:
       - no-cache
       RequestId:
-      - 303b7923-dafe-440a-afdf-aae10c65ad3c
+      - c6604162-1abe-46fb-b2fd-87d6e348c307
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -472,7 +474,7 @@ interactions:
       Content-Type:
       - application/json
       User-Agent:
-      - ms-fabric-cli-test/0.1.8
+      - ms-fabric-cli-test/0.1.10
     method: GET
     uri: https://api.fabric.microsoft.com/v1/gateways
   response:
@@ -626,7 +628,7 @@ interactions:
         "virtualNetworkAzureResource": {"virtualNetworkName": "fabric-cli", "subnetName":
         "cli-vnet-gw", "resourceGroupName": "fabric-cli-tests", "subscriptionId":
         "b31abcb5-3b4c-4d34-9904-544330153631"}, "inactivityMinutesBeforeSleep": 30,
-        "numberOfMemberGateways": 1, "id": "4a438121-214d-4c19-8fe3-3f332634c033",
+        "numberOfMemberGateways": 1, "id": "cdc00c58-41f0-4b55-920b-c32917d96702",
         "type": "VirtualNetwork"}]}'
     headers:
       Access-Control-Expose-Headers:
@@ -640,11 +642,11 @@ interactions:
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Sun, 23 Mar 2025 14:36:54 GMT
+      - Wed, 02 Apr 2025 14:01:00 GMT
       Pragma:
       - no-cache
       RequestId:
-      - 47740688-c2fb-4b95-9348-c243f2a237c5
+      - a7b2d6c9-4792-4777-aa0a-093615198ff4
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -670,9 +672,9 @@ interactions:
       Content-Type:
       - application/json
       User-Agent:
-      - ms-fabric-cli-test/0.1.8
+      - ms-fabric-cli-test/0.1.10
     method: GET
-    uri: https://api.fabric.microsoft.com/v1/gateways/4a438121-214d-4c19-8fe3-3f332634c033/roleAssignments
+    uri: https://api.fabric.microsoft.com/v1/gateways/cdc00c58-41f0-4b55-920b-c32917d96702/roleAssignments
   response:
     body:
       string: '{"value": [{"id": "32c35796-3de1-4662-94eb-2a7092c97b34", "principal":
@@ -689,11 +691,11 @@ interactions:
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Sun, 23 Mar 2025 14:36:54 GMT
+      - Wed, 02 Apr 2025 14:01:00 GMT
       Pragma:
       - no-cache
       RequestId:
-      - 98d0c908-bebb-49f4-81ff-7c11ca795c5c
+      - 52471f93-4b6a-4f41-8430-1e5b076d4894
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -719,7 +721,7 @@ interactions:
       Content-Type:
       - application/json
       User-Agent:
-      - ms-fabric-cli-test/0.1.8
+      - ms-fabric-cli-test/0.1.10
     method: GET
     uri: https://api.fabric.microsoft.com/v1/gateways
   response:
@@ -873,7 +875,7 @@ interactions:
         "virtualNetworkAzureResource": {"virtualNetworkName": "fabric-cli", "subnetName":
         "cli-vnet-gw", "resourceGroupName": "fabric-cli-tests", "subscriptionId":
         "b31abcb5-3b4c-4d34-9904-544330153631"}, "inactivityMinutesBeforeSleep": 30,
-        "numberOfMemberGateways": 1, "id": "4a438121-214d-4c19-8fe3-3f332634c033",
+        "numberOfMemberGateways": 1, "id": "cdc00c58-41f0-4b55-920b-c32917d96702",
         "type": "VirtualNetwork"}]}'
     headers:
       Access-Control-Expose-Headers:
@@ -887,11 +889,11 @@ interactions:
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Sun, 23 Mar 2025 14:36:56 GMT
+      - Wed, 02 Apr 2025 14:01:01 GMT
       Pragma:
       - no-cache
       RequestId:
-      - e7d598ed-b1d6-435a-aa54-865aa624baac
+      - 1d4207cd-9a29-47d5-8e40-ac10dfbf5805
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -917,9 +919,9 @@ interactions:
       Content-Type:
       - application/json
       User-Agent:
-      - ms-fabric-cli-test/0.1.8
+      - ms-fabric-cli-test/0.1.10
     method: GET
-    uri: https://api.fabric.microsoft.com/v1/gateways/4a438121-214d-4c19-8fe3-3f332634c033/roleAssignments
+    uri: https://api.fabric.microsoft.com/v1/gateways/cdc00c58-41f0-4b55-920b-c32917d96702/roleAssignments
   response:
     body:
       string: '{"value": [{"id": "32c35796-3de1-4662-94eb-2a7092c97b34", "principal":
@@ -936,11 +938,11 @@ interactions:
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Sun, 23 Mar 2025 14:36:55 GMT
+      - Wed, 02 Apr 2025 14:01:01 GMT
       Pragma:
       - no-cache
       RequestId:
-      - 8ed9e73e-3c2e-4997-b14e-a55333b2085d
+      - 98a1eec5-7501-4d43-98b9-9377abe80869
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -966,7 +968,7 @@ interactions:
       Content-Type:
       - application/json
       User-Agent:
-      - ms-fabric-cli-test/0.1.8
+      - ms-fabric-cli-test/0.1.10
     method: GET
     uri: https://api.fabric.microsoft.com/v1/gateways
   response:
@@ -1120,7 +1122,7 @@ interactions:
         "virtualNetworkAzureResource": {"virtualNetworkName": "fabric-cli", "subnetName":
         "cli-vnet-gw", "resourceGroupName": "fabric-cli-tests", "subscriptionId":
         "b31abcb5-3b4c-4d34-9904-544330153631"}, "inactivityMinutesBeforeSleep": 30,
-        "numberOfMemberGateways": 1, "id": "4a438121-214d-4c19-8fe3-3f332634c033",
+        "numberOfMemberGateways": 1, "id": "cdc00c58-41f0-4b55-920b-c32917d96702",
         "type": "VirtualNetwork"}]}'
     headers:
       Access-Control-Expose-Headers:
@@ -1134,11 +1136,11 @@ interactions:
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Sun, 23 Mar 2025 14:36:57 GMT
+      - Wed, 02 Apr 2025 14:01:03 GMT
       Pragma:
       - no-cache
       RequestId:
-      - fc63c6f9-0278-47d7-a808-8a8da8ecfd98
+      - c1410221-9b7d-4926-b257-9f409120acee
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -1166,9 +1168,9 @@ interactions:
       Content-Type:
       - application/json
       User-Agent:
-      - ms-fabric-cli-test/0.1.8
+      - ms-fabric-cli-test/0.1.10
     method: DELETE
-    uri: https://api.fabric.microsoft.com/v1/gateways/4a438121-214d-4c19-8fe3-3f332634c033
+    uri: https://api.fabric.microsoft.com/v1/gateways/cdc00c58-41f0-4b55-920b-c32917d96702
   response:
     body:
       string: ''
@@ -1184,11 +1186,11 @@ interactions:
       Content-Type:
       - application/octet-stream
       Date:
-      - Sun, 23 Mar 2025 14:36:58 GMT
+      - Wed, 02 Apr 2025 14:01:03 GMT
       Pragma:
       - no-cache
       RequestId:
-      - 1c67f31e-22b0-4fa9-bf31-6f6840274c83
+      - 466b43a0-9a28-409f-92f9-5235a938bc1b
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
