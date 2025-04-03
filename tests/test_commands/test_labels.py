@@ -1,5 +1,7 @@
 import argparse
+import json
 import os
+from unittest.mock import patch
 
 import pytest
 
@@ -36,22 +38,45 @@ class TestLabels:
         # config_set(constant.FAB_LOCAL_DEFINITION_LABELS, old_value)
 
     # region labels SET
-    # TODO: Figure out how to create labels in the Purview Hub and then enable the following tests
-    # def test_labels_set_lakehouse_success(self, lakehouse, mock_print_done):
-    #     # Execute command
-    #     labels_set(lakehouse.full_path, get_static_data().labels[0].name)
 
-    #     # Assert
-    #     mock_print_done.assert_called_once()
+    # IMPORTANT!!! 
+    # test_labels_set tests are relay on the labels.json file which contain the label's ids for the test user.
+    # When trying to create new vcr, if the tests are failing, please check:
+    # 1. Values defined in labels.json file are align with the sensativity lables define here:
+    # https://purview.microsoft.com/informationprotection/informationprotectionlabels/sensitivitylabels?tid=abd1cc82-252b-4d61-85a1-30a3cfee7b88. 
+    # 2. The Information Protection settings in the Admin portal are enabled.
 
-    # def test_labels_set_without_force_success(
-    #     self, lakehouse, mock_questionary_confirm
-    # ):
-    #     # Execute command
-    #     labels_set(lakehouse.full_path, get_static_data().labels[0].name, False)
+    def test_labels_set_lakehouse_with_force_success(self, item_factory, cli_executor, mock_print_done):
+        # If lables values were changed or new labels were added, new recordings are required, please check the comment under region labels SET
 
-    #     # Assert
-    #     mock_questionary_confirm.assert_called()
+        # Setup
+        notebook = item_factory(ItemType.LAKEHOUSE)
+        valid_label_name = get_static_data().labels[1].name
+         # Reset mock
+        mock_print_done.reset_mock()
+        # Execute command
+        command_str = f"label set {notebook.full_path} -n {valid_label_name} -f"
+        cli_executor.exec_command(command_str)
+        # Assert
+        mock_print_done.assert_called()
+        assert mock_print_done.call_args[0][0] == 'Label set'
+
+    def test_labels_set_without_force_success(self, item_factory, cli_executor, mock_print_done):
+        # If lables values were changed or new labels were added, new recordings are required, please check the comment under region labels SET
+
+        # Setup
+        notebook = item_factory(ItemType.NOTEBOOK)
+        valid_label_name = get_static_data().labels[0].name
+        # Reset mock
+        mock_print_done.reset_mock()
+        with patch("questionary.confirm") as mock_confirm:
+            mock_confirm.return_value.ask.return_value = True
+            # Execute command
+            command_str = f"label set {notebook.full_path} -n {valid_label_name}"
+            cli_executor.exec_command(command_str)
+        # Assert
+        mock_print_done.assert_called()
+        assert mock_print_done.call_args[0][0] == 'Label set'
 
     def test_labels_set_invalid_label_name_failure(self, item_factory, mock_fab_logger_log_error, cli_executor):
         lakehouse = item_factory(ItemType.LAKEHOUSE)
