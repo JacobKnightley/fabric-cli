@@ -56,6 +56,68 @@ class TestRM:
 
         _assert_not_found(notebook.full_path)
 
+    def test_rm_item_without_force_success(
+        self,
+        workspace,
+        mock_questionary_print,
+        mock_print_done,
+        vcr_instance,
+        cassette_name,
+    ):
+        # Setup
+        notebook = set_entity_metadata(
+            vcr_instance, cassette_name, "Notebook", workspace.full_path)
+        mkdir(notebook.full_path)
+        # Reset mocks
+        mock_print_done.reset_mock()
+        mock_questionary_print.reset_mock()
+
+        with patch("questionary.confirm") as mock_confirm:
+            mock_confirm.return_value.ask.return_value = True
+            # Execute command
+            rm(notebook.full_path, force=False)
+
+        # Assert
+        mock_confirm.assert_called_once()
+        mock_questionary_print.assert_called_once()
+        mock_print_done.assert_called_once()
+        _assert_strings_in_mock_calls(
+            [notebook.display_name], True, mock_questionary_print.mock_calls
+        )
+        _assert_strings_in_mock_calls(
+            [notebook.display_name], True, mock_print_done.mock_calls
+        )
+
+        _assert_not_found(notebook.full_path)
+
+    def test_rm_item_without_force_cancel_operation_success(
+        self,
+        workspace,
+        mock_questionary_print,
+        mock_print_done,
+        mock_print_warning,
+        vcr_instance,
+        cassette_name,
+    ):
+        # Setup
+        notebook = set_entity_metadata(
+            vcr_instance, cassette_name, "Notebook", workspace.full_path)
+        mkdir(notebook.full_path)
+        # Reset mocks
+        mock_print_done.reset_mock()
+        mock_questionary_print.reset_mock()
+
+        with patch("questionary.confirm") as mock_confirm:
+            mock_confirm.return_value.ask.return_value = False
+            # Execute command
+            rm(notebook.full_path, force=False)
+
+        # Assert
+        mock_print_warning.assert_called_once()
+        mock_confirm.assert_called_once()
+        mock_questionary_print.assert_not_called()
+        mock_print_done.assert_not_called()
+        
     # endregion
 
     # region WORKSPACE

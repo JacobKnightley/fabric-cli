@@ -564,13 +564,6 @@ def assert_fab_context(mock_fab_context):
 def prepare_auth_args(args=None):
     args = args or {} # Ensure args is a dictionary
     return MagicMock(**{key: args.get(key) for key in ["username", "password", "tenant", "identity", "certificate"]})
-    # _args = MagicMock()
-    # _args.username = args.get("username") if args else None
-    # _args.password = args.get("password") if args else None
-    # _args.tenant = args.get("tenant") if args else None
-    # _args.identity = args.get("identity") if args else None
-    # _args.certificate = args.get("certificate") if args else None
-    # return _args
 
 def assert_fab_auth_not_called(mock_fab_auth):
     mock_fab_auth_instance = mock_fab_auth.get("instance")

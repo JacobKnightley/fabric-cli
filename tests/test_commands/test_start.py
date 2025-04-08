@@ -1,8 +1,8 @@
 import argparse
 import time
+from unittest.mock import patch
 
 import pytest
-
 import fabric_cli.commands.fs.fab_fs_get as fab_get
 import fabric_cli.commands.fs.fab_fs_start as fab_start
 import fabric_cli.commands.fs.fab_fs_stop as fab_stop
@@ -25,6 +25,7 @@ class TestStart:
         # Setup
         capacity = virtual_workspace_item_factory(VirtualWorkspaceType.CAPACITY)
         stop(capacity.full_path)
+        # Reset mock
         mock_print_done.reset_mock()
 
         # Execute command
@@ -40,6 +41,77 @@ class TestStart:
         get(capacity.full_path, query=".")
         mock_questionary_print.assert_called_once()
         assert '"state": "Active"' in mock_questionary_print.call_args[0][0]
+
+    def test_start_capacity_without_force_success(
+        self,
+        virtual_workspace_item_factory,
+        setup_config_values_for_capacity,
+        mock_print_done,
+        mock_questionary_print,
+        mock_print_warning
+    ):
+        # Setup
+        capacity = virtual_workspace_item_factory(VirtualWorkspaceType.CAPACITY)
+        stop(capacity.full_path)
+        
+        # Reset mock
+        mock_print_done.reset_mock()
+        mock_questionary_print.reset_mock()
+
+        with patch("questionary.confirm") as mock_confirm:
+            mock_confirm.return_value.ask.return_value = True
+            # Execute command
+            start(capacity.full_path, force=False)
+
+        # Assert
+        mock_print_done.assert_called_once()
+        assert capacity.display_name in mock_print_done.call_args[0][0]
+
+        mock_confirm.assert_called()  # force is disabled
+
+        mock_questionary_print.reset_mock()
+        get(capacity.full_path, query=".")
+        mock_questionary_print.assert_called_once()
+        assert '"state": "Active"' in mock_questionary_print.call_args[0][0]
+
+    def test_start_capacity_without_force_cancel_operation_success(
+        self,
+        virtual_workspace_item_factory,
+        setup_config_values_for_capacity,
+        mock_print_done,
+        mock_questionary_print,
+        mock_print_warning
+    ):
+        # Setup
+        capacity = virtual_workspace_item_factory(VirtualWorkspaceType.CAPACITY)
+        stop(capacity.full_path)
+        
+        # Reset mock
+        mock_print_done.reset_mock()
+        mock_questionary_print.reset_mock()
+        mock_print_warning.reset_mock()
+
+        with patch("questionary.confirm") as mock_confirm:
+            # Simulate user cancel the operation
+            mock_confirm.return_value.ask.return_value = False
+            # Execute command
+            start(capacity.full_path, force=False)
+
+        # Assert
+        mock_print_warning.assert_called_once()
+        mock_print_done.assert_not_called()
+        mock_questionary_print.assert_not_called()
+        mock_confirm.assert_called()  # force is disabled
+
+        # Reset mock
+        mock_print_warning.reset_mock()
+        mock_print_done.reset_mock()
+        mock_questionary_print.reset_mock()
+
+        # Assert - check capacity is still stopped
+        get(capacity.full_path, query=".")
+        mock_questionary_print.assert_called_once()
+        assert '"state": "Paused"' in mock_questionary_print.call_args[0][0]
 
     def test_start_capacity_already_active_failure(
         self, virtual_workspace_item_factory, setup_config_values_for_capacity

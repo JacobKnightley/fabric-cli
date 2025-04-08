@@ -1,4 +1,5 @@
 import argparse
+from unittest.mock import patch
 
 import pytest
 
@@ -35,6 +36,72 @@ class TestAssign:
         get(workspace_without_capacity.full_path, query=".")
         assert any(
             get_static_data().capacity.id in call.args[0]
+            for call in mock_questionary_print.mock_calls
+        )
+
+    def test_assign_capacity_workspace_without_force_success(
+        self, workspace_factory, mock_questionary_print, mock_print_warning
+    ):
+        # Setup
+        workspace_without_capacity = workspace_factory()
+        unassign(
+            f"/.capacities/{get_static_data().capacity.name}.Capacity",
+            workspace_without_capacity.full_path,
+        )
+
+        # Reset mock
+        mock_questionary_print.reset_mock()
+
+        capacity_full_path = f"/.capacities/{get_static_data().capacity.name}.Capacity"
+        with patch("questionary.confirm") as mock_confirm:
+            mock_confirm.return_value.ask.return_value = True
+            # Execute command
+            assign(capacity_full_path, workspace_without_capacity.full_path, force=False)
+
+        # Assert
+        mock_confirm.assert_called()  # force is disabled
+        get(workspace_without_capacity.full_path, query=".")
+        assert any(
+            get_static_data().capacity.id in call.args[0]
+            for call in mock_questionary_print.mock_calls
+        )
+
+    def test_assign_capacity_workspace_without_force_cancel_operation_success(
+        self, workspace_factory, mock_questionary_print, mock_print_warning
+    ):
+        # Setup
+        workspace_without_capacity = workspace_factory()
+        unassign(
+            f"/.capacities/{get_static_data().capacity.name}.Capacity",
+            workspace_without_capacity.full_path,
+        )
+
+        # Reset mock
+        mock_questionary_print.reset_mock()
+        mock_print_warning.reset_mock()
+
+        capacity_full_path = f"/.capacities/{get_static_data().capacity.name}.Capacity"
+        
+        with patch("questionary.confirm") as mock_confirm:
+            #simulate user cancel the operation
+            mock_confirm.return_value.ask.return_value = False
+            # Execute command
+            assign(capacity_full_path, workspace_without_capacity.full_path, force=False)
+
+        # Assert
+        mock_print_warning.assert_called_once()
+        assert "Resource assignment cancelled" in mock_print_warning.call_args[0][0]
+        mock_questionary_print.assert_not_called()
+        mock_confirm.assert_called()  # force is disabled
+
+        # Reset mock
+        mock_print_warning.reset_mock()
+        mock_questionary_print.reset_mock()
+
+        # Assert - check capacity is still unassign
+        get(workspace_without_capacity.full_path, query=".")
+        assert any(
+            get_static_data().capacity.id not in call.args[0]
             for call in mock_questionary_print.mock_calls
         )
 

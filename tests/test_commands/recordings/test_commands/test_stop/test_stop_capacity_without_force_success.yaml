@@ -1,0 +1,2250 @@
+interactions:
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test/0.1.10
+    method: GET
+    uri: https://api.fabric.microsoft.com/v1/capacities
+  response:
+    body:
+      string: '{"value": [{"id": "584ed24c-e53c-445d-a4b5-d1fc23d7268b", "displayName":
+        "testcap", "sku": "F2", "region": "West Europe", "state": "Inactive"}, {"id":
+        "219099e0-a5c3-450c-bc0c-02e2171cdda1", "displayName": "fabclixobxbk2ctv",
+        "sku": "F2", "region": "West Europe", "state": "Inactive"}, {"id": "66d438e8-41db-4bb6-894a-78bda9ef12aa",
+        "displayName": "fabclixj0b9iadyg", "sku": "F2", "region": "West Europe", "state":
+        "Inactive"}, {"id": "ee39241a-8de1-4d68-8138-317e48e65f5a", "displayName":
+        "fabcliivlievkyln", "sku": "F2", "region": "West Europe", "state": "Inactive"},
+        {"id": "738bfc7b-790d-4792-8279-08ffc06a6fda", "displayName": "fabcli08f4kkfv8i",
+        "sku": "F2", "region": "West Europe", "state": "Inactive"}, {"id": "64ee055e-0b8b-4770-91f8-9c6fcc90b203",
+        "displayName": "Trial-20250210T100058Z-1afak0-COE66foVrvivDZg", "sku": "FT1",
+        "region": "West Europe", "state": "Active"}, {"id": "64793b60-b7d2-470e-b35e-8c29a2434af9",
+        "displayName": "fabriccli", "sku": "F16", "region": "West Europe", "state":
+        "Active"}, {"id": "8a7ff913-7419-47b7-99e7-9d97087cc5dc", "displayName": "fabcliumv332otm4",
+        "sku": "F2", "region": "West Europe", "state": "Active"}, {"id": "679bacb5-ad98-49b4-8fa1-8f8c78d13aba",
+        "displayName": "fabclitzzocuqrod", "sku": "F2", "region": "West Europe", "state":
+        "Active"}, {"id": "57803e50-7616-48b7-8a94-11659a9668a4", "displayName": "fabclitxsdd1kmiz",
+        "sku": "F2", "region": "West Europe", "state": "Active"}, {"id": "20b6f944-a1ca-4223-96fa-fe4ffd66cdb2",
+        "displayName": "fabcliob595v588l", "sku": "F2", "region": "West Europe", "state":
+        "Active"}, {"id": "eb6fef16-4f16-4666-bb89-213b42578bb1", "displayName": "fabclild4h17zm7z",
+        "sku": "F4", "region": "West Europe", "state": "Active"}, {"id": "edec9fcc-1c09-49b1-ac32-489632e546f5",
+        "displayName": "fabclikmvqixu3yd", "sku": "F2", "region": "West Europe", "state":
+        "Active"}, {"id": "7a86cf6d-ec3f-4271-9146-6e4300757b95", "displayName": "fabcli7rfr0s717i",
+        "sku": "F4", "region": "West Europe", "state": "Active"}, {"id": "c645c750-70ac-4a8d-801c-f9d483d9eb82",
+        "displayName": "fabcli5z6rexwx5q", "sku": "F4", "region": "West Europe", "state":
+        "Active"}, {"id": "8c46ac08-f61a-48b1-8dce-ebb72ec30ed1", "displayName": "erandomcapacity",
+        "sku": "F4", "region": "West Europe", "state": "Active"}, {"id": "bcfca9d6-82cc-4f39-b824-bd06ab35e145",
+        "displayName": "Premium Per User - Reserved", "sku": "PP3", "region": "West
+        Europe", "state": "Active"}]}'
+    headers:
+      Access-Control-Expose-Headers:
+      - RequestId
+      Cache-Control:
+      - no-store, must-revalidate, no-cache
+      Content-Encoding:
+      - gzip
+      Content-Length:
+      - '760'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Mon, 07 Apr 2025 11:24:18 GMT
+      Pragma:
+      - no-cache
+      RequestId:
+      - b4bbe3af-1a94-427f-b9b2-0724431630af
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      home-cluster-uri:
+      - https://wabi-west-europe-redirect.analysis.windows.net/
+      request-redirected:
+      - 'true'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: '{"properties": {"administration": {"members": ["admin@PbieWE1.onmicrosoft.com"]}},
+      "sku": {"name": "F2", "tier": "Fabric"}, "location": "westeurope"}'
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '149'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test/0.1.10
+    method: PUT
+    uri: https://management.azure.com/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/resourceGroups/fabric-cli-tests/providers/Microsoft.Fabric/capacities/fabcli000001?api-version=2023-11-01
+  response:
+    body:
+      string: '{"properties": {"provisioningState": "Provisioning", "state": "Provisioning",
+        "administration": {"members": ["admin@PbieWE1.onmicrosoft.com"]}}, "id": "/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/resourceGroups/fabric-cli-tests/providers/Microsoft.Fabric/capacities/fabcli000001",
+        "name": "fabcli000001", "type": "Microsoft.Fabric/capacities", "location":
+        "westeurope", "sku": {"name": "F2", "tier": "Fabric"}}'
+    headers:
+      Azure-AsyncOperation:
+      - https://management.azure.com/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/providers/Microsoft.Fabric/locations/westeurope/operationstatuses/0FDB5369-EE3B-429F-B6DA-97135716680D?api-version=2022-07-01-preview&t=638796218633404542&c=MIIH5zCCBs-gAwIBAgITOgTWw_CixDB5M0tRDAAEBNbD8DANBgkqhkiG9w0BAQsFADBEMRMwEQYKCZImiZPyLGQBGRYDR0JMMRMwEQYKCZImiZPyLGQBGRYDQU1FMRgwFgYDVQQDEw9BTUUgSU5GUkEgQ0EgMDEwHhcNMjUwMjA1MDYwMzM4WhcNMjYwMTMxMDYwMzM4WjBAMT4wPAYDVQQDEzVhc3luY29wZXJhdGlvbnNpZ25pbmdjZXJ0aWZpY2F0ZS5tYW5hZ2VtZW50LmF6dXJlLmNvbTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAKUqQWGa1z42tcQF-DR_GfohPjSJLzzrOoB6iSg6rWTxRhvHfldQyBcC3xcWCHropJ7pZ5mNz6PNbaqnZxCRR46qsC7Yt-mvu7PbSg-Cek5HJd0TbsoM53vX2eQirD59YwFduhPaip67CygLRftuVpbiU8_IyRTu-u4U20YtdjpTuXH11KURCMJGA5XYqPlvwwSXCBgi_C1GTX47lDBsuEN0qTtRQHS_ek-MEiFKdWr3nzkPo8WHbJxpH9mspQ3IdcwTSbIqC9JMkYZukKyXNSPSwpZpYiEmg4VT_AjVwTKrFy6EDH9ZATtk10ip09iCjaiRzjdTMUPSUYWZklDFYhECAwEAAaOCBNQwggTQMCcGCSsGAQQBgjcVCgQaMBgwCgYIKwYBBQUHAwEwCgYIKwYBBQUHAwIwPQYJKwYBBAGCNxUHBDAwLgYmKwYBBAGCNxUIhpDjDYTVtHiE8Ys-hZvdFs6dEoFggvX2K4Py0SACAWQCAQowggHaBggrBgEFBQcBAQSCAcwwggHIMGYGCCsGAQUFBzAChlpodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vcGtpaW5mcmEvQ2VydHMvQlkyUEtJSU5UQ0EwMS5BTUUuR0JMX0FNRSUyMElORlJBJTIwQ0ElMjAwMSg0KS5jcnQwVgYIKwYBBQUHMAKGSmh0dHA6Ly9jcmwxLmFtZS5nYmwvYWlhL0JZMlBLSUlOVENBMDEuQU1FLkdCTF9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3J0MFYGCCsGAQUFBzAChkpodHRwOi8vY3JsMi5hbWUuZ2JsL2FpYS9CWTJQS0lJTlRDQTAxLkFNRS5HQkxfQU1FJTIwSU5GUkElMjBDQSUyMDAxKDQpLmNydDBWBggrBgEFBQcwAoZKaHR0cDovL2NybDMuYW1lLmdibC9haWEvQlkyUEtJSU5UQ0EwMS5BTUUuR0JMX0FNRSUyMElORlJBJTIwQ0ElMjAwMSg0KS5jcnQwVgYIKwYBBQUHMAKGSmh0dHA6Ly9jcmw0LmFtZS5nYmwvYWlhL0JZMlBLSUlOVENBMDEuQU1FLkdCTF9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3J0MB0GA1UdDgQWBBQisbRQvrAefMEPMKyvaT1PVI9GyTAOBgNVHQ8BAf8EBAMCBaAwQAYDVR0RBDkwN4I1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wggE1BgNVHR8EggEsMIIBKDCCASSgggEgoIIBHIZCaHR0cDovL2NybC5taWNyb3NvZnQuY29tL3BraWluZnJhL0NSTC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JshjRodHRwOi8vY3JsMS5hbWUuZ2JsL2NybC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JshjRodHRwOi8vY3JsMi5hbWUuZ2JsL2NybC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JshjRodHRwOi8vY3JsMy5hbWUuZ2JsL2NybC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JshjRodHRwOi8vY3JsNC5hbWUuZ2JsL2NybC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JsMIGdBgNVHSAEgZUwgZIwDAYKKwYBBAGCN3sBATBmBgorBgEEAYI3ewICMFgwVgYIKwYBBQUHAgIwSh5IADMAMwBlADAAMQA5ADIAMQAtADQAZAA2ADQALQA0AGYAOABjAC0AYQAwADUANQAtADUAYgBkAGEAZgBmAGQANQBlADMAMwBkMAwGCisGAQQBgjd7AwIwDAYKKwYBBAGCN3sEAjAfBgNVHSMEGDAWgBTl2Ztn_PjsurvwwKidileIud8-YzAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDQYJKoZIhvcNAQELBQADggEBAGK8URvSRwObVbsCbUgrkRlQ-2UKTKNUvJlo6-EBMp-w1NI_xUhd6MomwZfvl23L3OEMSCwjgPSJB3lHE7gdpWurhGsPwRmrrYK-EWUDZyBmumk2zDGfZp-m6JqbxzGZnlFQj3ECr0kJIas4WkIjx2riHMfjn6HtgJZnsHJsl2onv4fsfeJ5grVLh1UcnnMOF4GvHmrMlqCIgW2NKOjkBQs3wByNyutZKqNb26SO9MCbxXTNvWJvZ3WCdBfikQRqyypFRP64GwGycQy9eLG_p2OLQ2myyospuUm3yDBHaXp_br7YlvKl1RzeA7HgcbdDaMLhmOgRlAoCq_muFttgeQY&s=g8eHERVlkYZgbFLOzYJdPo0ohaIa2n2GyJBRWXIYazDnVvj4GWP3WeVHU4StmsVsDMy_J8nqkmkjfZe6UiZF_N2-TVbdV8B8wzd9etHOVqpFgBJlZ-pj8ZpW627w7shH4Q9jOxkz6uJY8A9rvyacukPWd8NkyFSshPWctqNABUmg5aGMguB6QmLi61zt7URnmIYN7-EVu-e5NATYCI62bOklx0omk6CRLlmFSlUaXLsyoYepCkPm53SrFeYVBfPIqwSQc7YnEWqpo1PmCbn50jtWrZ2dfBZoY3ZCoyddPS-CYQ1K4bznShkwpo97eCUJLPsE8Qa3w1bt970ZRU1UKg&h=sYBVYFi-A3ceswfEhTmiQjW9DqldvD1reHGZZMu7N0Y
+      Cache-Control:
+      - no-cache
+      Content-Length:
+      - '406'
+      Content-Security-Policy:
+      - script-src 'self'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Mon, 07 Apr 2025 11:24:22 GMT
+      Expires:
+      - '-1'
+      Location:
+      - https://management.azure.com/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/providers/Microsoft.Fabric/locations/westeurope/operationresults/0FDB5369-EE3B-429F-B6DA-97135716680D?api-version=2022-07-01-preview&t=638796218633404542&c=MIIH5zCCBs-gAwIBAgITOgTWw_CixDB5M0tRDAAEBNbD8DANBgkqhkiG9w0BAQsFADBEMRMwEQYKCZImiZPyLGQBGRYDR0JMMRMwEQYKCZImiZPyLGQBGRYDQU1FMRgwFgYDVQQDEw9BTUUgSU5GUkEgQ0EgMDEwHhcNMjUwMjA1MDYwMzM4WhcNMjYwMTMxMDYwMzM4WjBAMT4wPAYDVQQDEzVhc3luY29wZXJhdGlvbnNpZ25pbmdjZXJ0aWZpY2F0ZS5tYW5hZ2VtZW50LmF6dXJlLmNvbTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAKUqQWGa1z42tcQF-DR_GfohPjSJLzzrOoB6iSg6rWTxRhvHfldQyBcC3xcWCHropJ7pZ5mNz6PNbaqnZxCRR46qsC7Yt-mvu7PbSg-Cek5HJd0TbsoM53vX2eQirD59YwFduhPaip67CygLRftuVpbiU8_IyRTu-u4U20YtdjpTuXH11KURCMJGA5XYqPlvwwSXCBgi_C1GTX47lDBsuEN0qTtRQHS_ek-MEiFKdWr3nzkPo8WHbJxpH9mspQ3IdcwTSbIqC9JMkYZukKyXNSPSwpZpYiEmg4VT_AjVwTKrFy6EDH9ZATtk10ip09iCjaiRzjdTMUPSUYWZklDFYhECAwEAAaOCBNQwggTQMCcGCSsGAQQBgjcVCgQaMBgwCgYIKwYBBQUHAwEwCgYIKwYBBQUHAwIwPQYJKwYBBAGCNxUHBDAwLgYmKwYBBAGCNxUIhpDjDYTVtHiE8Ys-hZvdFs6dEoFggvX2K4Py0SACAWQCAQowggHaBggrBgEFBQcBAQSCAcwwggHIMGYGCCsGAQUFBzAChlpodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vcGtpaW5mcmEvQ2VydHMvQlkyUEtJSU5UQ0EwMS5BTUUuR0JMX0FNRSUyMElORlJBJTIwQ0ElMjAwMSg0KS5jcnQwVgYIKwYBBQUHMAKGSmh0dHA6Ly9jcmwxLmFtZS5nYmwvYWlhL0JZMlBLSUlOVENBMDEuQU1FLkdCTF9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3J0MFYGCCsGAQUFBzAChkpodHRwOi8vY3JsMi5hbWUuZ2JsL2FpYS9CWTJQS0lJTlRDQTAxLkFNRS5HQkxfQU1FJTIwSU5GUkElMjBDQSUyMDAxKDQpLmNydDBWBggrBgEFBQcwAoZKaHR0cDovL2NybDMuYW1lLmdibC9haWEvQlkyUEtJSU5UQ0EwMS5BTUUuR0JMX0FNRSUyMElORlJBJTIwQ0ElMjAwMSg0KS5jcnQwVgYIKwYBBQUHMAKGSmh0dHA6Ly9jcmw0LmFtZS5nYmwvYWlhL0JZMlBLSUlOVENBMDEuQU1FLkdCTF9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3J0MB0GA1UdDgQWBBQisbRQvrAefMEPMKyvaT1PVI9GyTAOBgNVHQ8BAf8EBAMCBaAwQAYDVR0RBDkwN4I1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wggE1BgNVHR8EggEsMIIBKDCCASSgggEgoIIBHIZCaHR0cDovL2NybC5taWNyb3NvZnQuY29tL3BraWluZnJhL0NSTC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JshjRodHRwOi8vY3JsMS5hbWUuZ2JsL2NybC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JshjRodHRwOi8vY3JsMi5hbWUuZ2JsL2NybC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JshjRodHRwOi8vY3JsMy5hbWUuZ2JsL2NybC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JshjRodHRwOi8vY3JsNC5hbWUuZ2JsL2NybC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JsMIGdBgNVHSAEgZUwgZIwDAYKKwYBBAGCN3sBATBmBgorBgEEAYI3ewICMFgwVgYIKwYBBQUHAgIwSh5IADMAMwBlADAAMQA5ADIAMQAtADQAZAA2ADQALQA0AGYAOABjAC0AYQAwADUANQAtADUAYgBkAGEAZgBmAGQANQBlADMAMwBkMAwGCisGAQQBgjd7AwIwDAYKKwYBBAGCN3sEAjAfBgNVHSMEGDAWgBTl2Ztn_PjsurvwwKidileIud8-YzAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDQYJKoZIhvcNAQELBQADggEBAGK8URvSRwObVbsCbUgrkRlQ-2UKTKNUvJlo6-EBMp-w1NI_xUhd6MomwZfvl23L3OEMSCwjgPSJB3lHE7gdpWurhGsPwRmrrYK-EWUDZyBmumk2zDGfZp-m6JqbxzGZnlFQj3ECr0kJIas4WkIjx2riHMfjn6HtgJZnsHJsl2onv4fsfeJ5grVLh1UcnnMOF4GvHmrMlqCIgW2NKOjkBQs3wByNyutZKqNb26SO9MCbxXTNvWJvZ3WCdBfikQRqyypFRP64GwGycQy9eLG_p2OLQ2myyospuUm3yDBHaXp_br7YlvKl1RzeA7HgcbdDaMLhmOgRlAoCq_muFttgeQY&s=JsCN7R3-oJVvVaN_YNSkoh51wRhZrEasOrbRi23Wdx2Tb14WgP3wHty_UaTCiJPLlEKHZlCpWxlGOFmiJiOhMESkusMD81taiknNDEGhLJQPYABkC9yYgcPK2dTzTUIwLtuu4oqBIzPXk3oXoTsk_U-BZut_WlDp-2SONIuUXv2aZ_gbQdO_Z0g6zuBun3ZpOmD5uaQ30Jz2V0TD1atkrUhfzItT-_uWXlW9w-UoKRrO1WQcOhZ4rfvFcxep_vWNnUMNZqOfHdPfyT5ir24zNhitdnBMgwSqv-tE8Wlai3s1f6rbtzzas99uNl4LUzhd2AklYXgdhXnRGxKpVMCn7g&h=lQMrZAaTXM2wS00KQt1uJRyykAPPvJkYrihIh9AZApY
+      Pragma:
+      - no-cache
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Cache:
+      - CONFIG_NOCACHE
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      X-MSEdge-Ref:
+      - 'Ref A: 30B0BD555F654CEDA0F6EF6D8C2E005B Ref B: MRS211050619053 Ref C: 2025-04-07T11:24:18Z'
+      X-XSS-Protection:
+      - 1; mode=block
+      x-ms-correlation-request-id:
+      - 65540ca4-4216-4425-8341-c59596f48d0b
+      x-ms-current-utc-date:
+      - 4/7/2025 11:24:19 AM
+      x-ms-operation-identifier:
+      - tenantId=abd1cc82-252b-4d61-85a1-30a3cfee7b88,objectId=32c35796-3de1-4662-94eb-2a7092c97b34/israelcentral/746dea60-f647-4a3c-a041-2adf107ff228
+      x-ms-ratelimit-remaining-subscription-global-writes:
+      - '2999'
+      x-ms-ratelimit-remaining-subscription-writes:
+      - '199'
+      x-ms-request-id:
+      - 4e67c13e-7988-4eeb-ade8-9e0fa7fad3bf
+      x-ms-routing-request-id:
+      - ISRAELCENTRAL:20250407T112423Z:65540ca4-4216-4425-8341-c59596f48d0b
+    status:
+      code: 201
+      message: Created
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test/0.1.10
+    method: GET
+    uri: https://management.azure.com/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/providers/Microsoft.Fabric/locations/westeurope/operationstatuses/0FDB5369-EE3B-429F-B6DA-97135716680D?api-version=2022-07-01-preview&t=638796218633404542&c=MIIH5zCCBs-gAwIBAgITOgTWw_CixDB5M0tRDAAEBNbD8DANBgkqhkiG9w0BAQsFADBEMRMwEQYKCZImiZPyLGQBGRYDR0JMMRMwEQYKCZImiZPyLGQBGRYDQU1FMRgwFgYDVQQDEw9BTUUgSU5GUkEgQ0EgMDEwHhcNMjUwMjA1MDYwMzM4WhcNMjYwMTMxMDYwMzM4WjBAMT4wPAYDVQQDEzVhc3luY29wZXJhdGlvbnNpZ25pbmdjZXJ0aWZpY2F0ZS5tYW5hZ2VtZW50LmF6dXJlLmNvbTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAKUqQWGa1z42tcQF-DR_GfohPjSJLzzrOoB6iSg6rWTxRhvHfldQyBcC3xcWCHropJ7pZ5mNz6PNbaqnZxCRR46qsC7Yt-mvu7PbSg-Cek5HJd0TbsoM53vX2eQirD59YwFduhPaip67CygLRftuVpbiU8_IyRTu-u4U20YtdjpTuXH11KURCMJGA5XYqPlvwwSXCBgi_C1GTX47lDBsuEN0qTtRQHS_ek-MEiFKdWr3nzkPo8WHbJxpH9mspQ3IdcwTSbIqC9JMkYZukKyXNSPSwpZpYiEmg4VT_AjVwTKrFy6EDH9ZATtk10ip09iCjaiRzjdTMUPSUYWZklDFYhECAwEAAaOCBNQwggTQMCcGCSsGAQQBgjcVCgQaMBgwCgYIKwYBBQUHAwEwCgYIKwYBBQUHAwIwPQYJKwYBBAGCNxUHBDAwLgYmKwYBBAGCNxUIhpDjDYTVtHiE8Ys-hZvdFs6dEoFggvX2K4Py0SACAWQCAQowggHaBggrBgEFBQcBAQSCAcwwggHIMGYGCCsGAQUFBzAChlpodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vcGtpaW5mcmEvQ2VydHMvQlkyUEtJSU5UQ0EwMS5BTUUuR0JMX0FNRSUyMElORlJBJTIwQ0ElMjAwMSg0KS5jcnQwVgYIKwYBBQUHMAKGSmh0dHA6Ly9jcmwxLmFtZS5nYmwvYWlhL0JZMlBLSUlOVENBMDEuQU1FLkdCTF9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3J0MFYGCCsGAQUFBzAChkpodHRwOi8vY3JsMi5hbWUuZ2JsL2FpYS9CWTJQS0lJTlRDQTAxLkFNRS5HQkxfQU1FJTIwSU5GUkElMjBDQSUyMDAxKDQpLmNydDBWBggrBgEFBQcwAoZKaHR0cDovL2NybDMuYW1lLmdibC9haWEvQlkyUEtJSU5UQ0EwMS5BTUUuR0JMX0FNRSUyMElORlJBJTIwQ0ElMjAwMSg0KS5jcnQwVgYIKwYBBQUHMAKGSmh0dHA6Ly9jcmw0LmFtZS5nYmwvYWlhL0JZMlBLSUlOVENBMDEuQU1FLkdCTF9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3J0MB0GA1UdDgQWBBQisbRQvrAefMEPMKyvaT1PVI9GyTAOBgNVHQ8BAf8EBAMCBaAwQAYDVR0RBDkwN4I1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wggE1BgNVHR8EggEsMIIBKDCCASSgggEgoIIBHIZCaHR0cDovL2NybC5taWNyb3NvZnQuY29tL3BraWluZnJhL0NSTC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JshjRodHRwOi8vY3JsMS5hbWUuZ2JsL2NybC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JshjRodHRwOi8vY3JsMi5hbWUuZ2JsL2NybC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JshjRodHRwOi8vY3JsMy5hbWUuZ2JsL2NybC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JshjRodHRwOi8vY3JsNC5hbWUuZ2JsL2NybC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JsMIGdBgNVHSAEgZUwgZIwDAYKKwYBBAGCN3sBATBmBgorBgEEAYI3ewICMFgwVgYIKwYBBQUHAgIwSh5IADMAMwBlADAAMQA5ADIAMQAtADQAZAA2ADQALQA0AGYAOABjAC0AYQAwADUANQAtADUAYgBkAGEAZgBmAGQANQBlADMAMwBkMAwGCisGAQQBgjd7AwIwDAYKKwYBBAGCN3sEAjAfBgNVHSMEGDAWgBTl2Ztn_PjsurvwwKidileIud8-YzAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDQYJKoZIhvcNAQELBQADggEBAGK8URvSRwObVbsCbUgrkRlQ-2UKTKNUvJlo6-EBMp-w1NI_xUhd6MomwZfvl23L3OEMSCwjgPSJB3lHE7gdpWurhGsPwRmrrYK-EWUDZyBmumk2zDGfZp-m6JqbxzGZnlFQj3ECr0kJIas4WkIjx2riHMfjn6HtgJZnsHJsl2onv4fsfeJ5grVLh1UcnnMOF4GvHmrMlqCIgW2NKOjkBQs3wByNyutZKqNb26SO9MCbxXTNvWJvZ3WCdBfikQRqyypFRP64GwGycQy9eLG_p2OLQ2myyospuUm3yDBHaXp_br7YlvKl1RzeA7HgcbdDaMLhmOgRlAoCq_muFttgeQY&s=g8eHERVlkYZgbFLOzYJdPo0ohaIa2n2GyJBRWXIYazDnVvj4GWP3WeVHU4StmsVsDMy_J8nqkmkjfZe6UiZF_N2-TVbdV8B8wzd9etHOVqpFgBJlZ-pj8ZpW627w7shH4Q9jOxkz6uJY8A9rvyacukPWd8NkyFSshPWctqNABUmg5aGMguB6QmLi61zt7URnmIYN7-EVu-e5NATYCI62bOklx0omk6CRLlmFSlUaXLsyoYepCkPm53SrFeYVBfPIqwSQc7YnEWqpo1PmCbn50jtWrZ2dfBZoY3ZCoyddPS-CYQ1K4bznShkwpo97eCUJLPsE8Qa3w1bt970ZRU1UKg&h=sYBVYFi-A3ceswfEhTmiQjW9DqldvD1reHGZZMu7N0Y
+  response:
+    body:
+      string: '{"id": "/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/locations/westeurope/operationstatuses/0FDB5369-EE3B-429F-B6DA-97135716680D",
+        "name": "0FDB5369-EE3B-429F-B6DA-97135716680D", "status": "Provisioning",
+        "startTime": "2025-04-07T11:24:22.5370000Z"}'
+    headers:
+      Cache-Control:
+      - no-cache
+      Content-Length:
+      - '249'
+      Content-Security-Policy:
+      - script-src 'self'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Mon, 07 Apr 2025 11:24:23 GMT
+      Expires:
+      - '-1'
+      Pragma:
+      - no-cache
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Cache:
+      - CONFIG_NOCACHE
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      X-MSEdge-Ref:
+      - 'Ref A: 481054A4E1A448C1BF27A587C3E31FD6 Ref B: MRS211050619037 Ref C: 2025-04-07T11:24:23Z'
+      X-XSS-Protection:
+      - 1; mode=block
+      x-ms-correlation-request-id:
+      - 2fe6fe98-b915-4e7e-aab4-00feac43bafa
+      x-ms-current-utc-date:
+      - 4/7/2025 11:24:23 AM
+      x-ms-operation-identifier:
+      - tenantId=abd1cc82-252b-4d61-85a1-30a3cfee7b88,objectId=32c35796-3de1-4662-94eb-2a7092c97b34/israelcentral/f3419b44-4f3e-4064-927c-c1eededa3a43
+      x-ms-ratelimit-remaining-subscription-global-reads:
+      - '3749'
+      x-ms-ratelimit-remaining-subscription-reads:
+      - '249'
+      x-ms-request-id:
+      - f5243985-d66a-45ac-8856-78bef8ffb919
+      x-ms-routing-request-id:
+      - ISRAELCENTRAL:20250407T112423Z:2fe6fe98-b915-4e7e-aab4-00feac43bafa
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test/0.1.10
+    method: GET
+    uri: https://management.azure.com/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/providers/Microsoft.Fabric/locations/westeurope/operationstatuses/0FDB5369-EE3B-429F-B6DA-97135716680D?api-version=2022-07-01-preview&t=638796218633404542&c=MIIH5zCCBs-gAwIBAgITOgTWw_CixDB5M0tRDAAEBNbD8DANBgkqhkiG9w0BAQsFADBEMRMwEQYKCZImiZPyLGQBGRYDR0JMMRMwEQYKCZImiZPyLGQBGRYDQU1FMRgwFgYDVQQDEw9BTUUgSU5GUkEgQ0EgMDEwHhcNMjUwMjA1MDYwMzM4WhcNMjYwMTMxMDYwMzM4WjBAMT4wPAYDVQQDEzVhc3luY29wZXJhdGlvbnNpZ25pbmdjZXJ0aWZpY2F0ZS5tYW5hZ2VtZW50LmF6dXJlLmNvbTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAKUqQWGa1z42tcQF-DR_GfohPjSJLzzrOoB6iSg6rWTxRhvHfldQyBcC3xcWCHropJ7pZ5mNz6PNbaqnZxCRR46qsC7Yt-mvu7PbSg-Cek5HJd0TbsoM53vX2eQirD59YwFduhPaip67CygLRftuVpbiU8_IyRTu-u4U20YtdjpTuXH11KURCMJGA5XYqPlvwwSXCBgi_C1GTX47lDBsuEN0qTtRQHS_ek-MEiFKdWr3nzkPo8WHbJxpH9mspQ3IdcwTSbIqC9JMkYZukKyXNSPSwpZpYiEmg4VT_AjVwTKrFy6EDH9ZATtk10ip09iCjaiRzjdTMUPSUYWZklDFYhECAwEAAaOCBNQwggTQMCcGCSsGAQQBgjcVCgQaMBgwCgYIKwYBBQUHAwEwCgYIKwYBBQUHAwIwPQYJKwYBBAGCNxUHBDAwLgYmKwYBBAGCNxUIhpDjDYTVtHiE8Ys-hZvdFs6dEoFggvX2K4Py0SACAWQCAQowggHaBggrBgEFBQcBAQSCAcwwggHIMGYGCCsGAQUFBzAChlpodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vcGtpaW5mcmEvQ2VydHMvQlkyUEtJSU5UQ0EwMS5BTUUuR0JMX0FNRSUyMElORlJBJTIwQ0ElMjAwMSg0KS5jcnQwVgYIKwYBBQUHMAKGSmh0dHA6Ly9jcmwxLmFtZS5nYmwvYWlhL0JZMlBLSUlOVENBMDEuQU1FLkdCTF9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3J0MFYGCCsGAQUFBzAChkpodHRwOi8vY3JsMi5hbWUuZ2JsL2FpYS9CWTJQS0lJTlRDQTAxLkFNRS5HQkxfQU1FJTIwSU5GUkElMjBDQSUyMDAxKDQpLmNydDBWBggrBgEFBQcwAoZKaHR0cDovL2NybDMuYW1lLmdibC9haWEvQlkyUEtJSU5UQ0EwMS5BTUUuR0JMX0FNRSUyMElORlJBJTIwQ0ElMjAwMSg0KS5jcnQwVgYIKwYBBQUHMAKGSmh0dHA6Ly9jcmw0LmFtZS5nYmwvYWlhL0JZMlBLSUlOVENBMDEuQU1FLkdCTF9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3J0MB0GA1UdDgQWBBQisbRQvrAefMEPMKyvaT1PVI9GyTAOBgNVHQ8BAf8EBAMCBaAwQAYDVR0RBDkwN4I1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wggE1BgNVHR8EggEsMIIBKDCCASSgggEgoIIBHIZCaHR0cDovL2NybC5taWNyb3NvZnQuY29tL3BraWluZnJhL0NSTC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JshjRodHRwOi8vY3JsMS5hbWUuZ2JsL2NybC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JshjRodHRwOi8vY3JsMi5hbWUuZ2JsL2NybC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JshjRodHRwOi8vY3JsMy5hbWUuZ2JsL2NybC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JshjRodHRwOi8vY3JsNC5hbWUuZ2JsL2NybC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JsMIGdBgNVHSAEgZUwgZIwDAYKKwYBBAGCN3sBATBmBgorBgEEAYI3ewICMFgwVgYIKwYBBQUHAgIwSh5IADMAMwBlADAAMQA5ADIAMQAtADQAZAA2ADQALQA0AGYAOABjAC0AYQAwADUANQAtADUAYgBkAGEAZgBmAGQANQBlADMAMwBkMAwGCisGAQQBgjd7AwIwDAYKKwYBBAGCN3sEAjAfBgNVHSMEGDAWgBTl2Ztn_PjsurvwwKidileIud8-YzAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDQYJKoZIhvcNAQELBQADggEBAGK8URvSRwObVbsCbUgrkRlQ-2UKTKNUvJlo6-EBMp-w1NI_xUhd6MomwZfvl23L3OEMSCwjgPSJB3lHE7gdpWurhGsPwRmrrYK-EWUDZyBmumk2zDGfZp-m6JqbxzGZnlFQj3ECr0kJIas4WkIjx2riHMfjn6HtgJZnsHJsl2onv4fsfeJ5grVLh1UcnnMOF4GvHmrMlqCIgW2NKOjkBQs3wByNyutZKqNb26SO9MCbxXTNvWJvZ3WCdBfikQRqyypFRP64GwGycQy9eLG_p2OLQ2myyospuUm3yDBHaXp_br7YlvKl1RzeA7HgcbdDaMLhmOgRlAoCq_muFttgeQY&s=g8eHERVlkYZgbFLOzYJdPo0ohaIa2n2GyJBRWXIYazDnVvj4GWP3WeVHU4StmsVsDMy_J8nqkmkjfZe6UiZF_N2-TVbdV8B8wzd9etHOVqpFgBJlZ-pj8ZpW627w7shH4Q9jOxkz6uJY8A9rvyacukPWd8NkyFSshPWctqNABUmg5aGMguB6QmLi61zt7URnmIYN7-EVu-e5NATYCI62bOklx0omk6CRLlmFSlUaXLsyoYepCkPm53SrFeYVBfPIqwSQc7YnEWqpo1PmCbn50jtWrZ2dfBZoY3ZCoyddPS-CYQ1K4bznShkwpo97eCUJLPsE8Qa3w1bt970ZRU1UKg&h=sYBVYFi-A3ceswfEhTmiQjW9DqldvD1reHGZZMu7N0Y
+  response:
+    body:
+      string: '{"id": "/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/locations/westeurope/operationstatuses/0FDB5369-EE3B-429F-B6DA-97135716680D",
+        "name": "0FDB5369-EE3B-429F-B6DA-97135716680D", "status": "Provisioning",
+        "startTime": "2025-04-07T11:24:22.5370000Z"}'
+    headers:
+      Cache-Control:
+      - no-cache
+      Content-Length:
+      - '249'
+      Content-Security-Policy:
+      - script-src 'self'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Mon, 07 Apr 2025 11:24:23 GMT
+      Expires:
+      - '-1'
+      Pragma:
+      - no-cache
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Cache:
+      - CONFIG_NOCACHE
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      X-MSEdge-Ref:
+      - 'Ref A: 67264F0C512E49428440C6B2CFDCE961 Ref B: MRS211050618021 Ref C: 2025-04-07T11:24:24Z'
+      X-XSS-Protection:
+      - 1; mode=block
+      x-ms-correlation-request-id:
+      - 2dd57d83-59ec-4cb8-aa7a-850c8bcb5404
+      x-ms-current-utc-date:
+      - 4/7/2025 11:24:24 AM
+      x-ms-operation-identifier:
+      - tenantId=abd1cc82-252b-4d61-85a1-30a3cfee7b88,objectId=32c35796-3de1-4662-94eb-2a7092c97b34/israelcentral/9854f443-c50d-4524-a77d-8fc00688bdc9
+      x-ms-ratelimit-remaining-subscription-global-reads:
+      - '3749'
+      x-ms-ratelimit-remaining-subscription-reads:
+      - '249'
+      x-ms-request-id:
+      - 15486845-cb4a-4382-8af6-613555709077
+      x-ms-routing-request-id:
+      - ISRAELCENTRAL:20250407T112424Z:2dd57d83-59ec-4cb8-aa7a-850c8bcb5404
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test/0.1.10
+    method: GET
+    uri: https://management.azure.com/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/providers/Microsoft.Fabric/locations/westeurope/operationstatuses/0FDB5369-EE3B-429F-B6DA-97135716680D?api-version=2022-07-01-preview&t=638796218633404542&c=MIIH5zCCBs-gAwIBAgITOgTWw_CixDB5M0tRDAAEBNbD8DANBgkqhkiG9w0BAQsFADBEMRMwEQYKCZImiZPyLGQBGRYDR0JMMRMwEQYKCZImiZPyLGQBGRYDQU1FMRgwFgYDVQQDEw9BTUUgSU5GUkEgQ0EgMDEwHhcNMjUwMjA1MDYwMzM4WhcNMjYwMTMxMDYwMzM4WjBAMT4wPAYDVQQDEzVhc3luY29wZXJhdGlvbnNpZ25pbmdjZXJ0aWZpY2F0ZS5tYW5hZ2VtZW50LmF6dXJlLmNvbTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAKUqQWGa1z42tcQF-DR_GfohPjSJLzzrOoB6iSg6rWTxRhvHfldQyBcC3xcWCHropJ7pZ5mNz6PNbaqnZxCRR46qsC7Yt-mvu7PbSg-Cek5HJd0TbsoM53vX2eQirD59YwFduhPaip67CygLRftuVpbiU8_IyRTu-u4U20YtdjpTuXH11KURCMJGA5XYqPlvwwSXCBgi_C1GTX47lDBsuEN0qTtRQHS_ek-MEiFKdWr3nzkPo8WHbJxpH9mspQ3IdcwTSbIqC9JMkYZukKyXNSPSwpZpYiEmg4VT_AjVwTKrFy6EDH9ZATtk10ip09iCjaiRzjdTMUPSUYWZklDFYhECAwEAAaOCBNQwggTQMCcGCSsGAQQBgjcVCgQaMBgwCgYIKwYBBQUHAwEwCgYIKwYBBQUHAwIwPQYJKwYBBAGCNxUHBDAwLgYmKwYBBAGCNxUIhpDjDYTVtHiE8Ys-hZvdFs6dEoFggvX2K4Py0SACAWQCAQowggHaBggrBgEFBQcBAQSCAcwwggHIMGYGCCsGAQUFBzAChlpodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vcGtpaW5mcmEvQ2VydHMvQlkyUEtJSU5UQ0EwMS5BTUUuR0JMX0FNRSUyMElORlJBJTIwQ0ElMjAwMSg0KS5jcnQwVgYIKwYBBQUHMAKGSmh0dHA6Ly9jcmwxLmFtZS5nYmwvYWlhL0JZMlBLSUlOVENBMDEuQU1FLkdCTF9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3J0MFYGCCsGAQUFBzAChkpodHRwOi8vY3JsMi5hbWUuZ2JsL2FpYS9CWTJQS0lJTlRDQTAxLkFNRS5HQkxfQU1FJTIwSU5GUkElMjBDQSUyMDAxKDQpLmNydDBWBggrBgEFBQcwAoZKaHR0cDovL2NybDMuYW1lLmdibC9haWEvQlkyUEtJSU5UQ0EwMS5BTUUuR0JMX0FNRSUyMElORlJBJTIwQ0ElMjAwMSg0KS5jcnQwVgYIKwYBBQUHMAKGSmh0dHA6Ly9jcmw0LmFtZS5nYmwvYWlhL0JZMlBLSUlOVENBMDEuQU1FLkdCTF9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3J0MB0GA1UdDgQWBBQisbRQvrAefMEPMKyvaT1PVI9GyTAOBgNVHQ8BAf8EBAMCBaAwQAYDVR0RBDkwN4I1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wggE1BgNVHR8EggEsMIIBKDCCASSgggEgoIIBHIZCaHR0cDovL2NybC5taWNyb3NvZnQuY29tL3BraWluZnJhL0NSTC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JshjRodHRwOi8vY3JsMS5hbWUuZ2JsL2NybC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JshjRodHRwOi8vY3JsMi5hbWUuZ2JsL2NybC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JshjRodHRwOi8vY3JsMy5hbWUuZ2JsL2NybC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JshjRodHRwOi8vY3JsNC5hbWUuZ2JsL2NybC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JsMIGdBgNVHSAEgZUwgZIwDAYKKwYBBAGCN3sBATBmBgorBgEEAYI3ewICMFgwVgYIKwYBBQUHAgIwSh5IADMAMwBlADAAMQA5ADIAMQAtADQAZAA2ADQALQA0AGYAOABjAC0AYQAwADUANQAtADUAYgBkAGEAZgBmAGQANQBlADMAMwBkMAwGCisGAQQBgjd7AwIwDAYKKwYBBAGCN3sEAjAfBgNVHSMEGDAWgBTl2Ztn_PjsurvwwKidileIud8-YzAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDQYJKoZIhvcNAQELBQADggEBAGK8URvSRwObVbsCbUgrkRlQ-2UKTKNUvJlo6-EBMp-w1NI_xUhd6MomwZfvl23L3OEMSCwjgPSJB3lHE7gdpWurhGsPwRmrrYK-EWUDZyBmumk2zDGfZp-m6JqbxzGZnlFQj3ECr0kJIas4WkIjx2riHMfjn6HtgJZnsHJsl2onv4fsfeJ5grVLh1UcnnMOF4GvHmrMlqCIgW2NKOjkBQs3wByNyutZKqNb26SO9MCbxXTNvWJvZ3WCdBfikQRqyypFRP64GwGycQy9eLG_p2OLQ2myyospuUm3yDBHaXp_br7YlvKl1RzeA7HgcbdDaMLhmOgRlAoCq_muFttgeQY&s=g8eHERVlkYZgbFLOzYJdPo0ohaIa2n2GyJBRWXIYazDnVvj4GWP3WeVHU4StmsVsDMy_J8nqkmkjfZe6UiZF_N2-TVbdV8B8wzd9etHOVqpFgBJlZ-pj8ZpW627w7shH4Q9jOxkz6uJY8A9rvyacukPWd8NkyFSshPWctqNABUmg5aGMguB6QmLi61zt7URnmIYN7-EVu-e5NATYCI62bOklx0omk6CRLlmFSlUaXLsyoYepCkPm53SrFeYVBfPIqwSQc7YnEWqpo1PmCbn50jtWrZ2dfBZoY3ZCoyddPS-CYQ1K4bznShkwpo97eCUJLPsE8Qa3w1bt970ZRU1UKg&h=sYBVYFi-A3ceswfEhTmiQjW9DqldvD1reHGZZMu7N0Y
+  response:
+    body:
+      string: '{"id": "/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/locations/westeurope/operationstatuses/0FDB5369-EE3B-429F-B6DA-97135716680D",
+        "name": "0FDB5369-EE3B-429F-B6DA-97135716680D", "status": "Provisioning",
+        "startTime": "2025-04-07T11:24:22.5370000Z"}'
+    headers:
+      Cache-Control:
+      - no-cache
+      Content-Length:
+      - '249'
+      Content-Security-Policy:
+      - script-src 'self'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Mon, 07 Apr 2025 11:24:24 GMT
+      Expires:
+      - '-1'
+      Pragma:
+      - no-cache
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Cache:
+      - CONFIG_NOCACHE
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      X-MSEdge-Ref:
+      - 'Ref A: 4B06A80DEF774014AFF9E861CE9B11D9 Ref B: MRS211050618035 Ref C: 2025-04-07T11:24:24Z'
+      X-XSS-Protection:
+      - 1; mode=block
+      x-ms-correlation-request-id:
+      - 8b691ca5-44c2-4507-acae-ceb3fe808696
+      x-ms-current-utc-date:
+      - 4/7/2025 11:24:24 AM
+      x-ms-operation-identifier:
+      - tenantId=abd1cc82-252b-4d61-85a1-30a3cfee7b88,objectId=32c35796-3de1-4662-94eb-2a7092c97b34/israelcentral/49ef8321-4ad2-45fa-91aa-63b682d7dbef
+      x-ms-ratelimit-remaining-subscription-global-reads:
+      - '3749'
+      x-ms-ratelimit-remaining-subscription-reads:
+      - '249'
+      x-ms-request-id:
+      - db05754a-551b-4fea-8e1b-abe1b975781a
+      x-ms-routing-request-id:
+      - ISRAELCENTRAL:20250407T112425Z:8b691ca5-44c2-4507-acae-ceb3fe808696
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test/0.1.10
+    method: GET
+    uri: https://management.azure.com/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/providers/Microsoft.Fabric/locations/westeurope/operationstatuses/0FDB5369-EE3B-429F-B6DA-97135716680D?api-version=2022-07-01-preview&t=638796218633404542&c=MIIH5zCCBs-gAwIBAgITOgTWw_CixDB5M0tRDAAEBNbD8DANBgkqhkiG9w0BAQsFADBEMRMwEQYKCZImiZPyLGQBGRYDR0JMMRMwEQYKCZImiZPyLGQBGRYDQU1FMRgwFgYDVQQDEw9BTUUgSU5GUkEgQ0EgMDEwHhcNMjUwMjA1MDYwMzM4WhcNMjYwMTMxMDYwMzM4WjBAMT4wPAYDVQQDEzVhc3luY29wZXJhdGlvbnNpZ25pbmdjZXJ0aWZpY2F0ZS5tYW5hZ2VtZW50LmF6dXJlLmNvbTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAKUqQWGa1z42tcQF-DR_GfohPjSJLzzrOoB6iSg6rWTxRhvHfldQyBcC3xcWCHropJ7pZ5mNz6PNbaqnZxCRR46qsC7Yt-mvu7PbSg-Cek5HJd0TbsoM53vX2eQirD59YwFduhPaip67CygLRftuVpbiU8_IyRTu-u4U20YtdjpTuXH11KURCMJGA5XYqPlvwwSXCBgi_C1GTX47lDBsuEN0qTtRQHS_ek-MEiFKdWr3nzkPo8WHbJxpH9mspQ3IdcwTSbIqC9JMkYZukKyXNSPSwpZpYiEmg4VT_AjVwTKrFy6EDH9ZATtk10ip09iCjaiRzjdTMUPSUYWZklDFYhECAwEAAaOCBNQwggTQMCcGCSsGAQQBgjcVCgQaMBgwCgYIKwYBBQUHAwEwCgYIKwYBBQUHAwIwPQYJKwYBBAGCNxUHBDAwLgYmKwYBBAGCNxUIhpDjDYTVtHiE8Ys-hZvdFs6dEoFggvX2K4Py0SACAWQCAQowggHaBggrBgEFBQcBAQSCAcwwggHIMGYGCCsGAQUFBzAChlpodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vcGtpaW5mcmEvQ2VydHMvQlkyUEtJSU5UQ0EwMS5BTUUuR0JMX0FNRSUyMElORlJBJTIwQ0ElMjAwMSg0KS5jcnQwVgYIKwYBBQUHMAKGSmh0dHA6Ly9jcmwxLmFtZS5nYmwvYWlhL0JZMlBLSUlOVENBMDEuQU1FLkdCTF9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3J0MFYGCCsGAQUFBzAChkpodHRwOi8vY3JsMi5hbWUuZ2JsL2FpYS9CWTJQS0lJTlRDQTAxLkFNRS5HQkxfQU1FJTIwSU5GUkElMjBDQSUyMDAxKDQpLmNydDBWBggrBgEFBQcwAoZKaHR0cDovL2NybDMuYW1lLmdibC9haWEvQlkyUEtJSU5UQ0EwMS5BTUUuR0JMX0FNRSUyMElORlJBJTIwQ0ElMjAwMSg0KS5jcnQwVgYIKwYBBQUHMAKGSmh0dHA6Ly9jcmw0LmFtZS5nYmwvYWlhL0JZMlBLSUlOVENBMDEuQU1FLkdCTF9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3J0MB0GA1UdDgQWBBQisbRQvrAefMEPMKyvaT1PVI9GyTAOBgNVHQ8BAf8EBAMCBaAwQAYDVR0RBDkwN4I1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wggE1BgNVHR8EggEsMIIBKDCCASSgggEgoIIBHIZCaHR0cDovL2NybC5taWNyb3NvZnQuY29tL3BraWluZnJhL0NSTC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JshjRodHRwOi8vY3JsMS5hbWUuZ2JsL2NybC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JshjRodHRwOi8vY3JsMi5hbWUuZ2JsL2NybC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JshjRodHRwOi8vY3JsMy5hbWUuZ2JsL2NybC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JshjRodHRwOi8vY3JsNC5hbWUuZ2JsL2NybC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JsMIGdBgNVHSAEgZUwgZIwDAYKKwYBBAGCN3sBATBmBgorBgEEAYI3ewICMFgwVgYIKwYBBQUHAgIwSh5IADMAMwBlADAAMQA5ADIAMQAtADQAZAA2ADQALQA0AGYAOABjAC0AYQAwADUANQAtADUAYgBkAGEAZgBmAGQANQBlADMAMwBkMAwGCisGAQQBgjd7AwIwDAYKKwYBBAGCN3sEAjAfBgNVHSMEGDAWgBTl2Ztn_PjsurvwwKidileIud8-YzAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDQYJKoZIhvcNAQELBQADggEBAGK8URvSRwObVbsCbUgrkRlQ-2UKTKNUvJlo6-EBMp-w1NI_xUhd6MomwZfvl23L3OEMSCwjgPSJB3lHE7gdpWurhGsPwRmrrYK-EWUDZyBmumk2zDGfZp-m6JqbxzGZnlFQj3ECr0kJIas4WkIjx2riHMfjn6HtgJZnsHJsl2onv4fsfeJ5grVLh1UcnnMOF4GvHmrMlqCIgW2NKOjkBQs3wByNyutZKqNb26SO9MCbxXTNvWJvZ3WCdBfikQRqyypFRP64GwGycQy9eLG_p2OLQ2myyospuUm3yDBHaXp_br7YlvKl1RzeA7HgcbdDaMLhmOgRlAoCq_muFttgeQY&s=g8eHERVlkYZgbFLOzYJdPo0ohaIa2n2GyJBRWXIYazDnVvj4GWP3WeVHU4StmsVsDMy_J8nqkmkjfZe6UiZF_N2-TVbdV8B8wzd9etHOVqpFgBJlZ-pj8ZpW627w7shH4Q9jOxkz6uJY8A9rvyacukPWd8NkyFSshPWctqNABUmg5aGMguB6QmLi61zt7URnmIYN7-EVu-e5NATYCI62bOklx0omk6CRLlmFSlUaXLsyoYepCkPm53SrFeYVBfPIqwSQc7YnEWqpo1PmCbn50jtWrZ2dfBZoY3ZCoyddPS-CYQ1K4bznShkwpo97eCUJLPsE8Qa3w1bt970ZRU1UKg&h=sYBVYFi-A3ceswfEhTmiQjW9DqldvD1reHGZZMu7N0Y
+  response:
+    body:
+      string: '{"id": "/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/locations/westeurope/operationstatuses/0FDB5369-EE3B-429F-B6DA-97135716680D",
+        "name": "0FDB5369-EE3B-429F-B6DA-97135716680D", "status": "Succeeded", "startTime":
+        "2025-04-07T11:24:22.5370000Z", "endTime": "2025-04-07T11:24:26.1970000Z"}'
+    headers:
+      Cache-Control:
+      - no-cache
+      Content-Length:
+      - '287'
+      Content-Security-Policy:
+      - script-src 'self'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Mon, 07 Apr 2025 11:24:26 GMT
+      Expires:
+      - '-1'
+      Pragma:
+      - no-cache
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Cache:
+      - CONFIG_NOCACHE
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      X-MSEdge-Ref:
+      - 'Ref A: 501399DE62974B41B7C017C5391DEFC9 Ref B: MRS211050618037 Ref C: 2025-04-07T11:24:26Z'
+      X-XSS-Protection:
+      - 1; mode=block
+      x-ms-correlation-request-id:
+      - 03f37745-b998-48f3-8cc5-9d2cc47b8521
+      x-ms-current-utc-date:
+      - 4/7/2025 11:24:26 AM
+      x-ms-operation-identifier:
+      - tenantId=abd1cc82-252b-4d61-85a1-30a3cfee7b88,objectId=32c35796-3de1-4662-94eb-2a7092c97b34/israelcentral/e2475ad3-ed74-4293-b79b-7aee94cda791
+      x-ms-ratelimit-remaining-subscription-global-reads:
+      - '3748'
+      x-ms-ratelimit-remaining-subscription-reads:
+      - '248'
+      x-ms-request-id:
+      - 9c18b091-b4e1-4ccf-ac99-4af0aef3c240
+      x-ms-routing-request-id:
+      - ISRAELCENTRAL:20250407T112426Z:03f37745-b998-48f3-8cc5-9d2cc47b8521
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test/0.1.10
+    method: GET
+    uri: https://api.fabric.microsoft.com/v1/capacities
+  response:
+    body:
+      string: '{"value": [{"id": "584ed24c-e53c-445d-a4b5-d1fc23d7268b", "displayName":
+        "testcap", "sku": "F2", "region": "West Europe", "state": "Inactive"}, {"id":
+        "219099e0-a5c3-450c-bc0c-02e2171cdda1", "displayName": "fabclixobxbk2ctv",
+        "sku": "F2", "region": "West Europe", "state": "Inactive"}, {"id": "66d438e8-41db-4bb6-894a-78bda9ef12aa",
+        "displayName": "fabclixj0b9iadyg", "sku": "F2", "region": "West Europe", "state":
+        "Inactive"}, {"id": "ee39241a-8de1-4d68-8138-317e48e65f5a", "displayName":
+        "fabcliivlievkyln", "sku": "F2", "region": "West Europe", "state": "Inactive"},
+        {"id": "738bfc7b-790d-4792-8279-08ffc06a6fda", "displayName": "fabcli08f4kkfv8i",
+        "sku": "F2", "region": "West Europe", "state": "Inactive"}, {"id": "64ee055e-0b8b-4770-91f8-9c6fcc90b203",
+        "displayName": "Trial-20250210T100058Z-1afak0-COE66foVrvivDZg", "sku": "FT1",
+        "region": "West Europe", "state": "Active"}, {"id": "64793b60-b7d2-470e-b35e-8c29a2434af9",
+        "displayName": "fabriccli", "sku": "F16", "region": "West Europe", "state":
+        "Active"}, {"id": "93ef76c1-e2ab-4b40-b64b-f53aac24d614", "displayName": "fabcli000001",
+        "sku": "F2", "region": "West Europe", "state": "Active"}, {"id": "8a7ff913-7419-47b7-99e7-9d97087cc5dc",
+        "displayName": "fabcliumv332otm4", "sku": "F2", "region": "West Europe", "state":
+        "Active"}, {"id": "679bacb5-ad98-49b4-8fa1-8f8c78d13aba", "displayName": "fabclitzzocuqrod",
+        "sku": "F2", "region": "West Europe", "state": "Active"}, {"id": "57803e50-7616-48b7-8a94-11659a9668a4",
+        "displayName": "fabclitxsdd1kmiz", "sku": "F2", "region": "West Europe", "state":
+        "Active"}, {"id": "20b6f944-a1ca-4223-96fa-fe4ffd66cdb2", "displayName": "fabcliob595v588l",
+        "sku": "F2", "region": "West Europe", "state": "Active"}, {"id": "eb6fef16-4f16-4666-bb89-213b42578bb1",
+        "displayName": "fabclild4h17zm7z", "sku": "F4", "region": "West Europe", "state":
+        "Active"}, {"id": "edec9fcc-1c09-49b1-ac32-489632e546f5", "displayName": "fabclikmvqixu3yd",
+        "sku": "F2", "region": "West Europe", "state": "Active"}, {"id": "7a86cf6d-ec3f-4271-9146-6e4300757b95",
+        "displayName": "fabcli7rfr0s717i", "sku": "F4", "region": "West Europe", "state":
+        "Active"}, {"id": "c645c750-70ac-4a8d-801c-f9d483d9eb82", "displayName": "fabcli5z6rexwx5q",
+        "sku": "F4", "region": "West Europe", "state": "Active"}, {"id": "8c46ac08-f61a-48b1-8dce-ebb72ec30ed1",
+        "displayName": "erandomcapacity", "sku": "F4", "region": "West Europe", "state":
+        "Active"}, {"id": "bcfca9d6-82cc-4f39-b824-bd06ab35e145", "displayName": "Premium
+        Per User - Reserved", "sku": "PP3", "region": "West Europe", "state": "Active"}]}'
+    headers:
+      Access-Control-Expose-Headers:
+      - RequestId
+      Cache-Control:
+      - no-store, must-revalidate, no-cache
+      Content-Encoding:
+      - gzip
+      Content-Length:
+      - '793'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Mon, 07 Apr 2025 11:24:29 GMT
+      Pragma:
+      - no-cache
+      RequestId:
+      - 00d54166-d1f8-49be-b02c-4c971cf7192f
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      home-cluster-uri:
+      - https://wabi-west-europe-redirect.analysis.windows.net/
+      request-redirected:
+      - 'true'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test/0.1.10
+    method: GET
+    uri: https://api.fabric.microsoft.com/v1/capacities
+  response:
+    body:
+      string: '{"value": [{"id": "584ed24c-e53c-445d-a4b5-d1fc23d7268b", "displayName":
+        "testcap", "sku": "F2", "region": "West Europe", "state": "Inactive"}, {"id":
+        "219099e0-a5c3-450c-bc0c-02e2171cdda1", "displayName": "fabclixobxbk2ctv",
+        "sku": "F2", "region": "West Europe", "state": "Inactive"}, {"id": "66d438e8-41db-4bb6-894a-78bda9ef12aa",
+        "displayName": "fabclixj0b9iadyg", "sku": "F2", "region": "West Europe", "state":
+        "Inactive"}, {"id": "ee39241a-8de1-4d68-8138-317e48e65f5a", "displayName":
+        "fabcliivlievkyln", "sku": "F2", "region": "West Europe", "state": "Inactive"},
+        {"id": "738bfc7b-790d-4792-8279-08ffc06a6fda", "displayName": "fabcli08f4kkfv8i",
+        "sku": "F2", "region": "West Europe", "state": "Inactive"}, {"id": "64ee055e-0b8b-4770-91f8-9c6fcc90b203",
+        "displayName": "Trial-20250210T100058Z-1afak0-COE66foVrvivDZg", "sku": "FT1",
+        "region": "West Europe", "state": "Active"}, {"id": "64793b60-b7d2-470e-b35e-8c29a2434af9",
+        "displayName": "fabriccli", "sku": "F16", "region": "West Europe", "state":
+        "Active"}, {"id": "93ef76c1-e2ab-4b40-b64b-f53aac24d614", "displayName": "fabcli000001",
+        "sku": "F2", "region": "West Europe", "state": "Active"}, {"id": "8a7ff913-7419-47b7-99e7-9d97087cc5dc",
+        "displayName": "fabcliumv332otm4", "sku": "F2", "region": "West Europe", "state":
+        "Active"}, {"id": "679bacb5-ad98-49b4-8fa1-8f8c78d13aba", "displayName": "fabclitzzocuqrod",
+        "sku": "F2", "region": "West Europe", "state": "Active"}, {"id": "57803e50-7616-48b7-8a94-11659a9668a4",
+        "displayName": "fabclitxsdd1kmiz", "sku": "F2", "region": "West Europe", "state":
+        "Active"}, {"id": "20b6f944-a1ca-4223-96fa-fe4ffd66cdb2", "displayName": "fabcliob595v588l",
+        "sku": "F2", "region": "West Europe", "state": "Active"}, {"id": "eb6fef16-4f16-4666-bb89-213b42578bb1",
+        "displayName": "fabclild4h17zm7z", "sku": "F4", "region": "West Europe", "state":
+        "Active"}, {"id": "edec9fcc-1c09-49b1-ac32-489632e546f5", "displayName": "fabclikmvqixu3yd",
+        "sku": "F2", "region": "West Europe", "state": "Active"}, {"id": "7a86cf6d-ec3f-4271-9146-6e4300757b95",
+        "displayName": "fabcli7rfr0s717i", "sku": "F4", "region": "West Europe", "state":
+        "Active"}, {"id": "c645c750-70ac-4a8d-801c-f9d483d9eb82", "displayName": "fabcli5z6rexwx5q",
+        "sku": "F4", "region": "West Europe", "state": "Active"}, {"id": "8c46ac08-f61a-48b1-8dce-ebb72ec30ed1",
+        "displayName": "erandomcapacity", "sku": "F4", "region": "West Europe", "state":
+        "Active"}, {"id": "bcfca9d6-82cc-4f39-b824-bd06ab35e145", "displayName": "Premium
+        Per User - Reserved", "sku": "PP3", "region": "West Europe", "state": "Active"}]}'
+    headers:
+      Access-Control-Expose-Headers:
+      - RequestId
+      Cache-Control:
+      - no-store, must-revalidate, no-cache
+      Content-Encoding:
+      - gzip
+      Content-Length:
+      - '793'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Mon, 07 Apr 2025 11:24:32 GMT
+      Pragma:
+      - no-cache
+      RequestId:
+      - 4496fb67-967c-40e9-b760-ce9fd7142eb1
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      home-cluster-uri:
+      - https://wabi-west-europe-redirect.analysis.windows.net/
+      request-redirected:
+      - 'true'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test/0.1.10
+    method: GET
+    uri: https://management.azure.com/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/resourceGroups/fabric-cli-tests/providers/Microsoft.Fabric/capacities/fabcli000001?api-version=2023-11-01
+  response:
+    body:
+      string: '{"properties": {"provisioningState": "Succeeded", "state": "Active",
+        "administration": {"members": ["admin@PbieWE1.onmicrosoft.com"]}}, "id": "/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/resourceGroups/fabric-cli-tests/providers/Microsoft.Fabric/capacities/fabcli000001",
+        "name": "fabcli000001", "type": "Microsoft.Fabric/capacities", "location":
+        "West Europe", "sku": {"name": "F2", "tier": "Fabric"}, "tags": {}}'
+    headers:
+      Cache-Control:
+      - no-cache
+      Content-Length:
+      - '408'
+      Content-Security-Policy:
+      - script-src 'self'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Mon, 07 Apr 2025 11:24:33 GMT
+      Expires:
+      - '-1'
+      Pragma:
+      - no-cache
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Cache:
+      - CONFIG_NOCACHE
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      X-MSEdge-Ref:
+      - 'Ref A: 80756842ED6B4A0E9A8E12D8028FEEA8 Ref B: MRS211050313009 Ref C: 2025-04-07T11:24:33Z'
+      X-XSS-Protection:
+      - 1; mode=block
+      x-ms-correlation-request-id:
+      - 669d75cf-fe04-46c9-b66c-f871785ec279
+      x-ms-current-utc-date:
+      - 4/7/2025 11:24:33 AM
+      x-ms-ratelimit-remaining-subscription-global-reads:
+      - '3749'
+      x-ms-ratelimit-remaining-subscription-reads:
+      - '249'
+      x-ms-request-id:
+      - 005d1793-2e02-47a6-8416-78e02ae827bf
+      x-ms-routing-request-id:
+      - ISRAELCENTRAL:20250407T112433Z:669d75cf-fe04-46c9-b66c-f871785ec279
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test/0.1.10
+    method: GET
+    uri: https://management.azure.com/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/resourceGroups/fabric-cli-tests/providers/Microsoft.Fabric/capacities/fabcli000001?api-version=2023-11-01
+  response:
+    body:
+      string: '{"properties": {"provisioningState": "Succeeded", "state": "Active",
+        "administration": {"members": ["admin@PbieWE1.onmicrosoft.com"]}}, "id": "/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/resourceGroups/fabric-cli-tests/providers/Microsoft.Fabric/capacities/fabcli000001",
+        "name": "fabcli000001", "type": "Microsoft.Fabric/capacities", "location":
+        "West Europe", "sku": {"name": "F2", "tier": "Fabric"}, "tags": {}}'
+    headers:
+      Cache-Control:
+      - no-cache
+      Content-Length:
+      - '408'
+      Content-Security-Policy:
+      - script-src 'self'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Mon, 07 Apr 2025 11:24:34 GMT
+      Expires:
+      - '-1'
+      Pragma:
+      - no-cache
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Cache:
+      - CONFIG_NOCACHE
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      X-MSEdge-Ref:
+      - 'Ref A: E37EBB92576040128E98E50E050FE9D6 Ref B: MRS211050619025 Ref C: 2025-04-07T11:24:34Z'
+      X-XSS-Protection:
+      - 1; mode=block
+      x-ms-correlation-request-id:
+      - edb1cf9c-f2d2-4b5a-a80e-71cc7c901b37
+      x-ms-current-utc-date:
+      - 4/7/2025 11:24:34 AM
+      x-ms-ratelimit-remaining-subscription-global-reads:
+      - '3749'
+      x-ms-ratelimit-remaining-subscription-reads:
+      - '249'
+      x-ms-request-id:
+      - ba719b79-bc14-41fd-bffe-6f2f86b4aa98
+      x-ms-routing-request-id:
+      - ISRAELCENTRAL:20250407T112434Z:edb1cf9c-f2d2-4b5a-a80e-71cc7c901b37
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '0'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test/0.1.10
+    method: POST
+    uri: https://management.azure.com/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/resourceGroups/fabric-cli-tests/providers/Microsoft.Fabric/capacities/fabcli000001/suspend?api-version=2023-11-01
+  response:
+    body:
+      string: ''
+    headers:
+      Azure-AsyncOperation:
+      - https://management.azure.com/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/providers/Microsoft.Fabric/locations/westeurope/operationstatuses/F43A2799-3F90-4F8F-B74D-D4ABA72D4199?api-version=2022-07-01-preview&t=638796218754630164&c=MIIH5zCCBs-gAwIBAgITOgTWw_CixDB5M0tRDAAEBNbD8DANBgkqhkiG9w0BAQsFADBEMRMwEQYKCZImiZPyLGQBGRYDR0JMMRMwEQYKCZImiZPyLGQBGRYDQU1FMRgwFgYDVQQDEw9BTUUgSU5GUkEgQ0EgMDEwHhcNMjUwMjA1MDYwMzM4WhcNMjYwMTMxMDYwMzM4WjBAMT4wPAYDVQQDEzVhc3luY29wZXJhdGlvbnNpZ25pbmdjZXJ0aWZpY2F0ZS5tYW5hZ2VtZW50LmF6dXJlLmNvbTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAKUqQWGa1z42tcQF-DR_GfohPjSJLzzrOoB6iSg6rWTxRhvHfldQyBcC3xcWCHropJ7pZ5mNz6PNbaqnZxCRR46qsC7Yt-mvu7PbSg-Cek5HJd0TbsoM53vX2eQirD59YwFduhPaip67CygLRftuVpbiU8_IyRTu-u4U20YtdjpTuXH11KURCMJGA5XYqPlvwwSXCBgi_C1GTX47lDBsuEN0qTtRQHS_ek-MEiFKdWr3nzkPo8WHbJxpH9mspQ3IdcwTSbIqC9JMkYZukKyXNSPSwpZpYiEmg4VT_AjVwTKrFy6EDH9ZATtk10ip09iCjaiRzjdTMUPSUYWZklDFYhECAwEAAaOCBNQwggTQMCcGCSsGAQQBgjcVCgQaMBgwCgYIKwYBBQUHAwEwCgYIKwYBBQUHAwIwPQYJKwYBBAGCNxUHBDAwLgYmKwYBBAGCNxUIhpDjDYTVtHiE8Ys-hZvdFs6dEoFggvX2K4Py0SACAWQCAQowggHaBggrBgEFBQcBAQSCAcwwggHIMGYGCCsGAQUFBzAChlpodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vcGtpaW5mcmEvQ2VydHMvQlkyUEtJSU5UQ0EwMS5BTUUuR0JMX0FNRSUyMElORlJBJTIwQ0ElMjAwMSg0KS5jcnQwVgYIKwYBBQUHMAKGSmh0dHA6Ly9jcmwxLmFtZS5nYmwvYWlhL0JZMlBLSUlOVENBMDEuQU1FLkdCTF9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3J0MFYGCCsGAQUFBzAChkpodHRwOi8vY3JsMi5hbWUuZ2JsL2FpYS9CWTJQS0lJTlRDQTAxLkFNRS5HQkxfQU1FJTIwSU5GUkElMjBDQSUyMDAxKDQpLmNydDBWBggrBgEFBQcwAoZKaHR0cDovL2NybDMuYW1lLmdibC9haWEvQlkyUEtJSU5UQ0EwMS5BTUUuR0JMX0FNRSUyMElORlJBJTIwQ0ElMjAwMSg0KS5jcnQwVgYIKwYBBQUHMAKGSmh0dHA6Ly9jcmw0LmFtZS5nYmwvYWlhL0JZMlBLSUlOVENBMDEuQU1FLkdCTF9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3J0MB0GA1UdDgQWBBQisbRQvrAefMEPMKyvaT1PVI9GyTAOBgNVHQ8BAf8EBAMCBaAwQAYDVR0RBDkwN4I1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wggE1BgNVHR8EggEsMIIBKDCCASSgggEgoIIBHIZCaHR0cDovL2NybC5taWNyb3NvZnQuY29tL3BraWluZnJhL0NSTC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JshjRodHRwOi8vY3JsMS5hbWUuZ2JsL2NybC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JshjRodHRwOi8vY3JsMi5hbWUuZ2JsL2NybC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JshjRodHRwOi8vY3JsMy5hbWUuZ2JsL2NybC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JshjRodHRwOi8vY3JsNC5hbWUuZ2JsL2NybC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JsMIGdBgNVHSAEgZUwgZIwDAYKKwYBBAGCN3sBATBmBgorBgEEAYI3ewICMFgwVgYIKwYBBQUHAgIwSh5IADMAMwBlADAAMQA5ADIAMQAtADQAZAA2ADQALQA0AGYAOABjAC0AYQAwADUANQAtADUAYgBkAGEAZgBmAGQANQBlADMAMwBkMAwGCisGAQQBgjd7AwIwDAYKKwYBBAGCN3sEAjAfBgNVHSMEGDAWgBTl2Ztn_PjsurvwwKidileIud8-YzAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDQYJKoZIhvcNAQELBQADggEBAGK8URvSRwObVbsCbUgrkRlQ-2UKTKNUvJlo6-EBMp-w1NI_xUhd6MomwZfvl23L3OEMSCwjgPSJB3lHE7gdpWurhGsPwRmrrYK-EWUDZyBmumk2zDGfZp-m6JqbxzGZnlFQj3ECr0kJIas4WkIjx2riHMfjn6HtgJZnsHJsl2onv4fsfeJ5grVLh1UcnnMOF4GvHmrMlqCIgW2NKOjkBQs3wByNyutZKqNb26SO9MCbxXTNvWJvZ3WCdBfikQRqyypFRP64GwGycQy9eLG_p2OLQ2myyospuUm3yDBHaXp_br7YlvKl1RzeA7HgcbdDaMLhmOgRlAoCq_muFttgeQY&s=g3GkC85738TyVyyFb6RGXlDbWByPdcgoAGElatVfCXNY6OfJq7htuulI_cpvnPYw_n_CQgmqw4itVQki3yiSBscIUDUr_EfPKkxlauZbOyBBQEOzXjvJCKGffHgTYP6pZ1N70wq2UBRO1OGgjpbRAm6Xv1CPrDe5vI3wocFRktO4habMklU7FUPVCKwkugGDsfEs8y9nZanCmyvnRvRQHjgqUcJB5uJRWEeXSOpaTyDvoNc5QCLPwydn012OJRRfzR8uaLkfKiCE8ekZxAWiHAwRI-GJUrf0oJQ2tMHk1Fr10Q2b2rb_KlbybJ507Nsj1tVVvOGCseODkesqH6Ib0A&h=k-4VWS84vb6Ez_yUSZYU0yHXW08kPLI3lfUa1A7Ngik
+      Cache-Control:
+      - no-cache
+      Content-Length:
+      - '0'
+      Content-Security-Policy:
+      - script-src 'self'
+      Date:
+      - Mon, 07 Apr 2025 11:24:34 GMT
+      Expires:
+      - '-1'
+      Location:
+      - https://management.azure.com/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/providers/Microsoft.Fabric/locations/westeurope/operationresults/F43A2799-3F90-4F8F-B74D-D4ABA72D4199?api-version=2022-07-01-preview&t=638796218754786435&c=MIIH5zCCBs-gAwIBAgITOgTWw_CixDB5M0tRDAAEBNbD8DANBgkqhkiG9w0BAQsFADBEMRMwEQYKCZImiZPyLGQBGRYDR0JMMRMwEQYKCZImiZPyLGQBGRYDQU1FMRgwFgYDVQQDEw9BTUUgSU5GUkEgQ0EgMDEwHhcNMjUwMjA1MDYwMzM4WhcNMjYwMTMxMDYwMzM4WjBAMT4wPAYDVQQDEzVhc3luY29wZXJhdGlvbnNpZ25pbmdjZXJ0aWZpY2F0ZS5tYW5hZ2VtZW50LmF6dXJlLmNvbTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAKUqQWGa1z42tcQF-DR_GfohPjSJLzzrOoB6iSg6rWTxRhvHfldQyBcC3xcWCHropJ7pZ5mNz6PNbaqnZxCRR46qsC7Yt-mvu7PbSg-Cek5HJd0TbsoM53vX2eQirD59YwFduhPaip67CygLRftuVpbiU8_IyRTu-u4U20YtdjpTuXH11KURCMJGA5XYqPlvwwSXCBgi_C1GTX47lDBsuEN0qTtRQHS_ek-MEiFKdWr3nzkPo8WHbJxpH9mspQ3IdcwTSbIqC9JMkYZukKyXNSPSwpZpYiEmg4VT_AjVwTKrFy6EDH9ZATtk10ip09iCjaiRzjdTMUPSUYWZklDFYhECAwEAAaOCBNQwggTQMCcGCSsGAQQBgjcVCgQaMBgwCgYIKwYBBQUHAwEwCgYIKwYBBQUHAwIwPQYJKwYBBAGCNxUHBDAwLgYmKwYBBAGCNxUIhpDjDYTVtHiE8Ys-hZvdFs6dEoFggvX2K4Py0SACAWQCAQowggHaBggrBgEFBQcBAQSCAcwwggHIMGYGCCsGAQUFBzAChlpodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vcGtpaW5mcmEvQ2VydHMvQlkyUEtJSU5UQ0EwMS5BTUUuR0JMX0FNRSUyMElORlJBJTIwQ0ElMjAwMSg0KS5jcnQwVgYIKwYBBQUHMAKGSmh0dHA6Ly9jcmwxLmFtZS5nYmwvYWlhL0JZMlBLSUlOVENBMDEuQU1FLkdCTF9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3J0MFYGCCsGAQUFBzAChkpodHRwOi8vY3JsMi5hbWUuZ2JsL2FpYS9CWTJQS0lJTlRDQTAxLkFNRS5HQkxfQU1FJTIwSU5GUkElMjBDQSUyMDAxKDQpLmNydDBWBggrBgEFBQcwAoZKaHR0cDovL2NybDMuYW1lLmdibC9haWEvQlkyUEtJSU5UQ0EwMS5BTUUuR0JMX0FNRSUyMElORlJBJTIwQ0ElMjAwMSg0KS5jcnQwVgYIKwYBBQUHMAKGSmh0dHA6Ly9jcmw0LmFtZS5nYmwvYWlhL0JZMlBLSUlOVENBMDEuQU1FLkdCTF9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3J0MB0GA1UdDgQWBBQisbRQvrAefMEPMKyvaT1PVI9GyTAOBgNVHQ8BAf8EBAMCBaAwQAYDVR0RBDkwN4I1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wggE1BgNVHR8EggEsMIIBKDCCASSgggEgoIIBHIZCaHR0cDovL2NybC5taWNyb3NvZnQuY29tL3BraWluZnJhL0NSTC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JshjRodHRwOi8vY3JsMS5hbWUuZ2JsL2NybC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JshjRodHRwOi8vY3JsMi5hbWUuZ2JsL2NybC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JshjRodHRwOi8vY3JsMy5hbWUuZ2JsL2NybC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JshjRodHRwOi8vY3JsNC5hbWUuZ2JsL2NybC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JsMIGdBgNVHSAEgZUwgZIwDAYKKwYBBAGCN3sBATBmBgorBgEEAYI3ewICMFgwVgYIKwYBBQUHAgIwSh5IADMAMwBlADAAMQA5ADIAMQAtADQAZAA2ADQALQA0AGYAOABjAC0AYQAwADUANQAtADUAYgBkAGEAZgBmAGQANQBlADMAMwBkMAwGCisGAQQBgjd7AwIwDAYKKwYBBAGCN3sEAjAfBgNVHSMEGDAWgBTl2Ztn_PjsurvwwKidileIud8-YzAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDQYJKoZIhvcNAQELBQADggEBAGK8URvSRwObVbsCbUgrkRlQ-2UKTKNUvJlo6-EBMp-w1NI_xUhd6MomwZfvl23L3OEMSCwjgPSJB3lHE7gdpWurhGsPwRmrrYK-EWUDZyBmumk2zDGfZp-m6JqbxzGZnlFQj3ECr0kJIas4WkIjx2riHMfjn6HtgJZnsHJsl2onv4fsfeJ5grVLh1UcnnMOF4GvHmrMlqCIgW2NKOjkBQs3wByNyutZKqNb26SO9MCbxXTNvWJvZ3WCdBfikQRqyypFRP64GwGycQy9eLG_p2OLQ2myyospuUm3yDBHaXp_br7YlvKl1RzeA7HgcbdDaMLhmOgRlAoCq_muFttgeQY&s=H21OwN062XEpjvH_3jFfeKwi7et3ycdbfzXTM7agni2dAmkoUPk7fD8BEOqJ0bjQrDJa2sIxoSrrHecQl8Q9RqHmGWGTtud4P2lcXBnmYMwdxGu4i1Ade8yFQRKoELpNXrbDw270pVTYCo49q7C0A3wSt-f8SQg1_VU7Cxa-s-SmN1A_NZ1KPXl5cjvCJ3XiJmzZo6N48olahn5Nre2u1j460Ma51tsd0ESHsxGCFmdOFneSYUha2-pVoUwjyYLPX8zhwLxTaOgFuzQc4Fs_o6n7y2ZoT1frGrJ5jIWyC8zxl6kdgdNle64zI38jEwzLz0EYxdbeoMDS7zP0LQRZ5w&h=fmo8H4nuu3bxZKhtwLukaxePC8ZQErj2ltZe6M-NSpQ
+      Pragma:
+      - no-cache
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Cache:
+      - CONFIG_NOCACHE
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      X-MSEdge-Ref:
+      - 'Ref A: CBDB401FFEB44A75B57064B1DC5700BA Ref B: MRS211050619045 Ref C: 2025-04-07T11:24:34Z'
+      X-XSS-Protection:
+      - 1; mode=block
+      x-ms-correlation-request-id:
+      - fc18f1ad-e14f-464c-a6d2-4ec4a54b3ca1
+      x-ms-current-utc-date:
+      - 4/7/2025 11:24:34 AM
+      x-ms-operation-identifier:
+      - tenantId=abd1cc82-252b-4d61-85a1-30a3cfee7b88,objectId=32c35796-3de1-4662-94eb-2a7092c97b34/israelcentral/c0be947f-27ba-4733-a520-eec4fb158d54
+      x-ms-ratelimit-remaining-subscription-global-writes:
+      - '2999'
+      x-ms-ratelimit-remaining-subscription-writes:
+      - '199'
+      x-ms-request-id:
+      - 9f0de0bc-7b80-4609-a0ee-16d26317b679
+      x-ms-routing-request-id:
+      - ISRAELCENTRAL:20250407T112435Z:fc18f1ad-e14f-464c-a6d2-4ec4a54b3ca1
+    status:
+      code: 202
+      message: Accepted
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test/0.1.10
+    method: GET
+    uri: https://management.azure.com/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/providers/Microsoft.Fabric/locations/westeurope/operationstatuses/F43A2799-3F90-4F8F-B74D-D4ABA72D4199?api-version=2022-07-01-preview&t=638796218754630164&c=MIIH5zCCBs-gAwIBAgITOgTWw_CixDB5M0tRDAAEBNbD8DANBgkqhkiG9w0BAQsFADBEMRMwEQYKCZImiZPyLGQBGRYDR0JMMRMwEQYKCZImiZPyLGQBGRYDQU1FMRgwFgYDVQQDEw9BTUUgSU5GUkEgQ0EgMDEwHhcNMjUwMjA1MDYwMzM4WhcNMjYwMTMxMDYwMzM4WjBAMT4wPAYDVQQDEzVhc3luY29wZXJhdGlvbnNpZ25pbmdjZXJ0aWZpY2F0ZS5tYW5hZ2VtZW50LmF6dXJlLmNvbTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAKUqQWGa1z42tcQF-DR_GfohPjSJLzzrOoB6iSg6rWTxRhvHfldQyBcC3xcWCHropJ7pZ5mNz6PNbaqnZxCRR46qsC7Yt-mvu7PbSg-Cek5HJd0TbsoM53vX2eQirD59YwFduhPaip67CygLRftuVpbiU8_IyRTu-u4U20YtdjpTuXH11KURCMJGA5XYqPlvwwSXCBgi_C1GTX47lDBsuEN0qTtRQHS_ek-MEiFKdWr3nzkPo8WHbJxpH9mspQ3IdcwTSbIqC9JMkYZukKyXNSPSwpZpYiEmg4VT_AjVwTKrFy6EDH9ZATtk10ip09iCjaiRzjdTMUPSUYWZklDFYhECAwEAAaOCBNQwggTQMCcGCSsGAQQBgjcVCgQaMBgwCgYIKwYBBQUHAwEwCgYIKwYBBQUHAwIwPQYJKwYBBAGCNxUHBDAwLgYmKwYBBAGCNxUIhpDjDYTVtHiE8Ys-hZvdFs6dEoFggvX2K4Py0SACAWQCAQowggHaBggrBgEFBQcBAQSCAcwwggHIMGYGCCsGAQUFBzAChlpodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vcGtpaW5mcmEvQ2VydHMvQlkyUEtJSU5UQ0EwMS5BTUUuR0JMX0FNRSUyMElORlJBJTIwQ0ElMjAwMSg0KS5jcnQwVgYIKwYBBQUHMAKGSmh0dHA6Ly9jcmwxLmFtZS5nYmwvYWlhL0JZMlBLSUlOVENBMDEuQU1FLkdCTF9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3J0MFYGCCsGAQUFBzAChkpodHRwOi8vY3JsMi5hbWUuZ2JsL2FpYS9CWTJQS0lJTlRDQTAxLkFNRS5HQkxfQU1FJTIwSU5GUkElMjBDQSUyMDAxKDQpLmNydDBWBggrBgEFBQcwAoZKaHR0cDovL2NybDMuYW1lLmdibC9haWEvQlkyUEtJSU5UQ0EwMS5BTUUuR0JMX0FNRSUyMElORlJBJTIwQ0ElMjAwMSg0KS5jcnQwVgYIKwYBBQUHMAKGSmh0dHA6Ly9jcmw0LmFtZS5nYmwvYWlhL0JZMlBLSUlOVENBMDEuQU1FLkdCTF9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3J0MB0GA1UdDgQWBBQisbRQvrAefMEPMKyvaT1PVI9GyTAOBgNVHQ8BAf8EBAMCBaAwQAYDVR0RBDkwN4I1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wggE1BgNVHR8EggEsMIIBKDCCASSgggEgoIIBHIZCaHR0cDovL2NybC5taWNyb3NvZnQuY29tL3BraWluZnJhL0NSTC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JshjRodHRwOi8vY3JsMS5hbWUuZ2JsL2NybC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JshjRodHRwOi8vY3JsMi5hbWUuZ2JsL2NybC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JshjRodHRwOi8vY3JsMy5hbWUuZ2JsL2NybC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JshjRodHRwOi8vY3JsNC5hbWUuZ2JsL2NybC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JsMIGdBgNVHSAEgZUwgZIwDAYKKwYBBAGCN3sBATBmBgorBgEEAYI3ewICMFgwVgYIKwYBBQUHAgIwSh5IADMAMwBlADAAMQA5ADIAMQAtADQAZAA2ADQALQA0AGYAOABjAC0AYQAwADUANQAtADUAYgBkAGEAZgBmAGQANQBlADMAMwBkMAwGCisGAQQBgjd7AwIwDAYKKwYBBAGCN3sEAjAfBgNVHSMEGDAWgBTl2Ztn_PjsurvwwKidileIud8-YzAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDQYJKoZIhvcNAQELBQADggEBAGK8URvSRwObVbsCbUgrkRlQ-2UKTKNUvJlo6-EBMp-w1NI_xUhd6MomwZfvl23L3OEMSCwjgPSJB3lHE7gdpWurhGsPwRmrrYK-EWUDZyBmumk2zDGfZp-m6JqbxzGZnlFQj3ECr0kJIas4WkIjx2riHMfjn6HtgJZnsHJsl2onv4fsfeJ5grVLh1UcnnMOF4GvHmrMlqCIgW2NKOjkBQs3wByNyutZKqNb26SO9MCbxXTNvWJvZ3WCdBfikQRqyypFRP64GwGycQy9eLG_p2OLQ2myyospuUm3yDBHaXp_br7YlvKl1RzeA7HgcbdDaMLhmOgRlAoCq_muFttgeQY&s=g3GkC85738TyVyyFb6RGXlDbWByPdcgoAGElatVfCXNY6OfJq7htuulI_cpvnPYw_n_CQgmqw4itVQki3yiSBscIUDUr_EfPKkxlauZbOyBBQEOzXjvJCKGffHgTYP6pZ1N70wq2UBRO1OGgjpbRAm6Xv1CPrDe5vI3wocFRktO4habMklU7FUPVCKwkugGDsfEs8y9nZanCmyvnRvRQHjgqUcJB5uJRWEeXSOpaTyDvoNc5QCLPwydn012OJRRfzR8uaLkfKiCE8ekZxAWiHAwRI-GJUrf0oJQ2tMHk1Fr10Q2b2rb_KlbybJ507Nsj1tVVvOGCseODkesqH6Ib0A&h=k-4VWS84vb6Ez_yUSZYU0yHXW08kPLI3lfUa1A7Ngik
+  response:
+    body:
+      string: '{"id": "/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/locations/westeurope/operationstatuses/F43A2799-3F90-4F8F-B74D-D4ABA72D4199",
+        "name": "F43A2799-3F90-4F8F-B74D-D4ABA72D4199", "status": "Pausing", "startTime":
+        "2025-04-07T11:24:34.8570000Z"}'
+    headers:
+      Cache-Control:
+      - no-cache
+      Content-Length:
+      - '244'
+      Content-Security-Policy:
+      - script-src 'self'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Mon, 07 Apr 2025 11:24:35 GMT
+      Expires:
+      - '-1'
+      Pragma:
+      - no-cache
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Cache:
+      - CONFIG_NOCACHE
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      X-MSEdge-Ref:
+      - 'Ref A: 8255E023EABB4B1FB45621EEA242DFC7 Ref B: MRS211050618025 Ref C: 2025-04-07T11:24:35Z'
+      X-XSS-Protection:
+      - 1; mode=block
+      x-ms-correlation-request-id:
+      - 3ada4fcb-d126-4815-a603-75907d9ca6d9
+      x-ms-current-utc-date:
+      - 4/7/2025 11:24:35 AM
+      x-ms-operation-identifier:
+      - tenantId=abd1cc82-252b-4d61-85a1-30a3cfee7b88,objectId=32c35796-3de1-4662-94eb-2a7092c97b34/israelcentral/5363a2db-b56f-4d1d-9328-eabe6086d708
+      x-ms-ratelimit-remaining-subscription-global-reads:
+      - '3748'
+      x-ms-ratelimit-remaining-subscription-reads:
+      - '248'
+      x-ms-request-id:
+      - 0dbdb7b3-b4e0-4465-8156-09fb58749350
+      x-ms-routing-request-id:
+      - ISRAELCENTRAL:20250407T112435Z:3ada4fcb-d126-4815-a603-75907d9ca6d9
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test/0.1.10
+    method: GET
+    uri: https://management.azure.com/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/providers/Microsoft.Fabric/locations/westeurope/operationstatuses/F43A2799-3F90-4F8F-B74D-D4ABA72D4199?api-version=2022-07-01-preview&t=638796218754630164&c=MIIH5zCCBs-gAwIBAgITOgTWw_CixDB5M0tRDAAEBNbD8DANBgkqhkiG9w0BAQsFADBEMRMwEQYKCZImiZPyLGQBGRYDR0JMMRMwEQYKCZImiZPyLGQBGRYDQU1FMRgwFgYDVQQDEw9BTUUgSU5GUkEgQ0EgMDEwHhcNMjUwMjA1MDYwMzM4WhcNMjYwMTMxMDYwMzM4WjBAMT4wPAYDVQQDEzVhc3luY29wZXJhdGlvbnNpZ25pbmdjZXJ0aWZpY2F0ZS5tYW5hZ2VtZW50LmF6dXJlLmNvbTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAKUqQWGa1z42tcQF-DR_GfohPjSJLzzrOoB6iSg6rWTxRhvHfldQyBcC3xcWCHropJ7pZ5mNz6PNbaqnZxCRR46qsC7Yt-mvu7PbSg-Cek5HJd0TbsoM53vX2eQirD59YwFduhPaip67CygLRftuVpbiU8_IyRTu-u4U20YtdjpTuXH11KURCMJGA5XYqPlvwwSXCBgi_C1GTX47lDBsuEN0qTtRQHS_ek-MEiFKdWr3nzkPo8WHbJxpH9mspQ3IdcwTSbIqC9JMkYZukKyXNSPSwpZpYiEmg4VT_AjVwTKrFy6EDH9ZATtk10ip09iCjaiRzjdTMUPSUYWZklDFYhECAwEAAaOCBNQwggTQMCcGCSsGAQQBgjcVCgQaMBgwCgYIKwYBBQUHAwEwCgYIKwYBBQUHAwIwPQYJKwYBBAGCNxUHBDAwLgYmKwYBBAGCNxUIhpDjDYTVtHiE8Ys-hZvdFs6dEoFggvX2K4Py0SACAWQCAQowggHaBggrBgEFBQcBAQSCAcwwggHIMGYGCCsGAQUFBzAChlpodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vcGtpaW5mcmEvQ2VydHMvQlkyUEtJSU5UQ0EwMS5BTUUuR0JMX0FNRSUyMElORlJBJTIwQ0ElMjAwMSg0KS5jcnQwVgYIKwYBBQUHMAKGSmh0dHA6Ly9jcmwxLmFtZS5nYmwvYWlhL0JZMlBLSUlOVENBMDEuQU1FLkdCTF9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3J0MFYGCCsGAQUFBzAChkpodHRwOi8vY3JsMi5hbWUuZ2JsL2FpYS9CWTJQS0lJTlRDQTAxLkFNRS5HQkxfQU1FJTIwSU5GUkElMjBDQSUyMDAxKDQpLmNydDBWBggrBgEFBQcwAoZKaHR0cDovL2NybDMuYW1lLmdibC9haWEvQlkyUEtJSU5UQ0EwMS5BTUUuR0JMX0FNRSUyMElORlJBJTIwQ0ElMjAwMSg0KS5jcnQwVgYIKwYBBQUHMAKGSmh0dHA6Ly9jcmw0LmFtZS5nYmwvYWlhL0JZMlBLSUlOVENBMDEuQU1FLkdCTF9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3J0MB0GA1UdDgQWBBQisbRQvrAefMEPMKyvaT1PVI9GyTAOBgNVHQ8BAf8EBAMCBaAwQAYDVR0RBDkwN4I1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wggE1BgNVHR8EggEsMIIBKDCCASSgggEgoIIBHIZCaHR0cDovL2NybC5taWNyb3NvZnQuY29tL3BraWluZnJhL0NSTC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JshjRodHRwOi8vY3JsMS5hbWUuZ2JsL2NybC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JshjRodHRwOi8vY3JsMi5hbWUuZ2JsL2NybC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JshjRodHRwOi8vY3JsMy5hbWUuZ2JsL2NybC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JshjRodHRwOi8vY3JsNC5hbWUuZ2JsL2NybC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JsMIGdBgNVHSAEgZUwgZIwDAYKKwYBBAGCN3sBATBmBgorBgEEAYI3ewICMFgwVgYIKwYBBQUHAgIwSh5IADMAMwBlADAAMQA5ADIAMQAtADQAZAA2ADQALQA0AGYAOABjAC0AYQAwADUANQAtADUAYgBkAGEAZgBmAGQANQBlADMAMwBkMAwGCisGAQQBgjd7AwIwDAYKKwYBBAGCN3sEAjAfBgNVHSMEGDAWgBTl2Ztn_PjsurvwwKidileIud8-YzAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDQYJKoZIhvcNAQELBQADggEBAGK8URvSRwObVbsCbUgrkRlQ-2UKTKNUvJlo6-EBMp-w1NI_xUhd6MomwZfvl23L3OEMSCwjgPSJB3lHE7gdpWurhGsPwRmrrYK-EWUDZyBmumk2zDGfZp-m6JqbxzGZnlFQj3ECr0kJIas4WkIjx2riHMfjn6HtgJZnsHJsl2onv4fsfeJ5grVLh1UcnnMOF4GvHmrMlqCIgW2NKOjkBQs3wByNyutZKqNb26SO9MCbxXTNvWJvZ3WCdBfikQRqyypFRP64GwGycQy9eLG_p2OLQ2myyospuUm3yDBHaXp_br7YlvKl1RzeA7HgcbdDaMLhmOgRlAoCq_muFttgeQY&s=g3GkC85738TyVyyFb6RGXlDbWByPdcgoAGElatVfCXNY6OfJq7htuulI_cpvnPYw_n_CQgmqw4itVQki3yiSBscIUDUr_EfPKkxlauZbOyBBQEOzXjvJCKGffHgTYP6pZ1N70wq2UBRO1OGgjpbRAm6Xv1CPrDe5vI3wocFRktO4habMklU7FUPVCKwkugGDsfEs8y9nZanCmyvnRvRQHjgqUcJB5uJRWEeXSOpaTyDvoNc5QCLPwydn012OJRRfzR8uaLkfKiCE8ekZxAWiHAwRI-GJUrf0oJQ2tMHk1Fr10Q2b2rb_KlbybJ507Nsj1tVVvOGCseODkesqH6Ib0A&h=k-4VWS84vb6Ez_yUSZYU0yHXW08kPLI3lfUa1A7Ngik
+  response:
+    body:
+      string: '{"id": "/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/locations/westeurope/operationstatuses/F43A2799-3F90-4F8F-B74D-D4ABA72D4199",
+        "name": "F43A2799-3F90-4F8F-B74D-D4ABA72D4199", "status": "Pausing", "startTime":
+        "2025-04-07T11:24:34.8570000Z"}'
+    headers:
+      Cache-Control:
+      - no-cache
+      Content-Length:
+      - '244'
+      Content-Security-Policy:
+      - script-src 'self'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Mon, 07 Apr 2025 11:24:36 GMT
+      Expires:
+      - '-1'
+      Pragma:
+      - no-cache
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Cache:
+      - CONFIG_NOCACHE
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      X-MSEdge-Ref:
+      - 'Ref A: 1FCB2BE0E9FE490A9E51EE21ED9B1350 Ref B: MRS211050618045 Ref C: 2025-04-07T11:24:36Z'
+      X-XSS-Protection:
+      - 1; mode=block
+      x-ms-correlation-request-id:
+      - 01e83292-95ae-4761-ae66-c59c752f0429
+      x-ms-current-utc-date:
+      - 4/7/2025 11:24:36 AM
+      x-ms-operation-identifier:
+      - tenantId=abd1cc82-252b-4d61-85a1-30a3cfee7b88,objectId=32c35796-3de1-4662-94eb-2a7092c97b34/israelcentral/67d76fe4-f752-4537-810f-1485f8cd92dd
+      x-ms-ratelimit-remaining-subscription-global-reads:
+      - '3747'
+      x-ms-ratelimit-remaining-subscription-reads:
+      - '247'
+      x-ms-request-id:
+      - b4c8b96f-302d-4521-a28e-2b6613a02255
+      x-ms-routing-request-id:
+      - ISRAELCENTRAL:20250407T112436Z:01e83292-95ae-4761-ae66-c59c752f0429
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test/0.1.10
+    method: GET
+    uri: https://management.azure.com/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/providers/Microsoft.Fabric/locations/westeurope/operationstatuses/F43A2799-3F90-4F8F-B74D-D4ABA72D4199?api-version=2022-07-01-preview&t=638796218754630164&c=MIIH5zCCBs-gAwIBAgITOgTWw_CixDB5M0tRDAAEBNbD8DANBgkqhkiG9w0BAQsFADBEMRMwEQYKCZImiZPyLGQBGRYDR0JMMRMwEQYKCZImiZPyLGQBGRYDQU1FMRgwFgYDVQQDEw9BTUUgSU5GUkEgQ0EgMDEwHhcNMjUwMjA1MDYwMzM4WhcNMjYwMTMxMDYwMzM4WjBAMT4wPAYDVQQDEzVhc3luY29wZXJhdGlvbnNpZ25pbmdjZXJ0aWZpY2F0ZS5tYW5hZ2VtZW50LmF6dXJlLmNvbTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAKUqQWGa1z42tcQF-DR_GfohPjSJLzzrOoB6iSg6rWTxRhvHfldQyBcC3xcWCHropJ7pZ5mNz6PNbaqnZxCRR46qsC7Yt-mvu7PbSg-Cek5HJd0TbsoM53vX2eQirD59YwFduhPaip67CygLRftuVpbiU8_IyRTu-u4U20YtdjpTuXH11KURCMJGA5XYqPlvwwSXCBgi_C1GTX47lDBsuEN0qTtRQHS_ek-MEiFKdWr3nzkPo8WHbJxpH9mspQ3IdcwTSbIqC9JMkYZukKyXNSPSwpZpYiEmg4VT_AjVwTKrFy6EDH9ZATtk10ip09iCjaiRzjdTMUPSUYWZklDFYhECAwEAAaOCBNQwggTQMCcGCSsGAQQBgjcVCgQaMBgwCgYIKwYBBQUHAwEwCgYIKwYBBQUHAwIwPQYJKwYBBAGCNxUHBDAwLgYmKwYBBAGCNxUIhpDjDYTVtHiE8Ys-hZvdFs6dEoFggvX2K4Py0SACAWQCAQowggHaBggrBgEFBQcBAQSCAcwwggHIMGYGCCsGAQUFBzAChlpodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vcGtpaW5mcmEvQ2VydHMvQlkyUEtJSU5UQ0EwMS5BTUUuR0JMX0FNRSUyMElORlJBJTIwQ0ElMjAwMSg0KS5jcnQwVgYIKwYBBQUHMAKGSmh0dHA6Ly9jcmwxLmFtZS5nYmwvYWlhL0JZMlBLSUlOVENBMDEuQU1FLkdCTF9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3J0MFYGCCsGAQUFBzAChkpodHRwOi8vY3JsMi5hbWUuZ2JsL2FpYS9CWTJQS0lJTlRDQTAxLkFNRS5HQkxfQU1FJTIwSU5GUkElMjBDQSUyMDAxKDQpLmNydDBWBggrBgEFBQcwAoZKaHR0cDovL2NybDMuYW1lLmdibC9haWEvQlkyUEtJSU5UQ0EwMS5BTUUuR0JMX0FNRSUyMElORlJBJTIwQ0ElMjAwMSg0KS5jcnQwVgYIKwYBBQUHMAKGSmh0dHA6Ly9jcmw0LmFtZS5nYmwvYWlhL0JZMlBLSUlOVENBMDEuQU1FLkdCTF9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3J0MB0GA1UdDgQWBBQisbRQvrAefMEPMKyvaT1PVI9GyTAOBgNVHQ8BAf8EBAMCBaAwQAYDVR0RBDkwN4I1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wggE1BgNVHR8EggEsMIIBKDCCASSgggEgoIIBHIZCaHR0cDovL2NybC5taWNyb3NvZnQuY29tL3BraWluZnJhL0NSTC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JshjRodHRwOi8vY3JsMS5hbWUuZ2JsL2NybC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JshjRodHRwOi8vY3JsMi5hbWUuZ2JsL2NybC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JshjRodHRwOi8vY3JsMy5hbWUuZ2JsL2NybC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JshjRodHRwOi8vY3JsNC5hbWUuZ2JsL2NybC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JsMIGdBgNVHSAEgZUwgZIwDAYKKwYBBAGCN3sBATBmBgorBgEEAYI3ewICMFgwVgYIKwYBBQUHAgIwSh5IADMAMwBlADAAMQA5ADIAMQAtADQAZAA2ADQALQA0AGYAOABjAC0AYQAwADUANQAtADUAYgBkAGEAZgBmAGQANQBlADMAMwBkMAwGCisGAQQBgjd7AwIwDAYKKwYBBAGCN3sEAjAfBgNVHSMEGDAWgBTl2Ztn_PjsurvwwKidileIud8-YzAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDQYJKoZIhvcNAQELBQADggEBAGK8URvSRwObVbsCbUgrkRlQ-2UKTKNUvJlo6-EBMp-w1NI_xUhd6MomwZfvl23L3OEMSCwjgPSJB3lHE7gdpWurhGsPwRmrrYK-EWUDZyBmumk2zDGfZp-m6JqbxzGZnlFQj3ECr0kJIas4WkIjx2riHMfjn6HtgJZnsHJsl2onv4fsfeJ5grVLh1UcnnMOF4GvHmrMlqCIgW2NKOjkBQs3wByNyutZKqNb26SO9MCbxXTNvWJvZ3WCdBfikQRqyypFRP64GwGycQy9eLG_p2OLQ2myyospuUm3yDBHaXp_br7YlvKl1RzeA7HgcbdDaMLhmOgRlAoCq_muFttgeQY&s=g3GkC85738TyVyyFb6RGXlDbWByPdcgoAGElatVfCXNY6OfJq7htuulI_cpvnPYw_n_CQgmqw4itVQki3yiSBscIUDUr_EfPKkxlauZbOyBBQEOzXjvJCKGffHgTYP6pZ1N70wq2UBRO1OGgjpbRAm6Xv1CPrDe5vI3wocFRktO4habMklU7FUPVCKwkugGDsfEs8y9nZanCmyvnRvRQHjgqUcJB5uJRWEeXSOpaTyDvoNc5QCLPwydn012OJRRfzR8uaLkfKiCE8ekZxAWiHAwRI-GJUrf0oJQ2tMHk1Fr10Q2b2rb_KlbybJ507Nsj1tVVvOGCseODkesqH6Ib0A&h=k-4VWS84vb6Ez_yUSZYU0yHXW08kPLI3lfUa1A7Ngik
+  response:
+    body:
+      string: '{"id": "/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/locations/westeurope/operationstatuses/F43A2799-3F90-4F8F-B74D-D4ABA72D4199",
+        "name": "F43A2799-3F90-4F8F-B74D-D4ABA72D4199", "status": "Pausing", "startTime":
+        "2025-04-07T11:24:34.8570000Z"}'
+    headers:
+      Cache-Control:
+      - no-cache
+      Content-Length:
+      - '244'
+      Content-Security-Policy:
+      - script-src 'self'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Mon, 07 Apr 2025 11:24:37 GMT
+      Expires:
+      - '-1'
+      Pragma:
+      - no-cache
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Cache:
+      - CONFIG_NOCACHE
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      X-MSEdge-Ref:
+      - 'Ref A: 8878AE2BAC81413F80A275FB341D3126 Ref B: MRS211050315051 Ref C: 2025-04-07T11:24:37Z'
+      X-XSS-Protection:
+      - 1; mode=block
+      x-ms-correlation-request-id:
+      - 62b90000-316f-4bb4-9459-1ea205b25bdb
+      x-ms-current-utc-date:
+      - 4/7/2025 11:24:37 AM
+      x-ms-operation-identifier:
+      - tenantId=abd1cc82-252b-4d61-85a1-30a3cfee7b88,objectId=32c35796-3de1-4662-94eb-2a7092c97b34/israelcentral/8a4a9671-d55b-4ca5-9b92-f9054f572644
+      x-ms-ratelimit-remaining-subscription-global-reads:
+      - '3749'
+      x-ms-ratelimit-remaining-subscription-reads:
+      - '249'
+      x-ms-request-id:
+      - 3a142a52-369c-470b-ac4b-db0e5b9b8bf8
+      x-ms-routing-request-id:
+      - ISRAELCENTRAL:20250407T112437Z:62b90000-316f-4bb4-9459-1ea205b25bdb
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test/0.1.10
+    method: GET
+    uri: https://management.azure.com/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/providers/Microsoft.Fabric/locations/westeurope/operationstatuses/F43A2799-3F90-4F8F-B74D-D4ABA72D4199?api-version=2022-07-01-preview&t=638796218754630164&c=MIIH5zCCBs-gAwIBAgITOgTWw_CixDB5M0tRDAAEBNbD8DANBgkqhkiG9w0BAQsFADBEMRMwEQYKCZImiZPyLGQBGRYDR0JMMRMwEQYKCZImiZPyLGQBGRYDQU1FMRgwFgYDVQQDEw9BTUUgSU5GUkEgQ0EgMDEwHhcNMjUwMjA1MDYwMzM4WhcNMjYwMTMxMDYwMzM4WjBAMT4wPAYDVQQDEzVhc3luY29wZXJhdGlvbnNpZ25pbmdjZXJ0aWZpY2F0ZS5tYW5hZ2VtZW50LmF6dXJlLmNvbTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAKUqQWGa1z42tcQF-DR_GfohPjSJLzzrOoB6iSg6rWTxRhvHfldQyBcC3xcWCHropJ7pZ5mNz6PNbaqnZxCRR46qsC7Yt-mvu7PbSg-Cek5HJd0TbsoM53vX2eQirD59YwFduhPaip67CygLRftuVpbiU8_IyRTu-u4U20YtdjpTuXH11KURCMJGA5XYqPlvwwSXCBgi_C1GTX47lDBsuEN0qTtRQHS_ek-MEiFKdWr3nzkPo8WHbJxpH9mspQ3IdcwTSbIqC9JMkYZukKyXNSPSwpZpYiEmg4VT_AjVwTKrFy6EDH9ZATtk10ip09iCjaiRzjdTMUPSUYWZklDFYhECAwEAAaOCBNQwggTQMCcGCSsGAQQBgjcVCgQaMBgwCgYIKwYBBQUHAwEwCgYIKwYBBQUHAwIwPQYJKwYBBAGCNxUHBDAwLgYmKwYBBAGCNxUIhpDjDYTVtHiE8Ys-hZvdFs6dEoFggvX2K4Py0SACAWQCAQowggHaBggrBgEFBQcBAQSCAcwwggHIMGYGCCsGAQUFBzAChlpodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vcGtpaW5mcmEvQ2VydHMvQlkyUEtJSU5UQ0EwMS5BTUUuR0JMX0FNRSUyMElORlJBJTIwQ0ElMjAwMSg0KS5jcnQwVgYIKwYBBQUHMAKGSmh0dHA6Ly9jcmwxLmFtZS5nYmwvYWlhL0JZMlBLSUlOVENBMDEuQU1FLkdCTF9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3J0MFYGCCsGAQUFBzAChkpodHRwOi8vY3JsMi5hbWUuZ2JsL2FpYS9CWTJQS0lJTlRDQTAxLkFNRS5HQkxfQU1FJTIwSU5GUkElMjBDQSUyMDAxKDQpLmNydDBWBggrBgEFBQcwAoZKaHR0cDovL2NybDMuYW1lLmdibC9haWEvQlkyUEtJSU5UQ0EwMS5BTUUuR0JMX0FNRSUyMElORlJBJTIwQ0ElMjAwMSg0KS5jcnQwVgYIKwYBBQUHMAKGSmh0dHA6Ly9jcmw0LmFtZS5nYmwvYWlhL0JZMlBLSUlOVENBMDEuQU1FLkdCTF9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3J0MB0GA1UdDgQWBBQisbRQvrAefMEPMKyvaT1PVI9GyTAOBgNVHQ8BAf8EBAMCBaAwQAYDVR0RBDkwN4I1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wggE1BgNVHR8EggEsMIIBKDCCASSgggEgoIIBHIZCaHR0cDovL2NybC5taWNyb3NvZnQuY29tL3BraWluZnJhL0NSTC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JshjRodHRwOi8vY3JsMS5hbWUuZ2JsL2NybC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JshjRodHRwOi8vY3JsMi5hbWUuZ2JsL2NybC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JshjRodHRwOi8vY3JsMy5hbWUuZ2JsL2NybC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JshjRodHRwOi8vY3JsNC5hbWUuZ2JsL2NybC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JsMIGdBgNVHSAEgZUwgZIwDAYKKwYBBAGCN3sBATBmBgorBgEEAYI3ewICMFgwVgYIKwYBBQUHAgIwSh5IADMAMwBlADAAMQA5ADIAMQAtADQAZAA2ADQALQA0AGYAOABjAC0AYQAwADUANQAtADUAYgBkAGEAZgBmAGQANQBlADMAMwBkMAwGCisGAQQBgjd7AwIwDAYKKwYBBAGCN3sEAjAfBgNVHSMEGDAWgBTl2Ztn_PjsurvwwKidileIud8-YzAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDQYJKoZIhvcNAQELBQADggEBAGK8URvSRwObVbsCbUgrkRlQ-2UKTKNUvJlo6-EBMp-w1NI_xUhd6MomwZfvl23L3OEMSCwjgPSJB3lHE7gdpWurhGsPwRmrrYK-EWUDZyBmumk2zDGfZp-m6JqbxzGZnlFQj3ECr0kJIas4WkIjx2riHMfjn6HtgJZnsHJsl2onv4fsfeJ5grVLh1UcnnMOF4GvHmrMlqCIgW2NKOjkBQs3wByNyutZKqNb26SO9MCbxXTNvWJvZ3WCdBfikQRqyypFRP64GwGycQy9eLG_p2OLQ2myyospuUm3yDBHaXp_br7YlvKl1RzeA7HgcbdDaMLhmOgRlAoCq_muFttgeQY&s=g3GkC85738TyVyyFb6RGXlDbWByPdcgoAGElatVfCXNY6OfJq7htuulI_cpvnPYw_n_CQgmqw4itVQki3yiSBscIUDUr_EfPKkxlauZbOyBBQEOzXjvJCKGffHgTYP6pZ1N70wq2UBRO1OGgjpbRAm6Xv1CPrDe5vI3wocFRktO4habMklU7FUPVCKwkugGDsfEs8y9nZanCmyvnRvRQHjgqUcJB5uJRWEeXSOpaTyDvoNc5QCLPwydn012OJRRfzR8uaLkfKiCE8ekZxAWiHAwRI-GJUrf0oJQ2tMHk1Fr10Q2b2rb_KlbybJ507Nsj1tVVvOGCseODkesqH6Ib0A&h=k-4VWS84vb6Ez_yUSZYU0yHXW08kPLI3lfUa1A7Ngik
+  response:
+    body:
+      string: '{"id": "/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/locations/westeurope/operationstatuses/F43A2799-3F90-4F8F-B74D-D4ABA72D4199",
+        "name": "F43A2799-3F90-4F8F-B74D-D4ABA72D4199", "status": "Pausing", "startTime":
+        "2025-04-07T11:24:34.8570000Z"}'
+    headers:
+      Cache-Control:
+      - no-cache
+      Content-Length:
+      - '244'
+      Content-Security-Policy:
+      - script-src 'self'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Mon, 07 Apr 2025 11:24:38 GMT
+      Expires:
+      - '-1'
+      Pragma:
+      - no-cache
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Cache:
+      - CONFIG_NOCACHE
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      X-MSEdge-Ref:
+      - 'Ref A: 283951D525C44D2FB3031C9A21839E47 Ref B: MRS211050619019 Ref C: 2025-04-07T11:24:39Z'
+      X-XSS-Protection:
+      - 1; mode=block
+      x-ms-correlation-request-id:
+      - 06fb848e-0b51-42b2-b816-430d68cc23a2
+      x-ms-current-utc-date:
+      - 4/7/2025 11:24:39 AM
+      x-ms-operation-identifier:
+      - tenantId=abd1cc82-252b-4d61-85a1-30a3cfee7b88,objectId=32c35796-3de1-4662-94eb-2a7092c97b34/israelcentral/2e9bc151-f531-4c85-91ee-3e8daf4613db
+      x-ms-ratelimit-remaining-subscription-global-reads:
+      - '3746'
+      x-ms-ratelimit-remaining-subscription-reads:
+      - '246'
+      x-ms-request-id:
+      - 3730484a-baeb-434d-b0db-c4ded78fb4cd
+      x-ms-routing-request-id:
+      - ISRAELCENTRAL:20250407T112439Z:06fb848e-0b51-42b2-b816-430d68cc23a2
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test/0.1.10
+    method: GET
+    uri: https://management.azure.com/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/providers/Microsoft.Fabric/locations/westeurope/operationstatuses/F43A2799-3F90-4F8F-B74D-D4ABA72D4199?api-version=2022-07-01-preview&t=638796218754630164&c=MIIH5zCCBs-gAwIBAgITOgTWw_CixDB5M0tRDAAEBNbD8DANBgkqhkiG9w0BAQsFADBEMRMwEQYKCZImiZPyLGQBGRYDR0JMMRMwEQYKCZImiZPyLGQBGRYDQU1FMRgwFgYDVQQDEw9BTUUgSU5GUkEgQ0EgMDEwHhcNMjUwMjA1MDYwMzM4WhcNMjYwMTMxMDYwMzM4WjBAMT4wPAYDVQQDEzVhc3luY29wZXJhdGlvbnNpZ25pbmdjZXJ0aWZpY2F0ZS5tYW5hZ2VtZW50LmF6dXJlLmNvbTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAKUqQWGa1z42tcQF-DR_GfohPjSJLzzrOoB6iSg6rWTxRhvHfldQyBcC3xcWCHropJ7pZ5mNz6PNbaqnZxCRR46qsC7Yt-mvu7PbSg-Cek5HJd0TbsoM53vX2eQirD59YwFduhPaip67CygLRftuVpbiU8_IyRTu-u4U20YtdjpTuXH11KURCMJGA5XYqPlvwwSXCBgi_C1GTX47lDBsuEN0qTtRQHS_ek-MEiFKdWr3nzkPo8WHbJxpH9mspQ3IdcwTSbIqC9JMkYZukKyXNSPSwpZpYiEmg4VT_AjVwTKrFy6EDH9ZATtk10ip09iCjaiRzjdTMUPSUYWZklDFYhECAwEAAaOCBNQwggTQMCcGCSsGAQQBgjcVCgQaMBgwCgYIKwYBBQUHAwEwCgYIKwYBBQUHAwIwPQYJKwYBBAGCNxUHBDAwLgYmKwYBBAGCNxUIhpDjDYTVtHiE8Ys-hZvdFs6dEoFggvX2K4Py0SACAWQCAQowggHaBggrBgEFBQcBAQSCAcwwggHIMGYGCCsGAQUFBzAChlpodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vcGtpaW5mcmEvQ2VydHMvQlkyUEtJSU5UQ0EwMS5BTUUuR0JMX0FNRSUyMElORlJBJTIwQ0ElMjAwMSg0KS5jcnQwVgYIKwYBBQUHMAKGSmh0dHA6Ly9jcmwxLmFtZS5nYmwvYWlhL0JZMlBLSUlOVENBMDEuQU1FLkdCTF9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3J0MFYGCCsGAQUFBzAChkpodHRwOi8vY3JsMi5hbWUuZ2JsL2FpYS9CWTJQS0lJTlRDQTAxLkFNRS5HQkxfQU1FJTIwSU5GUkElMjBDQSUyMDAxKDQpLmNydDBWBggrBgEFBQcwAoZKaHR0cDovL2NybDMuYW1lLmdibC9haWEvQlkyUEtJSU5UQ0EwMS5BTUUuR0JMX0FNRSUyMElORlJBJTIwQ0ElMjAwMSg0KS5jcnQwVgYIKwYBBQUHMAKGSmh0dHA6Ly9jcmw0LmFtZS5nYmwvYWlhL0JZMlBLSUlOVENBMDEuQU1FLkdCTF9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3J0MB0GA1UdDgQWBBQisbRQvrAefMEPMKyvaT1PVI9GyTAOBgNVHQ8BAf8EBAMCBaAwQAYDVR0RBDkwN4I1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wggE1BgNVHR8EggEsMIIBKDCCASSgggEgoIIBHIZCaHR0cDovL2NybC5taWNyb3NvZnQuY29tL3BraWluZnJhL0NSTC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JshjRodHRwOi8vY3JsMS5hbWUuZ2JsL2NybC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JshjRodHRwOi8vY3JsMi5hbWUuZ2JsL2NybC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JshjRodHRwOi8vY3JsMy5hbWUuZ2JsL2NybC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JshjRodHRwOi8vY3JsNC5hbWUuZ2JsL2NybC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JsMIGdBgNVHSAEgZUwgZIwDAYKKwYBBAGCN3sBATBmBgorBgEEAYI3ewICMFgwVgYIKwYBBQUHAgIwSh5IADMAMwBlADAAMQA5ADIAMQAtADQAZAA2ADQALQA0AGYAOABjAC0AYQAwADUANQAtADUAYgBkAGEAZgBmAGQANQBlADMAMwBkMAwGCisGAQQBgjd7AwIwDAYKKwYBBAGCN3sEAjAfBgNVHSMEGDAWgBTl2Ztn_PjsurvwwKidileIud8-YzAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDQYJKoZIhvcNAQELBQADggEBAGK8URvSRwObVbsCbUgrkRlQ-2UKTKNUvJlo6-EBMp-w1NI_xUhd6MomwZfvl23L3OEMSCwjgPSJB3lHE7gdpWurhGsPwRmrrYK-EWUDZyBmumk2zDGfZp-m6JqbxzGZnlFQj3ECr0kJIas4WkIjx2riHMfjn6HtgJZnsHJsl2onv4fsfeJ5grVLh1UcnnMOF4GvHmrMlqCIgW2NKOjkBQs3wByNyutZKqNb26SO9MCbxXTNvWJvZ3WCdBfikQRqyypFRP64GwGycQy9eLG_p2OLQ2myyospuUm3yDBHaXp_br7YlvKl1RzeA7HgcbdDaMLhmOgRlAoCq_muFttgeQY&s=g3GkC85738TyVyyFb6RGXlDbWByPdcgoAGElatVfCXNY6OfJq7htuulI_cpvnPYw_n_CQgmqw4itVQki3yiSBscIUDUr_EfPKkxlauZbOyBBQEOzXjvJCKGffHgTYP6pZ1N70wq2UBRO1OGgjpbRAm6Xv1CPrDe5vI3wocFRktO4habMklU7FUPVCKwkugGDsfEs8y9nZanCmyvnRvRQHjgqUcJB5uJRWEeXSOpaTyDvoNc5QCLPwydn012OJRRfzR8uaLkfKiCE8ekZxAWiHAwRI-GJUrf0oJQ2tMHk1Fr10Q2b2rb_KlbybJ507Nsj1tVVvOGCseODkesqH6Ib0A&h=k-4VWS84vb6Ez_yUSZYU0yHXW08kPLI3lfUa1A7Ngik
+  response:
+    body:
+      string: '{"id": "/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/locations/westeurope/operationstatuses/F43A2799-3F90-4F8F-B74D-D4ABA72D4199",
+        "name": "F43A2799-3F90-4F8F-B74D-D4ABA72D4199", "status": "Pausing", "startTime":
+        "2025-04-07T11:24:34.8570000Z"}'
+    headers:
+      Cache-Control:
+      - no-cache
+      Content-Length:
+      - '244'
+      Content-Security-Policy:
+      - script-src 'self'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Mon, 07 Apr 2025 11:24:42 GMT
+      Expires:
+      - '-1'
+      Pragma:
+      - no-cache
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Cache:
+      - CONFIG_NOCACHE
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      X-MSEdge-Ref:
+      - 'Ref A: 982DFE5D9AAC49E08E67A118CD521640 Ref B: MRS211050619039 Ref C: 2025-04-07T11:24:43Z'
+      X-XSS-Protection:
+      - 1; mode=block
+      x-ms-correlation-request-id:
+      - 4214dad6-c867-46b8-a9ac-777b6aaa430e
+      x-ms-current-utc-date:
+      - 4/7/2025 11:24:43 AM
+      x-ms-operation-identifier:
+      - tenantId=abd1cc82-252b-4d61-85a1-30a3cfee7b88,objectId=32c35796-3de1-4662-94eb-2a7092c97b34/israelcentral/1021687c-d526-4176-b86b-be78eb1fba22
+      x-ms-ratelimit-remaining-subscription-global-reads:
+      - '3749'
+      x-ms-ratelimit-remaining-subscription-reads:
+      - '249'
+      x-ms-request-id:
+      - 790eb806-8bdf-45dd-945b-3524522cd65f
+      x-ms-routing-request-id:
+      - ISRAELCENTRAL:20250407T112443Z:4214dad6-c867-46b8-a9ac-777b6aaa430e
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test/0.1.10
+    method: GET
+    uri: https://management.azure.com/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/providers/Microsoft.Fabric/locations/westeurope/operationstatuses/F43A2799-3F90-4F8F-B74D-D4ABA72D4199?api-version=2022-07-01-preview&t=638796218754630164&c=MIIH5zCCBs-gAwIBAgITOgTWw_CixDB5M0tRDAAEBNbD8DANBgkqhkiG9w0BAQsFADBEMRMwEQYKCZImiZPyLGQBGRYDR0JMMRMwEQYKCZImiZPyLGQBGRYDQU1FMRgwFgYDVQQDEw9BTUUgSU5GUkEgQ0EgMDEwHhcNMjUwMjA1MDYwMzM4WhcNMjYwMTMxMDYwMzM4WjBAMT4wPAYDVQQDEzVhc3luY29wZXJhdGlvbnNpZ25pbmdjZXJ0aWZpY2F0ZS5tYW5hZ2VtZW50LmF6dXJlLmNvbTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAKUqQWGa1z42tcQF-DR_GfohPjSJLzzrOoB6iSg6rWTxRhvHfldQyBcC3xcWCHropJ7pZ5mNz6PNbaqnZxCRR46qsC7Yt-mvu7PbSg-Cek5HJd0TbsoM53vX2eQirD59YwFduhPaip67CygLRftuVpbiU8_IyRTu-u4U20YtdjpTuXH11KURCMJGA5XYqPlvwwSXCBgi_C1GTX47lDBsuEN0qTtRQHS_ek-MEiFKdWr3nzkPo8WHbJxpH9mspQ3IdcwTSbIqC9JMkYZukKyXNSPSwpZpYiEmg4VT_AjVwTKrFy6EDH9ZATtk10ip09iCjaiRzjdTMUPSUYWZklDFYhECAwEAAaOCBNQwggTQMCcGCSsGAQQBgjcVCgQaMBgwCgYIKwYBBQUHAwEwCgYIKwYBBQUHAwIwPQYJKwYBBAGCNxUHBDAwLgYmKwYBBAGCNxUIhpDjDYTVtHiE8Ys-hZvdFs6dEoFggvX2K4Py0SACAWQCAQowggHaBggrBgEFBQcBAQSCAcwwggHIMGYGCCsGAQUFBzAChlpodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vcGtpaW5mcmEvQ2VydHMvQlkyUEtJSU5UQ0EwMS5BTUUuR0JMX0FNRSUyMElORlJBJTIwQ0ElMjAwMSg0KS5jcnQwVgYIKwYBBQUHMAKGSmh0dHA6Ly9jcmwxLmFtZS5nYmwvYWlhL0JZMlBLSUlOVENBMDEuQU1FLkdCTF9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3J0MFYGCCsGAQUFBzAChkpodHRwOi8vY3JsMi5hbWUuZ2JsL2FpYS9CWTJQS0lJTlRDQTAxLkFNRS5HQkxfQU1FJTIwSU5GUkElMjBDQSUyMDAxKDQpLmNydDBWBggrBgEFBQcwAoZKaHR0cDovL2NybDMuYW1lLmdibC9haWEvQlkyUEtJSU5UQ0EwMS5BTUUuR0JMX0FNRSUyMElORlJBJTIwQ0ElMjAwMSg0KS5jcnQwVgYIKwYBBQUHMAKGSmh0dHA6Ly9jcmw0LmFtZS5nYmwvYWlhL0JZMlBLSUlOVENBMDEuQU1FLkdCTF9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3J0MB0GA1UdDgQWBBQisbRQvrAefMEPMKyvaT1PVI9GyTAOBgNVHQ8BAf8EBAMCBaAwQAYDVR0RBDkwN4I1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wggE1BgNVHR8EggEsMIIBKDCCASSgggEgoIIBHIZCaHR0cDovL2NybC5taWNyb3NvZnQuY29tL3BraWluZnJhL0NSTC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JshjRodHRwOi8vY3JsMS5hbWUuZ2JsL2NybC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JshjRodHRwOi8vY3JsMi5hbWUuZ2JsL2NybC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JshjRodHRwOi8vY3JsMy5hbWUuZ2JsL2NybC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JshjRodHRwOi8vY3JsNC5hbWUuZ2JsL2NybC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JsMIGdBgNVHSAEgZUwgZIwDAYKKwYBBAGCN3sBATBmBgorBgEEAYI3ewICMFgwVgYIKwYBBQUHAgIwSh5IADMAMwBlADAAMQA5ADIAMQAtADQAZAA2ADQALQA0AGYAOABjAC0AYQAwADUANQAtADUAYgBkAGEAZgBmAGQANQBlADMAMwBkMAwGCisGAQQBgjd7AwIwDAYKKwYBBAGCN3sEAjAfBgNVHSMEGDAWgBTl2Ztn_PjsurvwwKidileIud8-YzAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDQYJKoZIhvcNAQELBQADggEBAGK8URvSRwObVbsCbUgrkRlQ-2UKTKNUvJlo6-EBMp-w1NI_xUhd6MomwZfvl23L3OEMSCwjgPSJB3lHE7gdpWurhGsPwRmrrYK-EWUDZyBmumk2zDGfZp-m6JqbxzGZnlFQj3ECr0kJIas4WkIjx2riHMfjn6HtgJZnsHJsl2onv4fsfeJ5grVLh1UcnnMOF4GvHmrMlqCIgW2NKOjkBQs3wByNyutZKqNb26SO9MCbxXTNvWJvZ3WCdBfikQRqyypFRP64GwGycQy9eLG_p2OLQ2myyospuUm3yDBHaXp_br7YlvKl1RzeA7HgcbdDaMLhmOgRlAoCq_muFttgeQY&s=g3GkC85738TyVyyFb6RGXlDbWByPdcgoAGElatVfCXNY6OfJq7htuulI_cpvnPYw_n_CQgmqw4itVQki3yiSBscIUDUr_EfPKkxlauZbOyBBQEOzXjvJCKGffHgTYP6pZ1N70wq2UBRO1OGgjpbRAm6Xv1CPrDe5vI3wocFRktO4habMklU7FUPVCKwkugGDsfEs8y9nZanCmyvnRvRQHjgqUcJB5uJRWEeXSOpaTyDvoNc5QCLPwydn012OJRRfzR8uaLkfKiCE8ekZxAWiHAwRI-GJUrf0oJQ2tMHk1Fr10Q2b2rb_KlbybJ507Nsj1tVVvOGCseODkesqH6Ib0A&h=k-4VWS84vb6Ez_yUSZYU0yHXW08kPLI3lfUa1A7Ngik
+  response:
+    body:
+      string: '{"id": "/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/locations/westeurope/operationstatuses/F43A2799-3F90-4F8F-B74D-D4ABA72D4199",
+        "name": "F43A2799-3F90-4F8F-B74D-D4ABA72D4199", "status": "Pausing", "startTime":
+        "2025-04-07T11:24:34.8570000Z"}'
+    headers:
+      Cache-Control:
+      - no-cache
+      Content-Length:
+      - '244'
+      Content-Security-Policy:
+      - script-src 'self'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Mon, 07 Apr 2025 11:24:50 GMT
+      Expires:
+      - '-1'
+      Pragma:
+      - no-cache
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Cache:
+      - CONFIG_NOCACHE
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      X-MSEdge-Ref:
+      - 'Ref A: 6FAC0357931A430D83247E0FC01FA92D Ref B: MRS211050313047 Ref C: 2025-04-07T11:24:51Z'
+      X-XSS-Protection:
+      - 1; mode=block
+      x-ms-correlation-request-id:
+      - f414c8d2-0f46-422d-b630-e3cefd32a521
+      x-ms-current-utc-date:
+      - 4/7/2025 11:24:51 AM
+      x-ms-operation-identifier:
+      - tenantId=abd1cc82-252b-4d61-85a1-30a3cfee7b88,objectId=32c35796-3de1-4662-94eb-2a7092c97b34/israelcentral/39d1ae1b-c767-420e-bb41-bad62f6b7680
+      x-ms-ratelimit-remaining-subscription-global-reads:
+      - '3749'
+      x-ms-ratelimit-remaining-subscription-reads:
+      - '249'
+      x-ms-request-id:
+      - ac928ab8-ac58-4718-8d1b-e91bacde57c6
+      x-ms-routing-request-id:
+      - ISRAELCENTRAL:20250407T112451Z:f414c8d2-0f46-422d-b630-e3cefd32a521
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test/0.1.10
+    method: GET
+    uri: https://management.azure.com/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/providers/Microsoft.Fabric/locations/westeurope/operationstatuses/F43A2799-3F90-4F8F-B74D-D4ABA72D4199?api-version=2022-07-01-preview&t=638796218754630164&c=MIIH5zCCBs-gAwIBAgITOgTWw_CixDB5M0tRDAAEBNbD8DANBgkqhkiG9w0BAQsFADBEMRMwEQYKCZImiZPyLGQBGRYDR0JMMRMwEQYKCZImiZPyLGQBGRYDQU1FMRgwFgYDVQQDEw9BTUUgSU5GUkEgQ0EgMDEwHhcNMjUwMjA1MDYwMzM4WhcNMjYwMTMxMDYwMzM4WjBAMT4wPAYDVQQDEzVhc3luY29wZXJhdGlvbnNpZ25pbmdjZXJ0aWZpY2F0ZS5tYW5hZ2VtZW50LmF6dXJlLmNvbTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAKUqQWGa1z42tcQF-DR_GfohPjSJLzzrOoB6iSg6rWTxRhvHfldQyBcC3xcWCHropJ7pZ5mNz6PNbaqnZxCRR46qsC7Yt-mvu7PbSg-Cek5HJd0TbsoM53vX2eQirD59YwFduhPaip67CygLRftuVpbiU8_IyRTu-u4U20YtdjpTuXH11KURCMJGA5XYqPlvwwSXCBgi_C1GTX47lDBsuEN0qTtRQHS_ek-MEiFKdWr3nzkPo8WHbJxpH9mspQ3IdcwTSbIqC9JMkYZukKyXNSPSwpZpYiEmg4VT_AjVwTKrFy6EDH9ZATtk10ip09iCjaiRzjdTMUPSUYWZklDFYhECAwEAAaOCBNQwggTQMCcGCSsGAQQBgjcVCgQaMBgwCgYIKwYBBQUHAwEwCgYIKwYBBQUHAwIwPQYJKwYBBAGCNxUHBDAwLgYmKwYBBAGCNxUIhpDjDYTVtHiE8Ys-hZvdFs6dEoFggvX2K4Py0SACAWQCAQowggHaBggrBgEFBQcBAQSCAcwwggHIMGYGCCsGAQUFBzAChlpodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vcGtpaW5mcmEvQ2VydHMvQlkyUEtJSU5UQ0EwMS5BTUUuR0JMX0FNRSUyMElORlJBJTIwQ0ElMjAwMSg0KS5jcnQwVgYIKwYBBQUHMAKGSmh0dHA6Ly9jcmwxLmFtZS5nYmwvYWlhL0JZMlBLSUlOVENBMDEuQU1FLkdCTF9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3J0MFYGCCsGAQUFBzAChkpodHRwOi8vY3JsMi5hbWUuZ2JsL2FpYS9CWTJQS0lJTlRDQTAxLkFNRS5HQkxfQU1FJTIwSU5GUkElMjBDQSUyMDAxKDQpLmNydDBWBggrBgEFBQcwAoZKaHR0cDovL2NybDMuYW1lLmdibC9haWEvQlkyUEtJSU5UQ0EwMS5BTUUuR0JMX0FNRSUyMElORlJBJTIwQ0ElMjAwMSg0KS5jcnQwVgYIKwYBBQUHMAKGSmh0dHA6Ly9jcmw0LmFtZS5nYmwvYWlhL0JZMlBLSUlOVENBMDEuQU1FLkdCTF9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3J0MB0GA1UdDgQWBBQisbRQvrAefMEPMKyvaT1PVI9GyTAOBgNVHQ8BAf8EBAMCBaAwQAYDVR0RBDkwN4I1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wggE1BgNVHR8EggEsMIIBKDCCASSgggEgoIIBHIZCaHR0cDovL2NybC5taWNyb3NvZnQuY29tL3BraWluZnJhL0NSTC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JshjRodHRwOi8vY3JsMS5hbWUuZ2JsL2NybC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JshjRodHRwOi8vY3JsMi5hbWUuZ2JsL2NybC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JshjRodHRwOi8vY3JsMy5hbWUuZ2JsL2NybC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JshjRodHRwOi8vY3JsNC5hbWUuZ2JsL2NybC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JsMIGdBgNVHSAEgZUwgZIwDAYKKwYBBAGCN3sBATBmBgorBgEEAYI3ewICMFgwVgYIKwYBBQUHAgIwSh5IADMAMwBlADAAMQA5ADIAMQAtADQAZAA2ADQALQA0AGYAOABjAC0AYQAwADUANQAtADUAYgBkAGEAZgBmAGQANQBlADMAMwBkMAwGCisGAQQBgjd7AwIwDAYKKwYBBAGCN3sEAjAfBgNVHSMEGDAWgBTl2Ztn_PjsurvwwKidileIud8-YzAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDQYJKoZIhvcNAQELBQADggEBAGK8URvSRwObVbsCbUgrkRlQ-2UKTKNUvJlo6-EBMp-w1NI_xUhd6MomwZfvl23L3OEMSCwjgPSJB3lHE7gdpWurhGsPwRmrrYK-EWUDZyBmumk2zDGfZp-m6JqbxzGZnlFQj3ECr0kJIas4WkIjx2riHMfjn6HtgJZnsHJsl2onv4fsfeJ5grVLh1UcnnMOF4GvHmrMlqCIgW2NKOjkBQs3wByNyutZKqNb26SO9MCbxXTNvWJvZ3WCdBfikQRqyypFRP64GwGycQy9eLG_p2OLQ2myyospuUm3yDBHaXp_br7YlvKl1RzeA7HgcbdDaMLhmOgRlAoCq_muFttgeQY&s=g3GkC85738TyVyyFb6RGXlDbWByPdcgoAGElatVfCXNY6OfJq7htuulI_cpvnPYw_n_CQgmqw4itVQki3yiSBscIUDUr_EfPKkxlauZbOyBBQEOzXjvJCKGffHgTYP6pZ1N70wq2UBRO1OGgjpbRAm6Xv1CPrDe5vI3wocFRktO4habMklU7FUPVCKwkugGDsfEs8y9nZanCmyvnRvRQHjgqUcJB5uJRWEeXSOpaTyDvoNc5QCLPwydn012OJRRfzR8uaLkfKiCE8ekZxAWiHAwRI-GJUrf0oJQ2tMHk1Fr10Q2b2rb_KlbybJ507Nsj1tVVvOGCseODkesqH6Ib0A&h=k-4VWS84vb6Ez_yUSZYU0yHXW08kPLI3lfUa1A7Ngik
+  response:
+    body:
+      string: '{"id": "/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/locations/westeurope/operationstatuses/F43A2799-3F90-4F8F-B74D-D4ABA72D4199",
+        "name": "F43A2799-3F90-4F8F-B74D-D4ABA72D4199", "status": "Succeeded", "startTime":
+        "2025-04-07T11:24:34.8570000Z", "endTime": "2025-04-07T11:24:52.2370000Z"}'
+    headers:
+      Cache-Control:
+      - no-cache
+      Content-Length:
+      - '287'
+      Content-Security-Policy:
+      - script-src 'self'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Mon, 07 Apr 2025 11:25:06 GMT
+      Expires:
+      - '-1'
+      Pragma:
+      - no-cache
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Cache:
+      - CONFIG_NOCACHE
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      X-MSEdge-Ref:
+      - 'Ref A: E07783D3396A4E77933FFDEB4B4B1EF2 Ref B: MRS211050618033 Ref C: 2025-04-07T11:25:07Z'
+      X-XSS-Protection:
+      - 1; mode=block
+      x-ms-correlation-request-id:
+      - 86c016c7-c421-439c-93d0-3423c8b27e16
+      x-ms-current-utc-date:
+      - 4/7/2025 11:25:07 AM
+      x-ms-operation-identifier:
+      - tenantId=abd1cc82-252b-4d61-85a1-30a3cfee7b88,objectId=32c35796-3de1-4662-94eb-2a7092c97b34/israelcentral/715bd2c5-519c-4daa-9d2a-e50175e0f838
+      x-ms-ratelimit-remaining-subscription-global-reads:
+      - '3749'
+      x-ms-ratelimit-remaining-subscription-reads:
+      - '249'
+      x-ms-request-id:
+      - f0bc693d-d59e-4011-b38a-4a17c2d9df3a
+      x-ms-routing-request-id:
+      - ISRAELCENTRAL:20250407T112507Z:86c016c7-c421-439c-93d0-3423c8b27e16
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test/0.1.10
+    method: GET
+    uri: https://api.fabric.microsoft.com/v1/capacities
+  response:
+    body:
+      string: '{"value": [{"id": "584ed24c-e53c-445d-a4b5-d1fc23d7268b", "displayName":
+        "testcap", "sku": "F2", "region": "West Europe", "state": "Inactive"}, {"id":
+        "219099e0-a5c3-450c-bc0c-02e2171cdda1", "displayName": "fabclixobxbk2ctv",
+        "sku": "F2", "region": "West Europe", "state": "Inactive"}, {"id": "66d438e8-41db-4bb6-894a-78bda9ef12aa",
+        "displayName": "fabclixj0b9iadyg", "sku": "F2", "region": "West Europe", "state":
+        "Inactive"}, {"id": "93ef76c1-e2ab-4b40-b64b-f53aac24d614", "displayName":
+        "fabcli000001", "sku": "F2", "region": "West Europe", "state": "Inactive"},
+        {"id": "ee39241a-8de1-4d68-8138-317e48e65f5a", "displayName": "fabcliivlievkyln",
+        "sku": "F2", "region": "West Europe", "state": "Inactive"}, {"id": "738bfc7b-790d-4792-8279-08ffc06a6fda",
+        "displayName": "fabcli08f4kkfv8i", "sku": "F2", "region": "West Europe", "state":
+        "Inactive"}, {"id": "64ee055e-0b8b-4770-91f8-9c6fcc90b203", "displayName":
+        "Trial-20250210T100058Z-1afak0-COE66foVrvivDZg", "sku": "FT1", "region": "West
+        Europe", "state": "Active"}, {"id": "64793b60-b7d2-470e-b35e-8c29a2434af9",
+        "displayName": "fabriccli", "sku": "F16", "region": "West Europe", "state":
+        "Active"}, {"id": "8a7ff913-7419-47b7-99e7-9d97087cc5dc", "displayName": "fabcliumv332otm4",
+        "sku": "F2", "region": "West Europe", "state": "Active"}, {"id": "679bacb5-ad98-49b4-8fa1-8f8c78d13aba",
+        "displayName": "fabclitzzocuqrod", "sku": "F2", "region": "West Europe", "state":
+        "Active"}, {"id": "57803e50-7616-48b7-8a94-11659a9668a4", "displayName": "fabclitxsdd1kmiz",
+        "sku": "F2", "region": "West Europe", "state": "Active"}, {"id": "20b6f944-a1ca-4223-96fa-fe4ffd66cdb2",
+        "displayName": "fabcliob595v588l", "sku": "F2", "region": "West Europe", "state":
+        "Active"}, {"id": "eb6fef16-4f16-4666-bb89-213b42578bb1", "displayName": "fabclild4h17zm7z",
+        "sku": "F4", "region": "West Europe", "state": "Active"}, {"id": "edec9fcc-1c09-49b1-ac32-489632e546f5",
+        "displayName": "fabclikmvqixu3yd", "sku": "F2", "region": "West Europe", "state":
+        "Active"}, {"id": "7a86cf6d-ec3f-4271-9146-6e4300757b95", "displayName": "fabcli7rfr0s717i",
+        "sku": "F4", "region": "West Europe", "state": "Active"}, {"id": "c645c750-70ac-4a8d-801c-f9d483d9eb82",
+        "displayName": "fabcli5z6rexwx5q", "sku": "F4", "region": "West Europe", "state":
+        "Active"}, {"id": "8c46ac08-f61a-48b1-8dce-ebb72ec30ed1", "displayName": "erandomcapacity",
+        "sku": "F4", "region": "West Europe", "state": "Active"}, {"id": "bcfca9d6-82cc-4f39-b824-bd06ab35e145",
+        "displayName": "Premium Per User - Reserved", "sku": "PP3", "region": "West
+        Europe", "state": "Active"}]}'
+    headers:
+      Access-Control-Expose-Headers:
+      - RequestId
+      Cache-Control:
+      - no-store, must-revalidate, no-cache
+      Content-Encoding:
+      - gzip
+      Content-Length:
+      - '791'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Mon, 07 Apr 2025 11:25:09 GMT
+      Pragma:
+      - no-cache
+      RequestId:
+      - bc31890f-f712-4be9-9043-b56664b13e26
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      home-cluster-uri:
+      - https://wabi-west-europe-redirect.analysis.windows.net/
+      request-redirected:
+      - 'true'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test/0.1.10
+    method: GET
+    uri: https://api.fabric.microsoft.com/v1/capacities
+  response:
+    body:
+      string: '{"value": [{"id": "584ed24c-e53c-445d-a4b5-d1fc23d7268b", "displayName":
+        "testcap", "sku": "F2", "region": "West Europe", "state": "Inactive"}, {"id":
+        "219099e0-a5c3-450c-bc0c-02e2171cdda1", "displayName": "fabclixobxbk2ctv",
+        "sku": "F2", "region": "West Europe", "state": "Inactive"}, {"id": "66d438e8-41db-4bb6-894a-78bda9ef12aa",
+        "displayName": "fabclixj0b9iadyg", "sku": "F2", "region": "West Europe", "state":
+        "Inactive"}, {"id": "93ef76c1-e2ab-4b40-b64b-f53aac24d614", "displayName":
+        "fabcli000001", "sku": "F2", "region": "West Europe", "state": "Inactive"},
+        {"id": "ee39241a-8de1-4d68-8138-317e48e65f5a", "displayName": "fabcliivlievkyln",
+        "sku": "F2", "region": "West Europe", "state": "Inactive"}, {"id": "738bfc7b-790d-4792-8279-08ffc06a6fda",
+        "displayName": "fabcli08f4kkfv8i", "sku": "F2", "region": "West Europe", "state":
+        "Inactive"}, {"id": "64ee055e-0b8b-4770-91f8-9c6fcc90b203", "displayName":
+        "Trial-20250210T100058Z-1afak0-COE66foVrvivDZg", "sku": "FT1", "region": "West
+        Europe", "state": "Active"}, {"id": "64793b60-b7d2-470e-b35e-8c29a2434af9",
+        "displayName": "fabriccli", "sku": "F16", "region": "West Europe", "state":
+        "Active"}, {"id": "8a7ff913-7419-47b7-99e7-9d97087cc5dc", "displayName": "fabcliumv332otm4",
+        "sku": "F2", "region": "West Europe", "state": "Active"}, {"id": "679bacb5-ad98-49b4-8fa1-8f8c78d13aba",
+        "displayName": "fabclitzzocuqrod", "sku": "F2", "region": "West Europe", "state":
+        "Active"}, {"id": "57803e50-7616-48b7-8a94-11659a9668a4", "displayName": "fabclitxsdd1kmiz",
+        "sku": "F2", "region": "West Europe", "state": "Active"}, {"id": "20b6f944-a1ca-4223-96fa-fe4ffd66cdb2",
+        "displayName": "fabcliob595v588l", "sku": "F2", "region": "West Europe", "state":
+        "Active"}, {"id": "eb6fef16-4f16-4666-bb89-213b42578bb1", "displayName": "fabclild4h17zm7z",
+        "sku": "F4", "region": "West Europe", "state": "Active"}, {"id": "edec9fcc-1c09-49b1-ac32-489632e546f5",
+        "displayName": "fabclikmvqixu3yd", "sku": "F2", "region": "West Europe", "state":
+        "Active"}, {"id": "7a86cf6d-ec3f-4271-9146-6e4300757b95", "displayName": "fabcli7rfr0s717i",
+        "sku": "F4", "region": "West Europe", "state": "Active"}, {"id": "c645c750-70ac-4a8d-801c-f9d483d9eb82",
+        "displayName": "fabcli5z6rexwx5q", "sku": "F4", "region": "West Europe", "state":
+        "Active"}, {"id": "8c46ac08-f61a-48b1-8dce-ebb72ec30ed1", "displayName": "erandomcapacity",
+        "sku": "F4", "region": "West Europe", "state": "Active"}, {"id": "bcfca9d6-82cc-4f39-b824-bd06ab35e145",
+        "displayName": "Premium Per User - Reserved", "sku": "PP3", "region": "West
+        Europe", "state": "Active"}]}'
+    headers:
+      Access-Control-Expose-Headers:
+      - RequestId
+      Cache-Control:
+      - no-store, must-revalidate, no-cache
+      Content-Encoding:
+      - gzip
+      Content-Length:
+      - '791'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Mon, 07 Apr 2025 11:25:12 GMT
+      Pragma:
+      - no-cache
+      RequestId:
+      - c5745735-6719-46b5-b83f-a5b152701005
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      home-cluster-uri:
+      - https://wabi-west-europe-redirect.analysis.windows.net/
+      request-redirected:
+      - 'true'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test/0.1.10
+    method: GET
+    uri: https://management.azure.com/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/resourceGroups/fabric-cli-tests/providers/Microsoft.Fabric/capacities/fabcli000001?api-version=2023-11-01
+  response:
+    body:
+      string: '{"properties": {"provisioningState": "Succeeded", "state": "Paused",
+        "administration": {"members": ["admin@PbieWE1.onmicrosoft.com"]}}, "id": "/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/resourceGroups/fabric-cli-tests/providers/Microsoft.Fabric/capacities/fabcli000001",
+        "name": "fabcli000001", "type": "Microsoft.Fabric/capacities", "location":
+        "West Europe", "sku": {"name": "F2", "tier": "Fabric"}, "tags": {}}'
+    headers:
+      Cache-Control:
+      - no-cache
+      Content-Length:
+      - '408'
+      Content-Security-Policy:
+      - script-src 'self'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Mon, 07 Apr 2025 11:25:12 GMT
+      Expires:
+      - '-1'
+      Pragma:
+      - no-cache
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Cache:
+      - CONFIG_NOCACHE
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      X-MSEdge-Ref:
+      - 'Ref A: A7456B1017D24273B4AD9097CC701491 Ref B: MRS211050315039 Ref C: 2025-04-07T11:25:12Z'
+      X-XSS-Protection:
+      - 1; mode=block
+      x-ms-correlation-request-id:
+      - 0cc0599e-e266-4dfc-b853-1b7e80b492af
+      x-ms-current-utc-date:
+      - 4/7/2025 11:25:12 AM
+      x-ms-ratelimit-remaining-subscription-global-reads:
+      - '3749'
+      x-ms-ratelimit-remaining-subscription-reads:
+      - '249'
+      x-ms-request-id:
+      - cf799ddd-847f-4547-ac51-7f5a675e74e5
+      x-ms-routing-request-id:
+      - ISRAELCENTRAL:20250407T112512Z:0cc0599e-e266-4dfc-b853-1b7e80b492af
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test/0.1.10
+    method: GET
+    uri: https://management.azure.com/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/resourceGroups/fabric-cli-tests/providers/Microsoft.Fabric/capacities/fabcli000001?api-version=2023-11-01
+  response:
+    body:
+      string: '{"properties": {"provisioningState": "Succeeded", "state": "Paused",
+        "administration": {"members": ["admin@PbieWE1.onmicrosoft.com"]}}, "id": "/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/resourceGroups/fabric-cli-tests/providers/Microsoft.Fabric/capacities/fabcli000001",
+        "name": "fabcli000001", "type": "Microsoft.Fabric/capacities", "location":
+        "West Europe", "sku": {"name": "F2", "tier": "Fabric"}, "tags": {}}'
+    headers:
+      Cache-Control:
+      - no-cache
+      Content-Length:
+      - '408'
+      Content-Security-Policy:
+      - script-src 'self'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Mon, 07 Apr 2025 11:25:12 GMT
+      Expires:
+      - '-1'
+      Pragma:
+      - no-cache
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Cache:
+      - CONFIG_NOCACHE
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      X-MSEdge-Ref:
+      - 'Ref A: D3C49DA77084429FA9CB42538D8FB4A7 Ref B: MRS211050618029 Ref C: 2025-04-07T11:25:13Z'
+      X-XSS-Protection:
+      - 1; mode=block
+      x-ms-correlation-request-id:
+      - a136e831-e7e3-42c6-ae3f-1d53c10ced26
+      x-ms-current-utc-date:
+      - 4/7/2025 11:25:13 AM
+      x-ms-ratelimit-remaining-subscription-global-reads:
+      - '3749'
+      x-ms-ratelimit-remaining-subscription-reads:
+      - '249'
+      x-ms-request-id:
+      - 7f9ff670-2eea-4143-84ff-04ec982ac262
+      x-ms-routing-request-id:
+      - ISRAELCENTRAL:20250407T112513Z:a136e831-e7e3-42c6-ae3f-1d53c10ced26
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test/0.1.10
+    method: GET
+    uri: https://api.fabric.microsoft.com/v1/capacities
+  response:
+    body:
+      string: '{"value": [{"id": "584ed24c-e53c-445d-a4b5-d1fc23d7268b", "displayName":
+        "testcap", "sku": "F2", "region": "West Europe", "state": "Inactive"}, {"id":
+        "219099e0-a5c3-450c-bc0c-02e2171cdda1", "displayName": "fabclixobxbk2ctv",
+        "sku": "F2", "region": "West Europe", "state": "Inactive"}, {"id": "66d438e8-41db-4bb6-894a-78bda9ef12aa",
+        "displayName": "fabclixj0b9iadyg", "sku": "F2", "region": "West Europe", "state":
+        "Inactive"}, {"id": "93ef76c1-e2ab-4b40-b64b-f53aac24d614", "displayName":
+        "fabcli000001", "sku": "F2", "region": "West Europe", "state": "Inactive"},
+        {"id": "ee39241a-8de1-4d68-8138-317e48e65f5a", "displayName": "fabcliivlievkyln",
+        "sku": "F2", "region": "West Europe", "state": "Inactive"}, {"id": "738bfc7b-790d-4792-8279-08ffc06a6fda",
+        "displayName": "fabcli08f4kkfv8i", "sku": "F2", "region": "West Europe", "state":
+        "Inactive"}, {"id": "64ee055e-0b8b-4770-91f8-9c6fcc90b203", "displayName":
+        "Trial-20250210T100058Z-1afak0-COE66foVrvivDZg", "sku": "FT1", "region": "West
+        Europe", "state": "Active"}, {"id": "64793b60-b7d2-470e-b35e-8c29a2434af9",
+        "displayName": "fabriccli", "sku": "F16", "region": "West Europe", "state":
+        "Active"}, {"id": "8a7ff913-7419-47b7-99e7-9d97087cc5dc", "displayName": "fabcliumv332otm4",
+        "sku": "F2", "region": "West Europe", "state": "Active"}, {"id": "679bacb5-ad98-49b4-8fa1-8f8c78d13aba",
+        "displayName": "fabclitzzocuqrod", "sku": "F2", "region": "West Europe", "state":
+        "Active"}, {"id": "57803e50-7616-48b7-8a94-11659a9668a4", "displayName": "fabclitxsdd1kmiz",
+        "sku": "F2", "region": "West Europe", "state": "Active"}, {"id": "20b6f944-a1ca-4223-96fa-fe4ffd66cdb2",
+        "displayName": "fabcliob595v588l", "sku": "F2", "region": "West Europe", "state":
+        "Active"}, {"id": "eb6fef16-4f16-4666-bb89-213b42578bb1", "displayName": "fabclild4h17zm7z",
+        "sku": "F4", "region": "West Europe", "state": "Active"}, {"id": "edec9fcc-1c09-49b1-ac32-489632e546f5",
+        "displayName": "fabclikmvqixu3yd", "sku": "F2", "region": "West Europe", "state":
+        "Active"}, {"id": "7a86cf6d-ec3f-4271-9146-6e4300757b95", "displayName": "fabcli7rfr0s717i",
+        "sku": "F4", "region": "West Europe", "state": "Active"}, {"id": "c645c750-70ac-4a8d-801c-f9d483d9eb82",
+        "displayName": "fabcli5z6rexwx5q", "sku": "F4", "region": "West Europe", "state":
+        "Active"}, {"id": "8c46ac08-f61a-48b1-8dce-ebb72ec30ed1", "displayName": "erandomcapacity",
+        "sku": "F4", "region": "West Europe", "state": "Active"}, {"id": "bcfca9d6-82cc-4f39-b824-bd06ab35e145",
+        "displayName": "Premium Per User - Reserved", "sku": "PP3", "region": "West
+        Europe", "state": "Active"}]}'
+    headers:
+      Access-Control-Expose-Headers:
+      - RequestId
+      Cache-Control:
+      - no-store, must-revalidate, no-cache
+      Content-Encoding:
+      - gzip
+      Content-Length:
+      - '791'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Mon, 07 Apr 2025 11:25:15 GMT
+      Pragma:
+      - no-cache
+      RequestId:
+      - 4474af50-a902-46ac-989d-d377b25b9c7b
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      home-cluster-uri:
+      - https://wabi-west-europe-redirect.analysis.windows.net/
+      request-redirected:
+      - 'true'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test/0.1.10
+    method: GET
+    uri: https://management.azure.com/subscriptions?api-version=2022-12-01
+  response:
+    body:
+      string: '{"value": [{"id": "/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631",
+        "authorizationSource": "Legacy, RoleBased", "managedByTenants": [], "subscriptionId":
+        "b31abcb5-3b4c-4d34-9904-544330153631", "tenantId": "abd1cc82-252b-4d61-85a1-30a3cfee7b88",
+        "displayName": "Test_Test_PBIE_ILDC_WestEurope1_Subscription", "state": "Enabled",
+        "subscriptionPolicies": {"locationPlacementId": "Public_2014-09-01", "quotaId":
+        "PayAsYouGo_2014-09-01", "spendingLimit": "Off"}}], "count": {"type": "Total",
+        "value": 1}}'
+    headers:
+      Cache-Control:
+      - no-cache
+      Content-Length:
+      - '479'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Mon, 07 Apr 2025 11:25:16 GMT
+      Expires:
+      - '-1'
+      Pragma:
+      - no-cache
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Cache:
+      - CONFIG_NOCACHE
+      X-Content-Type-Options:
+      - nosniff
+      X-MSEdge-Ref:
+      - 'Ref A: 62B2D17DBC53437D957011DCC472312C Ref B: MRS211050619023 Ref C: 2025-04-07T11:25:16Z'
+      x-ms-correlation-request-id:
+      - b13250d4-2a83-48d9-ab29-c302e7e35260
+      x-ms-ratelimit-remaining-tenant-reads:
+      - '249'
+      x-ms-request-id:
+      - b13250d4-2a83-48d9-ab29-c302e7e35260
+      x-ms-routing-request-id:
+      - ISRAELCENTRAL:20250407T112517Z:b13250d4-2a83-48d9-ab29-c302e7e35260
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test/0.1.10
+    method: GET
+    uri: https://management.azure.com/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/providers/Microsoft.Fabric/capacities?api-version=2023-11-01
+  response:
+    body:
+      string: '{"value": [{"properties": {"provisioningState": "Succeeded", "state":
+        "Active", "administration": {"members": ["admin@PbieWE1.onmicrosoft.com"]}},
+        "id": "/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/resourceGroups/fabric-cli-tests/providers/Microsoft.Fabric/capacities/fabriccli",
+        "name": "fabriccli", "type": "Microsoft.Fabric/capacities", "location": "West
+        Europe", "sku": {"name": "F16", "tier": "Fabric"}, "tags": {}}, {"properties":
+        {"provisioningState": "Succeeded", "state": "Paused", "administration": {"members":
+        ["admin@PbieWE1.onmicrosoft.com"]}}, "id": "/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/resourceGroups/fabric-cli-tests/providers/Microsoft.Fabric/capacities/testcap",
+        "name": "testcap", "type": "Microsoft.Fabric/capacities", "location": "West
+        Europe", "sku": {"name": "F2", "tier": "Fabric"}, "tags": {}}, {"properties":
+        {"provisioningState": "Succeeded", "state": "Active", "administration": {"members":
+        ["admin@PbieWE1.onmicrosoft.com"]}}, "id": "/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/resourceGroups/fabric-cli-tests/providers/Microsoft.Fabric/capacities/fabclitzzocuqrod",
+        "name": "fabclitzzocuqrod", "type": "Microsoft.Fabric/capacities", "location":
+        "West Europe", "sku": {"name": "F2", "tier": "Fabric"}, "tags": {}}, {"properties":
+        {"provisioningState": "Succeeded", "state": "Active", "administration": {"members":
+        ["admin@PbieWE1.onmicrosoft.com"]}}, "id": "/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/resourceGroups/fabric-cli-tests/providers/Microsoft.Fabric/capacities/erandomcapacity",
+        "name": "erandomcapacity", "type": "Microsoft.Fabric/capacities", "location":
+        "West Europe", "sku": {"name": "F4", "tier": "Fabric"}, "tags": {}}, {"properties":
+        {"provisioningState": "Succeeded", "state": "Active", "administration": {"members":
+        ["admin@PbieWE1.onmicrosoft.com"]}}, "id": "/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/resourceGroups/fabric-cli-tests/providers/Microsoft.Fabric/capacities/fabcli5z6rexwx5q",
+        "name": "fabcli5z6rexwx5q", "type": "Microsoft.Fabric/capacities", "location":
+        "West Europe", "sku": {"name": "F4", "tier": "Fabric"}, "tags": {}}, {"properties":
+        {"provisioningState": "Succeeded", "state": "Active", "administration": {"members":
+        ["admin@PbieWE1.onmicrosoft.com"]}}, "id": "/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/resourceGroups/fabric-cli-tests/providers/Microsoft.Fabric/capacities/fabcliob595v588l",
+        "name": "fabcliob595v588l", "type": "Microsoft.Fabric/capacities", "location":
+        "West Europe", "sku": {"name": "F2", "tier": "Fabric"}, "tags": {}}, {"properties":
+        {"provisioningState": "Succeeded", "state": "Paused", "administration": {"members":
+        ["admin@PbieWE1.onmicrosoft.com"]}}, "id": "/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/resourceGroups/fabric-cli-tests/providers/Microsoft.Fabric/capacities/fabcliivlievkyln",
+        "name": "fabcliivlievkyln", "type": "Microsoft.Fabric/capacities", "location":
+        "West Europe", "sku": {"name": "F2", "tier": "Fabric"}, "tags": {}}, {"properties":
+        {"provisioningState": "Succeeded", "state": "Active", "administration": {"members":
+        ["admin@PbieWE1.onmicrosoft.com"]}}, "id": "/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/resourceGroups/fabric-cli-tests/providers/Microsoft.Fabric/capacities/fabcli7rfr0s717i",
+        "name": "fabcli7rfr0s717i", "type": "Microsoft.Fabric/capacities", "location":
+        "West Europe", "sku": {"name": "F4", "tier": "Fabric"}, "tags": {}}, {"properties":
+        {"provisioningState": "Succeeded", "state": "Active", "administration": {"members":
+        ["admin@PbieWE1.onmicrosoft.com"]}}, "id": "/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/resourceGroups/fabric-cli-tests/providers/Microsoft.Fabric/capacities/fabcliumv332otm4",
+        "name": "fabcliumv332otm4", "type": "Microsoft.Fabric/capacities", "location":
+        "West Europe", "sku": {"name": "F2", "tier": "Fabric"}, "tags": {}}, {"properties":
+        {"provisioningState": "Succeeded", "state": "Active", "administration": {"members":
+        ["admin@PbieWE1.onmicrosoft.com"]}}, "id": "/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/resourceGroups/fabric-cli-tests/providers/Microsoft.Fabric/capacities/fabclikmvqixu3yd",
+        "name": "fabclikmvqixu3yd", "type": "Microsoft.Fabric/capacities", "location":
+        "West Europe", "sku": {"name": "F2", "tier": "Fabric"}, "tags": {}}, {"properties":
+        {"provisioningState": "Succeeded", "state": "Active", "administration": {"members":
+        ["admin@PbieWE1.onmicrosoft.com"]}}, "id": "/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/resourceGroups/fabric-cli-tests/providers/Microsoft.Fabric/capacities/fabclild4h17zm7z",
+        "name": "fabclild4h17zm7z", "type": "Microsoft.Fabric/capacities", "location":
+        "West Europe", "sku": {"name": "F4", "tier": "Fabric"}, "tags": {}}, {"properties":
+        {"provisioningState": "Succeeded", "state": "Active", "administration": {"members":
+        ["admin@PbieWE1.onmicrosoft.com"]}}, "id": "/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/resourceGroups/fabric-cli-tests/providers/Microsoft.Fabric/capacities/fabclitxsdd1kmiz",
+        "name": "fabclitxsdd1kmiz", "type": "Microsoft.Fabric/capacities", "location":
+        "West Europe", "sku": {"name": "F2", "tier": "Fabric"}, "tags": {}}, {"properties":
+        {"provisioningState": "Succeeded", "state": "Paused", "administration": {"members":
+        ["admin@PbieWE1.onmicrosoft.com"]}}, "id": "/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/resourceGroups/fabric-cli-tests/providers/Microsoft.Fabric/capacities/fabcli08f4kkfv8i",
+        "name": "fabcli08f4kkfv8i", "type": "Microsoft.Fabric/capacities", "location":
+        "West Europe", "sku": {"name": "F2", "tier": "Fabric"}, "tags": {}}, {"properties":
+        {"provisioningState": "Succeeded", "state": "Paused", "administration": {"members":
+        ["admin@PbieWE1.onmicrosoft.com"]}}, "id": "/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/resourceGroups/fabric-cli-tests/providers/Microsoft.Fabric/capacities/fabclixj0b9iadyg",
+        "name": "fabclixj0b9iadyg", "type": "Microsoft.Fabric/capacities", "location":
+        "West Europe", "sku": {"name": "F2", "tier": "Fabric"}, "tags": {}}, {"properties":
+        {"provisioningState": "Succeeded", "state": "Paused", "administration": {"members":
+        ["admin@PbieWE1.onmicrosoft.com"]}}, "id": "/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/resourceGroups/fabric-cli-tests/providers/Microsoft.Fabric/capacities/fabclixobxbk2ctv",
+        "name": "fabclixobxbk2ctv", "type": "Microsoft.Fabric/capacities", "location":
+        "West Europe", "sku": {"name": "F2", "tier": "Fabric"}, "tags": {}}, {"properties":
+        {"provisioningState": "Succeeded", "state": "Paused", "administration": {"members":
+        ["admin@PbieWE1.onmicrosoft.com"]}}, "id": "/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/resourceGroups/fabric-cli-tests/providers/Microsoft.Fabric/capacities/fabcli000001",
+        "name": "fabcli000001", "type": "Microsoft.Fabric/capacities", "location":
+        "West Europe", "sku": {"name": "F2", "tier": "Fabric"}, "tags": {}}]}'
+    headers:
+      Cache-Control:
+      - no-cache
+      Content-Length:
+      - '6522'
+      Content-Security-Policy:
+      - script-src 'self'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Mon, 07 Apr 2025 11:25:17 GMT
+      Expires:
+      - '-1'
+      Pragma:
+      - no-cache
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Cache:
+      - CONFIG_NOCACHE
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      X-MSEdge-Ref:
+      - 'Ref A: AC94BBAFFFFE4E60A61E56181911AAED Ref B: MRS211050315033 Ref C: 2025-04-07T11:25:17Z'
+      X-XSS-Protection:
+      - 1; mode=block
+      x-ms-correlation-request-id:
+      - 76dec8da-26b2-448f-ad5a-e93f7e571c45
+      x-ms-current-utc-date:
+      - 4/7/2025 11:25:17 AM
+      x-ms-original-request-ids:
+      - 52ce12db-72f5-4539-9aac-ab4cedb0de05
+      x-ms-ratelimit-remaining-subscription-global-reads:
+      - '3748'
+      x-ms-ratelimit-remaining-subscription-reads:
+      - '248'
+      x-ms-request-id:
+      - 76dec8da-26b2-448f-ad5a-e93f7e571c45
+      x-ms-routing-request-id:
+      - ISRAELCENTRAL:20250407T112518Z:76dec8da-26b2-448f-ad5a-e93f7e571c45
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '0'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test/0.1.10
+    method: DELETE
+    uri: https://management.azure.com/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/resourceGroups/fabric-cli-tests/providers/Microsoft.Fabric/capacities/fabcli000001?api-version=2023-11-01
+  response:
+    body:
+      string: ''
+    headers:
+      Azure-AsyncOperation:
+      - https://management.azure.com/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/providers/Microsoft.Fabric/locations/westeurope/operationstatuses/A3721639-6D1B-4C27-A1F4-70EA1B47045C?api-version=2022-07-01-preview&t=638796219204468777&c=MIIH5zCCBs-gAwIBAgITOgTWw_CixDB5M0tRDAAEBNbD8DANBgkqhkiG9w0BAQsFADBEMRMwEQYKCZImiZPyLGQBGRYDR0JMMRMwEQYKCZImiZPyLGQBGRYDQU1FMRgwFgYDVQQDEw9BTUUgSU5GUkEgQ0EgMDEwHhcNMjUwMjA1MDYwMzM4WhcNMjYwMTMxMDYwMzM4WjBAMT4wPAYDVQQDEzVhc3luY29wZXJhdGlvbnNpZ25pbmdjZXJ0aWZpY2F0ZS5tYW5hZ2VtZW50LmF6dXJlLmNvbTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAKUqQWGa1z42tcQF-DR_GfohPjSJLzzrOoB6iSg6rWTxRhvHfldQyBcC3xcWCHropJ7pZ5mNz6PNbaqnZxCRR46qsC7Yt-mvu7PbSg-Cek5HJd0TbsoM53vX2eQirD59YwFduhPaip67CygLRftuVpbiU8_IyRTu-u4U20YtdjpTuXH11KURCMJGA5XYqPlvwwSXCBgi_C1GTX47lDBsuEN0qTtRQHS_ek-MEiFKdWr3nzkPo8WHbJxpH9mspQ3IdcwTSbIqC9JMkYZukKyXNSPSwpZpYiEmg4VT_AjVwTKrFy6EDH9ZATtk10ip09iCjaiRzjdTMUPSUYWZklDFYhECAwEAAaOCBNQwggTQMCcGCSsGAQQBgjcVCgQaMBgwCgYIKwYBBQUHAwEwCgYIKwYBBQUHAwIwPQYJKwYBBAGCNxUHBDAwLgYmKwYBBAGCNxUIhpDjDYTVtHiE8Ys-hZvdFs6dEoFggvX2K4Py0SACAWQCAQowggHaBggrBgEFBQcBAQSCAcwwggHIMGYGCCsGAQUFBzAChlpodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vcGtpaW5mcmEvQ2VydHMvQlkyUEtJSU5UQ0EwMS5BTUUuR0JMX0FNRSUyMElORlJBJTIwQ0ElMjAwMSg0KS5jcnQwVgYIKwYBBQUHMAKGSmh0dHA6Ly9jcmwxLmFtZS5nYmwvYWlhL0JZMlBLSUlOVENBMDEuQU1FLkdCTF9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3J0MFYGCCsGAQUFBzAChkpodHRwOi8vY3JsMi5hbWUuZ2JsL2FpYS9CWTJQS0lJTlRDQTAxLkFNRS5HQkxfQU1FJTIwSU5GUkElMjBDQSUyMDAxKDQpLmNydDBWBggrBgEFBQcwAoZKaHR0cDovL2NybDMuYW1lLmdibC9haWEvQlkyUEtJSU5UQ0EwMS5BTUUuR0JMX0FNRSUyMElORlJBJTIwQ0ElMjAwMSg0KS5jcnQwVgYIKwYBBQUHMAKGSmh0dHA6Ly9jcmw0LmFtZS5nYmwvYWlhL0JZMlBLSUlOVENBMDEuQU1FLkdCTF9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3J0MB0GA1UdDgQWBBQisbRQvrAefMEPMKyvaT1PVI9GyTAOBgNVHQ8BAf8EBAMCBaAwQAYDVR0RBDkwN4I1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wggE1BgNVHR8EggEsMIIBKDCCASSgggEgoIIBHIZCaHR0cDovL2NybC5taWNyb3NvZnQuY29tL3BraWluZnJhL0NSTC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JshjRodHRwOi8vY3JsMS5hbWUuZ2JsL2NybC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JshjRodHRwOi8vY3JsMi5hbWUuZ2JsL2NybC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JshjRodHRwOi8vY3JsMy5hbWUuZ2JsL2NybC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JshjRodHRwOi8vY3JsNC5hbWUuZ2JsL2NybC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JsMIGdBgNVHSAEgZUwgZIwDAYKKwYBBAGCN3sBATBmBgorBgEEAYI3ewICMFgwVgYIKwYBBQUHAgIwSh5IADMAMwBlADAAMQA5ADIAMQAtADQAZAA2ADQALQA0AGYAOABjAC0AYQAwADUANQAtADUAYgBkAGEAZgBmAGQANQBlADMAMwBkMAwGCisGAQQBgjd7AwIwDAYKKwYBBAGCN3sEAjAfBgNVHSMEGDAWgBTl2Ztn_PjsurvwwKidileIud8-YzAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDQYJKoZIhvcNAQELBQADggEBAGK8URvSRwObVbsCbUgrkRlQ-2UKTKNUvJlo6-EBMp-w1NI_xUhd6MomwZfvl23L3OEMSCwjgPSJB3lHE7gdpWurhGsPwRmrrYK-EWUDZyBmumk2zDGfZp-m6JqbxzGZnlFQj3ECr0kJIas4WkIjx2riHMfjn6HtgJZnsHJsl2onv4fsfeJ5grVLh1UcnnMOF4GvHmrMlqCIgW2NKOjkBQs3wByNyutZKqNb26SO9MCbxXTNvWJvZ3WCdBfikQRqyypFRP64GwGycQy9eLG_p2OLQ2myyospuUm3yDBHaXp_br7YlvKl1RzeA7HgcbdDaMLhmOgRlAoCq_muFttgeQY&s=YGBj2IecuEMX3Ca9poqHknkYzIxXcTI66EfDepmsL9k247rC3Lp1Rg7np6RqkhhVzpHJOXKbNlASGZ_cA_xeYNDm_uIKzqV03ez0CLdhsahWGJdlUWYQwnDBYlgmcg2nlTTCRTFwM-0eyMLxa_FT3tOrI5KvtGQKHcTeYrEjRq_b9ctUIJFk_AuOe1R40Ev_L-IBl_fCrvpmvCrANC86yhEpLtOxdaEXlKcJGPgPYiZ60FCe6hcRaN6-0rjiCOJ6vVit4PTdlqR4mVnMk40giIe9OXZEQe2j4ZaTAs51_uYevNrHFrlSemKCpBjiFkO8s8-S_Qa7pzO58eXKd_1ohA&h=oNEgqPLWI-RHbWW7M54Af_2lTLx1w0PkgPUjGU8meCw
+      Cache-Control:
+      - no-cache
+      Content-Length:
+      - '0'
+      Content-Security-Policy:
+      - script-src 'self'
+      Date:
+      - Mon, 07 Apr 2025 11:25:19 GMT
+      Expires:
+      - '-1'
+      Location:
+      - https://management.azure.com/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/providers/Microsoft.Fabric/locations/westeurope/operationresults/A3721639-6D1B-4C27-A1F4-70EA1B47045C?api-version=2022-07-01-preview&t=638796219204625042&c=MIIH5zCCBs-gAwIBAgITOgTWw_CixDB5M0tRDAAEBNbD8DANBgkqhkiG9w0BAQsFADBEMRMwEQYKCZImiZPyLGQBGRYDR0JMMRMwEQYKCZImiZPyLGQBGRYDQU1FMRgwFgYDVQQDEw9BTUUgSU5GUkEgQ0EgMDEwHhcNMjUwMjA1MDYwMzM4WhcNMjYwMTMxMDYwMzM4WjBAMT4wPAYDVQQDEzVhc3luY29wZXJhdGlvbnNpZ25pbmdjZXJ0aWZpY2F0ZS5tYW5hZ2VtZW50LmF6dXJlLmNvbTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAKUqQWGa1z42tcQF-DR_GfohPjSJLzzrOoB6iSg6rWTxRhvHfldQyBcC3xcWCHropJ7pZ5mNz6PNbaqnZxCRR46qsC7Yt-mvu7PbSg-Cek5HJd0TbsoM53vX2eQirD59YwFduhPaip67CygLRftuVpbiU8_IyRTu-u4U20YtdjpTuXH11KURCMJGA5XYqPlvwwSXCBgi_C1GTX47lDBsuEN0qTtRQHS_ek-MEiFKdWr3nzkPo8WHbJxpH9mspQ3IdcwTSbIqC9JMkYZukKyXNSPSwpZpYiEmg4VT_AjVwTKrFy6EDH9ZATtk10ip09iCjaiRzjdTMUPSUYWZklDFYhECAwEAAaOCBNQwggTQMCcGCSsGAQQBgjcVCgQaMBgwCgYIKwYBBQUHAwEwCgYIKwYBBQUHAwIwPQYJKwYBBAGCNxUHBDAwLgYmKwYBBAGCNxUIhpDjDYTVtHiE8Ys-hZvdFs6dEoFggvX2K4Py0SACAWQCAQowggHaBggrBgEFBQcBAQSCAcwwggHIMGYGCCsGAQUFBzAChlpodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vcGtpaW5mcmEvQ2VydHMvQlkyUEtJSU5UQ0EwMS5BTUUuR0JMX0FNRSUyMElORlJBJTIwQ0ElMjAwMSg0KS5jcnQwVgYIKwYBBQUHMAKGSmh0dHA6Ly9jcmwxLmFtZS5nYmwvYWlhL0JZMlBLSUlOVENBMDEuQU1FLkdCTF9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3J0MFYGCCsGAQUFBzAChkpodHRwOi8vY3JsMi5hbWUuZ2JsL2FpYS9CWTJQS0lJTlRDQTAxLkFNRS5HQkxfQU1FJTIwSU5GUkElMjBDQSUyMDAxKDQpLmNydDBWBggrBgEFBQcwAoZKaHR0cDovL2NybDMuYW1lLmdibC9haWEvQlkyUEtJSU5UQ0EwMS5BTUUuR0JMX0FNRSUyMElORlJBJTIwQ0ElMjAwMSg0KS5jcnQwVgYIKwYBBQUHMAKGSmh0dHA6Ly9jcmw0LmFtZS5nYmwvYWlhL0JZMlBLSUlOVENBMDEuQU1FLkdCTF9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3J0MB0GA1UdDgQWBBQisbRQvrAefMEPMKyvaT1PVI9GyTAOBgNVHQ8BAf8EBAMCBaAwQAYDVR0RBDkwN4I1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wggE1BgNVHR8EggEsMIIBKDCCASSgggEgoIIBHIZCaHR0cDovL2NybC5taWNyb3NvZnQuY29tL3BraWluZnJhL0NSTC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JshjRodHRwOi8vY3JsMS5hbWUuZ2JsL2NybC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JshjRodHRwOi8vY3JsMi5hbWUuZ2JsL2NybC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JshjRodHRwOi8vY3JsMy5hbWUuZ2JsL2NybC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JshjRodHRwOi8vY3JsNC5hbWUuZ2JsL2NybC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JsMIGdBgNVHSAEgZUwgZIwDAYKKwYBBAGCN3sBATBmBgorBgEEAYI3ewICMFgwVgYIKwYBBQUHAgIwSh5IADMAMwBlADAAMQA5ADIAMQAtADQAZAA2ADQALQA0AGYAOABjAC0AYQAwADUANQAtADUAYgBkAGEAZgBmAGQANQBlADMAMwBkMAwGCisGAQQBgjd7AwIwDAYKKwYBBAGCN3sEAjAfBgNVHSMEGDAWgBTl2Ztn_PjsurvwwKidileIud8-YzAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDQYJKoZIhvcNAQELBQADggEBAGK8URvSRwObVbsCbUgrkRlQ-2UKTKNUvJlo6-EBMp-w1NI_xUhd6MomwZfvl23L3OEMSCwjgPSJB3lHE7gdpWurhGsPwRmrrYK-EWUDZyBmumk2zDGfZp-m6JqbxzGZnlFQj3ECr0kJIas4WkIjx2riHMfjn6HtgJZnsHJsl2onv4fsfeJ5grVLh1UcnnMOF4GvHmrMlqCIgW2NKOjkBQs3wByNyutZKqNb26SO9MCbxXTNvWJvZ3WCdBfikQRqyypFRP64GwGycQy9eLG_p2OLQ2myyospuUm3yDBHaXp_br7YlvKl1RzeA7HgcbdDaMLhmOgRlAoCq_muFttgeQY&s=CCP5ymtO8jvkc_8-zXw0aOSTW53av3vCTFJJwNIWKHpFvZ3JwYIczT56yA7bCaiwFEbwTds1ykhmezy9ZrTJuHXh8-ih3U5lBjeTXGHAncKTepkvZgY0TYN5_DndNuI79fTPfzxk8DxikWUoYGyZjt_6dyG9vfJaD8h4vUopm0ogtMXqixOMmZ8E-RBwXSRV1iAblCpnPsnzq2-BFQpiI15GmrTK6ShHPOEa6QWw-n3SWnx4APYD8441BftxQEKXIWUqawFXpnxKG2xzLdNEhBP1On7ZeM-RNOJbDfkDonSQRYRWH7qmJHGsO-cPLMX55N_OYpPlR3p3NlJwaSCpBw&h=yf63zkxtzqApD3FVrJegQz8L2tnIi1qml8gOMBn0Cx8
+      Pragma:
+      - no-cache
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Cache:
+      - CONFIG_NOCACHE
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      X-MSEdge-Ref:
+      - 'Ref A: D3DA64C2C0764DA0B9CF8C841FEB30E8 Ref B: MRS211050315031 Ref C: 2025-04-07T11:25:18Z'
+      X-XSS-Protection:
+      - 1; mode=block
+      x-ms-correlation-request-id:
+      - 12ceaf3b-51c6-4e8a-8896-58b46440056e
+      x-ms-current-utc-date:
+      - 4/7/2025 11:25:19 AM
+      x-ms-operation-identifier:
+      - tenantId=abd1cc82-252b-4d61-85a1-30a3cfee7b88,objectId=32c35796-3de1-4662-94eb-2a7092c97b34/israelcentral/e4321656-4bbf-4906-a5c7-5e66a1b4f6c3
+      x-ms-ratelimit-remaining-subscription-deletes:
+      - '199'
+      x-ms-ratelimit-remaining-subscription-global-deletes:
+      - '2999'
+      x-ms-request-id:
+      - e58e3825-2212-49a7-b2a1-589c36708923
+      x-ms-routing-request-id:
+      - ISRAELCENTRAL:20250407T112520Z:12ceaf3b-51c6-4e8a-8896-58b46440056e
+    status:
+      code: 202
+      message: Accepted
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test/0.1.10
+    method: GET
+    uri: https://management.azure.com/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/providers/Microsoft.Fabric/locations/westeurope/operationstatuses/A3721639-6D1B-4C27-A1F4-70EA1B47045C?api-version=2022-07-01-preview&t=638796219204468777&c=MIIH5zCCBs-gAwIBAgITOgTWw_CixDB5M0tRDAAEBNbD8DANBgkqhkiG9w0BAQsFADBEMRMwEQYKCZImiZPyLGQBGRYDR0JMMRMwEQYKCZImiZPyLGQBGRYDQU1FMRgwFgYDVQQDEw9BTUUgSU5GUkEgQ0EgMDEwHhcNMjUwMjA1MDYwMzM4WhcNMjYwMTMxMDYwMzM4WjBAMT4wPAYDVQQDEzVhc3luY29wZXJhdGlvbnNpZ25pbmdjZXJ0aWZpY2F0ZS5tYW5hZ2VtZW50LmF6dXJlLmNvbTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAKUqQWGa1z42tcQF-DR_GfohPjSJLzzrOoB6iSg6rWTxRhvHfldQyBcC3xcWCHropJ7pZ5mNz6PNbaqnZxCRR46qsC7Yt-mvu7PbSg-Cek5HJd0TbsoM53vX2eQirD59YwFduhPaip67CygLRftuVpbiU8_IyRTu-u4U20YtdjpTuXH11KURCMJGA5XYqPlvwwSXCBgi_C1GTX47lDBsuEN0qTtRQHS_ek-MEiFKdWr3nzkPo8WHbJxpH9mspQ3IdcwTSbIqC9JMkYZukKyXNSPSwpZpYiEmg4VT_AjVwTKrFy6EDH9ZATtk10ip09iCjaiRzjdTMUPSUYWZklDFYhECAwEAAaOCBNQwggTQMCcGCSsGAQQBgjcVCgQaMBgwCgYIKwYBBQUHAwEwCgYIKwYBBQUHAwIwPQYJKwYBBAGCNxUHBDAwLgYmKwYBBAGCNxUIhpDjDYTVtHiE8Ys-hZvdFs6dEoFggvX2K4Py0SACAWQCAQowggHaBggrBgEFBQcBAQSCAcwwggHIMGYGCCsGAQUFBzAChlpodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vcGtpaW5mcmEvQ2VydHMvQlkyUEtJSU5UQ0EwMS5BTUUuR0JMX0FNRSUyMElORlJBJTIwQ0ElMjAwMSg0KS5jcnQwVgYIKwYBBQUHMAKGSmh0dHA6Ly9jcmwxLmFtZS5nYmwvYWlhL0JZMlBLSUlOVENBMDEuQU1FLkdCTF9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3J0MFYGCCsGAQUFBzAChkpodHRwOi8vY3JsMi5hbWUuZ2JsL2FpYS9CWTJQS0lJTlRDQTAxLkFNRS5HQkxfQU1FJTIwSU5GUkElMjBDQSUyMDAxKDQpLmNydDBWBggrBgEFBQcwAoZKaHR0cDovL2NybDMuYW1lLmdibC9haWEvQlkyUEtJSU5UQ0EwMS5BTUUuR0JMX0FNRSUyMElORlJBJTIwQ0ElMjAwMSg0KS5jcnQwVgYIKwYBBQUHMAKGSmh0dHA6Ly9jcmw0LmFtZS5nYmwvYWlhL0JZMlBLSUlOVENBMDEuQU1FLkdCTF9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3J0MB0GA1UdDgQWBBQisbRQvrAefMEPMKyvaT1PVI9GyTAOBgNVHQ8BAf8EBAMCBaAwQAYDVR0RBDkwN4I1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wggE1BgNVHR8EggEsMIIBKDCCASSgggEgoIIBHIZCaHR0cDovL2NybC5taWNyb3NvZnQuY29tL3BraWluZnJhL0NSTC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JshjRodHRwOi8vY3JsMS5hbWUuZ2JsL2NybC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JshjRodHRwOi8vY3JsMi5hbWUuZ2JsL2NybC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JshjRodHRwOi8vY3JsMy5hbWUuZ2JsL2NybC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JshjRodHRwOi8vY3JsNC5hbWUuZ2JsL2NybC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JsMIGdBgNVHSAEgZUwgZIwDAYKKwYBBAGCN3sBATBmBgorBgEEAYI3ewICMFgwVgYIKwYBBQUHAgIwSh5IADMAMwBlADAAMQA5ADIAMQAtADQAZAA2ADQALQA0AGYAOABjAC0AYQAwADUANQAtADUAYgBkAGEAZgBmAGQANQBlADMAMwBkMAwGCisGAQQBgjd7AwIwDAYKKwYBBAGCN3sEAjAfBgNVHSMEGDAWgBTl2Ztn_PjsurvwwKidileIud8-YzAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDQYJKoZIhvcNAQELBQADggEBAGK8URvSRwObVbsCbUgrkRlQ-2UKTKNUvJlo6-EBMp-w1NI_xUhd6MomwZfvl23L3OEMSCwjgPSJB3lHE7gdpWurhGsPwRmrrYK-EWUDZyBmumk2zDGfZp-m6JqbxzGZnlFQj3ECr0kJIas4WkIjx2riHMfjn6HtgJZnsHJsl2onv4fsfeJ5grVLh1UcnnMOF4GvHmrMlqCIgW2NKOjkBQs3wByNyutZKqNb26SO9MCbxXTNvWJvZ3WCdBfikQRqyypFRP64GwGycQy9eLG_p2OLQ2myyospuUm3yDBHaXp_br7YlvKl1RzeA7HgcbdDaMLhmOgRlAoCq_muFttgeQY&s=YGBj2IecuEMX3Ca9poqHknkYzIxXcTI66EfDepmsL9k247rC3Lp1Rg7np6RqkhhVzpHJOXKbNlASGZ_cA_xeYNDm_uIKzqV03ez0CLdhsahWGJdlUWYQwnDBYlgmcg2nlTTCRTFwM-0eyMLxa_FT3tOrI5KvtGQKHcTeYrEjRq_b9ctUIJFk_AuOe1R40Ev_L-IBl_fCrvpmvCrANC86yhEpLtOxdaEXlKcJGPgPYiZ60FCe6hcRaN6-0rjiCOJ6vVit4PTdlqR4mVnMk40giIe9OXZEQe2j4ZaTAs51_uYevNrHFrlSemKCpBjiFkO8s8-S_Qa7pzO58eXKd_1ohA&h=oNEgqPLWI-RHbWW7M54Af_2lTLx1w0PkgPUjGU8meCw
+  response:
+    body:
+      string: '{"id": "/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/locations/westeurope/operationstatuses/A3721639-6D1B-4C27-A1F4-70EA1B47045C",
+        "name": "A3721639-6D1B-4C27-A1F4-70EA1B47045C", "status": "Deleting", "startTime":
+        "2025-04-07T11:25:19.7500000Z"}'
+    headers:
+      Cache-Control:
+      - no-cache
+      Content-Length:
+      - '245'
+      Content-Security-Policy:
+      - script-src 'self'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Mon, 07 Apr 2025 11:25:20 GMT
+      Expires:
+      - '-1'
+      Pragma:
+      - no-cache
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Cache:
+      - CONFIG_NOCACHE
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      X-MSEdge-Ref:
+      - 'Ref A: A1E5B2DC8E86492FA2BD400ADD2E3700 Ref B: MRS211050619037 Ref C: 2025-04-07T11:25:20Z'
+      X-XSS-Protection:
+      - 1; mode=block
+      x-ms-correlation-request-id:
+      - 69f6419c-a4a8-4099-a8ab-71525abdedb2
+      x-ms-current-utc-date:
+      - 4/7/2025 11:25:20 AM
+      x-ms-operation-identifier:
+      - tenantId=abd1cc82-252b-4d61-85a1-30a3cfee7b88,objectId=32c35796-3de1-4662-94eb-2a7092c97b34/israelcentral/1e7fb50c-f90e-47d6-a5dc-52c31530ba44
+      x-ms-ratelimit-remaining-subscription-global-reads:
+      - '3749'
+      x-ms-ratelimit-remaining-subscription-reads:
+      - '249'
+      x-ms-request-id:
+      - fd47c427-36c8-4845-ade8-3cd04381e5c3
+      x-ms-routing-request-id:
+      - ISRAELCENTRAL:20250407T112521Z:69f6419c-a4a8-4099-a8ab-71525abdedb2
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test/0.1.10
+    method: GET
+    uri: https://management.azure.com/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/providers/Microsoft.Fabric/locations/westeurope/operationstatuses/A3721639-6D1B-4C27-A1F4-70EA1B47045C?api-version=2022-07-01-preview&t=638796219204468777&c=MIIH5zCCBs-gAwIBAgITOgTWw_CixDB5M0tRDAAEBNbD8DANBgkqhkiG9w0BAQsFADBEMRMwEQYKCZImiZPyLGQBGRYDR0JMMRMwEQYKCZImiZPyLGQBGRYDQU1FMRgwFgYDVQQDEw9BTUUgSU5GUkEgQ0EgMDEwHhcNMjUwMjA1MDYwMzM4WhcNMjYwMTMxMDYwMzM4WjBAMT4wPAYDVQQDEzVhc3luY29wZXJhdGlvbnNpZ25pbmdjZXJ0aWZpY2F0ZS5tYW5hZ2VtZW50LmF6dXJlLmNvbTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAKUqQWGa1z42tcQF-DR_GfohPjSJLzzrOoB6iSg6rWTxRhvHfldQyBcC3xcWCHropJ7pZ5mNz6PNbaqnZxCRR46qsC7Yt-mvu7PbSg-Cek5HJd0TbsoM53vX2eQirD59YwFduhPaip67CygLRftuVpbiU8_IyRTu-u4U20YtdjpTuXH11KURCMJGA5XYqPlvwwSXCBgi_C1GTX47lDBsuEN0qTtRQHS_ek-MEiFKdWr3nzkPo8WHbJxpH9mspQ3IdcwTSbIqC9JMkYZukKyXNSPSwpZpYiEmg4VT_AjVwTKrFy6EDH9ZATtk10ip09iCjaiRzjdTMUPSUYWZklDFYhECAwEAAaOCBNQwggTQMCcGCSsGAQQBgjcVCgQaMBgwCgYIKwYBBQUHAwEwCgYIKwYBBQUHAwIwPQYJKwYBBAGCNxUHBDAwLgYmKwYBBAGCNxUIhpDjDYTVtHiE8Ys-hZvdFs6dEoFggvX2K4Py0SACAWQCAQowggHaBggrBgEFBQcBAQSCAcwwggHIMGYGCCsGAQUFBzAChlpodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vcGtpaW5mcmEvQ2VydHMvQlkyUEtJSU5UQ0EwMS5BTUUuR0JMX0FNRSUyMElORlJBJTIwQ0ElMjAwMSg0KS5jcnQwVgYIKwYBBQUHMAKGSmh0dHA6Ly9jcmwxLmFtZS5nYmwvYWlhL0JZMlBLSUlOVENBMDEuQU1FLkdCTF9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3J0MFYGCCsGAQUFBzAChkpodHRwOi8vY3JsMi5hbWUuZ2JsL2FpYS9CWTJQS0lJTlRDQTAxLkFNRS5HQkxfQU1FJTIwSU5GUkElMjBDQSUyMDAxKDQpLmNydDBWBggrBgEFBQcwAoZKaHR0cDovL2NybDMuYW1lLmdibC9haWEvQlkyUEtJSU5UQ0EwMS5BTUUuR0JMX0FNRSUyMElORlJBJTIwQ0ElMjAwMSg0KS5jcnQwVgYIKwYBBQUHMAKGSmh0dHA6Ly9jcmw0LmFtZS5nYmwvYWlhL0JZMlBLSUlOVENBMDEuQU1FLkdCTF9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3J0MB0GA1UdDgQWBBQisbRQvrAefMEPMKyvaT1PVI9GyTAOBgNVHQ8BAf8EBAMCBaAwQAYDVR0RBDkwN4I1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wggE1BgNVHR8EggEsMIIBKDCCASSgggEgoIIBHIZCaHR0cDovL2NybC5taWNyb3NvZnQuY29tL3BraWluZnJhL0NSTC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JshjRodHRwOi8vY3JsMS5hbWUuZ2JsL2NybC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JshjRodHRwOi8vY3JsMi5hbWUuZ2JsL2NybC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JshjRodHRwOi8vY3JsMy5hbWUuZ2JsL2NybC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JshjRodHRwOi8vY3JsNC5hbWUuZ2JsL2NybC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JsMIGdBgNVHSAEgZUwgZIwDAYKKwYBBAGCN3sBATBmBgorBgEEAYI3ewICMFgwVgYIKwYBBQUHAgIwSh5IADMAMwBlADAAMQA5ADIAMQAtADQAZAA2ADQALQA0AGYAOABjAC0AYQAwADUANQAtADUAYgBkAGEAZgBmAGQANQBlADMAMwBkMAwGCisGAQQBgjd7AwIwDAYKKwYBBAGCN3sEAjAfBgNVHSMEGDAWgBTl2Ztn_PjsurvwwKidileIud8-YzAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDQYJKoZIhvcNAQELBQADggEBAGK8URvSRwObVbsCbUgrkRlQ-2UKTKNUvJlo6-EBMp-w1NI_xUhd6MomwZfvl23L3OEMSCwjgPSJB3lHE7gdpWurhGsPwRmrrYK-EWUDZyBmumk2zDGfZp-m6JqbxzGZnlFQj3ECr0kJIas4WkIjx2riHMfjn6HtgJZnsHJsl2onv4fsfeJ5grVLh1UcnnMOF4GvHmrMlqCIgW2NKOjkBQs3wByNyutZKqNb26SO9MCbxXTNvWJvZ3WCdBfikQRqyypFRP64GwGycQy9eLG_p2OLQ2myyospuUm3yDBHaXp_br7YlvKl1RzeA7HgcbdDaMLhmOgRlAoCq_muFttgeQY&s=YGBj2IecuEMX3Ca9poqHknkYzIxXcTI66EfDepmsL9k247rC3Lp1Rg7np6RqkhhVzpHJOXKbNlASGZ_cA_xeYNDm_uIKzqV03ez0CLdhsahWGJdlUWYQwnDBYlgmcg2nlTTCRTFwM-0eyMLxa_FT3tOrI5KvtGQKHcTeYrEjRq_b9ctUIJFk_AuOe1R40Ev_L-IBl_fCrvpmvCrANC86yhEpLtOxdaEXlKcJGPgPYiZ60FCe6hcRaN6-0rjiCOJ6vVit4PTdlqR4mVnMk40giIe9OXZEQe2j4ZaTAs51_uYevNrHFrlSemKCpBjiFkO8s8-S_Qa7pzO58eXKd_1ohA&h=oNEgqPLWI-RHbWW7M54Af_2lTLx1w0PkgPUjGU8meCw
+  response:
+    body:
+      string: '{"id": "/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/locations/westeurope/operationstatuses/A3721639-6D1B-4C27-A1F4-70EA1B47045C",
+        "name": "A3721639-6D1B-4C27-A1F4-70EA1B47045C", "status": "Deleting", "startTime":
+        "2025-04-07T11:25:19.7500000Z"}'
+    headers:
+      Cache-Control:
+      - no-cache
+      Content-Length:
+      - '245'
+      Content-Security-Policy:
+      - script-src 'self'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Mon, 07 Apr 2025 11:25:21 GMT
+      Expires:
+      - '-1'
+      Pragma:
+      - no-cache
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Cache:
+      - CONFIG_NOCACHE
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      X-MSEdge-Ref:
+      - 'Ref A: 05878A7441844DAEB0398A10C62F1902 Ref B: MRS211050313051 Ref C: 2025-04-07T11:25:21Z'
+      X-XSS-Protection:
+      - 1; mode=block
+      x-ms-correlation-request-id:
+      - eef94897-583a-44e7-b985-e1aec0e1f9e1
+      x-ms-current-utc-date:
+      - 4/7/2025 11:25:21 AM
+      x-ms-operation-identifier:
+      - tenantId=abd1cc82-252b-4d61-85a1-30a3cfee7b88,objectId=32c35796-3de1-4662-94eb-2a7092c97b34/israelcentral/56933233-77ed-454a-83a4-95d6e69e3de9
+      x-ms-ratelimit-remaining-subscription-global-reads:
+      - '3749'
+      x-ms-ratelimit-remaining-subscription-reads:
+      - '249'
+      x-ms-request-id:
+      - c7be8412-044a-4305-8be5-9e8503d16497
+      x-ms-routing-request-id:
+      - ISRAELCENTRAL:20250407T112521Z:eef94897-583a-44e7-b985-e1aec0e1f9e1
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test/0.1.10
+    method: GET
+    uri: https://management.azure.com/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/providers/Microsoft.Fabric/locations/westeurope/operationstatuses/A3721639-6D1B-4C27-A1F4-70EA1B47045C?api-version=2022-07-01-preview&t=638796219204468777&c=MIIH5zCCBs-gAwIBAgITOgTWw_CixDB5M0tRDAAEBNbD8DANBgkqhkiG9w0BAQsFADBEMRMwEQYKCZImiZPyLGQBGRYDR0JMMRMwEQYKCZImiZPyLGQBGRYDQU1FMRgwFgYDVQQDEw9BTUUgSU5GUkEgQ0EgMDEwHhcNMjUwMjA1MDYwMzM4WhcNMjYwMTMxMDYwMzM4WjBAMT4wPAYDVQQDEzVhc3luY29wZXJhdGlvbnNpZ25pbmdjZXJ0aWZpY2F0ZS5tYW5hZ2VtZW50LmF6dXJlLmNvbTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAKUqQWGa1z42tcQF-DR_GfohPjSJLzzrOoB6iSg6rWTxRhvHfldQyBcC3xcWCHropJ7pZ5mNz6PNbaqnZxCRR46qsC7Yt-mvu7PbSg-Cek5HJd0TbsoM53vX2eQirD59YwFduhPaip67CygLRftuVpbiU8_IyRTu-u4U20YtdjpTuXH11KURCMJGA5XYqPlvwwSXCBgi_C1GTX47lDBsuEN0qTtRQHS_ek-MEiFKdWr3nzkPo8WHbJxpH9mspQ3IdcwTSbIqC9JMkYZukKyXNSPSwpZpYiEmg4VT_AjVwTKrFy6EDH9ZATtk10ip09iCjaiRzjdTMUPSUYWZklDFYhECAwEAAaOCBNQwggTQMCcGCSsGAQQBgjcVCgQaMBgwCgYIKwYBBQUHAwEwCgYIKwYBBQUHAwIwPQYJKwYBBAGCNxUHBDAwLgYmKwYBBAGCNxUIhpDjDYTVtHiE8Ys-hZvdFs6dEoFggvX2K4Py0SACAWQCAQowggHaBggrBgEFBQcBAQSCAcwwggHIMGYGCCsGAQUFBzAChlpodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vcGtpaW5mcmEvQ2VydHMvQlkyUEtJSU5UQ0EwMS5BTUUuR0JMX0FNRSUyMElORlJBJTIwQ0ElMjAwMSg0KS5jcnQwVgYIKwYBBQUHMAKGSmh0dHA6Ly9jcmwxLmFtZS5nYmwvYWlhL0JZMlBLSUlOVENBMDEuQU1FLkdCTF9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3J0MFYGCCsGAQUFBzAChkpodHRwOi8vY3JsMi5hbWUuZ2JsL2FpYS9CWTJQS0lJTlRDQTAxLkFNRS5HQkxfQU1FJTIwSU5GUkElMjBDQSUyMDAxKDQpLmNydDBWBggrBgEFBQcwAoZKaHR0cDovL2NybDMuYW1lLmdibC9haWEvQlkyUEtJSU5UQ0EwMS5BTUUuR0JMX0FNRSUyMElORlJBJTIwQ0ElMjAwMSg0KS5jcnQwVgYIKwYBBQUHMAKGSmh0dHA6Ly9jcmw0LmFtZS5nYmwvYWlhL0JZMlBLSUlOVENBMDEuQU1FLkdCTF9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3J0MB0GA1UdDgQWBBQisbRQvrAefMEPMKyvaT1PVI9GyTAOBgNVHQ8BAf8EBAMCBaAwQAYDVR0RBDkwN4I1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wggE1BgNVHR8EggEsMIIBKDCCASSgggEgoIIBHIZCaHR0cDovL2NybC5taWNyb3NvZnQuY29tL3BraWluZnJhL0NSTC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JshjRodHRwOi8vY3JsMS5hbWUuZ2JsL2NybC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JshjRodHRwOi8vY3JsMi5hbWUuZ2JsL2NybC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JshjRodHRwOi8vY3JsMy5hbWUuZ2JsL2NybC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JshjRodHRwOi8vY3JsNC5hbWUuZ2JsL2NybC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JsMIGdBgNVHSAEgZUwgZIwDAYKKwYBBAGCN3sBATBmBgorBgEEAYI3ewICMFgwVgYIKwYBBQUHAgIwSh5IADMAMwBlADAAMQA5ADIAMQAtADQAZAA2ADQALQA0AGYAOABjAC0AYQAwADUANQAtADUAYgBkAGEAZgBmAGQANQBlADMAMwBkMAwGCisGAQQBgjd7AwIwDAYKKwYBBAGCN3sEAjAfBgNVHSMEGDAWgBTl2Ztn_PjsurvwwKidileIud8-YzAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDQYJKoZIhvcNAQELBQADggEBAGK8URvSRwObVbsCbUgrkRlQ-2UKTKNUvJlo6-EBMp-w1NI_xUhd6MomwZfvl23L3OEMSCwjgPSJB3lHE7gdpWurhGsPwRmrrYK-EWUDZyBmumk2zDGfZp-m6JqbxzGZnlFQj3ECr0kJIas4WkIjx2riHMfjn6HtgJZnsHJsl2onv4fsfeJ5grVLh1UcnnMOF4GvHmrMlqCIgW2NKOjkBQs3wByNyutZKqNb26SO9MCbxXTNvWJvZ3WCdBfikQRqyypFRP64GwGycQy9eLG_p2OLQ2myyospuUm3yDBHaXp_br7YlvKl1RzeA7HgcbdDaMLhmOgRlAoCq_muFttgeQY&s=YGBj2IecuEMX3Ca9poqHknkYzIxXcTI66EfDepmsL9k247rC3Lp1Rg7np6RqkhhVzpHJOXKbNlASGZ_cA_xeYNDm_uIKzqV03ez0CLdhsahWGJdlUWYQwnDBYlgmcg2nlTTCRTFwM-0eyMLxa_FT3tOrI5KvtGQKHcTeYrEjRq_b9ctUIJFk_AuOe1R40Ev_L-IBl_fCrvpmvCrANC86yhEpLtOxdaEXlKcJGPgPYiZ60FCe6hcRaN6-0rjiCOJ6vVit4PTdlqR4mVnMk40giIe9OXZEQe2j4ZaTAs51_uYevNrHFrlSemKCpBjiFkO8s8-S_Qa7pzO58eXKd_1ohA&h=oNEgqPLWI-RHbWW7M54Af_2lTLx1w0PkgPUjGU8meCw
+  response:
+    body:
+      string: '{"id": "/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/locations/westeurope/operationstatuses/A3721639-6D1B-4C27-A1F4-70EA1B47045C",
+        "name": "A3721639-6D1B-4C27-A1F4-70EA1B47045C", "status": "Deleting", "startTime":
+        "2025-04-07T11:25:19.7500000Z"}'
+    headers:
+      Cache-Control:
+      - no-cache
+      Content-Length:
+      - '245'
+      Content-Security-Policy:
+      - script-src 'self'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Mon, 07 Apr 2025 11:25:22 GMT
+      Expires:
+      - '-1'
+      Pragma:
+      - no-cache
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Cache:
+      - CONFIG_NOCACHE
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      X-MSEdge-Ref:
+      - 'Ref A: B6F04AE8E09C43B1AC337B662F184EE8 Ref B: MRS211050619051 Ref C: 2025-04-07T11:25:22Z'
+      X-XSS-Protection:
+      - 1; mode=block
+      x-ms-correlation-request-id:
+      - 0adefd24-76f9-43fb-a2ba-e908896f75a5
+      x-ms-current-utc-date:
+      - 4/7/2025 11:25:22 AM
+      x-ms-operation-identifier:
+      - tenantId=abd1cc82-252b-4d61-85a1-30a3cfee7b88,objectId=32c35796-3de1-4662-94eb-2a7092c97b34/israelcentral/323fa85d-5449-4ffc-9fe5-c0cf2166e42e
+      x-ms-ratelimit-remaining-subscription-global-reads:
+      - '3749'
+      x-ms-ratelimit-remaining-subscription-reads:
+      - '249'
+      x-ms-request-id:
+      - 80ad071d-7457-47f9-9f94-7257fcd181ad
+      x-ms-routing-request-id:
+      - ISRAELCENTRAL:20250407T112522Z:0adefd24-76f9-43fb-a2ba-e908896f75a5
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test/0.1.10
+    method: GET
+    uri: https://management.azure.com/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/providers/Microsoft.Fabric/locations/westeurope/operationstatuses/A3721639-6D1B-4C27-A1F4-70EA1B47045C?api-version=2022-07-01-preview&t=638796219204468777&c=MIIH5zCCBs-gAwIBAgITOgTWw_CixDB5M0tRDAAEBNbD8DANBgkqhkiG9w0BAQsFADBEMRMwEQYKCZImiZPyLGQBGRYDR0JMMRMwEQYKCZImiZPyLGQBGRYDQU1FMRgwFgYDVQQDEw9BTUUgSU5GUkEgQ0EgMDEwHhcNMjUwMjA1MDYwMzM4WhcNMjYwMTMxMDYwMzM4WjBAMT4wPAYDVQQDEzVhc3luY29wZXJhdGlvbnNpZ25pbmdjZXJ0aWZpY2F0ZS5tYW5hZ2VtZW50LmF6dXJlLmNvbTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAKUqQWGa1z42tcQF-DR_GfohPjSJLzzrOoB6iSg6rWTxRhvHfldQyBcC3xcWCHropJ7pZ5mNz6PNbaqnZxCRR46qsC7Yt-mvu7PbSg-Cek5HJd0TbsoM53vX2eQirD59YwFduhPaip67CygLRftuVpbiU8_IyRTu-u4U20YtdjpTuXH11KURCMJGA5XYqPlvwwSXCBgi_C1GTX47lDBsuEN0qTtRQHS_ek-MEiFKdWr3nzkPo8WHbJxpH9mspQ3IdcwTSbIqC9JMkYZukKyXNSPSwpZpYiEmg4VT_AjVwTKrFy6EDH9ZATtk10ip09iCjaiRzjdTMUPSUYWZklDFYhECAwEAAaOCBNQwggTQMCcGCSsGAQQBgjcVCgQaMBgwCgYIKwYBBQUHAwEwCgYIKwYBBQUHAwIwPQYJKwYBBAGCNxUHBDAwLgYmKwYBBAGCNxUIhpDjDYTVtHiE8Ys-hZvdFs6dEoFggvX2K4Py0SACAWQCAQowggHaBggrBgEFBQcBAQSCAcwwggHIMGYGCCsGAQUFBzAChlpodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vcGtpaW5mcmEvQ2VydHMvQlkyUEtJSU5UQ0EwMS5BTUUuR0JMX0FNRSUyMElORlJBJTIwQ0ElMjAwMSg0KS5jcnQwVgYIKwYBBQUHMAKGSmh0dHA6Ly9jcmwxLmFtZS5nYmwvYWlhL0JZMlBLSUlOVENBMDEuQU1FLkdCTF9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3J0MFYGCCsGAQUFBzAChkpodHRwOi8vY3JsMi5hbWUuZ2JsL2FpYS9CWTJQS0lJTlRDQTAxLkFNRS5HQkxfQU1FJTIwSU5GUkElMjBDQSUyMDAxKDQpLmNydDBWBggrBgEFBQcwAoZKaHR0cDovL2NybDMuYW1lLmdibC9haWEvQlkyUEtJSU5UQ0EwMS5BTUUuR0JMX0FNRSUyMElORlJBJTIwQ0ElMjAwMSg0KS5jcnQwVgYIKwYBBQUHMAKGSmh0dHA6Ly9jcmw0LmFtZS5nYmwvYWlhL0JZMlBLSUlOVENBMDEuQU1FLkdCTF9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3J0MB0GA1UdDgQWBBQisbRQvrAefMEPMKyvaT1PVI9GyTAOBgNVHQ8BAf8EBAMCBaAwQAYDVR0RBDkwN4I1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wggE1BgNVHR8EggEsMIIBKDCCASSgggEgoIIBHIZCaHR0cDovL2NybC5taWNyb3NvZnQuY29tL3BraWluZnJhL0NSTC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JshjRodHRwOi8vY3JsMS5hbWUuZ2JsL2NybC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JshjRodHRwOi8vY3JsMi5hbWUuZ2JsL2NybC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JshjRodHRwOi8vY3JsMy5hbWUuZ2JsL2NybC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JshjRodHRwOi8vY3JsNC5hbWUuZ2JsL2NybC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JsMIGdBgNVHSAEgZUwgZIwDAYKKwYBBAGCN3sBATBmBgorBgEEAYI3ewICMFgwVgYIKwYBBQUHAgIwSh5IADMAMwBlADAAMQA5ADIAMQAtADQAZAA2ADQALQA0AGYAOABjAC0AYQAwADUANQAtADUAYgBkAGEAZgBmAGQANQBlADMAMwBkMAwGCisGAQQBgjd7AwIwDAYKKwYBBAGCN3sEAjAfBgNVHSMEGDAWgBTl2Ztn_PjsurvwwKidileIud8-YzAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDQYJKoZIhvcNAQELBQADggEBAGK8URvSRwObVbsCbUgrkRlQ-2UKTKNUvJlo6-EBMp-w1NI_xUhd6MomwZfvl23L3OEMSCwjgPSJB3lHE7gdpWurhGsPwRmrrYK-EWUDZyBmumk2zDGfZp-m6JqbxzGZnlFQj3ECr0kJIas4WkIjx2riHMfjn6HtgJZnsHJsl2onv4fsfeJ5grVLh1UcnnMOF4GvHmrMlqCIgW2NKOjkBQs3wByNyutZKqNb26SO9MCbxXTNvWJvZ3WCdBfikQRqyypFRP64GwGycQy9eLG_p2OLQ2myyospuUm3yDBHaXp_br7YlvKl1RzeA7HgcbdDaMLhmOgRlAoCq_muFttgeQY&s=YGBj2IecuEMX3Ca9poqHknkYzIxXcTI66EfDepmsL9k247rC3Lp1Rg7np6RqkhhVzpHJOXKbNlASGZ_cA_xeYNDm_uIKzqV03ez0CLdhsahWGJdlUWYQwnDBYlgmcg2nlTTCRTFwM-0eyMLxa_FT3tOrI5KvtGQKHcTeYrEjRq_b9ctUIJFk_AuOe1R40Ev_L-IBl_fCrvpmvCrANC86yhEpLtOxdaEXlKcJGPgPYiZ60FCe6hcRaN6-0rjiCOJ6vVit4PTdlqR4mVnMk40giIe9OXZEQe2j4ZaTAs51_uYevNrHFrlSemKCpBjiFkO8s8-S_Qa7pzO58eXKd_1ohA&h=oNEgqPLWI-RHbWW7M54Af_2lTLx1w0PkgPUjGU8meCw
+  response:
+    body:
+      string: '{"id": "/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/locations/westeurope/operationstatuses/A3721639-6D1B-4C27-A1F4-70EA1B47045C",
+        "name": "A3721639-6D1B-4C27-A1F4-70EA1B47045C", "status": "Deleting", "startTime":
+        "2025-04-07T11:25:19.7500000Z"}'
+    headers:
+      Cache-Control:
+      - no-cache
+      Content-Length:
+      - '245'
+      Content-Security-Policy:
+      - script-src 'self'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Mon, 07 Apr 2025 11:25:24 GMT
+      Expires:
+      - '-1'
+      Pragma:
+      - no-cache
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Cache:
+      - CONFIG_NOCACHE
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      X-MSEdge-Ref:
+      - 'Ref A: 12A0CDE12A7843CAA27DE8C984516E07 Ref B: MRS211050619023 Ref C: 2025-04-07T11:25:24Z'
+      X-XSS-Protection:
+      - 1; mode=block
+      x-ms-correlation-request-id:
+      - 0a79cf11-15de-4df5-ba7b-c531c6366162
+      x-ms-current-utc-date:
+      - 4/7/2025 11:25:24 AM
+      x-ms-operation-identifier:
+      - tenantId=abd1cc82-252b-4d61-85a1-30a3cfee7b88,objectId=32c35796-3de1-4662-94eb-2a7092c97b34/israelcentral/569e5c26-24e8-4266-b056-6e50c4242536
+      x-ms-ratelimit-remaining-subscription-global-reads:
+      - '3748'
+      x-ms-ratelimit-remaining-subscription-reads:
+      - '248'
+      x-ms-request-id:
+      - d9b7240d-0756-40ef-8fed-687a6d000299
+      x-ms-routing-request-id:
+      - ISRAELCENTRAL:20250407T112524Z:0a79cf11-15de-4df5-ba7b-c531c6366162
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test/0.1.10
+    method: GET
+    uri: https://management.azure.com/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/providers/Microsoft.Fabric/locations/westeurope/operationstatuses/A3721639-6D1B-4C27-A1F4-70EA1B47045C?api-version=2022-07-01-preview&t=638796219204468777&c=MIIH5zCCBs-gAwIBAgITOgTWw_CixDB5M0tRDAAEBNbD8DANBgkqhkiG9w0BAQsFADBEMRMwEQYKCZImiZPyLGQBGRYDR0JMMRMwEQYKCZImiZPyLGQBGRYDQU1FMRgwFgYDVQQDEw9BTUUgSU5GUkEgQ0EgMDEwHhcNMjUwMjA1MDYwMzM4WhcNMjYwMTMxMDYwMzM4WjBAMT4wPAYDVQQDEzVhc3luY29wZXJhdGlvbnNpZ25pbmdjZXJ0aWZpY2F0ZS5tYW5hZ2VtZW50LmF6dXJlLmNvbTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAKUqQWGa1z42tcQF-DR_GfohPjSJLzzrOoB6iSg6rWTxRhvHfldQyBcC3xcWCHropJ7pZ5mNz6PNbaqnZxCRR46qsC7Yt-mvu7PbSg-Cek5HJd0TbsoM53vX2eQirD59YwFduhPaip67CygLRftuVpbiU8_IyRTu-u4U20YtdjpTuXH11KURCMJGA5XYqPlvwwSXCBgi_C1GTX47lDBsuEN0qTtRQHS_ek-MEiFKdWr3nzkPo8WHbJxpH9mspQ3IdcwTSbIqC9JMkYZukKyXNSPSwpZpYiEmg4VT_AjVwTKrFy6EDH9ZATtk10ip09iCjaiRzjdTMUPSUYWZklDFYhECAwEAAaOCBNQwggTQMCcGCSsGAQQBgjcVCgQaMBgwCgYIKwYBBQUHAwEwCgYIKwYBBQUHAwIwPQYJKwYBBAGCNxUHBDAwLgYmKwYBBAGCNxUIhpDjDYTVtHiE8Ys-hZvdFs6dEoFggvX2K4Py0SACAWQCAQowggHaBggrBgEFBQcBAQSCAcwwggHIMGYGCCsGAQUFBzAChlpodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vcGtpaW5mcmEvQ2VydHMvQlkyUEtJSU5UQ0EwMS5BTUUuR0JMX0FNRSUyMElORlJBJTIwQ0ElMjAwMSg0KS5jcnQwVgYIKwYBBQUHMAKGSmh0dHA6Ly9jcmwxLmFtZS5nYmwvYWlhL0JZMlBLSUlOVENBMDEuQU1FLkdCTF9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3J0MFYGCCsGAQUFBzAChkpodHRwOi8vY3JsMi5hbWUuZ2JsL2FpYS9CWTJQS0lJTlRDQTAxLkFNRS5HQkxfQU1FJTIwSU5GUkElMjBDQSUyMDAxKDQpLmNydDBWBggrBgEFBQcwAoZKaHR0cDovL2NybDMuYW1lLmdibC9haWEvQlkyUEtJSU5UQ0EwMS5BTUUuR0JMX0FNRSUyMElORlJBJTIwQ0ElMjAwMSg0KS5jcnQwVgYIKwYBBQUHMAKGSmh0dHA6Ly9jcmw0LmFtZS5nYmwvYWlhL0JZMlBLSUlOVENBMDEuQU1FLkdCTF9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3J0MB0GA1UdDgQWBBQisbRQvrAefMEPMKyvaT1PVI9GyTAOBgNVHQ8BAf8EBAMCBaAwQAYDVR0RBDkwN4I1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wggE1BgNVHR8EggEsMIIBKDCCASSgggEgoIIBHIZCaHR0cDovL2NybC5taWNyb3NvZnQuY29tL3BraWluZnJhL0NSTC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JshjRodHRwOi8vY3JsMS5hbWUuZ2JsL2NybC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JshjRodHRwOi8vY3JsMi5hbWUuZ2JsL2NybC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JshjRodHRwOi8vY3JsMy5hbWUuZ2JsL2NybC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JshjRodHRwOi8vY3JsNC5hbWUuZ2JsL2NybC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JsMIGdBgNVHSAEgZUwgZIwDAYKKwYBBAGCN3sBATBmBgorBgEEAYI3ewICMFgwVgYIKwYBBQUHAgIwSh5IADMAMwBlADAAMQA5ADIAMQAtADQAZAA2ADQALQA0AGYAOABjAC0AYQAwADUANQAtADUAYgBkAGEAZgBmAGQANQBlADMAMwBkMAwGCisGAQQBgjd7AwIwDAYKKwYBBAGCN3sEAjAfBgNVHSMEGDAWgBTl2Ztn_PjsurvwwKidileIud8-YzAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDQYJKoZIhvcNAQELBQADggEBAGK8URvSRwObVbsCbUgrkRlQ-2UKTKNUvJlo6-EBMp-w1NI_xUhd6MomwZfvl23L3OEMSCwjgPSJB3lHE7gdpWurhGsPwRmrrYK-EWUDZyBmumk2zDGfZp-m6JqbxzGZnlFQj3ECr0kJIas4WkIjx2riHMfjn6HtgJZnsHJsl2onv4fsfeJ5grVLh1UcnnMOF4GvHmrMlqCIgW2NKOjkBQs3wByNyutZKqNb26SO9MCbxXTNvWJvZ3WCdBfikQRqyypFRP64GwGycQy9eLG_p2OLQ2myyospuUm3yDBHaXp_br7YlvKl1RzeA7HgcbdDaMLhmOgRlAoCq_muFttgeQY&s=YGBj2IecuEMX3Ca9poqHknkYzIxXcTI66EfDepmsL9k247rC3Lp1Rg7np6RqkhhVzpHJOXKbNlASGZ_cA_xeYNDm_uIKzqV03ez0CLdhsahWGJdlUWYQwnDBYlgmcg2nlTTCRTFwM-0eyMLxa_FT3tOrI5KvtGQKHcTeYrEjRq_b9ctUIJFk_AuOe1R40Ev_L-IBl_fCrvpmvCrANC86yhEpLtOxdaEXlKcJGPgPYiZ60FCe6hcRaN6-0rjiCOJ6vVit4PTdlqR4mVnMk40giIe9OXZEQe2j4ZaTAs51_uYevNrHFrlSemKCpBjiFkO8s8-S_Qa7pzO58eXKd_1ohA&h=oNEgqPLWI-RHbWW7M54Af_2lTLx1w0PkgPUjGU8meCw
+  response:
+    body:
+      string: '{"id": "/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/locations/westeurope/operationstatuses/A3721639-6D1B-4C27-A1F4-70EA1B47045C",
+        "name": "A3721639-6D1B-4C27-A1F4-70EA1B47045C", "status": "Deleting", "startTime":
+        "2025-04-07T11:25:19.7500000Z"}'
+    headers:
+      Cache-Control:
+      - no-cache
+      Content-Length:
+      - '245'
+      Content-Security-Policy:
+      - script-src 'self'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Mon, 07 Apr 2025 11:25:28 GMT
+      Expires:
+      - '-1'
+      Pragma:
+      - no-cache
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Cache:
+      - CONFIG_NOCACHE
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      X-MSEdge-Ref:
+      - 'Ref A: CBFEFB04CFCB4982B96C529FF47B0A5D Ref B: MRS211050618009 Ref C: 2025-04-07T11:25:28Z'
+      X-XSS-Protection:
+      - 1; mode=block
+      x-ms-correlation-request-id:
+      - 3accccc6-d453-46c1-85a0-c2d31b671137
+      x-ms-current-utc-date:
+      - 4/7/2025 11:25:28 AM
+      x-ms-operation-identifier:
+      - tenantId=abd1cc82-252b-4d61-85a1-30a3cfee7b88,objectId=32c35796-3de1-4662-94eb-2a7092c97b34/israelcentral/865c836b-fa5c-49d1-91f3-339ed922b9db
+      x-ms-ratelimit-remaining-subscription-global-reads:
+      - '3748'
+      x-ms-ratelimit-remaining-subscription-reads:
+      - '248'
+      x-ms-request-id:
+      - 53d2734c-0f07-4a2f-b34b-1fe1f4cafb3a
+      x-ms-routing-request-id:
+      - ISRAELCENTRAL:20250407T112528Z:3accccc6-d453-46c1-85a0-c2d31b671137
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test/0.1.10
+    method: GET
+    uri: https://management.azure.com/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/providers/Microsoft.Fabric/locations/westeurope/operationstatuses/A3721639-6D1B-4C27-A1F4-70EA1B47045C?api-version=2022-07-01-preview&t=638796219204468777&c=MIIH5zCCBs-gAwIBAgITOgTWw_CixDB5M0tRDAAEBNbD8DANBgkqhkiG9w0BAQsFADBEMRMwEQYKCZImiZPyLGQBGRYDR0JMMRMwEQYKCZImiZPyLGQBGRYDQU1FMRgwFgYDVQQDEw9BTUUgSU5GUkEgQ0EgMDEwHhcNMjUwMjA1MDYwMzM4WhcNMjYwMTMxMDYwMzM4WjBAMT4wPAYDVQQDEzVhc3luY29wZXJhdGlvbnNpZ25pbmdjZXJ0aWZpY2F0ZS5tYW5hZ2VtZW50LmF6dXJlLmNvbTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAKUqQWGa1z42tcQF-DR_GfohPjSJLzzrOoB6iSg6rWTxRhvHfldQyBcC3xcWCHropJ7pZ5mNz6PNbaqnZxCRR46qsC7Yt-mvu7PbSg-Cek5HJd0TbsoM53vX2eQirD59YwFduhPaip67CygLRftuVpbiU8_IyRTu-u4U20YtdjpTuXH11KURCMJGA5XYqPlvwwSXCBgi_C1GTX47lDBsuEN0qTtRQHS_ek-MEiFKdWr3nzkPo8WHbJxpH9mspQ3IdcwTSbIqC9JMkYZukKyXNSPSwpZpYiEmg4VT_AjVwTKrFy6EDH9ZATtk10ip09iCjaiRzjdTMUPSUYWZklDFYhECAwEAAaOCBNQwggTQMCcGCSsGAQQBgjcVCgQaMBgwCgYIKwYBBQUHAwEwCgYIKwYBBQUHAwIwPQYJKwYBBAGCNxUHBDAwLgYmKwYBBAGCNxUIhpDjDYTVtHiE8Ys-hZvdFs6dEoFggvX2K4Py0SACAWQCAQowggHaBggrBgEFBQcBAQSCAcwwggHIMGYGCCsGAQUFBzAChlpodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vcGtpaW5mcmEvQ2VydHMvQlkyUEtJSU5UQ0EwMS5BTUUuR0JMX0FNRSUyMElORlJBJTIwQ0ElMjAwMSg0KS5jcnQwVgYIKwYBBQUHMAKGSmh0dHA6Ly9jcmwxLmFtZS5nYmwvYWlhL0JZMlBLSUlOVENBMDEuQU1FLkdCTF9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3J0MFYGCCsGAQUFBzAChkpodHRwOi8vY3JsMi5hbWUuZ2JsL2FpYS9CWTJQS0lJTlRDQTAxLkFNRS5HQkxfQU1FJTIwSU5GUkElMjBDQSUyMDAxKDQpLmNydDBWBggrBgEFBQcwAoZKaHR0cDovL2NybDMuYW1lLmdibC9haWEvQlkyUEtJSU5UQ0EwMS5BTUUuR0JMX0FNRSUyMElORlJBJTIwQ0ElMjAwMSg0KS5jcnQwVgYIKwYBBQUHMAKGSmh0dHA6Ly9jcmw0LmFtZS5nYmwvYWlhL0JZMlBLSUlOVENBMDEuQU1FLkdCTF9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3J0MB0GA1UdDgQWBBQisbRQvrAefMEPMKyvaT1PVI9GyTAOBgNVHQ8BAf8EBAMCBaAwQAYDVR0RBDkwN4I1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wggE1BgNVHR8EggEsMIIBKDCCASSgggEgoIIBHIZCaHR0cDovL2NybC5taWNyb3NvZnQuY29tL3BraWluZnJhL0NSTC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JshjRodHRwOi8vY3JsMS5hbWUuZ2JsL2NybC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JshjRodHRwOi8vY3JsMi5hbWUuZ2JsL2NybC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JshjRodHRwOi8vY3JsMy5hbWUuZ2JsL2NybC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JshjRodHRwOi8vY3JsNC5hbWUuZ2JsL2NybC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JsMIGdBgNVHSAEgZUwgZIwDAYKKwYBBAGCN3sBATBmBgorBgEEAYI3ewICMFgwVgYIKwYBBQUHAgIwSh5IADMAMwBlADAAMQA5ADIAMQAtADQAZAA2ADQALQA0AGYAOABjAC0AYQAwADUANQAtADUAYgBkAGEAZgBmAGQANQBlADMAMwBkMAwGCisGAQQBgjd7AwIwDAYKKwYBBAGCN3sEAjAfBgNVHSMEGDAWgBTl2Ztn_PjsurvwwKidileIud8-YzAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDQYJKoZIhvcNAQELBQADggEBAGK8URvSRwObVbsCbUgrkRlQ-2UKTKNUvJlo6-EBMp-w1NI_xUhd6MomwZfvl23L3OEMSCwjgPSJB3lHE7gdpWurhGsPwRmrrYK-EWUDZyBmumk2zDGfZp-m6JqbxzGZnlFQj3ECr0kJIas4WkIjx2riHMfjn6HtgJZnsHJsl2onv4fsfeJ5grVLh1UcnnMOF4GvHmrMlqCIgW2NKOjkBQs3wByNyutZKqNb26SO9MCbxXTNvWJvZ3WCdBfikQRqyypFRP64GwGycQy9eLG_p2OLQ2myyospuUm3yDBHaXp_br7YlvKl1RzeA7HgcbdDaMLhmOgRlAoCq_muFttgeQY&s=YGBj2IecuEMX3Ca9poqHknkYzIxXcTI66EfDepmsL9k247rC3Lp1Rg7np6RqkhhVzpHJOXKbNlASGZ_cA_xeYNDm_uIKzqV03ez0CLdhsahWGJdlUWYQwnDBYlgmcg2nlTTCRTFwM-0eyMLxa_FT3tOrI5KvtGQKHcTeYrEjRq_b9ctUIJFk_AuOe1R40Ev_L-IBl_fCrvpmvCrANC86yhEpLtOxdaEXlKcJGPgPYiZ60FCe6hcRaN6-0rjiCOJ6vVit4PTdlqR4mVnMk40giIe9OXZEQe2j4ZaTAs51_uYevNrHFrlSemKCpBjiFkO8s8-S_Qa7pzO58eXKd_1ohA&h=oNEgqPLWI-RHbWW7M54Af_2lTLx1w0PkgPUjGU8meCw
+  response:
+    body:
+      string: '{"id": "/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/locations/westeurope/operationstatuses/A3721639-6D1B-4C27-A1F4-70EA1B47045C",
+        "name": "A3721639-6D1B-4C27-A1F4-70EA1B47045C", "status": "Deleting", "startTime":
+        "2025-04-07T11:25:19.7500000Z"}'
+    headers:
+      Cache-Control:
+      - no-cache
+      Content-Length:
+      - '245'
+      Content-Security-Policy:
+      - script-src 'self'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Mon, 07 Apr 2025 11:25:36 GMT
+      Expires:
+      - '-1'
+      Pragma:
+      - no-cache
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Cache:
+      - CONFIG_NOCACHE
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      X-MSEdge-Ref:
+      - 'Ref A: 951DEEE1F8734773A0AED0BD595D21EC Ref B: MRS211050618031 Ref C: 2025-04-07T11:25:36Z'
+      X-XSS-Protection:
+      - 1; mode=block
+      x-ms-correlation-request-id:
+      - d65a2b66-4359-4bf5-a6c9-6733523fe1c9
+      x-ms-current-utc-date:
+      - 4/7/2025 11:25:36 AM
+      x-ms-operation-identifier:
+      - tenantId=abd1cc82-252b-4d61-85a1-30a3cfee7b88,objectId=32c35796-3de1-4662-94eb-2a7092c97b34/israelcentral/c73f4a0e-3487-4023-9a1d-d7091dfd9c45
+      x-ms-ratelimit-remaining-subscription-global-reads:
+      - '3749'
+      x-ms-ratelimit-remaining-subscription-reads:
+      - '249'
+      x-ms-request-id:
+      - 2cf55aed-d727-4262-b3d2-3fb5553cd707
+      x-ms-routing-request-id:
+      - ISRAELCENTRAL:20250407T112537Z:d65a2b66-4359-4bf5-a6c9-6733523fe1c9
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test/0.1.10
+    method: GET
+    uri: https://management.azure.com/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/providers/Microsoft.Fabric/locations/westeurope/operationstatuses/A3721639-6D1B-4C27-A1F4-70EA1B47045C?api-version=2022-07-01-preview&t=638796219204468777&c=MIIH5zCCBs-gAwIBAgITOgTWw_CixDB5M0tRDAAEBNbD8DANBgkqhkiG9w0BAQsFADBEMRMwEQYKCZImiZPyLGQBGRYDR0JMMRMwEQYKCZImiZPyLGQBGRYDQU1FMRgwFgYDVQQDEw9BTUUgSU5GUkEgQ0EgMDEwHhcNMjUwMjA1MDYwMzM4WhcNMjYwMTMxMDYwMzM4WjBAMT4wPAYDVQQDEzVhc3luY29wZXJhdGlvbnNpZ25pbmdjZXJ0aWZpY2F0ZS5tYW5hZ2VtZW50LmF6dXJlLmNvbTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAKUqQWGa1z42tcQF-DR_GfohPjSJLzzrOoB6iSg6rWTxRhvHfldQyBcC3xcWCHropJ7pZ5mNz6PNbaqnZxCRR46qsC7Yt-mvu7PbSg-Cek5HJd0TbsoM53vX2eQirD59YwFduhPaip67CygLRftuVpbiU8_IyRTu-u4U20YtdjpTuXH11KURCMJGA5XYqPlvwwSXCBgi_C1GTX47lDBsuEN0qTtRQHS_ek-MEiFKdWr3nzkPo8WHbJxpH9mspQ3IdcwTSbIqC9JMkYZukKyXNSPSwpZpYiEmg4VT_AjVwTKrFy6EDH9ZATtk10ip09iCjaiRzjdTMUPSUYWZklDFYhECAwEAAaOCBNQwggTQMCcGCSsGAQQBgjcVCgQaMBgwCgYIKwYBBQUHAwEwCgYIKwYBBQUHAwIwPQYJKwYBBAGCNxUHBDAwLgYmKwYBBAGCNxUIhpDjDYTVtHiE8Ys-hZvdFs6dEoFggvX2K4Py0SACAWQCAQowggHaBggrBgEFBQcBAQSCAcwwggHIMGYGCCsGAQUFBzAChlpodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vcGtpaW5mcmEvQ2VydHMvQlkyUEtJSU5UQ0EwMS5BTUUuR0JMX0FNRSUyMElORlJBJTIwQ0ElMjAwMSg0KS5jcnQwVgYIKwYBBQUHMAKGSmh0dHA6Ly9jcmwxLmFtZS5nYmwvYWlhL0JZMlBLSUlOVENBMDEuQU1FLkdCTF9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3J0MFYGCCsGAQUFBzAChkpodHRwOi8vY3JsMi5hbWUuZ2JsL2FpYS9CWTJQS0lJTlRDQTAxLkFNRS5HQkxfQU1FJTIwSU5GUkElMjBDQSUyMDAxKDQpLmNydDBWBggrBgEFBQcwAoZKaHR0cDovL2NybDMuYW1lLmdibC9haWEvQlkyUEtJSU5UQ0EwMS5BTUUuR0JMX0FNRSUyMElORlJBJTIwQ0ElMjAwMSg0KS5jcnQwVgYIKwYBBQUHMAKGSmh0dHA6Ly9jcmw0LmFtZS5nYmwvYWlhL0JZMlBLSUlOVENBMDEuQU1FLkdCTF9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3J0MB0GA1UdDgQWBBQisbRQvrAefMEPMKyvaT1PVI9GyTAOBgNVHQ8BAf8EBAMCBaAwQAYDVR0RBDkwN4I1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wggE1BgNVHR8EggEsMIIBKDCCASSgggEgoIIBHIZCaHR0cDovL2NybC5taWNyb3NvZnQuY29tL3BraWluZnJhL0NSTC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JshjRodHRwOi8vY3JsMS5hbWUuZ2JsL2NybC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JshjRodHRwOi8vY3JsMi5hbWUuZ2JsL2NybC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JshjRodHRwOi8vY3JsMy5hbWUuZ2JsL2NybC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JshjRodHRwOi8vY3JsNC5hbWUuZ2JsL2NybC9BTUUlMjBJTkZSQSUyMENBJTIwMDEoNCkuY3JsMIGdBgNVHSAEgZUwgZIwDAYKKwYBBAGCN3sBATBmBgorBgEEAYI3ewICMFgwVgYIKwYBBQUHAgIwSh5IADMAMwBlADAAMQA5ADIAMQAtADQAZAA2ADQALQA0AGYAOABjAC0AYQAwADUANQAtADUAYgBkAGEAZgBmAGQANQBlADMAMwBkMAwGCisGAQQBgjd7AwIwDAYKKwYBBAGCN3sEAjAfBgNVHSMEGDAWgBTl2Ztn_PjsurvwwKidileIud8-YzAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDQYJKoZIhvcNAQELBQADggEBAGK8URvSRwObVbsCbUgrkRlQ-2UKTKNUvJlo6-EBMp-w1NI_xUhd6MomwZfvl23L3OEMSCwjgPSJB3lHE7gdpWurhGsPwRmrrYK-EWUDZyBmumk2zDGfZp-m6JqbxzGZnlFQj3ECr0kJIas4WkIjx2riHMfjn6HtgJZnsHJsl2onv4fsfeJ5grVLh1UcnnMOF4GvHmrMlqCIgW2NKOjkBQs3wByNyutZKqNb26SO9MCbxXTNvWJvZ3WCdBfikQRqyypFRP64GwGycQy9eLG_p2OLQ2myyospuUm3yDBHaXp_br7YlvKl1RzeA7HgcbdDaMLhmOgRlAoCq_muFttgeQY&s=YGBj2IecuEMX3Ca9poqHknkYzIxXcTI66EfDepmsL9k247rC3Lp1Rg7np6RqkhhVzpHJOXKbNlASGZ_cA_xeYNDm_uIKzqV03ez0CLdhsahWGJdlUWYQwnDBYlgmcg2nlTTCRTFwM-0eyMLxa_FT3tOrI5KvtGQKHcTeYrEjRq_b9ctUIJFk_AuOe1R40Ev_L-IBl_fCrvpmvCrANC86yhEpLtOxdaEXlKcJGPgPYiZ60FCe6hcRaN6-0rjiCOJ6vVit4PTdlqR4mVnMk40giIe9OXZEQe2j4ZaTAs51_uYevNrHFrlSemKCpBjiFkO8s8-S_Qa7pzO58eXKd_1ohA&h=oNEgqPLWI-RHbWW7M54Af_2lTLx1w0PkgPUjGU8meCw
+  response:
+    body:
+      string: '{"id": "/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/locations/westeurope/operationstatuses/A3721639-6D1B-4C27-A1F4-70EA1B47045C",
+        "name": "A3721639-6D1B-4C27-A1F4-70EA1B47045C", "status": "Succeeded", "startTime":
+        "2025-04-07T11:25:19.7500000Z", "endTime": "2025-04-07T11:25:44.3000000Z"}'
+    headers:
+      Cache-Control:
+      - no-cache
+      Content-Length:
+      - '287'
+      Content-Security-Policy:
+      - script-src 'self'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Mon, 07 Apr 2025 11:25:52 GMT
+      Expires:
+      - '-1'
+      Pragma:
+      - no-cache
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Cache:
+      - CONFIG_NOCACHE
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      X-MSEdge-Ref:
+      - 'Ref A: DF024803CDF64C54B865F324D54C9524 Ref B: MRS211050619021 Ref C: 2025-04-07T11:25:53Z'
+      X-XSS-Protection:
+      - 1; mode=block
+      x-ms-correlation-request-id:
+      - 5ca20fa2-8e9d-421c-85fe-c29b2fffd1b1
+      x-ms-current-utc-date:
+      - 4/7/2025 11:25:53 AM
+      x-ms-operation-identifier:
+      - tenantId=abd1cc82-252b-4d61-85a1-30a3cfee7b88,objectId=32c35796-3de1-4662-94eb-2a7092c97b34/israelcentral/862adcfc-f3f1-40f0-a14b-b01a79fb3495
+      x-ms-ratelimit-remaining-subscription-global-reads:
+      - '3749'
+      x-ms-ratelimit-remaining-subscription-reads:
+      - '249'
+      x-ms-request-id:
+      - 69b5e4c3-894b-4b66-9cad-5f3a187b1241
+      x-ms-routing-request-id:
+      - ISRAELCENTRAL:20250407T112553Z:5ca20fa2-8e9d-421c-85fe-c29b2fffd1b1
+    status:
+      code: 200
+      message: OK
+version: 1
