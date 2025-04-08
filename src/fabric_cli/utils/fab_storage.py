@@ -108,7 +108,9 @@ def _write_to_sjd(
         response = onelake_api.touch_file(args)
         if response.status_code == 201:
             onelake_api.append_file(args, data, 0, content_type)
-            onelake_api.flush_file(args, len(data))
+            onelake_api.flush_file(args, len(data), content_type)
+            if not export:
+                utils_ui.print_done("Export completed")
     except Exception as e:
         raise FabricCLIError(f"Cannot access '{file_path}'. No such file or directory")
 

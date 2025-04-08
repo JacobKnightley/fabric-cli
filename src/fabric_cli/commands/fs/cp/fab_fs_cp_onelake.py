@@ -32,7 +32,7 @@ def copy_onelake_2_onelake(
 
             utils_ui.print_grey(f"Copying '{from_path_name}' → '{to_path_name}'...")
             content = cp_utils.get_file_content_onelake(args)
-            if not content:
+            if content.get_content_length() == 0:
                 raise FabricCLIError(
                     "Invalid copy, source is empty", fab_constant.ERROR_INVALID_INPUT
                 )
@@ -112,7 +112,8 @@ def copy_onelake_2_local(
             utils_ui.print_grey(
                 f"Copying '{from_context.get_path()}' → '{to_context.get_path()}'..."
             )
-            content = cp_utils.get_file_content_onelake(args)
+            file_content = cp_utils.get_file_content_onelake(args)
+            content = file_content.get_content()
             if not content:
                 raise FabricCLIError(
                     "Invalid copy, source is empty", fab_constant.ERROR_INVALID_INPUT
@@ -120,8 +121,14 @@ def copy_onelake_2_local(
 
             # Write the contents to a local file using the file path property
             try:
+                encoding = file_content.get_content_encoding()
+                if encoding:
+                    encoded_content = content.encode(encoding)
+                else:
+                    # If the content type is not set, assume utf-8 encoding
+                    encoded_content = content.encode("utf-8")
                 with open(to_context.get_path(), "wb") as file:
-                    file.write(content.encode("utf-8"))
+                    file.write(encoded_content)
             except Exception as e:
                 raise FabricCLIError(
                     f"Error writing file: {e}", fab_constant.ERROR_INVALID_PATH

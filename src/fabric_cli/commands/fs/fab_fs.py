@@ -34,6 +34,7 @@ from fabric_cli.core.fab_decorators import handle_exceptions, set_command_contex
 from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.core.fab_hiearchy import (
     Item,
+    LocalPath,
     OneLakeItem,
     Tenant,
     VirtualWorkspaceItem,
@@ -221,7 +222,9 @@ def extract_from_to_paths(
                 )
                 # Check that all paths are of type OneLakeItem
                 if all(
-                    isinstance(context, OneLakeItem) or isinstance(context, Item)
+                    isinstance(context, OneLakeItem)
+                    or isinstance(context, Item)
+                    or isinstance(context, LocalPath)
                     for context in (from_context, to_context)
                 ):
                     return from_context, to_context

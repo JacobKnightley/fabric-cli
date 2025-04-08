@@ -16,19 +16,53 @@ from fabric_cli.core.fab_types import (
 from fabric_cli.utils import fab_ui as utils_ui
 
 
-def upload_file_onelake(args: Namespace, content: Any) -> None:
+class OneLakeFileContent:
+    def __init__(self, properties: dict, content: str) -> None:
+        self.properties = properties
+        self.content = content
+
+    def get_properties(self) -> dict:
+        return self.properties
+
+    def get_content(self) -> str:
+        return self.content
+
+    def get_content_length(self) -> int:
+        return int(self.properties.get("Content-Length", 0))
+
+    def get_content_type(self) -> str:
+        return self.properties.get("Content-Type", "")
+
+    def get_content_encoding(self) -> str:
+        return self.properties.get("Content-Encoding", "")
+
+
+def upload_file_onelake(
+    args: Namespace, file_content: bytes | OneLakeFileContent
+) -> None:
     response = onelake_api.touch_file(args)
     if response.status_code == 201:
+        content: bytes | str = b""
         # Infer the content type from the file extension
-        content_type = _infer_content_type(args.to_path)
-        onelake_api.append_file(args, content, 0, content_type)
-        onelake_api.flush_file(args, len(content))
+        if isinstance(file_content, bytes):
+            content = file_content
+            content_type = _infer_content_type(args.to_path)
+            content_length = len(file_content)
+        elif isinstance(file_content, OneLakeFileContent):
+            content = file_content.get_content()
+            content_type = file_content.get_content_type()
+            content_length = file_content.get_content_length()
+
+        onelake_api.append_file(args, content, 0, content_type, content_length)
+        onelake_api.flush_file(args, content_length, content_type)
         utils_ui.print_done("Done")
 
 
-def get_file_content_onelake(args: Namespace) -> str:
+def get_file_content_onelake(args: Namespace) -> OneLakeFileContent:
     response = onelake_api.get(args)
-    return response.text
+    # Transform the headers into a dictionary
+    properties = dict(response.headers)
+    return OneLakeFileContent(properties, response.text)
 
 
 def get_onelake_file_destination(

@@ -94,25 +94,36 @@ def touch_file(args: Namespace) -> ApiResponse:
 
 def append_file(
     args: Namespace,
-    content: str,
+    content: str | bytes,
     position: int,
     content_type: Optional[str] = "application/json",
+    content_length: Optional[int] = None,
 ) -> ApiResponse:
     """https://learn.microsoft.com/en-us/rest/api/storageservices/datalakestoragegen2/path/update?view=rest-storageservices-datalakestoragegen2-2019-12-12"""
     args.uri = f"{args.to_path}?action=append&position={position}"
     args.method = "patch"
     args.audience = "storage"
-    args.headers = {"Content-Length": str(len(content)), "Content-Type": content_type}
+    content_length = content_length if content_length else len(content)
+    args.headers = {
+        "Content-Length": str(content_length),
+        "Content-Type": content_type,  # This is included to avoid the requests library to decode the content as json
+        "x-ms-content-type": content_type,
+    }
 
     return fabric_api.do_request(args, data=content)
 
 
-def flush_file(args: Namespace, position: int) -> ApiResponse:
+def flush_file(
+    args: Namespace, position: int, content_type: Optional[str] = "application/json"
+) -> ApiResponse:
     """https://learn.microsoft.com/en-us/rest/api/storageservices/datalakestoragegen2/path/update?view=rest-storageservices-datalakestoragegen2-2019-12-12"""
     args.uri = f"{args.to_path}?action=flush&position={position}"
     args.method = "patch"
     args.audience = "storage"
-    args.headers = {"Content-Length": "0"}
+    args.headers = {
+        "Content-Length": "0",
+        "x-ms-content-type": content_type,
+    }
 
     return fabric_api.do_request(args)
 
