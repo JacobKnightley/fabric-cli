@@ -285,7 +285,7 @@ class FabAuth:
     def get_auth_mode(self):
         return self._get_auth_property(con.FAB_AUTH_MODE)
 
-    def set_access_mode(self, mode):
+    def set_access_mode(self, mode, tenant_id=None):
         if mode not in con.AUTH_KEYS[con.FAB_AUTH_MODE]:
             raise FabricCLIError(
                 f"Invalid access mode: {mode}. Allowed values are: {con.AUTH_KEYS[con.FAB_AUTH_MODE]}",
@@ -293,6 +293,8 @@ class FabAuth:
             )
         if mode != self.get_auth_mode():
             self.logout()
+        if tenant_id and self.get_tenant_id() != tenant_id:
+            self.set_tenant(tenant_id)
         self._set_auth_property(con.FAB_AUTH_MODE, mode)
 
     def set_tenant(self, tenant_id):

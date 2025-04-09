@@ -25,14 +25,16 @@ class TestFabricCLI:
 
             # Assert
             mock_fab_auth_instance = mock_fab_auth.get("instance")
-            mock_fab_auth_instance.set_access_mode.assert_called_with("user")
+            mock_fab_auth_instance.set_access_mode.assert_called_with("user", None)
             assert_get_access_token(mock_fab_auth_instance)
             assert result is True
 
             assert_fab_context(mock_fab_context)
 
     def test_init_with_interactive_auth_tenant_args(
-            self, mock_fab_auth, mock_fab_context,
+        self,
+        mock_fab_auth,
+        mock_fab_context,
     ):
         # Arrange
         with patch(
@@ -47,8 +49,8 @@ class TestFabricCLI:
             # Assert
             mock_fab_auth_instance = mock_fab_auth.get("instance")
             mock_fab_auth_instance.set_access_mode.assert_called_with(
-                "user")
-            mock_fab_auth_instance.set_tenant.assert_called_with("mock_tenant")
+                "user", "mock_tenant"
+            )
             assert_get_access_token(mock_fab_auth_instance)
             assert result is True
 
@@ -71,11 +73,8 @@ class TestFabricCLI:
                 "fabric_cli.utils.fab_ui.prompt_select_item",
                 return_value="Service principal authentication with secret",
             ),
-            patch("fabric_cli.utils.fab_ui.prompt_ask",
-                  side_effect=mock_prompt_ask),
-            patch(
-                "fabric_cli.utils.fab_ui.prompt_password", return_value=None
-            ),
+            patch("fabric_cli.utils.fab_ui.prompt_ask", side_effect=mock_prompt_ask),
+            patch("fabric_cli.utils.fab_ui.prompt_password", return_value=None),
         ):
             args = prepare_auth_args()
 
@@ -107,8 +106,7 @@ class TestFabricCLI:
                 "fabric_cli.utils.fab_ui.prompt_select_item",
                 return_value="Service principal authentication with secret",
             ),
-            patch("fabric_cli.utils.fab_ui.prompt_ask",
-                  side_effect=mock_prompt_ask),
+            patch("fabric_cli.utils.fab_ui.prompt_ask", side_effect=mock_prompt_ask),
             patch(
                 "fabric_cli.utils.fab_ui.prompt_password", return_value="mock_password"
             ),
@@ -123,10 +121,8 @@ class TestFabricCLI:
 
             mock_fab_auth_instance = mock_fab_auth.get("instance")
             mock_fab_auth_instance.set_access_mode.assert_called_with(
-                "service_principal"
+                "service_principal", "mocked_tenant_id"
             )
-            mock_fab_auth_instance.set_tenant.assert_called_with(
-                "mocked_tenant_id")
             mock_fab_auth_instance.set_spn.assert_called_with(
                 "mocked_client_id", password="mock_password"
             )
@@ -134,7 +130,7 @@ class TestFabricCLI:
             assert result is True
 
             assert_fab_context(mock_fab_context)
-    
+
     def test_init_with_spn_cert_auth(
         self, mock_fab_auth, mock_fab_context, mock_fab_logger_log_warning
     ):
@@ -154,8 +150,7 @@ class TestFabricCLI:
                 "fabric_cli.utils.fab_ui.prompt_select_item",
                 return_value="Service principal authentication with certificate",
             ),
-            patch("fabric_cli.utils.fab_ui.prompt_ask",
-                  side_effect=mock_prompt_ask),
+            patch("fabric_cli.utils.fab_ui.prompt_ask", side_effect=mock_prompt_ask),
             patch(
                 "fabric_cli.utils.fab_ui.prompt_password",
                 return_value="mocked_cert_password",
@@ -171,12 +166,12 @@ class TestFabricCLI:
 
             mock_fab_auth_instance = mock_fab_auth.get("instance")
             mock_fab_auth_instance.set_access_mode.assert_called_with(
-                "service_principal"
+                "service_principal", "mocked_tenant_id"
             )
-            mock_fab_auth_instance.set_tenant.assert_called_with(
-                "mocked_tenant_id")
             mock_fab_auth_instance.set_spn.assert_called_with(
-                "mocked_client_id", cert_path="mocked_cert_path", password="mocked_cert_password"
+                "mocked_client_id",
+                cert_path="mocked_cert_path",
+                password="mocked_cert_password",
             )
             assert_get_access_token(mock_fab_auth_instance)
             assert result is True
@@ -184,104 +179,101 @@ class TestFabricCLI:
             assert_fab_context(mock_fab_context)
 
     def test_init_with_spn_cert_auth_no_tenant_id(
-            self, mock_fab_auth, mock_fab_context, mock_fab_logger_log_warning
+        self, mock_fab_auth, mock_fab_context, mock_fab_logger_log_warning
+    ):
+        # Arrange
+        def mock_prompt_ask(ask):
+            return None
+
+        with (
+            patch(
+                "fabric_cli.utils.fab_ui.prompt_select_item",
+                return_value="Service principal authentication with certificate",
+            ),
+            patch("fabric_cli.utils.fab_ui.prompt_ask", side_effect=mock_prompt_ask),
+            patch(
+                "fabric_cli.utils.fab_ui.prompt_password",
+                return_value="mocked_cert_password",
+            ),
         ):
-            # Arrange
-            def mock_prompt_ask(ask):
-                return None
+            args = prepare_auth_args()
 
-            with (
-                patch(
-                    "fabric_cli.utils.fab_ui.prompt_select_item",
-                    return_value="Service principal authentication with certificate",
-                ),
-                patch("fabric_cli.utils.fab_ui.prompt_ask",
-                    side_effect=mock_prompt_ask),
-                patch(
-                    "fabric_cli.utils.fab_ui.prompt_password",
-                    return_value="mocked_cert_password",
-                ),
-            ):
-                args = prepare_auth_args()
+            # Act
+            result = fab_auth.init(args)
 
-                # Act
-                result = fab_auth.init(args)
+            # Assert
+            mock_fab_logger_log_warning.assert_called_once()
 
-                # Assert
-                mock_fab_logger_log_warning.assert_called_once()
-
-                assert_fab_auth_not_called(mock_fab_auth)
-                assert result is None
-                mock_fab_context_instance = mock_fab_context.get("instance")
-                mock_fab_context_instance.set_context.assert_not_called()
+            assert_fab_auth_not_called(mock_fab_auth)
+            assert result is None
+            mock_fab_context_instance = mock_fab_context.get("instance")
+            mock_fab_context_instance.set_context.assert_not_called()
 
     def test_init_with_spn_cert_auth_no_client_id(
-            self, mock_fab_auth, mock_fab_context, mock_fab_logger_log_warning
+        self, mock_fab_auth, mock_fab_context, mock_fab_logger_log_warning
+    ):
+        # Arrange
+        def mock_prompt_ask(ask):
+            if ask == "Enter tenant ID:":
+                return "mocked_tenant_id"
+
+        with (
+            patch(
+                "fabric_cli.utils.fab_ui.prompt_select_item",
+                return_value="Service principal authentication with certificate",
+            ),
+            patch("fabric_cli.utils.fab_ui.prompt_ask", side_effect=mock_prompt_ask),
+            patch(
+                "fabric_cli.utils.fab_ui.prompt_password",
+                return_value="mocked_cert_password",
+            ),
         ):
-            # Arrange
-            def mock_prompt_ask(ask):
-                if ask == "Enter tenant ID:":
-                    return "mocked_tenant_id"
-                
-            with (
-                patch(
-                    "fabric_cli.utils.fab_ui.prompt_select_item",
-                    return_value="Service principal authentication with certificate",
-                ),
-                patch("fabric_cli.utils.fab_ui.prompt_ask",
-                    side_effect=mock_prompt_ask),
-                patch(
-                    "fabric_cli.utils.fab_ui.prompt_password",
-                    return_value="mocked_cert_password",
-                ),
-            ):
-                args = prepare_auth_args()
+            args = prepare_auth_args()
 
-                # Act
-                result = fab_auth.init(args)
+            # Act
+            result = fab_auth.init(args)
 
-                # Assert
-                mock_fab_logger_log_warning.assert_called_once()
+            # Assert
+            mock_fab_logger_log_warning.assert_called_once()
 
-                assert_fab_auth_not_called(mock_fab_auth)
-                assert result is None
-                mock_fab_context_instance = mock_fab_context.get("instance")
-                mock_fab_context_instance.set_context.assert_not_called()
+            assert_fab_auth_not_called(mock_fab_auth)
+            assert result is None
+            mock_fab_context_instance = mock_fab_context.get("instance")
+            mock_fab_context_instance.set_context.assert_not_called()
 
     def test_init_with_spn_cert_auth_no_certificate(
-            self, mock_fab_auth, mock_fab_context, mock_fab_logger_log_warning
+        self, mock_fab_auth, mock_fab_context, mock_fab_logger_log_warning
+    ):
+        # Arrange
+        def mock_prompt_ask(ask):
+            if ask == "Enter client ID:":
+                return "mocked_client_id"
+            elif ask == "Enter tenant ID:":
+                return "mocked_tenant_id"
+
+        with (
+            patch(
+                "fabric_cli.utils.fab_ui.prompt_select_item",
+                return_value="Service principal authentication with certificate",
+            ),
+            patch("fabric_cli.utils.fab_ui.prompt_ask", side_effect=mock_prompt_ask),
+            patch(
+                "fabric_cli.utils.fab_ui.prompt_password",
+                return_value="mocked_cert_password",
+            ),
         ):
-            # Arrange
-            def mock_prompt_ask(ask):
-                if ask == "Enter client ID:":
-                    return "mocked_client_id"
-                elif ask == "Enter tenant ID:":
-                    return "mocked_tenant_id"
+            args = prepare_auth_args()
 
-            with (
-                patch(
-                    "fabric_cli.utils.fab_ui.prompt_select_item",
-                    return_value="Service principal authentication with certificate",
-                ),
-                patch("fabric_cli.utils.fab_ui.prompt_ask",
-                    side_effect=mock_prompt_ask),
-                patch(
-                    "fabric_cli.utils.fab_ui.prompt_password",
-                    return_value="mocked_cert_password",
-                ),
-            ):
-                args = prepare_auth_args()
+            # Act
+            result = fab_auth.init(args)
 
-                # Act
-                result = fab_auth.init(args)
+            # Assert
+            mock_fab_logger_log_warning.assert_called_once()
+            assert_fab_auth_not_called(mock_fab_auth)
+            assert result is None
+            mock_fab_context_instance = mock_fab_context.get("instance")
+            mock_fab_context_instance.set_context.assert_not_called()
 
-                 # Assert
-                mock_fab_logger_log_warning.assert_called_once()
-                assert_fab_auth_not_called(mock_fab_auth)
-                assert result is None
-                mock_fab_context_instance = mock_fab_context.get("instance")
-                mock_fab_context_instance.set_context.assert_not_called()
-                
     def test_init_with_system_assigned_mi_auth(
         self, mock_fab_auth, mock_fab_context, mock_fab_logger_log_warning
     ):
@@ -291,13 +283,16 @@ class TestFabricCLI:
                 return None
             else:
                 return "unknown ask"
-        
-        with patch(
-            "fabric_cli.utils.fab_ui.prompt_select_item",
-            return_value="Managed identity authentication",
-        ), patch(
-            "fabric_cli.utils.fab_ui.prompt_ask",
-            side_effect=mock_prompt_ask,
+
+        with (
+            patch(
+                "fabric_cli.utils.fab_ui.prompt_select_item",
+                return_value="Managed identity authentication",
+            ),
+            patch(
+                "fabric_cli.utils.fab_ui.prompt_ask",
+                side_effect=mock_prompt_ask,
+            ),
         ):
             args = prepare_auth_args()
             # Act
@@ -308,14 +303,12 @@ class TestFabricCLI:
             mock_fab_auth_instance.set_access_mode.assert_called_with(
                 "managed_identity"
             )
-            mock_fab_auth_instance.set_managed_identity.assert_called_with(
-                None
-            )
+            mock_fab_auth_instance.set_managed_identity.assert_called_with(None)
             assert_get_access_token(mock_fab_auth_instance)
             assert result is True
 
             assert_fab_context(mock_fab_context)
-         
+
     def test_init_with_user_assigned_mi_auth(
         self, mock_fab_auth, mock_fab_context, mock_fab_logger_log_warning
     ):
@@ -325,13 +318,16 @@ class TestFabricCLI:
                 return "mocked_client_id"
             else:
                 return "unknown ask"
-        
-        with patch(
-            "fabric_cli.utils.fab_ui.prompt_select_item",
-            return_value="Managed identity authentication",
-        ), patch(
-            "fabric_cli.utils.fab_ui.prompt_ask",
-            side_effect=mock_prompt_ask,
+
+        with (
+            patch(
+                "fabric_cli.utils.fab_ui.prompt_select_item",
+                return_value="Managed identity authentication",
+            ),
+            patch(
+                "fabric_cli.utils.fab_ui.prompt_ask",
+                side_effect=mock_prompt_ask,
+            ),
         ):
             args = prepare_auth_args()
 
@@ -361,24 +357,26 @@ class TestFabricCLI:
 
         # Assert
         mock_fab_auth_instance = mock_fab_auth.get("instance")
-        mock_fab_auth_instance.set_access_mode.assert_called_with(
-            "managed_identity"
-        )
-        mock_fab_auth_instance.set_managed_identity.assert_called_with(
-            None
-        )
+        mock_fab_auth_instance.set_access_mode.assert_called_with("managed_identity")
+        mock_fab_auth_instance.set_managed_identity.assert_called_with(None)
         assert_get_access_token(mock_fab_auth_instance)
 
         mock_fab_context_instance = mock_fab_context.get("instance")
         mock_fab_context_instance.set_context.assert_any_call(
             Tenant(name="Unknown", id="mocked_tenant_id")
         )
-            
+
     def test_init_with_tenant_args_auth(
         self, mock_fab_auth, mock_fab_context, mock_fab_logger_log_warning
     ):
         # Arrange
-        args = prepare_auth_args({"username": "mock_user_name", "password": "mock_password", "tenant": "mock_tenant"})
+        args = prepare_auth_args(
+            {
+                "username": "mock_user_name",
+                "password": "mock_password",
+                "tenant": "mock_tenant",
+            }
+        )
 
         # Act
         fab_auth.init(args)
@@ -386,8 +384,8 @@ class TestFabricCLI:
         # Assert
         mock_fab_auth_instance = mock_fab_auth.get("instance")
         mock_fab_auth_instance.set_access_mode.assert_called_with(
-            "service_principal")
-        mock_fab_auth_instance.set_tenant.assert_called_with("mock_tenant")
+            "service_principal", "mock_tenant"
+        )
         mock_fab_auth_instance.set_spn.assert_called_with(
             "mock_user_name", password="mock_password"
         )
@@ -402,7 +400,13 @@ class TestFabricCLI:
         self, mock_fab_auth, mock_fab_context, mock_fab_logger_log_warning
     ):
         # Arrange
-        args = prepare_auth_args({"username": "mock_user_name", "certificate": "mock_cert", "tenant": "mock_tenant"})
+        args = prepare_auth_args(
+            {
+                "username": "mock_user_name",
+                "certificate": "mock_cert",
+                "tenant": "mock_tenant",
+            }
+        )
 
         # Act
         fab_auth.init(args)
@@ -410,8 +414,8 @@ class TestFabricCLI:
         # Assert
         mock_fab_auth_instance = mock_fab_auth.get("instance")
         mock_fab_auth_instance.set_access_mode.assert_called_with(
-            "service_principal")
-        mock_fab_auth_instance.set_tenant.assert_called_with("mock_tenant")
+            "service_principal", "mock_tenant"
+        )
         mock_fab_auth_instance.set_spn.assert_called_with(
             "mock_user_name", cert_path="mock_cert", password=None
         )
@@ -428,7 +432,11 @@ class TestFabricCLI:
         # Test without tenant
         # Arrange
         args_without_tenant = argparse.Namespace(
-            username="mock_user_name", password="mock_password", tenant=None, identity=None, certificate=None
+            username="mock_user_name",
+            password="mock_password",
+            tenant=None,
+            identity=None,
+            certificate=None,
         )
 
         # Act
@@ -439,7 +447,11 @@ class TestFabricCLI:
         # Test without password
         # Arrange
         args_without_password_nor_cert = argparse.Namespace(
-            username="mock_user_name", password=None, tenant="mock_tenant", identity=None, certificate=None
+            username="mock_user_name",
+            password=None,
+            tenant="mock_tenant",
+            identity=None,
+            certificate=None,
         )
 
         # Act
@@ -450,7 +462,11 @@ class TestFabricCLI:
         # Test without username
         # Arrange
         args_without_user = argparse.Namespace(
-            username=None, password="mock_password", tenant="mock_tenant", identity=None, certificate=None
+            username=None,
+            password="mock_password",
+            tenant="mock_tenant",
+            identity=None,
+            certificate=None,
         )
 
         # Act
@@ -553,7 +569,9 @@ class TestFabricCLI:
             mock_fab_context_instance = mock_fab_context.get("instance")
             mock_fab_context_instance.set_context.assert_not_called()
 
+
 # Helpers
+
 
 def assert_fab_context(mock_fab_context):
     mock_fab_context_instance = mock_fab_context.get("instance")
@@ -561,9 +579,16 @@ def assert_fab_context(mock_fab_context):
         Tenant(name="Unknown", id="mocked_tenant_id")
     )
 
+
 def prepare_auth_args(args=None):
-    args = args or {} # Ensure args is a dictionary
-    return MagicMock(**{key: args.get(key) for key in ["username", "password", "tenant", "identity", "certificate"]})
+    args = args or {}  # Ensure args is a dictionary
+    return MagicMock(
+        **{
+            key: args.get(key)
+            for key in ["username", "password", "tenant", "identity", "certificate"]
+        }
+    )
+
 
 def assert_fab_auth_not_called(mock_fab_auth):
     mock_fab_auth_instance = mock_fab_auth.get("instance")
@@ -571,6 +596,7 @@ def assert_fab_auth_not_called(mock_fab_auth):
     mock_fab_auth_instance.set_tenant.assert_not_called()
     mock_fab_auth_instance.set_spn.assert_not_called()
     mock_fab_auth_instance.get_access_token.assert_not_called()
+
 
 def assert_get_access_token(mock_fab_auth_instance):
     mock_fab_auth_instance.get_access_token.assert_any_call(
@@ -582,6 +608,7 @@ def assert_get_access_token(mock_fab_auth_instance):
     mock_fab_auth_instance.get_access_token.assert_any_call(
         scope=fab_constant.SCOPE_AZURE_DEFAULT
     )
+
 
 @pytest.fixture()
 def mock_fab_auth():

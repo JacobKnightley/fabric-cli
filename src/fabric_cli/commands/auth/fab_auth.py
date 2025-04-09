@@ -42,8 +42,7 @@ def init(args: Namespace) -> Any:
                 fab_constant.ERROR_INVALID_INPUT,
             )
         else:
-            FabAuth().set_access_mode("service_principal")
-            FabAuth().set_tenant(args.tenant)
+            FabAuth().set_access_mode("service_principal", args.tenant)
             if args.certificate:
                 FabAuth().set_spn(
                     args.username, cert_path=args.certificate, password=args.password
@@ -65,9 +64,7 @@ def init(args: Namespace) -> Any:
 
         try:
             if selected_auth == "Interactive with a web browser":
-                if getattr(args, "tenant", None) is not None:
-                    FabAuth().set_tenant(args.tenant)
-                FabAuth().set_access_mode("user")
+                FabAuth().set_access_mode("user", args.tenant)
                 FabAuth().get_access_token(scope=fab_constant.SCOPE_FABRIC_DEFAULT)
                 FabAuth().get_access_token(scope=fab_constant.SCOPE_ONELAKE_DEFAULT)
                 FabAuth().get_access_token(scope=fab_constant.SCOPE_AZURE_DEFAULT)
@@ -101,8 +98,7 @@ def init(args: Namespace) -> Any:
                     if not client_secret:
                         return
 
-                FabAuth().set_access_mode("service_principal")
-                FabAuth().set_tenant(tenant_id)
+                FabAuth().set_access_mode("service_principal", tenant_id)
                 if cert_path:
                     FabAuth().set_spn(
                         client_id, cert_path=cert_path, password=cert_password
