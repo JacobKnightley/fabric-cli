@@ -405,8 +405,7 @@ class Item(_BaseItem):
         properties = []
 
         if item_type in ITMutablePropMap:
-            properties = [list(prop.keys())[0]
-                          for prop in ITMutablePropMap[item_type]]
+            properties = [list(prop.keys())[0] for prop in ITMutablePropMap[item_type]]
         return properties + ["displayName", "description"]
 
     def get_property_value(self, key: str) -> str:
@@ -423,8 +422,7 @@ class Item(_BaseItem):
             if key in prop:
                 return prop[key]
 
-        raise FabricCLIError(
-            f"Key '{key}' not found in item mutable properties")
+        raise FabricCLIError(f"Key '{key}' not found in item mutable properties")
 
     def get_parent(self) -> Workspace:
         return super().get_parent()
@@ -470,6 +468,8 @@ class Item(_BaseItem):
                 | ItemType.REFLEX
                 | ItemType.EVENTSTREAM
                 | ItemType.MOUNTED_DATA_FACTORY
+                | ItemType.COPYJOB
+                | ItemType.VARIABLE_LIBRARY
             ):
                 return {
                     "type": str(self.get_item_type()),
@@ -554,8 +554,7 @@ class _BaseSubItem(FabricElement):
         parent: FabricElement,
         nested_type=None,
     ):
-        assert isinstance(parent, _BaseItem) or isinstance(
-            parent, _BaseSubItem)
+        assert isinstance(parent, _BaseItem) or isinstance(parent, _BaseSubItem)
         super().__init__(name, id, element_type, parent)
         self.nested_type = nested_type
 
@@ -621,8 +620,7 @@ class OneLakeItem(_BaseSubItem):
         elif isinstance(self.get_parent(), OneLakeItem):
             return self.get_parent().get_parent_item()
         else:
-            raise FabricCLIError(
-                f"Invalid parent type: {type(self.get_parent())}")
+            raise FabricCLIError(f"Invalid parent type: {type(self.get_parent())}")
 
     def get_full_name(self):
         if self.nested_type == OneLakeItemType.SHORTCUT:
@@ -652,4 +650,7 @@ class OneLakeItem(_BaseSubItem):
         if isinstance(self.get_parent(), Item):
             return self.nested_type == OneLakeItemType.SHORTCUT
         elif isinstance(self.get_parent(), OneLakeItem):
-            return self.nested_type == OneLakeItemType.SHORTCUT or self.get_parent().is_shortcut_path()
+            return (
+                self.nested_type == OneLakeItemType.SHORTCUT
+                or self.get_parent().is_shortcut_path()
+            )

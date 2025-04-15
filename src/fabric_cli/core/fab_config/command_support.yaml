@@ -14,6 +14,7 @@ commands:
         unsupported_items:
           - semantic_model
           - environment
+          - dashboard
       get:
         supported_elements:
           - item
@@ -24,6 +25,7 @@ commands:
         unsupported_items:
           - semantic_model
           - environment
+          - dashboard
       set:
       rm:
   
@@ -121,6 +123,15 @@ commands:
           - sql_endpoint
           - mirrored_warehouse
           - datamart  
+          - org_app
+          - metric_set
+          - apache_airflow_job
+          - exploration
+          - retail_data_manager
+          - healthcare_data_solution
+          - sustainability_data_solution
+          - user_data_function
+          - ai_skill
       mv:
         supported_elements:
           - workspace
@@ -139,6 +150,8 @@ commands:
           - reflex
           - eventstream
           - mounted_data_factory
+          - copy_job
+          - variable_library
           #- lakehouse # this is included just to support underlying /Files
       cp:
         supported_elements:
@@ -159,6 +172,8 @@ commands:
           - reflex
           - eventstream
           - mounted_data_factory
+          - copy_job
+          - variable_library
           #- lakehouse # this is included just to support underlying /Files
       ln:
         supported_elements:
@@ -204,6 +219,8 @@ commands:
           - reflex
           - eventstream
           - mounted_data_factory
+          - copy_job
+          - variable_library
       import:
         supported_items:
           - report
@@ -220,6 +237,8 @@ commands:
           - eventstream
           - mounted_data_factory
           - environment
+          - copy_job
+          - variable_library
       get:
         supported_elements:
           - workspace
@@ -239,6 +258,15 @@ commands:
           - sql_endpoint
           - mirrored_warehouse
           - datamart
+          - org_app
+          - metric_set
+          - apache_airflow_job
+          - exploration
+          - retail_data_manager
+          - healthcare_data_solution
+          - sustainability_data_solution
+          - user_data_function
+          - ai_skill
       set:
         supported_elements:
           - workspace
@@ -256,6 +284,15 @@ commands:
           - sql_endpoint
           - mirrored_warehouse
           - datamart
+          - org_app
+          - metric_set
+          - apache_airflow_job
+          - exploration
+          - retail_data_manager
+          - healthcare_data_solution
+          - sustainability_data_solution
+          - user_data_function
+          - ai_skill
       open:
         supported_elements: 
           - workspace
@@ -280,6 +317,15 @@ commands:
           - sql_endpoint
           - datamart
           - mirrored_warehouse
+          - org_app
+          - metric_set
+          - apache_airflow_job
+          - exploration
+          - retail_data_manager
+          - healthcare_data_solution
+          - sustainability_data_solution
+          - user_data_function
+          - ai_skill
       start:
         supported_items:
           - capacity

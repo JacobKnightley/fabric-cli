@@ -5,7 +5,7 @@ import pytest
 
 import fabric_cli.utils.fab_util as utils
 from fabric_cli.client import fab_api_item as item_api
-from fabric_cli.commands.fs import fab_fs_export as fs_export
+from fabric_cli.commands.fs.export import fab_fs_export_item as _export_item
 from fabric_cli.core import fab_constant, fab_state_config
 from fabric_cli.core.fab_hiearchy import Item, OneLakeItem, Tenant, Workspace
 from fabric_cli.core.fab_types import OneLakeItemType
@@ -251,7 +251,7 @@ def test_get_item_with_definition(monkeypatch):
     def mock_export_item(*args, **kwargs):
         return {"item_exported": "item"}
 
-    monkeypatch.setattr(fs_export, "_export_item", mock_export_item)
+    monkeypatch.setattr(_export_item, "export_single_item", mock_export_item)
 
     def mock_get_item(*args, **kwargs):
         args = Namespace()

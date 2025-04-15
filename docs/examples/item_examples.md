@@ -56,6 +56,8 @@ fab:/ws1.Workspace$ cp evs1.Eventstream cp_evs1.Eventstream -f
 fab:/ws1.Workspace$ cp mir1.MirroredDatabase cp_mir1.MirroredDatabase -f
 fab:/ws1.Workspace$ cp ref1.Reflex cp_ref1.Reflex -f
 fab:/ws1.Workspace$ cp adf1.MountedDataFactory cp_adf1.MountedDataFactory -f
+fab:/ws1.Workspace$ cp cj1.CopyJob cp_cj1.CopyJob -f
+fab:/ws1.Workspace$ cp var1.VariableLibrary cp_var1.VariableLibrary -f
 
 # different workspace (use relative or absolute paths)
 fab:/ws1.Workspace$ cp nb1.Notebook /ws2.Workspace/cp_nb1.Notebook -f
@@ -92,6 +94,8 @@ Exportable items:
 - `.MirroredDatabase`
 - `.Reflex`
 - `.MountedDataFactory`
+- `.CopyJob`
+- `.VariableLibrary`
 
 ```
 # export individual items
@@ -108,6 +112,8 @@ fab:/ws1.Workspace$ export evs1.Eventstream -o /tmp -f
 fab:/ws1.Workspace$ export mir1.MirroredDatabase -o /tmp -f
 fab:/ws1.Workspace$ export ref1.Reflex -o /tmp -f
 fab:/ws1.Workspace$ export adf1.MountedDataFactory -o /tmp -f
+fab:/ws1.Workspace$ export cj1.CopyJob -o /tmp -f
+fab:/ws1.Workspace$ export var1.VariableLibrary -o /tmp -f
 ```
 
 ### Exporting an item to Lakehouse
@@ -161,6 +167,8 @@ fab:/ws1.Workspace$ import evs1_i.Eventstream -i /tmp/export1/evs1.Eventstream -
 fab:/ws1.Workspace$ import mir1_i.MirroredDatabase -i /tmp/export1/mir1.MirroredDatabase -f
 fab:/ws1.Workspace$ import ref1_i.Reflex -i /tmp/export1/ref1.Reflex -f
 fab:/ws1.Workspace$ import adf1_i.MountedDataFactory -i /tmp/export1/adf1.MountedDataFactory -f
+fab:/ws1.Workspace$ import cj1_i.CopyJob -i /tmp/export1/cj1.CopyJob -f
+fab:/ws1.Workspace$ import var1_i.VariableLibrary -i /tmp/export1/var1.VariableLibrary -f
 fab:/ws1.Workspace$ import env1_i.Environment -i /tmp/export1/env1.Environment -f
 ```
 > **Note**: some items with dependencies may not work as expected. In such cases, export the item, modify its metadata, and then re-import the updated item.
@@ -243,6 +251,7 @@ fab:/ws1.Workspace$ create rep1.Report -P semanticModelId=01b11be6-837a-4aa9-935
 fab:/ws1.Workspace$ create adf1.MountedDataFactory -P subscriptionId=b1cd297b-e573-490f-ae53-1b8a08014127,resourceGroup=rg-fab-cli,factoryName=adf-fab-cli-1
 
 # create items without parameters
+fab:/ws1.Workspace$ create cj1.CopyJob
 fab:/ws1.Workspace$ create pip1.DataPipeline
 fab:/ws1.Workspace$ create env1.Environment
 fab:/ws1.Workspace$ create evh1.Eventhouse
@@ -260,6 +269,7 @@ fab:/ws1.Workspace$ create rep1.Report
 fab:/ws1.Workspace$ create sem1.SemanticModel
 fab:/ws1.Workspace$ create sjd1.SparkJobDefinition
 fab:/ws1.Workspace$ create sql1.SQLDatabase
+fab:/ws1.Workspace$ create var1.VariableLibrary
 fab:/ws1.Workspace$ create wh1.Warehouse
 ```
 
@@ -281,6 +291,8 @@ fab:/ws1.Workspace$ mv evs1.Eventstream mv_evs1.Eventstream -f
 fab:/ws1.Workspace$ mv mir1.MirroredDatabase mv_mir1.MirroredDatabase -f
 fab:/ws1.Workspace$ mv ref1.Reflex mv_ref1.Reflex -f
 fab:/ws1.Workspace$ mv adf1.MountedDataFactory mv_adf1.MountedDataFactory -f
+fab:/ws1.Workspace$ mv cj1.CopyJob mv_cj1.CopyJob -f
+fab:/ws1.Workspace$ mv var1.VariableLibrary mv_var1.VariableLibrary -f
 
 # different workspace (use relative or absolute paths)
 fab:/ws1.Workspace$ mv nb1.Notebook /ws2.Workspace/mv_nb1.Notebook -f

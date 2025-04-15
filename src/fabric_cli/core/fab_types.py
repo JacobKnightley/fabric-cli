@@ -261,17 +261,17 @@ VICMap: dict[VirtualItemContainerType, VirtualItemType] = {
 
 
 class ItemType(_BaseItemType):
-    # Portal only
-    # AISKILL = "AISkill"
-    # APACHE_AIRFLOW_PROJECT = "ApacheAirflowProject"
-    # COPYJOB = "CopyJob"
-    # EXPLORATION = "Exploration"
-    GRAPHQLAPI = "GraphQLApi"
-    MOUNTED_DATA_FACTORY = "MountedDataFactory"
-    SQL_DATABASE = "SQLDatabase"
-    # RETAIL_DATA_MANAGER = "RetailDataManager"
-    # HEALTHCARE_DATA_SOLUTION = "Healthcaredatasolution"
-    # SUSTAINABILITY_DATA_SOLUTION = "SustainabilityDataSolution"
+    # Portal only, not documented in the API
+    AISKILL = "AISkill"
+    APACHE_AIRFLOW_JOB = "ApacheAirflowJob"
+    EXPLORATION = "Exploration"
+    RETAIL_DATA_MANAGER = "RetailDataManager"
+    HEALTHCARE_DATA_SOLUTION = "Healthcaredatasolution"
+    METRIC_SET = "MetricSet"
+    ORG_APP = "OrgApp"
+    SUSTAINABILITY_DATA_SOLUTION = "SustainabilityDataSolution"
+    USER_DATA_FUNCTION = "UserDataFunction"
+    VARIABLE_LIBRARY = "VariableLibrary"
 
     # API
     DASHBOARD = "Dashboard"
@@ -296,6 +296,12 @@ class ItemType(_BaseItemType):
     SPARK_JOB_DEFINITION = "SparkJobDefinition"
     SQL_ENDPOINT = "SQLEndpoint"
     WAREHOUSE = "Warehouse"
+
+    # Added during PrPr and beyond
+    COPYJOB = "CopyJob"
+    GRAPHQLAPI = "GraphQLApi"
+    MOUNTED_DATA_FACTORY = "MountedDataFactory"
+    SQL_DATABASE = "SQLDatabase"
 
     def __str__(self):
         return self.value
@@ -491,15 +497,17 @@ ItemOnelakeWritableFoldersMap: dict[ItemType, List[str]] = {
 
 format_mapping = {
     # Portal only
-    # ItemType.AISKILL: "aiskills",
-    # ItemType.APACHE_AIRFLOW_PROJECT: "apacheairflowprojects",
-    # ItemType.COPYJOB: "copyjobs",
-    # ItemType.EXPLORATION: "explorations",
-    ItemType.GRAPHQLAPI: "graphqlapis",
-    ItemType.MOUNTED_DATA_FACTORY: "mounteddatafactories",
-    # ItemType.RETAIL_DATA_MANAGER: "retaildatamanagers",
-    # ItemType.HEALTHCARE_DATA_SOLUTION: "healthcaredatasolutions",
-    # ItemType.SUSTAINABILITY_DATA_SOLUTION: "sustainabilitydatasolutions",
+    ItemType.AISKILL: "aiskills",
+    ItemType.APACHE_AIRFLOW_JOB: "apacheairflowprojects",
+    ItemType.EXPLORATION: "explorations",
+    ItemType.RETAIL_DATA_MANAGER: "retaildatamanagers",
+    ItemType.HEALTHCARE_DATA_SOLUTION: "healthcaredatasolutions",
+    ItemType.SUSTAINABILITY_DATA_SOLUTION: "sustainabilitydatasolutions",
+    ItemType.METRIC_SET: "metricsets",
+    ItemType.ORG_APP: "orgapps",
+    ItemType.USER_DATA_FUNCTION: "userdatafunctions",
+    ItemType.VARIABLE_LIBRARY: "variablelibraries",
+
     # API
     ItemType.DASHBOARD: "dashboards",
     ItemType.DATA_PIPELINE: "dataPipelines",
@@ -524,21 +532,27 @@ format_mapping = {
     ItemType.SEMANTIC_MODEL: "semanticModels",
     ItemType.SPARK_JOB_DEFINITION: "sparkJobDefinitions",
     ItemType.WAREHOUSE: "warehouses",
+    # Added during PrPr and beyond
+    ItemType.COPYJOB: "copyJobs",
+    ItemType.GRAPHQLAPI: "graphqlapis",
+    ItemType.MOUNTED_DATA_FACTORY: "mounteddatafactories",
 }
 
 # Item URI in the Fabric Portal
 
 uri_mapping = {
     # Portal only
-    # ItemType.AISKILL: "aiskills",
-    # ItemType.APACHE_AIRFLOW_PROJECT: "apacheairflowprojects",
-    # ItemType.COPYJOB: "copyjobs",
-    # ItemType.EXPLORATION: "explorations",
-    ItemType.GRAPHQLAPI: "graphql",
-    ItemType.MOUNTED_DATA_FACTORY: "mounteddatafactories",
-    # ItemType.RETAIL_DATA_MANAGER: "retail-data-manager",
-    # ItemType.HEALTHCARE_DATA_SOLUTION: "health-data-manager",
-    # ItemType.SUSTAINABILITY_DATA_SOLUTION: "sustainability-data-manager",
+    ItemType.AISKILL: "aiskills",
+    ItemType.APACHE_AIRFLOW_JOB: "apacheairflowprojects",
+    ItemType.EXPLORATION: "explorations",
+    ItemType.RETAIL_DATA_MANAGER: "retail-data-manager",
+    ItemType.HEALTHCARE_DATA_SOLUTION: "health-data-manager",
+    ItemType.SUSTAINABILITY_DATA_SOLUTION: "sustainability-data-manager",
+    ItemType.METRIC_SET: "metricsets",
+    ItemType.ORG_APP: "orgapps",
+    ItemType.USER_DATA_FUNCTION: "userdatafunctions",
+    ItemType.VARIABLE_LIBRARY: "variable-libraries",
+
     # API
     ItemType.DASHBOARD: "dashboards",
     ItemType.DATAMART: "datamarts",
@@ -562,6 +576,9 @@ uri_mapping = {
     ItemType.SQL_DATABASE: "sqldatabases",
     ItemType.SQL_ENDPOINT: "lakewarehouses",
     ItemType.WAREHOUSE: "datawarehouses",
+    ItemType.COPYJOB: "copyjobs",
+    ItemType.GRAPHQLAPI: "graphql",
+    ItemType.MOUNTED_DATA_FACTORY: "mounteddatafactories",
 }
 
 # Item Payload definition

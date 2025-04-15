@@ -7,7 +7,7 @@ from argparse import Namespace
 from typing import Optional
 
 from fabric_cli.client import fab_api_item as item_api
-from fabric_cli.commands.fs import fab_fs_export as fs_export
+from fabric_cli.commands.fs.export import fab_fs_export_item as export_item
 from fabric_cli.core import fab_constant, fab_state_config
 from fabric_cli.core.fab_commands import Command
 from fabric_cli.core.fab_exceptions import FabricCLIError
@@ -136,15 +136,17 @@ def sort_items_by_config(ws_items: list) -> list:
     ):
         return sorted(
             ws_items,
-            key=lambda item: (str(item.get_item_type().name),
-                              item.get_short_name()),
+            key=lambda item: (str(item.get_item_type().name), item.get_short_name()),
         )
     return sorted(ws_items, key=lambda item: item.get_short_name())
 
 
 # Item utils
 def get_item_with_definition(
-    item: Item, args: Namespace, decode: Optional[bool] = True, obtain_definition: bool = True
+    item: Item,
+    args: Namespace,
+    decode: Optional[bool] = True,
+    obtain_definition: bool = True,
 ) -> dict:
 
     args.force = True
@@ -159,7 +161,7 @@ def get_item_with_definition(
         try:
             # Obtain item + definition
             item.check_command_support(Command.FS_EXPORT)
-            item_def = fs_export._export_item(
+            item_def = export_item.export_single_item(
                 item, args, do_export=False, decode=decode, item_uri=True
             )
         except FabricCLIError as e:
@@ -180,17 +182,14 @@ def get_capacity_settings(
 
     az_subscription_id = params.get(
         "subscriptionid",
-        fab_state_config.get_config(
-            fab_constant.FAB_DEFAULT_AZ_SUBSCRIPTION_ID),
+        fab_state_config.get_config(fab_constant.FAB_DEFAULT_AZ_SUBSCRIPTION_ID),
     )
     az_resource_group = params.get(
         "resourcegroup",
-        fab_state_config.get_config(
-            fab_constant.FAB_DEFAULT_AZ_RESOURCE_GROUP),
+        fab_state_config.get_config(fab_constant.FAB_DEFAULT_AZ_RESOURCE_GROUP),
     )
     az_default_location = params.get(
-        "location", fab_state_config.get_config(
-            fab_constant.FAB_DEFAULT_AZ_LOCATION)
+        "location", fab_state_config.get_config(fab_constant.FAB_DEFAULT_AZ_LOCATION)
     )
     az_default_admin = params.get(
         "admin", fab_state_config.get_config(fab_constant.FAB_DEFAULT_AZ_ADMIN)

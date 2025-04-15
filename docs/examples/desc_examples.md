@@ -44,6 +44,7 @@ fab:/$ desc .notebook
 ```
 
 Available items:
+  - `.CopyJob`
   - `.Dashboard`
   - `.DataPipeline`
   - `.Datamart`
@@ -68,6 +69,7 @@ Available items:
   - `.SQLEndpoint`
   - `.SemanticModel`
   - `.SparkJobDefinition`
+  - `.VariableLibrary`
   - `.Warehouse`
 
 
