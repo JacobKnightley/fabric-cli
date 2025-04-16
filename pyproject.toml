@@ -14,7 +14,7 @@ requires-python=">=3.10"
 license= { text = "EULA License" }
 
 dependencies = [
-    "msal>=1.29.0",
+    "msal[broker]>=1.29,<2",
     "msal_extensions",
     "questionary",
     "prompt_toolkit>=3.0.41",

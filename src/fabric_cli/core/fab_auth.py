@@ -232,6 +232,7 @@ class FabAuth:
                     client_id=con.AUTH_DEFAULT_CLIENT_ID,
                     authority=self._get_auth_property(con.FAB_AUTHORITY),
                     token_cache=self.cache,
+                    enable_broker_on_windows=True
                 )
                 self._set_auth_properties(
                     {
@@ -438,10 +439,11 @@ class FabAuth:
                 and self._get_auth_property(con.FAB_AUTH_MODE) == "user"
             ):
                 token = self._get_app().acquire_token_interactive(
-                    scopes=scope, prompt="select_account"
+                    scopes=scope,
+                    prompt="select_account",
+                    parent_window_handle=msal.PublicClientApplication.CONSOLE_WINDOW_HANDLE,
                 )
-                self.set_tenant(token.get("id_token_claims")["tid"])
-
+                    
         if token is None or not token.get("access_token"):
             raise FabricCLIError(
                 "Failed to get access token. Please log in again",
@@ -452,6 +454,8 @@ class FabAuth:
                 f"Failed to get access token: {token.get('error_description')}",
                 status_code=con.ERROR_AUTHENTICATION_FAILED,
             )
+        
+        self.set_tenant(token.get("id_token_claims")["tid"])
 
         return token.get("access_token", None)
 
