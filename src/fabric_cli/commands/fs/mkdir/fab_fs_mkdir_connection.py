@@ -63,7 +63,7 @@ def exec(connection: VirtualWorkspaceItem, args: Namespace) -> None:
             )
         body = json.loads(response.text)
         match body.get("type"):
-            case "OnPremisesGateway" | "OnPremisesGatewayPersonal":
+            case "OnPremises" | "OnPremisesPersonal":
                 connectivityType = "OnPremisesGateway"
             case "VirtualNetwork":
                 connectivityType = "VirtualNetworkGateway"
