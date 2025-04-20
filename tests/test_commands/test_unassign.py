@@ -1,22 +1,20 @@
 import argparse
 from unittest.mock import patch
 
-import pytest
-
 import fabric_cli.commands.fs.fab_fs_assign as fab_assign
 import fabric_cli.commands.fs.fab_fs_unassign as fab_unassign
 from fabric_cli.commands.fs import fab_fs_get
 from fabric_cli.core import fab_constant as constant
 from fabric_cli.core import fab_handle_context as handle_context
-from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.core.fab_types import ItemType, VirtualWorkspaceType
+from tests.test_commands.conftest import assert_fabric_cli_error
 from tests.test_commands.data.static_test_data import get_static_data
 
 
 class TestUnassign:
     # region CAPACITY TESTS
     def test_unassign_capacity_workspace_success(
-        self, workspace_factory, mock_questionary_print
+        self, workspace_factory, cli_executor, mock_questionary_print
     ):
         # Setup
         workspace_with_capacity = workspace_factory()
@@ -24,7 +22,9 @@ class TestUnassign:
 
         # Execute command
         capacity_full_path = f"/.capacities/{get_static_data().capacity.name}.Capacity"
-        unassign(capacity_full_path, workspace_with_capacity.full_path)
+        cli_executor.exec_command(
+            f"unassign {capacity_full_path} --workspace {workspace_with_capacity.full_path} --force"
+        )
 
         # Assert
         get(workspace_with_capacity.full_path, query=".")
@@ -34,7 +34,11 @@ class TestUnassign:
         )
 
     def test_unassign_capacity_workspace_without_force_success(
-        self, workspace_factory, mock_questionary_print, mock_print_warning
+        self,
+        workspace_factory,
+        cli_executor,
+        mock_questionary_print,
+        mock_print_warning,
     ):
         # Setup
         workspace_with_capacity = workspace_factory()
@@ -46,7 +50,9 @@ class TestUnassign:
         with patch("questionary.confirm") as mock_confirm:
             mock_confirm.return_value.ask.return_value = True
             # Execute command
-            unassign(capacity_full_path, workspace_with_capacity.full_path, force=False)
+            cli_executor.exec_command(
+                f"unassign {capacity_full_path} --workspace {workspace_with_capacity.full_path}"
+            )
 
         # Assert
         mock_confirm.assert_called_once()
@@ -57,7 +63,11 @@ class TestUnassign:
         )
 
     def test_unassign_capacity_workspace_without_force_cancel_operation_success(
-        self, workspace_factory, mock_questionary_print, mock_print_warning
+        self,
+        workspace_factory,
+        cli_executor,
+        mock_questionary_print,
+        mock_print_warning,
     ):
         # Setup
         workspace_with_capacity = workspace_factory()
@@ -67,10 +77,12 @@ class TestUnassign:
 
         capacity_full_path = f"/.capacities/{get_static_data().capacity.name}.Capacity"
         with patch("questionary.confirm") as mock_confirm:
-            #simulate user cancel the operation
+            # simulate user cancel the operation
             mock_confirm.return_value.ask.return_value = False
             # Execute command
-            unassign(capacity_full_path, workspace_with_capacity.full_path, force=False)
+            cli_executor.exec_command(
+                f"unassign {capacity_full_path} --workspace {workspace_with_capacity.full_path}"
+            )
 
         # Assert
         mock_print_warning.assert_called_once()
@@ -87,43 +99,61 @@ class TestUnassign:
             for call in mock_questionary_print.mock_calls
         )
 
-    def test_unassign_capacity_workspace_not_assigned_failure(self, workspace_factory):
+    def test_unassign_capacity_workspace_not_assigned_failure(
+        self, workspace_factory, cli_executor, mock_fab_logger_log_error
+    ):
         # Setup
         workspace = workspace_factory()
         capacity_full_path = f"/.capacities/{get_static_data().capacity.name}.Capacity"
         unassign(capacity_full_path, workspace.full_path)
 
         # Execute command
-        with pytest.raises(FabricCLIError) as excinfo:
-            unassign(capacity_full_path, workspace.full_path)
+        cli_executor.exec_command(
+            f"unassign {capacity_full_path} --workspace {workspace.full_path} --force"
+        )
 
         # Assert
-        assert excinfo.value.status_code == constant.ERROR_INVALID_INPUT
+        assert_fabric_cli_error(mock_fab_logger_log_error, constant.ERROR_INVALID_INPUT)
 
-    def test_unassign_capacity_workspace_diff_capacity_failure(self, workspace_factory):
+    def test_unassign_capacity_workspace_diff_capacity_failure(
+        self, workspace_factory, cli_executor, mock_fab_logger_log_error
+    ):
         # Setup
         workspace = workspace_factory()
         capacity_full_path = f"/.capacities/testcap.Capacity"
 
         # Execute command
-        with pytest.raises(FabricCLIError) as excinfo:
-            unassign(capacity_full_path, workspace.full_path)
+        cli_executor.exec_command(
+            f"unassign {capacity_full_path} --workspace {workspace.full_path} --force"
+        )
 
         # Assert
-        assert excinfo.value.status_code == constant.ERROR_INVALID_INPUT
+        assert_fabric_cli_error(mock_fab_logger_log_error, constant.ERROR_INVALID_INPUT)
 
-    def test_unassign_capacity_item_not_supported_failure(self, item_factory):
+    def test_unassign_capacity_item_not_supported_failure(
+        self, item_factory, cli_executor, mock_fab_logger_log_error
+    ):
+        # Setup
         lakehouse = item_factory(ItemType.LAKEHOUSE)
         capacity_full_path = f"/.capacities/{get_static_data().capacity.name}.Capacity"
-        with pytest.raises(FabricCLIError) as excinfo:
-            unassign(capacity_full_path, lakehouse.full_path)
-        assert excinfo.value.status_code == constant.ERROR_NOT_SUPPORTED
+
+        # Execute command
+        cli_executor.exec_command(
+            f"unassign {capacity_full_path} --workspace {lakehouse.full_path} --force"
+        )
+
+        # Assert
+        assert_fabric_cli_error(mock_fab_logger_log_error, constant.ERROR_NOT_SUPPORTED)
 
     # endregion
 
     # region DOMAIN TESTS
     def test_unassign_domain_workspace_success(
-        self, workspace_factory, virtual_workspace_item_factory, mock_questionary_print
+        self,
+        workspace_factory,
+        cli_executor,
+        virtual_workspace_item_factory,
+        mock_questionary_print,
     ):
         # Setup
         workspace = workspace_factory()
@@ -132,7 +162,9 @@ class TestUnassign:
         mock_questionary_print.reset_mock()
 
         # Execute command
-        unassign(domain.full_path, workspace.full_path)
+        cli_executor.exec_command(
+            f"unassign {domain.full_path} --workspace {workspace.full_path} --force"
+        )
 
         # Assert
         get(domain.full_path, query="domainWorkspaces")
@@ -142,7 +174,12 @@ class TestUnassign:
         )
 
     def test_unassign_domain_workspace_not_assigned_failure(
-        self, workspace_factory, virtual_workspace_item_factory, mock_questionary_print
+        self,
+        workspace_factory,
+        cli_executor,
+        virtual_workspace_item_factory,
+        mock_questionary_print,
+        mock_fab_logger_log_error,
     ):
         # Setup
         workspace = workspace_factory()
@@ -150,20 +187,31 @@ class TestUnassign:
         mock_questionary_print.reset_mock()
 
         # Execute command
-        with pytest.raises(FabricCLIError) as excinfo:
-            unassign(domain.full_path, workspace.full_path)
+        cli_executor.exec_command(
+            f"unassign {domain.full_path} --workspace {workspace.full_path} --force"
+        )
 
         # Assert
-        assert excinfo.value.status_code == constant.ERROR_INVALID_INPUT
+        assert_fabric_cli_error(mock_fab_logger_log_error, constant.ERROR_INVALID_INPUT)
 
     def test_unassign_domain_item_not_supported_failure(
-        self, item_factory, virtual_workspace_item_factory
+        self,
+        item_factory,
+        cli_executor,
+        virtual_workspace_item_factory,
+        mock_fab_logger_log_error,
     ):
+        # Setup
         lakehouse = item_factory(ItemType.LAKEHOUSE)
         domain = virtual_workspace_item_factory(VirtualWorkspaceType.DOMAIN)
-        with pytest.raises(FabricCLIError) as excinfo:
-            unassign(domain.full_path, lakehouse.full_path)
-        assert excinfo.value.status_code == constant.ERROR_NOT_SUPPORTED
+
+        # Execute command
+        cli_executor.exec_command(
+            f"unassign {domain.full_path} --workspace {lakehouse.full_path} --force"
+        )
+
+        # Assert
+        assert_fabric_cli_error(mock_fab_logger_log_error, constant.ERROR_NOT_SUPPORTED)
 
     # endregion
 
