@@ -6,7 +6,7 @@ import pytest
 from fabric_cli.core import fab_constant as con
 from fabric_cli.core.fab_auth import FabAuth
 from fabric_cli.core.fab_exceptions import FabricCLIError
-
+from unittest.mock import patch
 
 def clear_environment_variables(monkeypatch):
     monkeypatch.delenv("FAB_TENANT_ID", raising=False)
@@ -17,7 +17,6 @@ def clear_environment_variables(monkeypatch):
     monkeypatch.delenv("FAB_TOKEN", raising=False)
     monkeypatch.delenv("FAB_TOKEN_ONELAKE", raising=False)
     monkeypatch.delenv("FAB_TOKEN_AZURE", raising=False)
-
 
 def test_load_pem_certificate(monkeypatch):
     # This test is to check if the function loads the certificate correctly
@@ -37,7 +36,6 @@ def test_load_pem_certificate(monkeypatch):
         cert = auth._parse_certificate(cert_path, cert_password)
         assert "private_key" in cert
         assert "thumbprint" in cert
-
 
 def test_load_pem_certificate_invalid(monkeypatch):
     # This test is to check if the function raises an error when loading the certificate with an invalid password
@@ -63,7 +61,6 @@ def test_load_pem_certificate_invalid(monkeypatch):
         assert e.value.status_code == expected_exception.status_code
         assert e.value.message == expected_exception.message
 
-
 def test_load_pem_certificate_with_password(monkeypatch):
     # This test is to check if the function loads the certificate correctly with password
     # To generate the sample_cert_pass.pem file, use the following command:
@@ -84,7 +81,6 @@ def test_load_pem_certificate_with_password(monkeypatch):
         cert = auth._parse_certificate(cert_path, cert_password)
         assert "private_key" in cert
         assert "thumbprint" in cert
-
 
 def test_load_pem_certificate_with_invalid_password(monkeypatch):
     # This test is to check if the function raises an error when loading the certificate with an invalid password
@@ -110,7 +106,6 @@ def test_load_pem_certificate_with_invalid_password(monkeypatch):
         assert e.value.status_code == expected_exception.status_code
         assert e.value.message == expected_exception.message
 
-
 def test_load_pem_certificate_with_invalid_path(monkeypatch):
     # This test is to check if the function raises an error when loading the certificate with an invalid path
     cert_path = "invalid_path/sample_cert.pem"
@@ -135,7 +130,6 @@ def test_load_pem_certificate_with_invalid_path(monkeypatch):
         assert str(e.value.status_code) == excepted_exception.status_code
         assert e.value.message == excepted_exception.message
 
-
 def test_load_pfx_certificate(monkeypatch):
     # This test is to check if the function loads the certificate correctly
     cert_path = "tests/test_core/data/sample_cert.pfx"
@@ -153,7 +147,6 @@ def test_load_pfx_certificate(monkeypatch):
         cert = auth._parse_certificate(cert_path, cert_password)
         assert "private_key" in cert
         assert "thumbprint" in cert
-
 
 def test_load_pfx_certificate_with_password(monkeypatch):
     # This test is to check if the function loads the certificate correctly with password
@@ -174,7 +167,6 @@ def test_load_pfx_certificate_with_password(monkeypatch):
         cert = auth._parse_certificate(cert_path, cert_password)
         assert "private_key" in cert
         assert "thumbprint" in cert
-
 
 def test_load_pfx_certificate_with_invalid_password(monkeypatch):
     # This test is to check if the function raises an error when loading the certificate with an invalid password
@@ -200,6 +192,56 @@ def test_load_pfx_certificate_with_invalid_password(monkeypatch):
         assert e.value.status_code == expected_exception.status_code
         assert e.value.message == expected_exception.message
 
+def test_get_access_token_user_silent_success():
+    auth = FabAuth()
+    auth._auth_info = { "fab_auth_mode" : "user" }
+    expected_token = "silent_token"
+
+    with patch.object(auth, 'set_tenant', wraps=auth.set_tenant) as set_tenant_spy, \
+         patch.object(auth, 'app', wraps=auth.app) as mock_app:
+
+        mock_app.acquire_token_silent.return_value = {"access_token": expected_token}
+        token = auth.get_access_token([con.SCOPE_FABRIC_DEFAULT])
+        assert token == expected_token
+        set_tenant_spy.assert_not_called()
+            
+def test_get_access_token_user_interactive_error_response_failure():
+    auth = FabAuth()
+    auth._auth_info = { "fab_auth_mode" : "user" }
+
+    with patch.object(auth, 'set_tenant', wraps=auth.set_tenant) as set_tenant_spy, \
+        patch.object(auth, 'app', wraps=auth.app) as mock_app:
+            
+        mock_app.acquire_token_silent.return_value = None
+        mock_app.acquire_token_interactive.return_value = {
+            "error": "token acquisition failed"
+        }
+
+        with pytest.raises(FabricCLIError) as context:
+            auth.get_access_token([con.SCOPE_FABRIC_DEFAULT])
+        set_tenant_spy.assert_not_called()
+        mock_app.acquire_token_interactive.assert_called()
+            
+def test_get_access_token_user_interactive_success():
+    auth = FabAuth()
+    auth._auth_info = { con.FAB_AUTH_MODE : "user" }
+    expected_tenant = "tenant_id"
+    expected_token = "interactive_token"
+ 
+    with patch.object(auth, 'set_tenant', wraps=auth.set_tenant) as set_tenant_spy, \
+        patch.object(auth, 'app', wraps=auth.app) as mock_app:
+            
+        set_tenant_spy.configure_mock(**{"return_value": None})
+
+        mock_app.acquire_token_silent.return_value = None
+        mock_app.acquire_token_interactive.return_value = {
+            "access_token": expected_token,
+            "id_token_claims": {"tid": expected_tenant}
+        }
+
+        token = auth.get_access_token([con.SCOPE_FABRIC_DEFAULT])
+        assert token == expected_token
+        set_tenant_spy.assert_called_with(expected_tenant)
 
 def test_validate_jwt_token_success():
     # Build a valid JWT token
