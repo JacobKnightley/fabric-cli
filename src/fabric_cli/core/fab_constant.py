@@ -64,6 +64,7 @@ FAB_SPN_CLIENT_ID = "fab_spn_client_id"
 FAB_SPN_CLIENT_SECRET = "fab_spn_client_secret"
 FAB_SPN_CERT_PATH = "fab_spn_cert_path"
 FAB_SPN_CERT_PASSWORD = "fab_spn_cert_password"
+FAB_SPN_FEDERATED_TOKEN = "fab_spn_federated_token"
 FAB_TENANT_ID = "fab_tenant_id"
 
 FAB_REFRESH_TOKEN = "fab_refresh_token"

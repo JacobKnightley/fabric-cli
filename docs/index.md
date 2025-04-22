@@ -47,6 +47,12 @@ To use service principal authentication with certificate and certificate passwor
 $ fab auth login [-u <client_id>] [--certificate </path/to/certificate.[pem|p12|pfx]>] [-p <certificate_secret>] [--tenant <tenant_id>]
 ```
 
+To use service principal authentication with federated token, run:
+
+```bash
+$ fab auth login [-u <client_id>] [--federated-token <token>] [--tenant <tenant_id>]
+```
+
 To use system assigned managed identity authentication, run:
 
 ```bash

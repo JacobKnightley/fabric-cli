@@ -76,6 +76,12 @@ def register_parser(subparsers: _SubParsersAction) -> None:
         required=False,
         help="Path to the pem certificate file. Optional, only for service principal auth",
     )
+    login_parser.add_argument(
+        "--federated-token",
+        metavar="",
+        required=False,
+        help="Federated token that can be used for OIDC token exchange. Optional, only for service principal auth",
+    )
 
     login_parser.usage = f"{utils_error_parser.get_usage_prog(login_parser)}"
     login_parser.set_defaults(func=auth.init)

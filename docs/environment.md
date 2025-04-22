@@ -8,6 +8,8 @@
 
 `FAB_SPN_CLIENT_ID`, `FAB_SPN_CERT_PATH`, `FAB_SPN_CERT_PASSWORD` (optional), `FAB_TENANT_ID`: service principal client ID, certificate path, certificate password (optional) and tenant ID for Fabric API requests. Setting this avoids being prompted to authenticate and takes precedence over previously stored credentials.
 
+`FAB_SPN_CLIENT_ID`, `FAB_SPN_FEDERATED_TOKEN`, `FAB_TENANT_ID`: service principal client ID, federated token and tenant ID for Fabric API requests. Setting this avoids being prompted to authenticate and takes precedence over previously stored credentials.
+
 `FAB_MANAGED_IDENTITY` (values: `true`, `1`), (optional) `FAB_SPN_CLIENT_ID`: Enable Managed Identity authentication, optionally passing the service principal client ID for User Assigned Managed Identity. If not set, defaults to System Assigned. Setting this avoids being prompted to authenticate and takes precedence over previously stored credentials.
 
 

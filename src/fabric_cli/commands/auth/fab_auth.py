@@ -19,6 +19,7 @@ def init(args: Namespace) -> Any:
         "Interactive with a web browser",
         "Service principal authentication with secret",
         "Service principal authentication with certificate",
+        "Service principal authentication with federated credential",
         "Managed identity authentication",
     ]
 
@@ -35,7 +36,8 @@ def init(args: Namespace) -> Any:
 
     elif any([args.username, args.password]):
         if not (
-            all([args.username, args.tenant]) and any([args.password, args.certificate])
+            all([args.username, args.tenant])
+            and any([args.password, args.certificate, args.federated_token])
         ):
             raise FabricCLIError(
                 "-u/--username and -t/--tenant all must be provided. -p/--password or --certificate must be provided.",
@@ -49,6 +51,8 @@ def init(args: Namespace) -> Any:
                 )
             elif args.password:
                 FabAuth().set_spn(args.username, password=args.password)
+            elif args.federated_token:
+                FabAuth().set_spn(args.username, client_assertion=args.federated_token)
             FabAuth().get_access_token(scope=fab_constant.SCOPE_FABRIC_DEFAULT)
             FabAuth().get_access_token(scope=fab_constant.SCOPE_ONELAKE_DEFAULT)
             FabAuth().get_access_token(scope=fab_constant.SCOPE_AZURE_DEFAULT)
@@ -97,6 +101,15 @@ def init(args: Namespace) -> Any:
                     client_secret = utils_ui.prompt_password("Enter client secret:")
                     if not client_secret:
                         return
+                elif (
+                    selected_auth
+                    == "Service principal authentication with federated credential"
+                ):
+                    cert_path = None
+                    client_secret = None
+                    federated_token = utils_ui.prompt_password("Enter federated token:")
+                    if not federated_token:
+                        return
 
                 FabAuth().set_access_mode("service_principal", tenant_id)
                 if cert_path:
@@ -105,6 +118,8 @@ def init(args: Namespace) -> Any:
                     )
                 elif client_secret:
                     FabAuth().set_spn(client_id, password=client_secret)
+                elif federated_token:
+                    FabAuth().set_spn(client_id, client_assertion=federated_token)
                 FabAuth().get_access_token(scope=fab_constant.SCOPE_FABRIC_DEFAULT)
                 FabAuth().get_access_token(scope=fab_constant.SCOPE_ONELAKE_DEFAULT)
                 FabAuth().get_access_token(scope=fab_constant.SCOPE_AZURE_DEFAULT)
@@ -161,6 +176,7 @@ def status(args: Namespace) -> None:
 
     upn = token_info.get("upn") or "N/A"
     oid = token_info.get("oid") or "N/A"
+    tid = token_info.get("tid", tenant_id) or "N/A"
 
     def __mask_token(scope):
         try:
@@ -192,7 +208,7 @@ def status(args: Namespace) -> None:
     utils_ui.print_grey(
         f"""{login_status}
   - Account: {upn} ({oid})
-  - Tenant ID: {tenant_id}
+  - Tenant ID: {tid}
   - Token (fabric/powerbi): {fabric_secret}
   - Token (storage): {storage_secret}
   - Token (azure): {azure_secret}"""
@@ -206,5 +222,6 @@ def _get_token_info_from_bearer_token(bearer_token: str) -> dict[str, str]:
     # https://learn.microsoft.com/en-us/entra/identity-platform/access-token-claims-reference
     upn = payload.get("upn")
     oid = payload.get("oid")
+    tid = payload.get("tid")
 
-    return {"upn": upn, "oid": oid}
+    return {"upn": upn, "oid": oid, "tid": tid}

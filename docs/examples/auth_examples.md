@@ -5,6 +5,7 @@ Supported commands: `fab auth -h`
 - [Authenticating with User Credentials](#authenticating-with-user-credentials)
 - [Authenticating with Service Principal and secret](#authenticating-with-service-principal-and-secret)
 - [Authenticating with Service Principal and certificate](#authenticating-with-service-principal-and-certificate)
+- [Authenticating with Service Principal and federated credential](#authenticating-with-service-principal-and-federated-credential)
 - [Authenticating with Managed Identity](#authenticating-with-managed-identity)
 - [Logging out](#logging-out)
 - [Checking authentication state](#checking-authentication-state)
@@ -49,6 +50,20 @@ $ fab auth login [-u <client_id>] [--certificate </path/to/certificate.[pem|p12|
 
 # command_line mode (with certificate password)
 $ fab auth login [-u <client_id>] [--certificate </path/to/certificate.[pem|p12|pfx]>] [-p <certificate_secret>] [--tenant <tenant_id>]
+```
+
+### Authenticating with Service Principal and federated credential
+Log in to a Fabric account using Service Principal and federated credential.
+You can also check the examples on how to use federated credential auth using [Github actions](./files/github-workflow.yml) [Azure Pipelines](./files/azure-pipeline.yml)
+
+```
+# interactive mode
+fab:/$ auth login
+? How would you like to authenticate Fabric CLI? Service principal authentication with federated credential
+! Ensure tenant setting is enabled for Service Principal auth
+
+# command_line mode
+$ fab auth login [-u <client_id>] [--federated-token <token>] [--tenant <tenant_id>]
 ```
 
 ### Authenticating with Managed Identity

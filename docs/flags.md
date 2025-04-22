@@ -46,6 +46,7 @@ For a list of commands available in the CLI, see the [Commands page](./cheatshee
 | `--enable`         | Enable `job` schedule                                   |
 | `--end`            | End date in UTC for `job`                               |
 | `--extension`      | Specify file extension for `table load`                 |
+| `--federated-token` | Federated token for `auth`                        |
 | `--file`           | Specify file path for `table load`                      |
 | `--format`         | Specify the format for `table load`                     |
 | `--id`             | Specify the ID for `job`                                |

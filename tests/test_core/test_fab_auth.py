@@ -1,8 +1,10 @@
-import pytest
-from fabric_cli.core.fab_auth import FabAuth
 from tempfile import TemporaryDirectory
 
+import jwt
+import pytest
+
 from fabric_cli.core import fab_constant as con
+from fabric_cli.core.fab_auth import FabAuth
 from fabric_cli.core.fab_exceptions import FabricCLIError
 
 
@@ -26,7 +28,9 @@ def test_load_pem_certificate(monkeypatch):
 
     with TemporaryDirectory() as temp_dir:
         # Path the config.config_location to the temp_dir
-        monkeypatch.setattr("fabric_cli.core.fab_state_config.config_location", lambda: temp_dir)        
+        monkeypatch.setattr(
+            "fabric_cli.core.fab_state_config.config_location", lambda: temp_dir
+        )
 
         auth = FabAuth()
 
@@ -47,13 +51,15 @@ def test_load_pem_certificate_invalid(monkeypatch):
     clear_environment_variables(monkeypatch)
     with TemporaryDirectory() as temp_dir:
         # Path the config.config_location to the temp_dir
-        monkeypatch.setattr("fabric_cli.core.fab_state_config.config_location", lambda: temp_dir)        
+        monkeypatch.setattr(
+            "fabric_cli.core.fab_state_config.config_location", lambda: temp_dir
+        )
 
         auth = FabAuth()
 
         with pytest.raises(FabricCLIError) as e:
             auth._parse_certificate(cert_path, cert_password)
-        
+
         assert e.value.status_code == expected_exception.status_code
         assert e.value.message == expected_exception.message
 
@@ -69,7 +75,9 @@ def test_load_pem_certificate_with_password(monkeypatch):
     clear_environment_variables(monkeypatch)
     with TemporaryDirectory() as temp_dir:
         # Path the config.config_location to the temp_dir
-        monkeypatch.setattr("fabric_cli.core.fab_state_config.config_location", lambda: temp_dir)        
+        monkeypatch.setattr(
+            "fabric_cli.core.fab_state_config.config_location", lambda: temp_dir
+        )
 
         auth = FabAuth()
 
@@ -90,13 +98,15 @@ def test_load_pem_certificate_with_invalid_password(monkeypatch):
     clear_environment_variables(monkeypatch)
     with TemporaryDirectory() as temp_dir:
         # Path the config.config_location to the temp_dir
-        monkeypatch.setattr("fabric_cli.core.fab_state_config.config_location", lambda: temp_dir)        
+        monkeypatch.setattr(
+            "fabric_cli.core.fab_state_config.config_location", lambda: temp_dir
+        )
 
         auth = FabAuth()
 
         with pytest.raises(FabricCLIError) as e:
             auth._parse_certificate(cert_path, cert_password)
-        
+
         assert e.value.status_code == expected_exception.status_code
         assert e.value.message == expected_exception.message
 
@@ -113,13 +123,15 @@ def test_load_pem_certificate_with_invalid_path(monkeypatch):
     clear_environment_variables(monkeypatch)
     with TemporaryDirectory() as temp_dir:
         # Path the config.config_location to the temp_dir
-        monkeypatch.setattr("fabric_cli.core.fab_state_config.config_location", lambda: temp_dir)        
+        monkeypatch.setattr(
+            "fabric_cli.core.fab_state_config.config_location", lambda: temp_dir
+        )
 
         auth = FabAuth()
 
         with pytest.raises(FabricCLIError) as e:
             auth._parse_certificate(cert_path, cert_password)
-        
+
         assert str(e.value.status_code) == excepted_exception.status_code
         assert e.value.message == excepted_exception.message
 
@@ -132,7 +144,9 @@ def test_load_pfx_certificate(monkeypatch):
     clear_environment_variables(monkeypatch)
     with TemporaryDirectory() as temp_dir:
         # Path the config.config_location to the temp_dir
-        monkeypatch.setattr("fabric_cli.core.fab_state_config.config_location", lambda: temp_dir)        
+        monkeypatch.setattr(
+            "fabric_cli.core.fab_state_config.config_location", lambda: temp_dir
+        )
 
         auth = FabAuth()
 
@@ -151,7 +165,9 @@ def test_load_pfx_certificate_with_password(monkeypatch):
     clear_environment_variables(monkeypatch)
     with TemporaryDirectory() as temp_dir:
         # Path the config.config_location to the temp_dir
-        monkeypatch.setattr("fabric_cli.core.fab_state_config.config_location", lambda: temp_dir)        
+        monkeypatch.setattr(
+            "fabric_cli.core.fab_state_config.config_location", lambda: temp_dir
+        )
 
         auth = FabAuth()
 
@@ -172,12 +188,56 @@ def test_load_pfx_certificate_with_invalid_password(monkeypatch):
     clear_environment_variables(monkeypatch)
     with TemporaryDirectory() as temp_dir:
         # Path the config.config_location to the temp_dir
-        monkeypatch.setattr("fabric_cli.core.fab_state_config.config_location", lambda: temp_dir)        
+        monkeypatch.setattr(
+            "fabric_cli.core.fab_state_config.config_location", lambda: temp_dir
+        )
 
         auth = FabAuth()
 
         with pytest.raises(FabricCLIError) as e:
             auth._parse_certificate(cert_path, cert_password)
-        
+
         assert e.value.status_code == expected_exception.status_code
         assert e.value.message == expected_exception.message
+
+
+def test_validate_jwt_token_success():
+    # Build a valid JWT token
+    # This is a mock token for testing purposes
+    payload = {
+        "aud": "https://example.com",
+        "iss": "https://example.com",
+        "exp": 1700000000,
+        "nbf": 1600000000,
+        "iat": 1600000000,
+        "sub": "1234567890",
+    }
+    key = "mykey"
+    token = jwt.encode(payload, key)
+    # Decode the token
+    auth = FabAuth()
+    auth._verify_jwt_token(token)
+
+
+def test_validate_jwt_token_invalid():
+    # Build an invalid JWT token
+    token = "InvalidToken"
+    # Decode the token
+    with pytest.raises(FabricCLIError) as e:
+        auth = FabAuth()
+        auth._verify_jwt_token(token)
+
+    assert e.value.status_code == con.ERROR_AUTHENTICATION_FAILED
+    assert e.value.message == "Invalid JWT token"
+
+
+def test_validate_jwt_token_empty():
+    # Build an invalid JWT token
+    token = ""
+    # Decode the token
+    with pytest.raises(FabricCLIError) as e:
+        auth = FabAuth()
+        auth._verify_jwt_token(token)
+
+    assert e.value.status_code == con.ERROR_AUTHENTICATION_FAILED
+    assert e.value.message == "Invalid JWT token"

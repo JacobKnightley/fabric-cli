@@ -324,6 +324,7 @@ Flags:
 - `-u, --username` : [Optional] Client ID, only for service principal or system assigned managed identity auth.
 - `-t, --tenant` : [Optional] Tenant ID.
 - `--certificate` : [Optional] Path to the pem certificate file, only for service principal auth.
+- `--federated-token`: [Optional] Federated Token for OpenID authentication, only for service principal auth.
 
 The default authentication mode uses an interactive web-based browser flow. Once complete, the authentication token is stored in an encrypted file in the package's installation directory. If OS encryption isn't available, you can store the token in plain text by setting `config set encryption_fallback_enabled true`. This token enables future requests, so ensure the file has proper permissions to prevent unauthorized access.
 
@@ -340,6 +341,9 @@ $ fab auth login -u <client_id> -p <client_secret> --tenant <tenant_id>
 
 # command_line mode using service principal auth with certificate
 $ fab auth login [-u <client_id>] [--certificate </path/to/certificate.[pem|p12|pfx]>] [--tenant <tenant_id>]
+
+# command_line mode using service principal auth with federated token
+$ fab auth login [-u <client_id>] [--federated-token <token>] [--tenant <tenant_id>]
 
 # command_line mode using managed identity auth
 $ fab auth login --identity

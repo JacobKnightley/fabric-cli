@@ -76,6 +76,7 @@ class FabAuth:
             "FAB_SPN_CLIENT_ID",
             "FAB_SPN_CLIENT_SECRET",
             "FAB_SPN_CERT_PATH",
+            "FAB_SPN_FEDERATED_TOKEN",
             "FAB_SPN_CERT_PASSWORD",
             "FAB_MANAGED_IDENTITY",
         ]
@@ -88,10 +89,14 @@ class FabAuth:
                 # Managed Identity is set, password or cert path should not be set
                 if any(
                     var in os.environ
-                    for var in ["FAB_SPN_CLIENT_SECRET", "FAB_SPN_CERT_PATH"]
+                    for var in [
+                        "FAB_SPN_CLIENT_SECRET",
+                        "FAB_SPN_CERT_PATH",
+                        "FAB_SPN_FEDERATED_TOKEN",
+                    ]
                 ):
                     raise FabricCLIError(
-                        "FAB_MANAGED_IDENTITY enabled is incompatible with FAB_SPN_CLIENT_SECRET or FAB_SPN_CERT_PATH",
+                        "FAB_MANAGED_IDENTITY enabled is incompatible with FAB_SPN_CLIENT_SECRET, FAB_SPN_CERT_PATH, or FAB_SPN_FEDERATED_TOKEN",
                         status_code=con.ERROR_AUTHENTICATION_FAILED,
                     )
             elif "FAB_SPN_CLIENT_ID" in os.environ:
@@ -100,12 +105,15 @@ class FabAuth:
                         "FAB_TENANT_ID must be set for SPN authentication",
                         status_code=con.ERROR_AUTHENTICATION_FAILED,
                     )
-                # Xor check for FAB_SPN_CLIENT_SECRET and FAB_SPN_CERT_PATH
-                if ("FAB_SPN_CLIENT_SECRET" in os.environ) == (
-                    "FAB_SPN_CERT_PATH" in os.environ
+                # Xor check for FAB_SPN_CLIENT_SECRET and FAB_SPN_CERT_PATH and FAB_SPN_FEDERATED_TOKEN
+
+                if (
+                    ("FAB_SPN_CLIENT_SECRET" in os.environ)
+                    == ("FAB_SPN_CERT_PATH" in os.environ)
+                    == ("FAB_SPN_FEDERATED_TOKEN" in os.environ)
                 ):
                     raise FabricCLIError(
-                        "Either FAB_SPN_CLIENT_SECRET or FAB_SPN_CERT_PATH must be set",
+                        "Either FAB_SPN_CLIENT_SECRET, FAB_SPN_CERT_PATH or FAB_SPN_FEDERATED_TOKEN must be set",
                         status_code=con.ERROR_AUTHENTICATION_FAILED,
                     )
 
@@ -137,6 +145,14 @@ class FabAuth:
                 cert_path=cert_path,
                 password=cert_password,
             )
+        elif (
+            "FAB_SPN_CLIENT_ID" in os.environ
+            and "FAB_SPN_FEDERATED_TOKEN" in os.environ
+        ):
+            client_id = os.environ["FAB_SPN_CLIENT_ID"]
+            self._verify_valid_guid_parameter(client_id, "FAB_SPN_CLIENT_ID")
+            federated_token = os.environ["FAB_SPN_FEDERATED_TOKEN"]
+            self.set_spn(client_id, client_assertion=federated_token)
         elif "FAB_MANAGED_IDENTITY" in os.environ and os.environ[
             "FAB_MANAGED_IDENTITY"
         ].lower() in ["true", "1"]:
@@ -316,21 +332,21 @@ class FabAuth:
                 }
             )
 
-    def set_spn(self, client_id, password=None, cert_path=None):
+    def set_spn(self, client_id, password=None, cert_path=None, client_assertion=None):
         persistence = self._get_persistence()
         self.cache = PersistedTokenCache(persistence)
 
         if cert_path:
             credential = self._parse_certificate(cert_path, password)
-            p_auth_properties = {
-                con.FAB_SPN_CERT_PATH: cert_path,
-                con.FAB_SPN_CERT_PASSWORD: password,
+        elif client_assertion:
+            # https://msal-python.readthedocs.io/en/latest/#clientapplication
+            # Validate the client assertion is a valid JWT token
+            # self._verify_jwt_token(client_assertion)
+            credential = {
+                "client_assertion": client_assertion,
             }
         else:
             credential = password
-            p_auth_properties = {
-                con.FAB_SPN_CLIENT_SECRET: password,
-            }
 
         self.app = msal.ConfidentialClientApplication(
             client_id=client_id,
@@ -352,7 +368,7 @@ class FabAuth:
             con.FAB_SPN_CLIENT_ID: client_id,
             con.FAB_AUTH_MODE: "service_principal",
         }
-        self._set_auth_properties({**p_auth_properties, **auth_properties})
+        self._set_auth_properties(auth_properties)
 
     def set_managed_identity(self, client_id=None):
         persistence = self._get_persistence()
@@ -443,19 +459,19 @@ class FabAuth:
                     prompt="select_account",
                     parent_window_handle=msal.PublicClientApplication.CONSOLE_WINDOW_HANDLE,
                 )
-                    
-        if token is None or not token.get("access_token"):
-            raise FabricCLIError(
-                "Failed to get access token. Please log in again",
-                status_code=con.ERROR_UNAUTHORIZED,
-            )
-        if token.get("error"):
+                if token is not None and "id_token_claims" in token:
+                    self.set_tenant(token.get("id_token_claims")["tid"])
+
+        if token and token.get("error"):
             raise FabricCLIError(
                 f"Failed to get access token: {token.get('error_description')}",
                 status_code=con.ERROR_AUTHENTICATION_FAILED,
             )
-        
-        self.set_tenant(token.get("id_token_claims")["tid"])
+        if token is None or not token.get("access_token"):
+            raise FabricCLIError(
+                "Failed to get access token",
+                status_code=con.ERROR_AUTHENTICATION_FAILED,
+            )
 
         return token.get("access_token", None)
 
@@ -542,6 +558,19 @@ class FabAuth:
             raise FabricCLIError(
                 f"{parameter_name} must be a valid path to a PEM or PKCS12 certificate file",
                 status_code=con.ERROR_INVALID_CERTIFICATE,
+            )
+
+    @staticmethod
+    def _verify_jwt_token(token: str, verify_signature: bool = False) -> None:
+        try:
+            jwt.decode(
+                token,
+                options={"verify_signature": verify_signature},
+            )
+        except jwt.InvalidTokenError:
+            raise FabricCLIError(
+                "Invalid JWT token",
+                status_code=con.ERROR_AUTHENTICATION_FAILED,
             )
 
     def _parse_certificate(
