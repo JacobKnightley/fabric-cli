@@ -137,9 +137,9 @@ def acl_list_data_access_roles(args: Namespace) -> ApiResponse:
     return fabric_api.do_request(args)
 
 
-def acl_add_data_access_role(args: Namespace, payload: str) -> ApiResponse:
-    """https://learn.microsoft.com/en-us/rest/api/fabric/core/onelake-data-access-security/create-or-update-data-access-roles?tabs=HTTP"""
-    args.uri = f"workspaces/{args.ws_id}/items/{args.id}/dataAccessRoles"
-    args.method = "put"
+# def acl_add_data_access_role(args: Namespace, payload: str) -> ApiResponse:
+#     """https://learn.microsoft.com/en-us/rest/api/fabric/core/onelake-data-access-security/create-or-update-data-access-roles?tabs=HTTP"""
+#     args.uri = f"workspaces/{args.ws_id}/items/{args.id}/dataAccessRoles"
+#     args.method = "put"
 
-    return fabric_api.do_request(args, data=payload)
+#     return fabric_api.do_request(args, data=payload)
