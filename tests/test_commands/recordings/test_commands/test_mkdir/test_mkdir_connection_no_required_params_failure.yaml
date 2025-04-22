@@ -11,7 +11,7 @@ interactions:
       Content-Type:
       - application/json
       User-Agent:
-      - ms-fabric-cli-test/0.1.8
+      - ms-fabric-cli-test/0.1.10
     method: GET
     uri: https://api.fabric.microsoft.com/v1/connections
   response:
@@ -79,23 +79,13 @@ interactions:
         "displayName": null, "gatewayId": "585ce6b1-393f-45a2-9ee5-a72bd6f576c8",
         "connectivityType": "OnPremisesGatewayPersonal", "connectionDetails": {"path":
         "C:\\Users\\t-gregb\\Downloads\\ELI.csv", "type": "File"}, "privacyLevel":
-        null, "credentialDetails": null}, {"id": "c4508982-7dbb-4ae3-acef-2344ccdac48e",
-        "displayName": "fabclinhrr6gh2p0", "gatewayId": "51b4351b-1883-4b40-8940-81528fc35648",
+        null, "credentialDetails": null}, {"id": "f8de1cf5-c7df-4fa3-9abc-0b2b0ae23006",
+        "displayName": "fabcli264y68jqtl", "gatewayId": "b5ce239e-5513-4b46-b161-0b7243060b9a",
         "connectivityType": "VirtualNetworkGateway", "connectionDetails": {"path":
         "fabriccli.database.windows.net;fabriccli", "type": "SQL"}, "privacyLevel":
         "None", "credentialDetails": {"credentialType": "Basic", "singleSignOnType":
         "None", "connectionEncryption": "Any", "skipTestConnection": false}}, {"id":
-        "f8de1cf5-c7df-4fa3-9abc-0b2b0ae23006", "displayName": "fabcli264y68jqtl",
-        "gatewayId": "b5ce239e-5513-4b46-b161-0b7243060b9a", "connectivityType": "VirtualNetworkGateway",
-        "connectionDetails": {"path": "fabriccli.database.windows.net;fabriccli",
-        "type": "SQL"}, "privacyLevel": "None", "credentialDetails": {"credentialType":
-        "Basic", "singleSignOnType": "None", "connectionEncryption": "Any", "skipTestConnection":
-        false}}, {"id": "1f160291-6aec-437a-8586-48ae3d2f6e5d", "displayName": "fabclixu6u8w8j3p",
-        "gatewayId": "be7212dd-16dc-4f92-a328-8e65fbebea55", "connectivityType": "VirtualNetworkGateway",
-        "connectionDetails": {"path": "fabriccli.database.windows.net;fabriccli",
-        "type": "SQL"}, "privacyLevel": "None", "credentialDetails": {"credentialType":
-        "Basic", "singleSignOnType": "None", "connectionEncryption": "Any", "skipTestConnection":
-        false}}, {"id": "e22676fb-85fa-419b-a5b4-2bba0a5314c2", "displayName": "fabclifrihy5md2g",
+        "e22676fb-85fa-419b-a5b4-2bba0a5314c2", "displayName": "fabclifrihy5md2g",
         "gatewayId": "4e334c90-9121-43e3-9e94-99f2c7fb9138", "connectivityType": "VirtualNetworkGateway",
         "connectionDetails": {"path": "fabriccli.database.windows.net;fabriccli",
         "type": "SQL"}, "privacyLevel": "None", "credentialDetails": {"credentialType":
@@ -129,6 +119,31 @@ interactions:
         "gatewayId": null, "connectivityType": "ShareableCloud", "connectionDetails":
         {"path": "fabriccli.database.windows.net;fabriccli", "type": "SQL"}, "privacyLevel":
         "None", "credentialDetails": {"credentialType": "Basic", "singleSignOnType":
+        "None", "connectionEncryption": "NotEncrypted", "skipTestConnection": false}},
+        {"id": "37a958bb-13aa-4b2a-8a9d-3c8ae670acf9", "displayName": "fabclixfhaf52tuk",
+        "gatewayId": null, "connectivityType": "ShareableCloud", "connectionDetails":
+        {"path": "fabriccli.database.windows.net;fabriccli", "type": "SQL"}, "privacyLevel":
+        "None", "credentialDetails": {"credentialType": "Basic", "singleSignOnType":
+        "None", "connectionEncryption": "NotEncrypted", "skipTestConnection": false}},
+        {"id": "8177a98e-8edc-43a2-9d5a-f5c6f8f27f8a", "displayName": "fabcliek8zm5kh40",
+        "gatewayId": "ba9a1638-6ceb-4667-be84-fd99c56b32bf", "connectivityType": "VirtualNetworkGateway",
+        "connectionDetails": {"path": "fabriccli.database.windows.net;fabriccli",
+        "type": "SQL"}, "privacyLevel": "None", "credentialDetails": {"credentialType":
+        "Basic", "singleSignOnType": "None", "connectionEncryption": "Any", "skipTestConnection":
+        false}}, {"id": "8a2f178c-4d47-4e78-b5f0-c3eeb4e85812", "displayName": "fabcliv15qu4y4en",
+        "gatewayId": null, "connectivityType": "ShareableCloud", "connectionDetails":
+        {"path": "fabriccli.database.windows.net;fabriccli", "type": "SQL"}, "privacyLevel":
+        "None", "credentialDetails": {"credentialType": "Basic", "singleSignOnType":
+        "None", "connectionEncryption": "NotEncrypted", "skipTestConnection": false}},
+        {"id": "d8b9e03a-15a7-461f-94cf-181e9c6b3525", "displayName": "fabcli7frzvicyjw",
+        "gatewayId": "56cf1f15-68a3-4f1a-8ea5-29d087beca37", "connectivityType": "VirtualNetworkGateway",
+        "connectionDetails": {"path": "fabriccli.database.windows.net;fabriccli",
+        "type": "SQL"}, "privacyLevel": "None", "credentialDetails": {"credentialType":
+        "Basic", "singleSignOnType": "None", "connectionEncryption": "Any", "skipTestConnection":
+        false}}, {"id": "d240e879-0f6a-48fb-9c8c-472818c1700e", "displayName": "fabclisn6uysbg5s",
+        "gatewayId": null, "connectivityType": "ShareableCloud", "connectionDetails":
+        {"path": "fabriccli.database.windows.net;fabriccli", "type": "SQL"}, "privacyLevel":
+        "None", "credentialDetails": {"credentialType": "Basic", "singleSignOnType":
         "None", "connectionEncryption": "NotEncrypted", "skipTestConnection": false}}]}'
     headers:
       Access-Control-Expose-Headers:
@@ -138,15 +153,15 @@ interactions:
       Content-Encoding:
       - gzip
       Content-Length:
-      - '1856'
+      - '1975'
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Mon, 17 Mar 2025 10:43:21 GMT
+      - Mon, 21 Apr 2025 14:33:19 GMT
       Pragma:
       - no-cache
       RequestId:
-      - cafd73d2-6955-4b38-8f17-6403c2db5cfb
+      - 8199c547-581c-47ed-a2b8-cf4640a4579a
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:

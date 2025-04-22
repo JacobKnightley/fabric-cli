@@ -53,7 +53,7 @@ SCOPE_AZURE_DEFAULT = ["https://management.azure.com/.default"]
 
 # Auth
 AUTH_DEFAULT_AUTHORITY = "https://login.microsoftonline.com/common"
-AUTH_DEFAULT_CLIENT_ID = "1950a258-227b-4e31-a9cf-717495945fc2"
+AUTH_DEFAULT_CLIENT_ID = "5814bfb4-2705-4994-b8d6-39aabeb5eaeb"
 AUTH_TENANT_AUTHORITY = "https://login.microsoftonline.com/"
 
 # Env variables

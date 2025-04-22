@@ -11,7 +11,7 @@ interactions:
       Content-Type:
       - application/json
       User-Agent:
-      - ms-fabric-cli-test/0.1.8
+      - ms-fabric-cli-test/0.1.10
     method: GET
     uri: https://api.fabric.microsoft.com/v1/connections
   response:
@@ -79,23 +79,13 @@ interactions:
         "displayName": null, "gatewayId": "585ce6b1-393f-45a2-9ee5-a72bd6f576c8",
         "connectivityType": "OnPremisesGatewayPersonal", "connectionDetails": {"path":
         "C:\\Users\\t-gregb\\Downloads\\ELI.csv", "type": "File"}, "privacyLevel":
-        null, "credentialDetails": null}, {"id": "c4508982-7dbb-4ae3-acef-2344ccdac48e",
-        "displayName": "fabclinhrr6gh2p0", "gatewayId": "51b4351b-1883-4b40-8940-81528fc35648",
+        null, "credentialDetails": null}, {"id": "f8de1cf5-c7df-4fa3-9abc-0b2b0ae23006",
+        "displayName": "fabcli264y68jqtl", "gatewayId": "b5ce239e-5513-4b46-b161-0b7243060b9a",
         "connectivityType": "VirtualNetworkGateway", "connectionDetails": {"path":
         "fabriccli.database.windows.net;fabriccli", "type": "SQL"}, "privacyLevel":
         "None", "credentialDetails": {"credentialType": "Basic", "singleSignOnType":
         "None", "connectionEncryption": "Any", "skipTestConnection": false}}, {"id":
-        "f8de1cf5-c7df-4fa3-9abc-0b2b0ae23006", "displayName": "fabcli264y68jqtl",
-        "gatewayId": "b5ce239e-5513-4b46-b161-0b7243060b9a", "connectivityType": "VirtualNetworkGateway",
-        "connectionDetails": {"path": "fabriccli.database.windows.net;fabriccli",
-        "type": "SQL"}, "privacyLevel": "None", "credentialDetails": {"credentialType":
-        "Basic", "singleSignOnType": "None", "connectionEncryption": "Any", "skipTestConnection":
-        false}}, {"id": "1f160291-6aec-437a-8586-48ae3d2f6e5d", "displayName": "fabclixu6u8w8j3p",
-        "gatewayId": "be7212dd-16dc-4f92-a328-8e65fbebea55", "connectivityType": "VirtualNetworkGateway",
-        "connectionDetails": {"path": "fabriccli.database.windows.net;fabriccli",
-        "type": "SQL"}, "privacyLevel": "None", "credentialDetails": {"credentialType":
-        "Basic", "singleSignOnType": "None", "connectionEncryption": "Any", "skipTestConnection":
-        false}}, {"id": "e22676fb-85fa-419b-a5b4-2bba0a5314c2", "displayName": "fabclifrihy5md2g",
+        "e22676fb-85fa-419b-a5b4-2bba0a5314c2", "displayName": "fabclifrihy5md2g",
         "gatewayId": "4e334c90-9121-43e3-9e94-99f2c7fb9138", "connectivityType": "VirtualNetworkGateway",
         "connectionDetails": {"path": "fabriccli.database.windows.net;fabriccli",
         "type": "SQL"}, "privacyLevel": "None", "credentialDetails": {"credentialType":
@@ -150,7 +140,11 @@ interactions:
         "connectionDetails": {"path": "fabriccli.database.windows.net;fabriccli",
         "type": "SQL"}, "privacyLevel": "None", "credentialDetails": {"credentialType":
         "Basic", "singleSignOnType": "None", "connectionEncryption": "Any", "skipTestConnection":
-        false}}]}'
+        false}}, {"id": "d240e879-0f6a-48fb-9c8c-472818c1700e", "displayName": "fabclisn6uysbg5s",
+        "gatewayId": null, "connectivityType": "ShareableCloud", "connectionDetails":
+        {"path": "fabriccli.database.windows.net;fabriccli", "type": "SQL"}, "privacyLevel":
+        "None", "credentialDetails": {"credentialType": "Basic", "singleSignOnType":
+        "None", "connectionEncryption": "NotEncrypted", "skipTestConnection": false}}]}'
     headers:
       Access-Control-Expose-Headers:
       - RequestId
@@ -159,15 +153,15 @@ interactions:
       Content-Encoding:
       - gzip
       Content-Length:
-      - '2060'
+      - '1975'
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Tue, 18 Mar 2025 14:23:22 GMT
+      - Mon, 21 Apr 2025 13:36:05 GMT
       Pragma:
       - no-cache
       RequestId:
-      - 7897bb39-aa6e-493f-a195-224007f656c7
+      - d5623726-e1b7-4526-a8f2-7d4d3b10e5cc
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -193,7 +187,7 @@ interactions:
       Content-Type:
       - application/json
       User-Agent:
-      - ms-fabric-cli-test/0.1.8
+      - ms-fabric-cli-test/0.1.10
     method: GET
     uri: https://api.fabric.microsoft.com/v1/connections/supportedConnectionTypes
   response:
@@ -329,17 +323,10 @@ interactions:
         "dataType": "Text", "required": true, "allowedValues": null}, {"name": "Repository",
         "dataType": "Text", "required": true, "allowedValues": null}]}], "supportedCredentialTypes":
         ["OAuth2"], "supportedConnectionEncryptionTypes": ["NotEncrypted"], "supportsSkipTestConnection":
-        false}, {"type": "Impala", "creationMethods": [{"name": "Impala.Database",
+        false}, {"type": "AzureHive", "creationMethods": [{"name": "AzureHiveLLAP.Database",
         "parameters": [{"name": "server", "dataType": "Text", "required": true, "allowedValues":
-        null}, {"name": "ConnectionTimeout", "dataType": "Duration", "required": false,
-        "allowedValues": null}, {"name": "CommandTimeout", "dataType": "Duration",
-        "required": false, "allowedValues": null}]}], "supportedCredentialTypes":
-        ["Anonymous", "Basic"], "supportedConnectionEncryptionTypes": ["NotEncrypted",
-        "Encrypted"], "supportsSkipTestConnection": false}, {"type": "AzureHive",
-        "creationMethods": [{"name": "AzureHiveLLAP.Database", "parameters": [{"name":
-        "server", "dataType": "Text", "required": true, "allowedValues": null}, {"name":
-        "database", "dataType": "Text", "required": true, "allowedValues": null}]}],
-        "supportedCredentialTypes": ["Basic"], "supportedConnectionEncryptionTypes":
+        null}, {"name": "database", "dataType": "Text", "required": true, "allowedValues":
+        null}]}], "supportedCredentialTypes": ["Basic"], "supportedConnectionEncryptionTypes":
         ["NotEncrypted", "Encrypted"], "supportsSkipTestConnection": false}, {"type":
         "ApacheHive", "creationMethods": [{"name": "ApacheHiveLLAP.Database", "parameters":
         [{"name": "server", "dataType": "Text", "required": true, "allowedValues":
@@ -347,7 +334,13 @@ interactions:
         null}, {"name": "thriftTransport", "dataType": "Number", "required": true,
         "allowedValues": ["1", "2"]}]}], "supportedCredentialTypes": ["Basic"], "supportedConnectionEncryptionTypes":
         ["NotEncrypted", "Encrypted"], "supportsSkipTestConnection": false}, {"type":
-        "AzureDataExplorer", "creationMethods": [{"name": "AzureDataExplorer.Contents",
+        "Impala", "creationMethods": [{"name": "Impala.Database", "parameters": [{"name":
+        "server", "dataType": "Text", "required": true, "allowedValues": null}, {"name":
+        "ConnectionTimeout", "dataType": "Duration", "required": false, "allowedValues":
+        null}, {"name": "CommandTimeout", "dataType": "Duration", "required": false,
+        "allowedValues": null}]}], "supportedCredentialTypes": ["Anonymous", "Basic"],
+        "supportedConnectionEncryptionTypes": ["NotEncrypted", "Encrypted"], "supportsSkipTestConnection":
+        false}, {"type": "AzureDataExplorer", "creationMethods": [{"name": "AzureDataExplorer.Contents",
         "parameters": [{"name": "cluster", "dataType": "Text", "required": true, "allowedValues":
         null}, {"name": "database", "dataType": "Text", "required": false, "allowedValues":
         null}, {"name": "tableOrQuery", "dataType": "Text", "required": false, "allowedValues":
@@ -402,14 +395,11 @@ interactions:
         null}, {"name": "BatchSize", "dataType": "Number", "required": false, "allowedValues":
         null}]}], "supportedCredentialTypes": ["Basic", "OAuth2"], "supportedConnectionEncryptionTypes":
         ["NotEncrypted", "Encrypted"], "supportsSkipTestConnection": false}, {"type":
-        "Smartsheet", "creationMethods": [{"name": "Smartsheet.Tables", "parameters":
-        []}], "supportedCredentialTypes": ["OAuth2"], "supportedConnectionEncryptionTypes":
-        ["NotEncrypted"], "supportsSkipTestConnection": false}, {"type": "Snowflake",
-        "creationMethods": [{"name": "Snowflake.Databases", "parameters": [{"name":
-        "server", "dataType": "Text", "required": true, "allowedValues": null}, {"name":
-        "warehouse", "dataType": "Text", "required": true, "allowedValues": null},
-        {"name": "Role", "dataType": "Text", "required": false, "allowedValues": null},
-        {"name": "CreateNavigationProperties", "dataType": "Boolean", "required":
+        "Snowflake", "creationMethods": [{"name": "Snowflake.Databases", "parameters":
+        [{"name": "server", "dataType": "Text", "required": true, "allowedValues":
+        null}, {"name": "warehouse", "dataType": "Text", "required": true, "allowedValues":
+        null}, {"name": "Role", "dataType": "Text", "required": false, "allowedValues":
+        null}, {"name": "CreateNavigationProperties", "dataType": "Boolean", "required":
         false, "allowedValues": null}, {"name": "ConnectionTimeout", "dataType": "Number",
         "required": false, "allowedValues": null}, {"name": "CommandTimeout", "dataType":
         "Number", "required": false, "allowedValues": null}]}], "supportedCredentialTypes":
@@ -447,6 +437,9 @@ interactions:
         ["Basic"], "supportedConnectionEncryptionTypes": ["NotEncrypted"], "supportsSkipTestConnection":
         false}, {"type": "Acterys", "creationMethods": [{"name": "Acterys.Contents",
         "parameters": []}], "supportedCredentialTypes": ["OAuth2"], "supportedConnectionEncryptionTypes":
+        ["NotEncrypted"], "supportsSkipTestConnection": false}, {"type": "ADPAnalytics",
+        "creationMethods": [{"name": "ADPAnalytics.Contents", "parameters": []}],
+        "supportedCredentialTypes": ["OAuth2"], "supportedConnectionEncryptionTypes":
         ["NotEncrypted"], "supportsSkipTestConnection": false}, {"type": "Anaplan",
         "creationMethods": [{"name": "Anaplan.Contents", "parameters": [{"name": "apiUrl",
         "dataType": "Text", "required": true, "allowedValues": null}, {"name": "authUrl",
@@ -534,7 +527,7 @@ interactions:
         null}, {"name": "Database", "dataType": "Text", "required": false, "allowedValues":
         null}, {"name": "EnableAutomaticProxyDiscovery", "dataType": "Text", "required":
         false, "allowedValues": ["enabled", "disabled"]}]}], "supportedCredentialTypes":
-        ["Basic", "Key", "OAuth2"], "supportedConnectionEncryptionTypes": ["NotEncrypted"],
+        ["OAuth2", "Key", "Basic"], "supportedConnectionEncryptionTypes": ["NotEncrypted"],
         "supportsSkipTestConnection": false}, {"type": "DatabricksMultiCloud", "creationMethods":
         [{"name": "DatabricksMultiCloud.Catalogs", "parameters": [{"name": "host",
         "dataType": "Text", "required": true, "allowedValues": null}, {"name": "httpPath",
@@ -542,12 +535,12 @@ interactions:
         "dataType": "Text", "required": false, "allowedValues": null}, {"name": "Database",
         "dataType": "Text", "required": false, "allowedValues": null}, {"name": "EnableAutomaticProxyDiscovery",
         "dataType": "Text", "required": false, "allowedValues": ["enabled", "disabled"]}]}],
-        "supportedCredentialTypes": ["Basic", "Key", "OAuth2"], "supportedConnectionEncryptionTypes":
+        "supportedCredentialTypes": ["OAuth2", "Key", "Basic"], "supportedConnectionEncryptionTypes":
         ["NotEncrypted"], "supportsSkipTestConnection": false}, {"type": "DeltaSharing",
         "creationMethods": [{"name": "DeltaSharing.Contents", "parameters": [{"name":
         "host", "dataType": "Text", "required": true, "allowedValues": null}, {"name":
         "rowLimitHint", "dataType": "Number", "required": false, "allowedValues":
-        null}]}], "supportedCredentialTypes": ["Key"], "supportedConnectionEncryptionTypes":
+        null}]}], "supportedCredentialTypes": ["OAuth2", "Key"], "supportedConnectionEncryptionTypes":
         ["NotEncrypted"], "supportsSkipTestConnection": false}, {"type": "Dremio",
         "creationMethods": [{"name": "Dremio.DatabasesV370", "parameters": [{"name":
         "server", "dataType": "Text", "required": true, "allowedValues": null}, {"name":
@@ -566,6 +559,11 @@ interactions:
         "dataType": "Text", "required": false, "allowedValues": null}, {"name": "encryption",
         "dataType": "Text", "required": false, "allowedValues": ["Enabled-PEM"]}]}],
         "supportedCredentialTypes": ["OAuth2", "Key"], "supportedConnectionEncryptionTypes":
+        ["NotEncrypted"], "supportsSkipTestConnection": false}, {"type": "DynatraceGrail",
+        "creationMethods": [{"name": "DynatraceGrail.Contents", "parameters": [{"name":
+        "url", "dataType": "Text", "required": true, "allowedValues": null}, {"name":
+        "QueryInput", "dataType": "Text", "required": false, "allowedValues": null}]}],
+        "supportedCredentialTypes": ["OAuth2"], "supportedConnectionEncryptionTypes":
         ["NotEncrypted"], "supportsSkipTestConnection": false}, {"type": "EduFrame",
         "creationMethods": [{"name": "EduFrame.Contents", "parameters": [{"name":
         "domainSlug", "dataType": "Text", "required": true, "allowedValues": null}]}],
@@ -602,7 +600,7 @@ interactions:
         "url", "dataType": "Text", "required": true, "allowedValues": null}, {"name":
         "headers", "dataType": "Text", "required": false, "allowedValues": null},
         {"name": "odataFeedVersion", "dataType": "Text", "required": false, "allowedValues":
-        ["1.0", "2.0"]}]}], "supportedCredentialTypes": ["OAuth2"], "supportedConnectionEncryptionTypes":
+        ["2.0", "1.0"]}]}], "supportedCredentialTypes": ["OAuth2"], "supportedConnectionEncryptionTypes":
         ["NotEncrypted"], "supportsSkipTestConnection": false}, {"type": "IndustrialAppStore",
         "creationMethods": [{"name": "IndustrialAppStore.NavigationTable", "parameters":
         []}], "supportedCredentialTypes": ["OAuth2"], "supportedConnectionEncryptionTypes":
@@ -812,13 +810,16 @@ interactions:
         "supportsSkipTestConnection": false}, {"type": "CustomerInsights", "creationMethods":
         [{"name": "CustomerInsights.Contents", "parameters": []}], "supportedCredentialTypes":
         ["OAuth2"], "supportedConnectionEncryptionTypes": ["NotEncrypted"], "supportsSkipTestConnection":
-        false}, {"type": "Fhir", "creationMethods": [{"name": "Fhir.Contents", "parameters":
-        [{"name": "url", "dataType": "Text", "required": true, "allowedValues": null},
-        {"name": "searchQuery", "dataType": "Text", "required": false, "allowedValues":
-        null}]}], "supportedCredentialTypes": ["OAuth2", "Anonymous"], "supportedConnectionEncryptionTypes":
-        ["NotEncrypted"], "supportsSkipTestConnection": false}, {"type": "GoogleSheets",
-        "creationMethods": [{"name": "GoogleSheets.Contents", "parameters": [{"name":
-        "url", "dataType": "Text", "required": true, "allowedValues": null}]}], "supportedCredentialTypes":
+        false}, {"type": "FabricSql", "creationMethods": [{"name": "FabricSql.Contents",
+        "parameters": []}], "supportedCredentialTypes": ["OAuth2"], "supportedConnectionEncryptionTypes":
+        ["NotEncrypted"], "supportsSkipTestConnection": false}, {"type": "Fhir", "creationMethods":
+        [{"name": "Fhir.Contents", "parameters": [{"name": "url", "dataType": "Text",
+        "required": true, "allowedValues": null}, {"name": "searchQuery", "dataType":
+        "Text", "required": false, "allowedValues": null}]}], "supportedCredentialTypes":
+        ["OAuth2", "Anonymous"], "supportedConnectionEncryptionTypes": ["NotEncrypted"],
+        "supportsSkipTestConnection": false}, {"type": "GoogleSheets", "creationMethods":
+        [{"name": "GoogleSheets.Contents", "parameters": [{"name": "url", "dataType":
+        "Text", "required": true, "allowedValues": null}]}], "supportedCredentialTypes":
         ["OAuth2"], "supportedConnectionEncryptionTypes": ["NotEncrypted"], "supportsSkipTestConnection":
         false}, {"type": "Intune", "creationMethods": [{"name": "Intune.Contents",
         "parameters": [{"name": "maxHistoryDays", "dataType": "Number", "required":
@@ -827,9 +828,19 @@ interactions:
         ["NotEncrypted"], "supportsSkipTestConnection": false}, {"type": "Lakehouse",
         "creationMethods": [{"name": "Lakehouse.Contents", "parameters": []}], "supportedCredentialTypes":
         ["OAuth2"], "supportedConnectionEncryptionTypes": ["NotEncrypted"], "supportsSkipTestConnection":
-        false}, {"type": "PowerBIDatamarts", "creationMethods": [{"name": "PowerBI.Datamarts",
-        "parameters": [{"name": "server", "dataType": "Text", "required": false, "allowedValues":
+        false}, {"type": "MicrosoftAzureDataManagerForEnergy", "creationMethods":
+        [{"name": "MicrosoftAzureDataManagerForEnergy.Search", "parameters": [{"name":
+        "serviceName", "dataType": "Text", "required": true, "allowedValues": null},
+        {"name": "dataPartition", "dataType": "Text", "required": true, "allowedValues":
+        null}, {"name": "kind", "dataType": "Text", "required": true, "allowedValues":
+        null}, {"name": "query", "dataType": "Text", "required": true, "allowedValues":
+        null}, {"name": "limit", "dataType": "Number", "required": false, "allowedValues":
+        null}, {"name": "returnedFields", "dataType": "Text", "required": false, "allowedValues":
         null}]}], "supportedCredentialTypes": ["OAuth2"], "supportedConnectionEncryptionTypes":
+        ["NotEncrypted"], "supportsSkipTestConnection": false}, {"type": "PowerBIDatamarts",
+        "creationMethods": [{"name": "PowerBI.Datamarts", "parameters": [{"name":
+        "server", "dataType": "Text", "required": false, "allowedValues": null}]}],
+        "supportedCredentialTypes": ["OAuth2"], "supportedConnectionEncryptionTypes":
         ["NotEncrypted"], "supportsSkipTestConnection": false}, {"type": "PowerPlatformDataflows",
         "creationMethods": [{"name": "PowerPlatform.Dataflows", "parameters": []}],
         "supportedCredentialTypes": ["OAuth2"], "supportedConnectionEncryptionTypes":
@@ -838,9 +849,6 @@ interactions:
         "supportedCredentialTypes": ["OAuth2"], "supportedConnectionEncryptionTypes":
         ["NotEncrypted"], "supportsSkipTestConnection": false}, {"type": "Synapse",
         "creationMethods": [{"name": "Synapse.Contents", "parameters": []}], "supportedCredentialTypes":
-        ["OAuth2", "ServicePrincipal"], "supportedConnectionEncryptionTypes": ["NotEncrypted"],
-        "supportsSkipTestConnection": false}, {"type": "TeamsAnalytics", "creationMethods":
-        [{"name": "TeamsAnalytics.Contents", "parameters": []}], "supportedCredentialTypes":
         ["OAuth2"], "supportedConnectionEncryptionTypes": ["NotEncrypted"], "supportsSkipTestConnection":
         false}, {"type": "Warehouse", "creationMethods": [{"name": "Fabric.Warehouse",
         "parameters": []}], "supportedCredentialTypes": ["OAuth2"], "supportedConnectionEncryptionTypes":
@@ -1114,30 +1122,30 @@ interactions:
         false}, {"type": "AzureDevOpsSourceControl", "creationMethods": [{"name":
         "AzureDevOpsSourceControl.Contents", "parameters": [{"name": "url", "dataType":
         "Text", "required": true, "allowedValues": null}]}], "supportedCredentialTypes":
-        ["OAuth2"], "supportedConnectionEncryptionTypes": ["NotEncrypted"], "supportsSkipTestConnection":
-        false}, {"type": "GitHubSourceControl", "creationMethods": [{"name": "GitHubSourceControl.Contents",
-        "parameters": [{"name": "url", "dataType": "Text", "required": false, "allowedValues":
-        null}]}], "supportedCredentialTypes": ["Key"], "supportedConnectionEncryptionTypes":
-        ["NotEncrypted"], "supportsSkipTestConnection": false}, {"type": "GoogleAds",
-        "creationMethods": [{"name": "GoogleAds.Contents", "parameters": [{"name":
-        "googleAdsApiVersion", "dataType": "Text", "required": true, "allowedValues":
-        null}, {"name": "clientCustomerID", "dataType": "Text", "required": true,
-        "allowedValues": null}, {"name": "loginCustomerID", "dataType": "Text", "required":
-        false, "allowedValues": null}]}], "supportedCredentialTypes": ["OAuth2", "Basic"],
-        "supportedConnectionEncryptionTypes": ["NotEncrypted"], "supportsSkipTestConnection":
-        false}, {"type": "Microsoft365", "creationMethods": [{"name": "Microsoft365.Contents",
-        "parameters": []}], "supportedCredentialTypes": ["OAuth2", "ServicePrincipal"],
-        "supportedConnectionEncryptionTypes": ["NotEncrypted"], "supportsSkipTestConnection":
-        false}, {"type": "AriaConnector", "creationMethods": [{"name": "AriaDataConnector.GetCubes",
-        "parameters": [{"name": "Project ID", "dataType": "Text", "required": true,
-        "allowedValues": null}, {"name": "interval", "dataType": "Text", "required":
-        false, "allowedValues": ["Last hour", "Last 2 hours", "Last 4 hours", "Last
-        12 hours", "Last 24 hours", "Last 2 days", "Last 4 days", "Last week", "Last
-        2 weeks", "Last 4 weeks", "Last 8 weeks", "Last 12 weeks", "Last 30 days",
-        "Last 60 days", "Last 90 days", "Last 180 days"]}, {"name": "granularity",
-        "dataType": "Text", "required": false, "allowedValues": ["Five seconds", "Ten
-        seconds", "Five minutes", "One hour", "One day", "One week", "One month"]}]}],
-        "supportedCredentialTypes": ["OAuth2"], "supportedConnectionEncryptionTypes":
+        ["OAuth2", "ServicePrincipal"], "supportedConnectionEncryptionTypes": ["NotEncrypted"],
+        "supportsSkipTestConnection": false}, {"type": "GitHubSourceControl", "creationMethods":
+        [{"name": "GitHubSourceControl.Contents", "parameters": [{"name": "url", "dataType":
+        "Text", "required": false, "allowedValues": null}]}], "supportedCredentialTypes":
+        ["Key"], "supportedConnectionEncryptionTypes": ["NotEncrypted"], "supportsSkipTestConnection":
+        false}, {"type": "GoogleAds", "creationMethods": [{"name": "GoogleAds.Contents",
+        "parameters": [{"name": "googleAdsApiVersion", "dataType": "Text", "required":
+        true, "allowedValues": null}, {"name": "clientCustomerID", "dataType": "Text",
+        "required": true, "allowedValues": null}, {"name": "loginCustomerID", "dataType":
+        "Text", "required": false, "allowedValues": null}]}], "supportedCredentialTypes":
+        ["OAuth2", "Basic"], "supportedConnectionEncryptionTypes": ["NotEncrypted"],
+        "supportsSkipTestConnection": false}, {"type": "Microsoft365", "creationMethods":
+        [{"name": "Microsoft365.Contents", "parameters": []}], "supportedCredentialTypes":
+        ["OAuth2", "ServicePrincipal"], "supportedConnectionEncryptionTypes": ["NotEncrypted"],
+        "supportsSkipTestConnection": false}, {"type": "AriaConnector", "creationMethods":
+        [{"name": "AriaDataConnector.GetCubes", "parameters": [{"name": "Project ID",
+        "dataType": "Text", "required": true, "allowedValues": null}, {"name": "interval",
+        "dataType": "Text", "required": false, "allowedValues": ["Last hour", "Last
+        2 hours", "Last 4 hours", "Last 12 hours", "Last 24 hours", "Last 2 days",
+        "Last 4 days", "Last week", "Last 2 weeks", "Last 4 weeks", "Last 8 weeks",
+        "Last 12 weeks", "Last 30 days", "Last 60 days", "Last 90 days", "Last 180
+        days"]}, {"name": "granularity", "dataType": "Text", "required": false, "allowedValues":
+        ["Five seconds", "Ten seconds", "Five minutes", "One hour", "One day", "One
+        week", "One month"]}]}], "supportedCredentialTypes": ["OAuth2"], "supportedConnectionEncryptionTypes":
         ["NotEncrypted"], "supportsSkipTestConnection": false}, {"type": "AzureEnterprise",
         "creationMethods": [{"name": "AzureEnterprise.Tables", "parameters": [{"name":
         "url", "dataType": "Text", "required": true, "allowedValues": null}]}], "supportedCredentialTypes":
@@ -1323,16 +1331,12 @@ interactions:
         "url", "dataType": "Text", "required": true, "allowedValues": null}, {"name":
         "keyColumnName", "dataType": "Text", "required": false, "allowedValues": null}]}],
         "supportedCredentialTypes": ["Basic", "Anonymous"], "supportedConnectionEncryptionTypes":
-        ["NotEncrypted"], "supportsSkipTestConnection": false}, {"type": "FabricSql",
-        "creationMethods": [{"name": "FabricSql.Contents", "parameters": []}], "supportedCredentialTypes":
-        ["OAuth2"], "supportedConnectionEncryptionTypes": ["NotEncrypted"], "supportsSkipTestConnection":
-        false}, {"type": "Looker", "creationMethods": [{"name": "Looker.Contents",
-        "parameters": [{"name": "Host", "dataType": "Text", "required": true, "allowedValues":
-        null}, {"name": "ShortCircuit", "dataType": "Boolean", "required": false,
-        "allowedValues": ["true", "false"]}, {"name": "HiddenFieldsVisible", "dataType":
-        "Boolean", "required": false, "allowedValues": ["true", "false"]}]}], "supportedCredentialTypes":
-        ["OAuth2"], "supportedConnectionEncryptionTypes": ["NotEncrypted"], "supportsSkipTestConnection":
-        false}]}'
+        ["NotEncrypted"], "supportsSkipTestConnection": false}, {"type": "Looker",
+        "creationMethods": [{"name": "Looker.DataSource", "parameters": [{"name":
+        "Host", "dataType": "Text", "required": true, "allowedValues": null}, {"name":
+        "HiddenFieldsVisible", "dataType": "Boolean", "required": false, "allowedValues":
+        ["true", "false"]}]}], "supportedCredentialTypes": ["OAuth2"], "supportedConnectionEncryptionTypes":
+        ["NotEncrypted"], "supportsSkipTestConnection": false}]}'
     headers:
       Access-Control-Expose-Headers:
       - RequestId
@@ -1341,15 +1345,15 @@ interactions:
       Content-Encoding:
       - gzip
       Content-Length:
-      - '7406'
+      - '7487'
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Tue, 18 Mar 2025 14:23:22 GMT
+      - Mon, 21 Apr 2025 13:36:10 GMT
       Pragma:
       - no-cache
       RequestId:
-      - 85be6054-c183-420b-baa7-fc59923f6306
+      - a0b0fbde-38a9-4301-92dd-45956be7eb45
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -1383,12 +1387,12 @@ interactions:
       Content-Type:
       - application/json
       User-Agent:
-      - ms-fabric-cli-test/0.1.8
+      - ms-fabric-cli-test/0.1.10
     method: POST
     uri: https://api.fabric.microsoft.com/v1/connections
   response:
     body:
-      string: '{"id": "a4e372e4-e6f5-4191-9603-5552a8d22934", "displayName": "fabcli000001",
+      string: '{"id": "0cf93256-33e9-4dd7-a81e-070ba0896eb0", "displayName": "fabcli000001",
         "gatewayId": null, "connectivityType": "ShareableCloud", "connectionDetails":
         {"path": "fabriccli.database.windows.net;fabriccli", "type": "SQL"}, "privacyLevel":
         "None", "credentialDetails": {"credentialType": "Basic", "singleSignOnType":
@@ -1401,17 +1405,17 @@ interactions:
       Content-Encoding:
       - gzip
       Content-Length:
-      - '259'
+      - '260'
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Tue, 18 Mar 2025 14:23:23 GMT
+      - Mon, 21 Apr 2025 13:36:11 GMT
       Location:
-      - https://api.fabric.microsoft.com/v1/connections/a4e372e4-e6f5-4191-9603-5552a8d22934
+      - https://api.fabric.microsoft.com/v1/connections/0cf93256-33e9-4dd7-a81e-070ba0896eb0
       Pragma:
       - no-cache
       RequestId:
-      - 9fcc8722-d7a0-4757-a0c4-355fc46c3eb2
+      - 539f5ca4-f4ef-479c-87b1-954c10bea0c5
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -1437,7 +1441,7 @@ interactions:
       Content-Type:
       - application/json
       User-Agent:
-      - ms-fabric-cli-test/0.1.8
+      - ms-fabric-cli-test/0.1.10
     method: GET
     uri: https://api.fabric.microsoft.com/v1/connections
   response:
@@ -1505,23 +1509,13 @@ interactions:
         "displayName": null, "gatewayId": "585ce6b1-393f-45a2-9ee5-a72bd6f576c8",
         "connectivityType": "OnPremisesGatewayPersonal", "connectionDetails": {"path":
         "C:\\Users\\t-gregb\\Downloads\\ELI.csv", "type": "File"}, "privacyLevel":
-        null, "credentialDetails": null}, {"id": "c4508982-7dbb-4ae3-acef-2344ccdac48e",
-        "displayName": "fabclinhrr6gh2p0", "gatewayId": "51b4351b-1883-4b40-8940-81528fc35648",
+        null, "credentialDetails": null}, {"id": "f8de1cf5-c7df-4fa3-9abc-0b2b0ae23006",
+        "displayName": "fabcli264y68jqtl", "gatewayId": "b5ce239e-5513-4b46-b161-0b7243060b9a",
         "connectivityType": "VirtualNetworkGateway", "connectionDetails": {"path":
         "fabriccli.database.windows.net;fabriccli", "type": "SQL"}, "privacyLevel":
         "None", "credentialDetails": {"credentialType": "Basic", "singleSignOnType":
         "None", "connectionEncryption": "Any", "skipTestConnection": false}}, {"id":
-        "f8de1cf5-c7df-4fa3-9abc-0b2b0ae23006", "displayName": "fabcli264y68jqtl",
-        "gatewayId": "b5ce239e-5513-4b46-b161-0b7243060b9a", "connectivityType": "VirtualNetworkGateway",
-        "connectionDetails": {"path": "fabriccli.database.windows.net;fabriccli",
-        "type": "SQL"}, "privacyLevel": "None", "credentialDetails": {"credentialType":
-        "Basic", "singleSignOnType": "None", "connectionEncryption": "Any", "skipTestConnection":
-        false}}, {"id": "1f160291-6aec-437a-8586-48ae3d2f6e5d", "displayName": "fabclixu6u8w8j3p",
-        "gatewayId": "be7212dd-16dc-4f92-a328-8e65fbebea55", "connectivityType": "VirtualNetworkGateway",
-        "connectionDetails": {"path": "fabriccli.database.windows.net;fabriccli",
-        "type": "SQL"}, "privacyLevel": "None", "credentialDetails": {"credentialType":
-        "Basic", "singleSignOnType": "None", "connectionEncryption": "Any", "skipTestConnection":
-        false}}, {"id": "e22676fb-85fa-419b-a5b4-2bba0a5314c2", "displayName": "fabclifrihy5md2g",
+        "e22676fb-85fa-419b-a5b4-2bba0a5314c2", "displayName": "fabclifrihy5md2g",
         "gatewayId": "4e334c90-9121-43e3-9e94-99f2c7fb9138", "connectivityType": "VirtualNetworkGateway",
         "connectionDetails": {"path": "fabriccli.database.windows.net;fabriccli",
         "type": "SQL"}, "privacyLevel": "None", "credentialDetails": {"credentialType":
@@ -1576,7 +1570,12 @@ interactions:
         "connectionDetails": {"path": "fabriccli.database.windows.net;fabriccli",
         "type": "SQL"}, "privacyLevel": "None", "credentialDetails": {"credentialType":
         "Basic", "singleSignOnType": "None", "connectionEncryption": "Any", "skipTestConnection":
-        false}}, {"id": "a4e372e4-e6f5-4191-9603-5552a8d22934", "displayName": "fabcli000001",
+        false}}, {"id": "d240e879-0f6a-48fb-9c8c-472818c1700e", "displayName": "fabclisn6uysbg5s",
+        "gatewayId": null, "connectivityType": "ShareableCloud", "connectionDetails":
+        {"path": "fabriccli.database.windows.net;fabriccli", "type": "SQL"}, "privacyLevel":
+        "None", "credentialDetails": {"credentialType": "Basic", "singleSignOnType":
+        "None", "connectionEncryption": "NotEncrypted", "skipTestConnection": false}},
+        {"id": "0cf93256-33e9-4dd7-a81e-070ba0896eb0", "displayName": "fabcli000001",
         "gatewayId": null, "connectivityType": "ShareableCloud", "connectionDetails":
         {"path": "fabriccli.database.windows.net;fabriccli", "type": "SQL"}, "privacyLevel":
         "None", "credentialDetails": {"credentialType": "Basic", "singleSignOnType":
@@ -1589,15 +1588,15 @@ interactions:
       Content-Encoding:
       - gzip
       Content-Length:
-      - '2098'
+      - '2015'
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Tue, 18 Mar 2025 14:23:29 GMT
+      - Mon, 21 Apr 2025 13:36:10 GMT
       Pragma:
       - no-cache
       RequestId:
-      - 17a2e0bd-25cf-4db4-b125-fd155eea024c
+      - b4d7a186-6f5e-49a5-a04c-821e1e12985a
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -1623,12 +1622,12 @@ interactions:
       Content-Type:
       - application/json
       User-Agent:
-      - ms-fabric-cli-test/0.1.8
+      - ms-fabric-cli-test/0.1.10
     method: GET
-    uri: https://api.fabric.microsoft.com/v1/connections/a4e372e4-e6f5-4191-9603-5552a8d22934
+    uri: https://api.fabric.microsoft.com/v1/connections/0cf93256-33e9-4dd7-a81e-070ba0896eb0
   response:
     body:
-      string: '{"id": "a4e372e4-e6f5-4191-9603-5552a8d22934", "displayName": "fabcli000001",
+      string: '{"id": "0cf93256-33e9-4dd7-a81e-070ba0896eb0", "displayName": "fabcli000001",
         "gatewayId": null, "connectivityType": "ShareableCloud", "connectionDetails":
         {"path": "fabriccli.database.windows.net;fabriccli", "type": "SQL"}, "privacyLevel":
         "None", "credentialDetails": {"credentialType": "Basic", "singleSignOnType":
@@ -1641,15 +1640,15 @@ interactions:
       Content-Encoding:
       - gzip
       Content-Length:
-      - '259'
+      - '260'
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Tue, 18 Mar 2025 14:23:30 GMT
+      - Mon, 21 Apr 2025 13:36:11 GMT
       Pragma:
       - no-cache
       RequestId:
-      - 4441c913-fb10-4fb6-a4bc-fa77c5a72606
+      - 2f3b1a4c-350d-4fde-9e2b-61c75902eb96
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -1679,12 +1678,12 @@ interactions:
       Content-Type:
       - application/json
       User-Agent:
-      - ms-fabric-cli-test/0.1.8
+      - ms-fabric-cli-test/0.1.10
     method: PATCH
-    uri: https://api.fabric.microsoft.com/v1/connections/a4e372e4-e6f5-4191-9603-5552a8d22934
+    uri: https://api.fabric.microsoft.com/v1/connections/0cf93256-33e9-4dd7-a81e-070ba0896eb0
   response:
     body:
-      string: '{"id": "a4e372e4-e6f5-4191-9603-5552a8d22934", "displayName": "randomConnection",
+      string: '{"id": "0cf93256-33e9-4dd7-a81e-070ba0896eb0", "displayName": "randomConnection",
         "gatewayId": null, "connectivityType": "ShareableCloud", "connectionDetails":
         {"path": "fabriccli.database.windows.net;fabriccli", "type": "SQL"}, "privacyLevel":
         "None", "credentialDetails": {"credentialType": "Basic", "singleSignOnType":
@@ -1697,15 +1696,15 @@ interactions:
       Content-Encoding:
       - gzip
       Content-Length:
-      - '259'
+      - '258'
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Tue, 18 Mar 2025 14:23:40 GMT
+      - Mon, 21 Apr 2025 13:36:11 GMT
       Pragma:
       - no-cache
       RequestId:
-      - 577da8e8-fb7e-4405-b7cb-c8f5ed83e001
+      - c82f945a-d06b-4410-aa9e-e78fd384bdbf
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -1731,7 +1730,7 @@ interactions:
       Content-Type:
       - application/json
       User-Agent:
-      - ms-fabric-cli-test/0.1.8
+      - ms-fabric-cli-test/0.1.10
     method: GET
     uri: https://api.fabric.microsoft.com/v1/connections
   response:
@@ -1799,23 +1798,13 @@ interactions:
         "displayName": null, "gatewayId": "585ce6b1-393f-45a2-9ee5-a72bd6f576c8",
         "connectivityType": "OnPremisesGatewayPersonal", "connectionDetails": {"path":
         "C:\\Users\\t-gregb\\Downloads\\ELI.csv", "type": "File"}, "privacyLevel":
-        null, "credentialDetails": null}, {"id": "c4508982-7dbb-4ae3-acef-2344ccdac48e",
-        "displayName": "fabclinhrr6gh2p0", "gatewayId": "51b4351b-1883-4b40-8940-81528fc35648",
+        null, "credentialDetails": null}, {"id": "f8de1cf5-c7df-4fa3-9abc-0b2b0ae23006",
+        "displayName": "fabcli264y68jqtl", "gatewayId": "b5ce239e-5513-4b46-b161-0b7243060b9a",
         "connectivityType": "VirtualNetworkGateway", "connectionDetails": {"path":
         "fabriccli.database.windows.net;fabriccli", "type": "SQL"}, "privacyLevel":
         "None", "credentialDetails": {"credentialType": "Basic", "singleSignOnType":
         "None", "connectionEncryption": "Any", "skipTestConnection": false}}, {"id":
-        "f8de1cf5-c7df-4fa3-9abc-0b2b0ae23006", "displayName": "fabcli264y68jqtl",
-        "gatewayId": "b5ce239e-5513-4b46-b161-0b7243060b9a", "connectivityType": "VirtualNetworkGateway",
-        "connectionDetails": {"path": "fabriccli.database.windows.net;fabriccli",
-        "type": "SQL"}, "privacyLevel": "None", "credentialDetails": {"credentialType":
-        "Basic", "singleSignOnType": "None", "connectionEncryption": "Any", "skipTestConnection":
-        false}}, {"id": "1f160291-6aec-437a-8586-48ae3d2f6e5d", "displayName": "fabclixu6u8w8j3p",
-        "gatewayId": "be7212dd-16dc-4f92-a328-8e65fbebea55", "connectivityType": "VirtualNetworkGateway",
-        "connectionDetails": {"path": "fabriccli.database.windows.net;fabriccli",
-        "type": "SQL"}, "privacyLevel": "None", "credentialDetails": {"credentialType":
-        "Basic", "singleSignOnType": "None", "connectionEncryption": "Any", "skipTestConnection":
-        false}}, {"id": "e22676fb-85fa-419b-a5b4-2bba0a5314c2", "displayName": "fabclifrihy5md2g",
+        "e22676fb-85fa-419b-a5b4-2bba0a5314c2", "displayName": "fabclifrihy5md2g",
         "gatewayId": "4e334c90-9121-43e3-9e94-99f2c7fb9138", "connectivityType": "VirtualNetworkGateway",
         "connectionDetails": {"path": "fabriccli.database.windows.net;fabriccli",
         "type": "SQL"}, "privacyLevel": "None", "credentialDetails": {"credentialType":
@@ -1870,7 +1859,12 @@ interactions:
         "connectionDetails": {"path": "fabriccli.database.windows.net;fabriccli",
         "type": "SQL"}, "privacyLevel": "None", "credentialDetails": {"credentialType":
         "Basic", "singleSignOnType": "None", "connectionEncryption": "Any", "skipTestConnection":
-        false}}, {"id": "a4e372e4-e6f5-4191-9603-5552a8d22934", "displayName": "randomConnection",
+        false}}, {"id": "d240e879-0f6a-48fb-9c8c-472818c1700e", "displayName": "fabclisn6uysbg5s",
+        "gatewayId": null, "connectivityType": "ShareableCloud", "connectionDetails":
+        {"path": "fabriccli.database.windows.net;fabriccli", "type": "SQL"}, "privacyLevel":
+        "None", "credentialDetails": {"credentialType": "Basic", "singleSignOnType":
+        "None", "connectionEncryption": "NotEncrypted", "skipTestConnection": false}},
+        {"id": "0cf93256-33e9-4dd7-a81e-070ba0896eb0", "displayName": "randomConnection",
         "gatewayId": null, "connectivityType": "ShareableCloud", "connectionDetails":
         {"path": "fabriccli.database.windows.net;fabriccli", "type": "SQL"}, "privacyLevel":
         "None", "credentialDetails": {"credentialType": "Basic", "singleSignOnType":
@@ -1883,15 +1877,15 @@ interactions:
       Content-Encoding:
       - gzip
       Content-Length:
-      - '2098'
+      - '2013'
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Tue, 18 Mar 2025 14:25:27 GMT
+      - Mon, 21 Apr 2025 13:36:12 GMT
       Pragma:
       - no-cache
       RequestId:
-      - 91f3d23c-4bde-44e3-957b-3495d2e45b05
+      - 47256e8b-ca0d-449b-8f4e-63b0393c6b01
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -1917,12 +1911,12 @@ interactions:
       Content-Type:
       - application/json
       User-Agent:
-      - ms-fabric-cli-test/0.1.8
+      - ms-fabric-cli-test/0.1.10
     method: GET
-    uri: https://api.fabric.microsoft.com/v1/connections/a4e372e4-e6f5-4191-9603-5552a8d22934
+    uri: https://api.fabric.microsoft.com/v1/connections/0cf93256-33e9-4dd7-a81e-070ba0896eb0
   response:
     body:
-      string: '{"id": "a4e372e4-e6f5-4191-9603-5552a8d22934", "displayName": "randomConnection",
+      string: '{"id": "0cf93256-33e9-4dd7-a81e-070ba0896eb0", "displayName": "randomConnection",
         "gatewayId": null, "connectivityType": "ShareableCloud", "connectionDetails":
         {"path": "fabriccli.database.windows.net;fabriccli", "type": "SQL"}, "privacyLevel":
         "None", "credentialDetails": {"credentialType": "Basic", "singleSignOnType":
@@ -1935,15 +1929,15 @@ interactions:
       Content-Encoding:
       - gzip
       Content-Length:
-      - '259'
+      - '258'
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Tue, 18 Mar 2025 14:25:28 GMT
+      - Mon, 21 Apr 2025 13:36:12 GMT
       Pragma:
       - no-cache
       RequestId:
-      - 5c3fffed-1568-4775-b5c1-47b398ef8f8d
+      - f0f5c1a4-e74d-49d9-a21b-efae2648a810
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -1969,7 +1963,7 @@ interactions:
       Content-Type:
       - application/json
       User-Agent:
-      - ms-fabric-cli-test/0.1.8
+      - ms-fabric-cli-test/0.1.10
     method: GET
     uri: https://api.fabric.microsoft.com/v1/connections
   response:
@@ -2037,23 +2031,13 @@ interactions:
         "displayName": null, "gatewayId": "585ce6b1-393f-45a2-9ee5-a72bd6f576c8",
         "connectivityType": "OnPremisesGatewayPersonal", "connectionDetails": {"path":
         "C:\\Users\\t-gregb\\Downloads\\ELI.csv", "type": "File"}, "privacyLevel":
-        null, "credentialDetails": null}, {"id": "c4508982-7dbb-4ae3-acef-2344ccdac48e",
-        "displayName": "fabclinhrr6gh2p0", "gatewayId": "51b4351b-1883-4b40-8940-81528fc35648",
+        null, "credentialDetails": null}, {"id": "f8de1cf5-c7df-4fa3-9abc-0b2b0ae23006",
+        "displayName": "fabcli264y68jqtl", "gatewayId": "b5ce239e-5513-4b46-b161-0b7243060b9a",
         "connectivityType": "VirtualNetworkGateway", "connectionDetails": {"path":
         "fabriccli.database.windows.net;fabriccli", "type": "SQL"}, "privacyLevel":
         "None", "credentialDetails": {"credentialType": "Basic", "singleSignOnType":
         "None", "connectionEncryption": "Any", "skipTestConnection": false}}, {"id":
-        "f8de1cf5-c7df-4fa3-9abc-0b2b0ae23006", "displayName": "fabcli264y68jqtl",
-        "gatewayId": "b5ce239e-5513-4b46-b161-0b7243060b9a", "connectivityType": "VirtualNetworkGateway",
-        "connectionDetails": {"path": "fabriccli.database.windows.net;fabriccli",
-        "type": "SQL"}, "privacyLevel": "None", "credentialDetails": {"credentialType":
-        "Basic", "singleSignOnType": "None", "connectionEncryption": "Any", "skipTestConnection":
-        false}}, {"id": "1f160291-6aec-437a-8586-48ae3d2f6e5d", "displayName": "fabclixu6u8w8j3p",
-        "gatewayId": "be7212dd-16dc-4f92-a328-8e65fbebea55", "connectivityType": "VirtualNetworkGateway",
-        "connectionDetails": {"path": "fabriccli.database.windows.net;fabriccli",
-        "type": "SQL"}, "privacyLevel": "None", "credentialDetails": {"credentialType":
-        "Basic", "singleSignOnType": "None", "connectionEncryption": "Any", "skipTestConnection":
-        false}}, {"id": "e22676fb-85fa-419b-a5b4-2bba0a5314c2", "displayName": "fabclifrihy5md2g",
+        "e22676fb-85fa-419b-a5b4-2bba0a5314c2", "displayName": "fabclifrihy5md2g",
         "gatewayId": "4e334c90-9121-43e3-9e94-99f2c7fb9138", "connectivityType": "VirtualNetworkGateway",
         "connectionDetails": {"path": "fabriccli.database.windows.net;fabriccli",
         "type": "SQL"}, "privacyLevel": "None", "credentialDetails": {"credentialType":
@@ -2108,7 +2092,12 @@ interactions:
         "connectionDetails": {"path": "fabriccli.database.windows.net;fabriccli",
         "type": "SQL"}, "privacyLevel": "None", "credentialDetails": {"credentialType":
         "Basic", "singleSignOnType": "None", "connectionEncryption": "Any", "skipTestConnection":
-        false}}, {"id": "a4e372e4-e6f5-4191-9603-5552a8d22934", "displayName": "randomConnection",
+        false}}, {"id": "d240e879-0f6a-48fb-9c8c-472818c1700e", "displayName": "fabclisn6uysbg5s",
+        "gatewayId": null, "connectivityType": "ShareableCloud", "connectionDetails":
+        {"path": "fabriccli.database.windows.net;fabriccli", "type": "SQL"}, "privacyLevel":
+        "None", "credentialDetails": {"credentialType": "Basic", "singleSignOnType":
+        "None", "connectionEncryption": "NotEncrypted", "skipTestConnection": false}},
+        {"id": "0cf93256-33e9-4dd7-a81e-070ba0896eb0", "displayName": "randomConnection",
         "gatewayId": null, "connectivityType": "ShareableCloud", "connectionDetails":
         {"path": "fabriccli.database.windows.net;fabriccli", "type": "SQL"}, "privacyLevel":
         "None", "credentialDetails": {"credentialType": "Basic", "singleSignOnType":
@@ -2121,15 +2110,15 @@ interactions:
       Content-Encoding:
       - gzip
       Content-Length:
-      - '2098'
+      - '2013'
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Tue, 18 Mar 2025 14:25:30 GMT
+      - Mon, 21 Apr 2025 13:36:12 GMT
       Pragma:
       - no-cache
       RequestId:
-      - 1e4d83c2-140e-4236-800b-08cbec5143dd
+      - cfc2f8e4-bd95-4f3f-befb-c59acb1ca450
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -2155,12 +2144,12 @@ interactions:
       Content-Type:
       - application/json
       User-Agent:
-      - ms-fabric-cli-test/0.1.8
+      - ms-fabric-cli-test/0.1.10
     method: GET
-    uri: https://api.fabric.microsoft.com/v1/connections/a4e372e4-e6f5-4191-9603-5552a8d22934
+    uri: https://api.fabric.microsoft.com/v1/connections/0cf93256-33e9-4dd7-a81e-070ba0896eb0
   response:
     body:
-      string: '{"id": "a4e372e4-e6f5-4191-9603-5552a8d22934", "displayName": "randomConnection",
+      string: '{"id": "0cf93256-33e9-4dd7-a81e-070ba0896eb0", "displayName": "randomConnection",
         "gatewayId": null, "connectivityType": "ShareableCloud", "connectionDetails":
         {"path": "fabriccli.database.windows.net;fabriccli", "type": "SQL"}, "privacyLevel":
         "None", "credentialDetails": {"credentialType": "Basic", "singleSignOnType":
@@ -2173,15 +2162,15 @@ interactions:
       Content-Encoding:
       - gzip
       Content-Length:
-      - '259'
+      - '258'
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Tue, 18 Mar 2025 14:27:17 GMT
+      - Mon, 21 Apr 2025 13:37:20 GMT
       Pragma:
       - no-cache
       RequestId:
-      - 7283b947-1eaa-4177-afd0-56be5b365820
+      - 16edc153-b019-4163-a4f8-c9f3049619bb
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -2211,12 +2200,12 @@ interactions:
       Content-Type:
       - application/json
       User-Agent:
-      - ms-fabric-cli-test/0.1.8
+      - ms-fabric-cli-test/0.1.10
     method: PATCH
-    uri: https://api.fabric.microsoft.com/v1/connections/a4e372e4-e6f5-4191-9603-5552a8d22934
+    uri: https://api.fabric.microsoft.com/v1/connections/0cf93256-33e9-4dd7-a81e-070ba0896eb0
   response:
     body:
-      string: '{"id": "a4e372e4-e6f5-4191-9603-5552a8d22934", "displayName": "fabcli000001",
+      string: '{"id": "0cf93256-33e9-4dd7-a81e-070ba0896eb0", "displayName": "fabcli000001",
         "gatewayId": null, "connectivityType": "ShareableCloud", "connectionDetails":
         {"path": "fabriccli.database.windows.net;fabriccli", "type": "SQL"}, "privacyLevel":
         "None", "credentialDetails": {"credentialType": "Basic", "singleSignOnType":
@@ -2229,15 +2218,15 @@ interactions:
       Content-Encoding:
       - gzip
       Content-Length:
-      - '259'
+      - '260'
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Tue, 18 Mar 2025 14:27:22 GMT
+      - Mon, 21 Apr 2025 13:37:21 GMT
       Pragma:
       - no-cache
       RequestId:
-      - 759e3d5e-1e2e-4315-b375-60b5d7f0acc4
+      - bda1f0c1-4275-4920-a4ee-ce92e25f793b
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -2263,7 +2252,7 @@ interactions:
       Content-Type:
       - application/json
       User-Agent:
-      - ms-fabric-cli-test/0.1.8
+      - ms-fabric-cli-test/0.1.10
     method: GET
     uri: https://api.fabric.microsoft.com/v1/connections
   response:
@@ -2331,23 +2320,13 @@ interactions:
         "displayName": null, "gatewayId": "585ce6b1-393f-45a2-9ee5-a72bd6f576c8",
         "connectivityType": "OnPremisesGatewayPersonal", "connectionDetails": {"path":
         "C:\\Users\\t-gregb\\Downloads\\ELI.csv", "type": "File"}, "privacyLevel":
-        null, "credentialDetails": null}, {"id": "c4508982-7dbb-4ae3-acef-2344ccdac48e",
-        "displayName": "fabclinhrr6gh2p0", "gatewayId": "51b4351b-1883-4b40-8940-81528fc35648",
+        null, "credentialDetails": null}, {"id": "f8de1cf5-c7df-4fa3-9abc-0b2b0ae23006",
+        "displayName": "fabcli264y68jqtl", "gatewayId": "b5ce239e-5513-4b46-b161-0b7243060b9a",
         "connectivityType": "VirtualNetworkGateway", "connectionDetails": {"path":
         "fabriccli.database.windows.net;fabriccli", "type": "SQL"}, "privacyLevel":
         "None", "credentialDetails": {"credentialType": "Basic", "singleSignOnType":
         "None", "connectionEncryption": "Any", "skipTestConnection": false}}, {"id":
-        "f8de1cf5-c7df-4fa3-9abc-0b2b0ae23006", "displayName": "fabcli264y68jqtl",
-        "gatewayId": "b5ce239e-5513-4b46-b161-0b7243060b9a", "connectivityType": "VirtualNetworkGateway",
-        "connectionDetails": {"path": "fabriccli.database.windows.net;fabriccli",
-        "type": "SQL"}, "privacyLevel": "None", "credentialDetails": {"credentialType":
-        "Basic", "singleSignOnType": "None", "connectionEncryption": "Any", "skipTestConnection":
-        false}}, {"id": "1f160291-6aec-437a-8586-48ae3d2f6e5d", "displayName": "fabclixu6u8w8j3p",
-        "gatewayId": "be7212dd-16dc-4f92-a328-8e65fbebea55", "connectivityType": "VirtualNetworkGateway",
-        "connectionDetails": {"path": "fabriccli.database.windows.net;fabriccli",
-        "type": "SQL"}, "privacyLevel": "None", "credentialDetails": {"credentialType":
-        "Basic", "singleSignOnType": "None", "connectionEncryption": "Any", "skipTestConnection":
-        false}}, {"id": "e22676fb-85fa-419b-a5b4-2bba0a5314c2", "displayName": "fabclifrihy5md2g",
+        "e22676fb-85fa-419b-a5b4-2bba0a5314c2", "displayName": "fabclifrihy5md2g",
         "gatewayId": "4e334c90-9121-43e3-9e94-99f2c7fb9138", "connectivityType": "VirtualNetworkGateway",
         "connectionDetails": {"path": "fabriccli.database.windows.net;fabriccli",
         "type": "SQL"}, "privacyLevel": "None", "credentialDetails": {"credentialType":
@@ -2402,7 +2381,12 @@ interactions:
         "connectionDetails": {"path": "fabriccli.database.windows.net;fabriccli",
         "type": "SQL"}, "privacyLevel": "None", "credentialDetails": {"credentialType":
         "Basic", "singleSignOnType": "None", "connectionEncryption": "Any", "skipTestConnection":
-        false}}, {"id": "a4e372e4-e6f5-4191-9603-5552a8d22934", "displayName": "fabcli000001",
+        false}}, {"id": "d240e879-0f6a-48fb-9c8c-472818c1700e", "displayName": "fabclisn6uysbg5s",
+        "gatewayId": null, "connectivityType": "ShareableCloud", "connectionDetails":
+        {"path": "fabriccli.database.windows.net;fabriccli", "type": "SQL"}, "privacyLevel":
+        "None", "credentialDetails": {"credentialType": "Basic", "singleSignOnType":
+        "None", "connectionEncryption": "NotEncrypted", "skipTestConnection": false}},
+        {"id": "0cf93256-33e9-4dd7-a81e-070ba0896eb0", "displayName": "fabcli000001",
         "gatewayId": null, "connectivityType": "ShareableCloud", "connectionDetails":
         {"path": "fabriccli.database.windows.net;fabriccli", "type": "SQL"}, "privacyLevel":
         "None", "credentialDetails": {"credentialType": "Basic", "singleSignOnType":
@@ -2415,15 +2399,15 @@ interactions:
       Content-Encoding:
       - gzip
       Content-Length:
-      - '2098'
+      - '2015'
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Tue, 18 Mar 2025 14:27:25 GMT
+      - Mon, 21 Apr 2025 13:37:21 GMT
       Pragma:
       - no-cache
       RequestId:
-      - a85507a8-393b-4526-99a9-6177863b6db3
+      - 6659f250-b372-46c0-bdd0-1c21cf56ba17
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -2451,9 +2435,9 @@ interactions:
       Content-Type:
       - application/json
       User-Agent:
-      - ms-fabric-cli-test/0.1.8
+      - ms-fabric-cli-test/0.1.10
     method: DELETE
-    uri: https://api.fabric.microsoft.com/v1/connections/a4e372e4-e6f5-4191-9603-5552a8d22934
+    uri: https://api.fabric.microsoft.com/v1/connections/0cf93256-33e9-4dd7-a81e-070ba0896eb0
   response:
     body:
       string: ''
@@ -2469,11 +2453,11 @@ interactions:
       Content-Type:
       - application/octet-stream
       Date:
-      - Tue, 18 Mar 2025 14:27:26 GMT
+      - Mon, 21 Apr 2025 13:37:22 GMT
       Pragma:
       - no-cache
       RequestId:
-      - 67f0686a-8c86-43c0-9edb-c6f95f4b68df
+      - d5f37816-ac7b-4f08-b9dc-531bebf9533d
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:

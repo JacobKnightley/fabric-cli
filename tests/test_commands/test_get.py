@@ -194,7 +194,7 @@ class TestGet:
         assert domain.display_name in mock_questionary_print.call_args[0][0]
 
         # Assert domain metadata is returned
-        assert "parentDomainId" in mock_questionary_print.call_args[0][0]
+        assert "parentDomainId" not in mock_questionary_print.call_args[0][0]
         assert "contributorsScope" in mock_questionary_print.call_args[0][0]
         assert "domainWorkspaces" in mock_questionary_print.call_args[0][0]
 
