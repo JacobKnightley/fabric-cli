@@ -8,6 +8,7 @@ import os
 import platform
 import time
 from datetime import datetime
+from logging.handlers import RotatingFileHandler
 
 import fabric_cli.core.fab_constant as fab_constant
 import fabric_cli.core.fab_state_config as fab_state_config
@@ -159,29 +160,38 @@ def log_debug_http_request_exception(e):
 
 
 def _get_log_file_path():
-    """Create a unique log file path based on the timestamp for the session."""
+    """Create a log file path in the user's log directory."""
     log_dir = user_log_dir("fabric-cli")
     os.makedirs(log_dir, exist_ok=True)
-    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-    return os.path.join(log_dir, f"session_{timestamp}_PID{os.getpid()}.log")
-
+    return os.path.join(log_dir, "fabcli_debug.log")
 
 def get_logger():
     """Singleton logger instance with a single file handler."""
     global _logger_instance, log_file_path
+    # Set up the file handler
+    log_file_path = _get_log_file_path()  # Set the global log file path
     if _logger_instance is None:
-        # Initialize the singleton logger
-        _logger_instance = logging.getLogger("FabricCLI")
-        _logger_instance.setLevel(logging.DEBUG)
+        _logger_instance = _setup_logger(log_file_path)
 
-        # Set up the file handler
-        log_file_path = _get_log_file_path()  # Set the global log file path
-        file_handler = logging.FileHandler(log_file_path)
-        formatter = logging.Formatter("%(asctime)s - %(levelname)s - %(message)s")
-        file_handler.setFormatter(formatter)
+    return _logger_instance
 
-        # Attach the file handler to the logger
-        _logger_instance.addHandler(file_handler)
+
+def _setup_logger(file_name: str):
+    # Initialize the singleton logger
+    _logger_instance = logging.getLogger("FabricCLI")
+    _logger_instance.setLevel(logging.DEBUG)
+
+    # Configure the log file rotation.
+    file_handler = RotatingFileHandler(
+        file_name,
+        maxBytes=5 * 1024 * 1024,  # 5 MB
+        backupCount=7,  # Retain 7 rotated files (35 MB total)
+    )
+    formatter = logging.Formatter("%(asctime)s - %(levelname)s - %(message)s")
+    file_handler.setFormatter(formatter)
+
+    # Attach the file handler to the logger
+    _logger_instance.addHandler(file_handler)
 
     return _logger_instance
 

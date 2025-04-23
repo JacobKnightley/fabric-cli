@@ -189,20 +189,18 @@ def test_get_logger():
 
 def test_get_log_file_path(monkeypatch):
     monkeypatch.setattr(platform, "system", lambda: "Windows")
-    assert logger._get_log_file_path() is not None
-    assert "\\AppData\\Local" in logger._get_log_file_path()
-    assert logger._get_log_file_path().endswith(".log")
-
+    assert_log_file_path("\\AppData\\Local")
     monkeypatch.setattr(platform, "system", lambda: "Darwin")
-    assert logger._get_log_file_path() is not None
-    assert "/Library/Logs" in logger._get_log_file_path()
-    assert logger._get_log_file_path().endswith(".log")
-
+    assert_log_file_path("/Library/Logs")
     monkeypatch.setattr(platform, "system", lambda: "Linux")
     monkeypatch.setattr(os, "environ", {})
-    assert logger._get_log_file_path() is not None
-    assert "/.local/state" in logger._get_log_file_path()
-
+    assert_log_file_path("/.local/state")
     monkeypatch.setattr(os, "environ", {"XDG_STATE_HOME": "/tmp"})
-    assert logger._get_log_file_path() is not None
-    assert "/tmp" in logger._get_log_file_path()
+    assert_log_file_path("/tmp")
+
+
+def assert_log_file_path(base_dir: str):
+    log_file_path = logger._get_log_file_path()
+    assert log_file_path is not None
+    assert log_file_path.endswith("fabcli_debug.log")
+    assert base_dir in log_file_path
