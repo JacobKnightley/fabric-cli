@@ -857,7 +857,7 @@ def test_get_command_context_non_traversable_item(monkeypatch):
 
     with pytest.raises(FabricCLIError) as e:
         handle_context.get_command_context(path)
-    assert str(e.value.status_code) == fab_constant.WARNING_UNSUPPORTED_COMMAND
+    assert str(e.value.status_code) == fab_constant.ERROR_UNSUPPORTED_COMMAND
 
 
 def test_get_command_context_non_traversable_virtual_item(monkeypatch):

@@ -23,6 +23,7 @@ from fabric_cli.core.fab_types import (
     VirtualWorkspaceType,
     VWIMap,
 )
+from tests.test_commands.commands_parser import CLIExecutor
 from tests.test_commands.data.models import EntityMetadata
 from tests.test_commands.data.static_test_data import get_static_data
 from tests.test_commands.processors import (
@@ -30,7 +31,6 @@ from tests.test_commands.processors import (
     replace_names_in_request,
     replace_names_in_response,
 )
-from tests.test_commands.commands_parser import CLIExecutor
 
 FILTER_HEADERS = [
     "authorization",
@@ -166,18 +166,32 @@ def set_test_user_agent(monkeypatch):
     monkeypatch.setattr(requests.Session, "request", patched_request)
 
 
-def assert_fabric_cli_error(mock_fab_logger_log_error, expected_error_code: str, expected_message=None):
+@pytest.fixture()
+def assert_fabric_cli_error(mock_fab_logger_log_error):
+    """
+    Fixture to assert that a FabricCLIError is raised with the expected error code and message.
+    Automatically includes mock_fab_logger_log_error.
+    """
+
+    def _assert_fabric_cli_error(expected_error_code: str, expected_message=None):
         """
-        Assert that a FabricCLIError was catched by log error function before command completed
-        with expected message (if provided) and expected error code
+        Assert that a FabricCLIError was raised with the expected error code and message.
+
+        Args:
+            expected_error_code (str): The expected error code
+            expected_message (str, optional): The expected error message. Can be exact match or regex pattern.
         """
         mock_fab_logger_log_error.assert_called()
         error_call = mock_fab_logger_log_error.mock_calls[0]
         assert isinstance(error_call.args[0], FabricCLIError)
-        assert error_call.args[0].message != None, "expected error message to not be None"
+        assert error_call.args[0].status_code == expected_error_code
+        assert (
+            error_call.args[0].message != None
+        ), "expected error message to not be None"
         if expected_message is not None:
             assert error_call.args[0].message == expected_message
-        assert error_call.args[0].status_code == expected_error_code
+
+    return _assert_fabric_cli_error
 
 
 #################### Setup and Teardown Fixtures ####################
@@ -200,8 +214,7 @@ def workspace(vcr_instance):
         workspace_path = f"/{workspace_name}"
 
         mkdir(
-            workspace_path, params=[
-                f"capacityName={get_static_data().capacity.name}"]
+            workspace_path, params=[f"capacityName={get_static_data().capacity.name}"]
         )
         yield EntityMetadata(display_name, workspace_name, workspace_path)
         rm(workspace_path)
@@ -262,8 +275,7 @@ def virtual_item_factory(
         """
         generated_name = generate_random_string(vcr_instance, cassette_name)
         virtual_item_name = f"{generated_name}.{str(VICMap[type])}"
-        virtual_item_path = os.path.join(
-            workspace_path, str(type), virtual_item_name)
+        virtual_item_path = os.path.join(workspace_path, str(type), virtual_item_name)
 
         match type:
 
@@ -317,8 +329,7 @@ def virtual_item_factory(
                 mkdir(virtual_item_path, params)
 
         # Build the metadata for the created resource
-        metadata = EntityMetadata(
-            generated_name, virtual_item_name, virtual_item_path)
+        metadata = EntityMetadata(generated_name, virtual_item_name, virtual_item_path)
         if should_clean:
             created_virtual_items.append(metadata)
         return metadata
@@ -345,13 +356,11 @@ def workspace_factory(vcr_instance, cassette_name):
         workspace_path = f"/{workspace_name}"
 
         mkdir(
-            workspace_path, params=[
-                f"capacityName={get_static_data().capacity.name}"]
+            workspace_path, params=[f"capacityName={get_static_data().capacity.name}"]
         )
 
         # Build the metadata for the created resource
-        metadata = EntityMetadata(
-            generated_name, workspace_name, workspace_path)
+        metadata = EntityMetadata(generated_name, workspace_name, workspace_path)
         created_workspaces.append(metadata)
         return metadata
 
@@ -374,8 +383,7 @@ def virtual_workspace_item_factory(vcr_instance, cassette_name):
         # Use the test's specific recording file
         generated_name = generate_random_string(vcr_instance, cassette_name)
         virtual_workspace_name = f"{generated_name}.{str(VWIMap[type])}"
-        virtual_workspace_item_path = os.path.join(
-            str(type), virtual_workspace_name)
+        virtual_workspace_item_path = os.path.join(str(type), virtual_workspace_name)
         params = None
 
         match type:
@@ -450,8 +458,7 @@ def delete_cassette_if_record_mode_all(vcr_instance, cassette_name):
     :param cassette_name: The name of the cassette file.
     """
     if vcr_instance.record_mode == "all":
-        cassette_path = os.path.join(
-            vcr_instance.cassette_library_dir, cassette_name)
+        cassette_path = os.path.join(vcr_instance.cassette_library_dir, cassette_name)
         if os.path.exists(cassette_path):
             os.remove(cassette_path)
 
@@ -566,8 +573,7 @@ def setup_config_values_for_capacity():
     fab_default_az_location = state_config.get_config(
         fab_constant.FAB_DEFAULT_AZ_LOCATION
     )
-    fab_default_az_admin = state_config.get_config(
-        fab_constant.FAB_DEFAULT_AZ_ADMIN)
+    fab_default_az_admin = state_config.get_config(fab_constant.FAB_DEFAULT_AZ_ADMIN)
 
     # Setup new values
     state_config.set_config(
@@ -597,8 +603,7 @@ def setup_config_values_for_capacity():
     state_config.set_config(
         fab_constant.FAB_DEFAULT_AZ_LOCATION, fab_default_az_location
     )
-    state_config.set_config(
-        fab_constant.FAB_DEFAULT_AZ_ADMIN, fab_default_az_admin)
+    state_config.set_config(fab_constant.FAB_DEFAULT_AZ_ADMIN, fab_default_az_admin)
 
 
 # endregion

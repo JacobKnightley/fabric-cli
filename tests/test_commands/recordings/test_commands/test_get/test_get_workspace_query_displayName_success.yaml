@@ -602,9 +602,15 @@ interactions:
         {"id": "d223f806-fa78-4381-bd24-f2a9e86e5ae5", "displayName": "fabriccli_WorkspacePerTestclass_2025-04-10-09-17-39",
         "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
         {"id": "403bb382-31df-4ca2-b348-f75ab0346891", "displayName": "fabclic35j78swke",
-        "description": "Created by fab", "type": "Workspace"}, {"id": "36986cac-496a-4c41-9d65-86bafdffb22f",
-        "displayName": "fabriccli_WorkspacePerTestclass_000001", "description": "Created
-        by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"}]}'
+        "description": "Created by fab", "type": "Workspace"}, {"id": "43c6177c-c81e-41eb-bf0b-479bc5e3d5fe",
+        "displayName": "fabriccli_WorkspacePerTestclass_2025-04-21-12-05-34", "description":
+        "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "a5bf9a7c-071f-46f1-811d-c43b45507d96", "displayName": "testNoSpace",
+        "description": "", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "658e42c4-1734-4a12-8d3e-784f5cfebdbb", "displayName": "test with space",
+        "description": "", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "6f3c341e-5c53-4582-9d5c-2467e0d10c0d", "displayName": "fabriccli_WorkspacePerTestclass_000001",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"}]}'
     headers:
       Access-Control-Expose-Headers:
       - RequestId
@@ -613,15 +619,15 @@ interactions:
       Content-Encoding:
       - gzip
       Content-Length:
-      - '10381'
+      - '10495'
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Mon, 21 Apr 2025 09:48:15 GMT
+      - Tue, 22 Apr 2025 11:04:00 GMT
       Pragma:
       - no-cache
       RequestId:
-      - 114c21dc-99dc-4c60-8e7f-0d7f26b7eae1
+      - a6975ca8-beaf-4b8c-9ce4-c17fda703870
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -649,10 +655,10 @@ interactions:
       User-Agent:
       - ms-fabric-cli-test/0.1.10
     method: GET
-    uri: https://api.fabric.microsoft.com/v1/workspaces/36986cac-496a-4c41-9d65-86bafdffb22f
+    uri: https://api.fabric.microsoft.com/v1/workspaces/6f3c341e-5c53-4582-9d5c-2467e0d10c0d
   response:
     body:
-      string: '{"id": "36986cac-496a-4c41-9d65-86bafdffb22f", "displayName": "fabriccli_WorkspacePerTestclass_000001",
+      string: '{"id": "6f3c341e-5c53-4582-9d5c-2467e0d10c0d", "displayName": "fabriccli_WorkspacePerTestclass_000001",
         "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9",
         "capacityRegion": "West Europe", "oneLakeEndpoints": {"blobEndpoint": "https://westeurope-onelake.blob.fabric.microsoft.com",
         "dfsEndpoint": "https://westeurope-onelake.dfs.fabric.microsoft.com"}, "capacityAssignmentProgress":
@@ -665,15 +671,15 @@ interactions:
       Content-Encoding:
       - gzip
       Content-Length:
-      - '298'
+      - '297'
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Mon, 21 Apr 2025 09:48:16 GMT
+      - Tue, 22 Apr 2025 11:04:00 GMT
       Pragma:
       - no-cache
       RequestId:
-      - a21a8881-0598-4470-90f1-ea4dfd057fb3
+      - c2241082-1b16-4913-9f7d-cc8931595493
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -701,7 +707,7 @@ interactions:
       User-Agent:
       - ms-fabric-cli-test/0.1.10
     method: GET
-    uri: https://api.fabric.microsoft.com/v1/workspaces/36986cac-496a-4c41-9d65-86bafdffb22f/managedPrivateEndpoints
+    uri: https://api.fabric.microsoft.com/v1/workspaces/6f3c341e-5c53-4582-9d5c-2467e0d10c0d/managedPrivateEndpoints
   response:
     body:
       string: '{"value": []}'
@@ -717,11 +723,11 @@ interactions:
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Mon, 21 Apr 2025 09:48:17 GMT
+      - Tue, 22 Apr 2025 11:04:01 GMT
       Pragma:
       - no-cache
       RequestId:
-      - e8fdb2a1-cca9-4a2c-ace6-bbcd37610ee0
+      - d3309719-c334-49fa-a223-bc552f068336
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -749,7 +755,7 @@ interactions:
       User-Agent:
       - ms-fabric-cli-test/0.1.10
     method: GET
-    uri: https://api.fabric.microsoft.com/v1/workspaces/36986cac-496a-4c41-9d65-86bafdffb22f/spark/settings
+    uri: https://api.fabric.microsoft.com/v1/workspaces/6f3c341e-5c53-4582-9d5c-2467e0d10c0d/spark/settings
   response:
     body:
       string: '{"automaticLog": {"enabled": true}, "highConcurrency": {"notebookInteractiveRunEnabled":
@@ -766,11 +772,11 @@ interactions:
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Mon, 21 Apr 2025 09:48:16 GMT
+      - Tue, 22 Apr 2025 11:04:01 GMT
       ETag:
-      - '"0x8DD80B9A3CF9344"'
+      - '"0x8DD818D622B4D40"'
       RequestId:
-      - 171c9459-6e64-486b-9b16-1459dc981a1b
+      - 7d4d4234-1d5f-4410-8dfe-6ea11347e3e4
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -782,13 +788,13 @@ interactions:
       request-redirected:
       - 'true'
       x-ms-current-utc-date:
-      - 4/21/2025 9:48:17 AM
+      - 4/22/2025 11:04:01 AM
       x-ms-root-activity-id:
-      - 5646084b-cd5d-4c59-ac6c-d1b2091aaced
+      - 9e66413c-aea9-4fae-90ee-322bb44389d1
       x-ms-routing-hint:
-      - autopremiumhostwesteurope011-381
+      - autopremiumhostwesteurope011-382
       x-ms-workload-resource-moniker:
-      - 36986cac-496a-4c41-9d65-86bafdffb22f
+      - 6f3c341e-5c53-4582-9d5c-2467e0d10c0d
     status:
       code: 200
       message: OK
@@ -806,7 +812,7 @@ interactions:
       User-Agent:
       - ms-fabric-cli-test/0.1.10
     method: GET
-    uri: https://api.fabric.microsoft.com/v1/workspaces/36986cac-496a-4c41-9d65-86bafdffb22f/roleAssignments
+    uri: https://api.fabric.microsoft.com/v1/workspaces/6f3c341e-5c53-4582-9d5c-2467e0d10c0d/roleAssignments
   response:
     body:
       string: '{"value": [{"id": "32c35796-3de1-4662-94eb-2a7092c97b34", "principal":
@@ -825,11 +831,11 @@ interactions:
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Mon, 21 Apr 2025 09:48:16 GMT
+      - Tue, 22 Apr 2025 11:04:01 GMT
       Pragma:
       - no-cache
       RequestId:
-      - 1c293395-df60-43ab-85f1-e0ab3e750219
+      - 192fb97d-0d9e-4e47-86ae-b71fd1c4cdd4
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:

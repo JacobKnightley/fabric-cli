@@ -166,7 +166,7 @@ def get_item_with_definition(
             )
         except FabricCLIError as e:
             # Fallback
-            if e.status_code == fab_constant.WARNING_UNSUPPORTED_COMMAND:
+            if e.status_code == fab_constant.ERROR_UNSUPPORTED_COMMAND:
                 # Obtain item
                 response = item_api.get_item(args, item_uri=True)
                 item_def = json.loads(response.text)

@@ -355,7 +355,11 @@ def register_import_parser(subparsers: _SubParsersAction) -> None:
         "path", nargs="+", type=str, help="Directory path (item name to import)"
     )
     import_parser.add_argument(
-        "-i", "--input", nargs="+", required=True, help="Input JSON path for import"
+        "-i",
+        "--input",
+        nargs="+",
+        required=True,
+        help="Input path for import",
     )
     import_parser.add_argument(
         "--format",

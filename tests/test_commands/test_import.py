@@ -11,6 +11,7 @@ from fabric_cli.core import fab_constant
 from fabric_cli.core import fab_handle_context as handle_context
 from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.core.fab_types import ItemType
+from tests.test_commands.commands_parser import CLIExecutor
 
 
 class TestImport:
@@ -24,6 +25,7 @@ class TestImport:
         spy_update_item_definition,
         mock_print_grey,
         upsert_item_to_cache,
+        cli_executor: CLIExecutor,
     ):
         _import_update_existing_item_success(
             item_factory,
@@ -34,6 +36,7 @@ class TestImport:
             mock_print_grey,
             upsert_item_to_cache,
             ItemType.NOTEBOOK,
+            cli_executor,
         )
 
     def test_import_update_existing_sjd_item_success(
@@ -45,6 +48,7 @@ class TestImport:
         spy_update_item_definition,
         mock_print_grey,
         upsert_item_to_cache,
+        cli_executor: CLIExecutor,
     ):
         _import_update_existing_item_success(
             item_factory,
@@ -55,6 +59,7 @@ class TestImport:
             mock_print_grey,
             upsert_item_to_cache,
             ItemType.SPARK_JOB_DEFINITION,
+            cli_executor,
         )
 
     def test_import_update_existing_data_pipeline_item_success(
@@ -66,6 +71,7 @@ class TestImport:
         spy_update_item_definition,
         mock_print_grey,
         upsert_item_to_cache,
+        cli_executor: CLIExecutor,
     ):
         _import_update_existing_item_success(
             item_factory,
@@ -76,6 +82,7 @@ class TestImport:
             mock_print_grey,
             upsert_item_to_cache,
             ItemType.DATA_PIPELINE,
+            cli_executor,
         )
 
     def test_import_update_existing_report_item_success(
@@ -87,6 +94,7 @@ class TestImport:
         spy_update_item_definition,
         mock_print_grey,
         upsert_item_to_cache,
+        cli_executor: CLIExecutor,
     ):
         _import_update_existing_item_success(
             item_factory,
@@ -97,6 +105,7 @@ class TestImport:
             mock_print_grey,
             upsert_item_to_cache,
             ItemType.REPORT,
+            cli_executor,
         )
 
     def test_import_update_existing_semantic_model_item_success(
@@ -108,6 +117,7 @@ class TestImport:
         spy_update_item_definition,
         mock_print_grey,
         upsert_item_to_cache,
+        cli_executor: CLIExecutor,
     ):
         _import_update_existing_item_success(
             item_factory,
@@ -118,6 +128,7 @@ class TestImport:
             mock_print_grey,
             upsert_item_to_cache,
             ItemType.SEMANTIC_MODEL,
+            cli_executor,
         )
 
     def test_import_update_existing_kql_db_item_success(
@@ -129,6 +140,7 @@ class TestImport:
         spy_update_item_definition,
         mock_print_grey,
         upsert_item_to_cache,
+        cli_executor: CLIExecutor,
     ):
         _import_update_existing_item_success(
             item_factory,
@@ -139,6 +151,7 @@ class TestImport:
             mock_print_grey,
             upsert_item_to_cache,
             ItemType.KQL_DATABASE,
+            cli_executor,
         )
 
     def test_import_update_existing_kql_qs_item_success(
@@ -150,6 +163,7 @@ class TestImport:
         spy_update_item_definition,
         mock_print_grey,
         upsert_item_to_cache,
+        cli_executor: CLIExecutor,
     ):
         _import_update_existing_item_success(
             item_factory,
@@ -160,6 +174,7 @@ class TestImport:
             mock_print_grey,
             upsert_item_to_cache,
             ItemType.KQL_QUERYSET,
+            cli_executor,
         )
 
     def test_import_update_existing_eventhouse_item_success(
@@ -171,6 +186,7 @@ class TestImport:
         spy_update_item_definition,
         mock_print_grey,
         upsert_item_to_cache,
+        cli_executor: CLIExecutor,
     ):
         _import_update_existing_item_success(
             item_factory,
@@ -181,6 +197,7 @@ class TestImport:
             mock_print_grey,
             upsert_item_to_cache,
             ItemType.EVENTHOUSE,
+            cli_executor,
         )
 
     def test_import_update_existing_mirrored_db_item_success(
@@ -192,6 +209,7 @@ class TestImport:
         spy_update_item_definition,
         mock_print_grey,
         upsert_item_to_cache,
+        cli_executor: CLIExecutor,
     ):
         _import_update_existing_item_success(
             item_factory,
@@ -202,6 +220,7 @@ class TestImport:
             mock_print_grey,
             upsert_item_to_cache,
             ItemType.MIRRORED_DATABASE,
+            cli_executor,
         )
 
     def test_import_update_existing_reflex_item_success(
@@ -213,6 +232,7 @@ class TestImport:
         spy_update_item_definition,
         mock_print_grey,
         upsert_item_to_cache,
+        cli_executor: CLIExecutor,
     ):
         _import_update_existing_item_success(
             item_factory,
@@ -223,6 +243,7 @@ class TestImport:
             mock_print_grey,
             upsert_item_to_cache,
             ItemType.REFLEX,
+            cli_executor,
         )
 
     def test_import_update_existing_kql_dashboard_item_success(
@@ -234,6 +255,7 @@ class TestImport:
         spy_update_item_definition,
         mock_print_grey,
         upsert_item_to_cache,
+        cli_executor: CLIExecutor,
     ):
         _import_update_existing_item_success(
             item_factory,
@@ -244,9 +266,41 @@ class TestImport:
             mock_print_grey,
             upsert_item_to_cache,
             ItemType.KQL_DASHBOARD,
+            cli_executor,
         )
 
     # Create new tests
+    def test_import_home_directory_path_success(
+        self,
+        item_factory,
+        mock_print_done,
+        tmp_path,
+        spy_create_item,
+        mock_print_grey,
+        upsert_item_to_cache,
+        cli_executor,
+        monkeypatch,
+    ):
+        # Setup mock home directory
+        home_dir = tmp_path / "home"
+        home_dir.mkdir()
+        monkeypatch.setenv("HOME", str(home_dir))
+
+        # Create test directory under mock home
+        input_dir = home_dir / "test_import"
+        input_dir.mkdir()
+
+        _import_create_new_item_success(
+            item_factory,
+            mock_print_done,
+            f"~/test_import",
+            spy_create_item,
+            mock_print_grey,
+            upsert_item_to_cache,
+            ItemType.NOTEBOOK,
+            cli_executor,
+        )
+
     def test_import_create_new_notebook_item_success(
         self,
         item_factory,
@@ -255,6 +309,7 @@ class TestImport:
         spy_create_item,
         mock_print_grey,
         upsert_item_to_cache,
+        cli_executor,
     ):
         _import_create_new_item_success(
             item_factory,
@@ -264,6 +319,7 @@ class TestImport:
             mock_print_grey,
             upsert_item_to_cache,
             ItemType.NOTEBOOK,
+            cli_executor,
         )
 
     def test_import_create_new_sjd_item_success(
@@ -274,6 +330,7 @@ class TestImport:
         spy_create_item,
         mock_print_grey,
         upsert_item_to_cache,
+        cli_executor,
     ):
         _import_create_new_item_success(
             item_factory,
@@ -283,6 +340,7 @@ class TestImport:
             mock_print_grey,
             upsert_item_to_cache,
             ItemType.SPARK_JOB_DEFINITION,
+            cli_executor,
         )
 
     def test_import_create_new_data_pipeline_item_success(
@@ -293,6 +351,7 @@ class TestImport:
         spy_create_item,
         mock_print_grey,
         upsert_item_to_cache,
+        cli_executor,
     ):
         _import_create_new_item_success(
             item_factory,
@@ -302,6 +361,7 @@ class TestImport:
             mock_print_grey,
             upsert_item_to_cache,
             ItemType.DATA_PIPELINE,
+            cli_executor,
         )
 
     def test_import_create_new_report_item_success(
@@ -312,6 +372,7 @@ class TestImport:
         spy_create_item,
         mock_print_grey,
         upsert_item_to_cache,
+        cli_executor,
     ):
         _import_create_new_item_success(
             item_factory,
@@ -321,6 +382,7 @@ class TestImport:
             mock_print_grey,
             upsert_item_to_cache,
             ItemType.REPORT,
+            cli_executor,
         )
 
     def test_import_create_new_semantic_model_item_success(
@@ -331,6 +393,7 @@ class TestImport:
         spy_create_item,
         mock_print_grey,
         upsert_item_to_cache,
+        cli_executor,
     ):
         _import_create_new_item_success(
             item_factory,
@@ -340,6 +403,7 @@ class TestImport:
             mock_print_grey,
             upsert_item_to_cache,
             ItemType.SEMANTIC_MODEL,
+            cli_executor,
         )
 
     def test_import_create_new_kql_db_item_success(
@@ -350,6 +414,7 @@ class TestImport:
         spy_create_item,
         mock_print_grey,
         upsert_item_to_cache,
+        cli_executor,
     ):
         _import_create_new_item_success(
             item_factory,
@@ -359,6 +424,7 @@ class TestImport:
             mock_print_grey,
             upsert_item_to_cache,
             ItemType.KQL_DATABASE,
+            cli_executor,
         )
 
     def test_import_create_new_kql_qs_item_success(
@@ -369,6 +435,7 @@ class TestImport:
         spy_create_item,
         mock_print_grey,
         upsert_item_to_cache,
+        cli_executor,
     ):
         _import_create_new_item_success(
             item_factory,
@@ -378,6 +445,7 @@ class TestImport:
             mock_print_grey,
             upsert_item_to_cache,
             ItemType.KQL_QUERYSET,
+            cli_executor,
         )
 
     def test_import_create_new_eventhouse_item_success(
@@ -388,6 +456,7 @@ class TestImport:
         spy_create_item,
         mock_print_grey,
         upsert_item_to_cache,
+        cli_executor,
     ):
         _import_create_new_item_success(
             item_factory,
@@ -397,6 +466,7 @@ class TestImport:
             mock_print_grey,
             upsert_item_to_cache,
             ItemType.EVENTHOUSE,
+            cli_executor,
         )
 
     def test_import_create_new_mirrored_db_item_success(
@@ -407,6 +477,7 @@ class TestImport:
         spy_create_item,
         mock_print_grey,
         upsert_item_to_cache,
+        cli_executor,
     ):
         _import_create_new_item_success(
             item_factory,
@@ -416,6 +487,7 @@ class TestImport:
             mock_print_grey,
             upsert_item_to_cache,
             ItemType.MIRRORED_DATABASE,
+            cli_executor,
         )
 
     def test_import_create_new_reflex_item_success(
@@ -426,6 +498,7 @@ class TestImport:
         spy_create_item,
         mock_print_grey,
         upsert_item_to_cache,
+        cli_executor,
     ):
         _import_create_new_item_success(
             item_factory,
@@ -435,6 +508,7 @@ class TestImport:
             mock_print_grey,
             upsert_item_to_cache,
             ItemType.REFLEX,
+            cli_executor,
         )
 
     def test_import_create_new_kql_dashboard_item_success(
@@ -445,6 +519,7 @@ class TestImport:
         spy_create_item,
         mock_print_grey,
         upsert_item_to_cache,
+        cli_executor,
     ):
         _import_create_new_item_success(
             item_factory,
@@ -454,6 +529,7 @@ class TestImport:
             mock_print_grey,
             upsert_item_to_cache,
             ItemType.KQL_DASHBOARD,
+            cli_executor,
         )
 
     # Non Supported items tests
@@ -465,6 +541,8 @@ class TestImport:
         spy_create_item,
         mock_print_grey,
         upsert_item_to_cache,
+        cli_executor,
+        assert_fabric_cli_error,
     ):
         _import_create_new_item_fail(
             workspace,
@@ -474,6 +552,8 @@ class TestImport:
             mock_print_grey,
             upsert_item_to_cache,
             ItemType.DASHBOARD,
+            cli_executor,
+            assert_fabric_cli_error,
         )
 
     def test_import_create_new_datamart_item_fail(
@@ -484,6 +564,8 @@ class TestImport:
         spy_create_item,
         mock_print_grey,
         upsert_item_to_cache,
+        cli_executor,
+        assert_fabric_cli_error,
     ):
         _import_create_new_item_fail(
             workspace,
@@ -493,6 +575,8 @@ class TestImport:
             mock_print_grey,
             upsert_item_to_cache,
             ItemType.DATAMART,
+            cli_executor,
+            assert_fabric_cli_error,
         )
 
     # def test_import_create_new_environment_item_fail(
@@ -542,6 +626,8 @@ class TestImport:
         spy_create_item,
         mock_print_grey,
         upsert_item_to_cache,
+        cli_executor,
+        assert_fabric_cli_error,
     ):
         _import_create_new_item_fail(
             workspace,
@@ -551,6 +637,8 @@ class TestImport:
             mock_print_grey,
             upsert_item_to_cache,
             ItemType.LAKEHOUSE,
+            cli_executor,
+            assert_fabric_cli_error,
         )
 
     def test_import_create_new_mirrored_warehouse_item_fail(
@@ -561,6 +649,8 @@ class TestImport:
         spy_create_item,
         mock_print_grey,
         upsert_item_to_cache,
+        cli_executor,
+        assert_fabric_cli_error,
     ):
         _import_create_new_item_fail(
             workspace,
@@ -570,6 +660,8 @@ class TestImport:
             mock_print_grey,
             upsert_item_to_cache,
             ItemType.MIRRORED_WAREHOUSE,
+            cli_executor,
+            assert_fabric_cli_error,
         )
 
     def test_import_create_new_ml_experiment_item_fail(
@@ -580,6 +672,8 @@ class TestImport:
         spy_create_item,
         mock_print_grey,
         upsert_item_to_cache,
+        cli_executor,
+        assert_fabric_cli_error,
     ):
         _import_create_new_item_fail(
             workspace,
@@ -589,6 +683,8 @@ class TestImport:
             mock_print_grey,
             upsert_item_to_cache,
             ItemType.ML_EXPERIMENT,
+            cli_executor,
+            assert_fabric_cli_error,
         )
 
     def test_import_create_new_ml_model_item_fail(
@@ -599,6 +695,8 @@ class TestImport:
         spy_create_item,
         mock_print_grey,
         upsert_item_to_cache,
+        cli_executor,
+        assert_fabric_cli_error,
     ):
         _import_create_new_item_fail(
             workspace,
@@ -608,6 +706,8 @@ class TestImport:
             mock_print_grey,
             upsert_item_to_cache,
             ItemType.ML_MODEL,
+            cli_executor,
+            assert_fabric_cli_error,
         )
 
     def test_import_create_new_paginated_report_item_fail(
@@ -618,6 +718,8 @@ class TestImport:
         spy_create_item,
         mock_print_grey,
         upsert_item_to_cache,
+        cli_executor,
+        assert_fabric_cli_error,
     ):
         _import_create_new_item_fail(
             workspace,
@@ -627,6 +729,8 @@ class TestImport:
             mock_print_grey,
             upsert_item_to_cache,
             ItemType.PAGINATED_REPORT,
+            cli_executor,
+            assert_fabric_cli_error,
         )
 
     def test_import_create_new_sql_endpoint_item_fail(
@@ -637,6 +741,8 @@ class TestImport:
         spy_create_item,
         mock_print_grey,
         upsert_item_to_cache,
+        cli_executor,
+        assert_fabric_cli_error,
     ):
         _import_create_new_item_fail(
             workspace,
@@ -646,6 +752,8 @@ class TestImport:
             mock_print_grey,
             upsert_item_to_cache,
             ItemType.SQL_ENDPOINT,
+            cli_executor,
+            assert_fabric_cli_error,
         )
 
     def test_import_create_new_warehouse_item_fail(
@@ -656,6 +764,8 @@ class TestImport:
         spy_create_item,
         mock_print_grey,
         upsert_item_to_cache,
+        cli_executor,
+        assert_fabric_cli_error,
     ):
         _import_create_new_item_fail(
             workspace,
@@ -665,6 +775,8 @@ class TestImport:
             mock_print_grey,
             upsert_item_to_cache,
             ItemType.WAREHOUSE,
+            cli_executor,
+            assert_fabric_cli_error,
         )
 
     # Test with lakehouse path
@@ -676,6 +788,8 @@ class TestImport:
         spy_create_item,
         mock_print_grey,
         upsert_item_to_cache,
+        cli_executor: CLIExecutor,
+        assert_fabric_cli_error,
         item_type=ItemType.NOTEBOOK,
     ):
         # Setup
@@ -690,11 +804,12 @@ class TestImport:
         spy_create_item.reset_mock()
 
         # Execute command
-        with pytest.raises(FabricCLIError) as ex:
-            do_import(new_item_path, input=lh_item.full_path + "/Files")
-        assert ex.value.status_code == fab_constant.ERROR_NOT_SUPPORTED
+        cli_executor.exec_command(
+            f"import {new_item_path} --input {lh_item.full_path}/Files --force"
+        )
 
         # Assert
+        assert_fabric_cli_error(fab_constant.ERROR_NOT_SUPPORTED)
         mock_print_grey.assert_not_called()
         spy_create_item.assert_not_called()
         mock_print_done.assert_not_called()
@@ -707,22 +822,29 @@ class TestImport:
         tmp_path,
         spy_create_item,
         mock_print_grey,
-        upsert_item_to_cache,):
+        upsert_item_to_cache,
+        cli_executor: CLIExecutor,
+        assert_fabric_cli_error,
+    ):
         # Setup
-        item_name = f"newName.{str(ItemType.DASHBOARD)}"
+        item_name = f"newName.{str(ItemType.NOTEBOOK)}"
         new_item_path = os.path.join(workspace.full_path, item_name)
 
         # Execute command
-        with pytest.raises(FabricCLIError) as ex:
-            do_import(new_item_path, input=str(tmp_path), force=False, format="pyt")
-        assert ex.value.status_code == fab_constant.ERROR_INVALID_INPUT
-        assert ex.value.message == "Invalid format. Only '.py' and '.ipynb' are supported"
+        cli_executor.exec_command(
+            f"import {new_item_path} --input {str(tmp_path)} --format pyt"
+        )
 
         # Assert
+        assert_fabric_cli_error(
+            fab_constant.ERROR_INVALID_INPUT,
+            "Invalid format. Only '.py' and '.ipynb' are supported",
+        )
         mock_print_grey.assert_not_called()
         spy_create_item.assert_not_called()
         mock_print_done.assert_not_called()
         upsert_item_to_cache.assert_not_called()
+
 
 # region Helper Methods
 def _import_create_new_item_success(
@@ -733,10 +855,11 @@ def _import_create_new_item_success(
     mock_print_grey,
     upsert_item_to_cache,
     item_type: ItemType,
+    cli_executor: CLIExecutor,
 ):
     # Setup
     item = item_factory(item_type)
-    export(item.full_path, output=str(tmp_path))
+    export(item.full_path, output=os.path.expanduser(str(tmp_path)))
 
     # Reset mock
     mock_print_done.reset_mock()
@@ -748,7 +871,9 @@ def _import_create_new_item_success(
     item_path = item.full_path
     new_item_path = item_path.replace(item.display_name, item.display_name + "_new")
     with patch("fabric_cli.utils.fab_ui.prompt_confirm", return_value=True):
-        do_import(new_item_path, input=str(tmp_path) + "/" + item.name)
+        cli_executor.exec_command(
+            f"import {new_item_path} --input {str(tmp_path)}/{item.name} --force"
+        )
 
     # Assert
     mock_print_grey.assert_called_once()
@@ -767,6 +892,7 @@ def _import_update_existing_item_success(
     mock_print_grey,
     upsert_item_to_cache,
     item_type: ItemType,
+    cli_executor: CLIExecutor,
 ):
     # Setup
     item = item_factory(item_type)
@@ -780,7 +906,9 @@ def _import_update_existing_item_success(
 
     # Execute command
     with patch("fabric_cli.utils.fab_ui.prompt_confirm", return_value=True):
-        do_import(item.full_path, input=str(tmp_path) + "/" + item.name)
+        cli_executor.exec_command(
+            f"import {item.full_path} --input {str(tmp_path)}/{item.name} --force"
+        )
 
     # Assert
     mock_print_warning.assert_called_once()
@@ -799,38 +927,23 @@ def _import_create_new_item_fail(
     mock_print_grey,
     upsert_item_to_cache,
     item_type: ItemType,
+    cli_executor: CLIExecutor,
+    assert_fabric_cli_error,
 ):
     # Setup
     item_name = f"newName.{str(item_type)}"
     new_item_path = os.path.join(workspace.full_path, item_name)
 
     # Execute command
-    with pytest.raises(FabricCLIError) as ex:
-        do_import(new_item_path, input=str(tmp_path))
-    assert ex.value.status_code == fab_constant.WARNING_UNSUPPORTED_COMMAND
+    cli_executor.exec_command(f"import {new_item_path} --input {str(tmp_path)} --force")
+
+    assert_fabric_cli_error(fab_constant.ERROR_UNSUPPORTED_COMMAND)
 
     # Assert
     mock_print_grey.assert_not_called()
     spy_create_item.assert_not_called()
     mock_print_done.assert_not_called()
     upsert_item_to_cache.assert_not_called()
-
-
-def do_import(path, input, force=True, format=None):
-    args = _build_import_args(path, input, force, format)
-    context = handle_context.get_command_context(args.path, False)
-    fab_import.exec_command(args, context)
-
-
-def _build_import_args(path, input, force=True, format=None):
-    return argparse.Namespace(
-        command="import",
-        command_path="import",
-        path=path,
-        input=input,
-        force=force,
-        format=format,
-    )
 
 
 def export(path, output, force=True):

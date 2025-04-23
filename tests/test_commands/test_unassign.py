@@ -7,7 +7,6 @@ from fabric_cli.commands.fs import fab_fs_get
 from fabric_cli.core import fab_constant as constant
 from fabric_cli.core import fab_handle_context as handle_context
 from fabric_cli.core.fab_types import ItemType, VirtualWorkspaceType
-from tests.test_commands.conftest import assert_fabric_cli_error
 from tests.test_commands.data.static_test_data import get_static_data
 
 
@@ -100,7 +99,7 @@ class TestUnassign:
         )
 
     def test_unassign_capacity_workspace_not_assigned_failure(
-        self, workspace_factory, cli_executor, mock_fab_logger_log_error
+        self, workspace_factory, cli_executor, assert_fabric_cli_error
     ):
         # Setup
         workspace = workspace_factory()
@@ -113,10 +112,10 @@ class TestUnassign:
         )
 
         # Assert
-        assert_fabric_cli_error(mock_fab_logger_log_error, constant.ERROR_INVALID_INPUT)
+        assert_fabric_cli_error(constant.ERROR_INVALID_INPUT)
 
     def test_unassign_capacity_workspace_diff_capacity_failure(
-        self, workspace_factory, cli_executor, mock_fab_logger_log_error
+        self, workspace_factory, cli_executor, assert_fabric_cli_error
     ):
         # Setup
         workspace = workspace_factory()
@@ -128,10 +127,10 @@ class TestUnassign:
         )
 
         # Assert
-        assert_fabric_cli_error(mock_fab_logger_log_error, constant.ERROR_INVALID_INPUT)
+        assert_fabric_cli_error(constant.ERROR_INVALID_INPUT)
 
     def test_unassign_capacity_item_not_supported_failure(
-        self, item_factory, cli_executor, mock_fab_logger_log_error
+        self, item_factory, cli_executor, assert_fabric_cli_error
     ):
         # Setup
         lakehouse = item_factory(ItemType.LAKEHOUSE)
@@ -143,7 +142,7 @@ class TestUnassign:
         )
 
         # Assert
-        assert_fabric_cli_error(mock_fab_logger_log_error, constant.ERROR_NOT_SUPPORTED)
+        assert_fabric_cli_error(constant.ERROR_NOT_SUPPORTED)
 
     # endregion
 
@@ -179,7 +178,7 @@ class TestUnassign:
         cli_executor,
         virtual_workspace_item_factory,
         mock_questionary_print,
-        mock_fab_logger_log_error,
+        assert_fabric_cli_error,
     ):
         # Setup
         workspace = workspace_factory()
@@ -192,14 +191,14 @@ class TestUnassign:
         )
 
         # Assert
-        assert_fabric_cli_error(mock_fab_logger_log_error, constant.ERROR_INVALID_INPUT)
+        assert_fabric_cli_error(constant.ERROR_INVALID_INPUT)
 
     def test_unassign_domain_item_not_supported_failure(
         self,
         item_factory,
         cli_executor,
         virtual_workspace_item_factory,
-        mock_fab_logger_log_error,
+        assert_fabric_cli_error,
     ):
         # Setup
         lakehouse = item_factory(ItemType.LAKEHOUSE)
@@ -211,7 +210,7 @@ class TestUnassign:
         )
 
         # Assert
-        assert_fabric_cli_error(mock_fab_logger_log_error, constant.ERROR_NOT_SUPPORTED)
+        assert_fabric_cli_error(constant.ERROR_NOT_SUPPORTED)
 
     # endregion
 

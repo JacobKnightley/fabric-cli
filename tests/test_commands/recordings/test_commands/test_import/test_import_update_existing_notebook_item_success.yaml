@@ -602,9 +602,15 @@ interactions:
         {"id": "d223f806-fa78-4381-bd24-f2a9e86e5ae5", "displayName": "fabriccli_WorkspacePerTestclass_2025-04-10-09-17-39",
         "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
         {"id": "403bb382-31df-4ca2-b348-f75ab0346891", "displayName": "fabclic35j78swke",
-        "description": "Created by fab", "type": "Workspace"}, {"id": "c35f2072-d18e-47c1-ae57-104e9b9c9af6",
-        "displayName": "fabriccli_WorkspacePerTestclass_000001", "description": "Created
-        by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"}]}'
+        "description": "Created by fab", "type": "Workspace"}, {"id": "43c6177c-c81e-41eb-bf0b-479bc5e3d5fe",
+        "displayName": "fabriccli_WorkspacePerTestclass_2025-04-21-12-05-34", "description":
+        "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "a5bf9a7c-071f-46f1-811d-c43b45507d96", "displayName": "testNoSpace",
+        "description": "", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "658e42c4-1734-4a12-8d3e-784f5cfebdbb", "displayName": "test with space",
+        "description": "", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "ce0027e3-1a84-4a3a-8c95-e16c937a8776", "displayName": "fabriccli_WorkspacePerTestclass_000001",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"}]}'
     headers:
       Access-Control-Expose-Headers:
       - RequestId
@@ -613,15 +619,15 @@ interactions:
       Content-Encoding:
       - gzip
       Content-Length:
-      - '10385'
+      - '10497'
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Mon, 21 Apr 2025 10:00:40 GMT
+      - Tue, 22 Apr 2025 11:09:58 GMT
       Pragma:
       - no-cache
       RequestId:
-      - 2bdef2fe-f83b-4000-b60c-8452f8d780b2
+      - c37b6077-a138-4331-99a4-3b0914a5289b
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -649,7 +655,7 @@ interactions:
       User-Agent:
       - ms-fabric-cli-test/0.1.10
     method: GET
-    uri: https://api.fabric.microsoft.com/v1/workspaces/c35f2072-d18e-47c1-ae57-104e9b9c9af6/items
+    uri: https://api.fabric.microsoft.com/v1/workspaces/ce0027e3-1a84-4a3a-8c95-e16c937a8776/items
   response:
     body:
       string: '{"value": []}'
@@ -665,11 +671,11 @@ interactions:
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Mon, 21 Apr 2025 10:00:41 GMT
+      - Tue, 22 Apr 2025 11:09:59 GMT
       Pragma:
       - no-cache
       RequestId:
-      - 15bd0a7c-4c8b-42c2-9acb-3933fb543a57
+      - 55690fe8-0293-44d8-ac44-b56c2b3d5eb1
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -697,7 +703,7 @@ interactions:
       User-Agent:
       - ms-fabric-cli-test/0.1.10
     method: GET
-    uri: https://api.fabric.microsoft.com/v1/workspaces/c35f2072-d18e-47c1-ae57-104e9b9c9af6/items
+    uri: https://api.fabric.microsoft.com/v1/workspaces/ce0027e3-1a84-4a3a-8c95-e16c937a8776/items
   response:
     body:
       string: '{"value": []}'
@@ -713,11 +719,11 @@ interactions:
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Mon, 21 Apr 2025 10:00:41 GMT
+      - Tue, 22 Apr 2025 11:10:00 GMT
       Pragma:
       - no-cache
       RequestId:
-      - 5c8ff901-a0da-45a5-8022-fb39001f0cdd
+      - 6fbe2b74-011d-411b-887e-f9cf5ebecbbd
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -750,7 +756,7 @@ interactions:
       User-Agent:
       - ms-fabric-cli-test/0.1.10
     method: POST
-    uri: https://api.fabric.microsoft.com/v1/workspaces/c35f2072-d18e-47c1-ae57-104e9b9c9af6/notebooks
+    uri: https://api.fabric.microsoft.com/v1/workspaces/ce0027e3-1a84-4a3a-8c95-e16c937a8776/notebooks
   response:
     body:
       string: 'null'
@@ -766,15 +772,15 @@ interactions:
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Mon, 21 Apr 2025 10:00:42 GMT
+      - Tue, 22 Apr 2025 11:10:01 GMT
       ETag:
       - '""'
       Location:
-      - https://wabi-west-europe-redirect.analysis.windows.net/v1/operations/b5768ca9-6876-4dd0-8e72-f7b463f945a4
+      - https://wabi-west-europe-redirect.analysis.windows.net/v1/operations/7dea91a2-568c-4389-8492-ff157b38d9d4
       Pragma:
       - no-cache
       RequestId:
-      - 8ea9262f-a2e0-42a6-90ce-277e5c4da309
+      - 3989a18e-0a2f-4a45-b68d-45bf4ebf09c1
       Retry-After:
       - '20'
       Strict-Transport-Security:
@@ -788,7 +794,7 @@ interactions:
       request-redirected:
       - 'true'
       x-ms-operation-id:
-      - b5768ca9-6876-4dd0-8e72-f7b463f945a4
+      - 7dea91a2-568c-4389-8492-ff157b38d9d4
     status:
       code: 202
       message: Accepted
@@ -806,11 +812,11 @@ interactions:
       User-Agent:
       - ms-fabric-cli-test/0.1.10
     method: GET
-    uri: https://api.fabric.microsoft.com/v1/operations/b5768ca9-6876-4dd0-8e72-f7b463f945a4
+    uri: https://api.fabric.microsoft.com/v1/operations/7dea91a2-568c-4389-8492-ff157b38d9d4
   response:
     body:
-      string: '{"status": "Running", "createdTimeUtc": "2025-04-21T10:00:42.8329408",
-        "lastUpdatedTimeUtc": "2025-04-21T10:00:42.8329408", "percentComplete": null,
+      string: '{"status": "Running", "createdTimeUtc": "2025-04-22T11:10:01.7454602",
+        "lastUpdatedTimeUtc": "2025-04-22T11:10:01.7454602", "percentComplete": null,
         "error": null}'
     headers:
       Access-Control-Expose-Headers:
@@ -824,13 +830,13 @@ interactions:
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Mon, 21 Apr 2025 10:00:43 GMT
+      - Tue, 22 Apr 2025 11:10:01 GMT
       Location:
-      - https://wabi-west-europe-redirect.analysis.windows.net/v1/operations/b5768ca9-6876-4dd0-8e72-f7b463f945a4
+      - https://wabi-west-europe-redirect.analysis.windows.net/v1/operations/7dea91a2-568c-4389-8492-ff157b38d9d4
       Pragma:
       - no-cache
       RequestId:
-      - ed82a45f-1322-4dab-a181-3291f37ba9ba
+      - 8d6bbd51-5b55-4ff1-a659-397c03d8c810
       Retry-After:
       - '20'
       Strict-Transport-Security:
@@ -844,7 +850,7 @@ interactions:
       request-redirected:
       - 'true'
       x-ms-operation-id:
-      - b5768ca9-6876-4dd0-8e72-f7b463f945a4
+      - 7dea91a2-568c-4389-8492-ff157b38d9d4
     status:
       code: 200
       message: OK
@@ -862,11 +868,11 @@ interactions:
       User-Agent:
       - ms-fabric-cli-test/0.1.10
     method: GET
-    uri: https://api.fabric.microsoft.com/v1/operations/b5768ca9-6876-4dd0-8e72-f7b463f945a4
+    uri: https://api.fabric.microsoft.com/v1/operations/7dea91a2-568c-4389-8492-ff157b38d9d4
   response:
     body:
-      string: '{"status": "Running", "createdTimeUtc": "2025-04-21T10:00:42.8329408",
-        "lastUpdatedTimeUtc": "2025-04-21T10:00:42.8329408", "percentComplete": null,
+      string: '{"status": "Running", "createdTimeUtc": "2025-04-22T11:10:01.7454602",
+        "lastUpdatedTimeUtc": "2025-04-22T11:10:01.7454602", "percentComplete": null,
         "error": null}'
     headers:
       Access-Control-Expose-Headers:
@@ -880,13 +886,13 @@ interactions:
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Mon, 21 Apr 2025 10:00:43 GMT
+      - Tue, 22 Apr 2025 11:10:02 GMT
       Location:
-      - https://wabi-west-europe-redirect.analysis.windows.net/v1/operations/b5768ca9-6876-4dd0-8e72-f7b463f945a4
+      - https://wabi-west-europe-redirect.analysis.windows.net/v1/operations/7dea91a2-568c-4389-8492-ff157b38d9d4
       Pragma:
       - no-cache
       RequestId:
-      - 773a1f76-e2e2-4149-b87e-11d7a79fff79
+      - 1d75b73a-69fc-4235-b83b-b9e31bfeb18a
       Retry-After:
       - '20'
       Strict-Transport-Security:
@@ -900,7 +906,7 @@ interactions:
       request-redirected:
       - 'true'
       x-ms-operation-id:
-      - b5768ca9-6876-4dd0-8e72-f7b463f945a4
+      - 7dea91a2-568c-4389-8492-ff157b38d9d4
     status:
       code: 200
       message: OK
@@ -918,11 +924,67 @@ interactions:
       User-Agent:
       - ms-fabric-cli-test/0.1.10
     method: GET
-    uri: https://api.fabric.microsoft.com/v1/operations/b5768ca9-6876-4dd0-8e72-f7b463f945a4
+    uri: https://api.fabric.microsoft.com/v1/operations/7dea91a2-568c-4389-8492-ff157b38d9d4
   response:
     body:
-      string: '{"status": "Succeeded", "createdTimeUtc": "2025-04-21T10:00:42.8329408",
-        "lastUpdatedTimeUtc": "2025-04-21T10:00:45.5048273", "percentComplete": 100,
+      string: '{"status": "Running", "createdTimeUtc": "2025-04-22T11:10:01.7454602",
+        "lastUpdatedTimeUtc": "2025-04-22T11:10:01.7454602", "percentComplete": null,
+        "error": null}'
+    headers:
+      Access-Control-Expose-Headers:
+      - RequestId,Location,Retry-After,x-ms-operation-id
+      Cache-Control:
+      - no-store, must-revalidate, no-cache
+      Content-Encoding:
+      - gzip
+      Content-Length:
+      - '122'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Tue, 22 Apr 2025 11:10:02 GMT
+      Location:
+      - https://wabi-west-europe-redirect.analysis.windows.net/v1/operations/7dea91a2-568c-4389-8492-ff157b38d9d4
+      Pragma:
+      - no-cache
+      RequestId:
+      - 8bb50979-967f-4541-b273-99382a287021
+      Retry-After:
+      - '20'
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      home-cluster-uri:
+      - https://wabi-west-europe-redirect.analysis.windows.net/
+      request-redirected:
+      - 'true'
+      x-ms-operation-id:
+      - 7dea91a2-568c-4389-8492-ff157b38d9d4
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test/0.1.10
+    method: GET
+    uri: https://api.fabric.microsoft.com/v1/operations/7dea91a2-568c-4389-8492-ff157b38d9d4
+  response:
+    body:
+      string: '{"status": "Succeeded", "createdTimeUtc": "2025-04-22T11:10:01.7454602",
+        "lastUpdatedTimeUtc": "2025-04-22T11:10:04.4486122", "percentComplete": 100,
         "error": null}'
     headers:
       Access-Control-Expose-Headers:
@@ -932,17 +994,17 @@ interactions:
       Content-Encoding:
       - gzip
       Content-Length:
-      - '131'
+      - '130'
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Mon, 21 Apr 2025 10:00:45 GMT
+      - Tue, 22 Apr 2025 11:10:04 GMT
       Location:
-      - https://wabi-west-europe-redirect.analysis.windows.net/v1/operations/b5768ca9-6876-4dd0-8e72-f7b463f945a4/result
+      - https://wabi-west-europe-redirect.analysis.windows.net/v1/operations/7dea91a2-568c-4389-8492-ff157b38d9d4/result
       Pragma:
       - no-cache
       RequestId:
-      - 954d3cb1-b1f1-4e98-827e-33c7daf916e5
+      - f7158794-9714-432c-8493-ce355a8b8577
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -954,7 +1016,7 @@ interactions:
       request-redirected:
       - 'true'
       x-ms-operation-id:
-      - b5768ca9-6876-4dd0-8e72-f7b463f945a4
+      - 7dea91a2-568c-4389-8492-ff157b38d9d4
     status:
       code: 200
       message: OK
@@ -972,12 +1034,12 @@ interactions:
       User-Agent:
       - ms-fabric-cli-test/0.1.10
     method: GET
-    uri: https://api.fabric.microsoft.com/v1/operations/b5768ca9-6876-4dd0-8e72-f7b463f945a4/result
+    uri: https://api.fabric.microsoft.com/v1/operations/7dea91a2-568c-4389-8492-ff157b38d9d4/result
   response:
     body:
-      string: '{"id": "b03ec742-fe49-409f-ae02-3ec1ade076d6", "type": "Notebook",
+      string: '{"id": "6b65a7ef-1a9a-43e4-a311-2efbaff58a31", "type": "Notebook",
         "displayName": "fabcli000001", "description": "Created by fab", "workspaceId":
-        "c35f2072-d18e-47c1-ae57-104e9b9c9af6"}'
+        "ce0027e3-1a84-4a3a-8c95-e16c937a8776"}'
     headers:
       Access-Control-Expose-Headers:
       - RequestId
@@ -988,11 +1050,11 @@ interactions:
       Content-Type:
       - application/json
       Date:
-      - Mon, 21 Apr 2025 10:00:45 GMT
+      - Tue, 22 Apr 2025 11:10:04 GMT
       Pragma:
       - no-cache
       RequestId:
-      - c9eb6648-107c-43c8-8c94-3f9cb3c719ad
+      - 9a9dd21c-c99a-4c70-90ac-0a9567e8153d
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       Transfer-Encoding:
@@ -1611,9 +1673,15 @@ interactions:
         {"id": "d223f806-fa78-4381-bd24-f2a9e86e5ae5", "displayName": "fabriccli_WorkspacePerTestclass_2025-04-10-09-17-39",
         "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
         {"id": "403bb382-31df-4ca2-b348-f75ab0346891", "displayName": "fabclic35j78swke",
-        "description": "Created by fab", "type": "Workspace"}, {"id": "c35f2072-d18e-47c1-ae57-104e9b9c9af6",
-        "displayName": "fabriccli_WorkspacePerTestclass_000001", "description": "Created
-        by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"}]}'
+        "description": "Created by fab", "type": "Workspace"}, {"id": "43c6177c-c81e-41eb-bf0b-479bc5e3d5fe",
+        "displayName": "fabriccli_WorkspacePerTestclass_2025-04-21-12-05-34", "description":
+        "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "a5bf9a7c-071f-46f1-811d-c43b45507d96", "displayName": "testNoSpace",
+        "description": "", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "658e42c4-1734-4a12-8d3e-784f5cfebdbb", "displayName": "test with space",
+        "description": "", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "ce0027e3-1a84-4a3a-8c95-e16c937a8776", "displayName": "fabriccli_WorkspacePerTestclass_000001",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"}]}'
     headers:
       Access-Control-Expose-Headers:
       - RequestId
@@ -1622,15 +1690,15 @@ interactions:
       Content-Encoding:
       - gzip
       Content-Length:
-      - '10385'
+      - '10497'
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Mon, 21 Apr 2025 10:00:46 GMT
+      - Tue, 22 Apr 2025 11:10:05 GMT
       Pragma:
       - no-cache
       RequestId:
-      - bdc6a85a-df1d-4900-9344-af9aafefe4d0
+      - c5b990ff-5e99-41d7-af3e-062a5664dacf
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -1658,12 +1726,12 @@ interactions:
       User-Agent:
       - ms-fabric-cli-test/0.1.10
     method: GET
-    uri: https://api.fabric.microsoft.com/v1/workspaces/c35f2072-d18e-47c1-ae57-104e9b9c9af6/items
+    uri: https://api.fabric.microsoft.com/v1/workspaces/ce0027e3-1a84-4a3a-8c95-e16c937a8776/items
   response:
     body:
-      string: '{"value": [{"id": "b03ec742-fe49-409f-ae02-3ec1ade076d6", "type": "Notebook",
+      string: '{"value": [{"id": "6b65a7ef-1a9a-43e4-a311-2efbaff58a31", "type": "Notebook",
         "displayName": "fabcli000001", "description": "Created by fab", "workspaceId":
-        "c35f2072-d18e-47c1-ae57-104e9b9c9af6"}]}'
+        "ce0027e3-1a84-4a3a-8c95-e16c937a8776"}]}'
     headers:
       Access-Control-Expose-Headers:
       - RequestId
@@ -1672,15 +1740,15 @@ interactions:
       Content-Encoding:
       - gzip
       Content-Length:
-      - '177'
+      - '176'
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Mon, 21 Apr 2025 10:00:45 GMT
+      - Tue, 22 Apr 2025 11:10:05 GMT
       Pragma:
       - no-cache
       RequestId:
-      - 1d7cff00-6f7e-443e-bd50-82e7455bba9d
+      - 089066c7-eccf-4c69-a15e-2e47308ec284
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -1708,12 +1776,12 @@ interactions:
       User-Agent:
       - ms-fabric-cli-test/0.1.10
     method: GET
-    uri: https://api.fabric.microsoft.com/v1/workspaces/c35f2072-d18e-47c1-ae57-104e9b9c9af6/items/b03ec742-fe49-409f-ae02-3ec1ade076d6
+    uri: https://api.fabric.microsoft.com/v1/workspaces/ce0027e3-1a84-4a3a-8c95-e16c937a8776/items/6b65a7ef-1a9a-43e4-a311-2efbaff58a31
   response:
     body:
-      string: '{"id": "b03ec742-fe49-409f-ae02-3ec1ade076d6", "type": "Notebook",
+      string: '{"id": "6b65a7ef-1a9a-43e4-a311-2efbaff58a31", "type": "Notebook",
         "displayName": "fabcli000001", "description": "Created by fab", "workspaceId":
-        "c35f2072-d18e-47c1-ae57-104e9b9c9af6"}'
+        "ce0027e3-1a84-4a3a-8c95-e16c937a8776"}'
     headers:
       Access-Control-Expose-Headers:
       - RequestId,ETag
@@ -1726,13 +1794,13 @@ interactions:
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Mon, 21 Apr 2025 10:00:46 GMT
+      - Tue, 22 Apr 2025 11:10:06 GMT
       ETag:
       - '""'
       Pragma:
       - no-cache
       RequestId:
-      - 4b15018f-0778-4af8-bf65-74aa97761d3c
+      - 2fc0126e-8e62-4bcb-b14c-7ecb91d4b891
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -1762,7 +1830,7 @@ interactions:
       User-Agent:
       - ms-fabric-cli-test/0.1.10
     method: POST
-    uri: https://api.fabric.microsoft.com/v1/workspaces/c35f2072-d18e-47c1-ae57-104e9b9c9af6/items/b03ec742-fe49-409f-ae02-3ec1ade076d6/getDefinition?format=ipynb
+    uri: https://api.fabric.microsoft.com/v1/workspaces/ce0027e3-1a84-4a3a-8c95-e16c937a8776/items/6b65a7ef-1a9a-43e4-a311-2efbaff58a31/getDefinition?format=ipynb
   response:
     body:
       string: 'null'
@@ -1778,13 +1846,13 @@ interactions:
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Mon, 21 Apr 2025 10:00:47 GMT
+      - Tue, 22 Apr 2025 11:10:06 GMT
       Location:
-      - https://wabi-west-europe-redirect.analysis.windows.net/v1/operations/e54d0899-890e-485a-ad2b-d36d330cb2c8
+      - https://wabi-west-europe-redirect.analysis.windows.net/v1/operations/85c73c97-a615-4b4f-aa7c-44aa696bd768
       Pragma:
       - no-cache
       RequestId:
-      - b5b379e9-a33e-44ac-9cdc-1ee40ab2afcc
+      - a2677758-18a7-446d-9008-7c532e3a39a7
       Retry-After:
       - '20'
       Strict-Transport-Security:
@@ -1798,7 +1866,7 @@ interactions:
       request-redirected:
       - 'true'
       x-ms-operation-id:
-      - e54d0899-890e-485a-ad2b-d36d330cb2c8
+      - 85c73c97-a615-4b4f-aa7c-44aa696bd768
     status:
       code: 202
       message: Accepted
@@ -1816,11 +1884,11 @@ interactions:
       User-Agent:
       - ms-fabric-cli-test/0.1.10
     method: GET
-    uri: https://api.fabric.microsoft.com/v1/operations/e54d0899-890e-485a-ad2b-d36d330cb2c8
+    uri: https://api.fabric.microsoft.com/v1/operations/85c73c97-a615-4b4f-aa7c-44aa696bd768
   response:
     body:
-      string: '{"status": "Running", "createdTimeUtc": "2025-04-21T10:00:47.5829601",
-        "lastUpdatedTimeUtc": "2025-04-21T10:00:47.5829601", "percentComplete": null,
+      string: '{"status": "Running", "createdTimeUtc": "2025-04-22T11:10:06.4642756",
+        "lastUpdatedTimeUtc": "2025-04-22T11:10:06.4642756", "percentComplete": null,
         "error": null}'
     headers:
       Access-Control-Expose-Headers:
@@ -1830,17 +1898,17 @@ interactions:
       Content-Encoding:
       - gzip
       Content-Length:
-      - '123'
+      - '122'
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Mon, 21 Apr 2025 10:00:47 GMT
+      - Tue, 22 Apr 2025 11:10:06 GMT
       Location:
-      - https://wabi-west-europe-redirect.analysis.windows.net/v1/operations/e54d0899-890e-485a-ad2b-d36d330cb2c8
+      - https://wabi-west-europe-redirect.analysis.windows.net/v1/operations/85c73c97-a615-4b4f-aa7c-44aa696bd768
       Pragma:
       - no-cache
       RequestId:
-      - 3d7a6057-5257-425c-9ae5-8b7dbd2f73ff
+      - ae4836a2-b617-45b7-8fae-e8bbe5f6634a
       Retry-After:
       - '20'
       Strict-Transport-Security:
@@ -1854,7 +1922,7 @@ interactions:
       request-redirected:
       - 'true'
       x-ms-operation-id:
-      - e54d0899-890e-485a-ad2b-d36d330cb2c8
+      - 85c73c97-a615-4b4f-aa7c-44aa696bd768
     status:
       code: 200
       message: OK
@@ -1872,11 +1940,11 @@ interactions:
       User-Agent:
       - ms-fabric-cli-test/0.1.10
     method: GET
-    uri: https://api.fabric.microsoft.com/v1/operations/e54d0899-890e-485a-ad2b-d36d330cb2c8
+    uri: https://api.fabric.microsoft.com/v1/operations/85c73c97-a615-4b4f-aa7c-44aa696bd768
   response:
     body:
-      string: '{"status": "Succeeded", "createdTimeUtc": "2025-04-21T10:00:47.5829601",
-        "lastUpdatedTimeUtc": "2025-04-21T10:00:47.9736729", "percentComplete": 100,
+      string: '{"status": "Succeeded", "createdTimeUtc": "2025-04-22T11:10:06.4642756",
+        "lastUpdatedTimeUtc": "2025-04-22T11:10:06.8236702", "percentComplete": 100,
         "error": null}'
     headers:
       Access-Control-Expose-Headers:
@@ -1886,17 +1954,17 @@ interactions:
       Content-Encoding:
       - gzip
       Content-Length:
-      - '130'
+      - '129'
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Mon, 21 Apr 2025 10:00:47 GMT
+      - Tue, 22 Apr 2025 11:10:06 GMT
       Location:
-      - https://wabi-west-europe-redirect.analysis.windows.net/v1/operations/e54d0899-890e-485a-ad2b-d36d330cb2c8/result
+      - https://wabi-west-europe-redirect.analysis.windows.net/v1/operations/85c73c97-a615-4b4f-aa7c-44aa696bd768/result
       Pragma:
       - no-cache
       RequestId:
-      - 9e856045-37b3-4d65-8da8-ec3c42a7e5ec
+      - f1464a5f-e902-45ae-b5cb-4345db73e348
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -1908,7 +1976,7 @@ interactions:
       request-redirected:
       - 'true'
       x-ms-operation-id:
-      - e54d0899-890e-485a-ad2b-d36d330cb2c8
+      - 85c73c97-a615-4b4f-aa7c-44aa696bd768
     status:
       code: 200
       message: OK
@@ -1926,7 +1994,7 @@ interactions:
       User-Agent:
       - ms-fabric-cli-test/0.1.10
     method: GET
-    uri: https://api.fabric.microsoft.com/v1/operations/e54d0899-890e-485a-ad2b-d36d330cb2c8/result
+    uri: https://api.fabric.microsoft.com/v1/operations/85c73c97-a615-4b4f-aa7c-44aa696bd768/result
   response:
     body:
       string: '{"definition": {"parts": [{"path": "notebook-content.ipynb", "payload":
@@ -1943,11 +2011,11 @@ interactions:
       Content-Type:
       - application/json
       Date:
-      - Mon, 21 Apr 2025 10:00:48 GMT
+      - Tue, 22 Apr 2025 11:10:06 GMT
       Pragma:
       - no-cache
       RequestId:
-      - 8ed0639f-f6ed-43ff-9de0-542f2e0107ee
+      - 9e6c14ed-ec89-46e4-913d-e83ec8d4f6ab
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       Transfer-Encoding:
@@ -2566,9 +2634,15 @@ interactions:
         {"id": "d223f806-fa78-4381-bd24-f2a9e86e5ae5", "displayName": "fabriccli_WorkspacePerTestclass_2025-04-10-09-17-39",
         "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
         {"id": "403bb382-31df-4ca2-b348-f75ab0346891", "displayName": "fabclic35j78swke",
-        "description": "Created by fab", "type": "Workspace"}, {"id": "c35f2072-d18e-47c1-ae57-104e9b9c9af6",
-        "displayName": "fabriccli_WorkspacePerTestclass_000001", "description": "Created
-        by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"}]}'
+        "description": "Created by fab", "type": "Workspace"}, {"id": "43c6177c-c81e-41eb-bf0b-479bc5e3d5fe",
+        "displayName": "fabriccli_WorkspacePerTestclass_2025-04-21-12-05-34", "description":
+        "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "a5bf9a7c-071f-46f1-811d-c43b45507d96", "displayName": "testNoSpace",
+        "description": "", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "658e42c4-1734-4a12-8d3e-784f5cfebdbb", "displayName": "test with space",
+        "description": "", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "ce0027e3-1a84-4a3a-8c95-e16c937a8776", "displayName": "fabriccli_WorkspacePerTestclass_000001",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"}]}'
     headers:
       Access-Control-Expose-Headers:
       - RequestId
@@ -2577,15 +2651,15 @@ interactions:
       Content-Encoding:
       - gzip
       Content-Length:
-      - '10385'
+      - '10497'
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Mon, 21 Apr 2025 10:00:48 GMT
+      - Tue, 22 Apr 2025 11:10:06 GMT
       Pragma:
       - no-cache
       RequestId:
-      - 254cdcad-cb68-4432-b62b-20b9ac7fbc0a
+      - facf7965-b997-4ba9-abb6-c61c73cc05e5
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -2613,12 +2687,12 @@ interactions:
       User-Agent:
       - ms-fabric-cli-test/0.1.10
     method: GET
-    uri: https://api.fabric.microsoft.com/v1/workspaces/c35f2072-d18e-47c1-ae57-104e9b9c9af6/items
+    uri: https://api.fabric.microsoft.com/v1/workspaces/ce0027e3-1a84-4a3a-8c95-e16c937a8776/items
   response:
     body:
-      string: '{"value": [{"id": "b03ec742-fe49-409f-ae02-3ec1ade076d6", "type": "Notebook",
+      string: '{"value": [{"id": "6b65a7ef-1a9a-43e4-a311-2efbaff58a31", "type": "Notebook",
         "displayName": "fabcli000001", "description": "Created by fab", "workspaceId":
-        "c35f2072-d18e-47c1-ae57-104e9b9c9af6"}]}'
+        "ce0027e3-1a84-4a3a-8c95-e16c937a8776"}]}'
     headers:
       Access-Control-Expose-Headers:
       - RequestId
@@ -2627,15 +2701,15 @@ interactions:
       Content-Encoding:
       - gzip
       Content-Length:
-      - '177'
+      - '176'
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Mon, 21 Apr 2025 10:00:49 GMT
+      - Tue, 22 Apr 2025 11:10:07 GMT
       Pragma:
       - no-cache
       RequestId:
-      - 0dbf93a2-60eb-48a1-b4f3-d6e71a5134b8
+      - 06d37922-7f8a-4cdc-aab4-9b99fc11ddae
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -2668,7 +2742,7 @@ interactions:
       User-Agent:
       - ms-fabric-cli-test/0.1.10
     method: POST
-    uri: https://api.fabric.microsoft.com/v1/workspaces/c35f2072-d18e-47c1-ae57-104e9b9c9af6/items/b03ec742-fe49-409f-ae02-3ec1ade076d6/updateDefinition
+    uri: https://api.fabric.microsoft.com/v1/workspaces/ce0027e3-1a84-4a3a-8c95-e16c937a8776/items/6b65a7ef-1a9a-43e4-a311-2efbaff58a31/updateDefinition
   response:
     body:
       string: 'null'
@@ -2684,13 +2758,13 @@ interactions:
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Mon, 21 Apr 2025 10:00:48 GMT
+      - Tue, 22 Apr 2025 11:10:07 GMT
       Location:
-      - https://wabi-west-europe-redirect.analysis.windows.net/v1/operations/9b0fdf02-d789-4065-9311-039eb5ec06f9
+      - https://wabi-west-europe-redirect.analysis.windows.net/v1/operations/df39516b-477d-4446-83af-e86059518ff1
       Pragma:
       - no-cache
       RequestId:
-      - 0d7db68b-5122-4e3e-b229-1ac89327d4a4
+      - bcee57bc-e8f6-4a80-89d6-3da6b6a676e4
       Retry-After:
       - '20'
       Strict-Transport-Security:
@@ -2704,7 +2778,7 @@ interactions:
       request-redirected:
       - 'true'
       x-ms-operation-id:
-      - 9b0fdf02-d789-4065-9311-039eb5ec06f9
+      - df39516b-477d-4446-83af-e86059518ff1
     status:
       code: 202
       message: Accepted
@@ -2722,31 +2796,33 @@ interactions:
       User-Agent:
       - ms-fabric-cli-test/0.1.10
     method: GET
-    uri: https://api.fabric.microsoft.com/v1/operations/9b0fdf02-d789-4065-9311-039eb5ec06f9
+    uri: https://api.fabric.microsoft.com/v1/operations/df39516b-477d-4446-83af-e86059518ff1
   response:
     body:
-      string: '{"status": "Succeeded", "createdTimeUtc": "2025-04-21T10:00:49.5360973",
-        "lastUpdatedTimeUtc": "2025-04-21T10:00:49.9424142", "percentComplete": 100,
+      string: '{"status": "Running", "createdTimeUtc": "2025-04-22T11:10:08.1673902",
+        "lastUpdatedTimeUtc": "2025-04-22T11:10:08.1673902", "percentComplete": null,
         "error": null}'
     headers:
       Access-Control-Expose-Headers:
-      - RequestId,Location,x-ms-operation-id
+      - RequestId,Location,Retry-After,x-ms-operation-id
       Cache-Control:
       - no-store, must-revalidate, no-cache
       Content-Encoding:
       - gzip
       Content-Length:
-      - '130'
+      - '124'
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Mon, 21 Apr 2025 10:00:49 GMT
+      - Tue, 22 Apr 2025 11:10:08 GMT
       Location:
-      - https://wabi-west-europe-redirect.analysis.windows.net/v1/operations/9b0fdf02-d789-4065-9311-039eb5ec06f9/result
+      - https://wabi-west-europe-redirect.analysis.windows.net/v1/operations/df39516b-477d-4446-83af-e86059518ff1
       Pragma:
       - no-cache
       RequestId:
-      - 826ed705-8064-499a-b69e-7ee1aab027a6
+      - 38eee447-561b-4801-b1e0-fbd4d1760818
+      Retry-After:
+      - '20'
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -2758,7 +2834,7 @@ interactions:
       request-redirected:
       - 'true'
       x-ms-operation-id:
-      - 9b0fdf02-d789-4065-9311-039eb5ec06f9
+      - df39516b-477d-4446-83af-e86059518ff1
     status:
       code: 200
       message: OK
@@ -2776,12 +2852,178 @@ interactions:
       User-Agent:
       - ms-fabric-cli-test/0.1.10
     method: GET
-    uri: https://api.fabric.microsoft.com/v1/operations/9b0fdf02-d789-4065-9311-039eb5ec06f9/result
+    uri: https://api.fabric.microsoft.com/v1/operations/df39516b-477d-4446-83af-e86059518ff1
   response:
     body:
-      string: '{"id": "b03ec742-fe49-409f-ae02-3ec1ade076d6", "type": "Notebook",
+      string: '{"status": "Running", "createdTimeUtc": "2025-04-22T11:10:08.1673902",
+        "lastUpdatedTimeUtc": "2025-04-22T11:10:08.1673902", "percentComplete": null,
+        "error": null}'
+    headers:
+      Access-Control-Expose-Headers:
+      - RequestId,Location,Retry-After,x-ms-operation-id
+      Cache-Control:
+      - no-store, must-revalidate, no-cache
+      Content-Encoding:
+      - gzip
+      Content-Length:
+      - '124'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Tue, 22 Apr 2025 11:10:08 GMT
+      Location:
+      - https://wabi-west-europe-redirect.analysis.windows.net/v1/operations/df39516b-477d-4446-83af-e86059518ff1
+      Pragma:
+      - no-cache
+      RequestId:
+      - 248afc1c-7647-4c0d-b0c9-64c5664eca65
+      Retry-After:
+      - '20'
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      home-cluster-uri:
+      - https://wabi-west-europe-redirect.analysis.windows.net/
+      request-redirected:
+      - 'true'
+      x-ms-operation-id:
+      - df39516b-477d-4446-83af-e86059518ff1
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test/0.1.10
+    method: GET
+    uri: https://api.fabric.microsoft.com/v1/operations/df39516b-477d-4446-83af-e86059518ff1
+  response:
+    body:
+      string: '{"status": "Running", "createdTimeUtc": "2025-04-22T11:10:08.1673902",
+        "lastUpdatedTimeUtc": "2025-04-22T11:10:08.1673902", "percentComplete": null,
+        "error": null}'
+    headers:
+      Access-Control-Expose-Headers:
+      - RequestId,Location,Retry-After,x-ms-operation-id
+      Cache-Control:
+      - no-store, must-revalidate, no-cache
+      Content-Encoding:
+      - gzip
+      Content-Length:
+      - '124'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Tue, 22 Apr 2025 11:10:08 GMT
+      Location:
+      - https://wabi-west-europe-redirect.analysis.windows.net/v1/operations/df39516b-477d-4446-83af-e86059518ff1
+      Pragma:
+      - no-cache
+      RequestId:
+      - 9bca559b-c043-4e18-b985-e91d65def852
+      Retry-After:
+      - '20'
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      home-cluster-uri:
+      - https://wabi-west-europe-redirect.analysis.windows.net/
+      request-redirected:
+      - 'true'
+      x-ms-operation-id:
+      - df39516b-477d-4446-83af-e86059518ff1
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test/0.1.10
+    method: GET
+    uri: https://api.fabric.microsoft.com/v1/operations/df39516b-477d-4446-83af-e86059518ff1
+  response:
+    body:
+      string: '{"status": "Succeeded", "createdTimeUtc": "2025-04-22T11:10:08.1673902",
+        "lastUpdatedTimeUtc": "2025-04-22T11:10:10.4486505", "percentComplete": 100,
+        "error": null}'
+    headers:
+      Access-Control-Expose-Headers:
+      - RequestId,Location,x-ms-operation-id
+      Cache-Control:
+      - no-store, must-revalidate, no-cache
+      Content-Encoding:
+      - gzip
+      Content-Length:
+      - '131'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Tue, 22 Apr 2025 11:10:10 GMT
+      Location:
+      - https://wabi-west-europe-redirect.analysis.windows.net/v1/operations/df39516b-477d-4446-83af-e86059518ff1/result
+      Pragma:
+      - no-cache
+      RequestId:
+      - 53565d1b-c87f-4d10-aedd-e9a4b6e9de51
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      home-cluster-uri:
+      - https://wabi-west-europe-redirect.analysis.windows.net/
+      request-redirected:
+      - 'true'
+      x-ms-operation-id:
+      - df39516b-477d-4446-83af-e86059518ff1
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test/0.1.10
+    method: GET
+    uri: https://api.fabric.microsoft.com/v1/operations/df39516b-477d-4446-83af-e86059518ff1/result
+  response:
+    body:
+      string: '{"id": "6b65a7ef-1a9a-43e4-a311-2efbaff58a31", "type": "Notebook",
         "displayName": "fabcli000001", "description": "Created by fab", "workspaceId":
-        "c35f2072-d18e-47c1-ae57-104e9b9c9af6"}'
+        "ce0027e3-1a84-4a3a-8c95-e16c937a8776"}'
     headers:
       Access-Control-Expose-Headers:
       - RequestId
@@ -2792,11 +3034,11 @@ interactions:
       Content-Type:
       - application/json
       Date:
-      - Mon, 21 Apr 2025 10:00:50 GMT
+      - Tue, 22 Apr 2025 11:10:11 GMT
       Pragma:
       - no-cache
       RequestId:
-      - cd761dec-82d2-49a3-85ac-4388b2a16023
+      - c7b7aba7-a1cd-4cbb-bbc5-223da46e0dfc
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       Transfer-Encoding:
@@ -3415,9 +3657,15 @@ interactions:
         {"id": "d223f806-fa78-4381-bd24-f2a9e86e5ae5", "displayName": "fabriccli_WorkspacePerTestclass_2025-04-10-09-17-39",
         "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
         {"id": "403bb382-31df-4ca2-b348-f75ab0346891", "displayName": "fabclic35j78swke",
-        "description": "Created by fab", "type": "Workspace"}, {"id": "c35f2072-d18e-47c1-ae57-104e9b9c9af6",
-        "displayName": "fabriccli_WorkspacePerTestclass_000001", "description": "Created
-        by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"}]}'
+        "description": "Created by fab", "type": "Workspace"}, {"id": "43c6177c-c81e-41eb-bf0b-479bc5e3d5fe",
+        "displayName": "fabriccli_WorkspacePerTestclass_2025-04-21-12-05-34", "description":
+        "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "a5bf9a7c-071f-46f1-811d-c43b45507d96", "displayName": "testNoSpace",
+        "description": "", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "658e42c4-1734-4a12-8d3e-784f5cfebdbb", "displayName": "test with space",
+        "description": "", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "ce0027e3-1a84-4a3a-8c95-e16c937a8776", "displayName": "fabriccli_WorkspacePerTestclass_000001",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"}]}'
     headers:
       Access-Control-Expose-Headers:
       - RequestId
@@ -3426,15 +3674,15 @@ interactions:
       Content-Encoding:
       - gzip
       Content-Length:
-      - '10385'
+      - '10497'
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Mon, 21 Apr 2025 10:00:50 GMT
+      - Tue, 22 Apr 2025 11:10:11 GMT
       Pragma:
       - no-cache
       RequestId:
-      - fb4eced6-c0ca-4160-bf0a-565449ee7056
+      - 6569e1cb-8e5b-4f7d-b27c-8dc9f1ab2b8c
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -3462,12 +3710,12 @@ interactions:
       User-Agent:
       - ms-fabric-cli-test/0.1.10
     method: GET
-    uri: https://api.fabric.microsoft.com/v1/workspaces/c35f2072-d18e-47c1-ae57-104e9b9c9af6/items
+    uri: https://api.fabric.microsoft.com/v1/workspaces/ce0027e3-1a84-4a3a-8c95-e16c937a8776/items
   response:
     body:
-      string: '{"value": [{"id": "b03ec742-fe49-409f-ae02-3ec1ade076d6", "type": "Notebook",
+      string: '{"value": [{"id": "6b65a7ef-1a9a-43e4-a311-2efbaff58a31", "type": "Notebook",
         "displayName": "fabcli000001", "description": "Created by fab", "workspaceId":
-        "c35f2072-d18e-47c1-ae57-104e9b9c9af6"}]}'
+        "ce0027e3-1a84-4a3a-8c95-e16c937a8776"}]}'
     headers:
       Access-Control-Expose-Headers:
       - RequestId
@@ -3476,15 +3724,15 @@ interactions:
       Content-Encoding:
       - gzip
       Content-Length:
-      - '177'
+      - '176'
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Mon, 21 Apr 2025 10:00:51 GMT
+      - Tue, 22 Apr 2025 11:10:11 GMT
       Pragma:
       - no-cache
       RequestId:
-      - ab200f6c-3b27-4255-99db-73ea914046ed
+      - 47272b20-0200-43a3-9e12-dad6d55390d9
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -3514,7 +3762,7 @@ interactions:
       User-Agent:
       - ms-fabric-cli-test/0.1.10
     method: DELETE
-    uri: https://api.fabric.microsoft.com/v1/workspaces/c35f2072-d18e-47c1-ae57-104e9b9c9af6/items/b03ec742-fe49-409f-ae02-3ec1ade076d6
+    uri: https://api.fabric.microsoft.com/v1/workspaces/ce0027e3-1a84-4a3a-8c95-e16c937a8776/items/6b65a7ef-1a9a-43e4-a311-2efbaff58a31
   response:
     body:
       string: ''
@@ -3530,11 +3778,11 @@ interactions:
       Content-Type:
       - application/octet-stream
       Date:
-      - Mon, 21 Apr 2025 10:00:50 GMT
+      - Tue, 22 Apr 2025 11:10:11 GMT
       Pragma:
       - no-cache
       RequestId:
-      - 2222ceb8-90d1-4424-a3a2-a92d596e8760
+      - 319b8f1e-7b69-457f-8b3e-fae738f4ffba
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:

@@ -602,9 +602,15 @@ interactions:
         {"id": "d223f806-fa78-4381-bd24-f2a9e86e5ae5", "displayName": "fabriccli_WorkspacePerTestclass_2025-04-10-09-17-39",
         "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
         {"id": "403bb382-31df-4ca2-b348-f75ab0346891", "displayName": "fabclic35j78swke",
-        "description": "Created by fab", "type": "Workspace"}, {"id": "c35f2072-d18e-47c1-ae57-104e9b9c9af6",
-        "displayName": "fabriccli_WorkspacePerTestclass_000001", "description": "Created
-        by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"}]}'
+        "description": "Created by fab", "type": "Workspace"}, {"id": "43c6177c-c81e-41eb-bf0b-479bc5e3d5fe",
+        "displayName": "fabriccli_WorkspacePerTestclass_2025-04-21-12-05-34", "description":
+        "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "a5bf9a7c-071f-46f1-811d-c43b45507d96", "displayName": "testNoSpace",
+        "description": "", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "658e42c4-1734-4a12-8d3e-784f5cfebdbb", "displayName": "test with space",
+        "description": "", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "ce0027e3-1a84-4a3a-8c95-e16c937a8776", "displayName": "fabriccli_WorkspacePerTestclass_000001",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"}]}'
     headers:
       Access-Control-Expose-Headers:
       - RequestId
@@ -613,15 +619,15 @@ interactions:
       Content-Encoding:
       - gzip
       Content-Length:
-      - '10385'
+      - '10497'
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Mon, 21 Apr 2025 10:01:19 GMT
+      - Tue, 22 Apr 2025 11:10:29 GMT
       Pragma:
       - no-cache
       RequestId:
-      - 573217b6-3ba6-487c-b211-cdb207b658ed
+      - 2bd61640-6a9b-4115-8551-eb7df40b1f4b
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -649,7 +655,7 @@ interactions:
       User-Agent:
       - ms-fabric-cli-test/0.1.10
     method: GET
-    uri: https://api.fabric.microsoft.com/v1/workspaces/c35f2072-d18e-47c1-ae57-104e9b9c9af6/items
+    uri: https://api.fabric.microsoft.com/v1/workspaces/ce0027e3-1a84-4a3a-8c95-e16c937a8776/items
   response:
     body:
       string: '{"value": []}'
@@ -665,11 +671,11 @@ interactions:
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Mon, 21 Apr 2025 10:01:21 GMT
+      - Tue, 22 Apr 2025 11:10:29 GMT
       Pragma:
       - no-cache
       RequestId:
-      - af619a4b-25aa-4643-a7f4-d4da5e3f2ab6
+      - 0fe685d3-465a-4604-bb24-6aeb3dbe9975
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -697,7 +703,7 @@ interactions:
       User-Agent:
       - ms-fabric-cli-test/0.1.10
     method: GET
-    uri: https://api.fabric.microsoft.com/v1/workspaces/c35f2072-d18e-47c1-ae57-104e9b9c9af6/items
+    uri: https://api.fabric.microsoft.com/v1/workspaces/ce0027e3-1a84-4a3a-8c95-e16c937a8776/items
   response:
     body:
       string: '{"value": []}'
@@ -713,11 +719,11 @@ interactions:
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Mon, 21 Apr 2025 10:01:23 GMT
+      - Tue, 22 Apr 2025 11:10:30 GMT
       Pragma:
       - no-cache
       RequestId:
-      - 0def8ad8-b680-4327-8f24-4fda7365a95f
+      - 186ac8d7-9fba-49f8-b7c1-50444afdb296
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -761,7 +767,7 @@ interactions:
       User-Agent:
       - ms-fabric-cli-test/0.1.10
     method: POST
-    uri: https://api.fabric.microsoft.com/v1/workspaces/c35f2072-d18e-47c1-ae57-104e9b9c9af6/semanticModels
+    uri: https://api.fabric.microsoft.com/v1/workspaces/ce0027e3-1a84-4a3a-8c95-e16c937a8776/semanticModels
   response:
     body:
       string: 'null'
@@ -777,13 +783,13 @@ interactions:
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Mon, 21 Apr 2025 10:01:24 GMT
+      - Tue, 22 Apr 2025 11:10:30 GMT
       Location:
-      - https://wabi-west-europe-redirect.analysis.windows.net/v1/operations/e9af312d-21f6-41e0-a332-9da101d0ec46
+      - https://wabi-west-europe-redirect.analysis.windows.net/v1/operations/3f93fa2e-26b2-48a9-9bb3-f5e14637567d
       Pragma:
       - no-cache
       RequestId:
-      - 6246a96d-407c-4ff9-b060-443789e5e1dd
+      - 8716e253-5881-4ae1-9b71-774ca3a6c541
       Retry-After:
       - '20'
       Strict-Transport-Security:
@@ -797,7 +803,7 @@ interactions:
       request-redirected:
       - 'true'
       x-ms-operation-id:
-      - e9af312d-21f6-41e0-a332-9da101d0ec46
+      - 3f93fa2e-26b2-48a9-9bb3-f5e14637567d
     status:
       code: 202
       message: Accepted
@@ -815,11 +821,11 @@ interactions:
       User-Agent:
       - ms-fabric-cli-test/0.1.10
     method: GET
-    uri: https://api.fabric.microsoft.com/v1/operations/e9af312d-21f6-41e0-a332-9da101d0ec46
+    uri: https://api.fabric.microsoft.com/v1/operations/3f93fa2e-26b2-48a9-9bb3-f5e14637567d
   response:
     body:
-      string: '{"status": "Running", "createdTimeUtc": "2025-04-21T10:01:24.7082043",
-        "lastUpdatedTimeUtc": "2025-04-21T10:01:24.7082043", "percentComplete": null,
+      string: '{"status": "Running", "createdTimeUtc": "2025-04-22T11:10:31.0113602",
+        "lastUpdatedTimeUtc": "2025-04-22T11:10:31.0113602", "percentComplete": null,
         "error": null}'
     headers:
       Access-Control-Expose-Headers:
@@ -829,17 +835,17 @@ interactions:
       Content-Encoding:
       - gzip
       Content-Length:
-      - '123'
+      - '122'
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Mon, 21 Apr 2025 10:01:24 GMT
+      - Tue, 22 Apr 2025 11:10:31 GMT
       Location:
-      - https://wabi-west-europe-redirect.analysis.windows.net/v1/operations/e9af312d-21f6-41e0-a332-9da101d0ec46
+      - https://wabi-west-europe-redirect.analysis.windows.net/v1/operations/3f93fa2e-26b2-48a9-9bb3-f5e14637567d
       Pragma:
       - no-cache
       RequestId:
-      - 0e274d71-e1c9-4169-8c80-390b06cdc49e
+      - 62836ca5-e889-459a-854b-ea7bada46c53
       Retry-After:
       - '20'
       Strict-Transport-Security:
@@ -853,7 +859,7 @@ interactions:
       request-redirected:
       - 'true'
       x-ms-operation-id:
-      - e9af312d-21f6-41e0-a332-9da101d0ec46
+      - 3f93fa2e-26b2-48a9-9bb3-f5e14637567d
     status:
       code: 200
       message: OK
@@ -871,11 +877,11 @@ interactions:
       User-Agent:
       - ms-fabric-cli-test/0.1.10
     method: GET
-    uri: https://api.fabric.microsoft.com/v1/operations/e9af312d-21f6-41e0-a332-9da101d0ec46
+    uri: https://api.fabric.microsoft.com/v1/operations/3f93fa2e-26b2-48a9-9bb3-f5e14637567d
   response:
     body:
-      string: '{"status": "Running", "createdTimeUtc": "2025-04-21T10:01:24.7082043",
-        "lastUpdatedTimeUtc": "2025-04-21T10:01:24.7082043", "percentComplete": null,
+      string: '{"status": "Running", "createdTimeUtc": "2025-04-22T11:10:31.0113602",
+        "lastUpdatedTimeUtc": "2025-04-22T11:10:31.0113602", "percentComplete": null,
         "error": null}'
     headers:
       Access-Control-Expose-Headers:
@@ -885,17 +891,17 @@ interactions:
       Content-Encoding:
       - gzip
       Content-Length:
-      - '123'
+      - '122'
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Mon, 21 Apr 2025 10:01:25 GMT
+      - Tue, 22 Apr 2025 11:10:30 GMT
       Location:
-      - https://wabi-west-europe-redirect.analysis.windows.net/v1/operations/e9af312d-21f6-41e0-a332-9da101d0ec46
+      - https://wabi-west-europe-redirect.analysis.windows.net/v1/operations/3f93fa2e-26b2-48a9-9bb3-f5e14637567d
       Pragma:
       - no-cache
       RequestId:
-      - f1b27d49-c359-47fd-bc34-4652ba9e195e
+      - f6b4aa45-689b-497c-93d4-a8d15a3f9f10
       Retry-After:
       - '20'
       Strict-Transport-Security:
@@ -909,7 +915,7 @@ interactions:
       request-redirected:
       - 'true'
       x-ms-operation-id:
-      - e9af312d-21f6-41e0-a332-9da101d0ec46
+      - 3f93fa2e-26b2-48a9-9bb3-f5e14637567d
     status:
       code: 200
       message: OK
@@ -927,11 +933,11 @@ interactions:
       User-Agent:
       - ms-fabric-cli-test/0.1.10
     method: GET
-    uri: https://api.fabric.microsoft.com/v1/operations/e9af312d-21f6-41e0-a332-9da101d0ec46
+    uri: https://api.fabric.microsoft.com/v1/operations/3f93fa2e-26b2-48a9-9bb3-f5e14637567d
   response:
     body:
-      string: '{"status": "Running", "createdTimeUtc": "2025-04-21T10:01:24.7082043",
-        "lastUpdatedTimeUtc": "2025-04-21T10:01:24.7082043", "percentComplete": null,
+      string: '{"status": "Running", "createdTimeUtc": "2025-04-22T11:10:31.0113602",
+        "lastUpdatedTimeUtc": "2025-04-22T11:10:31.0113602", "percentComplete": null,
         "error": null}'
     headers:
       Access-Control-Expose-Headers:
@@ -941,17 +947,17 @@ interactions:
       Content-Encoding:
       - gzip
       Content-Length:
-      - '123'
+      - '122'
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Mon, 21 Apr 2025 10:01:26 GMT
+      - Tue, 22 Apr 2025 11:10:31 GMT
       Location:
-      - https://wabi-west-europe-redirect.analysis.windows.net/v1/operations/e9af312d-21f6-41e0-a332-9da101d0ec46
+      - https://wabi-west-europe-redirect.analysis.windows.net/v1/operations/3f93fa2e-26b2-48a9-9bb3-f5e14637567d
       Pragma:
       - no-cache
       RequestId:
-      - 8736767f-2da9-4309-b701-1381f71c04ed
+      - c2abcacd-88e1-4e00-9a69-34d3908a0278
       Retry-After:
       - '20'
       Strict-Transport-Security:
@@ -965,7 +971,7 @@ interactions:
       request-redirected:
       - 'true'
       x-ms-operation-id:
-      - e9af312d-21f6-41e0-a332-9da101d0ec46
+      - 3f93fa2e-26b2-48a9-9bb3-f5e14637567d
     status:
       code: 200
       message: OK
@@ -983,11 +989,11 @@ interactions:
       User-Agent:
       - ms-fabric-cli-test/0.1.10
     method: GET
-    uri: https://api.fabric.microsoft.com/v1/operations/e9af312d-21f6-41e0-a332-9da101d0ec46
+    uri: https://api.fabric.microsoft.com/v1/operations/3f93fa2e-26b2-48a9-9bb3-f5e14637567d
   response:
     body:
-      string: '{"status": "Running", "createdTimeUtc": "2025-04-21T10:01:24.7082043",
-        "lastUpdatedTimeUtc": "2025-04-21T10:01:24.7082043", "percentComplete": null,
+      string: '{"status": "Running", "createdTimeUtc": "2025-04-22T11:10:31.0113602",
+        "lastUpdatedTimeUtc": "2025-04-22T11:10:31.0113602", "percentComplete": null,
         "error": null}'
     headers:
       Access-Control-Expose-Headers:
@@ -997,17 +1003,17 @@ interactions:
       Content-Encoding:
       - gzip
       Content-Length:
-      - '123'
+      - '122'
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Mon, 21 Apr 2025 10:01:28 GMT
+      - Tue, 22 Apr 2025 11:10:33 GMT
       Location:
-      - https://wabi-west-europe-redirect.analysis.windows.net/v1/operations/e9af312d-21f6-41e0-a332-9da101d0ec46
+      - https://wabi-west-europe-redirect.analysis.windows.net/v1/operations/3f93fa2e-26b2-48a9-9bb3-f5e14637567d
       Pragma:
       - no-cache
       RequestId:
-      - 1bd74c7f-d935-4421-b55e-b5f2d3338191
+      - a8517d06-d60b-4b7e-a209-2ac403e2cb90
       Retry-After:
       - '20'
       Strict-Transport-Security:
@@ -1021,7 +1027,7 @@ interactions:
       request-redirected:
       - 'true'
       x-ms-operation-id:
-      - e9af312d-21f6-41e0-a332-9da101d0ec46
+      - 3f93fa2e-26b2-48a9-9bb3-f5e14637567d
     status:
       code: 200
       message: OK
@@ -1039,11 +1045,11 @@ interactions:
       User-Agent:
       - ms-fabric-cli-test/0.1.10
     method: GET
-    uri: https://api.fabric.microsoft.com/v1/operations/e9af312d-21f6-41e0-a332-9da101d0ec46
+    uri: https://api.fabric.microsoft.com/v1/operations/3f93fa2e-26b2-48a9-9bb3-f5e14637567d
   response:
     body:
-      string: '{"status": "Running", "createdTimeUtc": "2025-04-21T10:01:24.7082043",
-        "lastUpdatedTimeUtc": "2025-04-21T10:01:24.7082043", "percentComplete": null,
+      string: '{"status": "Running", "createdTimeUtc": "2025-04-22T11:10:31.0113602",
+        "lastUpdatedTimeUtc": "2025-04-22T11:10:31.0113602", "percentComplete": null,
         "error": null}'
     headers:
       Access-Control-Expose-Headers:
@@ -1053,17 +1059,17 @@ interactions:
       Content-Encoding:
       - gzip
       Content-Length:
-      - '123'
+      - '122'
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Mon, 21 Apr 2025 10:01:32 GMT
+      - Tue, 22 Apr 2025 11:10:36 GMT
       Location:
-      - https://wabi-west-europe-redirect.analysis.windows.net/v1/operations/e9af312d-21f6-41e0-a332-9da101d0ec46
+      - https://wabi-west-europe-redirect.analysis.windows.net/v1/operations/3f93fa2e-26b2-48a9-9bb3-f5e14637567d
       Pragma:
       - no-cache
       RequestId:
-      - 3ff59cb6-672f-4505-b9b2-fc8e8b43fd49
+      - 0fa6b72e-e09a-4468-a598-131e2b2a8132
       Retry-After:
       - '20'
       Strict-Transport-Security:
@@ -1077,7 +1083,7 @@ interactions:
       request-redirected:
       - 'true'
       x-ms-operation-id:
-      - e9af312d-21f6-41e0-a332-9da101d0ec46
+      - 3f93fa2e-26b2-48a9-9bb3-f5e14637567d
     status:
       code: 200
       message: OK
@@ -1095,11 +1101,11 @@ interactions:
       User-Agent:
       - ms-fabric-cli-test/0.1.10
     method: GET
-    uri: https://api.fabric.microsoft.com/v1/operations/e9af312d-21f6-41e0-a332-9da101d0ec46
+    uri: https://api.fabric.microsoft.com/v1/operations/3f93fa2e-26b2-48a9-9bb3-f5e14637567d
   response:
     body:
-      string: '{"status": "Succeeded", "createdTimeUtc": "2025-04-21T10:01:24.7082043",
-        "lastUpdatedTimeUtc": "2025-04-21T10:01:36.708295", "percentComplete": 100,
+      string: '{"status": "Succeeded", "createdTimeUtc": "2025-04-22T11:10:31.0113602",
+        "lastUpdatedTimeUtc": "2025-04-22T11:10:41.8552013", "percentComplete": 100,
         "error": null}'
     headers:
       Access-Control-Expose-Headers:
@@ -1109,17 +1115,17 @@ interactions:
       Content-Encoding:
       - gzip
       Content-Length:
-      - '131'
+      - '130'
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Mon, 21 Apr 2025 10:01:40 GMT
+      - Tue, 22 Apr 2025 11:10:45 GMT
       Location:
-      - https://wabi-west-europe-redirect.analysis.windows.net/v1/operations/e9af312d-21f6-41e0-a332-9da101d0ec46/result
+      - https://wabi-west-europe-redirect.analysis.windows.net/v1/operations/3f93fa2e-26b2-48a9-9bb3-f5e14637567d/result
       Pragma:
       - no-cache
       RequestId:
-      - 039e2598-0e1c-4596-9572-159b71a2f7f6
+      - 87e23e0c-e276-476c-89a1-628bbdc4ece7
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -1131,7 +1137,7 @@ interactions:
       request-redirected:
       - 'true'
       x-ms-operation-id:
-      - e9af312d-21f6-41e0-a332-9da101d0ec46
+      - 3f93fa2e-26b2-48a9-9bb3-f5e14637567d
     status:
       code: 200
       message: OK
@@ -1149,11 +1155,11 @@ interactions:
       User-Agent:
       - ms-fabric-cli-test/0.1.10
     method: GET
-    uri: https://api.fabric.microsoft.com/v1/operations/e9af312d-21f6-41e0-a332-9da101d0ec46/result
+    uri: https://api.fabric.microsoft.com/v1/operations/3f93fa2e-26b2-48a9-9bb3-f5e14637567d/result
   response:
     body:
-      string: '{"id": "a0a76d59-054f-47ad-aa18-9c3ab16114b8", "type": "SemanticModel",
-        "displayName": "fabcli000001_auto", "description": "", "workspaceId": "c35f2072-d18e-47c1-ae57-104e9b9c9af6"}'
+      string: '{"id": "b1763b1a-13d3-4cfb-bfa7-d8806a1f4694", "type": "SemanticModel",
+        "displayName": "fabcli000001_auto", "description": "", "workspaceId": "ce0027e3-1a84-4a3a-8c95-e16c937a8776"}'
     headers:
       Access-Control-Expose-Headers:
       - RequestId
@@ -1164,11 +1170,11 @@ interactions:
       Content-Type:
       - application/json
       Date:
-      - Mon, 21 Apr 2025 10:01:41 GMT
+      - Tue, 22 Apr 2025 11:10:44 GMT
       Pragma:
       - no-cache
       RequestId:
-      - b70419a9-e1a3-4f73-8bfc-71e4fed25ad5
+      - 67573664-af89-4be2-89b8-876c6d99ca1a
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       Transfer-Encoding:
@@ -1186,7 +1192,7 @@ interactions:
       message: OK
 - request:
     body: '{"description": "Created by fab", "displayName": "fabcli000001", "type":
-      "Report", "definition": {"parts": [{"path": "definition.pbir", "payload": "eyJ2ZXJzaW9uIjogIjQuMCIsICJkYXRhc2V0UmVmZXJlbmNlIjogeyJieVBhdGgiOiBudWxsLCAiYnlDb25uZWN0aW9uIjogeyJjb25uZWN0aW9uU3RyaW5nIjogIkRhdGEgU291cmNlPXBvd2VyYmk6Ly9hcGkucG93ZXJiaS5jb20vdjEuMC9teW9yZy9ta2RpcjtJbml0aWFsIENhdGFsb2c9cjM7SW50ZWdyYXRlZCBTZWN1cml0eT1DbGFpbXNUb2tlbiIsICJwYmlTZXJ2aWNlTW9kZWxJZCI6IG51bGwsICJwYmlNb2RlbFZpcnR1YWxTZXJ2ZXJOYW1lIjogInNvYmVfd293dmlydHVhbHNlcnZlciIsICJwYmlNb2RlbERhdGFiYXNlTmFtZSI6ICJhMGE3NmQ1OS0wNTRmLTQ3YWQtYWExOC05YzNhYjE2MTE0YjgiLCAibmFtZSI6ICJFbnRpdHlEYXRhU291cmNlIiwgImNvbm5lY3Rpb25UeXBlIjogInBiaVNlcnZpY2VYbWxhU3R5bGVMaXZlIn19fQ==",
+      "Report", "definition": {"parts": [{"path": "definition.pbir", "payload": "eyJ2ZXJzaW9uIjogIjQuMCIsICJkYXRhc2V0UmVmZXJlbmNlIjogeyJieVBhdGgiOiBudWxsLCAiYnlDb25uZWN0aW9uIjogeyJjb25uZWN0aW9uU3RyaW5nIjogIkRhdGEgU291cmNlPXBvd2VyYmk6Ly9hcGkucG93ZXJiaS5jb20vdjEuMC9teW9yZy9ta2RpcjtJbml0aWFsIENhdGFsb2c9cjM7SW50ZWdyYXRlZCBTZWN1cml0eT1DbGFpbXNUb2tlbiIsICJwYmlTZXJ2aWNlTW9kZWxJZCI6IG51bGwsICJwYmlNb2RlbFZpcnR1YWxTZXJ2ZXJOYW1lIjogInNvYmVfd293dmlydHVhbHNlcnZlciIsICJwYmlNb2RlbERhdGFiYXNlTmFtZSI6ICJiMTc2M2IxYS0xM2QzLTRjZmItYmZhNy1kODgwNmExZjQ2OTQiLCAibmFtZSI6ICJFbnRpdHlEYXRhU291cmNlIiwgImNvbm5lY3Rpb25UeXBlIjogInBiaVNlcnZpY2VYbWxhU3R5bGVMaXZlIn19fQ==",
       "payloadType": "InlineBase64"}, {"path": ".platform", "payload": "ew0KICAiJHNjaGVtYSI6ICJodHRwczovL2RldmVsb3Blci5taWNyb3NvZnQuY29tL2pzb24tc2NoZW1hcy9mYWJyaWMvZ2l0SW50ZWdyYXRpb24vcGxhdGZvcm1Qcm9wZXJ0aWVzLzIuMC4wL3NjaGVtYS5qc29uIiwNCiAgIm1ldGFkYXRhIjogew0KICAgICJ0eXBlIjogIlJlcG9ydCIsDQogICAgImRpc3BsYXlOYW1lIjogIkJsYW5rIg0KICB9LA0KICAiY29uZmlnIjogew0KICAgICJ2ZXJzaW9uIjogIjIuMCIsDQogICAgImxvZ2ljYWxJZCI6ICJhZWMxMGVhMS00Mjg3LTQ4ZmUtODczZC1jM2FlMzg3NWY4MDEiDQogIH0NCn0=",
       "payloadType": "InlineBase64"}, {"path": "StaticResources/SharedResources/BaseThemes/CY24SU10.json",
       "payload": "ew0KICAibmFtZSI6ICJDWTI0U1UxMCIsDQogICJkYXRhQ29sb3JzIjogWw0KICAgICIjMTE4REZGIiwNCiAgICAiIzEyMjM5RSIsDQogICAgIiNFNjZDMzciLA0KICAgICIjNkIwMDdCIiwNCiAgICAiI0UwNDRBNyIsDQogICAgIiM3NDRFQzIiLA0KICAgICIjRDlCMzAwIiwNCiAgICAiI0Q2NDU1MCIsDQogICAgIiMxOTcyNzgiLA0KICAgICIjMUFBQjQwIiwNCiAgICAiIzE1QzZGNCIsDQogICAgIiM0MDkyRkYiLA0KICAgICIjRkZBMDU4IiwNCiAgICAiI0JFNURDOSIsDQogICAgIiNGNDcyRDAiLA0KICAgICIjQjVBMUZGIiwNCiAgICAiI0M0QTIwMCIsDQogICAgIiNGRjgwODAiLA0KICAgICIjMDBEQkJDIiwNCiAgICAiIzVCRDY2NyIsDQogICAgIiMwMDkxRDUiLA0KICAgICIjNDY2OEM1IiwNCiAgICAiI0ZGNjMwMCIsDQogICAgIiM5OTAwOEEiLA0KICAgICIjRUMwMDhDIiwNCiAgICAiIzUzMzI4NSIsDQogICAgIiM5OTcwMEEiLA0KICAgICIjRkY0MTQxIiwNCiAgICAiIzFGOUE4NSIsDQogICAgIiMyNTg5MUMiLA0KICAgICIjMDA1N0EyIiwNCiAgICAiIzAwMjA1MCIsDQogICAgIiNDOTRGMEYiLA0KICAgICIjNDUwRjU0IiwNCiAgICAiI0I2MDA2NCIsDQogICAgIiMzNDEyNEYiLA0KICAgICIjNkE1QTI5IiwNCiAgICAiIzFBQUI0MCIsDQogICAgIiNCQTE0MUEiLA0KICAgICIjMEMzRDM3IiwNCiAgICAiIzBCNTExRiINCiAgXSwNCiAgImZvcmVncm91bmQiOiAiIzI1MjQyMyIsDQogICJmb3JlZ3JvdW5kTmV1dHJhbFNlY29uZGFyeSI6ICIjNjA1RTVDIiwNCiAgImZvcmVncm91bmROZXV0cmFsVGVydGlhcnkiOiAiI0IzQjBBRCIsDQogICJiYWNrZ3JvdW5kIjogIiNGRkZGRkYiLA0KICAiYmFja2dyb3VuZExpZ2h0IjogIiNGM0YyRjEiLA0KICAiYmFja2dyb3VuZE5ldXRyYWwiOiAiI0M4QzZDNCIsDQogICJ0YWJsZUFjY2VudCI6ICIjMTE4REZGIiwNCiAgImdvb2QiOiAiIzFBQUI0MCIsDQogICJuZXV0cmFsIjogIiNEOUIzMDAiLA0KICAiYmFkIjogIiNENjQ1NTQiLA0KICAibWF4aW11bSI6ICIjMTE4REZGIiwNCiAgImNlbnRlciI6ICIjRDlCMzAwIiwNCiAgIm1pbmltdW0iOiAiI0RFRUZGRiIsDQogICJudWxsIjogIiNGRjdGNDgiLA0KICAiaHlwZXJsaW5rIjogIiMwMDc4ZDQiLA0KICAidmlzaXRlZEh5cGVybGluayI6ICIjMDA3OGQ0IiwNCiAgInRleHRDbGFzc2VzIjogew0KICAgICJjYWxsb3V0Ijogew0KICAgICAgImZvbnRTaXplIjogNDUsDQogICAgICAiZm9udEZhY2UiOiAiRElOIiwNCiAgICAgICJjb2xvciI6ICIjMjUyNDIzIg0KICAgIH0sDQogICAgInRpdGxlIjogew0KICAgICAgImZvbnRTaXplIjogMTIsDQogICAgICAiZm9udEZhY2UiOiAiRElOIiwNCiAgICAgICJjb2xvciI6ICIjMjUyNDIzIg0KICAgIH0sDQogICAgImhlYWRlciI6IHsNCiAgICAgICJmb250U2l6ZSI6IDEyLA0KICAgICAgImZvbnRGYWNlIjogIlNlZ29lIFVJIFNlbWlib2xkIiwNCiAgICAgICJjb2xvciI6ICIjMjUyNDIzIg0KICAgIH0sDQogICAgImxhYmVsIjogew0KICAgICAgImZvbnRTaXplIjogMTAsDQogICAgICAiZm9udEZhY2UiOiAiU2Vnb2UgVUkiLA0KICAgICAgImNvbG9yIjogIiMyNTI0MjMiDQogICAgfQ0KICB9LA0KICAidmlzdWFsU3R5bGVzIjogew0KICAgICIqIjogew0KICAgICAgIioiOiB7DQogICAgICAgICIqIjogWw0KICAgICAgICAgIHsNCiAgICAgICAgICAgICJ3b3JkV3JhcCI6IHRydWUNCiAgICAgICAgICB9DQogICAgICAgIF0sDQogICAgICAgICJsaW5lIjogWw0KICAgICAgICAgIHsNCiAgICAgICAgICAgICJ0cmFuc3BhcmVuY3kiOiAwDQogICAgICAgICAgfQ0KICAgICAgICBdLA0KICAgICAgICAib3V0bGluZSI6IFsNCiAgICAgICAgICB7DQogICAgICAgICAgICAidHJhbnNwYXJlbmN5IjogMA0KICAgICAgICAgIH0NCiAgICAgICAgXSwNCiAgICAgICAgInBsb3RBcmVhIjogWw0KICAgICAgICAgIHsNCiAgICAgICAgICAgICJ0cmFuc3BhcmVuY3kiOiAwDQogICAgICAgICAgfQ0KICAgICAgICBdLA0KICAgICAgICAiY2F0ZWdvcnlBeGlzIjogWw0KICAgICAgICAgIHsNCiAgICAgICAgICAgICJzaG93QXhpc1RpdGxlIjogdHJ1ZSwNCiAgICAgICAgICAgICJncmlkbGluZVN0eWxlIjogImRvdHRlZCIsDQogICAgICAgICAgICAiY29uY2F0ZW5hdGVMYWJlbHMiOiBmYWxzZQ0KICAgICAgICAgIH0NCiAgICAgICAgXSwNCiAgICAgICAgInZhbHVlQXhpcyI6IFsNCiAgICAgICAgICB7DQogICAgICAgICAgICAic2hvd0F4aXNUaXRsZSI6IHRydWUsDQogICAgICAgICAgICAiZ3JpZGxpbmVTdHlsZSI6ICJkb3R0ZWQiDQogICAgICAgICAgfQ0KICAgICAgICBdLA0KICAgICAgICAieTJBeGlzIjogWw0KICAgICAgICAgIHsNCiAgICAgICAgICAgICJzaG93IjogdHJ1ZQ0KICAgICAgICAgIH0NCiAgICAgICAgXSwNCiAgICAgICAgInRpdGxlIjogWw0KICAgICAgICAgIHsNCiAgICAgICAgICAgICJ0aXRsZVdyYXAiOiB0cnVlDQogICAgICAgICAgfQ0KICAgICAgICBdLA0KICAgICAgICAibGluZVN0eWxlcyI6IFsNCiAgICAgICAgICB7DQogICAgICAgICAgICAic3Ryb2tlV2lkdGgiOiAzDQogICAgICAgICAgfQ0KICAgICAgICBdLA0KICAgICAgICAid29yZFdyYXAiOiBbDQogICAgICAgICAgew0KICAgICAgICAgICAgInNob3ciOiB0cnVlDQogICAgICAgICAgfQ0KICAgICAgICBdLA0KICAgICAgICAiYmFja2dyb3VuZCI6IFsNCiAgICAgICAgICB7DQogICAgICAgICAgICAic2hvdyI6IHRydWUsDQogICAgICAgICAgICAidHJhbnNwYXJlbmN5IjogMA0KICAgICAgICAgIH0NCiAgICAgICAgXSwNCiAgICAgICAgImJvcmRlciI6IFsNCiAgICAgICAgICB7DQogICAgICAgICAgICAid2lkdGgiOiAxDQogICAgICAgICAgfQ0KICAgICAgICBdLA0KICAgICAgICAib3V0c3BhY2VQYW5lIjogWw0KICAgICAgICAgIHsNCiAgICAgICAgICAgICJiYWNrZ3JvdW5kQ29sb3IiOiB7DQogICAgICAgICAgICAgICJzb2xpZCI6IHsNCiAgICAgICAgICAgICAgICAiY29sb3IiOiAiI2ZmZmZmZiINCiAgICAgICAgICAgICAgfQ0KICAgICAgICAgICAgfSwNCiAgICAgICAgICAgICJ0cmFuc3BhcmVuY3kiOiAwLA0KICAgICAgICAgICAgImJvcmRlciI6IHRydWUsDQogICAgICAgICAgICAiYm9yZGVyQ29sb3IiOiB7DQogICAgICAgICAgICAgICJzb2xpZCI6IHsNCiAgICAgICAgICAgICAgICAiY29sb3IiOiAiI0IzQjBBRCINCiAgICAgICAgICAgICAgfQ0KICAgICAgICAgICAgfQ0KICAgICAgICAgIH0NCiAgICAgICAgXSwNCiAgICAgICAgImZpbHRlckNhcmQiOiBbDQogICAgICAgICAgew0KICAgICAgICAgICAgIiRpZCI6ICJBcHBsaWVkIiwNCiAgICAgICAgICAgICJ0cmFuc3BhcmVuY3kiOiAwLA0KICAgICAgICAgICAgImZvcmVncm91bmRDb2xvciI6IHsNCiAgICAgICAgICAgICAgInNvbGlkIjogew0KICAgICAgICAgICAgICAgICJjb2xvciI6ICIjMjUyNDIzIg0KICAgICAgICAgICAgICB9DQogICAgICAgICAgICB9LA0KICAgICAgICAgICAgImJvcmRlciI6IHRydWUNCiAgICAgICAgICB9LA0KICAgICAgICAgIHsNCiAgICAgICAgICAgICIkaWQiOiAiQXZhaWxhYmxlIiwNCiAgICAgICAgICAgICJ0cmFuc3BhcmVuY3kiOiAwLA0KICAgICAgICAgICAgImZvcmVncm91bmRDb2xvciI6IHsNCiAgICAgICAgICAgICAgInNvbGlkIjogew0KICAgICAgICAgICAgICAgICJjb2xvciI6ICIjMjUyNDIzIg0KICAgICAgICAgICAgICB9DQogICAgICAgICAgICB9LA0KICAgICAgICAgICAgImJvcmRlciI6IHRydWUNCiAgICAgICAgICB9DQogICAgICAgIF0NCiAgICAgIH0NCiAgICB9LA0KICAgICJzY2F0dGVyQ2hhcnQiOiB7DQogICAgICAiKiI6IHsNCiAgICAgICAgImJ1YmJsZXMiOiBbDQogICAgICAgICAgew0KICAgICAgICAgICAgImJ1YmJsZVNpemUiOiAtMTAsDQogICAgICAgICAgICAibWFya2VyUmFuZ2VUeXBlIjogImF1dG8iDQogICAgICAgICAgfQ0KICAgICAgICBdLA0KICAgICAgICAiZ2VuZXJhbCI6IFsNCiAgICAgICAgICB7DQogICAgICAgICAgICAicmVzcG9uc2l2ZSI6IHRydWUNCiAgICAgICAgICB9DQogICAgICAgIF0sDQogICAgICAgICJmaWxsUG9pbnQiOiBbDQogICAgICAgICAgew0KICAgICAgICAgICAgInNob3ciOiB0cnVlDQogICAgICAgICAgfQ0KICAgICAgICBdLA0KICAgICAgICAibGVnZW5kIjogWw0KICAgICAgICAgIHsNCiAgICAgICAgICAgICJzaG93R3JhZGllbnRMZWdlbmQiOiB0cnVlDQogICAgICAgICAgfQ0KICAgICAgICBdDQogICAgICB9DQogICAgfSwNCiAgICAibGluZUNoYXJ0Ijogew0KICAgICAgIioiOiB7DQogICAgICAgICJnZW5lcmFsIjogWw0KICAgICAgICAgIHsNCiAgICAgICAgICAgICJyZXNwb25zaXZlIjogdHJ1ZQ0KICAgICAgICAgIH0NCiAgICAgICAgXSwNCiAgICAgICAgInNtYWxsTXVsdGlwbGVzTGF5b3V0IjogWw0KICAgICAgICAgIHsNCiAgICAgICAgICAgICJiYWNrZ3JvdW5kVHJhbnNwYXJlbmN5IjogMCwNCiAgICAgICAgICAgICJncmlkTGluZVR5cGUiOiAiaW5uZXIiDQogICAgICAgICAgfQ0KICAgICAgICBdLA0KICAgICAgICAiZm9yZWNhc3QiOiBbDQogICAgICAgICAgew0KICAgICAgICAgICAgIm1hdGNoU2VyaWVzSW50ZXJwb2xhdGlvbiI6IHRydWUNCiAgICAgICAgICB9DQogICAgICAgIF0NCiAgICAgIH0NCiAgICB9LA0KICAgICJtYXAiOiB7DQogICAgICAiKiI6IHsNCiAgICAgICAgImJ1YmJsZXMiOiBbDQogICAgICAgICAgew0KICAgICAgICAgICAgImJ1YmJsZVNpemUiOiAtMTAsDQogICAgICAgICAgICAibWFya2VyUmFuZ2VUeXBlIjogImF1dG8iDQogICAgICAgICAgfQ0KICAgICAgICBdDQogICAgICB9DQogICAgfSwNCiAgICAiYXp1cmVNYXAiOiB7DQogICAgICAiKiI6IHsNCiAgICAgICAgImJ1YmJsZUxheWVyIjogWw0KICAgICAgICAgIHsNCiAgICAgICAgICAgICJidWJibGVSYWRpdXMiOiA4LA0KICAgICAgICAgICAgIm1pbkJ1YmJsZVJhZGl1cyI6IDgsDQogICAgICAgICAgICAibWF4UmFkaXVzIjogNDANCiAgICAgICAgICB9DQogICAgICAgIF0sDQogICAgICAgICJiYXJDaGFydCI6IFsNCiAgICAgICAgICB7DQogICAgICAgICAgICAiYmFySGVpZ2h0IjogMywNCiAgICAgICAgICAgICJ0aGlja25lc3MiOiAzDQogICAgICAgICAgfQ0KICAgICAgICBdDQogICAgICB9DQogICAgfSwNCiAgICAicGllQ2hhcnQiOiB7DQogICAgICAiKiI6IHsNCiAgICAgICAgImxlZ2VuZCI6IFsNCiAgICAgICAgICB7DQogICAgICAgICAgICAic2hvdyI6IHRydWUsDQogICAgICAgICAgICAicG9zaXRpb24iOiAiUmlnaHRDZW50ZXIiDQogICAgICAgICAgfQ0KICAgICAgICBdLA0KICAgICAgICAibGFiZWxzIjogWw0KICAgICAgICAgIHsNCiAgICAgICAgICAgICJsYWJlbFN0eWxlIjogIkRhdGEgdmFsdWUsIHBlcmNlbnQgb2YgdG90YWwiDQogICAgICAgICAgfQ0KICAgICAgICBdDQogICAgICB9DQogICAgfSwNCiAgICAiZG9udXRDaGFydCI6IHsNCiAgICAgICIqIjogew0KICAgICAgICAibGVnZW5kIjogWw0KICAgICAgICAgIHsNCiAgICAgICAgICAgICJzaG93IjogdHJ1ZSwNCiAgICAgICAgICAgICJwb3NpdGlvbiI6ICJSaWdodENlbnRlciINCiAgICAgICAgICB9DQogICAgICAgIF0sDQogICAgICAgICJsYWJlbHMiOiBbDQogICAgICAgICAgew0KICAgICAgICAgICAgImxhYmVsU3R5bGUiOiAiRGF0YSB2YWx1ZSwgcGVyY2VudCBvZiB0b3RhbCINCiAgICAgICAgICB9DQogICAgICAgIF0NCiAgICAgIH0NCiAgICB9LA0KICAgICJwaXZvdFRhYmxlIjogew0KICAgICAgIioiOiB7DQogICAgICAgICJyb3dIZWFkZXJzIjogWw0KICAgICAgICAgIHsNCiAgICAgICAgICAgICJzaG93RXhwYW5kQ29sbGFwc2VCdXR0b25zIjogdHJ1ZSwNCiAgICAgICAgICAgICJsZWdhY3lTdHlsZURpc2FibGVkIjogdHJ1ZQ0KICAgICAgICAgIH0NCiAgICAgICAgXQ0KICAgICAgfQ0KICAgIH0sDQogICAgIm11bHRpUm93Q2FyZCI6IHsNCiAgICAgICIqIjogew0KICAgICAgICAiY2FyZCI6IFsNCiAgICAgICAgICB7DQogICAgICAgICAgICAib3V0bGluZVdlaWdodCI6IDIsDQogICAgICAgICAgICAiYmFyU2hvdyI6IHRydWUsDQogICAgICAgICAgICAiYmFyV2VpZ2h0IjogMg0KICAgICAgICAgIH0NCiAgICAgICAgXQ0KICAgICAgfQ0KICAgIH0sDQogICAgImtwaSI6IHsNCiAgICAgICIqIjogew0KICAgICAgICAidHJlbmRsaW5lIjogWw0KICAgICAgICAgIHsNCiAgICAgICAgICAgICJ0cmFuc3BhcmVuY3kiOiAyMA0KICAgICAgICAgIH0NCiAgICAgICAgXQ0KICAgICAgfQ0KICAgIH0sDQogICAgImNhcmRWaXN1YWwiOiB7DQogICAgICAiKiI6IHsNCiAgICAgICAgImxheW91dCI6IFsNCiAgICAgICAgICB7DQogICAgICAgICAgICAibWF4VGlsZXMiOiAzDQogICAgICAgICAgfQ0KICAgICAgICBdLA0KICAgICAgICAib3ZlcmZsb3ciOiBbDQogICAgICAgICAgew0KICAgICAgICAgICAgInR5cGUiOiAwDQogICAgICAgICAgfQ0KICAgICAgICBdLA0KICAgICAgICAiaW1hZ2UiOiBbDQogICAgICAgICAgew0KICAgICAgICAgICAgImZpeGVkU2l6ZSI6IGZhbHNlDQogICAgICAgICAgfSwNCiAgICAgICAgICB7DQogICAgICAgICAgICAiaW1hZ2VBcmVhU2l6ZSI6IDUwDQogICAgICAgICAgfQ0KICAgICAgICBdDQogICAgICB9DQogICAgfSwNCiAgICAiYWR2YW5jZWRTbGljZXJWaXN1YWwiOiB7DQogICAgICAiKiI6IHsNCiAgICAgICAgImxheW91dCI6IFsNCiAgICAgICAgICB7DQogICAgICAgICAgICAibWF4VGlsZXMiOiAzDQogICAgICAgICAgfQ0KICAgICAgICBdDQogICAgICB9DQogICAgfSwNCiAgICAic2xpY2VyIjogew0KICAgICAgIioiOiB7DQogICAgICAgICJnZW5lcmFsIjogWw0KICAgICAgICAgIHsNCiAgICAgICAgICAgICJyZXNwb25zaXZlIjogdHJ1ZQ0KICAgICAgICAgIH0NCiAgICAgICAgXSwNCiAgICAgICAgImRhdGUiOiBbDQogICAgICAgICAgew0KICAgICAgICAgICAgImhpZGVEYXRlUGlja2VyQnV0dG9uIjogZmFsc2UNCiAgICAgICAgICB9DQogICAgICAgIF0sDQogICAgICAgICJpdGVtcyI6IFsNCiAgICAgICAgICB7DQogICAgICAgICAgICAicGFkZGluZyI6IDQsDQogICAgICAgICAgICAiYWNjZXNzaWJpbGl0eUNvbnRyYXN0UHJvcGVydGllcyI6IHRydWUNCiAgICAgICAgICB9DQogICAgICAgIF0NCiAgICAgIH0NCiAgICB9LA0KICAgICJ3YXRlcmZhbGxDaGFydCI6IHsNCiAgICAgICIqIjogew0KICAgICAgICAiZ2VuZXJhbCI6IFsNCiAgICAgICAgICB7DQogICAgICAgICAgICAicmVzcG9uc2l2ZSI6IHRydWUNCiAgICAgICAgICB9DQogICAgICAgIF0NCiAgICAgIH0NCiAgICB9LA0KICAgICJjb2x1bW5DaGFydCI6IHsNCiAgICAgICIqIjogew0KICAgICAgICAiZ2VuZXJhbCI6IFsNCiAgICAgICAgICB7DQogICAgICAgICAgICAicmVzcG9uc2l2ZSI6IHRydWUNCiAgICAgICAgICB9DQogICAgICAgIF0sDQogICAgICAgICJsZWdlbmQiOiBbDQogICAgICAgICAgew0KICAgICAgICAgICAgInNob3dHcmFkaWVudExlZ2VuZCI6IHRydWUNCiAgICAgICAgICB9DQogICAgICAgIF0sDQogICAgICAgICJzbWFsbE11bHRpcGxlc0xheW91dCI6IFsNCiAgICAgICAgICB7DQogICAgICAgICAgICAiYmFja2dyb3VuZFRyYW5zcGFyZW5jeSI6IDAsDQogICAgICAgICAgICAiZ3JpZExpbmVUeXBlIjogImlubmVyIg0KICAgICAgICAgIH0NCiAgICAgICAgXQ0KICAgICAgfQ0KICAgIH0sDQogICAgImNsdXN0ZXJlZENvbHVtbkNoYXJ0Ijogew0KICAgICAgIioiOiB7DQogICAgICAgICJnZW5lcmFsIjogWw0KICAgICAgICAgIHsNCiAgICAgICAgICAgICJyZXNwb25zaXZlIjogdHJ1ZQ0KICAgICAgICAgIH0NCiAgICAgICAgXSwNCiAgICAgICAgImxlZ2VuZCI6IFsNCiAgICAgICAgICB7DQogICAgICAgICAgICAic2hvd0dyYWRpZW50TGVnZW5kIjogdHJ1ZQ0KICAgICAgICAgIH0NCiAgICAgICAgXSwNCiAgICAgICAgInNtYWxsTXVsdGlwbGVzTGF5b3V0IjogWw0KICAgICAgICAgIHsNCiAgICAgICAgICAgICJiYWNrZ3JvdW5kVHJhbnNwYXJlbmN5IjogMCwNCiAgICAgICAgICAgICJncmlkTGluZVR5cGUiOiAiaW5uZXIiDQogICAgICAgICAgfQ0KICAgICAgICBdDQogICAgICB9DQogICAgfSwNCiAgICAiaHVuZHJlZFBlcmNlbnRTdGFja2VkQ29sdW1uQ2hhcnQiOiB7DQogICAgICAiKiI6IHsNCiAgICAgICAgImdlbmVyYWwiOiBbDQogICAgICAgICAgew0KICAgICAgICAgICAgInJlc3BvbnNpdmUiOiB0cnVlDQogICAgICAgICAgfQ0KICAgICAgICBdLA0KICAgICAgICAibGVnZW5kIjogWw0KICAgICAgICAgIHsNCiAgICAgICAgICAgICJzaG93R3JhZGllbnRMZWdlbmQiOiB0cnVlDQogICAgICAgICAgfQ0KICAgICAgICBdLA0KICAgICAgICAic21hbGxNdWx0aXBsZXNMYXlvdXQiOiBbDQogICAgICAgICAgew0KICAgICAgICAgICAgImJhY2tncm91bmRUcmFuc3BhcmVuY3kiOiAwLA0KICAgICAgICAgICAgImdyaWRMaW5lVHlwZSI6ICJpbm5lciINCiAgICAgICAgICB9DQogICAgICAgIF0NCiAgICAgIH0NCiAgICB9LA0KICAgICJiYXJDaGFydCI6IHsNCiAgICAgICIqIjogew0KICAgICAgICAiZ2VuZXJhbCI6IFsNCiAgICAgICAgICB7DQogICAgICAgICAgICAicmVzcG9uc2l2ZSI6IHRydWUNCiAgICAgICAgICB9DQogICAgICAgIF0sDQogICAgICAgICJsZWdlbmQiOiBbDQogICAgICAgICAgew0KICAgICAgICAgICAgInNob3dHcmFkaWVudExlZ2VuZCI6IHRydWUNCiAgICAgICAgICB9DQogICAgICAgIF0sDQogICAgICAgICJzbWFsbE11bHRpcGxlc0xheW91dCI6IFsNCiAgICAgICAgICB7DQogICAgICAgICAgICAiYmFja2dyb3VuZFRyYW5zcGFyZW5jeSI6IDAsDQogICAgICAgICAgICAiZ3JpZExpbmVUeXBlIjogImlubmVyIg0KICAgICAgICAgIH0NCiAgICAgICAgXQ0KICAgICAgfQ0KICAgIH0sDQogICAgImNsdXN0ZXJlZEJhckNoYXJ0Ijogew0KICAgICAgIioiOiB7DQogICAgICAgICJnZW5lcmFsIjogWw0KICAgICAgICAgIHsNCiAgICAgICAgICAgICJyZXNwb25zaXZlIjogdHJ1ZQ0KICAgICAgICAgIH0NCiAgICAgICAgXSwNCiAgICAgICAgImxlZ2VuZCI6IFsNCiAgICAgICAgICB7DQogICAgICAgICAgICAic2hvd0dyYWRpZW50TGVnZW5kIjogdHJ1ZQ0KICAgICAgICAgIH0NCiAgICAgICAgXSwNCiAgICAgICAgInNtYWxsTXVsdGlwbGVzTGF5b3V0IjogWw0KICAgICAgICAgIHsNCiAgICAgICAgICAgICJiYWNrZ3JvdW5kVHJhbnNwYXJlbmN5IjogMCwNCiAgICAgICAgICAgICJncmlkTGluZVR5cGUiOiAiaW5uZXIiDQogICAgICAgICAgfQ0KICAgICAgICBdDQogICAgICB9DQogICAgfSwNCiAgICAiaHVuZHJlZFBlcmNlbnRTdGFja2VkQmFyQ2hhcnQiOiB7DQogICAgICAiKiI6IHsNCiAgICAgICAgImdlbmVyYWwiOiBbDQogICAgICAgICAgew0KICAgICAgICAgICAgInJlc3BvbnNpdmUiOiB0cnVlDQogICAgICAgICAgfQ0KICAgICAgICBdLA0KICAgICAgICAibGVnZW5kIjogWw0KICAgICAgICAgIHsNCiAgICAgICAgICAgICJzaG93R3JhZGllbnRMZWdlbmQiOiB0cnVlDQogICAgICAgICAgfQ0KICAgICAgICBdLA0KICAgICAgICAic21hbGxNdWx0aXBsZXNMYXlvdXQiOiBbDQogICAgICAgICAgew0KICAgICAgICAgICAgImJhY2tncm91bmRUcmFuc3BhcmVuY3kiOiAwLA0KICAgICAgICAgICAgImdyaWRMaW5lVHlwZSI6ICJpbm5lciINCiAgICAgICAgICB9DQogICAgICAgIF0NCiAgICAgIH0NCiAgICB9LA0KICAgICJhcmVhQ2hhcnQiOiB7DQogICAgICAiKiI6IHsNCiAgICAgICAgImdlbmVyYWwiOiBbDQogICAgICAgICAgew0KICAgICAgICAgICAgInJlc3BvbnNpdmUiOiB0cnVlDQogICAgICAgICAgfQ0KICAgICAgICBdLA0KICAgICAgICAic21hbGxNdWx0aXBsZXNMYXlvdXQiOiBbDQogICAgICAgICAgew0KICAgICAgICAgICAgImJhY2tncm91bmRUcmFuc3BhcmVuY3kiOiAwLA0KICAgICAgICAgICAgImdyaWRMaW5lVHlwZSI6ICJpbm5lciINCiAgICAgICAgICB9DQogICAgICAgIF0NCiAgICAgIH0NCiAgICB9LA0KICAgICJzdGFja2VkQXJlYUNoYXJ0Ijogew0KICAgICAgIioiOiB7DQogICAgICAgICJnZW5lcmFsIjogWw0KICAgICAgICAgIHsNCiAgICAgICAgICAgICJyZXNwb25zaXZlIjogdHJ1ZQ0KICAgICAgICAgIH0NCiAgICAgICAgXSwNCiAgICAgICAgInNtYWxsTXVsdGlwbGVzTGF5b3V0IjogWw0KICAgICAgICAgIHsNCiAgICAgICAgICAgICJiYWNrZ3JvdW5kVHJhbnNwYXJlbmN5IjogMCwNCiAgICAgICAgICAgICJncmlkTGluZVR5cGUiOiAiaW5uZXIiDQogICAgICAgICAgfQ0KICAgICAgICBdDQogICAgICB9DQogICAgfSwNCiAgICAibGluZUNsdXN0ZXJlZENvbHVtbkNvbWJvQ2hhcnQiOiB7DQogICAgICAiKiI6IHsNCiAgICAgICAgImdlbmVyYWwiOiBbDQogICAgICAgICAgew0KICAgICAgICAgICAgInJlc3BvbnNpdmUiOiB0cnVlDQogICAgICAgICAgfQ0KICAgICAgICBdLA0KICAgICAgICAic21hbGxNdWx0aXBsZXNMYXlvdXQiOiBbDQogICAgICAgICAgew0KICAgICAgICAgICAgImJhY2tncm91bmRUcmFuc3BhcmVuY3kiOiAwLA0KICAgICAgICAgICAgImdyaWRMaW5lVHlwZSI6ICJpbm5lciINCiAgICAgICAgICB9DQogICAgICAgIF0NCiAgICAgIH0NCiAgICB9LA0KICAgICJsaW5lU3RhY2tlZENvbHVtbkNvbWJvQ2hhcnQiOiB7DQogICAgICAiKiI6IHsNCiAgICAgICAgImdlbmVyYWwiOiBbDQogICAgICAgICAgew0KICAgICAgICAgICAgInJlc3BvbnNpdmUiOiB0cnVlDQogICAgICAgICAgfQ0KICAgICAgICBdLA0KICAgICAgICAic21hbGxNdWx0aXBsZXNMYXlvdXQiOiBbDQogICAgICAgICAgew0KICAgICAgICAgICAgImJhY2tncm91bmRUcmFuc3BhcmVuY3kiOiAwLA0KICAgICAgICAgICAgImdyaWRMaW5lVHlwZSI6ICJpbm5lciINCiAgICAgICAgICB9DQogICAgICAgIF0NCiAgICAgIH0NCiAgICB9LA0KICAgICJyaWJib25DaGFydCI6IHsNCiAgICAgICIqIjogew0KICAgICAgICAiZ2VuZXJhbCI6IFsNCiAgICAgICAgICB7DQogICAgICAgICAgICAicmVzcG9uc2l2ZSI6IHRydWUNCiAgICAgICAgICB9DQogICAgICAgIF0sDQogICAgICAgICJzbWFsbE11bHRpcGxlc0xheW91dCI6IFsNCiAgICAgICAgICB7DQogICAgICAgICAgICAiYmFja2dyb3VuZFRyYW5zcGFyZW5jeSI6IDAsDQogICAgICAgICAgICAiZ3JpZExpbmVUeXBlIjogImlubmVyIg0KICAgICAgICAgIH0NCiAgICAgICAgXSwNCiAgICAgICAgInZhbHVlQXhpcyI6IFsNCiAgICAgICAgICB7DQogICAgICAgICAgICAic2hvdyI6IHRydWUNCiAgICAgICAgICB9DQogICAgICAgIF0NCiAgICAgIH0NCiAgICB9LA0KICAgICJodW5kcmVkUGVyY2VudFN0YWNrZWRBcmVhQ2hhcnQiOiB7DQogICAgICAiKiI6IHsNCiAgICAgICAgImdlbmVyYWwiOiBbDQogICAgICAgICAgew0KICAgICAgICAgICAgInJlc3BvbnNpdmUiOiB0cnVlDQogICAgICAgICAgfQ0KICAgICAgICBdLA0KICAgICAgICAic21hbGxNdWx0aXBsZXNMYXlvdXQiOiBbDQogICAgICAgICAgew0KICAgICAgICAgICAgImJhY2tncm91bmRUcmFuc3BhcmVuY3kiOiAwLA0KICAgICAgICAgICAgImdyaWRMaW5lVHlwZSI6ICJpbm5lciINCiAgICAgICAgICB9DQogICAgICAgIF0NCiAgICAgIH0NCiAgICB9LA0KICAgICJncm91cCI6IHsNCiAgICAgICIqIjogew0KICAgICAgICAiYmFja2dyb3VuZCI6IFsNCiAgICAgICAgICB7DQogICAgICAgICAgICAic2hvdyI6IGZhbHNlDQogICAgICAgICAgfQ0KICAgICAgICBdDQogICAgICB9DQogICAgfSwNCiAgICAiYmFzaWNTaGFwZSI6IHsNCiAgICAgICIqIjogew0KICAgICAgICAiYmFja2dyb3VuZCI6IFsNCiAgICAgICAgICB7DQogICAgICAgICAgICAic2hvdyI6IGZhbHNlDQogICAgICAgICAgfQ0KICAgICAgICBdLA0KICAgICAgICAiZ2VuZXJhbCI6IFsNCiAgICAgICAgICB7DQogICAgICAgICAgICAia2VlcExheWVyT3JkZXIiOiB0cnVlDQogICAgICAgICAgfQ0KICAgICAgICBdLA0KICAgICAgICAidmlzdWFsSGVhZGVyIjogWw0KICAgICAgICAgIHsNCiAgICAgICAgICAgICJzaG93IjogZmFsc2UNCiAgICAgICAgICB9DQogICAgICAgIF0NCiAgICAgIH0NCiAgICB9LA0KICAgICJzaGFwZSI6IHsNCiAgICAgICIqIjogew0KICAgICAgICAiYmFja2dyb3VuZCI6IFsNCiAgICAgICAgICB7DQogICAgICAgICAgICAic2hvdyI6IGZhbHNlDQogICAgICAgICAgfQ0KICAgICAgICBdLA0KICAgICAgICAiZ2VuZXJhbCI6IFsNCiAgICAgICAgICB7DQogICAgICAgICAgICAia2VlcExheWVyT3JkZXIiOiB0cnVlDQogICAgICAgICAgfQ0KICAgICAgICBdLA0KICAgICAgICAidmlzdWFsSGVhZGVyIjogWw0KICAgICAgICAgIHsNCiAgICAgICAgICAgICJzaG93IjogZmFsc2UNCiAgICAgICAgICB9DQogICAgICAgIF0NCiAgICAgIH0NCiAgICB9LA0KICAgICJpbWFnZSI6IHsNCiAgICAgICIqIjogew0KICAgICAgICAiYmFja2dyb3VuZCI6IFsNCiAgICAgICAgICB7DQogICAgICAgICAgICAic2hvdyI6IGZhbHNlDQogICAgICAgICAgfQ0KICAgICAgICBdLA0KICAgICAgICAiZ2VuZXJhbCI6IFsNCiAgICAgICAgICB7DQogICAgICAgICAgICAia2VlcExheWVyT3JkZXIiOiB0cnVlDQogICAgICAgICAgfQ0KICAgICAgICBdLA0KICAgICAgICAidmlzdWFsSGVhZGVyIjogWw0KICAgICAgICAgIHsNCiAgICAgICAgICAgICJzaG93IjogZmFsc2UNCiAgICAgICAgICB9DQogICAgICAgIF0sDQogICAgICAgICJsb2NrQXNwZWN0IjogWw0KICAgICAgICAgIHsNCiAgICAgICAgICAgICJzaG93IjogdHJ1ZQ0KICAgICAgICAgIH0NCiAgICAgICAgXQ0KICAgICAgfQ0KICAgIH0sDQogICAgImFjdGlvbkJ1dHRvbiI6IHsNCiAgICAgICIqIjogew0KICAgICAgICAiYmFja2dyb3VuZCI6IFsNCiAgICAgICAgICB7DQogICAgICAgICAgICAic2hvdyI6IGZhbHNlDQogICAgICAgICAgfQ0KICAgICAgICBdLA0KICAgICAgICAidmlzdWFsSGVhZGVyIjogWw0KICAgICAgICAgIHsNCiAgICAgICAgICAgICJzaG93IjogZmFsc2UNCiAgICAgICAgICB9DQogICAgICAgIF0NCiAgICAgIH0NCiAgICB9LA0KICAgICJwYWdlTmF2aWdhdG9yIjogew0KICAgICAgIioiOiB7DQogICAgICAgICJiYWNrZ3JvdW5kIjogWw0KICAgICAgICAgIHsNCiAgICAgICAgICAgICJzaG93IjogZmFsc2UNCiAgICAgICAgICB9DQogICAgICAgIF0sDQogICAgICAgICJ2aXN1YWxIZWFkZXIiOiBbDQogICAgICAgICAgew0KICAgICAgICAgICAgInNob3ciOiBmYWxzZQ0KICAgICAgICAgIH0NCiAgICAgICAgXQ0KICAgICAgfQ0KICAgIH0sDQogICAgImJvb2ttYXJrTmF2aWdhdG9yIjogew0KICAgICAgIioiOiB7DQogICAgICAgICJiYWNrZ3JvdW5kIjogWw0KICAgICAgICAgIHsNCiAgICAgICAgICAgICJzaG93IjogZmFsc2UNCiAgICAgICAgICB9DQogICAgICAgIF0sDQogICAgICAgICJ2aXN1YWxIZWFkZXIiOiBbDQogICAgICAgICAgew0KICAgICAgICAgICAgInNob3ciOiBmYWxzZQ0KICAgICAgICAgIH0NCiAgICAgICAgXQ0KICAgICAgfQ0KICAgIH0sDQogICAgInRleHRib3giOiB7DQogICAgICAiKiI6IHsNCiAgICAgICAgImdlbmVyYWwiOiBbDQogICAgICAgICAgew0KICAgICAgICAgICAgImtlZXBMYXllck9yZGVyIjogdHJ1ZQ0KICAgICAgICAgIH0NCiAgICAgICAgXSwNCiAgICAgICAgInZpc3VhbEhlYWRlciI6IFsNCiAgICAgICAgICB7DQogICAgICAgICAgICAic2hvdyI6IGZhbHNlDQogICAgICAgICAgfQ0KICAgICAgICBdDQogICAgICB9DQogICAgfSwNCiAgICAicGFnZSI6IHsNCiAgICAgICIqIjogew0KICAgICAgICAib3V0c3BhY2UiOiBbDQogICAgICAgICAgew0KICAgICAgICAgICAgImNvbG9yIjogew0KICAgICAgICAgICAgICAic29saWQiOiB7DQogICAgICAgICAgICAgICAgImNvbG9yIjogIiNGRkZGRkYiDQogICAgICAgICAgICAgIH0NCiAgICAgICAgICAgIH0NCiAgICAgICAgICB9DQogICAgICAgIF0sDQogICAgICAgICJiYWNrZ3JvdW5kIjogWw0KICAgICAgICAgIHsNCiAgICAgICAgICAgICJ0cmFuc3BhcmVuY3kiOiAxMDANCiAgICAgICAgICB9DQogICAgICAgIF0NCiAgICAgIH0NCiAgICB9DQogIH0NCn0=",
@@ -1215,7 +1221,7 @@ interactions:
       User-Agent:
       - ms-fabric-cli-test/0.1.10
     method: POST
-    uri: https://api.fabric.microsoft.com/v1/workspaces/c35f2072-d18e-47c1-ae57-104e9b9c9af6/reports
+    uri: https://api.fabric.microsoft.com/v1/workspaces/ce0027e3-1a84-4a3a-8c95-e16c937a8776/reports
   response:
     body:
       string: 'null'
@@ -1231,13 +1237,13 @@ interactions:
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Mon, 21 Apr 2025 10:01:41 GMT
+      - Tue, 22 Apr 2025 11:10:45 GMT
       Location:
-      - https://wabi-west-europe-redirect.analysis.windows.net/v1/operations/d07b513d-595e-48ca-8885-b3dd030b3323
+      - https://wabi-west-europe-redirect.analysis.windows.net/v1/operations/e28c3e8d-75fd-4d16-82b0-30025ce4eed2
       Pragma:
       - no-cache
       RequestId:
-      - 07021cc5-bb1c-41bf-9a26-438a2623d31b
+      - 2c7c370c-0afe-426f-b397-87d0dbd9cfd5
       Retry-After:
       - '20'
       Strict-Transport-Security:
@@ -1251,7 +1257,7 @@ interactions:
       request-redirected:
       - 'true'
       x-ms-operation-id:
-      - d07b513d-595e-48ca-8885-b3dd030b3323
+      - e28c3e8d-75fd-4d16-82b0-30025ce4eed2
     status:
       code: 202
       message: Accepted
@@ -1269,11 +1275,11 @@ interactions:
       User-Agent:
       - ms-fabric-cli-test/0.1.10
     method: GET
-    uri: https://api.fabric.microsoft.com/v1/operations/d07b513d-595e-48ca-8885-b3dd030b3323
+    uri: https://api.fabric.microsoft.com/v1/operations/e28c3e8d-75fd-4d16-82b0-30025ce4eed2
   response:
     body:
-      string: '{"status": "Running", "createdTimeUtc": "2025-04-21T10:01:41.6771191",
-        "lastUpdatedTimeUtc": "2025-04-21T10:01:41.6771191", "percentComplete": null,
+      string: '{"status": "Running", "createdTimeUtc": "2025-04-22T11:10:46.1989454",
+        "lastUpdatedTimeUtc": "2025-04-22T11:10:46.1989454", "percentComplete": null,
         "error": null}'
     headers:
       Access-Control-Expose-Headers:
@@ -1283,17 +1289,17 @@ interactions:
       Content-Encoding:
       - gzip
       Content-Length:
-      - '122'
+      - '121'
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Mon, 21 Apr 2025 10:01:41 GMT
+      - Tue, 22 Apr 2025 11:10:45 GMT
       Location:
-      - https://wabi-west-europe-redirect.analysis.windows.net/v1/operations/d07b513d-595e-48ca-8885-b3dd030b3323
+      - https://wabi-west-europe-redirect.analysis.windows.net/v1/operations/e28c3e8d-75fd-4d16-82b0-30025ce4eed2
       Pragma:
       - no-cache
       RequestId:
-      - 42ff5acf-dcb1-496c-acff-d7f611dab6d1
+      - 0214fc87-9f85-431c-bd10-759f30d5c6c7
       Retry-After:
       - '20'
       Strict-Transport-Security:
@@ -1307,7 +1313,7 @@ interactions:
       request-redirected:
       - 'true'
       x-ms-operation-id:
-      - d07b513d-595e-48ca-8885-b3dd030b3323
+      - e28c3e8d-75fd-4d16-82b0-30025ce4eed2
     status:
       code: 200
       message: OK
@@ -1325,31 +1331,33 @@ interactions:
       User-Agent:
       - ms-fabric-cli-test/0.1.10
     method: GET
-    uri: https://api.fabric.microsoft.com/v1/operations/d07b513d-595e-48ca-8885-b3dd030b3323
+    uri: https://api.fabric.microsoft.com/v1/operations/e28c3e8d-75fd-4d16-82b0-30025ce4eed2
   response:
     body:
-      string: '{"status": "Succeeded", "createdTimeUtc": "2025-04-21T10:01:41.6771191",
-        "lastUpdatedTimeUtc": "2025-04-21T10:01:42.5052563", "percentComplete": 100,
+      string: '{"status": "Running", "createdTimeUtc": "2025-04-22T11:10:46.1989454",
+        "lastUpdatedTimeUtc": "2025-04-22T11:10:46.1989454", "percentComplete": null,
         "error": null}'
     headers:
       Access-Control-Expose-Headers:
-      - RequestId,Location,x-ms-operation-id
+      - RequestId,Location,Retry-After,x-ms-operation-id
       Cache-Control:
       - no-store, must-revalidate, no-cache
       Content-Encoding:
       - gzip
       Content-Length:
-      - '131'
+      - '121'
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Mon, 21 Apr 2025 10:01:41 GMT
+      - Tue, 22 Apr 2025 11:10:46 GMT
       Location:
-      - https://wabi-west-europe-redirect.analysis.windows.net/v1/operations/d07b513d-595e-48ca-8885-b3dd030b3323/result
+      - https://wabi-west-europe-redirect.analysis.windows.net/v1/operations/e28c3e8d-75fd-4d16-82b0-30025ce4eed2
       Pragma:
       - no-cache
       RequestId:
-      - 2449e7b3-1e0b-4977-aeca-16dfb9794555
+      - 4eeadb8a-04db-43e3-b151-8c911a5454ab
+      Retry-After:
+      - '20'
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -1361,7 +1369,7 @@ interactions:
       request-redirected:
       - 'true'
       x-ms-operation-id:
-      - d07b513d-595e-48ca-8885-b3dd030b3323
+      - e28c3e8d-75fd-4d16-82b0-30025ce4eed2
     status:
       code: 200
       message: OK
@@ -1379,11 +1387,65 @@ interactions:
       User-Agent:
       - ms-fabric-cli-test/0.1.10
     method: GET
-    uri: https://api.fabric.microsoft.com/v1/operations/d07b513d-595e-48ca-8885-b3dd030b3323/result
+    uri: https://api.fabric.microsoft.com/v1/operations/e28c3e8d-75fd-4d16-82b0-30025ce4eed2
   response:
     body:
-      string: '{"id": "48a378dc-355b-45a6-8583-13117d7d6a96", "type": "Report", "displayName":
-        "fabcli000001", "description": "Created by fab", "workspaceId": "c35f2072-d18e-47c1-ae57-104e9b9c9af6"}'
+      string: '{"status": "Succeeded", "createdTimeUtc": "2025-04-22T11:10:46.1989454",
+        "lastUpdatedTimeUtc": "2025-04-22T11:10:46.9489222", "percentComplete": 100,
+        "error": null}'
+    headers:
+      Access-Control-Expose-Headers:
+      - RequestId,Location,x-ms-operation-id
+      Cache-Control:
+      - no-store, must-revalidate, no-cache
+      Content-Encoding:
+      - gzip
+      Content-Length:
+      - '129'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Tue, 22 Apr 2025 11:10:47 GMT
+      Location:
+      - https://wabi-west-europe-redirect.analysis.windows.net/v1/operations/e28c3e8d-75fd-4d16-82b0-30025ce4eed2/result
+      Pragma:
+      - no-cache
+      RequestId:
+      - b07fa194-a133-4aa2-a8f4-58cab981d2ca
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      home-cluster-uri:
+      - https://wabi-west-europe-redirect.analysis.windows.net/
+      request-redirected:
+      - 'true'
+      x-ms-operation-id:
+      - e28c3e8d-75fd-4d16-82b0-30025ce4eed2
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test/0.1.10
+    method: GET
+    uri: https://api.fabric.microsoft.com/v1/operations/e28c3e8d-75fd-4d16-82b0-30025ce4eed2/result
+  response:
+    body:
+      string: '{"id": "44239b0a-913a-49dd-b8e6-666de972488e", "type": "Report", "displayName":
+        "fabcli000001", "description": "Created by fab", "workspaceId": "ce0027e3-1a84-4a3a-8c95-e16c937a8776"}'
     headers:
       Access-Control-Expose-Headers:
       - RequestId
@@ -1394,11 +1456,11 @@ interactions:
       Content-Type:
       - application/json
       Date:
-      - Mon, 21 Apr 2025 10:01:42 GMT
+      - Tue, 22 Apr 2025 11:10:46 GMT
       Pragma:
       - no-cache
       RequestId:
-      - dec205c1-2a27-47f1-9ea1-046d02c3df1c
+      - 8eff5afc-a6e0-418b-bc11-72153d73191f
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       Transfer-Encoding:
@@ -2017,9 +2079,15 @@ interactions:
         {"id": "d223f806-fa78-4381-bd24-f2a9e86e5ae5", "displayName": "fabriccli_WorkspacePerTestclass_2025-04-10-09-17-39",
         "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
         {"id": "403bb382-31df-4ca2-b348-f75ab0346891", "displayName": "fabclic35j78swke",
-        "description": "Created by fab", "type": "Workspace"}, {"id": "c35f2072-d18e-47c1-ae57-104e9b9c9af6",
-        "displayName": "fabriccli_WorkspacePerTestclass_000001", "description": "Created
-        by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"}]}'
+        "description": "Created by fab", "type": "Workspace"}, {"id": "43c6177c-c81e-41eb-bf0b-479bc5e3d5fe",
+        "displayName": "fabriccli_WorkspacePerTestclass_2025-04-21-12-05-34", "description":
+        "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "a5bf9a7c-071f-46f1-811d-c43b45507d96", "displayName": "testNoSpace",
+        "description": "", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "658e42c4-1734-4a12-8d3e-784f5cfebdbb", "displayName": "test with space",
+        "description": "", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "ce0027e3-1a84-4a3a-8c95-e16c937a8776", "displayName": "fabriccli_WorkspacePerTestclass_000001",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"}]}'
     headers:
       Access-Control-Expose-Headers:
       - RequestId
@@ -2028,15 +2096,15 @@ interactions:
       Content-Encoding:
       - gzip
       Content-Length:
-      - '10385'
+      - '10497'
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Mon, 21 Apr 2025 10:01:43 GMT
+      - Tue, 22 Apr 2025 11:10:47 GMT
       Pragma:
       - no-cache
       RequestId:
-      - 502e5048-f8a7-49cc-a358-b5167750bbcc
+      - a2200404-110e-4cf5-88b2-e5dcba10ed2a
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -2064,14 +2132,14 @@ interactions:
       User-Agent:
       - ms-fabric-cli-test/0.1.10
     method: GET
-    uri: https://api.fabric.microsoft.com/v1/workspaces/c35f2072-d18e-47c1-ae57-104e9b9c9af6/items
+    uri: https://api.fabric.microsoft.com/v1/workspaces/ce0027e3-1a84-4a3a-8c95-e16c937a8776/items
   response:
     body:
-      string: '{"value": [{"id": "48a378dc-355b-45a6-8583-13117d7d6a96", "type": "Report",
+      string: '{"value": [{"id": "44239b0a-913a-49dd-b8e6-666de972488e", "type": "Report",
         "displayName": "fabcli000001", "description": "Created by fab", "workspaceId":
-        "c35f2072-d18e-47c1-ae57-104e9b9c9af6"}, {"id": "a0a76d59-054f-47ad-aa18-9c3ab16114b8",
+        "ce0027e3-1a84-4a3a-8c95-e16c937a8776"}, {"id": "b1763b1a-13d3-4cfb-bfa7-d8806a1f4694",
         "type": "SemanticModel", "displayName": "fabcli000001_auto", "description":
-        "", "workspaceId": "c35f2072-d18e-47c1-ae57-104e9b9c9af6"}]}'
+        "", "workspaceId": "ce0027e3-1a84-4a3a-8c95-e16c937a8776"}]}'
     headers:
       Access-Control-Expose-Headers:
       - RequestId
@@ -2080,15 +2148,15 @@ interactions:
       Content-Encoding:
       - gzip
       Content-Length:
-      - '231'
+      - '232'
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Mon, 21 Apr 2025 10:01:44 GMT
+      - Tue, 22 Apr 2025 11:10:47 GMT
       Pragma:
       - no-cache
       RequestId:
-      - c9416a06-f196-4289-b6e8-701f29656f6e
+      - 0ebaf702-ac37-4442-8eda-0a5191cd48cf
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -2116,11 +2184,11 @@ interactions:
       User-Agent:
       - ms-fabric-cli-test/0.1.10
     method: GET
-    uri: https://api.fabric.microsoft.com/v1/workspaces/c35f2072-d18e-47c1-ae57-104e9b9c9af6/items/48a378dc-355b-45a6-8583-13117d7d6a96
+    uri: https://api.fabric.microsoft.com/v1/workspaces/ce0027e3-1a84-4a3a-8c95-e16c937a8776/items/44239b0a-913a-49dd-b8e6-666de972488e
   response:
     body:
-      string: '{"id": "48a378dc-355b-45a6-8583-13117d7d6a96", "type": "Report", "displayName":
-        "fabcli000001", "description": "Created by fab", "workspaceId": "c35f2072-d18e-47c1-ae57-104e9b9c9af6"}'
+      string: '{"id": "44239b0a-913a-49dd-b8e6-666de972488e", "type": "Report", "displayName":
+        "fabcli000001", "description": "Created by fab", "workspaceId": "ce0027e3-1a84-4a3a-8c95-e16c937a8776"}'
     headers:
       Access-Control-Expose-Headers:
       - RequestId,ETag
@@ -2133,13 +2201,13 @@ interactions:
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Mon, 21 Apr 2025 10:01:43 GMT
+      - Tue, 22 Apr 2025 11:10:47 GMT
       ETag:
       - '""'
       Pragma:
       - no-cache
       RequestId:
-      - 1c87beb3-8f32-4b04-83b5-139cb95b0f64
+      - f9581991-349a-4be9-88b5-67cf0aac67fd
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -2169,7 +2237,7 @@ interactions:
       User-Agent:
       - ms-fabric-cli-test/0.1.10
     method: POST
-    uri: https://api.fabric.microsoft.com/v1/workspaces/c35f2072-d18e-47c1-ae57-104e9b9c9af6/items/48a378dc-355b-45a6-8583-13117d7d6a96/getDefinition
+    uri: https://api.fabric.microsoft.com/v1/workspaces/ce0027e3-1a84-4a3a-8c95-e16c937a8776/items/44239b0a-913a-49dd-b8e6-666de972488e/getDefinition
   response:
     body:
       string: 'null'
@@ -2185,13 +2253,13 @@ interactions:
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Mon, 21 Apr 2025 10:01:45 GMT
+      - Tue, 22 Apr 2025 11:10:48 GMT
       Location:
-      - https://wabi-west-europe-redirect.analysis.windows.net/v1/operations/299d0ec4-2866-4828-aea7-312e3e0011bd
+      - https://wabi-west-europe-redirect.analysis.windows.net/v1/operations/824ed594-1e6c-419d-92f0-a5f6624829ed
       Pragma:
       - no-cache
       RequestId:
-      - 8fa2c7bb-fe19-4bf0-9d3c-0d0d1f2e1d1d
+      - 5f4eeef2-6dbd-48cc-a9eb-2c7835a3979d
       Retry-After:
       - '20'
       Strict-Transport-Security:
@@ -2205,7 +2273,7 @@ interactions:
       request-redirected:
       - 'true'
       x-ms-operation-id:
-      - 299d0ec4-2866-4828-aea7-312e3e0011bd
+      - 824ed594-1e6c-419d-92f0-a5f6624829ed
     status:
       code: 202
       message: Accepted
@@ -2223,11 +2291,11 @@ interactions:
       User-Agent:
       - ms-fabric-cli-test/0.1.10
     method: GET
-    uri: https://api.fabric.microsoft.com/v1/operations/299d0ec4-2866-4828-aea7-312e3e0011bd
+    uri: https://api.fabric.microsoft.com/v1/operations/824ed594-1e6c-419d-92f0-a5f6624829ed
   response:
     body:
-      string: '{"status": "Running", "createdTimeUtc": "2025-04-21T10:01:45.2084087",
-        "lastUpdatedTimeUtc": "2025-04-21T10:01:45.2084087", "percentComplete": null,
+      string: '{"status": "Running", "createdTimeUtc": "2025-04-22T11:10:48.6051875",
+        "lastUpdatedTimeUtc": "2025-04-22T11:10:48.6051875", "percentComplete": null,
         "error": null}'
     headers:
       Access-Control-Expose-Headers:
@@ -2237,17 +2305,17 @@ interactions:
       Content-Encoding:
       - gzip
       Content-Length:
-      - '122'
+      - '121'
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Mon, 21 Apr 2025 10:01:45 GMT
+      - Tue, 22 Apr 2025 11:10:47 GMT
       Location:
-      - https://wabi-west-europe-redirect.analysis.windows.net/v1/operations/299d0ec4-2866-4828-aea7-312e3e0011bd
+      - https://wabi-west-europe-redirect.analysis.windows.net/v1/operations/824ed594-1e6c-419d-92f0-a5f6624829ed
       Pragma:
       - no-cache
       RequestId:
-      - 2e3d2f23-003b-4e46-af86-7a302a89cf9b
+      - e5643e7d-8374-49a2-b8d0-14a8ac0b320c
       Retry-After:
       - '20'
       Strict-Transport-Security:
@@ -2261,7 +2329,7 @@ interactions:
       request-redirected:
       - 'true'
       x-ms-operation-id:
-      - 299d0ec4-2866-4828-aea7-312e3e0011bd
+      - 824ed594-1e6c-419d-92f0-a5f6624829ed
     status:
       code: 200
       message: OK
@@ -2279,11 +2347,11 @@ interactions:
       User-Agent:
       - ms-fabric-cli-test/0.1.10
     method: GET
-    uri: https://api.fabric.microsoft.com/v1/operations/299d0ec4-2866-4828-aea7-312e3e0011bd
+    uri: https://api.fabric.microsoft.com/v1/operations/824ed594-1e6c-419d-92f0-a5f6624829ed
   response:
     body:
-      string: '{"status": "Succeeded", "createdTimeUtc": "2025-04-21T10:01:45.2084087",
-        "lastUpdatedTimeUtc": "2025-04-21T10:01:45.5990239", "percentComplete": 100,
+      string: '{"status": "Succeeded", "createdTimeUtc": "2025-04-22T11:10:48.6051875",
+        "lastUpdatedTimeUtc": "2025-04-22T11:10:49.0114491", "percentComplete": 100,
         "error": null}'
     headers:
       Access-Control-Expose-Headers:
@@ -2293,17 +2361,17 @@ interactions:
       Content-Encoding:
       - gzip
       Content-Length:
-      - '129'
+      - '130'
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Mon, 21 Apr 2025 10:01:45 GMT
+      - Tue, 22 Apr 2025 11:10:48 GMT
       Location:
-      - https://wabi-west-europe-redirect.analysis.windows.net/v1/operations/299d0ec4-2866-4828-aea7-312e3e0011bd/result
+      - https://wabi-west-europe-redirect.analysis.windows.net/v1/operations/824ed594-1e6c-419d-92f0-a5f6624829ed/result
       Pragma:
       - no-cache
       RequestId:
-      - b198a24a-19dd-4aad-9767-b2cb453eee42
+      - d91077ca-25c1-4ac2-87b5-4cff4b0a75da
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -2315,7 +2383,7 @@ interactions:
       request-redirected:
       - 'true'
       x-ms-operation-id:
-      - 299d0ec4-2866-4828-aea7-312e3e0011bd
+      - 824ed594-1e6c-419d-92f0-a5f6624829ed
     status:
       code: 200
       message: OK
@@ -2333,11 +2401,11 @@ interactions:
       User-Agent:
       - ms-fabric-cli-test/0.1.10
     method: GET
-    uri: https://api.fabric.microsoft.com/v1/operations/299d0ec4-2866-4828-aea7-312e3e0011bd/result
+    uri: https://api.fabric.microsoft.com/v1/operations/824ed594-1e6c-419d-92f0-a5f6624829ed/result
   response:
     body:
       string: '{"definition": {"format": "PBIR", "parts": [{"path": "definition.pbir",
-        "payload": "ewogICJ2ZXJzaW9uIjogIjQuMCIsCiAgImRhdGFzZXRSZWZlcmVuY2UiOiB7CiAgICAiYnlDb25uZWN0aW9uIjogewogICAgICAiY29ubmVjdGlvblN0cmluZyI6ICJEYXRhIFNvdXJjZT1wb3dlcmJpOi8vYXBpLnBvd2VyYmkuY29tL3YxLjAvbXlvcmcvZmFicmljY2xpX1dvcmtzcGFjZVBlclRlc3RjbGFzc18wMDAwMDE7SW5pdGlhbCBDYXRhbG9nPWZhYmNsaTAwMDAwMV9hdXRvO0ludGVncmF0ZWQgU2VjdXJpdHk9Q2xhaW1zVG9rZW4iLAogICAgICAicGJpU2VydmljZU1vZGVsSWQiOiBudWxsLAogICAgICAicGJpTW9kZWxWaXJ0dWFsU2VydmVyTmFtZSI6ICJzb2JlX3dvd3ZpcnR1YWxzZXJ2ZXIiLAogICAgICAicGJpTW9kZWxEYXRhYmFzZU5hbWUiOiAiYTBhNzZkNTktMDU0Zi00N2FkLWFhMTgtOWMzYWIxNjExNGI4IiwKICAgICAgIm5hbWUiOiAiRW50aXR5RGF0YVNvdXJjZSIsCiAgICAgICJjb25uZWN0aW9uVHlwZSI6ICJwYmlTZXJ2aWNlWG1sYVN0eWxlTGl2ZSIKICAgIH0KICB9Cn0=",
+        "payload": "ewogICJ2ZXJzaW9uIjogIjQuMCIsCiAgImRhdGFzZXRSZWZlcmVuY2UiOiB7CiAgICAiYnlDb25uZWN0aW9uIjogewogICAgICAiY29ubmVjdGlvblN0cmluZyI6ICJEYXRhIFNvdXJjZT1wb3dlcmJpOi8vYXBpLnBvd2VyYmkuY29tL3YxLjAvbXlvcmcvZmFicmljY2xpX1dvcmtzcGFjZVBlclRlc3RjbGFzc18wMDAwMDE7SW5pdGlhbCBDYXRhbG9nPWZhYmNsaTAwMDAwMV9hdXRvO0ludGVncmF0ZWQgU2VjdXJpdHk9Q2xhaW1zVG9rZW4iLAogICAgICAicGJpU2VydmljZU1vZGVsSWQiOiBudWxsLAogICAgICAicGJpTW9kZWxWaXJ0dWFsU2VydmVyTmFtZSI6ICJzb2JlX3dvd3ZpcnR1YWxzZXJ2ZXIiLAogICAgICAicGJpTW9kZWxEYXRhYmFzZU5hbWUiOiAiYjE3NjNiMWEtMTNkMy00Y2ZiLWJmYTctZDg4MDZhMWY0Njk0IiwKICAgICAgIm5hbWUiOiAiRW50aXR5RGF0YVNvdXJjZSIsCiAgICAgICJjb25uZWN0aW9uVHlwZSI6ICJwYmlTZXJ2aWNlWG1sYVN0eWxlTGl2ZSIKICAgIH0KICB9Cn0=",
         "payloadType": "InlineBase64"}, {"path": "StaticResources/SharedResources/BaseThemes/CY24SU10.json",
         "payload": "ewogICJuYW1lIjogIkNZMjRTVTEwIiwKICAiZGF0YUNvbG9ycyI6IFsKICAgICIjMTE4REZGIiwKICAgICIjMTIyMzlFIiwKICAgICIjRTY2QzM3IiwKICAgICIjNkIwMDdCIiwKICAgICIjRTA0NEE3IiwKICAgICIjNzQ0RUMyIiwKICAgICIjRDlCMzAwIiwKICAgICIjRDY0NTUwIiwKICAgICIjMTk3Mjc4IiwKICAgICIjMUFBQjQwIiwKICAgICIjMTVDNkY0IiwKICAgICIjNDA5MkZGIiwKICAgICIjRkZBMDU4IiwKICAgICIjQkU1REM5IiwKICAgICIjRjQ3MkQwIiwKICAgICIjQjVBMUZGIiwKICAgICIjQzRBMjAwIiwKICAgICIjRkY4MDgwIiwKICAgICIjMDBEQkJDIiwKICAgICIjNUJENjY3IiwKICAgICIjMDA5MUQ1IiwKICAgICIjNDY2OEM1IiwKICAgICIjRkY2MzAwIiwKICAgICIjOTkwMDhBIiwKICAgICIjRUMwMDhDIiwKICAgICIjNTMzMjg1IiwKICAgICIjOTk3MDBBIiwKICAgICIjRkY0MTQxIiwKICAgICIjMUY5QTg1IiwKICAgICIjMjU4OTFDIiwKICAgICIjMDA1N0EyIiwKICAgICIjMDAyMDUwIiwKICAgICIjQzk0RjBGIiwKICAgICIjNDUwRjU0IiwKICAgICIjQjYwMDY0IiwKICAgICIjMzQxMjRGIiwKICAgICIjNkE1QTI5IiwKICAgICIjMUFBQjQwIiwKICAgICIjQkExNDFBIiwKICAgICIjMEMzRDM3IiwKICAgICIjMEI1MTFGIgogIF0sCiAgImZvcmVncm91bmQiOiAiIzI1MjQyMyIsCiAgImZvcmVncm91bmROZXV0cmFsU2Vjb25kYXJ5IjogIiM2MDVFNUMiLAogICJmb3JlZ3JvdW5kTmV1dHJhbFRlcnRpYXJ5IjogIiNCM0IwQUQiLAogICJiYWNrZ3JvdW5kIjogIiNGRkZGRkYiLAogICJiYWNrZ3JvdW5kTGlnaHQiOiAiI0YzRjJGMSIsCiAgImJhY2tncm91bmROZXV0cmFsIjogIiNDOEM2QzQiLAogICJ0YWJsZUFjY2VudCI6ICIjMTE4REZGIiwKICAiZ29vZCI6ICIjMUFBQjQwIiwKICAibmV1dHJhbCI6ICIjRDlCMzAwIiwKICAiYmFkIjogIiNENjQ1NTQiLAogICJtYXhpbXVtIjogIiMxMThERkYiLAogICJjZW50ZXIiOiAiI0Q5QjMwMCIsCiAgIm1pbmltdW0iOiAiI0RFRUZGRiIsCiAgIm51bGwiOiAiI0ZGN0Y0OCIsCiAgImh5cGVybGluayI6ICIjMDA3OGQ0IiwKICAidmlzaXRlZEh5cGVybGluayI6ICIjMDA3OGQ0IiwKICAidGV4dENsYXNzZXMiOiB7CiAgICAiY2FsbG91dCI6IHsKICAgICAgImZvbnRTaXplIjogNDUsCiAgICAgICJmb250RmFjZSI6ICJESU4iLAogICAgICAiY29sb3IiOiAiIzI1MjQyMyIKICAgIH0sCiAgICAidGl0bGUiOiB7CiAgICAgICJmb250U2l6ZSI6IDEyLAogICAgICAiZm9udEZhY2UiOiAiRElOIiwKICAgICAgImNvbG9yIjogIiMyNTI0MjMiCiAgICB9LAogICAgImhlYWRlciI6IHsKICAgICAgImZvbnRTaXplIjogMTIsCiAgICAgICJmb250RmFjZSI6ICJTZWdvZSBVSSBTZW1pYm9sZCIsCiAgICAgICJjb2xvciI6ICIjMjUyNDIzIgogICAgfSwKICAgICJsYWJlbCI6IHsKICAgICAgImZvbnRTaXplIjogMTAsCiAgICAgICJmb250RmFjZSI6ICJTZWdvZSBVSSIsCiAgICAgICJjb2xvciI6ICIjMjUyNDIzIgogICAgfQogIH0sCiAgInZpc3VhbFN0eWxlcyI6IHsKICAgICIqIjogewogICAgICAiKiI6IHsKICAgICAgICAiKiI6IFsKICAgICAgICAgIHsKICAgICAgICAgICAgIndvcmRXcmFwIjogdHJ1ZQogICAgICAgICAgfQogICAgICAgIF0sCiAgICAgICAgImxpbmUiOiBbCiAgICAgICAgICB7CiAgICAgICAgICAgICJ0cmFuc3BhcmVuY3kiOiAwCiAgICAgICAgICB9CiAgICAgICAgXSwKICAgICAgICAib3V0bGluZSI6IFsKICAgICAgICAgIHsKICAgICAgICAgICAgInRyYW5zcGFyZW5jeSI6IDAKICAgICAgICAgIH0KICAgICAgICBdLAogICAgICAgICJwbG90QXJlYSI6IFsKICAgICAgICAgIHsKICAgICAgICAgICAgInRyYW5zcGFyZW5jeSI6IDAKICAgICAgICAgIH0KICAgICAgICBdLAogICAgICAgICJjYXRlZ29yeUF4aXMiOiBbCiAgICAgICAgICB7CiAgICAgICAgICAgICJzaG93QXhpc1RpdGxlIjogdHJ1ZSwKICAgICAgICAgICAgImdyaWRsaW5lU3R5bGUiOiAiZG90dGVkIiwKICAgICAgICAgICAgImNvbmNhdGVuYXRlTGFiZWxzIjogZmFsc2UKICAgICAgICAgIH0KICAgICAgICBdLAogICAgICAgICJ2YWx1ZUF4aXMiOiBbCiAgICAgICAgICB7CiAgICAgICAgICAgICJzaG93QXhpc1RpdGxlIjogdHJ1ZSwKICAgICAgICAgICAgImdyaWRsaW5lU3R5bGUiOiAiZG90dGVkIgogICAgICAgICAgfQogICAgICAgIF0sCiAgICAgICAgInkyQXhpcyI6IFsKICAgICAgICAgIHsKICAgICAgICAgICAgInNob3ciOiB0cnVlCiAgICAgICAgICB9CiAgICAgICAgXSwKICAgICAgICAidGl0bGUiOiBbCiAgICAgICAgICB7CiAgICAgICAgICAgICJ0aXRsZVdyYXAiOiB0cnVlCiAgICAgICAgICB9CiAgICAgICAgXSwKICAgICAgICAibGluZVN0eWxlcyI6IFsKICAgICAgICAgIHsKICAgICAgICAgICAgInN0cm9rZVdpZHRoIjogMwogICAgICAgICAgfQogICAgICAgIF0sCiAgICAgICAgIndvcmRXcmFwIjogWwogICAgICAgICAgewogICAgICAgICAgICAic2hvdyI6IHRydWUKICAgICAgICAgIH0KICAgICAgICBdLAogICAgICAgICJiYWNrZ3JvdW5kIjogWwogICAgICAgICAgewogICAgICAgICAgICAic2hvdyI6IHRydWUsCiAgICAgICAgICAgICJ0cmFuc3BhcmVuY3kiOiAwCiAgICAgICAgICB9CiAgICAgICAgXSwKICAgICAgICAiYm9yZGVyIjogWwogICAgICAgICAgewogICAgICAgICAgICAid2lkdGgiOiAxCiAgICAgICAgICB9CiAgICAgICAgXSwKICAgICAgICAib3V0c3BhY2VQYW5lIjogWwogICAgICAgICAgewogICAgICAgICAgICAiYmFja2dyb3VuZENvbG9yIjogewogICAgICAgICAgICAgICJzb2xpZCI6IHsKICAgICAgICAgICAgICAgICJjb2xvciI6ICIjZmZmZmZmIgogICAgICAgICAgICAgIH0KICAgICAgICAgICAgfSwKICAgICAgICAgICAgInRyYW5zcGFyZW5jeSI6IDAsCiAgICAgICAgICAgICJib3JkZXIiOiB0cnVlLAogICAgICAgICAgICAiYm9yZGVyQ29sb3IiOiB7CiAgICAgICAgICAgICAgInNvbGlkIjogewogICAgICAgICAgICAgICAgImNvbG9yIjogIiNCM0IwQUQiCiAgICAgICAgICAgICAgfQogICAgICAgICAgICB9CiAgICAgICAgICB9CiAgICAgICAgXSwKICAgICAgICAiZmlsdGVyQ2FyZCI6IFsKICAgICAgICAgIHsKICAgICAgICAgICAgIiRpZCI6ICJBcHBsaWVkIiwKICAgICAgICAgICAgInRyYW5zcGFyZW5jeSI6IDAsCiAgICAgICAgICAgICJmb3JlZ3JvdW5kQ29sb3IiOiB7CiAgICAgICAgICAgICAgInNvbGlkIjogewogICAgICAgICAgICAgICAgImNvbG9yIjogIiMyNTI0MjMiCiAgICAgICAgICAgICAgfQogICAgICAgICAgICB9LAogICAgICAgICAgICAiYm9yZGVyIjogdHJ1ZQogICAgICAgICAgfSwKICAgICAgICAgIHsKICAgICAgICAgICAgIiRpZCI6ICJBdmFpbGFibGUiLAogICAgICAgICAgICAidHJhbnNwYXJlbmN5IjogMCwKICAgICAgICAgICAgImZvcmVncm91bmRDb2xvciI6IHsKICAgICAgICAgICAgICAic29saWQiOiB7CiAgICAgICAgICAgICAgICAiY29sb3IiOiAiIzI1MjQyMyIKICAgICAgICAgICAgICB9CiAgICAgICAgICAgIH0sCiAgICAgICAgICAgICJib3JkZXIiOiB0cnVlCiAgICAgICAgICB9CiAgICAgICAgXQogICAgICB9CiAgICB9LAogICAgInNjYXR0ZXJDaGFydCI6IHsKICAgICAgIioiOiB7CiAgICAgICAgImJ1YmJsZXMiOiBbCiAgICAgICAgICB7CiAgICAgICAgICAgICJidWJibGVTaXplIjogLTEwLAogICAgICAgICAgICAibWFya2VyUmFuZ2VUeXBlIjogImF1dG8iCiAgICAgICAgICB9CiAgICAgICAgXSwKICAgICAgICAiZ2VuZXJhbCI6IFsKICAgICAgICAgIHsKICAgICAgICAgICAgInJlc3BvbnNpdmUiOiB0cnVlCiAgICAgICAgICB9CiAgICAgICAgXSwKICAgICAgICAiZmlsbFBvaW50IjogWwogICAgICAgICAgewogICAgICAgICAgICAic2hvdyI6IHRydWUKICAgICAgICAgIH0KICAgICAgICBdLAogICAgICAgICJsZWdlbmQiOiBbCiAgICAgICAgICB7CiAgICAgICAgICAgICJzaG93R3JhZGllbnRMZWdlbmQiOiB0cnVlCiAgICAgICAgICB9CiAgICAgICAgXQogICAgICB9CiAgICB9LAogICAgImxpbmVDaGFydCI6IHsKICAgICAgIioiOiB7CiAgICAgICAgImdlbmVyYWwiOiBbCiAgICAgICAgICB7CiAgICAgICAgICAgICJyZXNwb25zaXZlIjogdHJ1ZQogICAgICAgICAgfQogICAgICAgIF0sCiAgICAgICAgInNtYWxsTXVsdGlwbGVzTGF5b3V0IjogWwogICAgICAgICAgewogICAgICAgICAgICAiYmFja2dyb3VuZFRyYW5zcGFyZW5jeSI6IDAsCiAgICAgICAgICAgICJncmlkTGluZVR5cGUiOiAiaW5uZXIiCiAgICAgICAgICB9CiAgICAgICAgXSwKICAgICAgICAiZm9yZWNhc3QiOiBbCiAgICAgICAgICB7CiAgICAgICAgICAgICJtYXRjaFNlcmllc0ludGVycG9sYXRpb24iOiB0cnVlCiAgICAgICAgICB9CiAgICAgICAgXQogICAgICB9CiAgICB9LAogICAgIm1hcCI6IHsKICAgICAgIioiOiB7CiAgICAgICAgImJ1YmJsZXMiOiBbCiAgICAgICAgICB7CiAgICAgICAgICAgICJidWJibGVTaXplIjogLTEwLAogICAgICAgICAgICAibWFya2VyUmFuZ2VUeXBlIjogImF1dG8iCiAgICAgICAgICB9CiAgICAgICAgXQogICAgICB9CiAgICB9LAogICAgImF6dXJlTWFwIjogewogICAgICAiKiI6IHsKICAgICAgICAiYnViYmxlTGF5ZXIiOiBbCiAgICAgICAgICB7CiAgICAgICAgICAgICJidWJibGVSYWRpdXMiOiA4LAogICAgICAgICAgICAibWluQnViYmxlUmFkaXVzIjogOCwKICAgICAgICAgICAgIm1heFJhZGl1cyI6IDQwCiAgICAgICAgICB9CiAgICAgICAgXSwKICAgICAgICAiYmFyQ2hhcnQiOiBbCiAgICAgICAgICB7CiAgICAgICAgICAgICJiYXJIZWlnaHQiOiAzLAogICAgICAgICAgICAidGhpY2tuZXNzIjogMwogICAgICAgICAgfQogICAgICAgIF0KICAgICAgfQogICAgfSwKICAgICJwaWVDaGFydCI6IHsKICAgICAgIioiOiB7CiAgICAgICAgImxlZ2VuZCI6IFsKICAgICAgICAgIHsKICAgICAgICAgICAgInNob3ciOiB0cnVlLAogICAgICAgICAgICAicG9zaXRpb24iOiAiUmlnaHRDZW50ZXIiCiAgICAgICAgICB9CiAgICAgICAgXSwKICAgICAgICAibGFiZWxzIjogWwogICAgICAgICAgewogICAgICAgICAgICAibGFiZWxTdHlsZSI6ICJEYXRhIHZhbHVlLCBwZXJjZW50IG9mIHRvdGFsIgogICAgICAgICAgfQogICAgICAgIF0KICAgICAgfQogICAgfSwKICAgICJkb251dENoYXJ0IjogewogICAgICAiKiI6IHsKICAgICAgICAibGVnZW5kIjogWwogICAgICAgICAgewogICAgICAgICAgICAic2hvdyI6IHRydWUsCiAgICAgICAgICAgICJwb3NpdGlvbiI6ICJSaWdodENlbnRlciIKICAgICAgICAgIH0KICAgICAgICBdLAogICAgICAgICJsYWJlbHMiOiBbCiAgICAgICAgICB7CiAgICAgICAgICAgICJsYWJlbFN0eWxlIjogIkRhdGEgdmFsdWUsIHBlcmNlbnQgb2YgdG90YWwiCiAgICAgICAgICB9CiAgICAgICAgXQogICAgICB9CiAgICB9LAogICAgInBpdm90VGFibGUiOiB7CiAgICAgICIqIjogewogICAgICAgICJyb3dIZWFkZXJzIjogWwogICAgICAgICAgewogICAgICAgICAgICAic2hvd0V4cGFuZENvbGxhcHNlQnV0dG9ucyI6IHRydWUsCiAgICAgICAgICAgICJsZWdhY3lTdHlsZURpc2FibGVkIjogdHJ1ZQogICAgICAgICAgfQogICAgICAgIF0KICAgICAgfQogICAgfSwKICAgICJtdWx0aVJvd0NhcmQiOiB7CiAgICAgICIqIjogewogICAgICAgICJjYXJkIjogWwogICAgICAgICAgewogICAgICAgICAgICAib3V0bGluZVdlaWdodCI6IDIsCiAgICAgICAgICAgICJiYXJTaG93IjogdHJ1ZSwKICAgICAgICAgICAgImJhcldlaWdodCI6IDIKICAgICAgICAgIH0KICAgICAgICBdCiAgICAgIH0KICAgIH0sCiAgICAia3BpIjogewogICAgICAiKiI6IHsKICAgICAgICAidHJlbmRsaW5lIjogWwogICAgICAgICAgewogICAgICAgICAgICAidHJhbnNwYXJlbmN5IjogMjAKICAgICAgICAgIH0KICAgICAgICBdCiAgICAgIH0KICAgIH0sCiAgICAiY2FyZFZpc3VhbCI6IHsKICAgICAgIioiOiB7CiAgICAgICAgImxheW91dCI6IFsKICAgICAgICAgIHsKICAgICAgICAgICAgIm1heFRpbGVzIjogMwogICAgICAgICAgfQogICAgICAgIF0sCiAgICAgICAgIm92ZXJmbG93IjogWwogICAgICAgICAgewogICAgICAgICAgICAidHlwZSI6IDAKICAgICAgICAgIH0KICAgICAgICBdLAogICAgICAgICJpbWFnZSI6IFsKICAgICAgICAgIHsKICAgICAgICAgICAgImZpeGVkU2l6ZSI6IGZhbHNlCiAgICAgICAgICB9LAogICAgICAgICAgewogICAgICAgICAgICAiaW1hZ2VBcmVhU2l6ZSI6IDUwCiAgICAgICAgICB9CiAgICAgICAgXQogICAgICB9CiAgICB9LAogICAgImFkdmFuY2VkU2xpY2VyVmlzdWFsIjogewogICAgICAiKiI6IHsKICAgICAgICAibGF5b3V0IjogWwogICAgICAgICAgewogICAgICAgICAgICAibWF4VGlsZXMiOiAzCiAgICAgICAgICB9CiAgICAgICAgXQogICAgICB9CiAgICB9LAogICAgInNsaWNlciI6IHsKICAgICAgIioiOiB7CiAgICAgICAgImdlbmVyYWwiOiBbCiAgICAgICAgICB7CiAgICAgICAgICAgICJyZXNwb25zaXZlIjogdHJ1ZQogICAgICAgICAgfQogICAgICAgIF0sCiAgICAgICAgImRhdGUiOiBbCiAgICAgICAgICB7CiAgICAgICAgICAgICJoaWRlRGF0ZVBpY2tlckJ1dHRvbiI6IGZhbHNlCiAgICAgICAgICB9CiAgICAgICAgXSwKICAgICAgICAiaXRlbXMiOiBbCiAgICAgICAgICB7CiAgICAgICAgICAgICJwYWRkaW5nIjogNCwKICAgICAgICAgICAgImFjY2Vzc2liaWxpdHlDb250cmFzdFByb3BlcnRpZXMiOiB0cnVlCiAgICAgICAgICB9CiAgICAgICAgXQogICAgICB9CiAgICB9LAogICAgIndhdGVyZmFsbENoYXJ0IjogewogICAgICAiKiI6IHsKICAgICAgICAiZ2VuZXJhbCI6IFsKICAgICAgICAgIHsKICAgICAgICAgICAgInJlc3BvbnNpdmUiOiB0cnVlCiAgICAgICAgICB9CiAgICAgICAgXQogICAgICB9CiAgICB9LAogICAgImNvbHVtbkNoYXJ0IjogewogICAgICAiKiI6IHsKICAgICAgICAiZ2VuZXJhbCI6IFsKICAgICAgICAgIHsKICAgICAgICAgICAgInJlc3BvbnNpdmUiOiB0cnVlCiAgICAgICAgICB9CiAgICAgICAgXSwKICAgICAgICAibGVnZW5kIjogWwogICAgICAgICAgewogICAgICAgICAgICAic2hvd0dyYWRpZW50TGVnZW5kIjogdHJ1ZQogICAgICAgICAgfQogICAgICAgIF0sCiAgICAgICAgInNtYWxsTXVsdGlwbGVzTGF5b3V0IjogWwogICAgICAgICAgewogICAgICAgICAgICAiYmFja2dyb3VuZFRyYW5zcGFyZW5jeSI6IDAsCiAgICAgICAgICAgICJncmlkTGluZVR5cGUiOiAiaW5uZXIiCiAgICAgICAgICB9CiAgICAgICAgXQogICAgICB9CiAgICB9LAogICAgImNsdXN0ZXJlZENvbHVtbkNoYXJ0IjogewogICAgICAiKiI6IHsKICAgICAgICAiZ2VuZXJhbCI6IFsKICAgICAgICAgIHsKICAgICAgICAgICAgInJlc3BvbnNpdmUiOiB0cnVlCiAgICAgICAgICB9CiAgICAgICAgXSwKICAgICAgICAibGVnZW5kIjogWwogICAgICAgICAgewogICAgICAgICAgICAic2hvd0dyYWRpZW50TGVnZW5kIjogdHJ1ZQogICAgICAgICAgfQogICAgICAgIF0sCiAgICAgICAgInNtYWxsTXVsdGlwbGVzTGF5b3V0IjogWwogICAgICAgICAgewogICAgICAgICAgICAiYmFja2dyb3VuZFRyYW5zcGFyZW5jeSI6IDAsCiAgICAgICAgICAgICJncmlkTGluZVR5cGUiOiAiaW5uZXIiCiAgICAgICAgICB9CiAgICAgICAgXQogICAgICB9CiAgICB9LAogICAgImh1bmRyZWRQZXJjZW50U3RhY2tlZENvbHVtbkNoYXJ0IjogewogICAgICAiKiI6IHsKICAgICAgICAiZ2VuZXJhbCI6IFsKICAgICAgICAgIHsKICAgICAgICAgICAgInJlc3BvbnNpdmUiOiB0cnVlCiAgICAgICAgICB9CiAgICAgICAgXSwKICAgICAgICAibGVnZW5kIjogWwogICAgICAgICAgewogICAgICAgICAgICAic2hvd0dyYWRpZW50TGVnZW5kIjogdHJ1ZQogICAgICAgICAgfQogICAgICAgIF0sCiAgICAgICAgInNtYWxsTXVsdGlwbGVzTGF5b3V0IjogWwogICAgICAgICAgewogICAgICAgICAgICAiYmFja2dyb3VuZFRyYW5zcGFyZW5jeSI6IDAsCiAgICAgICAgICAgICJncmlkTGluZVR5cGUiOiAiaW5uZXIiCiAgICAgICAgICB9CiAgICAgICAgXQogICAgICB9CiAgICB9LAogICAgImJhckNoYXJ0IjogewogICAgICAiKiI6IHsKICAgICAgICAiZ2VuZXJhbCI6IFsKICAgICAgICAgIHsKICAgICAgICAgICAgInJlc3BvbnNpdmUiOiB0cnVlCiAgICAgICAgICB9CiAgICAgICAgXSwKICAgICAgICAibGVnZW5kIjogWwogICAgICAgICAgewogICAgICAgICAgICAic2hvd0dyYWRpZW50TGVnZW5kIjogdHJ1ZQogICAgICAgICAgfQogICAgICAgIF0sCiAgICAgICAgInNtYWxsTXVsdGlwbGVzTGF5b3V0IjogWwogICAgICAgICAgewogICAgICAgICAgICAiYmFja2dyb3VuZFRyYW5zcGFyZW5jeSI6IDAsCiAgICAgICAgICAgICJncmlkTGluZVR5cGUiOiAiaW5uZXIiCiAgICAgICAgICB9CiAgICAgICAgXQogICAgICB9CiAgICB9LAogICAgImNsdXN0ZXJlZEJhckNoYXJ0IjogewogICAgICAiKiI6IHsKICAgICAgICAiZ2VuZXJhbCI6IFsKICAgICAgICAgIHsKICAgICAgICAgICAgInJlc3BvbnNpdmUiOiB0cnVlCiAgICAgICAgICB9CiAgICAgICAgXSwKICAgICAgICAibGVnZW5kIjogWwogICAgICAgICAgewogICAgICAgICAgICAic2hvd0dyYWRpZW50TGVnZW5kIjogdHJ1ZQogICAgICAgICAgfQogICAgICAgIF0sCiAgICAgICAgInNtYWxsTXVsdGlwbGVzTGF5b3V0IjogWwogICAgICAgICAgewogICAgICAgICAgICAiYmFja2dyb3VuZFRyYW5zcGFyZW5jeSI6IDAsCiAgICAgICAgICAgICJncmlkTGluZVR5cGUiOiAiaW5uZXIiCiAgICAgICAgICB9CiAgICAgICAgXQogICAgICB9CiAgICB9LAogICAgImh1bmRyZWRQZXJjZW50U3RhY2tlZEJhckNoYXJ0IjogewogICAgICAiKiI6IHsKICAgICAgICAiZ2VuZXJhbCI6IFsKICAgICAgICAgIHsKICAgICAgICAgICAgInJlc3BvbnNpdmUiOiB0cnVlCiAgICAgICAgICB9CiAgICAgICAgXSwKICAgICAgICAibGVnZW5kIjogWwogICAgICAgICAgewogICAgICAgICAgICAic2hvd0dyYWRpZW50TGVnZW5kIjogdHJ1ZQogICAgICAgICAgfQogICAgICAgIF0sCiAgICAgICAgInNtYWxsTXVsdGlwbGVzTGF5b3V0IjogWwogICAgICAgICAgewogICAgICAgICAgICAiYmFja2dyb3VuZFRyYW5zcGFyZW5jeSI6IDAsCiAgICAgICAgICAgICJncmlkTGluZVR5cGUiOiAiaW5uZXIiCiAgICAgICAgICB9CiAgICAgICAgXQogICAgICB9CiAgICB9LAogICAgImFyZWFDaGFydCI6IHsKICAgICAgIioiOiB7CiAgICAgICAgImdlbmVyYWwiOiBbCiAgICAgICAgICB7CiAgICAgICAgICAgICJyZXNwb25zaXZlIjogdHJ1ZQogICAgICAgICAgfQogICAgICAgIF0sCiAgICAgICAgInNtYWxsTXVsdGlwbGVzTGF5b3V0IjogWwogICAgICAgICAgewogICAgICAgICAgICAiYmFja2dyb3VuZFRyYW5zcGFyZW5jeSI6IDAsCiAgICAgICAgICAgICJncmlkTGluZVR5cGUiOiAiaW5uZXIiCiAgICAgICAgICB9CiAgICAgICAgXQogICAgICB9CiAgICB9LAogICAgInN0YWNrZWRBcmVhQ2hhcnQiOiB7CiAgICAgICIqIjogewogICAgICAgICJnZW5lcmFsIjogWwogICAgICAgICAgewogICAgICAgICAgICAicmVzcG9uc2l2ZSI6IHRydWUKICAgICAgICAgIH0KICAgICAgICBdLAogICAgICAgICJzbWFsbE11bHRpcGxlc0xheW91dCI6IFsKICAgICAgICAgIHsKICAgICAgICAgICAgImJhY2tncm91bmRUcmFuc3BhcmVuY3kiOiAwLAogICAgICAgICAgICAiZ3JpZExpbmVUeXBlIjogImlubmVyIgogICAgICAgICAgfQogICAgICAgIF0KICAgICAgfQogICAgfSwKICAgICJsaW5lQ2x1c3RlcmVkQ29sdW1uQ29tYm9DaGFydCI6IHsKICAgICAgIioiOiB7CiAgICAgICAgImdlbmVyYWwiOiBbCiAgICAgICAgICB7CiAgICAgICAgICAgICJyZXNwb25zaXZlIjogdHJ1ZQogICAgICAgICAgfQogICAgICAgIF0sCiAgICAgICAgInNtYWxsTXVsdGlwbGVzTGF5b3V0IjogWwogICAgICAgICAgewogICAgICAgICAgICAiYmFja2dyb3VuZFRyYW5zcGFyZW5jeSI6IDAsCiAgICAgICAgICAgICJncmlkTGluZVR5cGUiOiAiaW5uZXIiCiAgICAgICAgICB9CiAgICAgICAgXQogICAgICB9CiAgICB9LAogICAgImxpbmVTdGFja2VkQ29sdW1uQ29tYm9DaGFydCI6IHsKICAgICAgIioiOiB7CiAgICAgICAgImdlbmVyYWwiOiBbCiAgICAgICAgICB7CiAgICAgICAgICAgICJyZXNwb25zaXZlIjogdHJ1ZQogICAgICAgICAgfQogICAgICAgIF0sCiAgICAgICAgInNtYWxsTXVsdGlwbGVzTGF5b3V0IjogWwogICAgICAgICAgewogICAgICAgICAgICAiYmFja2dyb3VuZFRyYW5zcGFyZW5jeSI6IDAsCiAgICAgICAgICAgICJncmlkTGluZVR5cGUiOiAiaW5uZXIiCiAgICAgICAgICB9CiAgICAgICAgXQogICAgICB9CiAgICB9LAogICAgInJpYmJvbkNoYXJ0IjogewogICAgICAiKiI6IHsKICAgICAgICAiZ2VuZXJhbCI6IFsKICAgICAgICAgIHsKICAgICAgICAgICAgInJlc3BvbnNpdmUiOiB0cnVlCiAgICAgICAgICB9CiAgICAgICAgXSwKICAgICAgICAic21hbGxNdWx0aXBsZXNMYXlvdXQiOiBbCiAgICAgICAgICB7CiAgICAgICAgICAgICJiYWNrZ3JvdW5kVHJhbnNwYXJlbmN5IjogMCwKICAgICAgICAgICAgImdyaWRMaW5lVHlwZSI6ICJpbm5lciIKICAgICAgICAgIH0KICAgICAgICBdLAogICAgICAgICJ2YWx1ZUF4aXMiOiBbCiAgICAgICAgICB7CiAgICAgICAgICAgICJzaG93IjogdHJ1ZQogICAgICAgICAgfQogICAgICAgIF0KICAgICAgfQogICAgfSwKICAgICJodW5kcmVkUGVyY2VudFN0YWNrZWRBcmVhQ2hhcnQiOiB7CiAgICAgICIqIjogewogICAgICAgICJnZW5lcmFsIjogWwogICAgICAgICAgewogICAgICAgICAgICAicmVzcG9uc2l2ZSI6IHRydWUKICAgICAgICAgIH0KICAgICAgICBdLAogICAgICAgICJzbWFsbE11bHRpcGxlc0xheW91dCI6IFsKICAgICAgICAgIHsKICAgICAgICAgICAgImJhY2tncm91bmRUcmFuc3BhcmVuY3kiOiAwLAogICAgICAgICAgICAiZ3JpZExpbmVUeXBlIjogImlubmVyIgogICAgICAgICAgfQogICAgICAgIF0KICAgICAgfQogICAgfSwKICAgICJncm91cCI6IHsKICAgICAgIioiOiB7CiAgICAgICAgImJhY2tncm91bmQiOiBbCiAgICAgICAgICB7CiAgICAgICAgICAgICJzaG93IjogZmFsc2UKICAgICAgICAgIH0KICAgICAgICBdCiAgICAgIH0KICAgIH0sCiAgICAiYmFzaWNTaGFwZSI6IHsKICAgICAgIioiOiB7CiAgICAgICAgImJhY2tncm91bmQiOiBbCiAgICAgICAgICB7CiAgICAgICAgICAgICJzaG93IjogZmFsc2UKICAgICAgICAgIH0KICAgICAgICBdLAogICAgICAgICJnZW5lcmFsIjogWwogICAgICAgICAgewogICAgICAgICAgICAia2VlcExheWVyT3JkZXIiOiB0cnVlCiAgICAgICAgICB9CiAgICAgICAgXSwKICAgICAgICAidmlzdWFsSGVhZGVyIjogWwogICAgICAgICAgewogICAgICAgICAgICAic2hvdyI6IGZhbHNlCiAgICAgICAgICB9CiAgICAgICAgXQogICAgICB9CiAgICB9LAogICAgInNoYXBlIjogewogICAgICAiKiI6IHsKICAgICAgICAiYmFja2dyb3VuZCI6IFsKICAgICAgICAgIHsKICAgICAgICAgICAgInNob3ciOiBmYWxzZQogICAgICAgICAgfQogICAgICAgIF0sCiAgICAgICAgImdlbmVyYWwiOiBbCiAgICAgICAgICB7CiAgICAgICAgICAgICJrZWVwTGF5ZXJPcmRlciI6IHRydWUKICAgICAgICAgIH0KICAgICAgICBdLAogICAgICAgICJ2aXN1YWxIZWFkZXIiOiBbCiAgICAgICAgICB7CiAgICAgICAgICAgICJzaG93IjogZmFsc2UKICAgICAgICAgIH0KICAgICAgICBdCiAgICAgIH0KICAgIH0sCiAgICAiaW1hZ2UiOiB7CiAgICAgICIqIjogewogICAgICAgICJiYWNrZ3JvdW5kIjogWwogICAgICAgICAgewogICAgICAgICAgICAic2hvdyI6IGZhbHNlCiAgICAgICAgICB9CiAgICAgICAgXSwKICAgICAgICAiZ2VuZXJhbCI6IFsKICAgICAgICAgIHsKICAgICAgICAgICAgImtlZXBMYXllck9yZGVyIjogdHJ1ZQogICAgICAgICAgfQogICAgICAgIF0sCiAgICAgICAgInZpc3VhbEhlYWRlciI6IFsKICAgICAgICAgIHsKICAgICAgICAgICAgInNob3ciOiBmYWxzZQogICAgICAgICAgfQogICAgICAgIF0sCiAgICAgICAgImxvY2tBc3BlY3QiOiBbCiAgICAgICAgICB7CiAgICAgICAgICAgICJzaG93IjogdHJ1ZQogICAgICAgICAgfQogICAgICAgIF0KICAgICAgfQogICAgfSwKICAgICJhY3Rpb25CdXR0b24iOiB7CiAgICAgICIqIjogewogICAgICAgICJiYWNrZ3JvdW5kIjogWwogICAgICAgICAgewogICAgICAgICAgICAic2hvdyI6IGZhbHNlCiAgICAgICAgICB9CiAgICAgICAgXSwKICAgICAgICAidmlzdWFsSGVhZGVyIjogWwogICAgICAgICAgewogICAgICAgICAgICAic2hvdyI6IGZhbHNlCiAgICAgICAgICB9CiAgICAgICAgXQogICAgICB9CiAgICB9LAogICAgInBhZ2VOYXZpZ2F0b3IiOiB7CiAgICAgICIqIjogewogICAgICAgICJiYWNrZ3JvdW5kIjogWwogICAgICAgICAgewogICAgICAgICAgICAic2hvdyI6IGZhbHNlCiAgICAgICAgICB9CiAgICAgICAgXSwKICAgICAgICAidmlzdWFsSGVhZGVyIjogWwogICAgICAgICAgewogICAgICAgICAgICAic2hvdyI6IGZhbHNlCiAgICAgICAgICB9CiAgICAgICAgXQogICAgICB9CiAgICB9LAogICAgImJvb2ttYXJrTmF2aWdhdG9yIjogewogICAgICAiKiI6IHsKICAgICAgICAiYmFja2dyb3VuZCI6IFsKICAgICAgICAgIHsKICAgICAgICAgICAgInNob3ciOiBmYWxzZQogICAgICAgICAgfQogICAgICAgIF0sCiAgICAgICAgInZpc3VhbEhlYWRlciI6IFsKICAgICAgICAgIHsKICAgICAgICAgICAgInNob3ciOiBmYWxzZQogICAgICAgICAgfQogICAgICAgIF0KICAgICAgfQogICAgfSwKICAgICJ0ZXh0Ym94IjogewogICAgICAiKiI6IHsKICAgICAgICAiZ2VuZXJhbCI6IFsKICAgICAgICAgIHsKICAgICAgICAgICAgImtlZXBMYXllck9yZGVyIjogdHJ1ZQogICAgICAgICAgfQogICAgICAgIF0sCiAgICAgICAgInZpc3VhbEhlYWRlciI6IFsKICAgICAgICAgIHsKICAgICAgICAgICAgInNob3ciOiBmYWxzZQogICAgICAgICAgfQogICAgICAgIF0KICAgICAgfQogICAgfSwKICAgICJwYWdlIjogewogICAgICAiKiI6IHsKICAgICAgICAib3V0c3BhY2UiOiBbCiAgICAgICAgICB7CiAgICAgICAgICAgICJjb2xvciI6IHsKICAgICAgICAgICAgICAic29saWQiOiB7CiAgICAgICAgICAgICAgICAiY29sb3IiOiAiI0ZGRkZGRiIKICAgICAgICAgICAgICB9CiAgICAgICAgICAgIH0KICAgICAgICAgIH0KICAgICAgICBdLAogICAgICAgICJiYWNrZ3JvdW5kIjogWwogICAgICAgICAgewogICAgICAgICAgICAidHJhbnNwYXJlbmN5IjogMTAwCiAgICAgICAgICB9CiAgICAgICAgXQogICAgICB9CiAgICB9CiAgfQp9",
         "payloadType": "InlineBase64"}, {"path": "definition/version.json", "payload":
@@ -2360,11 +2428,11 @@ interactions:
       Content-Type:
       - application/json
       Date:
-      - Mon, 21 Apr 2025 10:01:45 GMT
+      - Tue, 22 Apr 2025 11:10:49 GMT
       Pragma:
       - no-cache
       RequestId:
-      - 734f54ba-7cd8-4023-b80f-c977bf53c97e
+      - 262fb838-e8b0-476d-9c7c-fa4cf618e205
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       Transfer-Encoding:
@@ -2983,9 +3051,15 @@ interactions:
         {"id": "d223f806-fa78-4381-bd24-f2a9e86e5ae5", "displayName": "fabriccli_WorkspacePerTestclass_2025-04-10-09-17-39",
         "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
         {"id": "403bb382-31df-4ca2-b348-f75ab0346891", "displayName": "fabclic35j78swke",
-        "description": "Created by fab", "type": "Workspace"}, {"id": "c35f2072-d18e-47c1-ae57-104e9b9c9af6",
-        "displayName": "fabriccli_WorkspacePerTestclass_000001", "description": "Created
-        by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"}]}'
+        "description": "Created by fab", "type": "Workspace"}, {"id": "43c6177c-c81e-41eb-bf0b-479bc5e3d5fe",
+        "displayName": "fabriccli_WorkspacePerTestclass_2025-04-21-12-05-34", "description":
+        "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "a5bf9a7c-071f-46f1-811d-c43b45507d96", "displayName": "testNoSpace",
+        "description": "", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "658e42c4-1734-4a12-8d3e-784f5cfebdbb", "displayName": "test with space",
+        "description": "", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "ce0027e3-1a84-4a3a-8c95-e16c937a8776", "displayName": "fabriccli_WorkspacePerTestclass_000001",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"}]}'
     headers:
       Access-Control-Expose-Headers:
       - RequestId
@@ -2994,15 +3068,15 @@ interactions:
       Content-Encoding:
       - gzip
       Content-Length:
-      - '10385'
+      - '10497'
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Mon, 21 Apr 2025 10:01:46 GMT
+      - Tue, 22 Apr 2025 11:10:49 GMT
       Pragma:
       - no-cache
       RequestId:
-      - f9ef1628-dae5-4d78-b252-07539e131083
+      - 1ed0e1c1-e40b-4cbe-95a9-f81069e66401
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -3030,14 +3104,14 @@ interactions:
       User-Agent:
       - ms-fabric-cli-test/0.1.10
     method: GET
-    uri: https://api.fabric.microsoft.com/v1/workspaces/c35f2072-d18e-47c1-ae57-104e9b9c9af6/items
+    uri: https://api.fabric.microsoft.com/v1/workspaces/ce0027e3-1a84-4a3a-8c95-e16c937a8776/items
   response:
     body:
-      string: '{"value": [{"id": "48a378dc-355b-45a6-8583-13117d7d6a96", "type": "Report",
+      string: '{"value": [{"id": "44239b0a-913a-49dd-b8e6-666de972488e", "type": "Report",
         "displayName": "fabcli000001", "description": "Created by fab", "workspaceId":
-        "c35f2072-d18e-47c1-ae57-104e9b9c9af6"}, {"id": "a0a76d59-054f-47ad-aa18-9c3ab16114b8",
+        "ce0027e3-1a84-4a3a-8c95-e16c937a8776"}, {"id": "b1763b1a-13d3-4cfb-bfa7-d8806a1f4694",
         "type": "SemanticModel", "displayName": "fabcli000001_auto", "description":
-        "", "workspaceId": "c35f2072-d18e-47c1-ae57-104e9b9c9af6"}]}'
+        "", "workspaceId": "ce0027e3-1a84-4a3a-8c95-e16c937a8776"}]}'
     headers:
       Access-Control-Expose-Headers:
       - RequestId
@@ -3046,15 +3120,15 @@ interactions:
       Content-Encoding:
       - gzip
       Content-Length:
-      - '231'
+      - '232'
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Mon, 21 Apr 2025 10:01:46 GMT
+      - Tue, 22 Apr 2025 11:10:49 GMT
       Pragma:
       - no-cache
       RequestId:
-      - 2ea183bc-ad64-4a63-b022-d4d8d3ff2222
+      - 8ee4996e-2cf6-45cb-b6bc-cc3147ffaac2
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -3070,7 +3144,7 @@ interactions:
       message: OK
 - request:
     body: '{"definition": {"parts": [{"path": ".platform", "payload": "ewogICAgIiRzY2hlbWEiOiAiaHR0cHM6Ly9kZXZlbG9wZXIubWljcm9zb2Z0LmNvbS9qc29uLXNjaGVtYXMvZmFicmljL2dpdEludGVncmF0aW9uL3BsYXRmb3JtUHJvcGVydGllcy8yLjAuMC9zY2hlbWEuanNvbiIsCiAgICAibWV0YWRhdGEiOiB7CiAgICAgICAgInR5cGUiOiAiUmVwb3J0IiwKICAgICAgICAiZGlzcGxheU5hbWUiOiAiZmFiY2xpMDAwMDAxIiwKICAgICAgICAiZGVzY3JpcHRpb24iOiAiQ3JlYXRlZCBieSBmYWIiCiAgICB9LAogICAgImNvbmZpZyI6IHsKICAgICAgICAidmVyc2lvbiI6ICIyLjAiLAogICAgICAgICJsb2dpY2FsSWQiOiAiMDAwMDAwMDAtMDAwMC0wMDAwLTAwMDAtMDAwMDAwMDAwMDAwIgogICAgfQp9",
-      "payloadType": "InlineBase64"}, {"path": "definition.pbir", "payload": "ewogICAgInZlcnNpb24iOiAiNC4wIiwKICAgICJkYXRhc2V0UmVmZXJlbmNlIjogewogICAgICAgICJieUNvbm5lY3Rpb24iOiB7CiAgICAgICAgICAgICJjb25uZWN0aW9uU3RyaW5nIjogIkRhdGEgU291cmNlPXBvd2VyYmk6Ly9hcGkucG93ZXJiaS5jb20vdjEuMC9teW9yZy9mYWJyaWNjbGlfV29ya3NwYWNlUGVyVGVzdGNsYXNzXzAwMDAwMTtJbml0aWFsIENhdGFsb2c9ZmFiY2xpMDAwMDAxX2F1dG87SW50ZWdyYXRlZCBTZWN1cml0eT1DbGFpbXNUb2tlbiIsCiAgICAgICAgICAgICJwYmlTZXJ2aWNlTW9kZWxJZCI6IG51bGwsCiAgICAgICAgICAgICJwYmlNb2RlbFZpcnR1YWxTZXJ2ZXJOYW1lIjogInNvYmVfd293dmlydHVhbHNlcnZlciIsCiAgICAgICAgICAgICJwYmlNb2RlbERhdGFiYXNlTmFtZSI6ICJhMGE3NmQ1OS0wNTRmLTQ3YWQtYWExOC05YzNhYjE2MTE0YjgiLAogICAgICAgICAgICAibmFtZSI6ICJFbnRpdHlEYXRhU291cmNlIiwKICAgICAgICAgICAgImNvbm5lY3Rpb25UeXBlIjogInBiaVNlcnZpY2VYbWxhU3R5bGVMaXZlIgogICAgICAgIH0KICAgIH0KfQ==",
+      "payloadType": "InlineBase64"}, {"path": "definition.pbir", "payload": "ewogICAgInZlcnNpb24iOiAiNC4wIiwKICAgICJkYXRhc2V0UmVmZXJlbmNlIjogewogICAgICAgICJieUNvbm5lY3Rpb24iOiB7CiAgICAgICAgICAgICJjb25uZWN0aW9uU3RyaW5nIjogIkRhdGEgU291cmNlPXBvd2VyYmk6Ly9hcGkucG93ZXJiaS5jb20vdjEuMC9teW9yZy9mYWJyaWNjbGlfV29ya3NwYWNlUGVyVGVzdGNsYXNzXzAwMDAwMTtJbml0aWFsIENhdGFsb2c9ZmFiY2xpMDAwMDAxX2F1dG87SW50ZWdyYXRlZCBTZWN1cml0eT1DbGFpbXNUb2tlbiIsCiAgICAgICAgICAgICJwYmlTZXJ2aWNlTW9kZWxJZCI6IG51bGwsCiAgICAgICAgICAgICJwYmlNb2RlbFZpcnR1YWxTZXJ2ZXJOYW1lIjogInNvYmVfd293dmlydHVhbHNlcnZlciIsCiAgICAgICAgICAgICJwYmlNb2RlbERhdGFiYXNlTmFtZSI6ICJiMTc2M2IxYS0xM2QzLTRjZmItYmZhNy1kODgwNmExZjQ2OTQiLAogICAgICAgICAgICAibmFtZSI6ICJFbnRpdHlEYXRhU291cmNlIiwKICAgICAgICAgICAgImNvbm5lY3Rpb25UeXBlIjogInBiaVNlcnZpY2VYbWxhU3R5bGVMaXZlIgogICAgICAgIH0KICAgIH0KfQ==",
       "payloadType": "InlineBase64"}, {"path": "definition/report.json", "payload":
       "ewogICAgIiRzY2hlbWEiOiAiaHR0cHM6Ly9kZXZlbG9wZXIubWljcm9zb2Z0LmNvbS9qc29uLXNjaGVtYXMvZmFicmljL2l0ZW0vcmVwb3J0L2RlZmluaXRpb24vcmVwb3J0LzEuMi4wL3NjaGVtYS5qc29uIiwKICAgICJ0aGVtZUNvbGxlY3Rpb24iOiB7CiAgICAgICAgImJhc2VUaGVtZSI6IHsKICAgICAgICAgICAgIm5hbWUiOiAiQ1kyNFNVMTAiLAogICAgICAgICAgICAicmVwb3J0VmVyc2lvbkF0SW1wb3J0IjogIjUuNjEiLAogICAgICAgICAgICAidHlwZSI6ICJTaGFyZWRSZXNvdXJjZXMiCiAgICAgICAgfQogICAgfSwKICAgICJsYXlvdXRPcHRpbWl6YXRpb24iOiAiTm9uZSIsCiAgICAib2JqZWN0cyI6IHsKICAgICAgICAic2VjdGlvbiI6IFsKICAgICAgICAgICAgewogICAgICAgICAgICAgICAgInByb3BlcnRpZXMiOiB7CiAgICAgICAgICAgICAgICAgICAgInZlcnRpY2FsQWxpZ25tZW50IjogewogICAgICAgICAgICAgICAgICAgICAgICAiZXhwciI6IHsKICAgICAgICAgICAgICAgICAgICAgICAgICAgICJMaXRlcmFsIjogewogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICJWYWx1ZSI6ICInVG9wJyIKICAgICAgICAgICAgICAgICAgICAgICAgICAgIH0KICAgICAgICAgICAgICAgICAgICAgICAgfQogICAgICAgICAgICAgICAgICAgIH0KICAgICAgICAgICAgICAgIH0KICAgICAgICAgICAgfQogICAgICAgIF0KICAgIH0sCiAgICAicmVzb3VyY2VQYWNrYWdlcyI6IFsKICAgICAgICB7CiAgICAgICAgICAgICJuYW1lIjogIlNoYXJlZFJlc291cmNlcyIsCiAgICAgICAgICAgICJ0eXBlIjogIlNoYXJlZFJlc291cmNlcyIsCiAgICAgICAgICAgICJpdGVtcyI6IFsKICAgICAgICAgICAgICAgIHsKICAgICAgICAgICAgICAgICAgICAibmFtZSI6ICJDWTI0U1UxMCIsCiAgICAgICAgICAgICAgICAgICAgInBhdGgiOiAiQmFzZVRoZW1lcy9DWTI0U1UxMC5qc29uIiwKICAgICAgICAgICAgICAgICAgICAidHlwZSI6ICJCYXNlVGhlbWUiCiAgICAgICAgICAgICAgICB9CiAgICAgICAgICAgIF0KICAgICAgICB9CiAgICBdLAogICAgInNldHRpbmdzIjogewogICAgICAgICJ1c2VTdHlsYWJsZVZpc3VhbENvbnRhaW5lckhlYWRlciI6IHRydWUsCiAgICAgICAgImRlZmF1bHREcmlsbEZpbHRlck90aGVyVmlzdWFscyI6IHRydWUsCiAgICAgICAgImFsbG93Q2hhbmdlRmlsdGVyVHlwZXMiOiB0cnVlLAogICAgICAgICJ1c2VFbmhhbmNlZFRvb2x0aXBzIjogdHJ1ZSwKICAgICAgICAidXNlRGVmYXVsdEFnZ3JlZ2F0ZURpc3BsYXlOYW1lIjogdHJ1ZQogICAgfQp9",
       "payloadType": "InlineBase64"}, {"path": "definition/version.json", "payload":
@@ -3096,7 +3170,7 @@ interactions:
       User-Agent:
       - ms-fabric-cli-test/0.1.10
     method: POST
-    uri: https://api.fabric.microsoft.com/v1/workspaces/c35f2072-d18e-47c1-ae57-104e9b9c9af6/items/48a378dc-355b-45a6-8583-13117d7d6a96/updateDefinition
+    uri: https://api.fabric.microsoft.com/v1/workspaces/ce0027e3-1a84-4a3a-8c95-e16c937a8776/items/44239b0a-913a-49dd-b8e6-666de972488e/updateDefinition
   response:
     body:
       string: 'null'
@@ -3112,13 +3186,13 @@ interactions:
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Mon, 21 Apr 2025 10:01:46 GMT
+      - Tue, 22 Apr 2025 11:10:50 GMT
       Location:
-      - https://wabi-west-europe-redirect.analysis.windows.net/v1/operations/0a2d3c11-b299-4e30-915d-5ca45b0343da
+      - https://wabi-west-europe-redirect.analysis.windows.net/v1/operations/2c885dca-588f-4c18-9629-b46621e8b2bd
       Pragma:
       - no-cache
       RequestId:
-      - 25738c55-24eb-4baa-9112-db304c3d28be
+      - b4eb2240-17e2-48f0-8cd5-2f33b6d164fb
       Retry-After:
       - '20'
       Strict-Transport-Security:
@@ -3132,7 +3206,7 @@ interactions:
       request-redirected:
       - 'true'
       x-ms-operation-id:
-      - 0a2d3c11-b299-4e30-915d-5ca45b0343da
+      - 2c885dca-588f-4c18-9629-b46621e8b2bd
     status:
       code: 202
       message: Accepted
@@ -3150,11 +3224,11 @@ interactions:
       User-Agent:
       - ms-fabric-cli-test/0.1.10
     method: GET
-    uri: https://api.fabric.microsoft.com/v1/operations/0a2d3c11-b299-4e30-915d-5ca45b0343da
+    uri: https://api.fabric.microsoft.com/v1/operations/2c885dca-588f-4c18-9629-b46621e8b2bd
   response:
     body:
-      string: '{"status": "Running", "createdTimeUtc": "2025-04-21T10:01:47.270948",
-        "lastUpdatedTimeUtc": "2025-04-21T10:01:47.270948", "percentComplete": null,
+      string: '{"status": "Running", "createdTimeUtc": "2025-04-22T11:10:50.1364509",
+        "lastUpdatedTimeUtc": "2025-04-22T11:10:50.1364509", "percentComplete": null,
         "error": null}'
     headers:
       Access-Control-Expose-Headers:
@@ -3168,13 +3242,13 @@ interactions:
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Mon, 21 Apr 2025 10:01:46 GMT
+      - Tue, 22 Apr 2025 11:10:49 GMT
       Location:
-      - https://wabi-west-europe-redirect.analysis.windows.net/v1/operations/0a2d3c11-b299-4e30-915d-5ca45b0343da
+      - https://wabi-west-europe-redirect.analysis.windows.net/v1/operations/2c885dca-588f-4c18-9629-b46621e8b2bd
       Pragma:
       - no-cache
       RequestId:
-      - 19014b06-a96a-40b2-8727-833436dec537
+      - 3ad9ab2a-70d2-474b-9e1f-ad4ffee75fa3
       Retry-After:
       - '20'
       Strict-Transport-Security:
@@ -3188,7 +3262,7 @@ interactions:
       request-redirected:
       - 'true'
       x-ms-operation-id:
-      - 0a2d3c11-b299-4e30-915d-5ca45b0343da
+      - 2c885dca-588f-4c18-9629-b46621e8b2bd
     status:
       code: 200
       message: OK
@@ -3206,11 +3280,11 @@ interactions:
       User-Agent:
       - ms-fabric-cli-test/0.1.10
     method: GET
-    uri: https://api.fabric.microsoft.com/v1/operations/0a2d3c11-b299-4e30-915d-5ca45b0343da
+    uri: https://api.fabric.microsoft.com/v1/operations/2c885dca-588f-4c18-9629-b46621e8b2bd
   response:
     body:
-      string: '{"status": "Running", "createdTimeUtc": "2025-04-21T10:01:47.270948",
-        "lastUpdatedTimeUtc": "2025-04-21T10:01:47.270948", "percentComplete": null,
+      string: '{"status": "Running", "createdTimeUtc": "2025-04-22T11:10:50.1364509",
+        "lastUpdatedTimeUtc": "2025-04-22T11:10:50.1364509", "percentComplete": null,
         "error": null}'
     headers:
       Access-Control-Expose-Headers:
@@ -3224,13 +3298,13 @@ interactions:
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Mon, 21 Apr 2025 10:01:47 GMT
+      - Tue, 22 Apr 2025 11:10:49 GMT
       Location:
-      - https://wabi-west-europe-redirect.analysis.windows.net/v1/operations/0a2d3c11-b299-4e30-915d-5ca45b0343da
+      - https://wabi-west-europe-redirect.analysis.windows.net/v1/operations/2c885dca-588f-4c18-9629-b46621e8b2bd
       Pragma:
       - no-cache
       RequestId:
-      - 089e2600-b7f5-4bfe-af00-806d2ba5f549
+      - 8b954293-2166-4c26-919b-1bb6090b08ab
       Retry-After:
       - '20'
       Strict-Transport-Security:
@@ -3244,7 +3318,7 @@ interactions:
       request-redirected:
       - 'true'
       x-ms-operation-id:
-      - 0a2d3c11-b299-4e30-915d-5ca45b0343da
+      - 2c885dca-588f-4c18-9629-b46621e8b2bd
     status:
       code: 200
       message: OK
@@ -3262,67 +3336,11 @@ interactions:
       User-Agent:
       - ms-fabric-cli-test/0.1.10
     method: GET
-    uri: https://api.fabric.microsoft.com/v1/operations/0a2d3c11-b299-4e30-915d-5ca45b0343da
+    uri: https://api.fabric.microsoft.com/v1/operations/2c885dca-588f-4c18-9629-b46621e8b2bd
   response:
     body:
-      string: '{"status": "Running", "createdTimeUtc": "2025-04-21T10:01:47.270948",
-        "lastUpdatedTimeUtc": "2025-04-21T10:01:47.270948", "percentComplete": null,
-        "error": null}'
-    headers:
-      Access-Control-Expose-Headers:
-      - RequestId,Location,Retry-After,x-ms-operation-id
-      Cache-Control:
-      - no-store, must-revalidate, no-cache
-      Content-Encoding:
-      - gzip
-      Content-Length:
-      - '122'
-      Content-Type:
-      - application/json; charset=utf-8
-      Date:
-      - Mon, 21 Apr 2025 10:01:48 GMT
-      Location:
-      - https://wabi-west-europe-redirect.analysis.windows.net/v1/operations/0a2d3c11-b299-4e30-915d-5ca45b0343da
-      Pragma:
-      - no-cache
-      RequestId:
-      - 6022d4eb-e5f1-4b64-8471-3bb16ac7d027
-      Retry-After:
-      - '20'
-      Strict-Transport-Security:
-      - max-age=31536000; includeSubDomains
-      X-Content-Type-Options:
-      - nosniff
-      X-Frame-Options:
-      - deny
-      home-cluster-uri:
-      - https://wabi-west-europe-redirect.analysis.windows.net/
-      request-redirected:
-      - 'true'
-      x-ms-operation-id:
-      - 0a2d3c11-b299-4e30-915d-5ca45b0343da
-    status:
-      code: 200
-      message: OK
-- request:
-    body: null
-    headers:
-      Accept:
-      - '*/*'
-      Accept-Encoding:
-      - gzip, deflate
-      Connection:
-      - keep-alive
-      Content-Type:
-      - application/json
-      User-Agent:
-      - ms-fabric-cli-test/0.1.10
-    method: GET
-    uri: https://api.fabric.microsoft.com/v1/operations/0a2d3c11-b299-4e30-915d-5ca45b0343da
-  response:
-    body:
-      string: '{"status": "Succeeded", "createdTimeUtc": "2025-04-21T10:01:47.270948",
-        "lastUpdatedTimeUtc": "2025-04-21T10:01:49.1458994", "percentComplete": 100,
+      string: '{"status": "Succeeded", "createdTimeUtc": "2025-04-22T11:10:50.1364509",
+        "lastUpdatedTimeUtc": "2025-04-22T11:10:50.9801927", "percentComplete": 100,
         "error": null}'
     headers:
       Access-Control-Expose-Headers:
@@ -3336,11 +3354,11 @@ interactions:
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Mon, 21 Apr 2025 10:01:49 GMT
+      - Tue, 22 Apr 2025 11:10:51 GMT
       Pragma:
       - no-cache
       RequestId:
-      - c7366c5f-eb2f-489f-a33d-b9506863c177
+      - b295819f-35e0-48e9-9b1e-2095bfec6a62
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -3368,10 +3386,10 @@ interactions:
       User-Agent:
       - ms-fabric-cli-test/0.1.10
     method: GET
-    uri: https://api.fabric.microsoft.com/v1/operations/0a2d3c11-b299-4e30-915d-5ca45b0343da/result
+    uri: https://api.fabric.microsoft.com/v1/operations/2c885dca-588f-4c18-9629-b46621e8b2bd/result
   response:
     body:
-      string: '{"requestId": "eff1c551-8e23-40f1-bd5a-cc7c825abddc", "errorCode":
+      string: '{"requestId": "8e5d22ec-9c12-468c-b95b-328696a888b5", "errorCode":
         "OperationHasNoResult", "message": "The operation has no result"}'
     headers:
       Access-Control-Expose-Headers:
@@ -3381,11 +3399,11 @@ interactions:
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Mon, 21 Apr 2025 10:01:50 GMT
+      - Tue, 22 Apr 2025 11:10:50 GMT
       Pragma:
       - no-cache
       RequestId:
-      - eff1c551-8e23-40f1-bd5a-cc7c825abddc
+      - 8e5d22ec-9c12-468c-b95b-328696a888b5
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       Transfer-Encoding:
@@ -4006,9 +4024,15 @@ interactions:
         {"id": "d223f806-fa78-4381-bd24-f2a9e86e5ae5", "displayName": "fabriccli_WorkspacePerTestclass_2025-04-10-09-17-39",
         "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
         {"id": "403bb382-31df-4ca2-b348-f75ab0346891", "displayName": "fabclic35j78swke",
-        "description": "Created by fab", "type": "Workspace"}, {"id": "c35f2072-d18e-47c1-ae57-104e9b9c9af6",
-        "displayName": "fabriccli_WorkspacePerTestclass_000001", "description": "Created
-        by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"}]}'
+        "description": "Created by fab", "type": "Workspace"}, {"id": "43c6177c-c81e-41eb-bf0b-479bc5e3d5fe",
+        "displayName": "fabriccli_WorkspacePerTestclass_2025-04-21-12-05-34", "description":
+        "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "a5bf9a7c-071f-46f1-811d-c43b45507d96", "displayName": "testNoSpace",
+        "description": "", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "658e42c4-1734-4a12-8d3e-784f5cfebdbb", "displayName": "test with space",
+        "description": "", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "ce0027e3-1a84-4a3a-8c95-e16c937a8776", "displayName": "fabriccli_WorkspacePerTestclass_000001",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"}]}'
     headers:
       Access-Control-Expose-Headers:
       - RequestId
@@ -4017,15 +4041,15 @@ interactions:
       Content-Encoding:
       - gzip
       Content-Length:
-      - '10385'
+      - '10497'
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Mon, 21 Apr 2025 10:01:50 GMT
+      - Tue, 22 Apr 2025 11:10:51 GMT
       Pragma:
       - no-cache
       RequestId:
-      - ad320f67-c7b3-46eb-a65d-c645b20904eb
+      - d9bf1899-ec68-4520-8587-0b6153b340a2
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -4053,13 +4077,13 @@ interactions:
       User-Agent:
       - ms-fabric-cli-test/0.1.10
     method: GET
-    uri: https://api.fabric.microsoft.com/v1/workspaces/c35f2072-d18e-47c1-ae57-104e9b9c9af6/items
+    uri: https://api.fabric.microsoft.com/v1/workspaces/ce0027e3-1a84-4a3a-8c95-e16c937a8776/items
   response:
     body:
-      string: '{"value": [{"id": "48a378dc-355b-45a6-8583-13117d7d6a96", "type": "Report",
-        "displayName": "fabcli000001", "description": "", "workspaceId": "c35f2072-d18e-47c1-ae57-104e9b9c9af6"},
-        {"id": "a0a76d59-054f-47ad-aa18-9c3ab16114b8", "type": "SemanticModel", "displayName":
-        "fabcli000001_auto", "description": "", "workspaceId": "c35f2072-d18e-47c1-ae57-104e9b9c9af6"}]}'
+      string: '{"value": [{"id": "44239b0a-913a-49dd-b8e6-666de972488e", "type": "Report",
+        "displayName": "fabcli000001", "description": "", "workspaceId": "ce0027e3-1a84-4a3a-8c95-e16c937a8776"},
+        {"id": "b1763b1a-13d3-4cfb-bfa7-d8806a1f4694", "type": "SemanticModel", "displayName":
+        "fabcli000001_auto", "description": "", "workspaceId": "ce0027e3-1a84-4a3a-8c95-e16c937a8776"}]}'
     headers:
       Access-Control-Expose-Headers:
       - RequestId
@@ -4068,15 +4092,15 @@ interactions:
       Content-Encoding:
       - gzip
       Content-Length:
-      - '217'
+      - '218'
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Mon, 21 Apr 2025 10:01:50 GMT
+      - Tue, 22 Apr 2025 11:10:51 GMT
       Pragma:
       - no-cache
       RequestId:
-      - 4b8e0076-6c7e-4456-879c-9fb86c223cae
+      - cd03db45-124a-4946-b3cc-a363cedbe430
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -4106,7 +4130,7 @@ interactions:
       User-Agent:
       - ms-fabric-cli-test/0.1.10
     method: DELETE
-    uri: https://api.fabric.microsoft.com/v1/workspaces/c35f2072-d18e-47c1-ae57-104e9b9c9af6/items/48a378dc-355b-45a6-8583-13117d7d6a96
+    uri: https://api.fabric.microsoft.com/v1/workspaces/ce0027e3-1a84-4a3a-8c95-e16c937a8776/items/44239b0a-913a-49dd-b8e6-666de972488e
   response:
     body:
       string: ''
@@ -4122,11 +4146,11 @@ interactions:
       Content-Type:
       - application/octet-stream
       Date:
-      - Mon, 21 Apr 2025 10:01:51 GMT
+      - Tue, 22 Apr 2025 11:10:51 GMT
       Pragma:
       - no-cache
       RequestId:
-      - f06aaaed-c7f6-4588-a8d5-183a2ab366ff
+      - 2a3b7180-f24d-4ed9-862e-f9359b6d0420
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:

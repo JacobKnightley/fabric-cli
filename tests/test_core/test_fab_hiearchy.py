@@ -94,7 +94,7 @@ def test_create_item():
     # Raise error on unsupported command
     with pytest.raises(FabricCLIError) as e:
         item.check_command_support(Command.ACL_SET)
-    assert e.value.status_code == fab_constant.WARNING_UNSUPPORTED_COMMAND
+    assert e.value.status_code == fab_constant.ERROR_UNSUPPORTED_COMMAND
 
 
 def test_create_invalid_item():
@@ -197,7 +197,7 @@ def test_create_onelakeelement():
     )
     onelake_file = OneLakeItem(
         name="file.csv",
-        id = "0000",
+        id="0000",
         parent=onelake_folder,
         nested_type=OneLakeItemType.FILE,
     )
@@ -221,13 +221,15 @@ def test_create_onelakeelement():
     )
     assert onelake_file.get_local_path() == "Files/some_folder/file.csv"
     assert onelake_file.check_command_support(Command.FS_EXISTS)
-    assert onelake_file.get_path_id() == "/workspace_id/item_id/Files/some_folder/file.csv"
+    assert (
+        onelake_file.get_path_id() == "/workspace_id/item_id/Files/some_folder/file.csv"
+    )
     assert onelake_file.get_root_folder() == "Files"
     assert onelake_file.is_shortcut_path() == False
-    
+
     onelake_copy = OneLakeItem(
         name="file.csv",
-        id = "0000",
+        id="0000",
         parent=onelake_folder,
         nested_type=OneLakeItemType.FILE,
     )
@@ -242,7 +244,7 @@ def test_create_onelakeelement():
     )
     onelake_copy = OneLakeItem(
         name="file.csv",
-        id = "0000",
+        id="0000",
         parent=onelake_different_folder,
         nested_type=OneLakeItemType.FILE,
     )
@@ -251,7 +253,7 @@ def test_create_onelakeelement():
     # Different type
     onelake_copy = OneLakeItem(
         name="file.csv",
-        id = "0000",
+        id="0000",
         parent=onelake_folder,
         nested_type=OneLakeItemType.TABLE,
     )
@@ -327,7 +329,7 @@ def test_command_support():
     # Raise error on unsupported command for missing support
     with pytest.raises(FabricCLIError) as e:
         lakehouse_item.check_command_support(Command.ACL_SET)
-    assert e.value.status_code == fab_constant.WARNING_UNSUPPORTED_COMMAND
+    assert e.value.status_code == fab_constant.ERROR_UNSUPPORTED_COMMAND
 
     report_item = Item(
         name="report_name",
@@ -340,7 +342,7 @@ def test_command_support():
     # Case of explicit unsupported item for command
     with pytest.raises(FabricCLIError) as e:
         report_item.check_command_support(Command.FS_START)
-    assert e.value.status_code == fab_constant.WARNING_UNSUPPORTED_COMMAND
+    assert e.value.status_code == fab_constant.ERROR_UNSUPPORTED_COMMAND
 
 
 def test_create_virtual_item_container():
@@ -461,4 +463,4 @@ def test_get_item_payloads():
             item_type="Lakehouse",
         )
         unsupported_item.get_payload(_base_payload)
-    assert e.value.status_code == fab_constant.WARNING_UNSUPPORTED_COMMAND
+    assert e.value.status_code == fab_constant.ERROR_UNSUPPORTED_COMMAND

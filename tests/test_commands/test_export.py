@@ -1,18 +1,15 @@
-import argparse
+import os
 from unittest.mock import ANY, patch
 
-import pytest
-
-import fabric_cli.commands.fs.fab_fs_export as fab_export
 from fabric_cli.core import fab_constant as constant
-from fabric_cli.core import fab_handle_context as handle_context
-from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.core.fab_types import ItemType
 
 
 class TestExport:
     # region EXPORT
-    def test_export_item_success(self, item_factory, mock_print_done, tmp_path):
+    def test_export_item_success(
+        self, item_factory, cli_executor, mock_print_done, tmp_path
+    ):
         # Setup
         notebook = item_factory(ItemType.NOTEBOOK)
 
@@ -20,7 +17,9 @@ class TestExport:
         mock_print_done.reset_mock()
 
         # Execute command
-        export(notebook.full_path, output=str(tmp_path))
+        cli_executor.exec_command(
+            f"export {notebook.full_path} --output {str(tmp_path)} --force"
+        )
 
         # Assert
         export_path = tmp_path / f"{notebook.display_name}.Notebook"
@@ -31,8 +30,40 @@ class TestExport:
         assert any(file.name == ".platform" for file in files)
         mock_print_done.assert_called_once()
 
+    def test_export_item_home_directory_path_success(
+        self, item_factory, cli_executor, mock_print_done, tmp_path, monkeypatch
+    ):
+        # Setup mock home directory
+        home_dir = tmp_path / "home"
+        home_dir.mkdir()
+        monkeypatch.setenv("HOME", str(home_dir))
+        notebook = item_factory(ItemType.NOTEBOOK)
+
+        # Create directory under mock home
+        output_dir = home_dir / "test_export"
+        output_dir.mkdir()
+
+        # Reset mock
+        mock_print_done.reset_mock()
+
+        # Execute command using ~/path notation
+        cli_executor.exec_command(
+            f"export {notebook.full_path} --output ~/test_export --force"
+        )
+
+        # Assert
+        export_path = output_dir / f"{notebook.display_name}.Notebook"
+        assert export_path.is_dir()
+        files = list(export_path.iterdir())
+        assert len(files) == 2
+        assert any(file.suffix == ".ipynb" for file in files)
+        assert any(file.name == ".platform" for file in files)
+        mock_print_done.assert_called_once()
+
+        # Cleanup is handled automatically by tmp_path fixture
+
     def test_export_item_invalid_output_path_failure(
-        self, item_factory, mock_print_done
+        self, item_factory, cli_executor, mock_print_done, assert_fabric_cli_error
     ):
         # Setup
         notebook = item_factory(ItemType.NOTEBOOK)
@@ -41,13 +72,14 @@ class TestExport:
         mock_print_done.reset_mock()
 
         # Execute command
-        with pytest.raises(FabricCLIError) as excinfo:
-            export(notebook.full_path, output=str("/invalid/path"))
+        cli_executor.exec_command(
+            f"export {notebook.full_path} --output /invalid/path --force"
+        )
 
-        assert excinfo.value.status_code == constant.ERROR_INVALID_PATH
+        assert_fabric_cli_error(constant.ERROR_INVALID_PATH)
 
     def test_export_workspace_success(
-        self, item_factory, workspace, mock_print_done, tmp_path
+        self, item_factory, cli_executor, workspace, mock_print_done, tmp_path
     ):
         # Setup
         notebook = item_factory(ItemType.NOTEBOOK)  # item has a definition
@@ -67,7 +99,9 @@ class TestExport:
             ]
 
             # Execute command
-            export(workspace.full_path, output=str(tmp_path))
+            cli_executor.exec_command(
+                f"export {workspace.full_path} --output {str(tmp_path)} --force"
+            )
 
             # Assert ml_model was not an option as does not have definition
             _, call_kwargs = mock_checkbox.call_args
@@ -100,48 +134,29 @@ class TestExport:
             assert any(file.suffix == ".json" for file in files)
             assert any(file.name == ".platform" for file in files)
 
-    def test_export_workspace_empty_success(
-        self, workspace, mock_print_done, mock_fab_logger_log_warning, tmp_path
+    def test_export_workspace_empty_failure(
+        self, workspace, cli_executor, assert_fabric_cli_error, tmp_path
     ):
         # Execute command
-        with pytest.raises(FabricCLIError) as excinfo:
-            export(workspace.full_path, output=str(tmp_path))
+        cli_executor.exec_command(
+            f"export {workspace.full_path} --output {str(tmp_path)} --force"
+        )
 
         # Assert
-        assert excinfo.value.status_code == constant.ERROR_INVALID_OPERATION
+        assert_fabric_cli_error(constant.ERROR_INVALID_OPERATION)
 
     def test_export_workspace_with_no_items_supporting_export_failure(
-        self, item_factory, workspace, tmp_path
+        self, item_factory, cli_executor, assert_fabric_cli_error, workspace, tmp_path
     ):
         # Setup
         _ = item_factory(ItemType.ML_MODEL)  # item does not have a definition
 
         # Execute command
-        with pytest.raises(FabricCLIError) as excinfo:
-            export(workspace.full_path, output=str(tmp_path))
+        cli_executor.exec_command(
+            f"export {workspace.full_path} --output {str(tmp_path)} --force"
+        )
 
-        assert excinfo.value.status_code == constant.ERROR_NOT_SUPPORTED
+        # Assert
+        assert_fabric_cli_error(constant.ERROR_NOT_SUPPORTED)
 
     # endregion
-
-
-# region Helper Methods
-def export(path, output, force=True):
-    args = _build_export_args(path, output, force)
-    context = handle_context.get_command_context(args.path)
-    fab_export.exec_command(args, context)
-
-
-def _build_export_args(path, output, force=True, all=False):
-    return argparse.Namespace(
-        command="export",
-        acls_command="export",
-        command_path="export",
-        path=path,
-        output=output,
-        force=force,
-        all=all,
-    )
-
-
-# endregion

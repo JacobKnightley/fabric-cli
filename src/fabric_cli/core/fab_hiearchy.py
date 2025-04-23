@@ -111,7 +111,7 @@ class FabricElement:
             raise FabricCLIError(
                 # f"{self.get_type()} is not supported for command '{commmand.value}'",
                 f"not supported for command '{commmand.value}'",
-                fab_constant.WARNING_UNSUPPORTED_COMMAND,
+                fab_constant.ERROR_UNSUPPORTED_COMMAND,
             )
         return True
 
@@ -364,7 +364,7 @@ class _BaseItem(FabricElement):
             raise FabricCLIError(
                 # f"{self.get_item_type()} is not supported for command '{commmand.value}'",
                 f"not supported for command '{commmand.value}'",
-                fab_constant.WARNING_UNSUPPORTED_COMMAND,
+                fab_constant.ERROR_UNSUPPORTED_COMMAND,
             )
         if is_supported:
             return True
@@ -374,7 +374,7 @@ class _BaseItem(FabricElement):
             raise FabricCLIError(
                 # f"{self.get_item_type()} is not supported for command '{commmand.value}'",
                 f"not supported for command '{commmand.value}'",
-                fab_constant.WARNING_UNSUPPORTED_COMMAND,
+                fab_constant.ERROR_UNSUPPORTED_COMMAND,
             )
         return True
 
@@ -480,7 +480,7 @@ class Item(_BaseItem):
             case _:
                 raise FabricCLIError(
                     f"{self.get_item_type()} doesn't support definition payload",
-                    fab_constant.WARNING_UNSUPPORTED_COMMAND,
+                    fab_constant.ERROR_UNSUPPORTED_COMMAND,
                 )
 
     def get_folders(self) -> List[str]:

@@ -602,9 +602,15 @@ interactions:
         {"id": "d223f806-fa78-4381-bd24-f2a9e86e5ae5", "displayName": "fabriccli_WorkspacePerTestclass_2025-04-10-09-17-39",
         "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
         {"id": "403bb382-31df-4ca2-b348-f75ab0346891", "displayName": "fabclic35j78swke",
-        "description": "Created by fab", "type": "Workspace"}, {"id": "a9edcb15-763c-4cac-9c28-7df745a81c16",
-        "displayName": "fabriccli_WorkspacePerTestclass_000001", "description": "Created
-        by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"}]}'
+        "description": "Created by fab", "type": "Workspace"}, {"id": "43c6177c-c81e-41eb-bf0b-479bc5e3d5fe",
+        "displayName": "fabriccli_WorkspacePerTestclass_2025-04-21-12-05-34", "description":
+        "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "a5bf9a7c-071f-46f1-811d-c43b45507d96", "displayName": "testNoSpace",
+        "description": "", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "658e42c4-1734-4a12-8d3e-784f5cfebdbb", "displayName": "test with space",
+        "description": "", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "0d478e22-5379-4c5d-a16d-a64d4ffe9469", "displayName": "fabriccli_WorkspacePerTestclass_000001",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"}]}'
     headers:
       Access-Control-Expose-Headers:
       - RequestId
@@ -613,15 +619,15 @@ interactions:
       Content-Encoding:
       - gzip
       Content-Length:
-      - '10383'
+      - '10497'
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Mon, 21 Apr 2025 09:29:25 GMT
+      - Tue, 22 Apr 2025 10:30:12 GMT
       Pragma:
       - no-cache
       RequestId:
-      - aaa2f75a-69c4-4461-931c-964c41cbf80e
+      - f40f3d46-c13e-4064-b7a4-662d7ab4da0d
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -649,7 +655,7 @@ interactions:
       User-Agent:
       - ms-fabric-cli-test/0.1.10
     method: GET
-    uri: https://api.fabric.microsoft.com/v1/workspaces/a9edcb15-763c-4cac-9c28-7df745a81c16/roleAssignments
+    uri: https://api.fabric.microsoft.com/v1/workspaces/0d478e22-5379-4c5d-a16d-a64d4ffe9469/roleAssignments
   response:
     body:
       string: '{"value": [{"id": "32c35796-3de1-4662-94eb-2a7092c97b34", "principal":
@@ -671,11 +677,11 @@ interactions:
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Mon, 21 Apr 2025 09:29:25 GMT
+      - Tue, 22 Apr 2025 10:30:12 GMT
       Pragma:
       - no-cache
       RequestId:
-      - 471148d7-f84c-484a-9666-13ca712e3ab6
+      - 9bc18875-2ac0-4539-8107-379cd6c71642
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -690,7 +696,7 @@ interactions:
       code: 200
       message: OK
 - request:
-    body: '{"principal": {"id": "c61554c1-458f-40b9-a14c-da886be1607b", "type": "User"},
+    body: '{"principal": {"id": "1a595263-0429-40fc-abde-2d1f2368239a", "type": "User"},
       "role": "member"}'
     headers:
       Accept:
@@ -706,13 +712,13 @@ interactions:
       User-Agent:
       - ms-fabric-cli-test/0.1.10
     method: POST
-    uri: https://api.fabric.microsoft.com/v1/workspaces/a9edcb15-763c-4cac-9c28-7df745a81c16/roleAssignments
+    uri: https://api.fabric.microsoft.com/v1/workspaces/0d478e22-5379-4c5d-a16d-a64d4ffe9469/roleAssignments
   response:
     body:
-      string: '{"requestId": "2b82dbc2-9fe8-4306-8c10-d782f4c58987", "errorCode":
-        "PrincipalNotFound", "moreDetails": [{"relatedResource": {"resourceId": "c61554c1-458f-40b9-a14c-da886be1607b",
+      string: '{"requestId": "dbec8fbf-6fb8-43ef-b3fa-93184151654d", "errorCode":
+        "PrincipalNotFound", "moreDetails": [{"relatedResource": {"resourceId": "1a595263-0429-40fc-abde-2d1f2368239a",
         "resourceType": "Principal"}}], "message": "The provided principal was not
-        found", "relatedResource": {"resourceId": "a9edcb15-763c-4cac-9c28-7df745a81c16",
+        found", "relatedResource": {"resourceId": "0d478e22-5379-4c5d-a16d-a64d4ffe9469",
         "resourceType": "Workspace"}}'
     headers:
       Access-Control-Expose-Headers:
@@ -722,11 +728,11 @@ interactions:
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Mon, 21 Apr 2025 09:29:26 GMT
+      - Tue, 22 Apr 2025 10:30:12 GMT
       Pragma:
       - no-cache
       RequestId:
-      - 2b82dbc2-9fe8-4306-8c10-d782f4c58987
+      - dbec8fbf-6fb8-43ef-b3fa-93184151654d
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       Transfer-Encoding:
@@ -745,7 +751,7 @@ interactions:
       code: 400
       message: Bad Request
 - request:
-    body: '{"principal": {"id": "c61554c1-458f-40b9-a14c-da886be1607b", "type": "ServicePrincipal"},
+    body: '{"principal": {"id": "1a595263-0429-40fc-abde-2d1f2368239a", "type": "ServicePrincipal"},
       "role": "member"}'
     headers:
       Accept:
@@ -761,13 +767,13 @@ interactions:
       User-Agent:
       - ms-fabric-cli-test/0.1.10
     method: POST
-    uri: https://api.fabric.microsoft.com/v1/workspaces/a9edcb15-763c-4cac-9c28-7df745a81c16/roleAssignments
+    uri: https://api.fabric.microsoft.com/v1/workspaces/0d478e22-5379-4c5d-a16d-a64d4ffe9469/roleAssignments
   response:
     body:
-      string: '{"requestId": "6d315a65-8266-4d13-b2e8-ab21cf0e2653", "errorCode":
-        "PrincipalNotFound", "moreDetails": [{"relatedResource": {"resourceId": "c61554c1-458f-40b9-a14c-da886be1607b",
+      string: '{"requestId": "3b214bbd-0042-4640-a863-6a68f2cb4502", "errorCode":
+        "PrincipalNotFound", "moreDetails": [{"relatedResource": {"resourceId": "1a595263-0429-40fc-abde-2d1f2368239a",
         "resourceType": "Principal"}}], "message": "The provided principal was not
-        found", "relatedResource": {"resourceId": "a9edcb15-763c-4cac-9c28-7df745a81c16",
+        found", "relatedResource": {"resourceId": "0d478e22-5379-4c5d-a16d-a64d4ffe9469",
         "resourceType": "Workspace"}}'
     headers:
       Access-Control-Expose-Headers:
@@ -777,11 +783,11 @@ interactions:
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Mon, 21 Apr 2025 09:29:27 GMT
+      - Tue, 22 Apr 2025 10:30:13 GMT
       Pragma:
       - no-cache
       RequestId:
-      - 6d315a65-8266-4d13-b2e8-ab21cf0e2653
+      - 3b214bbd-0042-4640-a863-6a68f2cb4502
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       Transfer-Encoding:
@@ -800,7 +806,7 @@ interactions:
       code: 400
       message: Bad Request
 - request:
-    body: '{"principal": {"id": "c61554c1-458f-40b9-a14c-da886be1607b", "type": "Group"},
+    body: '{"principal": {"id": "1a595263-0429-40fc-abde-2d1f2368239a", "type": "Group"},
       "role": "member"}'
     headers:
       Accept:
@@ -816,13 +822,13 @@ interactions:
       User-Agent:
       - ms-fabric-cli-test/0.1.10
     method: POST
-    uri: https://api.fabric.microsoft.com/v1/workspaces/a9edcb15-763c-4cac-9c28-7df745a81c16/roleAssignments
+    uri: https://api.fabric.microsoft.com/v1/workspaces/0d478e22-5379-4c5d-a16d-a64d4ffe9469/roleAssignments
   response:
     body:
-      string: '{"requestId": "2933964f-fd88-4473-9f74-818545b1e42a", "errorCode":
-        "PrincipalNotFound", "moreDetails": [{"relatedResource": {"resourceId": "c61554c1-458f-40b9-a14c-da886be1607b",
+      string: '{"requestId": "578d1d39-8366-49bc-92de-62205bc6b663", "errorCode":
+        "PrincipalNotFound", "moreDetails": [{"relatedResource": {"resourceId": "1a595263-0429-40fc-abde-2d1f2368239a",
         "resourceType": "Principal"}}], "message": "The provided principal was not
-        found", "relatedResource": {"resourceId": "a9edcb15-763c-4cac-9c28-7df745a81c16",
+        found", "relatedResource": {"resourceId": "0d478e22-5379-4c5d-a16d-a64d4ffe9469",
         "resourceType": "Workspace"}}'
     headers:
       Access-Control-Expose-Headers:
@@ -832,11 +838,11 @@ interactions:
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Mon, 21 Apr 2025 09:29:28 GMT
+      - Tue, 22 Apr 2025 10:30:13 GMT
       Pragma:
       - no-cache
       RequestId:
-      - 2933964f-fd88-4473-9f74-818545b1e42a
+      - 578d1d39-8366-49bc-92de-62205bc6b663
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       Transfer-Encoding:
@@ -855,7 +861,7 @@ interactions:
       code: 400
       message: Bad Request
 - request:
-    body: '{"principal": {"id": "c61554c1-458f-40b9-a14c-da886be1607b", "type": "ServicePrincipalProfile"},
+    body: '{"principal": {"id": "1a595263-0429-40fc-abde-2d1f2368239a", "type": "ServicePrincipalProfile"},
       "role": "member"}'
     headers:
       Accept:
@@ -871,14 +877,14 @@ interactions:
       User-Agent:
       - ms-fabric-cli-test/0.1.10
     method: POST
-    uri: https://api.fabric.microsoft.com/v1/workspaces/a9edcb15-763c-4cac-9c28-7df745a81c16/roleAssignments
+    uri: https://api.fabric.microsoft.com/v1/workspaces/0d478e22-5379-4c5d-a16d-a64d4ffe9469/roleAssignments
   response:
     body:
-      string: '{"requestId": "e5647720-ed51-441a-a6fc-71d93440da30", "errorCode":
+      string: '{"requestId": "5919a7fe-9ecd-4718-b5fe-d9542904d951", "errorCode":
         "WorkspaceRoleNotAllowedForServicePrincipalProfile", "moreDetails": [{"relatedResource":
-        {"resourceId": "c61554c1-458f-40b9-a14c-da886be1607b", "resourceType": "Principal"}}],
+        {"resourceId": "1a595263-0429-40fc-abde-2d1f2368239a", "resourceType": "Principal"}}],
         "message": "The provided role cannot be assigned to the provided profile",
-        "relatedResource": {"resourceId": "a9edcb15-763c-4cac-9c28-7df745a81c16",
+        "relatedResource": {"resourceId": "0d478e22-5379-4c5d-a16d-a64d4ffe9469",
         "resourceType": "Workspace"}}'
     headers:
       Access-Control-Expose-Headers:
@@ -888,11 +894,11 @@ interactions:
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Mon, 21 Apr 2025 09:29:28 GMT
+      - Tue, 22 Apr 2025 10:30:13 GMT
       Pragma:
       - no-cache
       RequestId:
-      - e5647720-ed51-441a-a6fc-71d93440da30
+      - 5919a7fe-9ecd-4718-b5fe-d9542904d951
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       Transfer-Encoding:

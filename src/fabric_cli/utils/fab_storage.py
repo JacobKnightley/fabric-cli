@@ -137,8 +137,9 @@ def get_export_path(output_path: str) -> dict:
     except Exception as e:
         # Try to obtain a local path
         if output_path:
-            if os.path.exists(output_path):
-                return {"type": "local", "path": output_path}
+            expanded_path = os.path.expanduser(output_path)
+            if os.path.exists(expanded_path):
+                return {"type": "local", "path": expanded_path}
             else:
                 raise FabricCLIError(
                     "No such file or directory", fab_constant.ERROR_INVALID_PATH
@@ -177,8 +178,9 @@ def get_import_path(input_path: str) -> dict:
         onelake_import_path = handle_context.get_command_context(input_path)
     except Exception as e:
         # Try to obtain a local path
-        if os.path.exists(input_path):
-            export_path = {"type": "local", "path": input_path}
+        expanded_path = os.path.expanduser(input_path)
+        if os.path.exists(expanded_path):
+            return {"type": "local", "path": expanded_path}
         else:
             raise FabricCLIError(
                 "No such file or directory", fab_constant.ERROR_INVALID_PATH

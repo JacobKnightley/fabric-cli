@@ -183,7 +183,7 @@ class TestACLs:
         error_call = mock_fab_logger_log_error.mock_calls[0]
         assert isinstance(error_call.args[0], FabricCLIError)
         assert error_call.args[0].message == "not supported for command 'acl get'"
-        assert error_call.args[0].status_code == constant.WARNING_UNSUPPORTED_COMMAND
+        assert error_call.args[0].status_code == constant.ERROR_UNSUPPORTED_COMMAND
 
     # endregion
     def test_acls_get_onelake_failure(
@@ -400,7 +400,7 @@ class TestACLs:
         error_call = mock_fab_logger_log_error.mock_calls[0]
         assert isinstance(error_call.args[0], FabricCLIError)
         assert error_call.args[0].message == "not supported for command 'acl ls'"
-        assert error_call.args[0].status_code == constant.WARNING_UNSUPPORTED_COMMAND
+        assert error_call.args[0].status_code == constant.ERROR_UNSUPPORTED_COMMAND
 
     # endregion
 
