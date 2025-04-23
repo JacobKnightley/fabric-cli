@@ -9,9 +9,10 @@ from fabric_cli.core.fab_auth import FabAuth
 from fabric_cli.core.fab_context import Context
 from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.core.fab_hiearchy import Tenant
+from fabric_cli.errors import ErrorMessages
 
 
-class TestFabricCLI:
+class TestAuth:
     def test_init_with_interactive_auth(self, mock_fab_auth, mock_fab_context):
         # Arrange
         with patch(
@@ -57,7 +58,7 @@ class TestFabricCLI:
             assert_fab_context(mock_fab_context)
 
     def test_init_with_spn_no_password_auth(
-        self, mock_fab_auth, mock_fab_context, mock_fab_logger_log_warning
+        self, mock_fab_auth, mock_fab_context, mock_fab_logger_log_warning, mock_fab_logger_log_error
     ):
         # Arrange
         def mock_prompt_ask(ask):
@@ -83,6 +84,8 @@ class TestFabricCLI:
 
             # Assert
             mock_fab_logger_log_warning.assert_called_once()
+            mock_fab_logger_log_error.assert_called_once()
+            assert mock_fab_logger_log_error.call_args[0][0] == ErrorMessages.Auth.spn_auth_missing_client_secret()
 
             assert_fab_auth_not_called(mock_fab_auth)
             assert result is None
@@ -215,13 +218,7 @@ class TestFabricCLI:
                 return_value="mocked_federated_token",
             ),
         ):
-            args = MagicMock()
-            args.identity = None
-            args.certificate = None
-            args.federated_token = None
-            args.username = None
-            args.password = None
-            args.tenant = None
+            args = prepare_auth_args()
 
             # Act
             result = fab_auth.init(args)
@@ -241,8 +238,46 @@ class TestFabricCLI:
 
             assert_fab_context(mock_fab_context)
 
+    def test_init_with_spn_federated_credential_auth_no_federated_token(
+        self, mock_fab_auth, mock_fab_context, mock_fab_logger_log_warning, mock_fab_logger_log_error
+    ):
+        # Arrange
+        def mock_prompt_ask(ask):
+            if ask == "Enter client ID:":
+                return "mocked_client_id"
+            elif ask == "Enter tenant ID:":
+                return "mocked_tenant_id"
+            else:
+                return "unknown ask"
+
+        with (
+            patch(
+                "fabric_cli.utils.fab_ui.prompt_select_item",
+                return_value="Service principal authentication with federated credential",
+            ),
+            patch("fabric_cli.utils.fab_ui.prompt_ask", side_effect=mock_prompt_ask),
+            patch(
+                "fabric_cli.utils.fab_ui.prompt_password",
+                return_value=None,
+            ),
+        ):
+            args = prepare_auth_args()
+
+            # Act
+            result = fab_auth.init(args)
+
+            # Assert
+            mock_fab_logger_log_warning.assert_called_once()
+            mock_fab_logger_log_error.assert_called_once()
+            assert mock_fab_logger_log_error.call_args[0][0] == ErrorMessages.Auth.spn_auth_missing_federated_token()
+
+            assert_fab_auth_not_called(mock_fab_auth)
+            assert result is None
+            mock_fab_context_instance = mock_fab_context.get("instance")
+            mock_fab_context_instance.set_context.assert_not_called()
+
     def test_init_with_spn_cert_auth_no_tenant_id(
-        self, mock_fab_auth, mock_fab_context, mock_fab_logger_log_warning
+        self, mock_fab_auth, mock_fab_context, mock_fab_logger_log_warning, mock_fab_logger_log_error
     ):
         # Arrange
         def mock_prompt_ask(ask):
@@ -266,6 +301,8 @@ class TestFabricCLI:
 
             # Assert
             mock_fab_logger_log_warning.assert_called_once()
+            mock_fab_logger_log_error.assert_called_once()
+            assert mock_fab_logger_log_error.call_args[0][0] == ErrorMessages.Auth.spn_auth_missing_tenant_id()
 
             assert_fab_auth_not_called(mock_fab_auth)
             assert result is None
@@ -273,7 +310,7 @@ class TestFabricCLI:
             mock_fab_context_instance.set_context.assert_not_called()
 
     def test_init_with_spn_cert_auth_no_client_id(
-        self, mock_fab_auth, mock_fab_context, mock_fab_logger_log_warning
+        self, mock_fab_auth, mock_fab_context, mock_fab_logger_log_warning, mock_fab_logger_log_error
     ):
         # Arrange
         def mock_prompt_ask(ask):
@@ -298,6 +335,8 @@ class TestFabricCLI:
 
             # Assert
             mock_fab_logger_log_warning.assert_called_once()
+            mock_fab_logger_log_error.assert_called_once()
+            assert mock_fab_logger_log_error.call_args[0][0] == ErrorMessages.Auth.spn_auth_missing_client_id()
 
             assert_fab_auth_not_called(mock_fab_auth)
             assert result is None
@@ -305,7 +344,7 @@ class TestFabricCLI:
             mock_fab_context_instance.set_context.assert_not_called()
 
     def test_init_with_spn_cert_auth_no_certificate(
-        self, mock_fab_auth, mock_fab_context, mock_fab_logger_log_warning
+        self, mock_fab_auth, mock_fab_context, mock_fab_logger_log_warning, mock_fab_logger_log_error
     ):
         # Arrange
         def mock_prompt_ask(ask):
@@ -332,6 +371,9 @@ class TestFabricCLI:
 
             # Assert
             mock_fab_logger_log_warning.assert_called_once()
+            mock_fab_logger_log_error.assert_called_once()
+            assert mock_fab_logger_log_error.call_args[0][0] == ErrorMessages.Auth.spn_auth_missing_cert_path()
+
             assert_fab_auth_not_called(mock_fab_auth)
             assert result is None
             mock_fab_context_instance = mock_fab_context.get("instance")

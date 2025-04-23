@@ -10,6 +10,7 @@ from fabric_cli.core import fab_constant, fab_logger, fab_state_config
 from fabric_cli.core.fab_auth import FabAuth
 from fabric_cli.core.fab_context import Context
 from fabric_cli.core.fab_exceptions import FabricCLIError
+from fabric_cli.errors import ErrorMessages
 from fabric_cli.utils import fab_mem_store as utils_mem_store
 from fabric_cli.utils import fab_ui as utils_ui
 
@@ -81,10 +82,12 @@ def init(args: Namespace) -> Any:
 
                 tenant_id = utils_ui.prompt_ask("Enter tenant ID:")
                 if not tenant_id:
-                    return
+                    fab_logger.log_error(ErrorMessages.Auth.spn_auth_missing_tenant_id())
+                    return 
 
                 client_id = utils_ui.prompt_ask("Enter client ID:")
                 if not client_id:
+                    fab_logger.log_error(ErrorMessages.Auth.spn_auth_missing_client_id())
                     return
 
                 if selected_auth == "Service principal authentication with certificate":
@@ -92,6 +95,7 @@ def init(args: Namespace) -> Any:
                         "Enter certificate path (PEM, PKCS12 formats):"
                     )
                     if not cert_path:
+                        fab_logger.log_error(ErrorMessages.Auth.spn_auth_missing_cert_path())
                         return
                     cert_password = utils_ui.prompt_password(
                         "Enter certificate password (optional):"
@@ -100,6 +104,7 @@ def init(args: Namespace) -> Any:
                     cert_path = None
                     client_secret = utils_ui.prompt_password("Enter client secret:")
                     if not client_secret:
+                        fab_logger.log_error(ErrorMessages.Auth.spn_auth_missing_client_secret())
                         return
                 elif (
                     selected_auth
@@ -109,6 +114,7 @@ def init(args: Namespace) -> Any:
                     client_secret = None
                     federated_token = utils_ui.prompt_password("Enter federated token:")
                     if not federated_token:
+                        fab_logger.log_error(ErrorMessages.Auth.spn_auth_missing_federated_token())
                         return
 
                 FabAuth().set_access_mode("service_principal", tenant_id)
