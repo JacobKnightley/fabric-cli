@@ -12,7 +12,7 @@ Fabric CLI, or `fab`, is a command-line interface to Microsoft Fabric for use in
 ## Installation
 
 #### pip
-To install using `pip`, you must have Python version 3.10 or later installed.
+To install using `pip`, you must have Python installed. The supported Python versions are 3.10, 3.11, and 3.12.
 
 ```bash
 $ pip install ms-fabric-cli
