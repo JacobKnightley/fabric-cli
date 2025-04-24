@@ -51,6 +51,10 @@ SCOPE_FABRIC_DEFAULT = ["https://analysis.windows.net/powerbi/api/.default"]
 SCOPE_ONELAKE_DEFAULT = ["https://storage.azure.com/.default"]
 SCOPE_AZURE_DEFAULT = ["https://management.azure.com/.default"]
 
+FABRIC_TOKEN_AUDIENCE = ["https://analysis.windows.net/powerbi/api"]
+ONELAKE_TOKEN_AUDIENCE = ["https://storage.azure.com"]
+AZURE_TOKEN_AUDIENCE = ["https://management.azure.com"]
+
 # Auth
 AUTH_DEFAULT_AUTHORITY = "https://login.microsoftonline.com/common"
 AUTH_DEFAULT_CLIENT_ID = "5814bfb4-2705-4994-b8d6-39aabeb5eaeb"

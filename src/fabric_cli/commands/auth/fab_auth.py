@@ -102,7 +102,8 @@ def init(args: Namespace) -> Any:
                     )
                 elif selected_auth == "Service principal authentication with secret":
                     cert_path = None
-                    client_secret = utils_ui.prompt_password("Enter client secret:")
+                    client_secret = utils_ui.prompt_password(
+                        "Enter client secret:")
                     if not client_secret:
                         fab_logger.log_error(ErrorMessages.Auth.spn_auth_missing_client_secret())
                         return
@@ -223,11 +224,11 @@ def status(args: Namespace) -> None:
 
 # Utils
 def _get_token_info_from_bearer_token(bearer_token: str) -> dict[str, str]:
-    payload = jwt.decode(bearer_token, options={"verify_signature": False})
-
     # https://learn.microsoft.com/en-us/entra/identity-platform/access-token-claims-reference
-    upn = payload.get("upn")
-    oid = payload.get("oid")
-    tid = payload.get("tid")
 
-    return {"upn": upn, "oid": oid, "tid": tid}
+    claims = FabAuth().get_claims_from_token(bearer_token, ['upn', 'oid', 'tid'])
+    return {
+        "upn": claims['upn'],
+        "oid": claims['oid'],
+        "tid": claims['tid'],
+    }

@@ -125,7 +125,6 @@ def do_request(
             total=retries_count, backoff_factor=1, status_forcelist=[502, 503, 504]
         )
         adapter = HTTPAdapter(max_retries=retries)
-        session.mount("http://", adapter)
         session.mount("https://", adapter)
 
         request_params = {

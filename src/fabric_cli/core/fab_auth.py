@@ -48,6 +48,7 @@ class FabAuth:
         self.auth_file = os.path.join(config.config_location(), "auth.json")
         self.cache_file = os.path.join(config.config_location(), "cache.bin")
 
+        self.aadPublicKey = None
         # Reset the auth info
         self.app: msal.ClientApplication = None
         self._auth_info = {}
@@ -158,7 +159,8 @@ class FabAuth:
         ].lower() in ["true", "1"]:
             client_id = os.environ.get("FAB_SPN_CLIENT_ID", None)
             if client_id:
-                self._verify_valid_guid_parameter(client_id, "FAB_SPN_CLIENT_ID")
+                self._verify_valid_guid_parameter(
+                    client_id, "FAB_SPN_CLIENT_ID")
             self.set_managed_identity(client_id)
 
     def _get_auth_property(self, key):
@@ -184,7 +186,8 @@ class FabAuth:
             if isinstance(value, bytes):
                 decoded_dict[key] = value.decode()
             elif isinstance(value, dict):
-                decoded_dict[key] = json.dumps(self._decode_dict_recursively(value))
+                decoded_dict[key] = json.dumps(
+                    self._decode_dict_recursively(value))
             else:
                 decoded_dict[key] = value
         return decoded_dict
@@ -262,10 +265,16 @@ class FabAuth:
         if "FAB_TOKEN" in os.environ and "FAB_TOKEN_ONELAKE" in os.environ:
             match scope:
                 case con.SCOPE_FABRIC_DEFAULT:
+                    # this call will validate the token we got from the env var
+                    self._decode_jwt_token(os.environ["FAB_TOKEN"], con.FABRIC_TOKEN_AUDIENCE)
                     return os.environ["FAB_TOKEN"]
                 case con.SCOPE_ONELAKE_DEFAULT:
+                    # this call will validate the token we got from the env var
+                    self._decode_jwt_token(os.environ["FAB_TOKEN_ONELAKE"], con.ONELAKE_TOKEN_AUDIENCE)
                     return os.environ["FAB_TOKEN_ONELAKE"]
                 case con.SCOPE_AZURE_DEFAULT:
+                    # this call will validate the token we got from the env var
+                    self._decode_jwt_token(os.environ["FAB_TOKEN_AZURE"], con.AZURE_TOKEN_AUDIENCE)
                     if "FAB_TOKEN_AZURE" in os.environ:
                         return os.environ["FAB_TOKEN_AZURE"]
                     else:
@@ -375,7 +384,8 @@ class FabAuth:
         persistence = self._get_persistence()
         self.cache = PersistedTokenCache(persistence)
         if client_id:
-            managed_identity = msal.UserAssignedManagedIdentity(client_id=client_id)
+            managed_identity = msal.UserAssignedManagedIdentity(
+                client_id=client_id)
         else:
             managed_identity = msal.SystemAssignedManagedIdentity()
 
@@ -520,16 +530,68 @@ class FabAuth:
 
     def get_token_claim(self, scope, claim_name):
         token = self.get_access_token(scope, interactive_renew=False)
+        return self.get_claim_from_token(token, claim_name)
 
-        claim_value = None
-        if isinstance(token, str):
-            token = token.encode()  # Ensure bytes type
-            payload = jwt.decode(token, options={"verify_signature": False})
-            # https://learn.microsoft.com/en-us/entra/identity-platform/access-token-claims-reference
-            claim_value = payload.get(claim_name)
+    def get_claim_from_token(self, token, claim_name):
+        """Get a single claim from the token by reusing get_claims_from_token"""
+        claims = self.get_claims_from_token(token, [claim_name])
+        return claims[claim_name]
 
-        return claim_value
+    def _fetch_public_key_from_aad(self, token):
+        jwks_url = f"{self._get_auth_property(con.FAB_AUTHORITY)}/discovery/v2.0/keys"
+        jwks = requests.get(jwks_url).json()
+        unverified_header = jwt.get_unverified_header(token)
+        public_keys = {}
+        for jwk in jwks["keys"]:
+            kid = jwk["kid"]
+            public_keys[kid] = jwt.algorithms.RSAAlgorithm.from_jwk(json.dumps(jwk))
+        key = public_keys.get(unverified_header["kid"])
+        if key is None:
+            raise FabricCLIError(
+                "Public key not found in JWKS", status_code=con.ERROR_AUTHENTICATION_FAILED
+            )
+        return key
 
+    def _decode_jwt_token(self, token, expected_audience=None):
+        decode_options = {"verify_aud": expected_audience is not None}
+        # Try using the cached public key if available
+        if self.aadPublicKey is not None:
+            try:
+                payload = jwt.decode(
+                    token,
+                    key=self.aadPublicKey,
+                    algorithms=["RS256"],
+                    audience=expected_audience,
+                    options=decode_options,
+                )
+                return payload
+            except Exception as e:
+                fab_logger.log_debug(
+                    f"JWT decode error with cached key: {e}. Fetching new key..."
+                )
+        try:
+            key = self._fetch_public_key_from_aad(token)
+            payload = jwt.decode(
+                token,
+                key=key,
+                algorithms=["RS256"],
+                audience=expected_audience,
+                options=decode_options,
+            )
+        except Exception as e:
+            fab_logger.log_debug(f"JWT decode error: {e}")
+            raise FabricCLIError(
+                "Failed to decode JWT token.", status_code=con.ERROR_AUTHENTICATION_FAILED
+            )
+        # Cache the new key for future use
+        self.aadPublicKey = key
+        return payload
+
+    def get_claims_from_token(self, token, claim_names):
+        """Get multiple claims from the token with a single decode operation"""
+        payload = self._decode_jwt_token(token)
+        return {claim_name: payload.get(claim_name) for claim_name in claim_names}
+ 
     @staticmethod
     def _verify_valid_guid_parameter(parameter_value, parameter_name):
         try:
@@ -614,7 +676,8 @@ class FabAuth:
             )
 
     _Cert = NamedTuple(
-        "_Cert", [("pem_bytes", bytes), ("private_key", "Any"), ("fingerprint", bytes)]
+        "_Cert", [("pem_bytes", bytes), ("private_key", "Any"),
+                  ("fingerprint", bytes)]
     )
 
     def _load_pem_certificate(
@@ -623,8 +686,9 @@ class FabAuth:
         private_key = serialization.load_pem_private_key(
             certificate_data, password, backend=default_backend()
         )
-        cert = x509.load_pem_x509_certificate(certificate_data, default_backend())
-        fingerprint = cert.fingerprint(hashes.SHA1())  # nosec
+        cert = x509.load_pem_x509_certificate(
+            certificate_data, default_backend())
+        fingerprint = cert.fingerprint(hashes.SHA1())
         return self._Cert(certificate_data, private_key, fingerprint)
 
     def _load_pkcs12_certificate(
@@ -664,6 +728,6 @@ class FabAuth:
         ]
         pem_bytes = b"".join(pem_sections)
 
-        fingerprint = cert.fingerprint(hashes.SHA1())  # nosec
+        fingerprint = cert.fingerprint(hashes.SHA1())
 
         return self._Cert(pem_bytes, private_key, fingerprint)

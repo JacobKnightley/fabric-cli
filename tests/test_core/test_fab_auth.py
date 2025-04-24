@@ -1,5 +1,3 @@
-from tempfile import TemporaryDirectory
-
 import jwt
 import pytest
 
@@ -7,6 +5,20 @@ from fabric_cli.core import fab_constant as con
 from fabric_cli.core.fab_auth import FabAuth
 from fabric_cli.core.fab_exceptions import FabricCLIError
 from unittest.mock import patch
+import json
+import requests
+from msal import ManagedIdentityClient, UserAssignedManagedIdentity, SystemAssignedManagedIdentity
+
+@pytest.fixture(autouse=True)
+def temp_dir_fixture(monkeypatch, tmp_path):
+    """Create a temporary directory and configure FabAuth to use it"""
+    monkeypatch.setattr("fabric_cli.core.fab_state_config.config_location", lambda: str(tmp_path))
+    return str(tmp_path)
+
+DUMMY_TOKEN = "dummy.token.value"
+DUMMY_PAYLOAD = {"sub": "123", "aud": "test_audience"}
+DUMMY_KEY_VALID = "dummy_key_valid"
+DUMMY_KEY_INVALID = "dummy_key_invalid"
 
 def clear_environment_variables(monkeypatch):
     monkeypatch.delenv("FAB_TENANT_ID", raising=False)
@@ -17,6 +29,7 @@ def clear_environment_variables(monkeypatch):
     monkeypatch.delenv("FAB_TOKEN", raising=False)
     monkeypatch.delenv("FAB_TOKEN_ONELAKE", raising=False)
     monkeypatch.delenv("FAB_TOKEN_AZURE", raising=False)
+    monkeypatch.delenv("FAB_MANAGED_IDENTITY", raising=False)
 
 def test_load_pem_certificate(monkeypatch):
     # This test is to check if the function loads the certificate correctly
@@ -24,18 +37,10 @@ def test_load_pem_certificate(monkeypatch):
     cert_password = None
     # Clear environment variables
     clear_environment_variables(monkeypatch)
-
-    with TemporaryDirectory() as temp_dir:
-        # Path the config.config_location to the temp_dir
-        monkeypatch.setattr(
-            "fabric_cli.core.fab_state_config.config_location", lambda: temp_dir
-        )
-
-        auth = FabAuth()
-
-        cert = auth._parse_certificate(cert_path, cert_password)
-        assert "private_key" in cert
-        assert "thumbprint" in cert
+    auth = FabAuth()
+    cert = auth._parse_certificate(cert_path, cert_password)
+    assert "private_key" in cert
+    assert "thumbprint" in cert
 
 def test_load_pem_certificate_invalid(monkeypatch):
     # This test is to check if the function raises an error when loading the certificate with an invalid password
@@ -47,19 +52,11 @@ def test_load_pem_certificate_invalid(monkeypatch):
     )
     # Clear environment variables
     clear_environment_variables(monkeypatch)
-    with TemporaryDirectory() as temp_dir:
-        # Path the config.config_location to the temp_dir
-        monkeypatch.setattr(
-            "fabric_cli.core.fab_state_config.config_location", lambda: temp_dir
-        )
-
-        auth = FabAuth()
-
-        with pytest.raises(FabricCLIError) as e:
-            auth._parse_certificate(cert_path, cert_password)
-
-        assert e.value.status_code == expected_exception.status_code
-        assert e.value.message == expected_exception.message
+    auth = FabAuth()
+    with pytest.raises(FabricCLIError) as e:
+        auth._parse_certificate(cert_path, cert_password)
+    assert e.value.status_code == expected_exception.status_code
+    assert e.value.message == expected_exception.message
 
 def test_load_pem_certificate_with_password(monkeypatch):
     # This test is to check if the function loads the certificate correctly with password
@@ -70,17 +67,10 @@ def test_load_pem_certificate_with_password(monkeypatch):
     cert_password = "abcd"
     # Clear environment variables
     clear_environment_variables(monkeypatch)
-    with TemporaryDirectory() as temp_dir:
-        # Path the config.config_location to the temp_dir
-        monkeypatch.setattr(
-            "fabric_cli.core.fab_state_config.config_location", lambda: temp_dir
-        )
-
-        auth = FabAuth()
-
-        cert = auth._parse_certificate(cert_path, cert_password)
-        assert "private_key" in cert
-        assert "thumbprint" in cert
+    auth = FabAuth()
+    cert = auth._parse_certificate(cert_path, cert_password)
+    assert "private_key" in cert
+    assert "thumbprint" in cert
 
 def test_load_pem_certificate_with_invalid_password(monkeypatch):
     # This test is to check if the function raises an error when loading the certificate with an invalid password
@@ -92,19 +82,11 @@ def test_load_pem_certificate_with_invalid_password(monkeypatch):
     )
     # Clear environment variables
     clear_environment_variables(monkeypatch)
-    with TemporaryDirectory() as temp_dir:
-        # Path the config.config_location to the temp_dir
-        monkeypatch.setattr(
-            "fabric_cli.core.fab_state_config.config_location", lambda: temp_dir
-        )
-
-        auth = FabAuth()
-
-        with pytest.raises(FabricCLIError) as e:
-            auth._parse_certificate(cert_path, cert_password)
-
-        assert e.value.status_code == expected_exception.status_code
-        assert e.value.message == expected_exception.message
+    auth = FabAuth()
+    with pytest.raises(FabricCLIError) as e:
+        auth._parse_certificate(cert_path, cert_password)
+    assert e.value.status_code == expected_exception.status_code
+    assert e.value.message == expected_exception.message
 
 def test_load_pem_certificate_with_invalid_path(monkeypatch):
     # This test is to check if the function raises an error when loading the certificate with an invalid path
@@ -116,19 +98,11 @@ def test_load_pem_certificate_with_invalid_path(monkeypatch):
     )
     # Clear environment variables
     clear_environment_variables(monkeypatch)
-    with TemporaryDirectory() as temp_dir:
-        # Path the config.config_location to the temp_dir
-        monkeypatch.setattr(
-            "fabric_cli.core.fab_state_config.config_location", lambda: temp_dir
-        )
-
-        auth = FabAuth()
-
-        with pytest.raises(FabricCLIError) as e:
-            auth._parse_certificate(cert_path, cert_password)
-
-        assert str(e.value.status_code) == excepted_exception.status_code
-        assert e.value.message == excepted_exception.message
+    auth = FabAuth()
+    with pytest.raises(FabricCLIError) as e:
+        auth._parse_certificate(cert_path, cert_password)
+    assert str(e.value.status_code) == excepted_exception.status_code
+    assert e.value.message == excepted_exception.message
 
 def test_load_pfx_certificate(monkeypatch):
     # This test is to check if the function loads the certificate correctly
@@ -136,17 +110,10 @@ def test_load_pfx_certificate(monkeypatch):
     cert_password = None
     # Clear environment variables
     clear_environment_variables(monkeypatch)
-    with TemporaryDirectory() as temp_dir:
-        # Path the config.config_location to the temp_dir
-        monkeypatch.setattr(
-            "fabric_cli.core.fab_state_config.config_location", lambda: temp_dir
-        )
-
-        auth = FabAuth()
-
-        cert = auth._parse_certificate(cert_path, cert_password)
-        assert "private_key" in cert
-        assert "thumbprint" in cert
+    auth = FabAuth()
+    cert = auth._parse_certificate(cert_path, cert_password)
+    assert "private_key" in cert
+    assert "thumbprint" in cert
 
 def test_load_pfx_certificate_with_password(monkeypatch):
     # This test is to check if the function loads the certificate correctly with password
@@ -156,17 +123,10 @@ def test_load_pfx_certificate_with_password(monkeypatch):
     cert_password = "abcd"
     # Clear environment variables
     clear_environment_variables(monkeypatch)
-    with TemporaryDirectory() as temp_dir:
-        # Path the config.config_location to the temp_dir
-        monkeypatch.setattr(
-            "fabric_cli.core.fab_state_config.config_location", lambda: temp_dir
-        )
-
-        auth = FabAuth()
-
-        cert = auth._parse_certificate(cert_path, cert_password)
-        assert "private_key" in cert
-        assert "thumbprint" in cert
+    auth = FabAuth()
+    cert = auth._parse_certificate(cert_path, cert_password)
+    assert "private_key" in cert
+    assert "thumbprint" in cert
 
 def test_load_pfx_certificate_with_invalid_password(monkeypatch):
     # This test is to check if the function raises an error when loading the certificate with an invalid password
@@ -178,19 +138,11 @@ def test_load_pfx_certificate_with_invalid_password(monkeypatch):
     )
     # Clear environment variables
     clear_environment_variables(monkeypatch)
-    with TemporaryDirectory() as temp_dir:
-        # Path the config.config_location to the temp_dir
-        monkeypatch.setattr(
-            "fabric_cli.core.fab_state_config.config_location", lambda: temp_dir
-        )
-
-        auth = FabAuth()
-
-        with pytest.raises(FabricCLIError) as e:
-            auth._parse_certificate(cert_path, cert_password)
-
-        assert e.value.status_code == expected_exception.status_code
-        assert e.value.message == expected_exception.message
+    auth = FabAuth()
+    with pytest.raises(FabricCLIError) as e:
+        auth._parse_certificate(cert_path, cert_password)
+    assert e.value.status_code == expected_exception.status_code
+    assert e.value.message == expected_exception.message
 
 def test_get_access_token_user_silent_success():
     auth = FabAuth()
@@ -260,7 +212,6 @@ def test_validate_jwt_token_success():
     auth = FabAuth()
     auth._verify_jwt_token(token)
 
-
 def test_validate_jwt_token_invalid():
     # Build an invalid JWT token
     token = "InvalidToken"
@@ -272,7 +223,6 @@ def test_validate_jwt_token_invalid():
     assert e.value.status_code == con.ERROR_AUTHENTICATION_FAILED
     assert e.value.message == "Invalid JWT token"
 
-
 def test_validate_jwt_token_empty():
     # Build an invalid JWT token
     token = ""
@@ -283,3 +233,413 @@ def test_validate_jwt_token_empty():
 
     assert e.value.status_code == con.ERROR_AUTHENTICATION_FAILED
     assert e.value.message == "Invalid JWT token"
+
+def test_decode_jwt_token_with_cached_key_success(monkeypatch):
+    auth = FabAuth()
+    # Set a valid cached key
+    auth.aadPublicKey = DUMMY_KEY_VALID
+
+    # Patch jwt.decode to simulate successful decoding with cached key
+    def fake_jwt_decode(token, key, algorithms, audience, options):
+        assert token == DUMMY_TOKEN
+        assert key == DUMMY_KEY_VALID
+        assert algorithms == ["RS256"]
+        assert audience == "test_audience"
+        return DUMMY_PAYLOAD
+
+    monkeypatch.setattr(jwt, "decode", fake_jwt_decode)
+
+    payload = auth._decode_jwt_token(DUMMY_TOKEN, expected_audience="test_audience")
+    assert payload == DUMMY_PAYLOAD
+
+def test_decode_jwt_token_with_cached_key_failure_then_fetch(monkeypatch):
+    auth = FabAuth()
+    # Set an invalid cached key so that the first attempt fails
+    auth.aadPublicKey = DUMMY_KEY_INVALID
+
+    call_history = {"decode_calls": []}
+
+    # Create a fake jwt.decode which raises an exception when called with the invalid key,
+    # but succeeds when called with the valid key.
+    def fake_jwt_decode(token, key, algorithms, audience, options):
+        call_history["decode_calls"].append(key)
+        if key == DUMMY_KEY_INVALID:
+            raise Exception("Invalid cached key")
+        elif key == DUMMY_KEY_VALID:
+            return DUMMY_PAYLOAD
+        else:
+            raise Exception("Unexpected key used")
+
+    monkeypatch.setattr(jwt, "decode", fake_jwt_decode)
+
+    # Patch _fetch_public_key_from_aad to return a new valid key
+    def fake_fetch_public_key(token):
+        assert token == DUMMY_TOKEN
+        return DUMMY_KEY_VALID
+
+    monkeypatch.setattr(auth, "_fetch_public_key_from_aad", fake_fetch_public_key)
+
+    payload = auth._decode_jwt_token(DUMMY_TOKEN, expected_audience="test_audience")
+    # Verify that the cached key was replaced with the new valid key
+    assert auth.aadPublicKey == DUMMY_KEY_VALID
+    assert payload == DUMMY_PAYLOAD
+    # Ensure that jwt.decode was first called with the invalid key, then with the fetched key
+    assert call_history["decode_calls"] == [DUMMY_KEY_INVALID, DUMMY_KEY_VALID]
+
+def test_decode_jwt_token_failure_after_fetch(monkeypatch):
+    auth = FabAuth()
+    auth.aadPublicKey = None  # No cached key
+
+    # Patch _fetch_public_key_from_aad to return a valid key
+    def fake_fetch_public_key(token):
+        return DUMMY_KEY_VALID
+
+    monkeypatch.setattr(auth, "_fetch_public_key_from_aad", fake_fetch_public_key)
+
+    # Patch jwt.decode to always raise an Exception even with the fetched key
+    def fake_jwt_decode(token, key, algorithms, audience, options):
+        raise Exception("Decoding failed with new key")
+
+    monkeypatch.setattr(jwt, "decode", fake_jwt_decode)
+
+    with pytest.raises(FabricCLIError) as exc_info:
+        auth._decode_jwt_token(DUMMY_TOKEN, expected_audience="test_audience")
+    assert exc_info.value.status_code == con.ERROR_AUTHENTICATION_FAILED
+    assert "Failed to decode JWT token." in str(exc_info.value)
+
+def fake_response_success(jwks):
+    class FakeResponse:
+        def json(self):
+            return jwks
+    return FakeResponse()
+
+def test_fetch_public_key_success(monkeypatch):
+    auth = FabAuth()
+    # Setup a fake JWKS response with one key
+    fake_kid = "kid1"
+    fake_jwk = {
+        "kid": fake_kid,
+        "kty": "RSA",
+        "n": "dummy_n",
+        "e": "dummy_e",
+        "alg": "RS256",
+        "use": "sig"
+    }
+    jwks = {"keys": [fake_jwk]}
+
+    # Patch requests.get to return our fake JWKS
+    monkeypatch.setattr(requests, "get", lambda url: fake_response_success(jwks))
+    # Patch jwt.get_unverified_header to return a header with our fake kid
+    monkeypatch.setattr(jwt, "get_unverified_header", lambda token: {"kid": fake_kid})
+    # Patch jwt.algorithms.RSAAlgorithm.from_jwk to simply return the JSON string of the jwk for testing
+    monkeypatch.setattr(jwt.algorithms.RSAAlgorithm, "from_jwk", lambda jwk_str: json.loads(jwk_str))
+
+    key = auth._fetch_public_key_from_aad(DUMMY_TOKEN)
+    # The returned key should be equal to the fake_jwk dictionary
+    assert key == fake_jwk
+
+def test_fetch_public_key_not_found(monkeypatch):
+    auth = FabAuth()
+    # Setup a fake JWKS response with a key that doesn't match
+    fake_kid = "expected_kid"
+    fake_jwk = {
+        "kid": "other_kid",
+        "kty": "RSA",
+        "n": "dummy_n",
+        "e": "dummy_e",
+        "alg": "RS256",
+        "use": "sig"
+    }
+    jwks = {"keys": [fake_jwk]}
+
+    # Patch requests.get to return our fake JWKS
+    monkeypatch.setattr(requests, "get", lambda url: fake_response_success(jwks))
+    # Patch jwt.get_unverified_header to return a header with a kid that is not available in JWKS
+    monkeypatch.setattr(jwt, "get_unverified_header", lambda token: {"kid": fake_kid})
+    # Patch jwt.algorithms.RSAAlgorithm as before
+    monkeypatch.setattr(jwt.algorithms.RSAAlgorithm, "from_jwk", lambda jwk_str: json.loads(jwk_str))
+
+    with pytest.raises(FabricCLIError) as exc_info:
+        auth._fetch_public_key_from_aad(DUMMY_TOKEN)
+    assert exc_info.value.status_code == con.ERROR_AUTHENTICATION_FAILED
+    assert "Public key not found in JWKS" in str(exc_info.value)
+
+def test_get_token_claim_success(monkeypatch):
+    dummy_scope = ["dummy_scope"]
+    dummy_claim_name = "sub"
+    dummy_token = "dummy_token_for_claim"
+    dummy_payload = {"sub": "expected_claim", "aud": "dummy_aud"}
+
+    clear_environment_variables(monkeypatch)
+    auth = FabAuth()
+
+    # Patch get_access_token to return a dummy token.
+    monkeypatch.setattr(auth, "get_access_token", lambda scope, interactive_renew=False: dummy_token)
+    # Patch _decode_jwt_token to return our dummy payload.
+    monkeypatch.setattr(auth, "_decode_jwt_token", lambda token, expected_audience=None: dummy_payload if token == dummy_token else {})
+
+    result = auth.get_token_claim(dummy_scope, dummy_claim_name)
+    assert result == "expected_claim"
+
+def test_get_token_claim_missing_claim(monkeypatch):
+    dummy_scope = ["dummy_scope"]
+    dummy_claim_name = "nonexistent"
+    dummy_token = "dummy_token"
+    dummy_payload = {"sub": "someone", "aud": "dummy_aud"}
+
+    clear_environment_variables(monkeypatch)
+    auth = FabAuth()
+
+    monkeypatch.setattr(auth, "get_access_token", lambda scope, interactive_renew=False: dummy_token)
+    monkeypatch.setattr(auth, "_decode_jwt_token", lambda token, expected_audience=None: dummy_payload)
+
+    result = auth.get_token_claim(dummy_scope, dummy_claim_name)
+    assert result is None
+
+# -----------------------------
+# Service Principal Mode Tests
+# -----------------------------
+def test_get_access_token_service_principal(monkeypatch):
+    auth = FabAuth()
+    # Force auth mode to service_principal
+    monkeypatch.setattr(auth, "_get_auth_property", lambda key: "service_principal" if key == con.FAB_AUTH_MODE else "dummy_authority")
+    # Fake app with acquire_token_for_client method returning valid token
+    class FakeApp:
+        def acquire_token_for_client(self, *, scopes):
+            return {"access_token": "sp_token"}
+    monkeypatch.setattr(auth, "_get_app", lambda: FakeApp())
+    token = auth.get_access_token(["dummy_scope"])
+    assert token == "sp_token"
+
+# -----------------------------
+# Managed Identity Mode Tests
+# -----------------------------
+def test_get_access_token_managed_identity_success(monkeypatch):
+    auth = FabAuth()
+    # Force auth mode to managed_identity
+    monkeypatch.setattr(auth, "_get_auth_property", lambda key: "managed_identity" if key == con.FAB_AUTH_MODE else "dummy_authority")
+    # Fake app with acquire_token_for_client method returning valid token
+    class FakeMIApp:
+        def acquire_token_for_client(self, *, resource):
+            return {"access_token": "mi_token"}
+    monkeypatch.setattr(auth, "_get_app", lambda: FakeMIApp())
+    # Pass a scope with '/.default' which will have it removed
+    token = auth.get_access_token(["dummy_scope/.default"])
+    assert token == "mi_token"
+
+def test_get_access_token_managed_identity_connection_error(monkeypatch):
+    auth = FabAuth()
+    # Force auth mode to managed_identity
+    monkeypatch.setattr(auth, "_get_auth_property", lambda key: "managed_identity" if key == con.FAB_AUTH_MODE else "dummy_authority")
+    # Fake app that raises ConnectionError when trying to acquire token
+    class FakeMIApp:
+        def acquire_token_for_client(self, *, resource):
+            raise ConnectionError("Connection failed")
+    monkeypatch.setattr(auth, "_get_app", lambda: FakeMIApp())
+    with pytest.raises(FabricCLIError) as exc_info:
+        auth.get_access_token(["dummy_scope/.default"])
+    assert exc_info.value.status_code == con.ERROR_AUTHENTICATION_FAILED
+    assert "Failed to connect to the managed identity service" in str(exc_info.value)
+
+def test_get_access_token_managed_identity_generic_exception(monkeypatch):
+    auth = FabAuth()
+    # Force auth mode to managed_identity
+    monkeypatch.setattr(auth, "_get_auth_property", lambda key: "managed_identity" if key == con.FAB_AUTH_MODE else "dummy_authority")
+    # Fake app that raises a generic Exception
+    class FakeMIApp:
+        def acquire_token_for_client(self, *, resource):
+            raise Exception("Other failure")
+    monkeypatch.setattr(auth, "_get_app", lambda: FakeMIApp())
+    with pytest.raises(FabricCLIError) as exc_info:
+        auth.get_access_token(["dummy_scope/.default"])
+    assert exc_info.value.status_code == con.ERROR_AUTHENTICATION_FAILED
+    assert "Failed to acquire token for managed identity" in str(exc_info.value)
+
+# -----------------------------
+# Environment Variable Tests
+# -----------------------------
+def test_get_access_token_env_var(monkeypatch):
+    auth = FabAuth()
+    # Let _get_auth_property return a mode that falls into the env var branch 
+    monkeypatch.setattr(auth, "_get_auth_property", lambda key: None if key == con.FAB_AUTH_MODE else "dummy_authority")
+    # Patch _get_access_token_from_env_vars_if_exist to return a token string
+    monkeypatch.setattr(auth, "_get_access_token_from_env_vars_if_exist", lambda scope: "env_token")
+    token = auth.get_access_token(["dummy_scope"])
+    assert token == "env_token"
+
+# -----------------------------
+# User Mode Tests
+# -----------------------------
+def test_get_access_token_user_interactive(monkeypatch):
+    auth = FabAuth()
+    # Force auth mode to user
+    monkeypatch.setattr(auth, "_get_auth_property", lambda key: "user" if key == con.FAB_AUTH_MODE else "dummy_authority")
+    # Fake app that returns empty accounts and fails silent acquisition 
+    class FakeUserApp:
+        def get_accounts(self):
+            return []
+        def acquire_token_silent(self, *, scopes, account):
+            return None
+        def acquire_token_interactive(self, *, scopes, prompt):
+            return {"access_token": "user_token_interactive", "id_token_claims": {"tid": "new_tenant"}}
+    monkeypatch.setattr(auth, "_get_app", lambda: FakeUserApp())
+    # Patch set_tenant to simply record the tenant (we could override it and check the value)
+    tenant_holder = {}
+    def fake_set_tenant(tenant_id):
+        tenant_holder["tid"] = tenant_id
+    monkeypatch.setattr(auth, "set_tenant", fake_set_tenant)
+    token = auth.get_access_token(["dummy_scope"], interactive_renew=True)
+    assert token == "user_token_interactive"
+    assert tenant_holder.get("tid") == "new_tenant"
+
+# -----------------------------
+# Failure Cases Tests
+# -----------------------------
+def test_get_access_token_no_token(monkeypatch):
+    auth = FabAuth()
+    # Return a mode so that none of the branches produce valid token
+    monkeypatch.setattr(auth, "_get_auth_property", lambda key: "user" if key == con.FAB_AUTH_MODE else "dummy_authority")
+    # Fake app that returns empty accounts and silent returns None, and interactive is disabled.
+    class FakeUserApp:
+        def get_accounts(self):
+            return []
+        def acquire_token_silent(self, *, scopes, account):
+            return None
+    monkeypatch.setattr(auth, "_get_app", lambda: FakeUserApp())
+    with pytest.raises(FabricCLIError) as exc_info:
+        auth.get_access_token(["dummy_scope"], interactive_renew=False)
+    assert exc_info.value.status_code == con.ERROR_AUTHENTICATION_FAILED
+    assert "Failed to get access token" in str(exc_info.value)
+
+def test_get_access_token_token_error(monkeypatch):
+    auth = FabAuth()
+    # Force auth mode to service_principal
+    monkeypatch.setattr(auth, "_get_auth_property", lambda key: "service_principal" if key == con.FAB_AUTH_MODE else "dummy_authority")
+    # Fake app returns token with an error field
+    class FakeApp:
+        def acquire_token_for_client(self, *, scopes):
+            return {"error": "some_error", "error_description": "failed due to error"}
+    monkeypatch.setattr(auth, "_get_app", lambda: FakeApp())
+    with pytest.raises(FabricCLIError) as exc_info:
+        auth.get_access_token(["dummy_scope"])
+    assert exc_info.value.status_code == con.ERROR_AUTHENTICATION_FAILED
+    assert "Failed to get access token: failed due to error" in str(exc_info.value)
+
+def test_set_access_mode_success(monkeypatch):
+    """Test setting a valid access mode"""
+    auth = FabAuth()
+    auth.set_access_mode("user")
+    assert auth.get_auth_mode() == "user"
+    auth.set_access_mode("service_principal")
+    assert auth.get_auth_mode() == "service_principal"
+
+def test_set_access_mode_invalid(monkeypatch):
+    """Test setting an invalid access mode"""
+    auth = FabAuth()
+    with pytest.raises(FabricCLIError) as exc_info:
+        auth.set_access_mode("invalid_mode")
+    assert exc_info.value.status_code == con.ERROR_INVALID_ACCESS_MODE
+
+def test_set_access_mode_with_tenant(monkeypatch):
+    """Test setting access mode with tenant ID"""
+    auth = FabAuth()
+    tenant_id = "12345678-1234-1234-1234-123456789012"
+    auth.set_access_mode("user", tenant_id=tenant_id)
+    assert auth.get_auth_mode() == "user"
+    assert auth.get_tenant_id() == tenant_id
+
+def test_validate_environment_vars_managed_identity_with_secret(monkeypatch):
+    """Test validation fails when managed identity is enabled with client secret"""
+    auth = FabAuth()
+    monkeypatch.setenv("FAB_MANAGED_IDENTITY", "true")
+    monkeypatch.setenv("FAB_SPN_CLIENT_SECRET", "secret")
+    
+    with pytest.raises(FabricCLIError) as exc_info:
+        auth._validate_environment_variables()
+    assert "FAB_MANAGED_IDENTITY enabled is incompatible with" in str(exc_info.value)
+
+def test_validate_environment_vars_spn_without_tenant(monkeypatch):
+    """Test validation fails when SPN is set without tenant ID"""
+    auth = FabAuth()
+    monkeypatch.setenv("FAB_SPN_CLIENT_ID", "client-id")
+    monkeypatch.setenv("FAB_SPN_CLIENT_SECRET", "secret")
+    
+    with pytest.raises(FabricCLIError) as exc_info:
+        auth._validate_environment_variables()
+    assert "FAB_TENANT_ID must be set for SPN authentication" in str(exc_info.value)
+
+def test_is_token_defined_fabric(monkeypatch):
+    """Test checking if Fabric token is defined"""
+    auth = FabAuth()
+    auth._auth_info[con.FAB_TOKEN] = "dummy_token"
+    assert auth._is_token_defined(con.SCOPE_FABRIC_DEFAULT) is True
+
+def test_is_token_defined_onelake(monkeypatch):
+    """Test checking if OneLake token is defined"""
+    auth = FabAuth()
+    auth._auth_info[con.FAB_TOKEN_ONELAKE] = "dummy_token"
+    assert auth._is_token_defined(con.SCOPE_ONELAKE_DEFAULT) is True
+
+def test_is_token_defined_invalid_scope(monkeypatch):
+    """Test checking token defined status with invalid scope"""
+    auth = FabAuth()
+    with pytest.raises(FabricCLIError) as exc_info:
+        auth._is_token_defined("invalid_scope")
+    assert exc_info.value.status_code == con.ERROR_AUTHENTICATION_FAILED
+    assert "Invalid scope" in str(exc_info.value)
+
+def test_get_claims_from_token_multiple_claims(monkeypatch):
+    """Test getting multiple claims from a token"""
+    auth = FabAuth()
+    
+    dummy_token = "dummy.token"
+    dummy_payload = {
+        "sub": "123",
+        "name": "Test User",
+        "email": "test@example.com"
+    }
+    
+    # Mock _decode_jwt_token to return our dummy payload
+    monkeypatch.setattr(auth, "_decode_jwt_token", lambda token, expected_audience=None: dummy_payload)
+    
+    claims = auth.get_claims_from_token(dummy_token, ["sub", "name", "email"])
+    assert claims == {
+        "sub": "123",
+        "name": "Test User",
+        "email": "test@example.com"
+    }
+
+def test_get_claims_from_token_missing_claims(monkeypatch):
+    """Test getting claims when some are missing from the token"""
+    auth = FabAuth()
+    
+    dummy_token = "dummy.token"
+    dummy_payload = {
+        "sub": "123",
+        "name": "Test User"
+    }
+    
+    # Mock _decode_jwt_token to return our dummy payload
+    monkeypatch.setattr(auth, "_decode_jwt_token", lambda token, expected_audience=None: dummy_payload)
+    
+    claims = auth.get_claims_from_token(dummy_token, ["sub", "name", "email"])
+    assert claims == {
+        "sub": "123",
+        "name": "Test User",
+        "email": None
+    }
+
+def test_get_claims_from_token_decode_error(monkeypatch):
+    """Test getting claims when token decoding fails"""
+    auth = FabAuth()
+    
+    # Mock _decode_jwt_token to raise an exception
+    def mock_decode_error(*args, **kwargs):
+        raise FabricCLIError("Failed to decode token", con.ERROR_AUTHENTICATION_FAILED)
+        
+    monkeypatch.setattr(auth, "_decode_jwt_token", mock_decode_error)
+    
+    with pytest.raises(FabricCLIError) as exc_info:
+        auth.get_claims_from_token("dummy.token", ["sub"])
+    assert exc_info.value.status_code == con.ERROR_AUTHENTICATION_FAILED
+    assert exc_info.value.status_code == con.ERROR_AUTHENTICATION_FAILED
