@@ -1,24 +1,40 @@
-# release notes
+# Release Notes
 
 The following contains all major, minor, and patch version release notes.
 
-* ✨ New Functionality
-* 🔧 Bug Fix
-* 📝 Documentation Update
-* ⚡ Internal Optimization
+| 🆕 New Items Support | ✨ New Functionality | 🔧 Bug Fix | ⚡ Additional Optimizations | 📝 Documentation Update |
+|------------------------|---------------------|-----------|----------------------------|-------------------------|
+
+
+## [v0.2.0](https://pypi.org/project/ms-fabric-cli/0.2.0/)
+
+*Release date: 2025-04-24*
+
+> ⚠️ Breaking Change: Python v3.13+ is not yet supported.  
+
+* 🆕 Support `VariableLibrary` and `CopyJob`
+* ✨ Support Service Principal authentication with Federated credentials
+* ✨ Support `~/` as a valid path in input and output parameters in `import` and `export` commands 
+* 🔧 Fix connection-creation issue in On-Premises Gateways (Standard & Personal)
+* 🔧 Fix whitespace issue in `cp` and `mv` commands with local paths
+* 🔧 Fix copy OneLake to OneLake with encoded data
+* 🔧 Fix user login with `--tenant` parameter
+* ⚡ Enhance auth error messages
+* ⚡ Limit the number and size of log files
+* 📝 Update docs with the python supported versions
 
 ## [v0.1.10](https://pypi.org/project/ms-fabric-cli/0.1.10/)
 
-Release date: 3/27/2025
+*Release date: 2025-03-27*
 
-* ✨ Supported item overwrite in `cp` and `mv`
-* 🔧 Fixed binary output in `export` (e.g. report images)
-* 🔧 Fixed shortcut creation when exists for `ln`
-* 📝 Enhanced settings descriptions
+* ✨ Support item overwrite in `cp` and `mv`
+* 🔧 Fix binary output in `export` (e.g. report images)
+* 🔧 Fix shortcut creation when exists for `ln`
+* 📝 Enhance settings descriptions
 
 ## [v0.1.9](https://pypi.org/project/ms-fabric-cli/0.1.9/)
 
-Release date: 3/25/2025
+*Release date: 2025-03-25*
 
 * ✨ Initial public release
 * ✨ Released to PyPi

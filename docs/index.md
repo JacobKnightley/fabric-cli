@@ -24,7 +24,7 @@ Explore, automate, and script your Fabric environment—right from your terminal
 
 ## 🚀 Install
 
-> **Prerequisite:** Make sure Python 3.10 or later is installed on your machine and that `python` is accessible from your terminal (`PATH` environment variable).
+> **Prerequisite:** Make sure Python version 3.10, 3.11, or 3.12 is installed on your machine and that `python` is accessible from your terminal (`PATH` environment variable).
 
 ```bash
 pip install ms-fabric-cli

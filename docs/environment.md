@@ -34,6 +34,17 @@ Current respected settings:
 | `default_capacity`             | Defines the default Fabric capacity for `mkdir`        | `VARCHAR`  |         |
 | `default_open_experience`      | Defines the default Fabric portal user experience (`fabric` or `powerbi`)                 | `VARCHAR`  | `fabric` |
 
+### File Storage
+
+The Fabric CLI maintains several files in the user's home directory under `.config/fab/`:
+
+| File                | Description                                                                                                               |
+|---------------------|---------------------------------------------------------------------------------------------------------------------------|
+| `cache.bin`         | Stores sensitive authentication data and is encrypted by default on supported platforms (Windows, MacOS, and Linux)     |
+| `config.json`       | Contains non-sensitive CLI configuration settings and preferences.                                                        |
+| `auth.json`         | Maintains CLI authentication non-sensitive information                                                                  |
+
+
 ### Caching
 
 The Fabric CLI provides two types of caching for better experience and security:
