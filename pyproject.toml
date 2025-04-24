@@ -7,11 +7,18 @@ name="ms-fabric-cli"
 authors = [
     { name = "Microsoft Corporation" },
 ]
-version="0.1.11"
+version="0.2.0"
 description="Command-line tool for Microsoft Fabric"
 readme="README.md"
-requires-python=">=3.10"
+requires-python=">=3.10,<3.13"
 license= { text = "EULA License" }
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Operating System :: OS Independent",
+]
 
 dependencies = [
     "msal[broker]>=1.29,<2",
