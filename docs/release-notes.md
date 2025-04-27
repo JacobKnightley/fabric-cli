@@ -2,8 +2,7 @@
 
 The following contains all major, minor, and patch version release notes.
 
-| 🆕 New Items Support | ✨ New Functionality | 🔧 Bug Fix | ⚡ Additional Optimizations | 📝 Documentation Update |
-|------------------------|---------------------|-----------|----------------------------|-------------------------|
+> 🆕 New Items Support   |   ✨ New Functionality   |   🔧 Bug Fix   |   ⚡ Additional Optimizations   |   📝 Documentation Update
 
 
 ## [v0.2.0](https://pypi.org/project/ms-fabric-cli/0.2.0/)
@@ -12,7 +11,7 @@ The following contains all major, minor, and patch version release notes.
 
 > ⚠️ Breaking Change: Python v3.13+ is not yet supported.  
 
-* 🆕 Support `VariableLibrary` and `CopyJob`
+* 🆕 Support [VariableLibrary](https://learn.microsoft.com/en-us/fabric/cicd/variable-library/variable-library-overview) and [CopyJob](https://learn.microsoft.com/en-us/fabric/data-factory/what-is-copy-job)
 * ✨ Support Service Principal authentication with Federated credentials
 * ✨ Support `~/` as a valid path in input and output parameters in `import` and `export` commands 
 * 🔧 Fix connection-creation issue in On-Premises Gateways (Standard & Personal)
@@ -21,7 +20,7 @@ The following contains all major, minor, and patch version release notes.
 * 🔧 Fix user login with `--tenant` parameter
 * ⚡ Enhance auth error messages
 * ⚡ Limit the number and size of log files
-* 📝 Update docs with the python supported versions
+* 📝 Update [docs](https://microsoft.github.io/fabric-cli/) with the python supported versions
 
 ## [v0.1.10](https://pypi.org/project/ms-fabric-cli/0.1.10/)
 
