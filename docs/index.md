@@ -3,7 +3,7 @@
 
 <br/>
 
-> **Quick links:** [Cheatsheet](./cheatsheet.md) | [Examples](./examples.md) | [Flags](./flags.md) | [Release Notes](./release-notes.md)
+> **Quick links:** [Cheatsheet](./cheatsheet.md) | [Examples](./examples.md) | [Flags](./flags.md) | [Environment](./environment.md) | [Release Notes](./release-notes.md)
 
 <br/>
 

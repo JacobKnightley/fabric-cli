@@ -1,4 +1,4 @@
-# environment variables and settings
+# Environment Variables and Settings
 
 ### Environment variables
 
