@@ -1,19 +1,16 @@
 import argparse
 import os
 
-import pytest
-
 import fabric_cli.commands.fs.fab_fs_get as fab_get
-import fabric_cli.commands.fs.fab_fs_ln as fab_ln
 from fabric_cli.core import fab_constant as constant
 from fabric_cli.core import fab_handle_context as handle_context
-from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.core.fab_types import ItemType
+from tests.test_commands.commands_parser import CLIExecutor
 
 
 class TestLN:
     def test_ln_onelake_target_success(
-        self, workspace, item_factory, mock_print_done, mock_questionary_print
+        self, workspace, item_factory, mock_print_done, mock_questionary_print, cli_executor: CLIExecutor
     ):
         # Setup
         lakehouse1 = item_factory(ItemType.LAKEHOUSE)
@@ -27,7 +24,7 @@ class TestLN:
             lakehouse1.full_path, "Files", "testShortcut.Shortcut"
         )
         target_path = os.path.join(lakehouse2.full_path, "Files")
-        ln(shortcut_path, target=target_path)
+        cli_executor.exec_command(f"ln {shortcut_path} --type oneLake --target {target_path} --force")
 
         # Assert
         mock_print_done.assert_called_once()
@@ -41,7 +38,7 @@ class TestLN:
         # assert f'"workspaceId": "{workspace_id}"' in mock_print_done.call_args.args[0]
 
     def test_ln_onelake_input_success(
-        self, workspace, item_factory, mock_print_done, mock_questionary_print
+        self, workspace, item_factory, mock_print_done, mock_questionary_print, cli_executor: CLIExecutor
     ):
         # Setup
         lakehouse1 = item_factory(ItemType.LAKEHOUSE)
@@ -59,7 +56,7 @@ class TestLN:
             + f'"workspaceId":"{workspace_id}","itemId":"{lakehouse_2_id}","path":"Tables"'
             + "}"
         )
-        ln(shortcut_path, input=input)
+        cli_executor.exec_command(f"ln {shortcut_path} --type oneLake --input {input} --force")
 
         # Assert
         mock_print_done.assert_called_once()
@@ -72,7 +69,7 @@ class TestLN:
         # assert '"path": "Tables"' in mock_print_done.call_args.args[0]
         # assert f'"workspaceId": "{workspace_id}"' in mock_print_done.call_args.args[0]
 
-    def test_ln_in_tablemaintenance_failure(self, item_factory):
+    def test_ln_in_tablemaintenance_failure(self, item_factory, cli_executor: CLIExecutor, assert_fabric_cli_error):
         # Setup
         lakehouse1 = item_factory(ItemType.LAKEHOUSE)
         shortcut_path = os.path.join(
@@ -80,41 +77,37 @@ class TestLN:
         )
 
         # Act
-        with pytest.raises(FabricCLIError) as e:
-            ln(shortcut_path, input="{}")
+        input = "{}"
+        cli_executor.exec_command(f"ln {shortcut_path} --type oneLake --input {input} --force")
 
         # Assert
-        assert e.value.status_code == constant.ERROR_INVALID_PATH
-        assert (
-            e.value.message == constant.WARNING_ONLY_SUPPORTED_WITHIN_FILES_AND_TABLES
-        )
+        assert_fabric_cli_error(constant.ERROR_INVALID_PATH, constant.WARNING_ONLY_SUPPORTED_WITHIN_FILES_AND_TABLES)
 
-    def test_ln_in_warehouse_failure(self, item_factory):
+    def test_ln_in_warehouse_failure(self, item_factory, cli_executor: CLIExecutor, assert_fabric_cli_error):
         # Setup
         warehouse = item_factory(ItemType.WAREHOUSE)
         shortcut_path = os.path.join(warehouse.full_path, "Files", "shortcut.Short")
 
         # Act
-        with pytest.raises(FabricCLIError) as e:
-            ln(shortcut_path, input="{}")
+        input = "{}"
+        cli_executor.exec_command(f"ln {shortcut_path} --type oneLake --input {input} --force")
 
         # Assert
-        assert e.value.status_code == constant.ERROR_INVALID_PATH
-        assert e.value.message == constant.WARNING_ONLY_SUPPORTED_WITHIN_LAKEHOUSE
+        assert_fabric_cli_error(constant.ERROR_INVALID_PATH, constant.WARNING_ONLY_SUPPORTED_WITHIN_LAKEHOUSE)
 
-    def test_ln_no_shortcut_extension_in_path_failure(self, item_factory):
+    def test_ln_no_shortcut_extension_in_path_failure(self, item_factory, cli_executor: CLIExecutor, assert_fabric_cli_error):
         # Setup
         lakehouse1 = item_factory(ItemType.LAKEHOUSE)
         shortcut_path = os.path.join(lakehouse1.full_path, "Files", "shortcut.Short")
 
         # Act
-        with pytest.raises(FabricCLIError) as e:
-            ln(shortcut_path, input="{}")
+        input = "{}"
+        cli_executor.exec_command(f"ln {shortcut_path} --type oneLake --input {input} --force")
 
         # Assert
-        assert e.value.status_code == constant.ERROR_INVALID_PATH
+        assert_fabric_cli_error(constant.ERROR_INVALID_PATH)
 
-    def test_ln_invalid_shortcut_name_failure(self, item_factory):
+    def test_ln_invalid_shortcut_name_failure(self, item_factory, cli_executor: CLIExecutor, assert_fabric_cli_error):
         # Setup
         lakehouse1 = item_factory(ItemType.LAKEHOUSE)
         shortcut_path = os.path.join(
@@ -122,47 +115,48 @@ class TestLN:
         )
 
         # Act
-        with pytest.raises(FabricCLIError) as e:
-            ln(shortcut_path, input="{}")
+        input = "{}"
+        cli_executor.exec_command(f"ln {shortcut_path} --type oneLake --input {input} --force")
 
         # Assert
-        assert e.value.status_code == constant.ERROR_INVALID_PATH
+        assert_fabric_cli_error(constant.ERROR_INVALID_PATH)
 
-    def test_ln_input_and_target_specified_failure(self, item_factory):
+    def test_ln_input_and_target_specified_failure(self, item_factory, cli_executor: CLIExecutor, assert_fabric_cli_error):
         # Setup
         lakehouse1 = item_factory(ItemType.LAKEHOUSE)
         shortcut_path = os.path.join(lakehouse1.full_path, "Files", "shortcut.Shortcut")
 
         # Act
-        with pytest.raises(FabricCLIError) as e:
-            ln(shortcut_path, input="{}", target="target")
+        target = "target"
+        input = "{}"
+        cli_executor.exec_command(f"ln {shortcut_path} --type oneLake --input {input} --target {target} --force")
 
         # Assert
-        assert e.value.status_code == constant.ERROR_INVALID_INPUT
+        assert_fabric_cli_error(constant.ERROR_INVALID_INPUT)
 
-    def test_ln_input_and_target_not_specified_failure(self, item_factory):
+    def test_ln_input_and_target_not_specified_failure(self, item_factory, cli_executor: CLIExecutor, assert_fabric_cli_error):
         # Setup
         lakehouse1 = item_factory(ItemType.LAKEHOUSE)
         shortcut_path = os.path.join(lakehouse1.full_path, "Files", "shortcut.Shortcut")
 
         # Act
-        with pytest.raises(FabricCLIError) as e:
-            ln(shortcut_path)
+        cli_executor.exec_command(f"ln {shortcut_path} --type oneLake --force")
 
         # Assert
-        assert e.value.status_code == constant.ERROR_INVALID_INPUT
+        assert_fabric_cli_error(constant.ERROR_INVALID_INPUT)
 
-    def test_ln_target_with_non_oneLake_type_failure(self, item_factory):
+    def test_ln_target_with_non_oneLake_type_failure(self, item_factory, cli_executor: CLIExecutor, assert_fabric_cli_error):
         # Setup
         lakehouse1 = item_factory(ItemType.LAKEHOUSE)
         shortcut_path = os.path.join(lakehouse1.full_path, "Files", "shortcut.Shortcut")
 
         # Act
-        with pytest.raises(FabricCLIError) as e:
-            ln(shortcut_path, type="amazonS3", target="target")
+        type = "amazonS3"
+        target = "target"
+        cli_executor.exec_command(f"ln {shortcut_path} --type {type} --target {target} --force")
 
         # Assert
-        assert e.value.status_code == constant.ERROR_INVALID_INPUT
+        assert_fabric_cli_error(constant.ERROR_INVALID_INPUT)
 
     # TODO: https://github.com/microsoft/fabric-cli/issues/340
     # def test_ln_input_is_invalid_json_failure(self, item_factory):
@@ -179,24 +173,6 @@ class TestLN:
 
 
 # region Helper Methods
-def ln(path, type="oneLake", target=None, input=None, force=True):
-    args = _build_ln_args(path, type, target, input, force)
-    context = handle_context.get_command_context(args.path, False)
-    fab_ln.exec_command(args, context)
-
-
-def _build_ln_args(path, type, target, input, force):
-    return argparse.Namespace(
-        command="ln",
-        command_path="ln",
-        path=path,
-        target=target,
-        input=[input] if input else None,
-        type=type,
-        force=force,
-    )
-
-
 def get(path, output=None, query=None, verbose=False):
     args = _build_get_args(path, output, query, verbose)
     context = handle_context.get_command_context(args.path)
