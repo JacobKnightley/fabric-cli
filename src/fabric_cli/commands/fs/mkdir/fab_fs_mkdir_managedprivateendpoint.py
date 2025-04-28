@@ -10,7 +10,7 @@ from fabric_cli.client import (
 )
 from fabric_cli.core import fab_constant
 from fabric_cli.core.fab_exceptions import FabricCLIError
-from fabric_cli.core.fab_hiearchy import VirtualItem
+from fabric_cli.core.hiearchy.fab_hiearchy import VirtualItem
 from fabric_cli.utils import fab_cmd_mkdir_utils as mkdir_utils
 from fabric_cli.utils import fab_mem_store as utils_mem_store
 from fabric_cli.utils import fab_ui as utils_ui
@@ -23,7 +23,7 @@ def exec(managed_private_endpoint: VirtualItem, args: Namespace) -> None:
     optional_params = ["autoApproveEnabled"]
     if mkdir_utils.show_params_desc(
         params,
-        managed_private_endpoint.get_item_type(),
+        managed_private_endpoint.item_type,
         required_params=required_params,
         optional_params=optional_params,
     ):
@@ -33,14 +33,14 @@ def exec(managed_private_endpoint: VirtualItem, args: Namespace) -> None:
     mkdir_utils.check_required_params(params, required_params)
 
     payload = {
-        "name": f"{managed_private_endpoint.get_short_name()}",
+        "name": f"{managed_private_endpoint.short_name}",
         "targetPrivateLinkResourceId": params.get("targetprivatelinkresourceid"),
         "targetSubresourceType": params.get("targetsubresourcetype"),
         "requestMessage": "Created by fab",
     }
 
     json_payload = json.dumps(payload)
-    args.ws_id = managed_private_endpoint.get_workspace_id()
+    args.ws_id = managed_private_endpoint.workspace.id
 
     utils_ui.print_grey(
         f"Creating a new Managed Private Endpoint. It may take same time (waiting until provisioned)..."
@@ -59,8 +59,8 @@ def exec(managed_private_endpoint: VirtualItem, args: Namespace) -> None:
 
         # First check the state of the private endpoint
         s_args = Namespace()
-        s_args.ws_id = managed_private_endpoint.get_workspace_id()
-        s_args.id = managed_private_endpoint.get_id()
+        s_args.ws_id = managed_private_endpoint.workspace.id
+        s_args.id = managed_private_endpoint.id
         state = "Unknown"
         # List of states: https://learn.microsoft.com/en-us/rest/api/fabric/core/managed-private-endpoints/get-workspace-managed-private-endpoint?tabs=HTTP#privateendpointprovisioningstate
         # Deleting Failed Provisioning Succeeded Updating
@@ -96,7 +96,7 @@ def exec(managed_private_endpoint: VirtualItem, args: Namespace) -> None:
                 fab_constant.ERROR_OPERATION_FAILED,
             )
 
-        utils_ui.print_done(f"'{managed_private_endpoint.get_name()}' created")
+        utils_ui.print_done(f"'{managed_private_endpoint.name}' created")
 
         if params.get("autoapproveenabled", "false").lower() == "true":
 
@@ -121,7 +121,7 @@ def exec(managed_private_endpoint: VirtualItem, args: Namespace) -> None:
                     )
                     if response.status_code == 200:
                         utils_ui.print_done(
-                            f"'{managed_private_endpoint.get_name()}' approved"
+                            f"'{managed_private_endpoint.name}' approved"
                         )
                     else:
                         raise Exception("Approval failed")

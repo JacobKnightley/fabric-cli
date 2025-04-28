@@ -8,7 +8,7 @@ from fabric_cli.client import fab_api_gateway as gateways_api
 from fabric_cli.commands.fs.get import fab_fs_get_gateway as get_gateway
 from fabric_cli.core import fab_constant
 from fabric_cli.core.fab_exceptions import FabricCLIError
-from fabric_cli.core.fab_hiearchy import VirtualWorkspaceItem
+from fabric_cli.core.hiearchy.fab_hiearchy import VirtualWorkspaceItem
 from fabric_cli.utils import fab_cmd_set_utils as utils_set
 from fabric_cli.utils import fab_mem_store as utils_mem_store
 from fabric_cli.utils import fab_ui as utils_ui
@@ -66,8 +66,8 @@ def exec(gateway: VirtualWorkspaceItem, args: Namespace) -> None:
 
         gateway_update_def = _prep_for_updated_def(updated_def)
 
-        args.id = gateway.get_id()
-        utils_ui.print_grey(f"Setting new property for '{gateway.get_name()}'...")
+        args.id = gateway.id
+        utils_ui.print_grey(f"Setting new property for '{gateway.name}'...")
         response = gateways_api.update_gateway(args, gateway_update_def)
 
         if response.status_code == 200:

@@ -11,14 +11,14 @@ from fabric_cli.client import fab_api_gateway as gateway_api
 from fabric_cli.client import fab_api_workspace as workspace_api
 from fabric_cli.core import fab_constant as con
 from fabric_cli.core.fab_exceptions import FabricCLIError
-from fabric_cli.core.fab_hiearchy import (
+from fabric_cli.core.hiearchy.fab_hiearchy import (
     Item,
     Tenant,
     VirtualItem,
     VirtualItemContainer,
     VirtualWorkspace,
     VirtualWorkspaceItem,
-    Workspace
+    Workspace,
 )
 
 
@@ -86,19 +86,17 @@ def test_update_worspace_to_cache(monkeypatch):
     # Add a workspace to the cache
     mem_store.upsert_workspace_to_cache(workspace)
     # Check if the workspace is added to the cache
-    assert (
-        mem_store.get_workspace_id(tenant, workspace.get_name()) == workspace.get_id()
-    )
+    assert mem_store.get_workspace_id(tenant, workspace.name) == workspace.id
     # Update the workspace name
     mem_store.upsert_workspace_to_cache(workspace_updated)
     # Check if the workspace name is updated in the cache
     assert (
-        mem_store.get_workspace_id(tenant, workspace_updated.get_name())
-        == workspace_updated.get_id()
+        mem_store.get_workspace_id(tenant, workspace_updated.name)
+        == workspace_updated.id
     )
     # Check that the previous name is not in the cache
     with pytest.raises(FabricCLIError) as e:
-        mem_store.get_workspace_id(tenant, workspace.get_name())
+        mem_store.get_workspace_id(tenant, workspace.name)
     assert e.value.status_code == con.ERROR_NOT_FOUND
 
 
@@ -121,14 +119,12 @@ def test_delete_workspace_from_cache(monkeypatch):
     # Add a workspace to the cache
     mem_store.upsert_workspace_to_cache(workspace)
     # Check if the workspace is added to the cache
-    assert (
-        mem_store.get_workspace_id(tenant, workspace.get_name()) == workspace.get_id()
-    )
+    assert mem_store.get_workspace_id(tenant, workspace.name) == workspace.id
     # Delete the workspace from the cache
     mem_store.delete_workspace_from_cache(workspace)
     # Check that the workspace is deleted from the cache
     with pytest.raises(FabricCLIError) as e:
-        mem_store.get_workspace_id(tenant, workspace.get_name())
+        mem_store.get_workspace_id(tenant, workspace.name)
     assert e.value.status_code == con.ERROR_NOT_FOUND
 
 
@@ -156,7 +152,7 @@ def test_add_item_to_cache(monkeypatch):
     # Assert that workspace cache works
     assert mem_store.get_workspace_items(workspace) == _items_reply
     assert mem_store._get_workspace_items_from_cache.cache.currsize == 1
-    assert mem_store.get_item_id(workspace, item.get_name()) == item.get_id()
+    assert mem_store.get_item_id(workspace, item.name) == item.id
 
     # After adding an item to the cache, the caches should have 0 items
     new_item = Item("item_name", "002", workspace, "Lakehouse")
@@ -188,7 +184,7 @@ def test_delete_item_from_cache(monkeypatch):
     # Assert that workspace cache works
     assert mem_store.get_workspace_items(workspace) == _items_reply
     assert mem_store._get_workspace_items_from_cache.cache.currsize == 1
-    assert mem_store.get_item_id(workspace, item.get_name()) == item.get_id()
+    assert mem_store.get_item_id(workspace, item.name) == item.id
 
     # Delete the item from the cache
     mem_store.delete_item_from_cache(item)
@@ -196,7 +192,7 @@ def test_delete_item_from_cache(monkeypatch):
 
     # Check that the item is deleted from the cache
     with pytest.raises(FabricCLIError) as e:
-        mem_store.get_item_id(workspace, item.get_name())
+        mem_store.get_item_id(workspace, item.name)
     assert e.value.status_code == con.ERROR_NOT_FOUND
 
 
@@ -227,7 +223,7 @@ def test_skip_unrecognized_item_type(monkeypatch):
     # Assert that workspace cache works
     assert mem_store.get_workspace_items(workspace) == _items_reply
     assert mem_store._get_workspace_items_from_cache.cache.currsize == 1
-    assert mem_store.get_item_id(workspace, item.get_name()) == item.get_id()
+    assert mem_store.get_item_id(workspace, item.name) == item.id
 
 
 def test_add_spark_pool_to_cache(monkeypatch):
@@ -255,10 +251,7 @@ def test_add_spark_pool_to_cache(monkeypatch):
     # Assert that workspace cache works
     assert mem_store.get_spark_pools(container) == _spark_pools_reply
     assert mem_store._get_spark_pools_from_cache.cache.currsize == 1
-    assert (
-        mem_store.get_spark_pool_id(container, spark_pool.get_name())
-        == spark_pool.get_id()
-    )
+    assert mem_store.get_spark_pool_id(container, spark_pool.name) == spark_pool.id
 
     # After adding an item to the cache, the caches should have 0 items
     new_spark_pool = VirtualItem("poolName", "002", container, "SparkPool")
@@ -291,10 +284,7 @@ def test_delete_spark_pool_from_cache(monkeypatch):
     # Assert that workspace cache works
     assert mem_store.get_spark_pools(container) == _spark_pools_reply
     assert mem_store._get_spark_pools_from_cache.cache.currsize == 1
-    assert (
-        mem_store.get_spark_pool_id(container, spark_pool.get_name())
-        == spark_pool.get_id()
-    )
+    assert mem_store.get_spark_pool_id(container, spark_pool.name) == spark_pool.id
 
     # Delete the item from the cache
     mem_store.delete_spark_pool_from_cache(spark_pool)
@@ -302,7 +292,7 @@ def test_delete_spark_pool_from_cache(monkeypatch):
 
     # Check that the item is deleted from the cache
     with pytest.raises(FabricCLIError) as e:
-        mem_store.get_spark_pool_id(container, spark_pool.get_name())
+        mem_store.get_spark_pool_id(container, spark_pool.name)
     assert e.value.status_code == con.ERROR_NOT_FOUND
 
 
@@ -331,8 +321,8 @@ def test_add_managed_identity_to_cache(monkeypatch):
     assert mem_store.get_managed_identities(container) == _managed_identities_reply
     assert mem_store._get_managed_identities_from_cache.cache.currsize == 1
     assert (
-        mem_store.get_managed_identity_id(container, managed_identity.get_name())
-        == managed_identity.get_id()
+        mem_store.get_managed_identity_id(container, managed_identity.name)
+        == managed_identity.id
     )
 
     # After adding an item to the cache, the caches should have 0 items
@@ -370,8 +360,8 @@ def test_delete_managed_identity_from_cache(monkeypatch):
     assert mem_store.get_managed_identities(container) == _managed_identities_reply
     assert mem_store._get_managed_identities_from_cache.cache.currsize == 1
     assert (
-        mem_store.get_managed_identity_id(container, managed_identity.get_name())
-        == managed_identity.get_id()
+        mem_store.get_managed_identity_id(container, managed_identity.name)
+        == managed_identity.id
     )
 
     _ws_reply = '{"displayName": "ws_name", "type": "Workspace", "id": "default_id"}'
@@ -382,7 +372,7 @@ def test_delete_managed_identity_from_cache(monkeypatch):
 
     # Check that the item is deleted from the cache
     with pytest.raises(FabricCLIError) as e:
-        mem_store.get_managed_identity_id(container, managed_identity.get_name())
+        mem_store.get_managed_identity_id(container, managed_identity.name)
     assert e.value.status_code == con.ERROR_NOT_FOUND
 
 
@@ -419,9 +409,9 @@ def test_add_managed_private_endpoint_to_cache(monkeypatch):
     assert mem_store._get_managed_private_endpoints_from_cache.cache.currsize == 1
     assert (
         mem_store.get_managed_private_endpoint_id(
-            container, managed_private_endpoint.get_name()
+            container, managed_private_endpoint.name
         )
-        == managed_private_endpoint.get_id()
+        == managed_private_endpoint.id
     )
 
     # After adding an item to the cache, the caches should have 0 items
@@ -465,9 +455,9 @@ def test_delete_managed_private_endpoint_from_cache(monkeypatch):
     assert mem_store._get_managed_private_endpoints_from_cache.cache.currsize == 1
     assert (
         mem_store.get_managed_private_endpoint_id(
-            container, managed_private_endpoint.get_name()
+            container, managed_private_endpoint.name
         )
-        == managed_private_endpoint.get_id()
+        == managed_private_endpoint.id
     )
 
     _api_reply = '{"value": []}'
@@ -479,7 +469,7 @@ def test_delete_managed_private_endpoint_from_cache(monkeypatch):
     # Check that the item is deleted from the cache
     with pytest.raises(FabricCLIError) as e:
         mem_store.get_managed_private_endpoint_id(
-            container, managed_private_endpoint.get_name()
+            container, managed_private_endpoint.name
         )
     assert e.value.status_code == con.ERROR_NOT_FOUND
 
@@ -503,11 +493,8 @@ def test_gateways(monkeypatch):
     monkeypatch.setattr(gateway_api, "list_gateways", mock_api_list_gateways)
 
     assert mem_store.get_gateways(virtual_ws) == _gateways_reply
-    assert mem_store.get_gateway_id(virtual_ws, gateway.get_name()) == gateway.get_id()
-    assert (
-        mem_store.get_gateway_id(virtual_ws, nameless_gateway.get_name())
-        == gateway.get_id()
-    )
+    assert mem_store.get_gateway_id(virtual_ws, gateway.name) == gateway.id
+    assert mem_store.get_gateway_id(virtual_ws, nameless_gateway.name) == gateway.id
 
     new_gateway = VirtualWorkspaceItem("new_gw_name", "gw_id", virtual_ws, "Gateway")
 
@@ -515,13 +502,8 @@ def test_gateways(monkeypatch):
 
     # Upserting doesn't affect the cache, we still get the same result
     assert mem_store.get_gateways(virtual_ws) == _gateways_reply
-    assert (
-        mem_store.get_gateway_id(virtual_ws, gateway.get_name()) == new_gateway.get_id()
-    )
-    assert (
-        mem_store.get_gateway_id(virtual_ws, nameless_gateway.get_name())
-        == gateway.get_id()
-    )
+    assert mem_store.get_gateway_id(virtual_ws, gateway.name) == new_gateway.id
+    assert mem_store.get_gateway_id(virtual_ws, nameless_gateway.name) == gateway.id
 
     with pytest.raises(FabricCLIError) as e:
         mem_store.get_gateway_id(virtual_ws, "non_existent")
@@ -545,14 +527,8 @@ def test_connections(monkeypatch):
     monkeypatch.setattr(connection_api, "list_connections", mock_api_list_connections)
 
     assert mem_store.get_connections(virtual_ws) == _connections_reply
-    assert (
-        mem_store.get_connection_id(virtual_ws, connection.get_name())
-        == connection.get_id()
-    )
-    assert (
-        mem_store.get_connection_id(virtual_ws, nameless_con.get_name())
-        == connection.get_id()
-    )
+    assert mem_store.get_connection_id(virtual_ws, connection.name) == connection.id
+    assert mem_store.get_connection_id(virtual_ws, nameless_con.name) == connection.id
 
     new_connection = VirtualWorkspaceItem(
         "new_conn_name", "conn_id", virtual_ws, "Connection"
@@ -562,13 +538,9 @@ def test_connections(monkeypatch):
 
     # Upserting doesn't affect the cache, we still get the same result
     assert mem_store.get_connections(virtual_ws) == _connections_reply
+    assert mem_store.get_connection_id(virtual_ws, connection.name) == new_connection.id
     assert (
-        mem_store.get_connection_id(virtual_ws, connection.get_name())
-        == new_connection.get_id()
-    )
-    assert (
-        mem_store.get_connection_id(virtual_ws, nameless_con.get_name())
-        == new_connection.get_id()
+        mem_store.get_connection_id(virtual_ws, nameless_con.name) == new_connection.id
     )
 
     with pytest.raises(FabricCLIError) as e:
@@ -592,7 +564,7 @@ def test_domains(monkeypatch):
     monkeypatch.setattr(domain_api, "list_domains", mock_api_list_domains)
 
     assert mem_store.get_domains(virtual_ws) == _domains_reply
-    assert mem_store.get_domain_id(virtual_ws, domain.get_name()) == domain.get_id()
+    assert mem_store.get_domain_id(virtual_ws, domain.name) == domain.id
 
     new_domain = VirtualWorkspaceItem(
         "new_domain_name", "domain_id", virtual_ws, "Domain"
@@ -602,7 +574,7 @@ def test_domains(monkeypatch):
 
     # Upserting doesn't affect the cache, we still get the same result
     assert mem_store.get_domains(virtual_ws) == _domains_reply
-    assert mem_store.get_domain_id(virtual_ws, domain.get_name()) == new_domain.get_id()
+    assert mem_store.get_domain_id(virtual_ws, domain.name) == new_domain.id
 
     with pytest.raises(FabricCLIError) as e:
         mem_store.get_domain_id(virtual_ws, "non_existent")
@@ -627,9 +599,7 @@ def test_capacities(monkeypatch):
     monkeypatch.setattr(capacity_api, "list_capacities", mock_api_list_capacities)
 
     assert mem_store.get_capacities(virtual_ws) == _capacities_reply
-    assert (
-        mem_store.get_capacity_id(virtual_ws, capacity.get_name()) == capacity.get_id()
-    )
+    assert mem_store.get_capacity_id(virtual_ws, capacity.name) == capacity.id
 
     new_capacity = VirtualWorkspaceItem(
         "new_capacity_name", "capacity_id", virtual_ws, "Capacity"
@@ -639,10 +609,7 @@ def test_capacities(monkeypatch):
 
     # Upserting doesn't affect the cache, we still get the same result
     assert mem_store.get_capacities(virtual_ws) == _capacities_reply
-    assert (
-        mem_store.get_capacity_id(virtual_ws, capacity.get_name())
-        == new_capacity.get_id()
-    )
+    assert mem_store.get_capacity_id(virtual_ws, capacity.name) == new_capacity.id
 
     with pytest.raises(FabricCLIError) as e:
         mem_store.get_capacity_id(virtual_ws, "non_existent")

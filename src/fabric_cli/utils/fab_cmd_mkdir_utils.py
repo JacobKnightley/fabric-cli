@@ -11,8 +11,8 @@ from fabric_cli.client import fab_api_managedprivateendpoint as mpe_api
 from fabric_cli.commands.fs.mkdir import fab_fs_mkdir_item as mkdir_item
 from fabric_cli.core import fab_constant, fab_logger
 from fabric_cli.core.fab_exceptions import FabricCLIError
-from fabric_cli.core.fab_hiearchy import Item
 from fabric_cli.core.fab_types import ItemType
+from fabric_cli.core.hiearchy.fab_hiearchy import Item
 from fabric_cli.utils import fab_ui as utils_ui
 
 
@@ -22,7 +22,7 @@ def add_type_specific_payload(item: Item, args, payload):
     params = args.params
 
     payload_dict = payload
-    item_type = item.get_item_type()
+    item_type = item.item_type
     current_dir = os.path.dirname(os.path.abspath(__file__))
     project_root = os.path.abspath(os.path.join(current_dir, ".."))
 
@@ -79,9 +79,9 @@ def add_type_specific_payload(item: Item, args, payload):
 
                 # Create a new Event House first
                 _eventhouse = Item(
-                    f"{item.get_short_name()}_auto",
+                    f"{item.short_name}_auto",
                     None,
-                    item.get_parent(),
+                    item.parent,
                     "EventHouse",
                 )
                 _eventhouse_id = mkdir_item.exec(_eventhouse, args)
@@ -134,9 +134,9 @@ def add_type_specific_payload(item: Item, args, payload):
 
                 # Create a new Semantic Model first
                 _semantic_model = Item(
-                    f"{item.get_short_name()}_auto",
+                    f"{item.short_name}_auto",
                     None,
-                    item.get_parent(),
+                    item.parent,
                     "SemanticModel",
                 )
                 _semantic_model_id = mkdir_item.exec(_semantic_model, args)
@@ -295,7 +295,7 @@ def get_params_per_item_type(item: Item):
     required_params = []
     optional_params = []
 
-    match item.get_item_type():
+    match item.item_type:
         case ItemType.LAKEHOUSE:
             optional_params = ["enableSchemas"]
         case ItemType.WAREHOUSE:
@@ -700,8 +700,8 @@ def find_mpe_connection(managed_private_endpoint, targetprivatelinkresourceid):
     response = mpe_api.list_private_endpoints_by_azure_resource(args)
     if response.status_code == 200:
         connections = json.loads(response.text)["value"]
-        ws_id = managed_private_endpoint.get_workspace_id()
-        conn_name = f"{ws_id}.{managed_private_endpoint.get_short_name()}"
+        ws_id = managed_private_endpoint.workspace.id
+        conn_name = f"{ws_id}.{managed_private_endpoint.short_name}"
         # Find the connection that matches the name
         conn = next(
             (

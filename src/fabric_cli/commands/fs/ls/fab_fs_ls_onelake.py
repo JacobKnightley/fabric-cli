@@ -4,7 +4,7 @@
 import json
 
 from fabric_cli.client import fab_api_onelake as onelake_api
-from fabric_cli.core.fab_hiearchy import Item, OneLakeItem
+from fabric_cli.core.hiearchy.fab_hiearchy import Item, OneLakeItem
 from fabric_cli.utils import fab_cmd_ls_utils as utils_ls
 from fabric_cli.utils import fab_ui as utils_ui
 from fabric_cli.utils import fab_util as utils
@@ -13,7 +13,7 @@ from fabric_cli.utils import fab_util as utils
 def list_item_folders(item: Item, args):
     show_details = bool(args.long)
 
-    args.directory = item.get_path_id().strip("/")
+    args.directory = item.path_id.strip("/")
     response = onelake_api.list_tables_files(args)
 
     if response.status_code in (200, 201):
@@ -34,9 +34,9 @@ def list_item_folders(item: Item, args):
 def list_onelake(onelake: OneLakeItem, args):
     show_details = bool(args.long)
 
-    local_path = utils.remove_dot_suffix(onelake.get_local_path())
-    workspace_id = onelake.get_workspace_id()
-    item_id = onelake.get_item_id()
+    local_path = utils.remove_dot_suffix(onelake.local_path)
+    workspace_id = onelake.workspace.id
+    item_id = onelake.item.id
 
     args.directory = f"{workspace_id}/?recursive=false&resource=filesystem&directory={item_id}/{local_path}&getShortcutMetadata=true"
     response = onelake_api.list_tables_files_recursive(args)

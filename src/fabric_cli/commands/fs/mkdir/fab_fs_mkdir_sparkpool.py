@@ -8,7 +8,7 @@ from typing import Dict, Optional
 from fabric_cli.client import fab_api_sparkpool as sparkpool_api
 from fabric_cli.core import fab_constant
 from fabric_cli.core.fab_exceptions import FabricCLIError
-from fabric_cli.core.fab_hiearchy import VirtualItem
+from fabric_cli.core.hiearchy.fab_hiearchy import VirtualItem
 from fabric_cli.utils import fab_cmd_mkdir_utils as mkdir_utils
 from fabric_cli.utils import fab_mem_store as utils_mem_store
 from fabric_cli.utils import fab_ui as utils_ui
@@ -23,7 +23,7 @@ def exec(spark_pool: VirtualItem, args: Namespace) -> None:
         "nodeSize",
     ]
     if mkdir_utils.show_params_desc(
-        args.params, spark_pool.get_item_type(), optional_params=optional_params
+        args.params, spark_pool.item_type, optional_params=optional_params
     ):
         return
 
@@ -31,7 +31,7 @@ def exec(spark_pool: VirtualItem, args: Namespace) -> None:
     # If maxNodeCount is provided, enable autoscale
 
     payload: Dict = {
-        "name": f"{spark_pool.get_short_name()}",
+        "name": f"{spark_pool.short_name}",
         "nodeFamily": "MemoryOptimized",
         "nodeSize": "Small",
         "autoScale": {"enabled": True, "minNodeCount": 1, "maxNodeCount": 1},
@@ -78,12 +78,12 @@ def exec(spark_pool: VirtualItem, args: Namespace) -> None:
         payload["nodeSize"] = params.get("nodesize").lower()
 
     json_payload = json.dumps(payload)
-    args.ws_id = spark_pool.get_workspace_id()
+    args.ws_id = spark_pool.workspace.id
 
     utils_ui.print_grey(f"Creating a new Spark Pool...")
     response = sparkpool_api.create_spark_pool(args, payload=json_payload)
     if response.status_code in (200, 201):
-        utils_ui.print_done(f"'{spark_pool.get_name()}' created")
+        utils_ui.print_done(f"'{spark_pool.name}' created")
         data = json.loads(response.text)
         spark_pool._id = data["id"]
 

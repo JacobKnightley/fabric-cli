@@ -7,7 +7,7 @@ from argparse import Namespace
 from fabric_cli.client import fab_api_workspace as api_workspaces
 from fabric_cli.core import fab_constant, fab_logger
 from fabric_cli.core.fab_exceptions import FabricCLIError
-from fabric_cli.core.fab_hiearchy import FabricElement, Workspace
+from fabric_cli.core.hiearchy.fab_hiearchy import FabricElement, Workspace
 from fabric_cli.utils import fab_ui as utils_ui
 
 
@@ -19,7 +19,7 @@ def exec_command(args: Namespace, context: FabricElement) -> None:
 # Workspaces
 def _set_acls_workspace(workspace: Workspace, args: Namespace) -> None:
     if args.force or utils_ui.prompt_confirm():
-        args.ws_id = workspace.get_id()
+        args.ws_id = workspace.id
         identity = args.identity
 
         response = api_workspaces.acl_list_from_workspace(args)
@@ -44,7 +44,7 @@ def _set_acls_workspace(workspace: Workspace, args: Namespace) -> None:
         types_to_try = ["User", "ServicePrincipal", "Group", "ServicePrincipalProfile"]
         success = False
 
-        utils_ui.print_grey(f"Adding ACL to '{workspace.get_name()}'...")
+        utils_ui.print_grey(f"Adding ACL to '{workspace.name}'...")
 
         for principal_type in types_to_try:
             payload = json.dumps(

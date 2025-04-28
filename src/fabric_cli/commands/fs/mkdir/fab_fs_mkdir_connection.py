@@ -9,7 +9,7 @@ from fabric_cli.client import fab_api_gateway as gateway_api
 from fabric_cli.core import fab_constant
 from fabric_cli.core import fab_handle_context as handle_context
 from fabric_cli.core.fab_exceptions import FabricCLIError
-from fabric_cli.core.fab_hiearchy import VirtualWorkspaceItem
+from fabric_cli.core.hiearchy.fab_hiearchy import VirtualWorkspaceItem
 from fabric_cli.utils import fab_cmd_mkdir_utils as mkdir_utils
 from fabric_cli.utils import fab_mem_store as utils_mem_store
 from fabric_cli.utils import fab_ui as utils_ui
@@ -35,7 +35,7 @@ def exec(connection: VirtualWorkspaceItem, args: Namespace) -> None:
 
     if mkdir_utils.show_params_desc(
         args.params,
-        connection.get_item_type(),
+        connection.item_type,
         required_params=required_params,
         optional_params=optional_params,
     ):
@@ -50,7 +50,7 @@ def exec(connection: VirtualWorkspaceItem, args: Namespace) -> None:
         if not gateway_name.endswith(".Gateway"):
             gateway_name = f"{gateway_name}.Gateway"
         gateway = handle_context.get_command_context(f"/.gateways/{gateway_name}")
-        params["gatewayid"] = gateway.get_id()
+        params["gatewayid"] = gateway.id
 
     if params.get("gatewayid"):
         gateway_id = params.get("gatewayid")
@@ -111,7 +111,7 @@ def exec(connection: VirtualWorkspaceItem, args: Namespace) -> None:
     # Base payload
     payload = {
         "description": "Created by fab",
-        "displayName": connection.get_short_name(),
+        "displayName": connection.short_name,
         "connectivityType": connectivityType,
     }
     if gateway_id:
@@ -125,7 +125,7 @@ def exec(connection: VirtualWorkspaceItem, args: Namespace) -> None:
 
     response = connection_api.create_connection(args, payload=json_payload)
     if response.status_code in (200, 201):
-        utils_ui.print_done(f"'{connection.get_name()}' created")
+        utils_ui.print_done(f"'{connection.name}' created")
         data = json.loads(response.text)
         connection._id = data["id"]
 

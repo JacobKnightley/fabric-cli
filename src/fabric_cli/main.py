@@ -294,8 +294,8 @@ class InteractiveCLI:
 
         while True:
             try:
-                context = Context().get_context()
-                pwd_context = f"/{context.get_path().strip('/')}"
+                context = Context().context
+                pwd_context = f"/{context.path.strip('/')}"
                 prompt_text = HTML(
                     f"<prompt>fab</prompt><detail>:</detail><context>{pwd_context}</context><detail>$</detail> "
                 )

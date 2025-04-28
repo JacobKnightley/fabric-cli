@@ -5,8 +5,8 @@ from typing import Any, Dict
 
 from fabric_cli.core import fab_constant
 from fabric_cli.core.fab_exceptions import FabricCLIError
-from fabric_cli.core.fab_hiearchy import OneLakeItem
 from fabric_cli.core.fab_types import OneLakeItemType
+from fabric_cli.core.hiearchy.fab_onelake_element import OneLakeItem
 
 
 def add_table_props_to_args(args: Any, context: OneLakeItem) -> None:
@@ -15,15 +15,15 @@ def add_table_props_to_args(args: Any, context: OneLakeItem) -> None:
             "Invalid path. Please provide a valid table path",
             fab_constant.ERROR_INVALID_PATH,
         )
-    args.ws_id = context.get_workspace_id()
-    args.lakehouse_id = context.get_item_id()
-    args.item_type = str(context.get_item_type())
-    args.lakehouse_path = context.get_item().get_path()
+    args.ws_id = context.workspace.id
+    args.lakehouse_id = context.item.id
+    args.item_type = str(context.item.item_type)
+    args.lakehouse_path = context.item.path
 
-    table_path = context.get_local_path().split("/")
+    table_path = context.local_path.split("/")
     # TODO improve underlying delta_log checking and proper error
     # Check if the path starts with "Tables" and has exactly 2 (Tables/table) or 3 components (Tables/schema/table)
-    # if context.get_nested_type() not in [
+    # if context.nested_type not in [
     #     OneLakeItemType.TABLE,
     #     OneLakeItemType.SHORTCUT,
     # ]:

@@ -8,7 +8,7 @@ from typing import Optional
 from fabric_cli.client import fab_api_onelake as onelake_api
 from fabric_cli.core import fab_handle_context as handle_context
 from fabric_cli.core.fab_exceptions import FabricCLIError
-from fabric_cli.core.fab_hiearchy import OneLakeItem
+from fabric_cli.core.hiearchy.fab_hiearchy import OneLakeItem
 from fabric_cli.utils import fab_ui as utils_ui
 from fabric_cli.utils import fab_util as utils
 
@@ -31,12 +31,12 @@ def _get_commit_logs(args: Namespace) -> Optional[list[str]]:
     _delta_log_path = args.path
     _delta_log_path[-1] = _delta_log_path[-1] + "/_delta_log"
 
-    onelake: OneLakeItem = handle_context.get_command_context(
-        _delta_log_path, raise_error=True
-    )
-    workspace_id = onelake.get_workspace_id()
-    item_id = onelake.get_item_id()
-    local_path = onelake.get_local_path()
+    _context = handle_context.get_command_context(_delta_log_path, raise_error=True)
+    assert isinstance(_context, OneLakeItem)
+    onelake: OneLakeItem = _context
+    workspace_id = onelake.workspace.id
+    item_id = onelake.item.id
+    local_path = onelake.local_path
 
     local_path = utils.remove_dot_suffix(local_path)
     args.directory = f"{workspace_id}/?recursive=false&resource=filesystem&directory={item_id}/{local_path}&getShortcutMetadata=true"

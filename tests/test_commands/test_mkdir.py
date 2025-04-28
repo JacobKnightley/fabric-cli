@@ -1116,7 +1116,6 @@ class TestMkdir:
         upsert_external_data_share_to_cache.assert_called_once()
 
         # Get eds_name from print:
-        # utils_ui.print_done(f"'{external_data_share.get_name()}' created")
         created_print = mock_print_done.call_args[0][0]
         match = re.search(r"'(.*?)'", created_print)
         if match:

@@ -7,7 +7,7 @@ from argparse import Namespace
 from fabric_cli.client import fab_api_item as item_api
 from fabric_cli.commands.fs.get import fab_fs_get_item as get_item
 from fabric_cli.core.fab_commands import Command
-from fabric_cli.core.fab_hiearchy import Item
+from fabric_cli.core.hiearchy.fab_hiearchy import Item
 from fabric_cli.utils import fab_cmd_set_utils as utils_set
 from fabric_cli.utils import fab_mem_store as utils_mem_store
 from fabric_cli.utils import fab_ui as utils_ui
@@ -39,12 +39,12 @@ def exec(item: Item, args: Namespace) -> None:
             utils_set.extract_json_schema(updated_def)
         )
 
-        args.ws_id = item.get_workspace_id()
-        args.id = item.get_id()
+        args.ws_id = item.workspace.id
+        args.id = item.id
         update_item_definition_payload = json.dumps(definition_base64_to_update)
         update_item_payload = json.dumps(name_description_properties)
 
-        utils_ui.print_grey(f"Setting new property for '{item.get_name()}'...")
+        utils_ui.print_grey(f"Setting new property for '{item.name}'...")
         item_api.update_item(args, update_item_payload)
 
         try:

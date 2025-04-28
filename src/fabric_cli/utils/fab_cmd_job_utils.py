@@ -10,18 +10,18 @@ from typing import Any, Optional
 from fabric_cli.client import fab_api_jobs as jobs_api
 from fabric_cli.core import fab_constant, fab_logger
 from fabric_cli.core.fab_exceptions import FabricCLIError
-from fabric_cli.core.fab_hiearchy import Item
 from fabric_cli.core.fab_types import FabricJobType
+from fabric_cli.core.hiearchy.fab_hiearchy import Item
 from fabric_cli.utils import fab_ui as utils_ui
 
 
 def add_item_props_to_args(args: Namespace, context: Item) -> None:
     # Add the item properties to the args
-    args.ws_id = context.get_workspace_id()
-    args.item_id = context.get_id()
-    args.item_type = context.get_type()
-    args.item = context.get_name()
-    args.jobType = context.get_job_type().value
+    args.ws_id = context.workspace.id
+    args.item_id = context.id
+    args.item_type = context.type
+    args.item = context.name
+    args.jobType = context.job_type.value
 
 
 def build_config_from_args(
@@ -259,9 +259,9 @@ def _process_input(args: Namespace) -> None:
 
 def _process_config(args: Namespace, item: Item) -> None:
     if getattr(args, "config", None):
-        if item.get_job_type() != FabricJobType.RUN_NOTEBOOK:
+        if item.job_type != FabricJobType.RUN_NOTEBOOK:
             raise FabricCLIError(
-                f"Configuration payload not supported for job type: {item.get_job_type().value}.",
+                f"Configuration payload not supported for job type: {item.job_type.value}.",
                 fab_constant.ERROR_NOT_RUNNABLE,
             )
         if isinstance(args.config, list):
@@ -347,7 +347,7 @@ def _process_params(args: Namespace, item: Item) -> None:
             norm_params = " ".join(args.params)
         else:
             norm_params = args.params
-        job_type = item.get_job_type()
+        job_type = item.job_type
         # Parameters in name:type=value format, separated by commas
         # Example: -P param1:str=hello,param2:int=123,param3:object={"key":{"key":2},"key":"value"}},param4:int=2
         # Build a regular expression to validate the format and extract the parameters

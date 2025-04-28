@@ -6,8 +6,8 @@ from argparse import Namespace
 
 from fabric_cli.core import fab_constant, fab_logger, fab_state_config
 from fabric_cli.core.fab_auth import FabAuth
-from fabric_cli.core.fab_hiearchy import FabricElement, Item, Workspace
 from fabric_cli.core.fab_types import uri_mapping
+from fabric_cli.core.hiearchy.fab_hiearchy import FabricElement, Item, Workspace
 from fabric_cli.utils import fab_ui as utils_ui
 
 COMMAND = "open"
@@ -22,23 +22,23 @@ def exec_command(args: Namespace, context: FabricElement) -> None:
 
 # Workspaces
 def _open_workspace(workspace: Workspace) -> None:
-    workspace_id = workspace.get_id()
+    workspace_id = workspace.id
     experience = _get_ux_experience()
 
     if workspace_id:
         url = f"{fab_constant.WEB_URI}/{workspace_id}/list?experience={experience}"
-        _open_in_browser(url, workspace.get_name())
+        _open_in_browser(url, workspace.name)
 
 
 # Items
 def _open_item(item: Item) -> None:
-    workspace_id = item.get_workspace_id()
-    item_id = item.get_id()
+    workspace_id = item.workspace.id
+    item_id = item.id
     experience = _get_ux_experience()
 
     if workspace_id and item_id:
-        url = f"{fab_constant.WEB_URI}/{workspace_id}/{uri_mapping.get(item.get_item_type(), '')}/{item_id}/?experience={experience}"
-        _open_in_browser(url, item.get_name())
+        url = f"{fab_constant.WEB_URI}/{workspace_id}/{uri_mapping.get(item.item_type, '')}/{item_id}/?experience={experience}"
+        _open_in_browser(url, item.name)
 
 
 # Utils

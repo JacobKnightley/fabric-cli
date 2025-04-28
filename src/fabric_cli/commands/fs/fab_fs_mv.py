@@ -8,16 +8,21 @@ from fabric_cli.commands.fs.mv import fab_fs_mv_item as mv_item
 from fabric_cli.commands.fs.mv import fab_fs_mv_onelake as mv_onelake
 from fabric_cli.core import fab_constant
 from fabric_cli.core.fab_exceptions import FabricCLIError
-from fabric_cli.core.fab_hiearchy import FabricElement, Item, OneLakeItem, Workspace
+from fabric_cli.core.hiearchy.fab_hiearchy import (
+    FabricElement,
+    Item,
+    OneLakeItem,
+    Workspace,
+)
 
 
 def exec_command(
     args: Namespace, from_context: FabricElement, to_context: FabricElement
 ) -> None:
-    args.from_path = from_context.get_path()
-    args.to_path = to_context.get_path()
+    args.from_path = from_context.path
+    args.to_path = to_context.path
 
-    if from_context.get_type() == to_context.get_type():
+    if from_context.type == to_context.type:
         if isinstance(from_context, Workspace) and isinstance(to_context, Workspace):
             _move_workspace_items_if_types_match(from_context, to_context, args)
         elif isinstance(from_context, Item) and isinstance(to_context, Item):
@@ -39,8 +44,8 @@ def _move_workspace_items_if_types_match(
     args: Namespace,
     delete_from_item: Optional[bool] = True,
 ) -> None:
-    wstype_from = from_context.get_ws_type()
-    wstype_to = to_context.get_ws_type()
+    wstype_from = from_context.ws_type
+    wstype_to = to_context.ws_type
 
     if wstype_from == wstype_to:
         mv_item.move_bulk_items(
@@ -59,7 +64,7 @@ def _move_item_if_types_match(
     args: Namespace,
     delete_from_item: Optional[bool] = True,
 ) -> None:
-    if from_context.get_item_type() == to_context.get_item_type():
+    if from_context.item_type == to_context.item_type:
         mv_item.move_single_item(
             from_context, to_context, args, delete_from_item=delete_from_item
         )

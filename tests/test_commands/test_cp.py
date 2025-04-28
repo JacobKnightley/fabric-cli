@@ -12,8 +12,8 @@ from fabric_cli.commands.fs.fab_fs import extract_from_to_paths
 from fabric_cli.core import fab_constant as constant
 from fabric_cli.core import fab_handle_context as handle_context
 from fabric_cli.core.fab_exceptions import FabricCLIError
-from fabric_cli.core.fab_hiearchy import LocalPath, OneLakeItem
 from fabric_cli.core.fab_types import ItemType, VirtualWorkspaceType
+from fabric_cli.core.hiearchy.fab_hiearchy import LocalPath, OneLakeItem
 
 
 class TestCP:
@@ -372,12 +372,13 @@ def _build_ls_args(path, long, all):
 
 
 def _upload_local_file_to_onelake(local_file_path: str, onelake_path: str):
-    from_ctxt: LocalPath = handle_context.get_command_context(
+    from_ctxt = handle_context.get_command_context(
         local_file_path, supports_local_path=True
     )
-    to_ctxt: OneLakeItem = handle_context.get_command_context(
-        onelake_path, raise_error=False
-    )
+    assert isinstance(from_ctxt, LocalPath)
+    to_ctxt = handle_context.get_command_context(onelake_path, raise_error=False)
+    assert isinstance(to_ctxt, OneLakeItem)
+
     args = argparse.Namespace(
         command="cp",
         command_path="cp",

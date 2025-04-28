@@ -8,7 +8,7 @@ from fabric_cli.client import fab_api_gateway as gateway_api
 from fabric_cli.core import fab_constant
 from fabric_cli.core import fab_handle_context as handle_context
 from fabric_cli.core.fab_exceptions import FabricCLIError
-from fabric_cli.core.fab_hiearchy import VirtualWorkspaceItem
+from fabric_cli.core.hiearchy.fab_hiearchy import VirtualWorkspaceItem
 from fabric_cli.utils import fab_cmd_mkdir_utils as mkdir_utils
 from fabric_cli.utils import fab_mem_store as utils_mem_store
 from fabric_cli.utils import fab_ui as utils_ui
@@ -30,7 +30,7 @@ def exec(gateway: VirtualWorkspaceItem, args: Namespace) -> None:
 
     if mkdir_utils.show_params_desc(
         args.params,
-        gateway.get_item_type(),
+        gateway.item_type,
         required_params=required_params,
         optional_params=optional_params,
     ):
@@ -47,7 +47,7 @@ def exec(gateway: VirtualWorkspaceItem, args: Namespace) -> None:
         if not capacity_name.endswith(".Capacity"):
             capacity_name = f"{capacity_name}.Capacity"
         capacity = handle_context.get_command_context(f"/.capacities/{capacity_name}")
-        params["capacityid"] = capacity.get_id()
+        params["capacityid"] = capacity.id
 
     if not params.get("capacityid"):
         raise FabricCLIError(
@@ -85,7 +85,7 @@ def exec(gateway: VirtualWorkspaceItem, args: Namespace) -> None:
 
     payload = {
         # "description": "Created by fab",
-        "displayName": gateway.get_short_name(),
+        "displayName": gateway.short_name,
         "capacityId": params.get("capacityid"),
         "inactivityMinutesBeforeSleep": params.get("inactivityminutesbeforesleep", 30),
         "numberOfMemberGateways": args.params.get("numberofmembergateways", 1),
@@ -95,7 +95,7 @@ def exec(gateway: VirtualWorkspaceItem, args: Namespace) -> None:
 
     response = gateway_api.create_gateway(args, payload=json.dumps(payload))
     if response.status_code in (200, 201):
-        utils_ui.print_done(f"'{gateway.get_name()}' created")
+        utils_ui.print_done(f"'{gateway.name}' created")
         data = json.loads(response.text)
         gateway._id = data["id"]
 

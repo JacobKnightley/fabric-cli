@@ -24,7 +24,7 @@ from fabric_cli.core import fab_constant as con
 from fabric_cli.core import fab_logger
 from fabric_cli.core import fab_state_config as config
 from fabric_cli.core.fab_exceptions import FabricCLIError
-from fabric_cli.core.fab_hiearchy import Tenant
+from fabric_cli.core.hiearchy.fab_tenant import Tenant
 from fabric_cli.utils import fab_ui as utils_ui
 
 # https://msal-python.readthedocs.io/en/latest/

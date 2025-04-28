@@ -1,23 +1,23 @@
 # Copyright (c) Microsoft Corporation.
 # Licensed under the EULA license.
 
-from fabric_cli.core.fab_hiearchy import VirtualItemContainer
+from fabric_cli.core.hiearchy.fab_hiearchy import VirtualItemContainer
 from fabric_cli.utils import fab_mem_store as utils_mem_store
 from fabric_cli.utils import fab_ui as utils_ui
 from fabric_cli.utils import fab_util as utils
 
 
 def exec(vic: VirtualItemContainer, args, show_details):
-    external_data_shares = utils_mem_store.get_external_data_shares(vic.get_parent())
+    external_data_shares = utils_mem_store.get_external_data_shares(vic.parent)
 
     if external_data_shares:
         sorted_external_data_shares = sorted(
             [
                 {
-                    "name": eds.get_name(),
-                    "id": eds.get_id(),
-                    "status": eds.get_status(),
-                    "itemId": eds.get_item_id(),
+                    "name": eds.name,
+                    "id": eds.id,
+                    "status": eds.status,
+                    "itemId": eds.item_id,
                 }
                 for eds in external_data_shares
             ],

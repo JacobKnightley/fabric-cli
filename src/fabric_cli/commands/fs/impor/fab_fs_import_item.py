@@ -8,7 +8,8 @@ from fabric_cli.client import fab_api_item as item_api
 from fabric_cli.client.fab_api_client import ApiResponse
 from fabric_cli.core import fab_constant, fab_logger
 from fabric_cli.core.fab_exceptions import FabricCLIError
-from fabric_cli.core.fab_hiearchy import Item, ItemType
+from fabric_cli.core.fab_types import ItemType
+from fabric_cli.core.hiearchy.fab_hiearchy import Item
 from fabric_cli.utils import fab_cmd_import_utils as utils_import
 from fabric_cli.utils import fab_mem_store as utils_mem_store
 from fabric_cli.utils import fab_storage as utils_storage
@@ -26,7 +27,7 @@ def import_single_item(item: Item, args: Namespace) -> None:
                 fab_constant.ERROR_INVALID_INPUT,
             )
 
-    args.ws_id = item.get_workspace_id()
+    args.ws_id = item.workspace.id
     input_path = utils_storage.get_import_path(args.input)
 
     # Input path only support from local directories
@@ -36,7 +37,7 @@ def import_single_item(item: Item, args: Namespace) -> None:
     if args.force or utils_ui.prompt_confirm():
 
         # Check first if an item exists
-        item_exists = item.get_id() is not None
+        item_exists = item.id is not None
         _input_path = input_path["path"]
 
         # Get the payload
@@ -49,32 +50,32 @@ def import_single_item(item: Item, args: Namespace) -> None:
 
             # Update
             if args.force or utils_ui.prompt_confirm("Overwrite?"):
-                args.id = item.get_id()
+                args.id = item.id
 
                 utils_ui.print_grey(
-                    f"Importing (update) '{_input_path}' → '{item.get_path()}'..."
+                    f"Importing (update) '{_input_path}' → '{item.path}'..."
                 )
 
                 # Environment item type, not supporting definition yet
-                if item.get_item_type() == ItemType.ENVIRONMENT:
+                if item.item_type == ItemType.ENVIRONMENT:
                     _import_update_environment_item(args, payload)
                 else:
                     _import_update_item(args, payload)
 
-                utils_ui.print_done(f"'{item.get_name()}' imported")
+                utils_ui.print_done(f"'{item.name}' imported")
         else:
 
             # Create
-            utils_ui.print_grey(f"Importing '{_input_path}' → '{item.get_path()}'...")
+            utils_ui.print_grey(f"Importing '{_input_path}' → '{item.path}'...")
 
             # Environment item type, not supporting definition yet
-            if item.get_item_type() == ItemType.ENVIRONMENT:
+            if item.item_type == ItemType.ENVIRONMENT:
                 response = _import_create_environment_item(item, args, payload)
             else:
                 response = _import_create_item(args, payload)
 
             if response.status_code in (200, 201):
-                utils_ui.print_done(f"'{item.get_name()}' imported")
+                utils_ui.print_done(f"'{item.name}' imported")
                 data = json.loads(response.text)
                 item._id = data["id"]
 
@@ -101,9 +102,9 @@ def _import_create_environment_item(
 ) -> ApiResponse:
 
     item_payload: dict = {
-        "type": str(item.get_item_type()),
+        "type": str(item.item_type),
         "description": "Imported from fab",
-        "displayName": item.get_short_name(),
+        "displayName": item.short_name,
     }
     item_payload_str = json.dumps(item_payload)
 

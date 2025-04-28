@@ -11,14 +11,14 @@ from fabric_cli.client import fab_api_onelake as api_onelake
 from fabric_cli.client import fab_api_workspace as api_workspaces
 from fabric_cli.core import fab_constant, fab_logger
 from fabric_cli.core.fab_exceptions import FabricAPIError, FabricCLIError
-from fabric_cli.core.fab_hiearchy import (
+from fabric_cli.core.fab_types import ItemType, VirtualWorkspaceItemType
+from fabric_cli.core.hiearchy.fab_hiearchy import (
     FabricElement,
     Item,
     OneLakeItem,
     VirtualWorkspaceItem,
     Workspace,
 )
-from fabric_cli.core.fab_types import ItemType, VirtualWorkspaceItemType
 from fabric_cli.utils import fab_ui as utils_ui
 
 
@@ -35,7 +35,7 @@ def exec_command(args: Namespace, context: FabricElement) -> None:
     elif (
         # OneLake security only supporting Lakehouse items
         isinstance(context, OneLakeItem)
-        and context.get_parent().get_item_type() == ItemType.LAKEHOUSE
+        and context.item.item_type == ItemType.LAKEHOUSE
     ):
         fab_logger.log_warning(fab_constant.WARNING_ONELAKE_RBAC_ENABLED)
         _ls_acls_onelake(context, args)
@@ -44,7 +44,7 @@ def exec_command(args: Namespace, context: FabricElement) -> None:
 # Workspaces
 def _ls_acls_workspace(workspace: Workspace, args: Namespace) -> None:
     show_all = bool(args.long)
-    args.ws_id = workspace.get_id()
+    args.ws_id = workspace.id
 
     response = api_workspaces.acl_list_from_workspace(args)
 
@@ -89,7 +89,7 @@ def _ls_acls_workspace(workspace: Workspace, args: Namespace) -> None:
 
 # Virtual Workspace Items
 def _ls_acls_vwitem(item: VirtualWorkspaceItem, args: Namespace) -> None:
-    match item.get_item_type():
+    match item.item_type:
         case VirtualWorkspaceItemType.GATEWAY:
             _ls_acls_gateway(item, args)
         case VirtualWorkspaceItemType.CONNECTION:
@@ -101,7 +101,7 @@ def _ls_acls_vwitem(item: VirtualWorkspaceItem, args: Namespace) -> None:
 # Virtual Workspace Items - Gateway
 def _ls_acls_gateway(gateway: VirtualWorkspaceItem, args: Namespace) -> None:
     show_all = bool(args.long)
-    args.gw_id = gateway.get_id()
+    args.gw_id = gateway.id
     response = api_gateways.acl_list_from_gateway(args)
 
     if response.status_code == 200:
@@ -133,7 +133,7 @@ def _ls_acls_gateway(gateway: VirtualWorkspaceItem, args: Namespace) -> None:
 # Virtual Workspace Items - Connection
 def _ls_acls_connection(connection: VirtualWorkspaceItem, args: Namespace) -> None:
     show_all = bool(args.long)
-    args.con_id = connection.get_id()
+    args.con_id = connection.id
 
     response = api_connections.acl_list_from_connection(args)
 
@@ -166,8 +166,8 @@ def _ls_acls_connection(connection: VirtualWorkspaceItem, args: Namespace) -> No
 # Items
 def _ls_acls_item(item: Item, args: Namespace) -> None:
     show_all = bool(args.long)
-    args.ws_id = item.get_workspace_id()
-    args.id = item.get_id()
+    args.ws_id = item.workspace.id
+    args.id = item.id
 
     response = api_items.acl_list_from_item(args)
 
@@ -212,10 +212,10 @@ def _ls_acls_item(item: Item, args: Namespace) -> None:
 # OneLake - Lakehouse
 def _ls_acls_onelake(context: OneLakeItem, args: Namespace) -> None:
     show_all = bool(args.long)
-    workspace_name = context.get_workspace_name()
-    workspace_id = context.get_workspace_id()
-    item_id = context.get_item_id()
-    item_name = context.get_parent().get_name()
+    workspace_name = context.workspace.name
+    workspace_id = context.workspace.id
+    item_id = context.item.id
+    item_name = context.item.name
 
     args.ws_id = workspace_id
     args.id = item_id

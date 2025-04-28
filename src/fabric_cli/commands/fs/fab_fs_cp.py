@@ -7,7 +7,7 @@ from fabric_cli.commands.fs.cp import fab_fs_cp_item as cp_item
 from fabric_cli.commands.fs.cp import fab_fs_cp_onelake as cp_onelake
 from fabric_cli.core import fab_constant
 from fabric_cli.core.fab_exceptions import FabricCLIError
-from fabric_cli.core.fab_hiearchy import (
+from fabric_cli.core.hiearchy.fab_hiearchy import (
     FabricElement,
     Item,
     LocalPath,
@@ -19,7 +19,7 @@ from fabric_cli.core.fab_hiearchy import (
 def exec_command(
     args: Namespace, from_context: FabricElement, to_context: FabricElement
 ) -> None:
-    args.from_path, args.to_path = from_context.get_path(), to_context.get_path()
+    args.from_path, args.to_path = from_context.path, to_context.path
 
     # Workspaces
     if isinstance(from_context, Workspace) and isinstance(to_context, Workspace):
@@ -42,7 +42,7 @@ def exec_command(
         cp_onelake.copy_onelake_2_local(from_context, to_context, args)
 
     # Source and target items must be same types
-    elif from_context.get_type() != to_context.get_type():
+    elif from_context.type != to_context.type:
         raise FabricCLIError(
             fab_constant.WARNING_INVALID_PATHS, fab_constant.ERROR_INVALID_INPUT
         )

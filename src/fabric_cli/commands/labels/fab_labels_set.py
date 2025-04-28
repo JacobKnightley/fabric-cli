@@ -7,7 +7,7 @@ from argparse import Namespace
 from fabric_cli.client import fab_api_labels as api_labels
 from fabric_cli.core import fab_constant
 from fabric_cli.core.fab_exceptions import FabricCLIError
-from fabric_cli.core.fab_hiearchy import FabricElement, Item
+from fabric_cli.core.hiearchy.fab_hiearchy import FabricElement, Item
 from fabric_cli.utils import fab_cmd_label_utils as utils_label
 from fabric_cli.utils import fab_ui as utils_ui
 
@@ -19,8 +19,8 @@ def exec_command(args: Namespace, context: FabricElement) -> None:
 
 def _set_label_item(item: Item, args: Namespace) -> None:
     if args.force or utils_ui.prompt_confirm():
-        item_id = item.get_id()
-        item_type = item.get_item_type().value
+        item_id = item.id
+        item_type = item.item_type.value
         label_id = utils_label.get_label_id_by_name(args)
 
         if label_id is None:

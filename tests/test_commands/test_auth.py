@@ -8,7 +8,7 @@ from fabric_cli.core import fab_constant, fab_state_config
 from fabric_cli.core.fab_auth import FabAuth
 from fabric_cli.core.fab_context import Context
 from fabric_cli.core.fab_exceptions import FabricCLIError
-from fabric_cli.core.fab_hiearchy import Tenant
+from fabric_cli.core.hiearchy.fab_hiearchy import Tenant
 from fabric_cli.errors import ErrorMessages
 
 
@@ -89,8 +89,6 @@ class TestAuth:
 
             assert_fab_auth_not_called(mock_fab_auth)
             assert result is None
-            mock_fab_context_instance = mock_fab_context.get("instance")
-            mock_fab_context_instance.set_context.assert_not_called()
 
     def test_init_with_spn_password_auth(
         self, mock_fab_auth, mock_fab_context, mock_fab_logger_log_warning
@@ -133,8 +131,8 @@ class TestAuth:
             assert result is True
 
             mock_fab_context_instance = mock_fab_context.get("instance")
-            mock_fab_context_instance.set_context.assert_any_call(
-                Tenant(name="Unknown", id="mocked_tenant_id")
+            assert mock_fab_context_instance.context == Tenant(
+                name="Unknown", id="mocked_tenant_id"
             )
 
     def test_init_with_spn_cert_auth(
@@ -191,8 +189,8 @@ class TestAuth:
             assert result is True
 
             mock_fab_context_instance = mock_fab_context.get("instance")
-            mock_fab_context_instance.set_context.assert_any_call(
-                Tenant(name="Unknown", id="mocked_tenant_id")
+            assert mock_fab_context_instance.context == Tenant(
+                name="Unknown", id="mocked_tenant_id"
             )
 
     def test_init_with_spn_federated_token_auth(
@@ -274,7 +272,7 @@ class TestAuth:
             assert_fab_auth_not_called(mock_fab_auth)
             assert result is None
             mock_fab_context_instance = mock_fab_context.get("instance")
-            mock_fab_context_instance.set_context.assert_not_called()
+            mock_fab_context_instance.reset_context.assert_not_called()
 
     def test_init_with_spn_cert_auth_no_tenant_id(
         self, mock_fab_auth, mock_fab_context, mock_fab_logger_log_warning, mock_fab_logger_log_error
@@ -307,7 +305,9 @@ class TestAuth:
             assert_fab_auth_not_called(mock_fab_auth)
             assert result is None
             mock_fab_context_instance = mock_fab_context.get("instance")
-            mock_fab_context_instance.set_context.assert_not_called()
+            assert mock_fab_context_instance.context == Tenant(
+                name="Unknown", id="mocked_tenant_id"
+            )
 
     def test_init_with_spn_cert_auth_no_client_id(
         self, mock_fab_auth, mock_fab_context, mock_fab_logger_log_warning, mock_fab_logger_log_error
@@ -341,7 +341,9 @@ class TestAuth:
             assert_fab_auth_not_called(mock_fab_auth)
             assert result is None
             mock_fab_context_instance = mock_fab_context.get("instance")
-            mock_fab_context_instance.set_context.assert_not_called()
+            assert mock_fab_context_instance.context == Tenant(
+                name="Unknown", id="mocked_tenant_id"
+            )
 
     def test_init_with_spn_cert_auth_no_certificate(
         self, mock_fab_auth, mock_fab_context, mock_fab_logger_log_warning, mock_fab_logger_log_error
@@ -377,7 +379,9 @@ class TestAuth:
             assert_fab_auth_not_called(mock_fab_auth)
             assert result is None
             mock_fab_context_instance = mock_fab_context.get("instance")
-            mock_fab_context_instance.set_context.assert_not_called()
+            assert mock_fab_context_instance.context == Tenant(
+                name="Unknown", id="mocked_tenant_id"
+            )
 
     def test_init_with_system_assigned_mi_auth(
         self, mock_fab_auth, mock_fab_context, mock_fab_logger_log_warning
@@ -422,8 +426,8 @@ class TestAuth:
             assert result is True
 
             mock_fab_context_instance = mock_fab_context.get("instance")
-            mock_fab_context_instance.set_context.assert_any_call(
-                Tenant(name="Unknown", id="mocked_tenant_id")
+            assert mock_fab_context_instance.context == Tenant(
+                name="Unknown", id="mocked_tenant_id"
             )
 
     def test_init_with_user_assigned_mi_auth(
@@ -479,8 +483,8 @@ class TestAuth:
         assert_get_access_token(mock_fab_auth_instance)
 
         mock_fab_context_instance = mock_fab_context.get("instance")
-        mock_fab_context_instance.set_context.assert_any_call(
-            Tenant(name="Unknown", id="mocked_tenant_id")
+        assert mock_fab_context_instance.context == Tenant(
+            name="Unknown", id="mocked_tenant_id"
         )
 
     def test_init_with_tenant_args_auth(
@@ -509,8 +513,8 @@ class TestAuth:
         assert_get_access_token(mock_fab_auth_instance)
 
         mock_fab_context_instance = mock_fab_context.get("instance")
-        mock_fab_context_instance.set_context.assert_any_call(
-            Tenant(name="Unknown", id="mocked_tenant_id")
+        assert mock_fab_context_instance.context == Tenant(
+            name="Unknown", id="mocked_tenant_id"
         )
 
     def test_init_with_tenant_and_cert_args_auth(
@@ -539,8 +543,8 @@ class TestAuth:
         assert_get_access_token(mock_fab_auth_instance)
 
         mock_fab_context_instance = mock_fab_context.get("instance")
-        mock_fab_context_instance.set_context.assert_any_call(
-            Tenant(name="Unknown", id="mocked_tenant_id")
+        assert mock_fab_context_instance.context == Tenant(
+            name="Unknown", id="mocked_tenant_id"
         )
 
     def test_init_with_args_auth_missing_arg_raise_exception(
@@ -687,7 +691,9 @@ class TestAuth:
             assert_fab_auth_not_called(mock_fab_auth)
             assert result is False
             mock_fab_context_instance = mock_fab_context.get("instance")
-            mock_fab_context_instance.set_context.assert_not_called()
+            assert mock_fab_context_instance.context == Tenant(
+                name="Unknown", id="mocked_tenant_id"
+            )
 
 
 # Helpers
@@ -695,8 +701,8 @@ class TestAuth:
 
 def assert_fab_context(mock_fab_context):
     mock_fab_context_instance = mock_fab_context.get("instance")
-    mock_fab_context_instance.set_context.assert_any_call(
-        Tenant(name="Unknown", id="mocked_tenant_id")
+    assert mock_fab_context_instance.context == Tenant(
+        name="Unknown", id="mocked_tenant_id"
     )
 
 
@@ -760,7 +766,6 @@ def mock_fab_context():
     fab_context_instance = Context()
     with patch.multiple(
         fab_context_instance,
-        set_context=MagicMock(),
         reset_context=MagicMock(),
         # add more methods if needed
     ) as mocks:

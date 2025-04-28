@@ -5,7 +5,7 @@ from argparse import Namespace
 
 from fabric_cli.client import fab_api_capacity as capacity_api
 from fabric_cli.commands.fs import fab_fs as fs
-from fabric_cli.core.fab_hiearchy import VirtualWorkspaceItem
+from fabric_cli.core.hiearchy.fab_hiearchy import VirtualWorkspaceItem
 from fabric_cli.utils import fab_mem_store as utils_mem_store
 
 

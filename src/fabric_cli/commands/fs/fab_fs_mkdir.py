@@ -22,7 +22,8 @@ from fabric_cli.commands.fs.mkdir import fab_fs_mkdir_sparkpool as mkdir_sparkpo
 from fabric_cli.commands.fs.mkdir import fab_fs_mkdir_workspace as mkdir_workspace
 from fabric_cli.core import fab_constant
 from fabric_cli.core.fab_exceptions import FabricCLIError
-from fabric_cli.core.fab_hiearchy import (
+from fabric_cli.core.fab_types import VirtualItemType, VirtualWorkspaceItemType
+from fabric_cli.core.hiearchy.fab_hiearchy import (
     FabricElement,
     Item,
     OneLakeItem,
@@ -30,7 +31,6 @@ from fabric_cli.core.fab_hiearchy import (
     VirtualWorkspaceItem,
     Workspace,
 )
-from fabric_cli.core.fab_types import VirtualItemType, VirtualWorkspaceItemType
 from fabric_cli.utils import fab_cmd_mkdir_utils as mkdir_utils
 from fabric_cli.utils import fab_util as utils
 
@@ -38,12 +38,12 @@ from fabric_cli.utils import fab_util as utils
 def exec_command(args: Namespace, context: FabricElement) -> None:
     if (
         isinstance(context, VirtualItem)
-        and context.get_item_type() == VirtualItemType.SPARK_POOL
+        and context.item_type == VirtualItemType.SPARK_POOL
     ):
         args.params = utils.get_dict_from_params(args.params, max_depth=1)
     elif (
         isinstance(context, VirtualWorkspaceItem)
-        and context.get_item_type() == VirtualWorkspaceItemType.CONNECTION
+        and context.item_type == VirtualWorkspaceItemType.CONNECTION
     ):
         # Example: -P connectionDetails.parameters.server=serverName
         args.params = utils.get_dict_from_params(args.params, max_depth=3)
@@ -69,12 +69,12 @@ def exec_command(args: Namespace, context: FabricElement) -> None:
 def _mkdir_virtual_ws_item(
     virtual_ws_item: VirtualWorkspaceItem, args: Namespace
 ) -> None:
-    if virtual_ws_item.get_id() is not None:
+    if virtual_ws_item.id is not None:
         raise FabricCLIError(
             "An element with the same name exists", fab_constant.ERROR_ALREADY_EXISTS
         )
 
-    match virtual_ws_item.get_item_type():
+    match virtual_ws_item.item_type:
         case VirtualWorkspaceItemType.CAPACITY:
             mkdir_capacity.exec(virtual_ws_item, args)
         case VirtualWorkspaceItemType.DOMAIN:
@@ -91,12 +91,12 @@ def _mkdir_virtual_ws_item(
 
 # Virtual Items
 def _mkdir_virtual_item(virtual_item: VirtualItem, args: Namespace) -> None:
-    if virtual_item.get_id() is not None:
+    if virtual_item.id is not None:
         raise FabricCLIError(
             "An element with the same name exists", fab_constant.ERROR_ALREADY_EXISTS
         )
 
-    match virtual_item.get_item_type():
+    match virtual_item.item_type:
         case VirtualItemType.SPARK_POOL:
             mkdir_sparkpool.exec(virtual_item, args)
         case VirtualItemType.MANAGED_IDENTITY:

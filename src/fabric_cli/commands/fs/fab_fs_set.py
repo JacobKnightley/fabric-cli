@@ -15,18 +15,18 @@ from fabric_cli.commands.fs.set import fab_fs_set_workspace as set_workspace
 from fabric_cli.core import fab_constant
 from fabric_cli.core.fab_context import Context
 from fabric_cli.core.fab_exceptions import FabricCLIError
-from fabric_cli.core.fab_hiearchy import (
+from fabric_cli.core.fab_types import (
+    OneLakeItemType,
+    VirtualItemType,
+    VirtualWorkspaceItemType,
+)
+from fabric_cli.core.hiearchy.fab_hiearchy import (
     FabricElement,
     Item,
     OneLakeItem,
     VirtualItem,
     VirtualWorkspaceItem,
     Workspace,
-)
-from fabric_cli.core.fab_types import (
-    OneLakeItemType,
-    VirtualItemType,
-    VirtualWorkspaceItemType,
 )
 from fabric_cli.utils import fab_util as utils
 
@@ -37,8 +37,8 @@ def exec_command(args: Namespace, context: FabricElement) -> None:
 
     # Check if the context has changed
     # This can be either the current context or a parent context
-    _changed_context = context.get_path() in Context().get_context().get_path()
-    _old_path = context.get_path()
+    _changed_context = context.path in Context().context.path
+    _old_path = context.path
 
     if isinstance(context, Workspace):
         set_workspace.exec(context, args)
@@ -49,14 +49,13 @@ def exec_command(args: Namespace, context: FabricElement) -> None:
     elif isinstance(context, VirtualWorkspaceItem):
         _set_virtual_ws_item(context, args)
     elif isinstance(context, OneLakeItem):
-        if context.get_nested_type() == OneLakeItemType.SHORTCUT:
+        if context.nested_type == OneLakeItemType.SHORTCUT:
             set_onelake.onelake_shortcut(context, args)
         else:
-            raise FabricCLIError(
-                "Not supported", fab_constant.ERROR_NOT_SUPPORTED)
+            raise FabricCLIError("Not supported", fab_constant.ERROR_NOT_SUPPORTED)
 
     # If the context has changed, execute the cd command
-    if _changed_context and (context.get_path() != _old_path):
+    if _changed_context and (context.path != _old_path):
         fs_cd.exec_command(args, context)
 
 
@@ -64,7 +63,7 @@ def exec_command(args: Namespace, context: FabricElement) -> None:
 def _set_virtual_ws_item(
     virtual_ws_item: VirtualWorkspaceItem, args: Namespace
 ) -> None:
-    match virtual_ws_item.get_item_type():
+    match virtual_ws_item.item_type:
         case VirtualWorkspaceItemType.CAPACITY:
             set_capacity.exec(virtual_ws_item, args)
         case VirtualWorkspaceItemType.DOMAIN:
@@ -81,7 +80,7 @@ def _set_virtual_ws_item(
 
 # Virtual Items
 def _set_virtual_item(virtual_item: VirtualItem, args: Namespace) -> None:
-    match virtual_item.get_item_type():
+    match virtual_item.item_type:
         case VirtualItemType.SPARK_POOL:
             set_sparkpool.exec(virtual_item, args)
         case _ as x:

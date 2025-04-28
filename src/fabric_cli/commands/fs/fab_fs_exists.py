@@ -6,7 +6,7 @@ from argparse import Namespace
 from fabric_cli.client import fab_api_onelake as onelake_api
 from fabric_cli.core import fab_constant
 from fabric_cli.core.fab_exceptions import FabricCLIError
-from fabric_cli.core.fab_hiearchy import (
+from fabric_cli.core.hiearchy.fab_hiearchy import (
     FabricElement,
     Item,
     OneLakeItem,
@@ -32,7 +32,7 @@ def exec_command(args: Namespace, context: FabricElement) -> None:
 
 # Workspaces and Items
 def _check_if_element_exists(element: FabricElement, args: Namespace) -> None:
-    if element.get_id():
+    if element.id:
         utils_ui.print_done(f"{fab_constant.INFO_EXISTS_TRUE}")
     else:
         utils_ui.print_done(f"{fab_constant.INFO_EXISTS_FALSE}")
@@ -42,9 +42,9 @@ def _check_if_element_exists(element: FabricElement, args: Namespace) -> None:
 def _check_if_onelake_file_or_directory_exists(
     context: OneLakeItem, args: Namespace
 ) -> None:
-    workspace_id = context.get_workspace_id()
-    item_id = context.get_item_id()
-    local_path = utils.remove_dot_suffix(context.get_local_path())
+    workspace_id = context.workspace.id
+    item_id = context.item.id
+    local_path = utils.remove_dot_suffix(context.local_path)
 
     args.directory = f"{workspace_id}/?recursive=false&resource=filesystem&directory={item_id}/{local_path}&getShortcutMetadata=true"
     try:

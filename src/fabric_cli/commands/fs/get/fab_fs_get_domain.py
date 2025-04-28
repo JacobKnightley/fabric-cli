@@ -4,7 +4,7 @@ from typing import Optional
 
 from fabric_cli.client import fab_api_domain as domain_api
 from fabric_cli.core import fab_constant, fab_logger
-from fabric_cli.core.fab_hiearchy import VirtualWorkspaceItem
+from fabric_cli.core.hiearchy.fab_hiearchy import VirtualWorkspaceItem
 from fabric_cli.utils import fab_cmd_get_utils as utils_get
 
 
@@ -12,8 +12,8 @@ def exec(
     virtual_ws_item: VirtualWorkspaceItem, args: Namespace, debug: Optional[bool] = True
 ) -> dict:
     fab_logger.log_warning(fab_constant.WARNING_FABRIC_ADMIN_ROLE)
-    args.name = virtual_ws_item.get_short_name()
-    args.id = virtual_ws_item.get_id()
+    args.name = virtual_ws_item.short_name
+    args.id = virtual_ws_item.id
 
     virtual_ws_item_def = {}
     response = domain_api.get_domain(args)
@@ -30,7 +30,7 @@ def exec(
             pass
 
         utils_get.query_and_export(
-            virtual_ws_item_def, args, virtual_ws_item.get_name(), debug
+            virtual_ws_item_def, args, virtual_ws_item.name, debug
         )
 
     return virtual_ws_item_def

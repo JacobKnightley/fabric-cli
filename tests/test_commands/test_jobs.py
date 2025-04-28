@@ -445,10 +445,11 @@ class TestJobs:
         )
         spark_jd = item_factory(ItemType.SPARK_JOB_DEFINITION, content_path=sj_path)
         fb_sjd = handle_context.get_command_context(spark_jd.full_path)
-        fb_workspace = fb_sjd.get_parent()
+        fb_workspace = fb_sjd.parent
 
         lakehouse = item_factory(ItemType.LAKEHOUSE)
-        lakehouse_id = handle_context.get_command_context(lakehouse.full_path).get_id()
+        lakehouse_id = handle_context.get_command_context(
+            lakehouse.full_path).id
         set_cmd(
             spark_jd.full_path,
             "definition.parts[0].payload.defaultLakehouseArtifactId",
@@ -462,13 +463,13 @@ class TestJobs:
             payload = file.read()
             export_path = {
                 "type": "sparkJobDefinition",
-                "path": f"{fb_sjd.get_path_id()}/Main/{os.path.basename(exec_file_path)}",
+                "path": f"{fb_sjd.path_id}/Main/{os.path.basename(exec_file_path)}",
             }
             utils_storage.write_to_storage(
                 export_path, payload, export=False, content_type="text/plain"
             )
         # Ref: https://learn.microsoft.com/en-us/fabric/data-engineering/spark-job-definition-api#update-the-spark-job-definition-item-with-the-onelake-url-of-the-main-definition-file-and-other-lib-files
-        abfss_path = f"abfss://{fb_workspace.get_id()}@onelake.dfs.fabric.microsoft.com/{fb_sjd.get_id()}/Main/{os.path.basename(exec_file_path)}"
+        abfss_path = f"abfss://{fb_workspace.id}@onelake.dfs.fabric.microsoft.com/{fb_sjd.id}/Main/{os.path.basename(exec_file_path)}"
         set_cmd(
             spark_jd.full_path, "definition.parts[0].payload.executableFile", abfss_path
         )
@@ -483,8 +484,8 @@ class TestJobs:
     def test_run_pipeline(self, item_factory, mock_questionary_print):
         lakehouse = item_factory(ItemType.LAKEHOUSE)
         fb_lakehouse = handle_context.get_command_context(lakehouse.full_path)
-        lakehouse_id = fb_lakehouse.get_id()
-        workspace_id = fb_lakehouse.get_parent().get_id()
+        lakehouse_id = fb_lakehouse.id
+        workspace_id = fb_lakehouse.parent.id
 
         items_path = os.path.join(
             os.path.dirname(os.path.realpath(__file__)),
@@ -505,8 +506,8 @@ class TestJobs:
         notebook = item_factory(ItemType.NOTEBOOK, content_path=nb_path)
 
         fb_notebook = handle_context.get_command_context(notebook.full_path)
-        notebook_id = fb_notebook.get_id()
-        ws_id = fb_notebook.get_parent().get_id()
+        notebook_id = fb_notebook.id
+        ws_id = fb_notebook.parent.id
 
         pipeline_path = os.path.join(items_path, "Param_Test_Pipeline.DataPipeline")
         pipeline_content_path = os.path.join(pipeline_path, "pipeline-content.json")
@@ -533,8 +534,8 @@ class TestJobs:
     def test_run_param_job(self, item_factory, mock_questionary_print):
         lakehouse = item_factory(ItemType.LAKEHOUSE)
         fb_lakehouse = handle_context.get_command_context(lakehouse.full_path)
-        lakehouse_id = fb_lakehouse.get_id()
-        workspace_id = fb_lakehouse.get_parent().get_id()
+        lakehouse_id = fb_lakehouse.id
+        workspace_id = fb_lakehouse.parent.id
 
         # Configure and run the notebook
 
@@ -572,8 +573,8 @@ class TestJobs:
         # Configure and run the pipeline
 
         fb_notebook = handle_context.get_command_context(notebook.full_path)
-        notebook_id = fb_notebook.get_id()
-        ws_id = fb_notebook.get_parent().get_id()
+        notebook_id = fb_notebook.id
+        ws_id = fb_notebook.parent.id
 
         pipeline_path = os.path.join(
             os.path.dirname(os.path.realpath(__file__)),
@@ -616,8 +617,8 @@ class TestJobs:
     ):
         lakehouse = item_factory(ItemType.LAKEHOUSE)
         fb_lakehouse = handle_context.get_command_context(lakehouse.full_path)
-        lakehouse_id = fb_lakehouse.get_id()
-        workspace_id = fb_lakehouse.get_parent().get_id()
+        lakehouse_id = fb_lakehouse.id
+        workspace_id = fb_lakehouse.parent.id
 
         # Configure and run the notebook
 
@@ -652,8 +653,8 @@ class TestJobs:
         # Configure and run the pipeline
 
         fb_notebook = handle_context.get_command_context(notebook.full_path)
-        notebook_id = fb_notebook.get_id()
-        ws_id = fb_notebook.get_parent().get_id()
+        notebook_id = fb_notebook.id
+        ws_id = fb_notebook.parent.id
 
         pipeline_path = os.path.join(
             os.path.dirname(os.path.realpath(__file__)),
@@ -692,11 +693,11 @@ class TestJobs:
     ):
         lakehouse = item_factory(ItemType.LAKEHOUSE)
         fb_lakehouse = handle_context.get_command_context(lakehouse.full_path)
-        lakehouse_id = fb_lakehouse.get_id()
-        workspace_id = fb_lakehouse.get_parent().get_id()
+        lakehouse_id = fb_lakehouse.id
+        workspace_id = fb_lakehouse.parent.id
         environment = item_factory(ItemType.ENVIRONMENT)
         fb_environment = handle_context.get_command_context(environment.full_path)
-        environment_id = fb_environment.get_id()
+        environment_id = fb_environment.id
         spark_pool = virtual_item_factory(VirtualItemContainerType.SPARK_POOL)
 
         nb_path = os.path.join(

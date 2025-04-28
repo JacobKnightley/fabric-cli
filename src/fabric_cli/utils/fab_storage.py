@@ -11,8 +11,8 @@ from fabric_cli.client import fab_api_onelake as onelake_api
 from fabric_cli.core import fab_constant
 from fabric_cli.core import fab_handle_context as handle_context
 from fabric_cli.core.fab_exceptions import FabricCLIError
-from fabric_cli.core.fab_hiearchy import Item, OneLakeItem
 from fabric_cli.core.fab_types import ItemType
+from fabric_cli.core.hiearchy.fab_hiearchy import Item, OneLakeItem
 from fabric_cli.utils import fab_ui as utils_ui
 
 
@@ -147,12 +147,12 @@ def get_export_path(output_path: str) -> dict:
 
     # Validate Fabric path if exists
     if onelake_export_path and isinstance(onelake_export_path, OneLakeItem):
-        parent_item: Item = onelake_export_path.get_parent()
-        item_type = parent_item.get_item_type()
+        parent_item: Item = onelake_export_path.item
+        item_type = parent_item.item_type
 
         if (
             item_type != ItemType.LAKEHOUSE
-            or not onelake_export_path.get_local_path().startswith("Files")
+            or not onelake_export_path.local_path.startswith("Files")
         ):
             raise FabricCLIError(
                 "Only supported for Lakehouse/Files",
@@ -160,7 +160,7 @@ def get_export_path(output_path: str) -> dict:
             )
         return {
             "type": "lakehouse",
-            "path": onelake_export_path.get_path().strip("/"),
+            "path": onelake_export_path.path.strip("/"),
         }
     else:
         raise FabricCLIError(
@@ -188,12 +188,12 @@ def get_import_path(input_path: str) -> dict:
 
     # Validate Fabric path if exists
     if onelake_import_path and isinstance(onelake_import_path, OneLakeItem):
-        parent_item: Item = onelake_import_path.get_parent()
-        item_type = parent_item.get_item_type()
+        parent_item: Item = onelake_import_path.item
+        item_type = parent_item.item_type
 
         if (
             item_type != ItemType.LAKEHOUSE
-            or not onelake_import_path.get_local_path().startswith("Files/")
+            or not onelake_import_path.local_path.startswith("Files/")
         ):
             raise FabricCLIError(
                 "Only supported for Lakehouse/Files",
@@ -201,7 +201,7 @@ def get_import_path(input_path: str) -> dict:
             )
         export_path = {
             "type": "lakehouse",
-            "path": onelake_import_path.get_path().strip("/"),
+            "path": onelake_import_path.path.strip("/"),
         }
 
     if export_path is None:

@@ -287,7 +287,6 @@ def virtual_item_factory(
                 mkdir(virtual_item_path, params)
 
                 # Get eds_name from print:
-                # utils_ui.print_done(f"'{external_data_share.get_name()}' created")
                 created_print = mock_print_done.call_args[0][0]
                 match = re.search(r"'(.*?)'", created_print)
                 if match:

@@ -5,8 +5,8 @@ from typing import Optional
 from fabric_cli.client import fab_api_item as item_api
 from fabric_cli.client import fab_api_jobs as jobs_api
 from fabric_cli.core import fab_constant
-from fabric_cli.core.fab_hiearchy import Item
 from fabric_cli.core.fab_types import ItemType
+from fabric_cli.core.hiearchy.fab_hiearchy import Item
 from fabric_cli.utils import fab_cmd_get_utils as utils_get
 from fabric_cli.utils import fab_util as utils
 
@@ -22,13 +22,12 @@ def exec(
     if args.query and args.query in fab_constant.ITEM_METADATA_PROPERTIES:
         obtain_definition = False
 
-    item_def = utils.get_item_with_definition(
-        item, args, decode, obtain_definition)
+    item_def = utils.get_item_with_definition(item, args, decode, obtain_definition)
 
     # Connections
     try:
-        args.ws_id = item.get_workspace_id()
-        args.id = item.get_id()
+        args.ws_id = item.workspace.id
+        args.id = item.id
         connections = item_api.get_item_connections(args)
 
         connections_def = json.loads(connections.text)
@@ -38,8 +37,8 @@ def exec(
 
     # Schedules
     try:
-        args.item_id = item.get_id()
-        args.jobType = item.get_job_type().value
+        args.item_id = item.id
+        args.jobType = item.job_type.value
 
         if args.jobType is not None:
             schedules = jobs_api.list_item_schedules(args)
@@ -51,19 +50,19 @@ def exec(
         pass
 
     # Environment
-    if item.get_item_type() == ItemType.ENVIRONMENT:
+    if item.item_type == ItemType.ENVIRONMENT:
         try:
             item_def = utils_get.get_environment_metadata(item_def, args)
         except Exception as e:
             pass
 
     # Mirrored Database
-    if item.get_item_type() == ItemType.MIRRORED_DATABASE:
+    if item.item_type == ItemType.MIRRORED_DATABASE:
         try:
             item_def = utils_get.get_mirroreddb_metadata(item_def, args)
         except Exception as e:
             pass
 
-    utils_get.query_and_export(item_def, args, item.get_full_name(), debug)
+    utils_get.query_and_export(item_def, args, item.full_name, debug)
 
     return item_def

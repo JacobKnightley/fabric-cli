@@ -6,7 +6,7 @@ from argparse import Namespace
 
 from fabric_cli.client import fab_api_domain as domain_api
 from fabric_cli.core import fab_constant, fab_logger
-from fabric_cli.core.fab_hiearchy import VirtualWorkspaceItem
+from fabric_cli.core.hiearchy.fab_hiearchy import VirtualWorkspaceItem
 from fabric_cli.utils import fab_cmd_mkdir_utils as mkdir_utils
 from fabric_cli.utils import fab_mem_store as utils_mem_store
 from fabric_cli.utils import fab_ui as utils_ui
@@ -15,14 +15,14 @@ from fabric_cli.utils import fab_ui as utils_ui
 def exec(domain: VirtualWorkspaceItem, args: Namespace) -> None:
     optional_params = ["description", "parentDomainName"]
     if mkdir_utils.show_params_desc(
-        args.params, domain.get_item_type(), optional_params=optional_params
+        args.params, domain.item_type, optional_params=optional_params
     ):
         return
 
     fab_logger.log_warning(fab_constant.WARNING_FABRIC_ADMIN_ROLE)
     utils_ui.print_grey(f"Creating a new Domain...")
 
-    payload = {"displayName": f"{domain.get_short_name()}"}
+    payload = {"displayName": f"{domain.short_name}"}
     optional_payload = {}
 
     params = args.params
@@ -38,7 +38,7 @@ def exec(domain: VirtualWorkspaceItem, args: Namespace) -> None:
                 )
                 domain_name += ".Domain"
 
-                value = utils_mem_store.get_domain_id(domain.get_tenant(), domain_name)
+                value = utils_mem_store.get_domain_id(domain.tenant, domain_name)
                 optional_payload["parentDomainId"] = value
             else:
                 value = params[lowercase_key]
@@ -49,7 +49,7 @@ def exec(domain: VirtualWorkspaceItem, args: Namespace) -> None:
 
     response = domain_api.create_domain(args, payload=json_payload)
     if response.status_code in (200, 201):
-        utils_ui.print_done(f"'{domain.get_name()}' created")
+        utils_ui.print_done(f"'{domain.name}' created")
         data = json.loads(response.text)
 
         domain._id = data["id"]

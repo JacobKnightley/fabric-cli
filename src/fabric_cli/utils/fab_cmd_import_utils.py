@@ -12,7 +12,8 @@ import yaml
 
 from fabric_cli.client import fab_api_item as item_api
 from fabric_cli.core.fab_exceptions import FabricCLIError
-from fabric_cli.core.fab_hiearchy import Item, ItemType
+from fabric_cli.core.fab_types import ItemType
+from fabric_cli.core.hiearchy.fab_hiearchy import Item
 from fabric_cli.utils import fab_ui as utils_ui
 
 
@@ -20,7 +21,7 @@ def get_payload_for_item_type(
     path: str, item: Item, input_format: Optional[str] = None
 ) -> dict:
     # Environment does not support updateDefinition yet, custom payload / dev
-    if item.get_item_type() == ItemType.ENVIRONMENT:
+    if item.item_type == ItemType.ENVIRONMENT:
         return _build_environment_payload(path)
     else:
         base64_definition = _build_payload(path)

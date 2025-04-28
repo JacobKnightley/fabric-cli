@@ -8,7 +8,7 @@ from fabric_cli.client import fab_api_workspace as workspace_api
 from fabric_cli.core import fab_constant
 from fabric_cli.core.fab_commands import Command
 from fabric_cli.core.fab_exceptions import FabricCLIError
-from fabric_cli.core.fab_hiearchy import Item, Tenant, Workspace
+from fabric_cli.core.hiearchy.fab_hiearchy import Item, Tenant, Workspace
 from fabric_cli.utils import fab_mem_store as utils_mem_store
 from fabric_cli.utils import fab_ui as utils_ui
 from fabric_cli.utils import fab_util as utils
@@ -16,11 +16,9 @@ from fabric_cli.utils import fab_util as utils
 
 def bulk(tenant: Tenant, args: Namespace, force_delete: bool) -> None:
     workspaces: list[Workspace] = utils_mem_store.get_workspaces(tenant)
-    sorted_workspaces: list[Workspace] = sorted(
-        workspaces, key=lambda ws: ws.get_name()
-    )
+    sorted_workspaces: list[Workspace] = sorted(workspaces, key=lambda ws: ws.name)
 
-    names = [workspace.get_name() for workspace in sorted_workspaces]
+    names = [workspace.name for workspace in sorted_workspaces]
     selected_workspaces = utils_ui.prompt_select_items("Select workspaces:", names)
     if selected_workspaces:
         for workspace_str in selected_workspaces:
@@ -29,15 +27,15 @@ def bulk(tenant: Tenant, args: Namespace, force_delete: bool) -> None:
         filtered_workspaces = [
             workspace
             for workspace in sorted_workspaces
-            if workspace.get_name() in selected_workspaces
+            if workspace.name in selected_workspaces
         ]
         if utils_ui.prompt_confirm():
 
             deleted_workspaces = 0
 
             for workspace in filtered_workspaces:
-                args.ws_id = workspace.get_id()
-                args.name = workspace.get_name()
+                args.ws_id = workspace.id
+                args.name = workspace.name
 
                 # Reset args for subsequent calls
                 args.uri = None
@@ -55,8 +53,8 @@ def bulk(tenant: Tenant, args: Namespace, force_delete: bool) -> None:
 
 # Single Workspace (-f) workspace items
 def single(workspace: Workspace, args: Namespace, force_delete: bool) -> None:
-    args.ws_id = workspace.get_id()
-    args.name = workspace.get_name()
+    args.ws_id = workspace.id
+    args.name = workspace.name
 
     ws_items: list[Item] = utils_mem_store.get_workspace_items(workspace)
 
@@ -93,23 +91,23 @@ def single(workspace: Workspace, args: Namespace, force_delete: bool) -> None:
             # Sort output by config
             sorted_items = utils.sort_items_by_config(supported_items)
 
-            names = [item.get_name() for item in sorted_items]
+            names = [item.name for item in sorted_items]
             selected_items = utils_ui.prompt_select_items("Select items:", names)
             if selected_items:
                 for item_str in selected_items:
                     utils_ui.print_grey(item_str)
                 utils_ui.print_grey("------------------------------")
                 filtered_items = [
-                    item for item in sorted_items if item.get_name() in selected_items
+                    item for item in sorted_items if item.name in selected_items
                 ]
                 if utils_ui.prompt_confirm():
 
                     deleted_items = 0
 
                     for item in filtered_items:
-                        args.id = item.get_id()
-                        args.name = item.get_name()
-                        args.item_type = str(item.get_type())
+                        args.id = item.id
+                        args.name = item.name
+                        args.item_type = str(item.item_type)
 
                         # Reset args for subsequent calls
                         args.uri = None

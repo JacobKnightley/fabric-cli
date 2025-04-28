@@ -5,8 +5,8 @@ from argparse import Namespace
 
 from fabric_cli.commands.fs.assign import fab_fs_assign_capacity as assign_capacity
 from fabric_cli.commands.fs.assign import fab_fs_assign_domain as assign_domain
-from fabric_cli.core.fab_hiearchy import FabricElement, VirtualWorkspaceItem
 from fabric_cli.core.fab_types import VirtualWorkspaceItemType
+from fabric_cli.core.hiearchy.fab_hiearchy import FabricElement, VirtualWorkspaceItem
 
 
 def exec_command(
@@ -24,7 +24,7 @@ def _assign_virtual_ws_item(
     args: Namespace,
     force_assign: bool,
 ) -> None:
-    if virtual_ws_item.get_item_type() == VirtualWorkspaceItemType.CAPACITY:
+    if virtual_ws_item.item_type == VirtualWorkspaceItemType.CAPACITY:
         assign_capacity.exec(virtual_ws_item, ws, args, force_assign)
-    if virtual_ws_item.get_item_type() == VirtualWorkspaceItemType.DOMAIN:
+    if virtual_ws_item.item_type == VirtualWorkspaceItemType.DOMAIN:
         assign_domain.exec(virtual_ws_item, ws, args, force_assign)

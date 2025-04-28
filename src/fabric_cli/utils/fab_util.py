@@ -11,8 +11,8 @@ from fabric_cli.commands.fs.export import fab_fs_export_item as export_item
 from fabric_cli.core import fab_constant, fab_state_config
 from fabric_cli.core.fab_commands import Command
 from fabric_cli.core.fab_exceptions import FabricCLIError
-from fabric_cli.core.fab_hiearchy import FabricElement, Item, OneLakeItem
 from fabric_cli.core.fab_types import ItemType, format_mapping
+from fabric_cli.core.hiearchy.fab_hiearchy import FabricElement, Item, OneLakeItem
 
 
 # General utils
@@ -36,8 +36,8 @@ def obtain_id_names_for_onelake(
 
 
 def extract_paths(context: FabricElement) -> tuple:
-    path_id = context.get_path_id().lstrip("/")
-    path_name = context.get_path().lstrip("/")
+    path_id = context.path_id.lstrip("/")
+    path_name = context.path.lstrip("/")
     return path_id, path_name
 
 
@@ -129,16 +129,16 @@ def remove_keys_from_dict(_dict: dict, keys: list) -> dict:
     return _dict
 
 
-def sort_items_by_config(ws_items: list) -> list:
+def sort_items_by_config(ws_items: list[Item]) -> list[Item]:
     if (
         fab_state_config.get_config(fab_constant.FAB_OUTPUT_ITEM_SORT_CRITERIA)
         == "bytype"
     ):
         return sorted(
             ws_items,
-            key=lambda item: (str(item.get_item_type().name), item.get_short_name()),
+            key=lambda item: (str(item.item_type.name), item.short_name),
         )
-    return sorted(ws_items, key=lambda item: item.get_short_name())
+    return sorted(ws_items, key=lambda item: item.short_name)
 
 
 # Item utils
@@ -150,9 +150,9 @@ def get_item_with_definition(
 ) -> dict:
 
     args.force = True
-    args.ws_id = item.get_workspace_id()
-    args.id = item.get_id()
-    args.item_uri = format_mapping.get(item.get_item_type(), "items")
+    args.ws_id = item.workspace.id
+    args.id = item.id
+    args.item_uri = format_mapping.get(item.item_type, "items")
 
     if not obtain_definition:
         response = item_api.get_item(args, item_uri=True)

@@ -7,8 +7,8 @@ import fabric_cli.utils.fab_util as utils
 from fabric_cli.client import fab_api_item as item_api
 from fabric_cli.commands.fs.export import fab_fs_export_item as _export_item
 from fabric_cli.core import fab_constant, fab_state_config
-from fabric_cli.core.fab_hiearchy import Item, OneLakeItem, Tenant, Workspace
 from fabric_cli.core.fab_types import OneLakeItemType
+from fabric_cli.core.hiearchy.fab_hiearchy import Item, OneLakeItem, Tenant, Workspace
 
 
 def test_process_nargs():
@@ -54,10 +54,18 @@ def test_extract_paths():
         parent=workspace,
         item_type="Lakehouse",
     )
-    root_folder = OneLakeItem("Files", "0000", parent=item, nested_type=OneLakeItemType.FOLDER)
-    lvl1_folder = OneLakeItem("path", "0000", parent=root_folder, nested_type=OneLakeItemType.FOLDER)
-    lvl2_folder = OneLakeItem("to", "0000", parent=lvl1_folder, nested_type=OneLakeItemType.FOLDER)
-    lvl3_folder = OneLakeItem("item", "0000", parent=lvl2_folder, nested_type=OneLakeItemType.FILE)
+    root_folder = OneLakeItem(
+        "Files", "0000", parent=item, nested_type=OneLakeItemType.FOLDER
+    )
+    lvl1_folder = OneLakeItem(
+        "path", "0000", parent=root_folder, nested_type=OneLakeItemType.FOLDER
+    )
+    lvl2_folder = OneLakeItem(
+        "to", "0000", parent=lvl1_folder, nested_type=OneLakeItemType.FOLDER
+    )
+    lvl3_folder = OneLakeItem(
+        "item", "0000", parent=lvl2_folder, nested_type=OneLakeItemType.FILE
+    )
     path_id, path_name = utils.extract_paths(lvl3_folder)
     assert path_id == "workspace_id/item_id/Files/path/to/item"
     assert (
@@ -76,11 +84,21 @@ def test_obtain_id_names_for_onelake():
         parent=workspace,
         item_type="Lakehouse",
     )
-    root_folder = OneLakeItem("Files", "0000", parent=item, nested_type=OneLakeItemType.FOLDER)
-    lvl1_folder = OneLakeItem("path", "0000", parent=root_folder, nested_type=OneLakeItemType.FOLDER)
-    lvl2_folder = OneLakeItem("to", "0000", parent=lvl1_folder, nested_type=OneLakeItemType.FOLDER)
-    from_item = OneLakeItem("item_from", "0000", parent=lvl2_folder, nested_type=OneLakeItemType.FILE)
-    to_item = OneLakeItem("item_to", "0000", parent=lvl2_folder, nested_type=OneLakeItemType.FILE)
+    root_folder = OneLakeItem(
+        "Files", "0000", parent=item, nested_type=OneLakeItemType.FOLDER
+    )
+    lvl1_folder = OneLakeItem(
+        "path", "0000", parent=root_folder, nested_type=OneLakeItemType.FOLDER
+    )
+    lvl2_folder = OneLakeItem(
+        "to", "0000", parent=lvl1_folder, nested_type=OneLakeItemType.FOLDER
+    )
+    from_item = OneLakeItem(
+        "item_from", "0000", parent=lvl2_folder, nested_type=OneLakeItemType.FILE
+    )
+    to_item = OneLakeItem(
+        "item_to", "0000", parent=lvl2_folder, nested_type=OneLakeItemType.FILE
+    )
     from_path_id, from_path_name, to_path_id, to_path_name = (
         utils.obtain_id_names_for_onelake(from_item, to_item)
     )

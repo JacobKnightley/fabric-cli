@@ -8,7 +8,7 @@ from fabric_cli.commands.fs.get import fab_fs_get_onelake as get_onelake
 from fabric_cli.commands.fs.rm import fab_fs_rm_onelake as rm_onelake
 from fabric_cli.core import fab_constant
 from fabric_cli.core.fab_exceptions import FabricCLIError
-from fabric_cli.core.fab_hiearchy import OneLakeItem
+from fabric_cli.core.hiearchy.fab_hiearchy import OneLakeItem
 from fabric_cli.utils import fab_cmd_set_utils as utils_set
 from fabric_cli.utils import fab_ui as utils_ui
 

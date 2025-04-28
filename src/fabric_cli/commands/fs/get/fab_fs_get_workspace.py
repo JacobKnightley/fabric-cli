@@ -3,14 +3,12 @@ from argparse import Namespace
 from typing import Optional
 
 from fabric_cli.client import fab_api_workspace as workspace_api
-from fabric_cli.core.fab_hiearchy import Workspace
+from fabric_cli.core.hiearchy.fab_hiearchy import Workspace
 from fabric_cli.utils import fab_cmd_get_utils as utils_get
 
 
-def exec(
-    workspace: Workspace, args: Namespace, debug: Optional[bool] = True
-) -> dict:
-    args.ws_id = workspace.get_id()
+def exec(workspace: Workspace, args: Namespace, debug: Optional[bool] = True) -> dict:
+    args.ws_id = workspace.id
 
     workspace_def = {}
     response = workspace_api.get_workspace(args)
@@ -51,8 +49,6 @@ def exec(
         except Exception as e:
             pass
 
-        utils_get.query_and_export(
-            workspace_def, args, workspace.get_full_name(), debug
-        )
+        utils_get.query_and_export(workspace_def, args, workspace.full_name, debug)
 
     return workspace_def

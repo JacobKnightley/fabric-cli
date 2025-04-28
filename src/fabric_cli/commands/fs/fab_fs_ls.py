@@ -16,7 +16,8 @@ from fabric_cli.commands.fs.ls import (
 from fabric_cli.commands.fs.ls import fab_fs_ls_onelake as ls_onelake
 from fabric_cli.commands.fs.ls import fab_fs_ls_sparkpool as ls_sparkpool
 from fabric_cli.commands.fs.ls import fab_fs_ls_workspace as ls_workspace
-from fabric_cli.core.fab_hiearchy import (
+from fabric_cli.core.fab_types import VirtualItemContainerType, VirtualWorkspaceType
+from fabric_cli.core.hiearchy.fab_hiearchy import (
     FabricElement,
     Item,
     OneLakeItem,
@@ -25,7 +26,6 @@ from fabric_cli.core.fab_hiearchy import (
     VirtualWorkspace,
     Workspace,
 )
-from fabric_cli.core.fab_types import VirtualItemContainerType, VirtualWorkspaceType
 from fabric_cli.utils import fab_ui as utils_ui
 
 
@@ -47,7 +47,7 @@ def exec_command(args, context: FabricElement):
 # Virtual Workspaces
 def _ls_virtual_workspace(virtual_workspace: VirtualWorkspace, args):
     show_details = bool(args.long)
-    match virtual_workspace.get_vws_type():
+    match virtual_workspace.vws_type:
         case VirtualWorkspaceType.CAPACITY:
             ls_capacity.exec(virtual_workspace, args, show_details)
         case VirtualWorkspaceType.DOMAIN:
@@ -63,16 +63,14 @@ def _ls_virtual_workspace(virtual_workspace: VirtualWorkspace, args):
 # Virtual Items
 def _ls_virtual_item_container(virtual_item_container: VirtualItemContainer, args):
     show_details = bool(args.long)
-    match virtual_item_container.get_vic_type():
+    match virtual_item_container.vic_type:
         case VirtualItemContainerType.SPARK_POOL:
             ls_sparkpool.exec(virtual_item_container, args, show_details)
         case VirtualItemContainerType.MANAGED_IDENTITY:
             ls_managedidentity.exec(virtual_item_container, args, show_details)
         case VirtualItemContainerType.MANAGED_PRIVATE_ENDPOINT:
-            ls_managedprivateendpoint.exec(
-                virtual_item_container, args, show_details)
+            ls_managedprivateendpoint.exec(virtual_item_container, args, show_details)
         case VirtualItemContainerType.EXTERNAL_DATA_SHARE:
-            ls_externaldatashare.exec(
-                virtual_item_container, args, show_details)
+            ls_externaldatashare.exec(virtual_item_container, args, show_details)
         case _:
             utils_ui.print_grey("Not Supported")

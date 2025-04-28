@@ -9,40 +9,40 @@ from fabric_cli.client import fab_api_shortcuts as shortcut_api
 from fabric_cli.core import fab_constant
 from fabric_cli.core import fab_handle_context as handle_context
 from fabric_cli.core.fab_exceptions import FabricCLIError
-from fabric_cli.core.fab_hiearchy import OneLakeItem
 from fabric_cli.core.fab_types import ItemType
+from fabric_cli.core.hiearchy.fab_hiearchy import OneLakeItem
 from fabric_cli.utils import fab_cmd_ln_utils as utils_ln
 from fabric_cli.utils import fab_ui as utils_ui
 
 
 def exec_command(args: Namespace, context: OneLakeItem) -> None:
     if args.force or utils_ui.prompt_confirm():
-        args.directory = context.get_path()
-        args.ws_id = context.get_workspace_id()
-        args.id = context.get_item_id()
+        args.directory = context.path
+        args.ws_id = context.workspace.id
+        args.id = context.item.id
         args.shortcutConflictPolicy = "GenerateUniqueName" if args.force else "Abort"
 
-        if not context.get_parent().get_item_type() == ItemType.LAKEHOUSE:
+        if not context.item.item_type == ItemType.LAKEHOUSE:
             raise FabricCLIError(
                 fab_constant.WARNING_ONLY_SUPPORTED_WITHIN_LAKEHOUSE,
                 fab_constant.ERROR_INVALID_PATH,
             )
 
-        if not context.get_local_path().lower().startswith(
+        if not context.local_path.lower().startswith(
             "files/"
-        ) and not context.get_local_path().lower().startswith("tables/"):
+        ) and not context.local_path.lower().startswith("tables/"):
             raise FabricCLIError(
                 fab_constant.WARNING_ONLY_SUPPORTED_WITHIN_FILES_AND_TABLES,
                 fab_constant.ERROR_INVALID_PATH,
             )
 
-        if not context.get_path().lower().endswith(".shortcut"):
+        if not context.path.lower().endswith(".shortcut"):
             raise FabricCLIError(
                 "Invalid path. The path must end with '.Shortcut'",
                 fab_constant.ERROR_INVALID_PATH,
             )
 
-        full_path, _ = os.path.splitext(context.get_local_path())
+        full_path, _ = os.path.splitext(context.local_path)
 
         if (args.target is not None and args.input is not None) or (
             args.target is None and args.input is None
@@ -78,10 +78,17 @@ def exec_command(args: Namespace, context: OneLakeItem) -> None:
 
 def _create_shortcut_from_target(args: Namespace) -> None:
     target_context = handle_context.get_command_context(args.target)
+    try:
+        assert isinstance(target_context, OneLakeItem)
+    except AssertionError:
+        raise FabricCLIError(
+            "Invalid target path. Please provide a valid file or directory",
+            fab_constant.ERROR_INVALID_PATH,
+        )
 
-    workspace_id = target_context.get_workspace_id()
-    item_id = target_context.get_item_id()
-    target_path = target_context.get_local_path()
+    workspace_id = target_context.workspace.id
+    item_id = target_context.item.id
+    target_path = target_context.local_path
 
     target_json = {"workspaceId": workspace_id, "itemId": item_id, "path": target_path}
 

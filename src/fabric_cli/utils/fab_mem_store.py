@@ -15,7 +15,8 @@ from fabric_cli.client import fab_api_workspace as workspace_api
 from fabric_cli.core import fab_constant, fab_logger
 from fabric_cli.core import fab_state_config as state_config
 from fabric_cli.core.fab_exceptions import FabricCLIError
-from fabric_cli.core.fab_hiearchy import (
+from fabric_cli.core.fab_types import VirtualItemType, VirtualWorkspaceItemType
+from fabric_cli.core.hiearchy.fab_hiearchy import (
     ExternalDataShareVirtualItem,
     Item,
     Tenant,
@@ -24,7 +25,6 @@ from fabric_cli.core.fab_hiearchy import (
     VirtualWorkspaceItem,
     Workspace,
 )
-from fabric_cli.core.fab_types import VirtualItemType, VirtualWorkspaceItemType
 from fabric_cli.utils import fab_util as utils
 
 # Workspaces
@@ -54,7 +54,7 @@ def _get_workspaces_from_api(tenant: Tenant) -> list[Workspace]:
 # This is necessary because unnamed and named arguments generate different cache keys
 # by default, and we need to be able to generate the same cache key for the same arguments
 def build_ws_cache_key(tenant: Tenant):
-    return keys.hashkey(tenant.get_id())
+    return keys.hashkey(tenant.id)
 
 
 @cached(TTLCache(maxsize=1024, ttl=60), key=build_ws_cache_key)
@@ -73,8 +73,8 @@ def _get_workspace_id_from_api(tenant: Tenant, ws_name: str):
     workspaces = get_workspaces(tenant)
 
     for ws in workspaces:
-        if ws.get_name() == ws_name:
-            return ws.get_id()
+        if ws.name == ws_name:
+            return ws.id
 
     return None
 
@@ -93,17 +93,17 @@ def get_workspace_id(tenant: Tenant, name) -> str:
 
 
 def _upsert_workspace_to_cache_list(workspace: Workspace):
-    tenant = workspace.get_tenant()
+    tenant = workspace.tenant
     # Retrieve existing workspaces from the cache or API
     _cache_key = build_ws_cache_key(tenant)
-    workspaces = _get_workspaces_from_cache.cache.get(
+    workspaces: list[Workspace] = _get_workspaces_from_cache.cache.get(
         _cache_key, _get_workspaces_from_api(tenant)
     )
 
     # If there is a workspace with the same id, update it
     _update = False
     for i, ws in enumerate(workspaces):
-        if ws.get_id() == workspace.get_id():
+        if ws.id == workspace.id:
             workspaces[i] = workspace
             _update = True
             break
@@ -121,13 +121,13 @@ def upsert_workspace_to_cache(workspace: Workspace):
 
 
 def _delete_workspace_from_cache_list(workspace: Workspace):
-    worspaces = get_workspaces(workspace.get_tenant())
+    worspaces = get_workspaces(workspace.tenant)
     # Look for the workspace in the cache and delete it
     for i, ws in enumerate(worspaces):
-        if workspace.get_id() == ws.get_id():
+        if workspace.id == ws.id:
             worspaces.pop(i)
             break
-    cache_key = build_ws_cache_key(workspace.get_tenant())
+    cache_key = build_ws_cache_key(workspace.tenant)
     _get_workspaces_from_cache.cache.__setitem__(cache_key, worspaces)
 
 
@@ -163,8 +163,8 @@ def _get_capacity_id(tenant: Tenant, capacity_name: str) -> str:
     capacities = get_capacities(tenant)
 
     for c in capacities:
-        if c.get_name() == capacity_name:
-            return c.get_id()
+        if c.name == capacity_name:
+            return c.id
 
     return None
 
@@ -214,8 +214,8 @@ def _get_connection_id(tenant: Tenant, connection_name: str) -> str:
     connections = get_connections(tenant)
 
     for c in connections:
-        if c.get_name() == connection_name:
-            return c.get_id()
+        if c.name == connection_name:
+            return c.id
 
     return None
 
@@ -265,8 +265,8 @@ def _get_gateway_id(tenant: Tenant, gateway_name: str) -> str:
     gateways = get_gateways(tenant)
 
     for c in gateways:
-        if c.get_name() == gateway_name:
-            return c.get_id()
+        if c.name == gateway_name:
+            return c.id
 
     return None
 
@@ -315,8 +315,8 @@ def _get_domain_id(tenant: Tenant, domain_name: str) -> str:
     domains = get_domains(tenant)
 
     for d in domains:
-        if d.get_name() == domain_name:
-            return d.get_id()
+        if d.name == domain_name:
+            return d.id
 
     return None
 
@@ -347,13 +347,13 @@ def delete_domain_from_cache(domain: VirtualWorkspaceItem) -> None:
 # by default, and we need to be able to generate the same cache key for the same arguments
 def build_item_cache_key(workspace: Workspace):
     # Combine args and kwargs into a single key
-    return keys.hashkey((workspace.get_tenant_id(), workspace.get_id()))
+    return keys.hashkey((workspace.tenant.id, workspace.id))
 
 
 def _get_workspace_items_from_api(workspace: Workspace) -> list[Item]:
     items = []
     args = Namespace()
-    response = workspace_api.ls_workspace_items(args, workspace.get_id())
+    response = workspace_api.ls_workspace_items(args, workspace.id)
     # Seems to be a bug in the API, for which Mirrored Databases are duplicated, one as a MirroredDatabase and other as MirroredWarehouse
     if response.status_code in (200, 201):
         data = json.loads(response.text)
@@ -391,8 +391,8 @@ def get_workspace_items(workspace: Workspace) -> list[Item]:
 def _get_item_id(workspace: Workspace, item_name: str) -> str:
     ws_items = get_workspace_items(workspace)
     for item in ws_items:
-        if item.get_name() == item_name:
-            return item.get_id()
+        if item.name == item_name:
+            return item.id
     return None
 
 
@@ -413,7 +413,7 @@ def get_item_id(workspace: Workspace, name) -> str:
 
 def upsert_item_to_cache(item: Item) -> None:
     # Due to dependent elements (e.g. SQLEndpoint for Lakehouse), we need to invalidate the cache
-    invalidate_item_cache(item.get_parent())
+    invalidate_item_cache(item.parent)
 
 
 def invalidate_item_cache(workspace: Workspace) -> None:
@@ -425,7 +425,7 @@ def invalidate_item_cache(workspace: Workspace) -> None:
 
 def delete_item_from_cache(item: Item) -> None:
     # Due to dependent elements (e.g. SQLEndpoint for Lakehouse), we need to invalidate the cache
-    invalidate_item_cache(item.get_parent())
+    invalidate_item_cache(item.parent)
 
 
 # Virtual Items
@@ -433,13 +433,11 @@ def delete_item_from_cache(item: Item) -> None:
 
 def build_virtual_item_cache_key(container: VirtualItemContainer):
     # Combine args and kwargs into a single key
-    return keys.hashkey((container.get_tenant_id(), container.get_workspace_id()))
+    return keys.hashkey((container.tenant.id, container.workspace.id))
 
 
 def build_virtual_item_id_cache_key(container: VirtualItemContainer, item: Item):
-    return keys.hashkey(
-        container.get_tenant_id(), container.get_workspace_id(), item.get_id()
-    )
+    return keys.hashkey(container.tenant.id, container.workspace.id, item.id)
 
 
 # SSpark Pools
@@ -448,9 +446,7 @@ def build_virtual_item_id_cache_key(container: VirtualItemContainer, item: Item)
 def _get_spark_pools_from_api(container: VirtualItemContainer) -> list[VirtualItem]:
     spark_pools = []
     args = Namespace()
-    response = workspace_api.ls_workspace_spark_pools(
-        args, container.get_workspace_id()
-    )
+    response = workspace_api.ls_workspace_spark_pools(args, container.workspace.id)
     if response.status_code in (200, 201):
         data = json.loads(response.text)
         for sp in data["value"]:
@@ -479,8 +475,8 @@ def get_spark_pools(container: VirtualItemContainer) -> list[VirtualItem]:
 def _get_spark_pool_id(container: VirtualItemContainer, spark_pool_name: str) -> str:
     ws_spark_pools = get_spark_pools(container)
     for sp in ws_spark_pools:
-        if sp.get_name() == spark_pool_name:
-            return sp.get_id()
+        if sp.name == spark_pool_name:
+            return sp.id
     return None
 
 
@@ -500,7 +496,7 @@ def get_spark_pool_id(container: VirtualItemContainer, name) -> str:
 
 
 def upsert_spark_pool_to_cache(spark_pool: VirtualItem) -> None:
-    invalidate_spark_pool_cache(spark_pool.get_parent())
+    invalidate_spark_pool_cache(spark_pool.parent)
 
 
 def invalidate_spark_pool_cache(container: VirtualItemContainer) -> None:
@@ -511,7 +507,7 @@ def invalidate_spark_pool_cache(container: VirtualItemContainer) -> None:
 
 
 def delete_spark_pool_from_cache(spark_pool: VirtualItem) -> None:
-    invalidate_spark_pool_cache(spark_pool.get_parent())
+    invalidate_spark_pool_cache(spark_pool.parent)
 
 
 # S Managed Identities
@@ -520,10 +516,10 @@ def delete_spark_pool_from_cache(spark_pool: VirtualItem) -> None:
 def _get_managed_identities_from_api(
     container: VirtualItemContainer,
 ) -> list[VirtualItem]:
-    ws_name = container.get_parent().get_short_name()
+    ws_name = container.workspace.short_name
     managed_identities = []
     args = Namespace()
-    args.ws_id = container.get_workspace_id()
+    args.ws_id = container.workspace.id
     response = workspace_api.get_workspace(args)
     if response.status_code in (200, 201):
         data = json.loads(response.text)
@@ -558,8 +554,8 @@ def _get_managed_identity_id(
 ) -> str:
     ws_managed_identities = get_managed_identities(container)
     for mi in ws_managed_identities:
-        if mi.get_name() == managed_identity_name:
-            return mi.get_id()
+        if mi.name == managed_identity_name:
+            return mi.id
     return None
 
 
@@ -581,7 +577,7 @@ def get_managed_identity_id(container: VirtualItemContainer, name) -> str:
 
 
 def upsert_managed_identity_to_cache(managed_identity: VirtualItem) -> None:
-    invalidate_managed_identity_cache(managed_identity.get_parent())
+    invalidate_managed_identity_cache(managed_identity.parent)
 
 
 def invalidate_managed_identity_cache(container: VirtualItemContainer) -> None:
@@ -592,7 +588,7 @@ def invalidate_managed_identity_cache(container: VirtualItemContainer) -> None:
 
 
 def delete_managed_identity_from_cache(managed_identity: VirtualItem) -> None:
-    invalidate_managed_identity_cache(managed_identity.get_parent())
+    invalidate_managed_identity_cache(managed_identity.parent)
 
 
 # Managed Private Endpoints
@@ -603,7 +599,7 @@ def _get_managed_private_endpoints_from_api(
 ) -> list[VirtualItem]:
     managed_private_endpoints = []
     args = Namespace()
-    args.ws_id = container.get_workspace_id()
+    args.ws_id = container.workspace.id
     response = workspace_api.ls_workspace_managed_private_endpoints(args)
     if response.status_code in (200, 201):
         data = json.loads(response.text)
@@ -637,8 +633,8 @@ def _get_managed_private_endpoint_id(
 ) -> str:
     ws_managed_private_endpoints = get_managed_private_endpoints(container)
     for mpe in ws_managed_private_endpoints:
-        if mpe.get_name() == managed_private_endpoint_name:
-            return mpe.get_id()
+        if mpe.name == managed_private_endpoint_name:
+            return mpe.id
     return None
 
 
@@ -666,7 +662,7 @@ def get_managed_private_endpoint_id(container: VirtualItemContainer, name) -> st
 def upsert_managed_private_endpoint_to_cache(
     managed_private_endpoint: VirtualItem,
 ) -> None:
-    invalidate_managed_private_endpoint_cache(managed_private_endpoint.get_parent())
+    invalidate_managed_private_endpoint_cache(managed_private_endpoint.parent)
 
 
 def invalidate_managed_private_endpoint_cache(container: VirtualItemContainer) -> None:
@@ -680,7 +676,7 @@ def delete_managed_private_endpoint_from_cache(
     managed_private_endpoint: VirtualItem,
 ) -> None:
     # TODO: Improve logic
-    invalidate_managed_private_endpoint_cache(managed_private_endpoint.get_parent())
+    invalidate_managed_private_endpoint_cache(managed_private_endpoint.parent)
 
 
 #  External Data Shares
@@ -692,12 +688,12 @@ def get_external_data_shares(
     external_data_shares = []
     external_data_shares_for_item = []
     args = Namespace()
-    args.ws_id = container.get_workspace_id()
+    args.ws_id = container.id
 
     ws_items = get_workspace_items(container)
 
     for item in ws_items:
-        if item.get_item_type() in utils.item_types_supporting_external_data_shares():
+        if item.item_type in utils.item_types_supporting_external_data_shares():
             external_data_shares_for_item = get_external_data_shares_for_item(
                 container, item
             )
@@ -727,8 +723,8 @@ def _get_external_data_shares_for_item_from_api(
 ) -> list[ExternalDataShareVirtualItem]:
     external_data_shares_for_item = []
     args = Namespace()
-    args.ws_id = container.get_workspace_id()
-    args.item_id = item.get_id()
+    args.ws_id = container.id
+    args.item_id = item.id
 
     response = item_api.list_item_external_data_shares(args)
     if response.status_code in (200, 201):
@@ -737,7 +733,7 @@ def _get_external_data_shares_for_item_from_api(
             try:
                 external_data_shares_for_item.append(
                     ExternalDataShareVirtualItem(
-                        utils.get_external_data_share_name(item.get_name(), eds["id"]),
+                        utils.get_external_data_share_name(item.name, eds["id"]),
                         eds["id"],
                         container,
                         str(VirtualItemType.EXTERNAL_DATA_SHARE),
@@ -767,14 +763,14 @@ def _get_external_data_share_id(
     )
     item_external_data_shares = get_external_data_shares_for_item(ws_container, item)
     for eds in item_external_data_shares:
-        if eds.get_name() == external_data_share_name:
-            return eds.get_id()
+        if eds.name == external_data_share_name:
+            return eds.id
     return None
 
 
 def get_external_data_share_id(container: VirtualItemContainer, name) -> str:
     external_data_share_name = name.strip("/")
-    ws_container = container.get_parent()
+    ws_container = container.parent
     external_data_share_id = _get_external_data_share_id(
         ws_container, external_data_share_name
     )
@@ -792,7 +788,7 @@ def upsert_external_data_share_to_cache(
 ) -> None:
     # TODO: Improve logic
     if state_config.get_config(fab_constant.FAB_CACHE_ENABLED) == "true":
-        _invalidate_external_data_share_cache(external_data_share.get_parent(), item)
+        _invalidate_external_data_share_cache(external_data_share.parent, item)
 
 
 def _invalidate_external_data_share_cache(
@@ -813,8 +809,8 @@ def delete_external_data_share_from_cache(
 ) -> None:
     # TODO: Improve logic
     if state_config.get_config(fab_constant.FAB_CACHE_ENABLED) == "true":
-        item_name = utils.get_item_name_from_eds_name(external_data_share.get_name())
-        ws_container = external_data_share.get_workspace()
+        item_name = utils.get_item_name_from_eds_name(external_data_share.name)
+        ws_container = external_data_share.workspace
         item_id = get_item_id(ws_container, item_name)
         item = Item(
             item_name.split(".")[0],
@@ -822,7 +818,7 @@ def delete_external_data_share_from_cache(
             ws_container,
             item_name.split(".")[1],
         )
-        _invalidate_external_data_share_cache(external_data_share.get_parent(), item)
+        _invalidate_external_data_share_cache(external_data_share.parent, item)
 
 
 # Clear caches

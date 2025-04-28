@@ -32,7 +32,7 @@ def init(args: Namespace) -> Any:
         FabAuth().get_access_token(scope=fab_constant.SCOPE_FABRIC_DEFAULT)
         FabAuth().get_access_token(scope=fab_constant.SCOPE_ONELAKE_DEFAULT)
         FabAuth().get_access_token(scope=fab_constant.SCOPE_AZURE_DEFAULT)
-        Context().set_context(FabAuth().get_tenant())
+        Context().context = FabAuth().get_tenant()
         fab_state_config.init_defaults()
 
     elif any([args.username, args.password]):
@@ -57,7 +57,7 @@ def init(args: Namespace) -> Any:
             FabAuth().get_access_token(scope=fab_constant.SCOPE_FABRIC_DEFAULT)
             FabAuth().get_access_token(scope=fab_constant.SCOPE_ONELAKE_DEFAULT)
             FabAuth().get_access_token(scope=fab_constant.SCOPE_AZURE_DEFAULT)
-            Context().set_context(FabAuth().get_tenant())
+            Context().context = FabAuth().get_tenant()
             fab_state_config.init_defaults()
     else:
         selected_auth = utils_ui.prompt_select_item(
@@ -73,7 +73,7 @@ def init(args: Namespace) -> Any:
                 FabAuth().get_access_token(scope=fab_constant.SCOPE_FABRIC_DEFAULT)
                 FabAuth().get_access_token(scope=fab_constant.SCOPE_ONELAKE_DEFAULT)
                 FabAuth().get_access_token(scope=fab_constant.SCOPE_AZURE_DEFAULT)
-                Context().set_context(FabAuth().get_tenant())
+                Context().context = FabAuth().get_tenant()
                 fab_state_config.init_defaults()
             elif selected_auth.startswith("Service principal authentication"):
                 fab_logger.log_warning(
@@ -130,7 +130,7 @@ def init(args: Namespace) -> Any:
                 FabAuth().get_access_token(scope=fab_constant.SCOPE_FABRIC_DEFAULT)
                 FabAuth().get_access_token(scope=fab_constant.SCOPE_ONELAKE_DEFAULT)
                 FabAuth().get_access_token(scope=fab_constant.SCOPE_AZURE_DEFAULT)
-                Context().set_context(FabAuth().get_tenant())
+                Context().context = FabAuth().get_tenant()
                 fab_state_config.init_defaults()
             elif selected_auth == "Managed identity authentication":
                 fab_logger.log_warning(
@@ -144,7 +144,7 @@ def init(args: Namespace) -> Any:
                 FabAuth().get_access_token(scope=fab_constant.SCOPE_FABRIC_DEFAULT)
                 FabAuth().get_access_token(scope=fab_constant.SCOPE_ONELAKE_DEFAULT)
                 FabAuth().get_access_token(scope=fab_constant.SCOPE_AZURE_DEFAULT)
-                Context().set_context(FabAuth().get_tenant())
+                Context().context = FabAuth().get_tenant()
                 fab_state_config.init_defaults()
 
         except KeyboardInterrupt:

@@ -12,14 +12,14 @@ from fabric_cli.client import fab_api_onelake as api_onelake
 from fabric_cli.client import fab_api_workspace as api_workspaces
 from fabric_cli.core import fab_constant, fab_logger
 from fabric_cli.core.fab_exceptions import FabricAPIError, FabricCLIError
-from fabric_cli.core.fab_hiearchy import (
+from fabric_cli.core.fab_types import ItemType, VirtualWorkspaceItemType
+from fabric_cli.core.hiearchy.fab_hiearchy import (
     FabricElement,
     Item,
     OneLakeItem,
     VirtualWorkspaceItem,
     Workspace,
 )
-from fabric_cli.core.fab_types import ItemType, VirtualWorkspaceItemType
 from fabric_cli.utils import fab_jmespath as utils_jmespath
 from fabric_cli.utils import fab_storage as utils_storage
 from fabric_cli.utils import fab_ui as utils_ui
@@ -42,7 +42,7 @@ def exec_command(args: Namespace, context: FabricElement) -> None:
     elif (
         # OneLake security only supporting Lakehouse items
         isinstance(context, OneLakeItem)
-        and context.get_parent().get_item_type() == ItemType.LAKEHOUSE
+        and context.item.item_type == ItemType.LAKEHOUSE
     ):
         fab_logger.log_warning(fab_constant.WARNING_ONELAKE_RBAC_ENABLED)
         _get_acls_onelake(context, args)
@@ -50,21 +50,21 @@ def exec_command(args: Namespace, context: FabricElement) -> None:
 
 # Workspaces
 def _get_acls_workspace(workspace: Workspace, args: Namespace) -> None:
-    args.ws_id = workspace.get_id()
+    args.ws_id = workspace.id
     response = api_workspaces.acl_list_from_workspace(args)
 
     if response.status_code == 200:
         data = json.loads(response.text)
         _process_query_and_export(
             data_to_query=data["value"],
-            output_file_name=workspace.get_name(),
+            output_file_name=workspace.name,
             args=args,
         )
 
 
 # Virtual Workspace Items
 def _get_acls_virtual_ws_item(item: VirtualWorkspaceItem, args: Namespace) -> None:
-    match item.get_item_type():
+    match item.item_type:
         case VirtualWorkspaceItemType.GATEWAY:
             _get_acls_gateway(item, args)
         case VirtualWorkspaceItemType.CONNECTION:
@@ -75,7 +75,7 @@ def _get_acls_virtual_ws_item(item: VirtualWorkspaceItem, args: Namespace) -> No
 
 # Virtual Workspace Items - Gateway
 def _get_acls_gateway(gateway: VirtualWorkspaceItem, args: Namespace) -> None:
-    gw_id = gateway.get_id()
+    gw_id = gateway.id
     args.gw_id = gw_id
 
     response = api_gateway.acl_list_from_gateway(args)
@@ -84,14 +84,14 @@ def _get_acls_gateway(gateway: VirtualWorkspaceItem, args: Namespace) -> None:
         data = json.loads(response.text)
         _process_query_and_export(
             data_to_query=data["value"],
-            output_file_name=gateway.get_name(),
+            output_file_name=gateway.name,
             args=args,
         )
 
 
 # Virtual Workspace Items - Connection
 def _get_acls_connection(connection: VirtualWorkspaceItem, args: Namespace) -> None:
-    con_id = connection.get_id()
+    con_id = connection.id
     args.con_id = con_id
 
     response = api_connection.acl_list_from_connection(args)
@@ -100,15 +100,15 @@ def _get_acls_connection(connection: VirtualWorkspaceItem, args: Namespace) -> N
         data = json.loads(response.text)
         _process_query_and_export(
             data_to_query=data["value"],
-            output_file_name=connection.get_name(),
+            output_file_name=connection.name,
             args=args,
         )
 
 
 # Items
 def _get_acls_item(item: Item, args: Namespace) -> None:
-    workspace_id = item.get_workspace_id()
-    item_id = item.get_id()
+    workspace_id = item.workspace.id
+    item_id = item.id
 
     args.ws_id = workspace_id
     args.id = item_id
@@ -119,17 +119,17 @@ def _get_acls_item(item: Item, args: Namespace) -> None:
         data = json.loads(response.text)
         _process_query_and_export(
             data_to_query=data["accessDetails"],
-            output_file_name=item.get_name(),
+            output_file_name=item.name,
             args=args,
         )
 
 
 # OneLake - Lakehouse
 def _get_acls_onelake(context: OneLakeItem, args: Namespace) -> None:
-    workspace_name = context.get_workspace_name()
-    workspace_id = context.get_workspace_id()
-    item_id = context.get_item_id()
-    item_name = context.get_parent().get_name()
+    workspace_name = context.workspace.name
+    workspace_id = context.workspace.id
+    item_id = context.item.id
+    item_name = context.item.name
 
     args.ws_id = workspace_id
     args.id = item_id
@@ -141,7 +141,7 @@ def _get_acls_onelake(context: OneLakeItem, args: Namespace) -> None:
             data = json.loads(response.text)
             _process_query_and_export(
                 data_to_query=data["value"],
-                output_file_name=context.get_item_name(),
+                output_file_name=context.item.name,
                 args=args,
             )
     except FabricAPIError as e:

@@ -7,7 +7,11 @@ from argparse import Namespace
 from fabric_cli.client import fab_api_workspace as workspace_api
 from fabric_cli.core import fab_constant
 from fabric_cli.core.fab_exceptions import FabricCLIError
-from fabric_cli.core.fab_hiearchy import FabricElement, VirtualWorkspaceItem, Workspace
+from fabric_cli.core.hiearchy.fab_hiearchy import (
+    FabricElement,
+    VirtualWorkspaceItem,
+    Workspace,
+)
 
 
 def exec(
@@ -19,12 +23,12 @@ def exec(
     if isinstance(ws, Workspace):
         payload = json.dumps(
             {
-                "capacityId": f"{virtual_ws_item.get_id()}",
+                "capacityId": f"{virtual_ws_item.id}",
             }
         )
 
-        args.ws_id = ws.get_id()
-        args.name = virtual_ws_item.get_name()
+        args.ws_id = ws.id
+        args.name = virtual_ws_item.name
         workspace_api.assign_to_capacity(args, payload, force_assign)
     else:
         raise FabricCLIError(

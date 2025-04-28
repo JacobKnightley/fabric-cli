@@ -5,7 +5,7 @@ import json
 from typing import Any
 
 from fabric_cli.client import fab_api_connection as connection_api
-from fabric_cli.core.fab_hiearchy import VirtualWorkspace
+from fabric_cli.core.hiearchy.fab_hiearchy import VirtualWorkspace
 from fabric_cli.utils import fab_mem_store as utils_mem_store
 from fabric_cli.utils import fab_ui as utils_ui
 
@@ -21,10 +21,10 @@ def exec(vws: VirtualWorkspace, args, show_details):
         "gatewayId": "gatewayId",
         "privacyLevel": "privacyLevel",
     }
-    connections = utils_mem_store.get_connections(vws.get_tenant())
+    connections = utils_mem_store.get_connections(vws.tenant)
     sorted_connections = sorted(
         [
-            {"name": c.get_name(), "id": c.get_id(), "displayName": c.get_short_name()}
+            {"name": c.name, "id": c.id, "displayName": c.short_name}
             for c in connections
         ],
         key=lambda item: item["name"],
@@ -49,11 +49,11 @@ def exec(vws: VirtualWorkspace, args, show_details):
                     else:
                         connection[alias] = connection_details.get(col, "Unknown")
 
-        _gateways = utils_mem_store.get_gateways(vws.get_tenant())
+        _gateways = utils_mem_store.get_gateways(vws.tenant)
         for connection in sorted_connections:
             gateway_id = connection.get("gatewayId")
             gateway_name = next(
-                (g.get_name() for g in _gateways if g.get_id() == gateway_id), "Unknown"
+                (g.name for g in _gateways if g.id == gateway_id), "Unknown"
             )
             connection["gatewayName"] = gateway_name
 

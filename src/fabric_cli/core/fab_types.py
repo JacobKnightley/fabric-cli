@@ -23,6 +23,7 @@ class FabricElementType(Enum):
     VIRTUAL_WORKSPACE_ITEM = auto()
     ONELAKE = auto()
     LOCAL_PATH = auto()
+    FOLDER = auto()
 
     def __str__(self):
         """Return the camel case name of the enum, removing the underscores.
@@ -38,6 +39,8 @@ class FabricElementType(Enum):
             if str(elem).lower() == elem_type_str.lower():
                 return elem
         match elem_type_str.lower():
+            case "folder":
+                return FabricElementType.FOLDER
             case "personal":
                 return FabricElementType.WORKSPACE
             case x if x.startswith("."):

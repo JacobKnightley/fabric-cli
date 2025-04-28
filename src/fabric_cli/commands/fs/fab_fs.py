@@ -32,7 +32,8 @@ from fabric_cli.core.fab_commands import Command
 from fabric_cli.core.fab_context import Context
 from fabric_cli.core.fab_decorators import handle_exceptions, set_command_context
 from fabric_cli.core.fab_exceptions import FabricCLIError
-from fabric_cli.core.fab_hiearchy import (
+from fabric_cli.core.hiearchy.fab_element import FabricElement
+from fabric_cli.core.hiearchy.fab_hiearchy import (
     Item,
     LocalPath,
     OneLakeItem,
@@ -156,6 +157,7 @@ def set_command(args: Namespace) -> None:
 def ln_command(args: Namespace) -> None:
     context = handle_context.get_command_context(args.path, False)
     context.check_command_support(Command.FS_LN)
+    assert isinstance(context, OneLakeItem)
     fs_ln.exec_command(args, context)
 
 
@@ -235,12 +237,12 @@ def extract_from_to_paths(
 
 
 def _print_context() -> None:
-    context = Context().get_context()
+    context = Context().context
 
-    full_name = context.get_name()
+    full_name = context.name
     name = full_name.split(".")[0]
     type_ = "." + full_name.split(".")[1] if "." in full_name else ""
-    id_ = context.get_id() if context.get_id() else ""
+    id_ = context.id if context.id else ""
 
     # Local path is the current working directory of the python process using the os module
     data = {"name": name, "type": type_, "id": id_, "local_path": os.getcwd()}
@@ -248,7 +250,7 @@ def _print_context() -> None:
     utils_ui.print_grey(json.dumps(data, indent=4))
 
 
-def _check_command_line_support(mode: str, context: Context, force: bool) -> None:
+def _check_command_line_support(mode: str, context: FabricElement, force: bool) -> None:
     if mode == fab_constant.FAB_MODE_COMMANDLINE and isinstance(context, Tenant):
         raise FabricCLIError(
             f"Not supported in '{mode}' mode",
@@ -339,7 +341,7 @@ def get_all_az_capacities() -> list:
 
 
 def fill_capacity_args(virtual_ws_item: VirtualWorkspaceItem, args: Namespace) -> None:
-    cp_name = virtual_ws_item.get_short_name()
+    cp_name = virtual_ws_item.short_name
 
     if hasattr(args, "subscription_id"):
         sub_id = args.subscription_id
@@ -364,15 +366,15 @@ def fill_capacity_args(virtual_ws_item: VirtualWorkspaceItem, args: Namespace) -
 
     args.subscription_id = cp_id.split("/")[2]
     args.resource_group_name = cp_id.split("/")[4]
-    args.name = virtual_ws_item.get_name()
+    args.name = virtual_ws_item.name
 
 
 def _find_capacity(virtual_ws_item: VirtualWorkspaceItem, capacities: list) -> dict:
     for capacity in capacities:
-        if capacity["id"] == virtual_ws_item.get_id():
+        if capacity["id"] == virtual_ws_item.id:
             return capacity
     raise FabricCLIError(
-        f"Capacity {virtual_ws_item.get_name()} not found",
+        f"Capacity {virtual_ws_item.name} not found",
         fab_constant.ERROR_NOT_FOUND,
     )
 
@@ -386,7 +388,7 @@ def check_fabric_capacity(virtual_ws_item: VirtualWorkspaceItem) -> None:
         # Chek that the capacity sku matches the expression F\d+
         if not re.match(r"F\d+", _capacity.get("sku", "Unknown")):
             raise FabricCLIError(
-                f"Capacity {virtual_ws_item.get_name()} is not a F SKU. Only Fabric capacities are supported",
+                f"Capacity {virtual_ws_item.name} is not a F SKU. Only Fabric capacities are supported",
                 fab_constant.WARNING_NON_FABRIC_CAPACITY,
             )
     else:

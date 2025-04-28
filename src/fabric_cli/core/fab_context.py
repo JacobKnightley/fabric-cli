@@ -2,8 +2,9 @@
 # Licensed under the EULA license.
 
 from fabric_cli.core.fab_auth import FabAuth
-from fabric_cli.core.fab_hiearchy import FabricElement, Tenant
 from fabric_cli.core.fab_types import FabricElementType
+from fabric_cli.core.hiearchy.fab_element import FabricElement
+from fabric_cli.core.hiearchy.fab_tenant import Tenant
 from fabric_cli.utils import fab_ui as utils_ui
 
 
@@ -22,39 +23,41 @@ def singleton(class_):
 class Context:
     def __init__(self):
         # Initialize the context
-        self.context: FabricElement = None
-        self.command: str = None
+        self._context: FabricElement = None
+        self._command: str = None
+
+    @property
+    def context(self) -> FabricElement:
+        if self._context is None:
+            self.load_context()
+        return self._context
+
+    @context.setter
+    def context(self, context: FabricElement) -> None:
+        self._context = context
+
+    @property
+    def command(self) -> str:
+        return self._command
+
+    @command.setter
+    def command(self, command: str) -> None:
+        self._command = command
 
     def load_context(self) -> None:
-        self.set_context(FabAuth().get_tenant())
+        self.context = FabAuth().get_tenant()
 
     def reset_context(self) -> None:
-        self.context = self.get_context().get_tenant()
+        self.context = self.context.tenant
 
     def print_context(self) -> None:
-        utils_ui.print_grey(str(self.get_context()))
-
-    def get_context_type(self) -> FabricElementType:
-        return self.get_context().get_type()
-
-    def get_context(self) -> FabricElement:
-        if self.context is None:
-            self.load_context()
-        return self.context
-
-    def set_context(self, context: FabricElement) -> None:
-        self.context = context
-    
-    def set_command(self, command: str) -> None:
-        self.command = command
-    
-    def get_command(self) -> str:
-        return self.command
+        utils_ui.print_grey(str(self.context))
 
     # Tenant
 
     def get_tenant(self) -> Tenant:
-        return self.get_context().get_tenant()
+        assert isinstance(self.context.tenant, Tenant)
+        return self.context.tenant
 
     def get_tenant_id(self) -> str:
-        return self.get_tenant().get_id()
+        return self.get_tenant().id

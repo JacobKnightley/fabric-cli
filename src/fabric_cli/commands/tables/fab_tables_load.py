@@ -9,17 +9,24 @@ from fabric_cli.client import fab_api_tables as tables_api
 from fabric_cli.core import fab_constant
 from fabric_cli.core import fab_handle_context as handle_context
 from fabric_cli.core.fab_exceptions import FabricCLIError
-from fabric_cli.core.fab_hiearchy import OneLakeItem
+from fabric_cli.core.hiearchy.fab_hiearchy import OneLakeItem
 from fabric_cli.utils import fab_cmd_table_utils as utils_table
 from fabric_cli.utils import fab_ui as utils_ui
 
 
 def exec_command(args: Namespace, context: OneLakeItem) -> None:
     file_context = handle_context.get_command_context(args.file, False)
+    try:
+        assert isinstance(file_context, OneLakeItem)
+    except AssertionError:
+        raise FabricCLIError(
+            f"Invalid path. Please provide a valid file or directory",
+            fab_constant.ERROR_INVALID_PATH,
+        )
 
     # Check if the path is a file or a folder
     _args = Namespace()
-    _args.from_path = file_context.get_path_id().strip("/")
+    _args.from_path = file_context.path_id.strip("/")
     response = onelake_api.get_properties(_args)
 
     if response.headers["x-ms-resource-type"] == "directory":
@@ -36,7 +43,7 @@ def exec_command(args: Namespace, context: OneLakeItem) -> None:
     _payload = {
         "pathType": _path_type,  # Values are: "File", "Folder"
         # Path inside the lakehouse
-        "relativePath": file_context.get_local_path(),
+        "relativePath": file_context.local_path,
         "mode": args.mode.capitalize(),
     }
 

@@ -9,18 +9,15 @@ from fabric_cli.client import fab_api_azure as azure_api
 from fabric_cli.client import fab_api_capacity as capacity_api
 from fabric_cli.core import fab_constant
 from fabric_cli.core.fab_exceptions import FabricCLIError
-from fabric_cli.core.fab_hiearchy import VirtualWorkspace
+from fabric_cli.core.hiearchy.fab_hiearchy import VirtualWorkspace
 from fabric_cli.utils import fab_mem_store as utils_mem_store
 from fabric_cli.utils import fab_ui as utils_ui
 
 
 def exec(vws: VirtualWorkspace, args, show_details):
-    capacities = utils_mem_store.get_capacities(vws.get_tenant())
+    capacities = utils_mem_store.get_capacities(vws.tenant)
     sorted_capacities = sorted(
-        [
-            {"name": c.get_name(), "id": c.get_id(), "displayName": c.get_short_name()}
-            for c in capacities
-        ],
+        [{"name": c.name, "id": c.id, "displayName": c.short_name} for c in capacities],
         key=lambda item: item["name"],
     )
 

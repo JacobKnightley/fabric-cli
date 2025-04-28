@@ -4,7 +4,7 @@
 from argparse import Namespace
 
 from fabric_cli.commands.fs import fab_fs_mv as fs_mv
-from fabric_cli.core.fab_hiearchy import Item, Workspace
+from fabric_cli.core.hiearchy.fab_hiearchy import Item, Workspace
 
 
 def cp_bulk_items(

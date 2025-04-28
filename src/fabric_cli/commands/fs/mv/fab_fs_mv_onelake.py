@@ -7,7 +7,8 @@ from argparse import Namespace
 from fabric_cli.client import fab_api_onelake as onelake_api
 from fabric_cli.core import fab_constant
 from fabric_cli.core.fab_exceptions import FabricCLIError
-from fabric_cli.core.fab_hiearchy import Item, ItemType, OneLakeItem
+from fabric_cli.core.fab_types import ItemType
+from fabric_cli.core.hiearchy.fab_hiearchy import Item, OneLakeItem
 from fabric_cli.utils import fab_ui as utils_ui
 from fabric_cli.utils import fab_util as utils
 
@@ -16,16 +17,16 @@ def move_onelake_file(
     from_context: OneLakeItem, to_context: OneLakeItem, args: Namespace
 ) -> None:
     # Only supported in Lakehouse
-    item: Item = from_context.get_parent()
-    item_type = item.get_item_type()
+    item: Item = from_context.item
+    item_type = item.item_type
 
     if item_type != ItemType.LAKEHOUSE:
         raise FabricCLIError(
             fab_constant.WARNING_MKDIR_INVALID_ONELAKE, fab_constant.ERROR_NOT_SUPPORTED
         )
 
-    from_local_path = utils.remove_dot_suffix(from_context.get_local_path())
-    to_local_path = utils.remove_dot_suffix(to_context.get_local_path())
+    from_local_path = utils.remove_dot_suffix(from_context.local_path)
+    to_local_path = utils.remove_dot_suffix(to_context.local_path)
 
     # Only supported in /Files
     pattern = r"^/?Files(?:/[^/]+)*$"

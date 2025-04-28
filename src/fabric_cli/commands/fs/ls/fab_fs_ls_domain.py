@@ -5,7 +5,7 @@ import json
 
 from fabric_cli.client import fab_api_domain as domain_api
 from fabric_cli.core import fab_constant, fab_logger
-from fabric_cli.core.fab_hiearchy import VirtualWorkspace
+from fabric_cli.core.hiearchy.fab_hiearchy import VirtualWorkspace
 from fabric_cli.utils import fab_cmd_ls_utils as utils_ls
 from fabric_cli.utils import fab_mem_store as utils_mem_store
 from fabric_cli.utils import fab_ui as utils_ui
@@ -13,9 +13,9 @@ from fabric_cli.utils import fab_ui as utils_ui
 
 def exec(vws: VirtualWorkspace, args, show_details):
     fab_logger.log_warning(fab_constant.WARNING_FABRIC_ADMIN_ROLE)
-    domains = utils_mem_store.get_domains(vws.get_tenant())
+    domains = utils_mem_store.get_domains(vws.tenant)
     sorted_domains = sorted(
-        [{"name": d.get_name(), "id": d.get_id()} for d in domains],
+        [{"name": d.name, "id": d.id} for d in domains],
         key=lambda item: item["name"],
     )
 

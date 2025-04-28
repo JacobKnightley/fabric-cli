@@ -1,18 +1,19 @@
 import pytest
 
 import fabric_cli.core.fab_constant as fab_constant
+from fabric_cli.core.fab_commands import Command
 from fabric_cli.core.fab_exceptions import FabricCLIError
-from fabric_cli.core.fab_hiearchy import *
 from fabric_cli.core.fab_types import *
+from fabric_cli.core.hiearchy.fab_hiearchy import *
 
 
 def test_create_tenant():
     tenant = Tenant(name="tenant_name", id="0000")
-    assert tenant.get_id() == "0000"
-    assert tenant.get_name() == "tenant_name.Tenant"
-    assert tenant.get_type() == FabricElementType.TENANT
-    assert tenant.get_parent() is None
-    assert tenant.get_path() == "/"
+    assert tenant.id == "0000"
+    assert tenant.name == "tenant_name.Tenant"
+    assert tenant.type == FabricElementType.TENANT
+    assert tenant.parent is None
+    assert tenant.path == "/"
     assert tenant.check_command_support(Command.FS_LS)
 
 
@@ -21,13 +22,13 @@ def test_create_workspace():
     workspace = Workspace(
         name="workspace_name", id="workspace_id", parent=tenant, type="Workspace"
     )
-    assert workspace.get_parent() == tenant
-    assert workspace.get_tenant_id() == "0000"
-    assert workspace.get_tenant_name() == "tenant_name.Tenant"
-    assert workspace.get_workspace_id() == "workspace_id"
-    assert workspace.get_workspace_name() == "workspace_name.Workspace"
-    assert workspace.get_type() == FabricElementType.WORKSPACE
-    assert workspace.get_path() == "/workspace_name.Workspace"
+    assert workspace.parent == tenant
+    assert workspace.tenant.id == "0000"
+    assert workspace.tenant.name == "tenant_name.Tenant"
+    assert workspace.id == "workspace_id"
+    assert workspace.name == "workspace_name.Workspace"
+    assert workspace.type == FabricElementType.WORKSPACE
+    assert workspace.path == "/workspace_name.Workspace"
     assert tenant.check_command_support(Command.FS_LS)
 
     assert str(workspace) == "[Workspace] (workspace_name, workspace_id)"
@@ -48,14 +49,14 @@ def test_create_virtual_workspace():
     workspace = VirtualWorkspace(
         name=".capacities", id="virtual_workspace_id", parent=tenant
     )
-    assert workspace.get_parent() == tenant
-    assert workspace.get_tenant_id() == "0000"
-    assert workspace.get_tenant_name() == "tenant_name.Tenant"
-    assert workspace.get_workspace_id() == "virtual_workspace_id"
-    assert workspace.get_workspace_name() == ".capacities"
-    assert workspace.get_type() == FabricElementType.VIRTUAL_WORKSPACE
-    assert workspace.get_vws_type() == VirtualWorkspaceType.CAPACITY
-    assert workspace.get_path() == "/.capacities"
+    assert workspace.parent == tenant
+    assert workspace.tenant.id == "0000"
+    assert workspace.tenant.name == "tenant_name.Tenant"
+    assert workspace.id == "virtual_workspace_id"
+    assert workspace.name == ".capacities"
+    assert workspace.type == FabricElementType.VIRTUAL_WORKSPACE
+    assert workspace.vws_type == VirtualWorkspaceType.CAPACITY
+    assert workspace.path == "/.capacities"
     assert workspace.check_command_support(Command.FS_LS)
 
 
@@ -78,17 +79,17 @@ def test_create_item():
         parent=workspace,
         item_type="Lakehouse",
     )
-    assert item.get_parent() == workspace
-    assert item.get_tenant_id() == "0000"
-    assert item.get_tenant_name() == "tenant_name.Tenant"
-    assert item.get_workspace_id() == "workspace_id"
-    assert item.get_workspace_name() == "workspace_name.Workspace"
-    assert item.get_id() == "item_id"
-    assert item.get_name() == "item_name.Lakehouse"
-    assert item.get_type() == FabricElementType.ITEM
-    assert item.get_item_type() == ItemType.LAKEHOUSE
-    assert item.get_path() == "/workspace_name.Workspace/item_name.Lakehouse"
-    assert item.get_job_type() == FabricJobType.TABLE_MAINTENANCE
+    assert item.parent == workspace
+    assert item.tenant.id == "0000"
+    assert item.tenant.name == "tenant_name.Tenant"
+    assert item.workspace.id == "workspace_id"
+    assert item.workspace.name == "workspace_name.Workspace"
+    assert item.id == "item_id"
+    assert item.name == "item_name.Lakehouse"
+    assert item.type == FabricElementType.ITEM
+    assert item.item_type == ItemType.LAKEHOUSE
+    assert item.path == "/workspace_name.Workspace/item_name.Lakehouse"
+    assert item.job_type == FabricJobType.TABLE_MAINTENANCE
     item.check_command_support(Command.FS_CD)
 
     # Raise error on unsupported command
@@ -134,17 +135,17 @@ def test_create_virtual_item():
         parent=container,
         item_type="SparkPool",
     )
-    assert item.get_parent() == container
-    assert item.get_workspace() == workspace
-    assert item.get_tenant_id() == "0000"
-    assert item.get_tenant_name() == "tenant_name.Tenant"
-    assert item.get_workspace_id() == "workspace_id"
-    assert item.get_workspace_name() == "My workspace.Personal"
-    assert item.get_id() == "virtual_item_id"
-    assert item.get_name() == "mySparkPool.SparkPool"
-    assert item.get_type() == FabricElementType.VIRTUAL_ITEM
-    assert item.get_item_type() == VirtualItemType.SPARK_POOL
-    assert item.get_path() == "/My workspace.Personal/.sparkpools/mySparkPool.SparkPool"
+    assert item.parent == container
+    assert item.workspace == workspace
+    assert item.tenant.id == "0000"
+    assert item.tenant.name== "tenant_name.Tenant"
+    assert item.workspace.id == "workspace_id"
+    assert item.workspace.name == "My workspace.Personal"
+    assert item.id == "virtual_item_id"
+    assert item.name == "mySparkPool.SparkPool"
+    assert item.type == FabricElementType.VIRTUAL_ITEM
+    assert item.item_type == VirtualItemType.SPARK_POOL
+    assert item.path == "/My workspace.Personal/.sparkpools/mySparkPool.SparkPool"
     assert item.check_command_support(Command.FS_EXISTS)
 
 
@@ -159,16 +160,16 @@ def test_create_virtual_workspace_item():
         parent=workspace,
         item_type="Capacity",
     )
-    assert item.get_parent() == workspace
-    assert item.get_tenant_id() == "0000"
-    assert item.get_tenant_name() == "tenant_name.Tenant"
-    assert item.get_workspace_id() == "virtual_workspace_id"
-    assert item.get_workspace_name() == ".capacities"
-    assert item.get_id() == "virtual_item_id"
-    assert item.get_name() == "c01.Capacity"
-    assert item.get_type() == FabricElementType.VIRTUAL_WORKSPACE_ITEM
-    assert item.get_item_type() == VirtualWorkspaceItemType.CAPACITY
-    assert item.get_path() == "/.capacities/c01.Capacity"
+    assert item.parent == workspace
+    assert item.tenant.id == "0000"
+    assert item.tenant.name == "tenant_name.Tenant"
+    assert item.workspace.id == "virtual_workspace_id"
+    assert item.workspace.name == ".capacities"
+    assert item.id == "virtual_item_id"
+    assert item.name == "c01.Capacity"
+    assert item.type == FabricElementType.VIRTUAL_WORKSPACE_ITEM
+    assert item.item_type == VirtualWorkspaceItemType.CAPACITY
+    assert item.path == "/.capacities/c01.Capacity"
     assert item.check_command_support(Command.FS_EXISTS)
 
 
@@ -202,29 +203,27 @@ def test_create_onelakeelement():
         nested_type=OneLakeItemType.FILE,
     )
 
-    assert onelake_file.get_parent() == onelake_folder
-    assert onelake_file.get_tenant_id() == "0000"
-    assert onelake_file.get_tenant_name() == "tenant_name.Tenant"
-    assert onelake_file.get_workspace_id() == "workspace_id"
-    assert onelake_file.get_workspace_name() == "workspace_name.Workspace"
-    assert onelake_file.get_item() == item
-    assert onelake_file.get_item_id() == "item_id"
-    assert onelake_file.get_item_name() == "item_name.Lakehouse"
-    assert onelake_file.get_item_type() == ItemType.LAKEHOUSE
-    assert onelake_file.get_id() == "0000"
-    assert onelake_file.get_name() == "file.csv"
-    assert onelake_file.get_type() == FabricElementType.ONELAKE
-    assert onelake_file.get_nested_type() == OneLakeItemType.FILE
+    assert onelake_file.parent == onelake_folder
+    assert onelake_file.tenant.id == "0000"
+    assert onelake_file.tenant.name == "tenant_name.Tenant"
+    assert onelake_file.workspace.id == "workspace_id"
+    assert onelake_file.workspace.name == "workspace_name.Workspace"
+    assert onelake_file.item == item
+    assert onelake_file.item.id == "item_id"
+    assert onelake_file.item.name == "item_name.Lakehouse"
+    assert onelake_file.item.item_type == ItemType.LAKEHOUSE
+    assert onelake_file.id == "0000"
+    assert onelake_file.name == "file.csv"
+    assert onelake_file.type == FabricElementType.ONELAKE
+    assert onelake_file.nested_type == OneLakeItemType.FILE
     assert (
-        onelake_file.get_path()
+        onelake_file.path
         == "/workspace_name.Workspace/item_name.Lakehouse/Files/some_folder/file.csv"
     )
-    assert onelake_file.get_local_path() == "Files/some_folder/file.csv"
+    assert onelake_file.local_path == "Files/some_folder/file.csv"
     assert onelake_file.check_command_support(Command.FS_EXISTS)
-    assert (
-        onelake_file.get_path_id() == "/workspace_id/item_id/Files/some_folder/file.csv"
-    )
-    assert onelake_file.get_root_folder() == "Files"
+    assert onelake_file.path_id == "/workspace_id/item_id/Files/some_folder/file.csv"
+    assert onelake_file.root_folder == "Files"
     assert onelake_file.is_shortcut_path() == False
 
     onelake_copy = OneLakeItem(
@@ -351,19 +350,19 @@ def test_create_virtual_item_container():
         name="My workspace", id="workspace_id", parent=tenant, type="Personal"
     )
     container = VirtualItemContainer(name=".sparkpools", id=None, parent=workspace)
-    assert container.get_parent() == workspace
-    assert container.get_tenant_id() == "0000"
-    assert container.get_tenant_name() == "tenant_name.Tenant"
-    assert container.get_workspace_id() == "workspace_id"
-    assert container.get_workspace_name() == "My workspace.Personal"
-    assert container.get_id() == None
-    assert container.get_name() == ".sparkpools"
-    assert container.get_type() == FabricElementType.VIRTUAL_ITEM_CONTAINER
-    assert container.get_vic_type() == VirtualItemContainerType.SPARK_POOL
-    assert container.get_item_type() == VirtualItemType.SPARK_POOL
+    assert container.parent == workspace
+    assert container.tenant.id == "0000"
+    assert container.tenant.name == "tenant_name.Tenant"
+    assert container.workspace.id == "workspace_id"
+    assert container.workspace.name == "My workspace.Personal"
+    assert container.id == None
+    assert container.name == ".sparkpools"
+    assert container.type == FabricElementType.VIRTUAL_ITEM_CONTAINER
+    assert container.vic_type == VirtualItemContainerType.SPARK_POOL
+    assert container.item_type == VirtualItemType.SPARK_POOL
 
-    assert container.get_path() == "/My workspace.Personal/.sparkpools"
-    assert container.get_path_id() == "/workspace_id"
+    assert container.path == "/My workspace.Personal/.sparkpools"
+    assert container.path_id == "/workspace_id"
     assert container.check_command_support(Command.FS_CD)
 
 

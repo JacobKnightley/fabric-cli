@@ -10,6 +10,7 @@ from fabric_cli.commands.tables import fab_tables_schema as tables_schema
 from fabric_cli.core import fab_handle_context as handle_context
 from fabric_cli.core.fab_commands import Command
 from fabric_cli.core.fab_decorators import handle_exceptions, set_command_context
+from fabric_cli.core.hiearchy.fab_onelake_element import OneLakeItem
 from fabric_cli.utils import fab_cmd_table_utils as utils_table
 from fabric_cli.utils import fab_ui as utils_ui
 
@@ -19,6 +20,7 @@ from fabric_cli.utils import fab_ui as utils_ui
 def schema_command(args: Namespace) -> None:
     context = handle_context.get_command_context(args.path)
     context.check_command_support(Command.TABLE_SCHEMA)
+    assert isinstance(context, OneLakeItem)
     utils_table.add_table_props_to_args(args, context)
     utils_ui.print_grey(f"Getting schema for '{args.table_name}' table...")
     tables_schema.exec_command(args)
@@ -29,6 +31,7 @@ def schema_command(args: Namespace) -> None:
 def load_command(args: Namespace) -> None:
     context = handle_context.get_command_context(args.path)
     context.check_command_support(Command.TABLE_LOAD)
+    assert isinstance(context, OneLakeItem)
     args.wait = True
     utils_table.add_table_props_to_args(args, context)
     utils_ui.print_grey(f"Loading '{args.table_name}' table. It may take some time...")
@@ -40,6 +43,7 @@ def load_command(args: Namespace) -> None:
 def vacuum_command(args: Namespace) -> None:
     context = handle_context.get_command_context(args.path)
     context.check_command_support(Command.TABLE_VACUUM)
+    assert isinstance(context, OneLakeItem)
     args.wait = True
     utils_table.add_table_props_to_args(args, context)
     retention_period = utils_table.convert_hours_to_dhhmmss(args.retain_n_hours)
@@ -58,6 +62,7 @@ def vacuum_command(args: Namespace) -> None:
 def optimize_command(args: Namespace) -> None:
     context = handle_context.get_command_context(args.path)
     context.check_command_support(Command.TABLE_OPTIMIZE)
+    assert isinstance(context, OneLakeItem)
     args.wait = True
     utils_table.add_table_props_to_args(args, context)
     optimize_config: dict = {"optimizeSettings": {}}

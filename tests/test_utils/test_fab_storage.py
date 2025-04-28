@@ -67,11 +67,14 @@ def test_get_export_path_success():
 
 @patch('os.path.exists')
 @patch('os.path.expanduser')
-def test_get_export_path_with_home_dir_success(mock_expanduser, mock_exists):
+@patch('fabric_cli.utils.fab_storage.handle_context.get_command_context')
+def test_get_export_path_with_home_dir_success(mock_get_command_context, mock_expanduser, mock_exists):
     """Test get_export_path with ~/path"""
     # Setup mocks
     mock_expanduser.return_value = "/home/user/test.txt"
     mock_exists.return_value = True
+    # Mock the get_command_context to raise an exception
+    mock_get_command_context.side_effect = Exception("Not a valid Fabric context")
     
     # Test with path containing ~/
     result = get_export_path("~/test.txt")
@@ -89,11 +92,14 @@ def test_get_export_path_failure():
 
 @patch('os.path.exists')
 @patch('os.path.expanduser')
-def test_get_import_path_with_home_dir_success(mock_expanduser, mock_exists):
+@patch('fabric_cli.utils.fab_storage.handle_context.get_command_context')
+def test_get_import_path_with_home_dir_success(mock_get_command_context, mock_expanduser, mock_exists):
     """Test get_import_path with ~/path"""
     # Setup mocks
     mock_expanduser.return_value = "/home/user/test.txt"
     mock_exists.return_value = True
+    # Mock the get_command_context to raise an exception
+    mock_get_command_context.side_effect = Exception("Not a valid Fabric context")
     
     # Test with path containing ~/
     result = get_import_path("~/test.txt")

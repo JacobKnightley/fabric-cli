@@ -9,8 +9,8 @@ from fabric_cli.client import fab_api_item as item_api
 from fabric_cli.core import fab_constant
 from fabric_cli.core.fab_commands import Command
 from fabric_cli.core.fab_exceptions import FabricCLIError
-from fabric_cli.core.fab_hiearchy import Item, Workspace
 from fabric_cli.core.fab_types import ItemType, definition_format_mapping
+from fabric_cli.core.hiearchy.fab_hiearchy import Item, Workspace
 from fabric_cli.utils import fab_cmd_export_utils as utils_export
 from fabric_cli.utils import fab_mem_store as utils_mem_store
 from fabric_cli.utils import fab_storage as utils_storage
@@ -49,18 +49,18 @@ def export_bulk_items(workspace: Workspace, args: Namespace) -> None:
     sorted_supported_items = utils.sort_items_by_config(supported_items)
 
     if args.all:
-        selected_items = [item.get_name() for item in sorted_supported_items]
+        selected_items = [item.name for item in sorted_supported_items]
     else:
         selected_items = utils_ui.prompt_select_items(
             "Select items:",
-            [item.get_name() for item in sorted_supported_items],
+            [item.name for item in sorted_supported_items],
         )
 
     if selected_items:
         utils_ui.print_grey("\n".join(selected_items))
         utils_ui.print_grey("------------------------------")
         filtered_items = [
-            item for item in supported_items if item.get_name() in selected_items
+            item for item in supported_items if item.name in selected_items
         ]
 
         if args.force or utils_ui.prompt_confirm():
@@ -85,11 +85,11 @@ def export_single_item(
     item_def = {}
 
     if args.force or utils_ui.prompt_confirm():
-        workspace_id = item.get_workspace_id()
-        item_id = item.get_id()
-        item_type = item.get_item_type()
+        workspace_id = item.workspace.id
+        item_id = item.id
+        item_type = item.item_type
 
-        args.from_path = item.get_path().strip("/")
+        args.from_path = item.path.strip("/")
         args.ws_id, args.id, args.item_type = workspace_id, item_id, str(item_type)
         args.format = definition_format_mapping.get(item_type, "")
 
@@ -97,7 +97,7 @@ def export_single_item(
 
         if decode:
             item_def = utils_export.decode_payload(item_def)
-            if item.get_item_type() == ItemType.NOTEBOOK:
+            if item.item_type == ItemType.NOTEBOOK:
                 tags_to_clean = ["outputs"]
                 item_def = utils_export.clean_notebook_cells(item_def, tags_to_clean)
 
@@ -105,13 +105,13 @@ def export_single_item(
             export_path = utils_storage.get_export_path(args.output)
 
             original_path = export_path["path"]
-            export_path["path"] = f"{original_path}/{item.get_name()}"
+            export_path["path"] = f"{original_path}/{item.name}"
             _to_path = export_path["path"]
 
             if export_path["type"] == "local":
                 os.makedirs(_to_path, exist_ok=True)
             utils_ui.print_grey(f"Exporting '{args.from_path}' → '{_to_path}'...")
             utils_export.export_json_parts(item_def["definition"], export_path)
-            utils_ui.print_done(f"'{item.get_full_name()}' exported")
+            utils_ui.print_done(f"'{item.full_name}' exported")
 
     return item_def

@@ -7,7 +7,7 @@ import fabric_cli.core.fab_logger as fab_logger
 from fabric_cli.core.fab_constant import (
     ERROR_UNAUTHORIZED,
     EXIT_CODE_AUTHORIZATION_REQUIRED,
-    EXIT_CODE_ERROR
+    EXIT_CODE_ERROR,
 )
 from fabric_cli.core.fab_context import Context
 from fabric_cli.core.fab_exceptions import FabricCLIError
@@ -44,7 +44,7 @@ def set_command_context():
     def decorator(func):
         @wraps(func)
         def wrapper(*args, **kwargs):
-            Context().set_command(args[0].command_path)
+            Context().command = args[0].command_path
             return func(*args, **kwargs)
 
         return wrapper

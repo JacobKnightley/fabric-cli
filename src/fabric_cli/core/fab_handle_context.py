@@ -5,14 +5,26 @@ import os
 import re
 from argparse import Namespace
 from collections import deque
+from typing import Optional
 
 from fabric_cli.client import fab_api_onelake as onelake_api
+from fabric_cli.client.fab_api_client import ApiResponse
 from fabric_cli.core import fab_constant, fab_logger
 from fabric_cli.core.fab_auth import FabAuth
 from fabric_cli.core.fab_commands import Command
 from fabric_cli.core.fab_context import Context
 from fabric_cli.core.fab_decorators import FabricCLIError
-from fabric_cli.core.fab_hiearchy import (
+from fabric_cli.core.fab_types import (
+    FabricElementType,
+    LakehouseFolders,
+    OneLakeItemType,
+    VirtualItemContainerType,
+    VirtualItemType,
+    VirtualWorkspaceItemType,
+    VirtualWorkspaceType,
+    WorkspaceType,
+)
+from fabric_cli.core.hiearchy.fab_hiearchy import (
     FabricElement,
     Item,
     LocalPath,
@@ -22,24 +34,16 @@ from fabric_cli.core.fab_hiearchy import (
     VirtualItemContainer,
     VirtualWorkspace,
     VirtualWorkspaceItem,
-    Workspace
-)
-from fabric_cli.core.fab_types import (
-    FabricElementType,
-    LakehouseFolders,
-    OneLakeItemType,
-    VirtualItemContainerType,
-    VirtualItemType,
-    VirtualWorkspaceItemType,
-    VirtualWorkspaceType,
-    WorkspaceType
+    Workspace,
 )
 from fabric_cli.utils import fab_mem_store as mem_store
 from fabric_cli.utils import fab_ui as utils_ui
 from fabric_cli.utils import fab_util as utils
 
 
-def get_command_context(local_path, raise_error=True, supports_local_path=False):
+def get_command_context(
+    local_path, raise_error=True, supports_local_path=False
+) -> FabricElement:
     """Get the context of the command based on the path and the context.
     Args:
         local_path (str): The path provided in the command.
@@ -73,15 +77,16 @@ def get_command_context(local_path, raise_error=True, supports_local_path=False)
     try:
         # Special cases for root and parent are handled here to avoid unnecessary API calls
         if path == "/" or path == "/..":
-            local_context = Context().get_tenant()
+            local_context: FabricElement = Context().get_tenant()
         elif path_type == "relative":
-            local_context = process_relative_path(
-                Context().get_context(), path, raise_error)
+            local_context = process_relative_path(Context().context, path, raise_error)
         else:
             local_context = process_absolute_path(path, raise_error)
 
-        if local_context.get_type() in [FabricElementType.VIRTUAL_ITEM_CONTAINER, FabricElementType.VIRTUAL_ITEM]:
-            if local_context.get_item_type() == VirtualItemType.EXTERNAL_DATA_SHARE:
+        if isinstance(local_context, VirtualItemContainer) or isinstance(
+            local_context, VirtualItem
+        ):
+            if local_context.item_type == VirtualItemType.EXTERNAL_DATA_SHARE:
                 fab_logger.log_warning(
                     "Ensure tenant setting is enabled for External data sharing"
                 )
@@ -89,16 +94,24 @@ def get_command_context(local_path, raise_error=True, supports_local_path=False)
         return local_context
 
     except FabricCLIError as e:
-        if supports_local_path and e.status_code in [fab_constant.ERROR_NOT_FOUND, fab_constant.ERROR_INVALID_PATH, fab_constant.ERROR_NOT_SUPPORTED]:
+        if supports_local_path and e.status_code in [
+            fab_constant.ERROR_NOT_FOUND,
+            fab_constant.ERROR_INVALID_PATH,
+            fab_constant.ERROR_NOT_SUPPORTED,
+        ]:
             utils_ui.print_grey(
-                f"{local_path} not found in Fabric, checking local file system")
+                f"{local_path} not found in Fabric, checking local file system"
+            )
             # If the local path exists in the local file system, return the local path
             # TODO: Check for writing permissions only in the case that the command is writing to the local path
             if os.path.exists(local_path) and os.access(local_path, os.R_OK):
-                return LocalPath(None, None, local_path)
+                return LocalPath(local_path)
             # IF the parent directory of the local path exists in the local file system, return the local path
-            elif not raise_error and os.path.exists(os.path.dirname(local_path) and os.access(os.path.dirname(local_path), os.W_OK)):
-                return LocalPath(None, None, local_path)
+            elif not raise_error and os.path.exists(
+                os.path.dirname(local_path)
+                and os.access(os.path.dirname(local_path), os.W_OK)
+            ):
+                return LocalPath(local_path)
 
         raise e
 
@@ -117,7 +130,7 @@ def process_path_part(
     match path_part:
         case "..":
             # Return to parent context (tenant is the root context)
-            if cur_ctxt.get_type() != FabricElementType.TENANT:
+            if cur_ctxt.type != FabricElementType.TENANT:
                 context.pop()
             return process_path_part(path_parts, context, raise_error)
         case "." | "":
@@ -125,8 +138,7 @@ def process_path_part(
             return process_path_part(path_parts, context, raise_error)
         case x if re.match("\\.\\.\\.+", x):
             # Invalid path
-            raise FabricCLIError(
-                "Invalid path", fab_constant.ERROR_INVALID_PATH)
+            raise FabricCLIError("Invalid path", fab_constant.ERROR_INVALID_PATH)
         case _:
             # Process the part of the path depending on the context
             return process_context_path(
@@ -138,47 +150,43 @@ def process_context_path(
     path_part,
     path_parts: deque[str],
     context: deque[FabricElement],
-    cur_ctxt,
+    cur_ctxt: FabricElement,
     raise_error: bool = True,
 ) -> FabricElement:
-    match cur_ctxt.get_type():
-        case FabricElementType.TENANT:
-            return _handle_path_in_tenant(
-                path_part, path_parts, cur_ctxt, context, raise_error
-            )
-        case FabricElementType.WORKSPACE:
-            return _handle_path_in_ws(
-                path_part, path_parts, cur_ctxt, context, raise_error
-            )
-        case FabricElementType.VIRTUAL_WORKSPACE:
-            return _handle_path_in_vws(
-                path_part, path_parts, cur_ctxt, context, raise_error
-            )
-        case FabricElementType.ITEM:
-            return _handle_path_in_item(
-                path_part, path_parts, cur_ctxt, context, raise_error
-            )
-        case FabricElementType.VIRTUAL_ITEM_CONTAINER:
-            return _handle_path_in_vic(
-                path_part, path_parts, cur_ctxt, context, raise_error
-            )
-        case FabricElementType.ONELAKE:
-            return _handle_path_in_onelake(
-                path_part, path_parts, cur_ctxt, context, raise_error
-            )
+    if isinstance(cur_ctxt, Tenant):
+        return _handle_path_in_tenant(
+            path_part, path_parts, cur_ctxt, context, raise_error
+        )
+    elif isinstance(cur_ctxt, Workspace):
+        return _handle_path_in_ws(path_part, path_parts, cur_ctxt, context, raise_error)
+    elif isinstance(cur_ctxt, VirtualWorkspace):
+        return _handle_path_in_vws(
+            path_part, path_parts, cur_ctxt, context, raise_error
+        )
+    elif isinstance(cur_ctxt, Item):
+        return _handle_path_in_item(
+            path_part, path_parts, cur_ctxt, context, raise_error
+        )
+    elif isinstance(cur_ctxt, VirtualItemContainer):
+        return _handle_path_in_vic(
+            path_part, path_parts, cur_ctxt, context, raise_error
+        )
+    elif isinstance(cur_ctxt, OneLakeItem):
+        return _handle_path_in_onelake(
+            path_part, path_parts, cur_ctxt, context, raise_error
+        )
         # FabricElementType.VIRTUAL_ITEM | FabricElementType.VIRTUAL_WORKSPACE_ITEM:
-        case _:
-            raise FabricCLIError(
-                f"Traversing into {cur_ctxt.get_path()} is not supported",
-                fab_constant.ERROR_INVALID_PATH,
-            )
+    else:
+        raise FabricCLIError(
+            f"Traversing into {cur_ctxt.path} is not supported",
+            fab_constant.ERROR_INVALID_PATH,
+        )
 
 
 def process_absolute_path(path: str, raise_error=True) -> FabricElement:
     """Process absolute path and return the corresponding context."""
     # Split the path into parts. The path separator is "/", but should be ignored if it is part of the name of the element, in which case it should be escaped with "\".
-    path_parts = deque(x.replace("\\", "").strip()
-                       for x in re.split(r"(?<!\\)/", path))
+    path_parts = deque(x.replace("\\", "").strip() for x in re.split(r"(?<!\\)/", path))
     context_stack: deque[FabricElement] = deque(maxlen=len(path_parts))
     context_stack.append(Context().get_tenant())
 
@@ -187,29 +195,29 @@ def process_absolute_path(path: str, raise_error=True) -> FabricElement:
     return local_context
 
 
-def process_relative_path(context: FabricElement, path: str, raise_error=True) -> FabricElement:
+def process_relative_path(
+    context: FabricElement, path: str, raise_error=True
+) -> FabricElement:
     """Process relative path and return the corresponding context."""
 
     # Get the size of the context stack
     _ctxt_size = 1
     _ctxt = context
-    while _ctxt.get_type() != FabricElementType.TENANT:
-        _ctxt = _ctxt.get_parent()
+    while _ctxt.type != FabricElementType.TENANT:
+        _ctxt = _ctxt.parent
         _ctxt_size += 1
 
     # Split the path into parts. The path separator is "/", but should be ignored if it is part of the name of the element, in which case it should be escaped with "\"".
-    path_parts = deque(x.replace("\\", "").strip()
-                       for x in re.split(r"(?<!\\)/", path))
+    path_parts = deque(x.replace("\\", "").strip() for x in re.split(r"(?<!\\)/", path))
 
     # Create a context stack with the correct siz
-    context_stack: deque[FabricElement] = deque(
-        maxlen=_ctxt_size+len(path_parts))
+    context_stack: deque[FabricElement] = deque(maxlen=_ctxt_size + len(path_parts))
 
     # Build an array of all the fabric elements in the context, navigating the parents until the tenant
     # Use append left to add the elements to the front of the array
-    while context.get_type() != FabricElementType.TENANT:
+    while context.type != FabricElementType.TENANT:
         context_stack.appendleft(context)
-        context = context.get_parent()
+        context = context.parent
     # Add the tenant to the context stack
     context_stack.appendleft(context)
 
@@ -218,15 +226,15 @@ def process_relative_path(context: FabricElement, path: str, raise_error=True) -
     return local_context
 
 
-def get_personal_workspace_name():
+def get_personal_workspace_name() -> str:
     """Get the personal workspace name."""
     # Personal workspace name is only available in interactive mode
     if FabAuth().get_auth_mode() == "user":
         # Personal workspace is the only workspace that is not in the format <name>.Workspace but <name>.Personal
         _workspaces = mem_store.get_workspaces(Context().get_tenant())
         for ws in _workspaces:
-            if ws.get_ws_type() == WorkspaceType.PERSONAL:
-                return ws.get_name()
+            if ws.ws_type == WorkspaceType.PERSONAL:
+                return ws.name
         raise FabricCLIError(
             "Personal workspace not found",
             fab_constant.ERROR_NOT_FOUND,
@@ -238,7 +246,9 @@ def get_personal_workspace_name():
         )
 
 
-def _get_workspace_id(tenant: Tenant, ws_name: str, raise_error: bool = True):
+def _get_workspace_id(
+    tenant: Tenant, ws_name: str, raise_error: bool = True
+) -> Optional[str]:
     try:
         workspace_id = mem_store.get_workspace_id(tenant, ws_name)
     except FabricCLIError as e:
@@ -250,7 +260,9 @@ def _get_workspace_id(tenant: Tenant, ws_name: str, raise_error: bool = True):
     return workspace_id
 
 
-def _get_capacity_id(tenant: Tenant, capacity_name: str, raise_error: bool = True):
+def _get_capacity_id(
+    tenant: Tenant, capacity_name: str, raise_error: bool = True
+) -> Optional[str]:
     try:
         capacity_id = mem_store.get_capacity_id(tenant, capacity_name)
     except FabricCLIError as e:
@@ -262,7 +274,9 @@ def _get_capacity_id(tenant: Tenant, capacity_name: str, raise_error: bool = Tru
     return capacity_id
 
 
-def _get_domain_id(tenant: Tenant, domain_name: str, raise_error: bool = True):
+def _get_domain_id(
+    tenant: Tenant, domain_name: str, raise_error: bool = True
+) -> Optional[str]:
     try:
         domain_id = mem_store.get_domain_id(tenant, domain_name)
     except FabricCLIError as e:
@@ -274,7 +288,9 @@ def _get_domain_id(tenant: Tenant, domain_name: str, raise_error: bool = True):
     return domain_id
 
 
-def _get_connection_id(tenant: Tenant, connection_name: str, raise_error: bool = True):
+def _get_connection_id(
+    tenant: Tenant, connection_name: str, raise_error: bool = True
+) -> Optional[str]:
     try:
         connection_id = mem_store.get_connection_id(tenant, connection_name)
     except FabricCLIError as e:
@@ -286,7 +302,9 @@ def _get_connection_id(tenant: Tenant, connection_name: str, raise_error: bool =
     return connection_id
 
 
-def _get_gateway_id(tenant: Tenant, gateway_name: str, raise_error: bool = True):
+def _get_gateway_id(
+    tenant: Tenant, gateway_name: str, raise_error: bool = True
+) -> Optional[str]:
     try:
         gateway_id = mem_store.get_gateway_id(tenant, gateway_name)
     except FabricCLIError as e:
@@ -298,7 +316,9 @@ def _get_gateway_id(tenant: Tenant, gateway_name: str, raise_error: bool = True)
     return gateway_id
 
 
-def _get_item_id(workspace: Workspace, item_name: str, raise_error: bool = True):
+def _get_item_id(
+    workspace: Workspace, item_name: str, raise_error: bool = True
+) -> Optional[str]:
     try:
         item_id = mem_store.get_item_id(workspace, item_name)
     except FabricCLIError as e:
@@ -312,7 +332,7 @@ def _get_item_id(workspace: Workspace, item_name: str, raise_error: bool = True)
 
 def _get_spark_pool_id(
     container: VirtualItemContainer, spark_pool_name: str, raise_error: bool = True
-):
+) -> Optional[str]:
     try:
         spark_pool_id = mem_store.get_spark_pool_id(container, spark_pool_name)
     except FabricCLIError as e:
@@ -328,7 +348,7 @@ def _get_managed_identity_id(
     container: VirtualItemContainer,
     managed_identity_name: str,
     raise_error: bool = True,
-):
+) -> Optional[str]:
     try:
         managed_identity_id = mem_store.get_managed_identity_id(
             container, managed_identity_name
@@ -346,7 +366,7 @@ def _get_managed_private_endpoint_id(
     container: VirtualItemContainer,
     managed_private_endpoint_name: str,
     raise_error: bool = True,
-):
+) -> Optional[str]:
     try:
         managed_private_endpoint_id = mem_store.get_managed_private_endpoint_id(
             container, managed_private_endpoint_name
@@ -364,7 +384,7 @@ def _get_external_data_share_id(
     container: VirtualItemContainer,
     external_data_share_name: str,
     raise_error: bool = True,
-):
+) -> Optional[str]:
     try:
         external_data_share_id = mem_store.get_external_data_share_id(
             container, external_data_share_name
@@ -384,7 +404,7 @@ def _handle_path_in_tenant(
     tenant: Tenant,
     context: deque[FabricElement],
     raise_error,
-):
+) -> FabricElement:
     elem_type_str = path_part
     # There are two types of path parts: Name.ElementType and .VirtualWorkspaceType
     if not path_part.startswith("."):
@@ -430,11 +450,11 @@ def _handle_path_in_ws(
     workspace: Workspace,
     context: deque[FabricElement],
     raise_error,
-):
-    ws_id = workspace.get_id()
+) -> FabricElement:
+    ws_id = workspace.id
     if ws_id is None:
         raise FabricCLIError(
-            f"Workspace not found '{workspace.get_name()}'",
+            f"Workspace not found '{workspace.name}'",
             fab_constant.ERROR_NOT_FOUND,
         )
     elem_type_str = path_part
@@ -470,26 +490,27 @@ def _handle_path_in_ws(
 
             return process_path_part(path_parts, context, raise_error)
         case _:
-            _path = f"{workspace.get_path()}/{path_part}"
+            _path = f"{workspace.path}/{path_part}"
             raise FabricCLIError(
-                f"Invalid path: {_path}", fab_constant.ERROR_INVALID_PATH)
+                f"Invalid path: {_path}", fab_constant.ERROR_INVALID_PATH
+            )
 
 
 def _handle_path_in_item(
     path_part, path_parts, item: Item, context: deque[FabricElement], raise_error
-):
+) -> FabricElement:
     # Only support traversing into onelake items.
     # Onelake items are items which support the FS_LS command
-    # _item_type = item.get_item_type()
+    # _item_type = item.item_type
     # _supp_items = cmd.get_supported_items(Command.FS_LS)
     # _unsupp_items = cmd.get_unsupported_items(Command.FS_LS)
     # if _item_type in _supp_items and _item_type not in _unsupp_items:
 
     item.check_command_support(Command.FS_LS)
-    item_id = item.get_id()
+    item_id = item.id
     if item_id is None:
         raise FabricCLIError(
-            f"Item not found '{item.get_name()}'",
+            f"Item not found '{item.name}'",
             fab_constant.ERROR_NOT_FOUND,
         )
     # Get the folders of the item
@@ -501,7 +522,7 @@ def _handle_path_in_item(
     )
     if folder is None:
         raise FabricCLIError(
-            f"Folder '{path_part}' not found in item '{item.get_name()}'. Valid folders are: {item_folders}",
+            f"Folder '{path_part}' not found in item '{item.name}'. Valid folders are: {item_folders}",
             fab_constant.ERROR_NOT_SUPPORTED,
         )
 
@@ -512,50 +533,56 @@ def _handle_path_in_item(
 
 
 def _handle_path_in_onelake(
-    path_part, path_parts, onelake_resource: OneLakeItem, context: deque[FabricElement], raise_error
-):
+    path_part,
+    path_parts,
+    onelake_resource: OneLakeItem,
+    context: deque[FabricElement],
+    raise_error,
+) -> FabricElement:
     _path_part = utils.remove_dot_suffix(path_part)
-    _path = f"{onelake_resource.get_path_id()}/{_path_part}".lstrip("/")
+    _path = f"{onelake_resource.path_id}/{_path_part}".lstrip("/")
     response = _get_onelake_details(_path)
     if response is None:
         _path_part = path_part
-        _path = f"{onelake_resource.get_path_id()}/{_path_part}".lstrip("/")
+        _path = f"{onelake_resource.path_id}/{_path_part}".lstrip("/")
         response = _get_onelake_details(_path)
     if response is None:
         # If the path is not found, it depends on the raise_error flag
         # and if it is the last element of the path (e.g. for the "exists" and "mkdir" commands)
         if not raise_error and len(path_parts) == 0:
             # A path that does not exists is undefined and has no id
-            return OneLakeItem(_path_part, None, onelake_resource, OneLakeItemType.UNDEFINED)
+            return OneLakeItem(
+                _path_part, None, onelake_resource, OneLakeItemType.UNDEFINED
+            )
         else:
             raise FabricCLIError(
                 f"Path '{_path}' not found",
                 fab_constant.ERROR_NOT_FOUND,
             )
-    if response.status_code == 200:
-        # If the path is within a shortcut, we also have the header "x-ms-onelake-from-shortcut-path": "true"
-        # If it is a shortcut, it will have the "x-ms-onelake-shortcut-path": "true",
-        # In order to check if it is a table, we check if parent folder is Tables
-        match response.headers.get("x-ms-resource-type", "undefined"):
-            case "directory":
-                if response.headers.get("x-ms-onelake-shortcut-path", "false") == "true":
-                    type = OneLakeItemType.SHORTCUT
-                elif onelake_resource.get_local_path() == LakehouseFolders.TABLES.value:
-                    type = OneLakeItemType.TABLE
-                else:
-                    type = OneLakeItemType.FOLDER
-            case "file":
-                type = OneLakeItemType.FILE
-            case _:
-                type = OneLakeItemType.UNDEFINED
+    assert response.status_code == 200
+    # If the path is within a shortcut, we also have the header "x-ms-onelake-from-shortcut-path": "true"
+    # If it is a shortcut, it will have the "x-ms-onelake-shortcut-path": "true",
+    # In order to check if it is a table, we check if parent folder is Tables
+    match response.headers.get("x-ms-resource-type", "undefined"):
+        case "directory":
+            if response.headers.get("x-ms-onelake-shortcut-path", "false") == "true":
+                type = OneLakeItemType.SHORTCUT
+            elif onelake_resource.local_path == LakehouseFolders.TABLES.value:
+                type = OneLakeItemType.TABLE
+            else:
+                type = OneLakeItemType.FOLDER
+        case "file":
+            type = OneLakeItemType.FILE
+        case _:
+            type = OneLakeItemType.UNDEFINED
 
-        elem = OneLakeItem(_path_part, "0000", onelake_resource, type)
-        context.append(elem)
-        return process_path_part(path_parts, context, raise_error)
+    elem = OneLakeItem(_path_part, "0000", onelake_resource, type)
+    context.append(elem)
+    return process_path_part(path_parts, context, raise_error)
 
 
 # OneLake - Shortcut, File and Folder
-def _get_onelake_details(path: str):
+def _get_onelake_details(path: str) -> Optional[ApiResponse]:
 
     args = Namespace()
     args.from_path = path
@@ -575,20 +602,19 @@ def _handle_path_in_vws(
     cur_ctxt: VirtualWorkspace,
     context: deque[FabricElement],
     raise_error,
-):
+) -> FabricElement:
     (item_name, item_type) = VirtualWorkspaceItem.validate_name(path_part)
 
-    if cur_ctxt.get_item_type() != item_type:
+    if cur_ctxt.item_type != item_type:
         raise FabricCLIError(
-            f"Item {item_type} not supported in {cur_ctxt.get_type()}",
+            f"Item {item_type} not supported in {cur_ctxt.type}",
             fab_constant.ERROR_INVALID_PATH,
         )
 
     match item_type:
         case VirtualWorkspaceItemType.CAPACITY:
             _capacity_id = _get_capacity_id(
-                cur_ctxt.get_tenant(
-                ), f"{item_name}.{str(item_type)}", raise_error
+                cur_ctxt.tenant, f"{item_name}.{str(item_type)}", raise_error
             )
             capacity = VirtualWorkspaceItem(
                 item_name, _capacity_id, cur_ctxt, str(item_type)
@@ -597,8 +623,7 @@ def _handle_path_in_vws(
             return process_path_part(path_parts, context, raise_error)
         case VirtualWorkspaceItemType.DOMAIN:
             _domain_id = _get_domain_id(
-                cur_ctxt.get_tenant(
-                ), f"{item_name}.{str(item_type)}", raise_error
+                cur_ctxt.tenant, f"{item_name}.{str(item_type)}", raise_error
             )
             domain = VirtualWorkspaceItem(
                 item_name, _domain_id, cur_ctxt, str(item_type)
@@ -607,8 +632,7 @@ def _handle_path_in_vws(
             return process_path_part(path_parts, context, raise_error)
         case VirtualWorkspaceItemType.CONNECTION:
             _connection_id = _get_connection_id(
-                cur_ctxt.get_tenant(
-                ), f"{item_name}.{str(item_type)}", raise_error
+                cur_ctxt.tenant, f"{item_name}.{str(item_type)}", raise_error
             )
             connection = VirtualWorkspaceItem(
                 item_name, _connection_id, cur_ctxt, str(item_type)
@@ -617,8 +641,7 @@ def _handle_path_in_vws(
             return process_path_part(path_parts, context, raise_error)
         case VirtualWorkspaceItemType.GATEWAY:
             _gateway_id = _get_gateway_id(
-                cur_ctxt.get_tenant(
-                ), f"{item_name}.{str(item_type)}", raise_error
+                cur_ctxt.tenant, f"{item_name}.{str(item_type)}", raise_error
             )
             gateway = VirtualWorkspaceItem(
                 item_name, _gateway_id, cur_ctxt, str(item_type)
@@ -638,12 +661,12 @@ def _handle_path_in_vic(
     cur_ctxt: VirtualItemContainer,
     context: deque[FabricElement],
     raise_error,
-):
+) -> FabricElement:
     (item_name, item_type) = VirtualItem.validate_name(path_part)
 
-    if cur_ctxt.get_item_type() != item_type:
+    if cur_ctxt.item_type != item_type:
         raise FabricCLIError(
-            f"Item {item_type} not supported in {cur_ctxt.get_type()}",
+            f"Item {item_type} not supported in {cur_ctxt.type}",
             fab_constant.ERROR_INVALID_PATH,
         )
 
@@ -673,8 +696,7 @@ def _handle_path_in_vic(
                 cur_ctxt, f"{item_name}.{str(item_type)}", raise_error
             )
             managed_private_endpoint = VirtualItem(
-                item_name, _managed_private_endpoint_id, cur_ctxt, str(
-                    item_type)
+                item_name, _managed_private_endpoint_id, cur_ctxt, str(item_type)
             )
             context.append(managed_private_endpoint)
             return process_path_part(path_parts, context, raise_error)

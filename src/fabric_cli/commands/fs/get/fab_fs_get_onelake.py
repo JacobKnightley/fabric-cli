@@ -5,7 +5,7 @@ from typing import Optional
 
 from fabric_cli.client import fab_api_onelake as onelake_api
 from fabric_cli.client import fab_api_shortcuts as shortcut_api
-from fabric_cli.core.fab_hiearchy import OneLakeItem
+from fabric_cli.core.hiearchy.fab_hiearchy import OneLakeItem
 from fabric_cli.utils import fab_cmd_get_utils as utils_get
 from fabric_cli.utils import fab_util as utils
 
@@ -14,9 +14,9 @@ from fabric_cli.utils import fab_util as utils
 def onelake_resource(
     context: OneLakeItem, args: Namespace, debug: Optional[bool] = True
 ) -> dict:
-    third_part = context.get_local_path()
-    workspace_id = context.get_workspace_id()
-    item_id = context.get_item_id()
+    third_part = context.local_path
+    workspace_id = context.workspace.id
+    item_id = context.item.id
 
     args.directory = f"{workspace_id}/?recursive=false&resource=filesystem&directory={item_id}/{third_part}&getShortcutMetadata=true"
     response = onelake_api.list_tables_files_recursive(args)
@@ -32,9 +32,9 @@ def onelake_resource(
 def onelake_shortcut(
     shortcut: OneLakeItem, args: Namespace, debug: Optional[bool] = True
 ) -> dict:
-    args.ws_id = shortcut.get_workspace_id()
-    args.id = shortcut.get_item_id()
-    args.path, name = os.path.split(shortcut.get_local_path().rstrip("/"))
+    args.ws_id = shortcut.workspace.id
+    args.id = shortcut.item.id
+    args.path, name = os.path.split(shortcut.local_path.rstrip("/"))
 
     # Remove .Shortcut extension
     args.name = utils.remove_dot_suffix(name)
@@ -43,7 +43,6 @@ def onelake_shortcut(
     response = shortcut_api.get_shortcut(args)
 
     shortcut_def = json.loads(response.text)
-    utils_get.query_and_export(
-        shortcut_def, args, shortcut.get_full_name(), debug)
+    utils_get.query_and_export(shortcut_def, args, shortcut.full_name, debug)
 
     return shortcut_def

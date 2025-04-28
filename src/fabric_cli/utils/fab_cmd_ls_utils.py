@@ -6,13 +6,11 @@ from argparse import Namespace
 
 from fabric_cli.client import fab_api_capacity as capacity_api
 from fabric_cli.client import fab_api_workspace as workspace_api
-from fabric_cli.core.fab_hiearchy import VirtualWorkspaceItem, Workspace
+from fabric_cli.core.hiearchy.fab_hiearchy import VirtualWorkspaceItem, Workspace
 
 
 def get_sorted_workspaces(workspaces: list[Workspace]) -> list[dict[str, str]]:
-    sorted_workspaces = [
-        {"name": ws.get_name(), "id": ws.get_id()} for ws in workspaces
-    ]
+    sorted_workspaces = [{"name": ws.name, "id": ws.id} for ws in workspaces]
     return sorted(sorted_workspaces, key=lambda item: item["name"])
 
 
@@ -63,6 +61,6 @@ def get_domain_name_by_id(
     if domain_id == None:
         return ""
     for domain in domains:
-        if domain.get_id() == domain_id:
-            return domain.get_short_name()
+        if domain.id == domain_id:
+            return domain.short_name
     return ""

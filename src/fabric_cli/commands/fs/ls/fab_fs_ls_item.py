@@ -2,8 +2,8 @@
 # Licensed under the EULA license.
 
 from fabric_cli.core import fab_constant, fab_state_config
-from fabric_cli.core.fab_hiearchy import Item, Workspace
 from fabric_cli.core.fab_types import VirtualItemContainerType
+from fabric_cli.core.hiearchy.fab_hiearchy import Item, Workspace
 from fabric_cli.utils import fab_mem_store as utils_mem_store
 from fabric_cli.utils import fab_ui as utils_ui
 from fabric_cli.utils import fab_util as utils
@@ -17,7 +17,7 @@ def exec(workspace: Workspace, args):
     if ws_items:
         sorted_items = utils.sort_items_by_config(ws_items)
         sorted_items_dict = [
-            {"name": item.get_name(), "id": item.get_id()} for item in sorted_items
+            {"name": item.name, "id": item.id} for item in sorted_items
         ]
 
         columns = ["name", "id"] if show_details else ["name"]

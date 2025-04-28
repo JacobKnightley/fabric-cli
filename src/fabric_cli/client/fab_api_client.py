@@ -64,8 +64,7 @@ def do_request(
     request_params = getattr(args, "request_params", {})
     uri = args.uri.split("?")[0]
     # Get query parameters from URI and add them to request_params extracted from args
-    _params_from_uri = args.uri.split("?")[1] if len(
-        args.uri.split("?")) > 1 else None
+    _params_from_uri = args.uri.split("?")[1] if len(args.uri.split("?")) > 1 else None
     if _params_from_uri:
         _params = _params_from_uri.split("&")
         for _param in _params:
@@ -101,7 +100,7 @@ def do_request(
     token = FabAuth().get_access_token(scope)
 
     # Build headers
-    ctxt_cmd = FabContext().get_command()
+    ctxt_cmd = FabContext().command
     headers = {
         "Authorization": "Bearer " + str(token),
         "User-Agent": f"{fab_constant.API_USER_AGENT}/{fab_constant.FAB_VERSION} ({ctxt_cmd}; {platform.system()}; {platform.machine()}; {platform.release()})",
@@ -145,8 +144,7 @@ def do_request(
                 method, url, headers, timeout_sec, attempt, json, data, files
             )
             start_time = time.time()
-            response = session.request(
-                method=method, url=url, **request_params)
+            response = session.request(method=method, url=url, **request_params)
             fab_logger.log_debug_http_response(
                 response.status_code, response.headers, response.text, start_time
             )
@@ -193,8 +191,7 @@ def do_request(
                         text=response.text,
                         headers=response.headers,
                     )
-                    fab_logger.log_debug(
-                        f"Operation started. Polling for result...")
+                    fab_logger.log_debug(f"Operation started. Polling for result...")
                     return _handle_fab_long_running_op(api_response)
                 case 201 | 202 if wait and scope == fab_constant.SCOPE_AZURE_DEFAULT:
                     # Track Azure API asynchronous operations
@@ -203,8 +200,7 @@ def do_request(
                         text=response.text,
                         headers=response.headers,
                     )
-                    fab_logger.log_debug(
-                        f"Operation started. Polling for result...")
+                    fab_logger.log_debug(f"Operation started. Polling for result...")
                     return _handle_azure_async_op(api_response)
                 case c if c in [200, 201, 202, 204]:
                     api_response = ApiResponse(
@@ -236,6 +232,7 @@ def do_request(
 
 
 # Utils
+
 
 def _handle_successful_response(args: Namespace, response: ApiResponse) -> ApiResponse:
     if fab_constant.DEBUG:
@@ -306,7 +303,7 @@ def _handle_fab_long_running_op(response: ApiResponse, max_attempts=10) -> ApiRe
             # )
             return response
         _api_version = fab_constant.API_VERSION_FABRIC
-        uri = uri[uri.find(_endpoint) + len(f"{_endpoint}/{_api_version}"):]
+        uri = uri[uri.find(_endpoint) + len(f"{_endpoint}/{_api_version}") :]
     else:
         uri = f"operations/{response.headers['x-ms-operation-id']}"
     # ignore Retry-After header for now and use exponential backoff
@@ -336,7 +333,7 @@ def _handle_azure_async_op(response: ApiResponse, max_attempts=10) -> ApiRespons
     # Match the URI with the fab_constant.API_ENDPOINT_AZURE and remove it and all previous characters from the URI
     uri = uri[
         uri.find(fab_constant.API_ENDPOINT_AZURE)
-        + len(fab_constant.API_ENDPOINT_AZURE):
+        + len(fab_constant.API_ENDPOINT_AZURE) :
     ]
     # ignore Retry-After header for now and use exponential backoff
     # interval = int(response.headers.get("Retry-After", "15"))
@@ -409,7 +406,9 @@ def _poll_operation(
     return original_response
 
 
-def _fetch_operation_result(args: Namespace, uri: str, response: ApiResponse, original_response: ApiResponse) -> ApiResponse:
+def _fetch_operation_result(
+    args: Namespace, uri: str, response: ApiResponse, original_response: ApiResponse
+) -> ApiResponse:
     # If it is an Operation API, fetch the result
     if "operations/" in uri:
         try:

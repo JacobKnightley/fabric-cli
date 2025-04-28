@@ -7,14 +7,15 @@ from argparse import Namespace
 from fabric_cli.client import fab_api_mirroring as mirroring_api
 from fabric_cli.core import fab_constant
 from fabric_cli.core.fab_exceptions import FabricCLIError
-from fabric_cli.core.fab_hiearchy import Item, ItemType
+from fabric_cli.core.fab_types import ItemType
+from fabric_cli.core.hiearchy.fab_hiearchy import Item
 
 
 # Items - Mirrored Database
 def exec(item: Item, args: Namespace, force_start: bool) -> None:
-    args.ws_id = item.get_workspace_id()
-    args.id = item.get_id()
-    args.name = item.get_name()
+    args.ws_id = item.workspace.id
+    args.id = item.id
+    args.name = item.name
 
     # Only start if DB stopped
     # status: Initialized, Initializing, Running, Starting, Stopped, Stopping
@@ -28,5 +29,5 @@ def exec(item: Item, args: Namespace, force_start: bool) -> None:
                 fab_constant.ERROR_ALREADY_RUNNING,
             )
 
-    if item.get_item_type() == ItemType.MIRRORED_DATABASE:
+    if item.item_type == ItemType.MIRRORED_DATABASE:
         mirroring_api.start_mirroring(args, force_start)

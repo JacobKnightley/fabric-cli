@@ -6,9 +6,10 @@ import fabric_cli.core.fab_auth as auth
 import fabric_cli.core.fab_handle_context as handle_context
 import fabric_cli.utils.fab_mem_store as mem_store
 from fabric_cli.core import fab_constant
-from fabric_cli.core import fab_hiearchy as hierarchy
+from fabric_cli.core import fab_types as types
 from fabric_cli.core.fab_context import Context
 from fabric_cli.core.fab_exceptions import FabricCLIError
+from fabric_cli.core.hiearchy import fab_hiearchy as hierarchy
 
 
 def mock_get_fabric_ids(
@@ -106,7 +107,7 @@ def test_get_command_tenant(monkeypatch):
     local_context = handle_context.get_command_context(path)
     assert local_context == expected_context
 
-    Context().set_context(handle_context.get_command_context("/cliws4.Workspace"))
+    Context().context = handle_context.get_command_context("/cliws4.Workspace")
     path = ".."
     local_context = handle_context.get_command_context(path)
     assert local_context == expected_context
@@ -202,7 +203,7 @@ def test_get_command_context_absolute_item(monkeypatch):
         item_type="Notebook",
     )
     assert local_context == expected_context
-    assert local_context.get_path() == normalized_path
+    assert local_context.path == normalized_path
 
 
 def test_get_command_context_absolute_invalid_item_type(monkeypatch):
@@ -269,12 +270,12 @@ def test_get_command_context_absolute_onelake(monkeypatch):
                 ),
                 item_type="Lakehouse",
             ),
-            nested_type=hierarchy.OneLakeItemType.FOLDER,
+            nested_type=types.OneLakeItemType.FOLDER,
         ),
-        nested_type=hierarchy.OneLakeItemType.TABLE,
+        nested_type=types.OneLakeItemType.TABLE,
     )
     assert local_context == expected_context
-    local_context.get_path() == path
+    local_context.path == path
 
     path = "/cliws4.Workspace/item1.Lakehouse/Files/MyDir/MyFile.csv"
     local_context = handle_context.get_command_context(path)
@@ -298,14 +299,14 @@ def test_get_command_context_absolute_onelake(monkeypatch):
                     ),
                     item_type="Lakehouse",
                 ),
-                nested_type=hierarchy.OneLakeItemType.FOLDER,
+                nested_type=types.OneLakeItemType.FOLDER,
             ),
-            nested_type=hierarchy.OneLakeItemType.FOLDER,
+            nested_type=types.OneLakeItemType.FOLDER,
         ),
-        nested_type=hierarchy.OneLakeItemType.FILE,
+        nested_type=types.OneLakeItemType.FILE,
     )
     assert local_context == expected_context
-    local_context.get_path() == path
+    local_context.path == path
 
     path = "/cliws4.Workspace/item1.Lakehouse/TableMaintenance"
     local_context = handle_context.get_command_context(path)
@@ -323,10 +324,10 @@ def test_get_command_context_absolute_onelake(monkeypatch):
             ),
             item_type="Lakehouse",
         ),
-        nested_type=hierarchy.OneLakeItemType.FOLDER,
+        nested_type=types.OneLakeItemType.FOLDER,
     )
     assert local_context == expected_context
-    local_context.get_path().rstrip("/") == path
+    local_context.path.rstrip("/") == path
 
     path = "/cliws4.Workspace/item1.Lakehouse/Files/MySht.Shortcut"
     local_context = handle_context.get_command_context(path)
@@ -347,12 +348,12 @@ def test_get_command_context_absolute_onelake(monkeypatch):
                 ),
                 item_type="Lakehouse",
             ),
-            nested_type=hierarchy.OneLakeItemType.FOLDER,
+            nested_type=types.OneLakeItemType.FOLDER,
         ),
-        nested_type=hierarchy.OneLakeItemType.SHORTCUT,
+        nested_type=types.OneLakeItemType.SHORTCUT,
     )
     assert local_context == expected_context
-    local_context.get_path() == path
+    local_context.path == path
 
 
 def test_get_command_context_absolute_invalid(monkeypatch):
@@ -387,13 +388,13 @@ def test_get_command_absolute_backwards_workspace(monkeypatch):
         type="Workspace",
     )
     assert local_context == expected_context
-    assert local_context.get_path() == "/cliws2.Workspace"
+    assert local_context.path == "/cliws2.Workspace"
 
 
 def test_get_command_context_relative_workspace(monkeypatch):
     mock_get_fabric_ids(monkeypatch)
 
-    Context().set_context(hierarchy.Tenant("tenant_name", "0000"))
+    Context().context = hierarchy.Tenant("tenant_name", "0000")
     path = "cliws4.Workspace"
     local_context = handle_context.get_command_context(path)
     expected_context = hierarchy.Workspace(
@@ -472,12 +473,12 @@ def test_get_command_context_relative_home_workspace_user(monkeypatch):
     )
     local_context = handle_context.get_command_context(path)
     assert local_context == expected_context
-    assert local_context.get_path() == f"/{_personal_workspace}.Personal"
+    assert local_context.path == f"/{_personal_workspace}.Personal"
 
     path = "~/"
     local_context = handle_context.get_command_context(path)
     assert local_context == expected_context
-    assert local_context.get_path() == f"/{_personal_workspace}.Personal"
+    assert local_context.path == f"/{_personal_workspace}.Personal"
 
     path = "~/item1.SparkJobDefinition"
     expected_context = hierarchy.Item(
@@ -494,7 +495,7 @@ def test_get_command_context_relative_home_workspace_user(monkeypatch):
     local_context = handle_context.get_command_context(path)
     assert local_context == expected_context
     assert (
-        local_context.get_path()
+        local_context.path
         == f"/{_personal_workspace}.Personal/item1.SparkJobDefinition"
     )
 
@@ -534,7 +535,7 @@ def test_get_command_context_relative_invalid_home_workspace(monkeypatch):
 def test_get_command_context_relative_item(monkeypatch):
     mock_get_fabric_ids(monkeypatch)
 
-    Context().set_context(hierarchy.Tenant("tenant_name", "0000"))
+    Context().context = hierarchy.Tenant("tenant_name", "0000")
     path = "cliws4.Workspace/item1.Lakehouse"
     expected_context = hierarchy.Item(
         name="item1",
@@ -559,7 +560,7 @@ def test_get_command_context_relative(monkeypatch):
         parent=hierarchy.Tenant("tenant_name", "0000"),
         type="Workspace",
     )
-    Context().set_context(ws_context)
+    Context().context = ws_context
     path = "item1.SparkJobDefinition/"
     expected_context = hierarchy.Item(
         name="item1",
@@ -579,7 +580,7 @@ def test_get_command_context_relative_backwards_ws(monkeypatch):
         parent=hierarchy.Tenant("tenant_name", "0000"),
         type="Workspace",
     )
-    Context().set_context(ws_context)
+    Context().context = ws_context
     path = "item1.SparkJobDefinition/../"
     local_context = handle_context.get_command_context(path)
     assert local_context == ws_context
@@ -593,7 +594,7 @@ def test_get_command_context_relative_backwards_tnt(monkeypatch):
         parent=hierarchy.Tenant("tenant_name", "0000"),
         type="Workspace",
     )
-    Context().set_context(ws_context)
+    Context().context = ws_context
     path = ".."
     expected_context = hierarchy.Tenant("tenant_name", "0000")
     local_context = handle_context.get_command_context(path)
@@ -608,7 +609,7 @@ def test_get_command_context_relative_empty_path(monkeypatch):
         parent=hierarchy.Tenant("tenant_name", "0000"),
         type="Workspace",
     )
-    Context().set_context(ws_context)
+    Context().context = ws_context
     path = ""
     local_context = handle_context.get_command_context(path)
     assert local_context == ws_context
@@ -628,7 +629,7 @@ def test_get_command_context_relative_current_path(monkeypatch):
         item_type="SparkJobDefinition",
     )
 
-    Context().set_context(item_context)
+    Context().context = item_context
     path = "."
     local_context = handle_context.get_command_context(path)
     assert local_context == item_context
@@ -643,7 +644,7 @@ def test_get_command_context_relative_previous_path(monkeypatch):
         parent=_tenant,
         type="Workspace",
     )
-    Context().set_context(ws_context)
+    Context().context = ws_context
     path = ".."
     local_context = handle_context.get_command_context(path)
     assert local_context == _tenant
@@ -658,7 +659,7 @@ def test_get_command_context_relative_invalid_path(monkeypatch):
         parent=_tenant,
         type="Workspace",
     )
-    Context().set_context(ws_context)
+    Context().context = ws_context
     path = "item1.SparkJobDefinition/..."
     with pytest.raises(FabricCLIError):
         handle_context.get_command_context(path)
@@ -672,7 +673,7 @@ def test_get_command_context_absolute_workspace_space(monkeypatch):
         parent=hierarchy.Tenant("tenant_name", "0000"),
         type="Workspace",
     )
-    Context().set_context(ws_context)
+    Context().context = ws_context
 
     path = "/cli ws4.Workspace"
     local_context = handle_context.get_command_context(path)
@@ -953,7 +954,7 @@ def test_get_command_context_missing_item(monkeypatch):
 def test_virtual_item_container(monkeypatch):
     mock_get_fabric_ids(monkeypatch)
 
-    Context().set_context(hierarchy.Tenant("tenant_name", "0000"))
+    Context().context = hierarchy.Tenant("tenant_name", "0000")
     path = "cliws4.Workspace/.sparkpools"
     expected_context = hierarchy.VirtualItemContainer(
         name=".sparkpools",
@@ -1000,7 +1001,7 @@ def test_virtual_item_container(monkeypatch):
 def test_virtual_items(monkeypatch):
     mock_get_fabric_ids(monkeypatch)
 
-    Context().set_context(hierarchy.Tenant("tenant_name", "0000"))
+    Context().context = hierarchy.Tenant("tenant_name", "0000")
     path = "cliws4.Workspace/.sparkpools/item1.SparkPool"
     expected_context = hierarchy.VirtualItem(
         name="item1",

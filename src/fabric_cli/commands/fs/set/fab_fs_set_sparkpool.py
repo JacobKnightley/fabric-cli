@@ -6,7 +6,7 @@ from argparse import Namespace
 
 from fabric_cli.client import fab_api_sparkpool as sparkpool_api
 from fabric_cli.commands.fs.get import fab_fs_get_sparkpool as get_sparkpool
-from fabric_cli.core.fab_hiearchy import VirtualItem
+from fabric_cli.core.hiearchy.fab_hiearchy import VirtualItem
 from fabric_cli.utils import fab_cmd_set_utils as utils_set
 from fabric_cli.utils import fab_mem_store as utils_mem_store
 from fabric_cli.utils import fab_ui as utils_ui
@@ -42,9 +42,9 @@ def exec(virtual_item: VirtualItem, args: Namespace) -> None:
 
         spark_pool_update_def = _prep_for_updated_def(updated_def)
 
-        args.ws_id = virtual_item.get_workspace_id()
-        args.id = virtual_item.get_id()
-        utils_ui.print_grey(f"Setting new property for '{virtual_item.get_name()}'...")
+        args.ws_id = virtual_item.workspace.id
+        args.id = virtual_item.id
+        utils_ui.print_grey(f"Setting new property for '{virtual_item.name}'...")
         response = sparkpool_api.update_spark_pool(args, spark_pool_update_def)
 
         if response.status_code == 200:

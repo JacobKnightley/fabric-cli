@@ -7,12 +7,12 @@ from typing import Any
 from fabric_cli.client import fab_api_onelake as onelake_api
 from fabric_cli.core import fab_constant
 from fabric_cli.core.fab_exceptions import FabricCLIError
-from fabric_cli.core.fab_hiearchy import OneLakeItem
 from fabric_cli.core.fab_types import (
     ItemOnelakeWritableFoldersMap,
     ItemType,
     OneLakeItemType,
 )
+from fabric_cli.core.hiearchy.fab_hiearchy import OneLakeItem
 from fabric_cli.utils import fab_ui as utils_ui
 
 
@@ -69,21 +69,21 @@ def get_onelake_file_destination(
     to_context: OneLakeItem, sourceFileName: str
 ) -> OneLakeItem:
     # If the destination is a folder or shortcut, update the context to a new file inside the folder with the same name as the source
-    if to_context.get_nested_type() in [
+    if to_context.nested_type in [
         OneLakeItemType.SHORTCUT,
         OneLakeItemType.FOLDER,
     ]:
         to_context = OneLakeItem(
             sourceFileName,
-            to_context.get_id(),
+            to_context.id,
             to_context,
             OneLakeItemType.FILE,
         )
         return to_context
     # If the destination is a file or not exists (undefined and no id), return the context as is
-    elif to_context.get_nested_type() == OneLakeItemType.FILE or (
-        to_context.get_nested_type() == OneLakeItemType.UNDEFINED
-        and to_context.get_id() is None
+    elif to_context.nested_type == OneLakeItemType.FILE or (
+        to_context.nested_type == OneLakeItemType.UNDEFINED
+        and to_context.id is None
     ):
         return to_context
 
@@ -94,8 +94,8 @@ def get_onelake_file_destination(
 
 
 def check_onelake_destination(to_context: OneLakeItem) -> None:
-    item_type: ItemType = to_context.get_item_type()
-    root_folder = to_context.get_root_folder()
+    item_type: ItemType = to_context.item.item_type
+    root_folder = to_context.root_folder
     supported_folders = ItemOnelakeWritableFoldersMap[item_type]
 
     if root_folder not in supported_folders:

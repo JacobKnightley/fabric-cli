@@ -9,7 +9,7 @@ from collections.abc import MutableMapping
 from fabric_cli.client import fab_api_capacity as capacity_api
 from fabric_cli.core import fab_constant
 from fabric_cli.core.fab_exceptions import FabricCLIError
-from fabric_cli.core.fab_hiearchy import VirtualWorkspaceItem
+from fabric_cli.core.hiearchy.fab_hiearchy import VirtualWorkspaceItem
 from fabric_cli.utils import fab_cmd_mkdir_utils as mkdir_utils
 from fabric_cli.utils import fab_mem_store as utils_mem_store
 from fabric_cli.utils import fab_ui as utils_ui
@@ -20,7 +20,7 @@ def exec(capacity: VirtualWorkspaceItem, args: Namespace) -> None:
     # Params
     optional_params = ["subscriptionId", "resourceGroup", "location", "admin", "sku"]
     if mkdir_utils.show_params_desc(
-        args.params, capacity.get_item_type(), optional_params=optional_params
+        args.params, capacity.item_type, optional_params=optional_params
     ):
         return
 
@@ -48,7 +48,7 @@ def exec(capacity: VirtualWorkspaceItem, args: Namespace) -> None:
 
     args.subscription_id = az_subscription_id
     args.resource_group_name = az_resource_group
-    args.name = capacity.get_short_name()
+    args.name = capacity.short_name
     payload["sku"]["name"] = _sku
 
     if not (3 <= len(args.name) <= 63):
@@ -80,7 +80,7 @@ def exec(capacity: VirtualWorkspaceItem, args: Namespace) -> None:
 
     response = capacity_api.create_capacity(args, payload=json_payload)
     if response.status_code in (200, 201):
-        utils_ui.print_done(f"'{capacity.get_name()}' created")
+        utils_ui.print_done(f"'{capacity.name}' created")
         # data = json.loads(response.text)
         # In here we use a different approach since the id responded by the API is not the same as the id we use in the code
         # The id in the response is the fully qualified azure resource ID for the resource
@@ -88,7 +88,7 @@ def exec(capacity: VirtualWorkspaceItem, args: Namespace) -> None:
         # Calling the mem_store method to get the capacity id from the name invalids the cache and performs and API call to the Fabric endpoint to get the GIUD
         try:
             capacity._id = utils_mem_store.get_capacity_id(
-                capacity.get_tenant(), capacity.get_name()
+                capacity.tenant, capacity.name
             )
             utils_mem_store.upsert_capacity_to_cache(capacity)
         except FabricCLIError as e:

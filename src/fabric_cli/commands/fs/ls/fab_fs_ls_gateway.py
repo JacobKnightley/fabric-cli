@@ -4,7 +4,7 @@
 import json
 
 from fabric_cli.client import fab_api_gateway as gateway_api
-from fabric_cli.core.fab_hiearchy import VirtualWorkspace
+from fabric_cli.core.hiearchy.fab_hiearchy import VirtualWorkspace
 from fabric_cli.utils import fab_mem_store as utils_mem_store
 from fabric_cli.utils import fab_ui as utils_ui
 
@@ -12,12 +12,9 @@ from fabric_cli.utils import fab_ui as utils_ui
 def exec(vws: VirtualWorkspace, args, show_details):
     _base_cols = ["name", "id"]
     _details_cols = ["type", "capacityId", "numberOfMemberGateways", "version"]
-    gateways = utils_mem_store.get_gateways(vws.get_tenant())
+    gateways = utils_mem_store.get_gateways(vws.tenant)
     sorted_gateways = sorted(
-        [
-            {"name": g.get_name(), "id": g.get_id(), "displayName": g.get_short_name()}
-            for g in gateways
-        ],
+        [{"name": g.name, "id": g.id, "displayName": g.short_name} for g in gateways],
         key=lambda item: item["name"],
     )
 

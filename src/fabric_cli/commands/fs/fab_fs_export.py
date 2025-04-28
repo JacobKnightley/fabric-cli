@@ -4,7 +4,7 @@
 from argparse import Namespace
 
 from fabric_cli.commands.fs.export import fab_fs_export_item as export_item
-from fabric_cli.core.fab_hiearchy import FabricElement, Item, Workspace
+from fabric_cli.core.hiearchy.fab_hiearchy import FabricElement, Item, Workspace
 from fabric_cli.utils import fab_util as utils
 
 

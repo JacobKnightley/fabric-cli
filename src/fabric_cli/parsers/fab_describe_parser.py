@@ -9,7 +9,6 @@ from fabric_cli.core import fab_commands as cmd
 from fabric_cli.core import fab_handle_context as handle_context
 from fabric_cli.core import fab_logger
 from fabric_cli.core.fab_decorators import set_command_context
-from fabric_cli.core.fab_hiearchy import FabricElement, _BaseItem
 from fabric_cli.core.fab_types import (
     FabricElementType,
     ItemType,
@@ -17,6 +16,7 @@ from fabric_cli.core.fab_types import (
     VirtualWorkspaceItemType,
     WorkspaceType,
 )
+from fabric_cli.core.hiearchy.fab_hiearchy import FabricElement, _BaseItem
 from fabric_cli.utils import fab_error_parser as utils_error_parser
 from fabric_cli.utils import fab_ui as utils_ui
 from fabric_cli.utils import fab_util as utils
@@ -54,7 +54,7 @@ def _show_commands_supported(args: Namespace) -> None:
         context = handle_context.get_command_context(args.path)
         commands = cmd.get_all_supported_commands()
         available_commands = _get_available_commands(context, commands)
-        _print_available_commands(f"{context.get_name()}", available_commands)
+        _print_available_commands(f"{context.name}", available_commands)
     except Exception as e:
         element_or_path = utils.process_nargs(args.path)
         available_elements = _get_available_elements()
@@ -77,8 +77,6 @@ def _show_commands_supported(args: Namespace) -> None:
 
 def _print_supported_commands_by_element(element_or_path: str) -> None:
     enum_class, item_type = _get_enum_type_from_string_element(element_or_path)
-
-    element_type = None
 
     if enum_class == ItemType:
         element_type = FabricElementType.ITEM

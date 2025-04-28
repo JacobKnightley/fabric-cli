@@ -18,18 +18,18 @@ from fabric_cli.commands.fs.get import fab_fs_get_onelake as get_onelake
 from fabric_cli.commands.fs.get import fab_fs_get_sparkpool as get_sparkpool
 from fabric_cli.commands.fs.get import fab_fs_get_workspace as get_workspace
 from fabric_cli.core.fab_exceptions import FabricCLIError
-from fabric_cli.core.fab_hiearchy import (
+from fabric_cli.core.fab_types import (
+    OneLakeItemType,
+    VirtualItemType,
+    VirtualWorkspaceItemType,
+)
+from fabric_cli.core.hiearchy.fab_hiearchy import (
     FabricElement,
     Item,
     OneLakeItem,
     VirtualItem,
     VirtualWorkspaceItem,
     Workspace,
-)
-from fabric_cli.core.fab_types import (
-    OneLakeItemType,
-    VirtualItemType,
-    VirtualWorkspaceItemType,
 )
 from fabric_cli.utils import fab_util as utils
 
@@ -47,7 +47,7 @@ def exec_command(args: Namespace, context: FabricElement) -> None:
     elif isinstance(context, VirtualItem):
         _get_virtual_item(context, args)
     elif isinstance(context, OneLakeItem):
-        if context.get_nested_type() == OneLakeItemType.SHORTCUT:
+        if context.nested_type == OneLakeItemType.SHORTCUT:
             get_onelake.onelake_shortcut(context, args)
         else:
             get_onelake.onelake_resource(context, args)
@@ -57,7 +57,7 @@ def exec_command(args: Namespace, context: FabricElement) -> None:
 def _get_virtual_ws_item(
     virtual_ws_item: VirtualWorkspaceItem, args: Namespace
 ) -> None:
-    match virtual_ws_item.get_item_type():
+    match virtual_ws_item.item_type:
         case VirtualWorkspaceItemType.CAPACITY:
             get_capacity.exec(virtual_ws_item, args)
         case VirtualWorkspaceItemType.DOMAIN:
@@ -72,7 +72,7 @@ def _get_virtual_ws_item(
 
 # Virtual Items
 def _get_virtual_item(virtual_item: VirtualItem, args: Namespace) -> None:
-    match virtual_item.get_item_type():
+    match virtual_item.item_type:
         case VirtualItemType.SPARK_POOL:
             get_sparkpool.exec(virtual_item, args)
         case VirtualItemType.MANAGED_PRIVATE_ENDPOINT:

@@ -4,7 +4,7 @@ from typing import Optional
 
 from fabric_cli.client import fab_api_capacity as capacity_api
 from fabric_cli.commands.fs import fab_fs as fs
-from fabric_cli.core.fab_hiearchy import VirtualWorkspaceItem
+from fabric_cli.core.hiearchy.fab_hiearchy import VirtualWorkspaceItem
 from fabric_cli.utils import fab_cmd_get_utils as utils_get
 
 
@@ -18,9 +18,9 @@ def exec(
     response = capacity_api.get_capacity(args)
     if response.status_code == 200:
         virtual_ws_item_def = json.loads(response.text)
-        virtual_ws_item_def["fabricId"] = virtual_ws_item.get_id()
+        virtual_ws_item_def["fabricId"] = virtual_ws_item.id
         utils_get.query_and_export(
-            virtual_ws_item_def, args, virtual_ws_item.get_name(), debug
+            virtual_ws_item_def, args, virtual_ws_item.name, debug
         )
 
     return virtual_ws_item_def
