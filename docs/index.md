@@ -52,8 +52,7 @@ If you’re upgrading from an earlier preview, simply run the same command with�
 | **Managed Identity** | System‑assigned                    | `fab auth login --identity`                                                                    |
 |                      | User‑assigned                      | `fab auth login --identity [-u <client_id>]`                                                     |
 
-> **Note:** Business‑to‑business (B2B) authentication is not yet supported.  
-> More details and scripts: [Auth examples](./examples/auth_examples.md)
+> For more details and scripts, see the [auth examples](./examples/auth_examples.md).
 
 
 <br/>
