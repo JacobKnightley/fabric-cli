@@ -6,11 +6,13 @@ from fabric_cli.parsers.fab_config_parser import (
 from fabric_cli.parsers.fab_fs_parser import (
     register_assign_parser,
     register_cd_parser,
+    register_cp_parser,
     register_exists_parser,
     register_export_parser,
     register_import_parser,
     register_ln_parser,
     register_ls_parser,
+    register_mv_parser,
     register_unassign_parser,
 )
 from fabric_cli.parsers.fab_labels_parser import (
@@ -21,6 +23,7 @@ parserHandlers = [
     register_labels_parser,
     register_config_parser,
     register_cd_parser,
+    register_cp_parser,
     register_exists_parser,
     register_acls_parser,
     register_export_parser,
@@ -28,6 +31,7 @@ parserHandlers = [
     register_assign_parser,
     register_ln_parser,
     register_ls_parser,
+    register_mv_parser,
     register_unassign_parser,
 ]
 

@@ -228,7 +228,7 @@ def extract_from_to_paths(
                     or isinstance(context, Item)
                     or isinstance(context, LocalPath)
                     for context in (from_context, to_context)
-                ):
+                ) or (isinstance(from_context, Workspace) and isinstance(to_context, Workspace)):
                     return from_context, to_context
             except FabricCLIError:
                 continue

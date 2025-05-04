@@ -2,23 +2,19 @@ import argparse
 import os
 from unittest.mock import patch
 
-import pytest
-
 import fabric_cli.commands.fs.fab_fs_ln as fab_ln
 import fabric_cli.commands.fs.fab_fs_ls as fab_ls
-import fabric_cli.commands.fs.fab_fs_mv as fab_mv
-from fabric_cli.commands.fs.fab_fs import extract_from_to_paths
 from fabric_cli.core import fab_constant as constant
 from fabric_cli.core import fab_handle_context as handle_context
-from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.core.fab_types import ItemType
+from tests.test_commands.commands_parser import CLIExecutor
 from tests.test_commands.conftest import mkdir
 from tests.test_commands.data.models import EntityMetadata
 
 
 class TestMV:
     def test_mv_workspace_to_workspace_success(
-        self, workspace_factory, item_factory, mock_print_done, mock_questionary_print
+        self, workspace_factory, item_factory, mock_print_done, mock_questionary_print, cli_executor: CLIExecutor
     ):
         # Setup
         ws1 = workspace_factory()
@@ -42,7 +38,7 @@ class TestMV:
             mock_confirm.return_value.ask.return_value = True
 
             # Execute command
-            mv(ws1.full_path, ws2.full_path)
+            cli_executor.exec_command(f"mv {ws1.full_path} {ws2.full_path} --force")
 
             # Clean up - update the full path of the moved items so the factory can clean them up
             notebook.full_path = os.path.join(ws2.full_path, notebook.name)
@@ -78,7 +74,7 @@ class TestMV:
             )
 
     def test_mv_item_to_item_success(
-        self, workspace_factory, item_factory, mock_print_done, mock_questionary_print
+        self, workspace_factory, item_factory, mock_print_done, mock_questionary_print, cli_executor: CLIExecutor
     ):
         # Setup
         ws1 = workspace_factory()
@@ -94,7 +90,8 @@ class TestMV:
             mock_confirm.return_value.ask.return_value = True
 
             # Execute command
-            mv(notebook.full_path, os.path.join(ws2.full_path, notebook.name))
+            target_path = os.path.join(ws2.full_path, notebook.name)
+            cli_executor.exec_command(f"mv {notebook.full_path} {target_path} --force")
 
             # Clean up - update the full path of the moved items so the factory can clean them up
             notebook.full_path = os.path.join(ws2.full_path, notebook.name)
@@ -117,7 +114,7 @@ class TestMV:
             )
 
     def test_mv_workspace_to_workspace_item_already_exists_success(
-        self, workspace_factory, item_factory, mock_print_done, mock_questionary_print
+        self, workspace_factory, item_factory, mock_print_done, mock_questionary_print, cli_executor: CLIExecutor
     ):
         # Setup
         ws1 = workspace_factory()
@@ -144,7 +141,7 @@ class TestMV:
             mock_checkbox.return_value.ask.return_value = [notebook1.name]
             mock_confirm.return_value.ask.return_value = True
 
-            mv(ws1.full_path, ws2.full_path, True)
+            cli_executor.exec_command(f"mv {ws1.full_path} {ws2.full_path} --force")
 
             # Clean up - update the full path of the moved items so the factory can clean them up
             notebook1.full_path = os.path.join(ws2.full_path, notebook1.name)
@@ -172,6 +169,7 @@ class TestMV:
     def test_mv_item_from_workspace_to_workspace_when_item_already_exists(
         self,
         workspace_factory,
+        cli_executor: CLIExecutor,
         item_factory,
         mock_print_done,
         mock_questionary_print,
@@ -198,7 +196,8 @@ class TestMV:
         with patch("questionary.confirm") as mock_confirm:
             mock_confirm.return_value.ask.return_value = True
             # Execute command
-            mv(notebook1.full_path, os.path.join(ws2.full_path, notebook1.name))
+            target_path = os.path.join(ws2.full_path, notebook1.name)
+            cli_executor.exec_command(f"mv {notebook1.full_path} {target_path} --force")
 
             # Clean up - update the full path of the moved items so the factory can clean them up
             notebook1.full_path = os.path.join(ws2.full_path, notebook1.name)
@@ -226,6 +225,8 @@ class TestMV:
     def test_mv_from_empty_workspace_failure(
         self,
         workspace_factory,
+        cli_executor: CLIExecutor,
+        assert_fabric_cli_error,
         item_factory,
         mock_print_done,
         mock_questionary_print,
@@ -242,11 +243,10 @@ class TestMV:
         with patch("questionary.confirm") as mock_confirm:
             mock_confirm.return_value.ask.return_value = False
             # Execute command
-            with pytest.raises(FabricCLIError) as excinfo:
-                mv(ws1.full_path, ws2.full_path, False)
+            cli_executor.exec_command(f"mv {ws1.full_path} {ws2.full_path}")
 
             # Assert
-            assert excinfo.value.status_code == constant.ERROR_INVALID_OPERATION
+            assert_fabric_cli_error(constant.ERROR_INVALID_OPERATION)
 
             # assert
             # ck_fab_logger_log_warning.assert_called_once()
@@ -258,6 +258,7 @@ class TestMV:
     def test_mv_item_workspace_to_workspace_no_confirmation_failure(
         self,
         workspace_factory,
+        cli_executor: CLIExecutor,
         item_factory,
         mock_print_done,
         mock_questionary_print,
@@ -277,8 +278,8 @@ class TestMV:
         with patch("questionary.confirm") as mock_confirm:
             mock_confirm.return_value.ask.return_value = False
 
-            # Execute command
-            mv(notebook1.full_path, os.path.join(ws2.full_path, notebook1.name), False)
+            target_path = os.path.join(ws2.full_path, notebook1.name)
+            cli_executor.exec_command(f"mv {notebook1.full_path} {target_path}")
 
         # assert
         assert mock_questionary_print.call_count == 0
@@ -319,54 +320,35 @@ class TestMV:
     #         ls(lakehouse1_files_full_path)
     #         assert all(shortcut_display_name not in call.args[0] for call in mock_questionary_print.mock_calls)
 
-    def test_mv_workspace_to_workspace_type_mismatch_failure(self, workspace):
-        with pytest.raises(FabricCLIError) as excinfo:
-            mv(workspace.full_path, "My workspace.Personal")
+    def test_mv_workspace_to_workspace_type_mismatch_failure(self, workspace, cli_executor: CLIExecutor, assert_fabric_cli_error):
+        target_path = "My workspace.Personal"
+        cli_executor.exec_command(f"mv {workspace.full_path} {target_path} --force")
 
         # Assert
-        assert excinfo.value.status_code == constant.ERROR_INVALID_INPUT
+        assert_fabric_cli_error(constant.ERROR_INVALID_INPUT)
 
     # TODO: https://github.com/microsoft/fabric-cli/issues/339
-    def test_mv_workspace_to_item_type_mismatch_failure(self, workspace, item_factory):
+    def test_mv_workspace_to_item_type_mismatch_failure(self, workspace, item_factory, cli_executor: CLIExecutor, assert_fabric_cli_error):
         # Setup
         notebook = item_factory(ItemType.NOTEBOOK)
 
-        with pytest.raises(FabricCLIError) as excinfo:
-            mv(workspace.full_path, notebook.full_path)
+        cli_executor.exec_command(f"mv {workspace.full_path} {notebook.full_path} --force")
 
         # Assert
-        assert excinfo.value.status_code == constant.ERROR_INVALID_INPUT
+        assert_fabric_cli_error(constant.ERROR_INVALID_INPUT)
 
-    def test_mv_item_to_item_type_mismatch_failure(self, item_factory):
+    def test_mv_item_to_item_type_mismatch_failure(self, item_factory, cli_executor: CLIExecutor, assert_fabric_cli_error):
         # Setup
         notebook = item_factory(ItemType.NOTEBOOK)
         eventhouse = item_factory(ItemType.EVENTHOUSE)
 
-        with pytest.raises(FabricCLIError) as excinfo:
-            mv(eventhouse.full_path, notebook.full_path)
+        cli_executor.exec_command(f"mv {eventhouse.full_path} {notebook.full_path} --force")
 
         # Assert
-        assert excinfo.value.status_code == constant.ERROR_INVALID_INPUT
+        assert_fabric_cli_error(constant.ERROR_INVALID_INPUT)
 
 
 # region Helper Methods
-def mv(from_path, to_path, force=True):
-    args = _build_mv_args(from_path, to_path, force)
-    from_context, to_context = extract_from_to_paths(args)
-    fab_mv.exec_command(args, from_context, to_context)
-
-
-def _build_mv_args(from_path, to_path, force):
-    return argparse.Namespace(
-        command="mv",
-        command_path="mv",
-        from_path=[from_path],
-        to_path=[to_path],
-        force=force,
-        all=False,
-    )
-
-
 def ls(path, long=False, all=False):
     args = _build_ls_args(path, long, all)
     context = handle_context.get_command_context(args.path)
