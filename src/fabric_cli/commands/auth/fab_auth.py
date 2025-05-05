@@ -171,7 +171,7 @@ def status(args: Namespace) -> None:
         try:
             token = auth.get_access_token(scope, interactive_renew=False)
         except FabricCLIError as e:
-            if e.status_code == fab_constant.ERROR_UNAUTHORIZED:
+            if e.status_code in [fab_constant.ERROR_UNAUTHORIZED, fab_constant.ERROR_AUTHENTICATION_FAILED]:
                 return {}
             else:
                 raise e
@@ -189,7 +189,7 @@ def status(args: Namespace) -> None:
         try:
             token = auth.get_access_token(scope, interactive_renew=False)
         except FabricCLIError as e:
-            if e.status_code == fab_constant.ERROR_UNAUTHORIZED:
+            if e.status_code in [fab_constant.ERROR_UNAUTHORIZED, fab_constant.ERROR_AUTHENTICATION_FAILED]:
                 return "N/A"
             else:
                 raise e

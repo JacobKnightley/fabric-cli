@@ -1,5 +1,8 @@
 # api examples
 
+> **Important**: When using interactive authentication, some `api` commands may have limited functionality. If you encounter permission issues while using certain `api` commands, consider using service principal authentication as an alternative.
+
+
 Supported commands: `fab api -h`
 
 - [Interacting with Fabric API](#interacting-with-fabric-api)

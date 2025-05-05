@@ -48,7 +48,7 @@ class FabAuth:
         self.auth_file = os.path.join(config.config_location(), "auth.json")
         self.cache_file = os.path.join(config.config_location(), "cache.bin")
 
-        self.aadPublicKey = None
+        self.aad_public_key = None
         # Reset the auth info
         self.app: msal.ClientApplication = None
         self._auth_info = {}
@@ -550,11 +550,11 @@ class FabAuth:
     def _decode_jwt_token(self, token, expected_audience=None):
         decode_options = {"verify_aud": expected_audience is not None}
         # Try using the cached public key if available
-        if self.aadPublicKey is not None:
+        if self.aad_public_key is not None:
             try:
                 payload = jwt.decode(
                     token,
-                    key=self.aadPublicKey,
+                    key=self.aad_public_key,
                     algorithms=["RS256"],
                     audience=expected_audience,
                     options=decode_options,
@@ -579,7 +579,7 @@ class FabAuth:
                 "Failed to decode JWT token.", status_code=con.ERROR_AUTHENTICATION_FAILED
             )
         # Cache the new key for future use
-        self.aadPublicKey = key
+        self.aad_public_key = key
         return payload
 
     def get_claims_from_token(self, token, claim_names):

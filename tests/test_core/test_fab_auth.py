@@ -239,7 +239,7 @@ def test_validate_jwt_token_empty():
 def test_decode_jwt_token_with_cached_key_success(monkeypatch):
     auth = FabAuth()
     # Set a valid cached key
-    auth.aadPublicKey = DUMMY_KEY_VALID
+    auth.aad_public_key = DUMMY_KEY_VALID
 
     # Patch jwt.decode to simulate successful decoding with cached key
     def fake_jwt_decode(token, key, algorithms, audience, options):
@@ -257,7 +257,7 @@ def test_decode_jwt_token_with_cached_key_success(monkeypatch):
 def test_decode_jwt_token_with_cached_key_failure_then_fetch(monkeypatch):
     auth = FabAuth()
     # Set an invalid cached key so that the first attempt fails
-    auth.aadPublicKey = DUMMY_KEY_INVALID
+    auth.aad_public_key = DUMMY_KEY_INVALID
 
     call_history = {"decode_calls": []}
 
@@ -283,14 +283,14 @@ def test_decode_jwt_token_with_cached_key_failure_then_fetch(monkeypatch):
 
     payload = auth._decode_jwt_token(DUMMY_TOKEN, expected_audience="test_audience")
     # Verify that the cached key was replaced with the new valid key
-    assert auth.aadPublicKey == DUMMY_KEY_VALID
+    assert auth.aad_public_key == DUMMY_KEY_VALID
     assert payload == DUMMY_PAYLOAD
     # Ensure that jwt.decode was first called with the invalid key, then with the fetched key
     assert call_history["decode_calls"] == [DUMMY_KEY_INVALID, DUMMY_KEY_VALID]
 
 def test_decode_jwt_token_failure_after_fetch(monkeypatch):
     auth = FabAuth()
-    auth.aadPublicKey = None  # No cached key
+    auth.aad_public_key = None  # No cached key
 
     # Patch _fetch_public_key_from_aad to return a valid key
     def fake_fetch_public_key(token):
