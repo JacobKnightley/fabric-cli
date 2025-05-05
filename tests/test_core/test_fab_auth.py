@@ -1,5 +1,6 @@
 import jwt
 import pytest
+import os
 
 from fabric_cli.core import fab_constant as con
 from fabric_cli.core.fab_auth import FabAuth
@@ -8,6 +9,7 @@ from unittest.mock import patch
 import json
 import requests
 from msal import ManagedIdentityClient, UserAssignedManagedIdentity, SystemAssignedManagedIdentity
+import tempfile
 
 @pytest.fixture(autouse=True)
 def temp_dir_fixture(monkeypatch, tmp_path):
@@ -643,3 +645,63 @@ def test_get_claims_from_token_decode_error(monkeypatch):
         auth.get_claims_from_token("dummy.token", ["sub"])
     assert exc_info.value.status_code == con.ERROR_AUTHENTICATION_FAILED
     assert exc_info.value.status_code == con.ERROR_AUTHENTICATION_FAILED
+
+def test_auth_file_cleanup_on_logout(monkeypatch):
+    """Test that auth.json file is cleaned up properly on logout"""
+    # Clear environment variables
+    clear_environment_variables(monkeypatch)
+
+    with tempfile.TemporaryDirectory() as temp_dir:
+        # Path the config.config_location to the temp_dir
+        monkeypatch.setattr(
+            "fabric_cli.core.fab_state_config.config_location", lambda: temp_dir
+        )
+        
+        auth = FabAuth()
+
+        # Create mock auth file with old FAB_AUTH_MODE configuration
+        auth.auth_file = os.path.join(temp_dir, "auth.json")
+        test_auth_data = {
+            con.FAB_TENANT_ID: "test-tenant-id",
+            con.FAB_AUTH_MODE: "user"        }
+
+        with open(auth.auth_file, "w") as f:
+            json.dump(test_auth_data, f)
+
+        # Verify auth file has content
+        with open(auth.auth_file, 'r') as f:
+            file_content = json.load(f)
+        assert file_content == test_auth_data
+
+        # Call logout
+        auth.logout()
+
+        # Verify auth file is empty
+        with open(auth.auth_file, 'r') as f:
+            file_content = json.load(f)
+        assert file_content == {}, "Auth file should be empty after logout"
+        
+def test_get_authority_url(monkeypatch):
+    """Test that _get_authority_url returns correct URL based on tenant_id presence"""
+    # Clear environment variables
+    clear_environment_variables(monkeypatch)
+
+    with tempfile.TemporaryDirectory() as temp_dir:
+        # Path the config.config_location to the temp_dir
+        monkeypatch.setattr(
+            "fabric_cli.core.fab_state_config.config_location", lambda: temp_dir
+        )
+        
+        auth = FabAuth()
+        
+        auth_file = os.path.join(temp_dir, "auth.json")
+        auth.auth_file = auth_file
+
+        # Test when no tenant_id is set
+        assert auth._get_authority_url() == con.AUTH_DEFAULT_AUTHORITY, "Should return default authority URL when no tenant_id"
+        
+        # Test with tenant_id set
+        test_tenant_id = "test-tenant-id"
+        auth.set_tenant(test_tenant_id)
+        expected_url = f"{con.AUTH_TENANT_AUTHORITY}{test_tenant_id}"
+        assert auth._get_authority_url() == expected_url, "Should return URL with tenant_id when tenant is set"

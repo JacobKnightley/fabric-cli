@@ -72,12 +72,10 @@ FAB_SPN_FEDERATED_TOKEN = "fab_spn_federated_token"
 FAB_TENANT_ID = "fab_tenant_id"
 
 FAB_REFRESH_TOKEN = "fab_refresh_token"
-FAB_AUTHORITY = "fab_authority"
 FAB_AUTH_MODE = "fab_auth_mode"
 
 AUTH_KEYS = {
     FAB_TENANT_ID: [],
-    FAB_AUTHORITY: [],
     FAB_AUTH_MODE: ["user", "service_principal", "managed_identity"],
 }
 

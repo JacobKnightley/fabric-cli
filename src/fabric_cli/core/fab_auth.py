@@ -66,9 +66,7 @@ class FabAuth:
             with open(self.auth_file, "r") as file:
                 self._auth_info = json.load(file)
         else:
-            self._auth_info = {
-                con.FAB_AUTHORITY: con.AUTH_DEFAULT_AUTHORITY,
-            }
+            self._auth_info = {}
 
     def _validate_environment_variables(self):
         # We ignore the FAB_TENANT_ID since it can be used for a user to login in a different tenant through interactive login
@@ -237,7 +235,7 @@ class FabAuth:
             elif self.get_auth_mode() == "service_principal":
                 self.app = msal.ConfidentialClientApplication(
                     client_id=self._get_auth_property(con.FAB_SPN_CLIENT_ID),
-                    authority=self._get_auth_property(con.FAB_AUTHORITY),
+                    authority=self._get_authority_url(),
                     token_cache=self.cache,
                 )
                 self._set_auth_properties(
@@ -249,7 +247,7 @@ class FabAuth:
                 # Load the cache into the MSAL application
                 self.app = msal.PublicClientApplication(
                     client_id=con.AUTH_DEFAULT_CLIENT_ID,
-                    authority=self._get_auth_property(con.FAB_AUTHORITY),
+                    authority=self._get_authority_url(),
                     token_cache=self.cache,
                     # enable the following line after broker redirect URL is added to fabric-cli app registration
                     # enable_broker_on_windows=True,
@@ -334,11 +332,9 @@ class FabAuth:
                 )
                 self.logout()
 
-            _authority = f"{con.AUTH_TENANT_AUTHORITY}{tenant_id}"
             self._set_auth_properties(
                 {
                     con.FAB_TENANT_ID: tenant_id,
-                    con.FAB_AUTHORITY: _authority,
                 }
             )
 
@@ -361,7 +357,7 @@ class FabAuth:
         self.app = msal.ConfidentialClientApplication(
             client_id=client_id,
             client_credential=credential,
-            authority=self._get_auth_property(con.FAB_AUTHORITY),
+            authority=self._get_authority_url(),
             token_cache=self.cache,
         )
         # if the client ID and secret are set and are different, then clear the existing tokens
@@ -488,9 +484,8 @@ class FabAuth:
         return token.get("access_token", None)
 
     def logout(self):
-        self._auth_info = {
-            con.FAB_AUTHORITY: con.AUTH_DEFAULT_AUTHORITY,
-        }
+        self._auth_info = {}
+
         self.app = None
 
         if os.path.exists(self.cache_file):
@@ -538,7 +533,7 @@ class FabAuth:
         return claims[claim_name]
 
     def _fetch_public_key_from_aad(self, token):
-        jwks_url = f"{self._get_auth_property(con.FAB_AUTHORITY)}/discovery/v2.0/keys"
+        jwks_url = f"{self._get_authority_url()}/discovery/v2.0/keys"
         jwks = requests.get(jwks_url).json()
         unverified_header = jwt.get_unverified_header(token)
         public_keys = {}
@@ -731,3 +726,9 @@ class FabAuth:
         fingerprint = cert.fingerprint(hashes.SHA1())
 
         return self._Cert(pem_bytes, private_key, fingerprint)
+    
+    def _get_authority_url(self):
+        tenant_id = self.get_tenant_id()
+        if tenant_id is None:
+            return con.AUTH_DEFAULT_AUTHORITY
+        return f"{con.AUTH_TENANT_AUTHORITY}{tenant_id}"
