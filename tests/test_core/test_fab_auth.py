@@ -705,3 +705,26 @@ def test_get_authority_url(monkeypatch):
         auth.set_tenant(test_tenant_id)
         expected_url = f"{con.AUTH_TENANT_AUTHORITY}{test_tenant_id}"
         assert auth._get_authority_url() == expected_url, "Should return URL with tenant_id when tenant is set"
+        
+def test_authority_url_migration(monkeypatch):
+    auth_tenant_id = "test-tenant-id"
+    clear_environment_variables(monkeypatch)
+    
+    with tempfile.TemporaryDirectory() as temp_dir:
+    
+        monkeypatch.setattr(
+            "fabric_cli.core.fab_state_config.config_location", lambda: temp_dir
+        )
+        
+        auth_data = {
+            con.FAB_AUTHORITY: con.AUTH_DEFAULT_AUTHORITY,
+            con.FAB_TENANT_ID: auth_tenant_id,
+        }
+        
+        with open(os.path.join(temp_dir, "auth.json"), "w") as f:
+            json.dump(auth_data, f)
+    
+        auth = FabAuth()
+        updated_auth_data = auth._auth_info
+        assert con.FAB_AUTHORITY not in updated_auth_data, "FAB_AUTHORITY not removed after migration"
+        assert con.FAB_TENANT_ID in updated_auth_data, "FAB_TENANT_ID removed after migration"

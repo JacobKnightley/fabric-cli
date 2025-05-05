@@ -65,6 +65,10 @@ class FabAuth:
         if os.path.exists(self.auth_file) and os.stat(self.auth_file).st_size != 0:
             with open(self.auth_file, "r") as file:
                 self._auth_info = json.load(file)
+                # remove legacy fab authority key from auth.json as it is no longer used
+                if con.FAB_AUTHORITY in self._auth_info:
+                    del self._auth_info[con.FAB_AUTHORITY]
+                    self._save_auth()  # Save changes after migration
         else:
             self._auth_info = {}
 
