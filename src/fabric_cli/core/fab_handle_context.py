@@ -229,7 +229,7 @@ def process_relative_path(
 def get_personal_workspace_name() -> str:
     """Get the personal workspace name."""
     # Personal workspace name is only available in interactive mode
-    if FabAuth().get_auth_mode() == "user":
+    if FabAuth().get_identity_type() == "user":
         # Personal workspace is the only workspace that is not in the format <name>.Workspace but <name>.Personal
         _workspaces = mem_store.get_workspaces(Context().get_tenant())
         for ws in _workspaces:

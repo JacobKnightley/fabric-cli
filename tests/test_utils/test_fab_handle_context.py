@@ -409,7 +409,7 @@ def test_get_command_context_relative_workspace(monkeypatch):
 def test_get_command_context_relative_home_workspace_spn(monkeypatch):
     mock_get_fabric_ids(monkeypatch)
 
-    monkeypatch.setattr(auth.FabAuth(), "get_auth_mode", lambda: "service_principal")
+    monkeypatch.setattr(auth.FabAuth(), "get_identity_type", lambda: "service_principal")
 
     path = "~"
     with pytest.raises(FabricCLIError) as e:
@@ -420,7 +420,7 @@ def test_get_command_context_relative_home_workspace_spn(monkeypatch):
 def test_get_command_context_relative_home_workspace_nonexistent_user(monkeypatch):
     mock_get_fabric_ids(monkeypatch)
 
-    monkeypatch.setattr(auth.FabAuth(), "get_auth_mode", lambda: "user")
+    monkeypatch.setattr(auth.FabAuth(), "get_identity_type", lambda: "user")
 
     _single_workspace_name = "My Workspace"
     _single_workspace = f"{_single_workspace_name}.Workspace"
@@ -448,7 +448,7 @@ def test_get_command_context_relative_home_workspace_nonexistent_user(monkeypatc
 def test_get_command_context_relative_home_workspace_user(monkeypatch):
     mock_get_fabric_ids(monkeypatch)
 
-    monkeypatch.setattr(auth.FabAuth(), "get_auth_mode", lambda: "user")
+    monkeypatch.setattr(auth.FabAuth(), "get_identity_type", lambda: "user")
 
     _personal_workspace = "My Workspace"
 
@@ -503,7 +503,7 @@ def test_get_command_context_relative_home_workspace_user(monkeypatch):
 def test_get_command_context_relative_invalid_home_workspace(monkeypatch):
     mock_get_fabric_ids(monkeypatch)
 
-    monkeypatch.setattr(auth.FabAuth(), "get_auth_mode", lambda: "user")
+    monkeypatch.setattr(auth.FabAuth(), "get_identity_type", lambda: "user")
 
     _personal_workspace = "My Workspace"
 

@@ -46,8 +46,9 @@ def _open_in_browser(url: str, name: str) -> None:
     utils_ui.print_grey(f"Opening '{name}' in the web browser...")
     utils_ui.print_done(f"{url}")
 
-    if FabAuth()._get_auth_property(fab_constant.FAB_AUTH_MODE) != "user":
-        fab_logger.log_error("Only supported with user authentication", COMMAND)
+    if FabAuth()._get_auth_property(fab_constant.IDENTITY_TYPE) != "user":
+        fab_logger.log_error(
+            "Only supported with user authentication", COMMAND)
         return
     else:
         upn = FabAuth().get_token_claim(fab_constant.SCOPE_FABRIC_DEFAULT, "upn")

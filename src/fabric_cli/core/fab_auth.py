@@ -65,10 +65,16 @@ class FabAuth:
         if os.path.exists(self.auth_file) and os.stat(self.auth_file).st_size != 0:
             with open(self.auth_file, "r") as file:
                 self._auth_info = json.load(file)
-                # remove legacy fab authority key from auth.json as it is no longer used
-                if con.FAB_AUTHORITY in self._auth_info:
-                    del self._auth_info[con.FAB_AUTHORITY]
-                    self._save_auth()  # Save changes after migration
+            # Migrate FAB_AUTH_MODE to IDENTITY_TYPE if it exists
+            if con.FAB_AUTH_MODE in self._auth_info:
+                self._auth_info[con.IDENTITY_TYPE] = self._auth_info[con.FAB_AUTH_MODE]
+                del self._auth_info[con.FAB_AUTH_MODE]
+                self._save_auth()
+
+            # remove legacy fab authority key from auth.json as it is no longer used
+            if con.FAB_AUTHORITY in self._auth_info:
+                del self._auth_info[con.FAB_AUTHORITY]
+                self._save_auth()  # Save changes after migration
         else:
             self._auth_info = {}
 
@@ -217,7 +223,7 @@ class FabAuth:
             persistence = self._get_persistence()
             self.cache = PersistedTokenCache(persistence)
 
-            if self.get_auth_mode() == "managed_identity":
+            if self.get_identity_type() == "managed_identity":
                 client_id = self._get_auth_property(con.FAB_SPN_CLIENT_ID)
                 if client_id:
                     managed_identity = msal.UserAssignedManagedIdentity(
@@ -233,10 +239,10 @@ class FabAuth:
                 )
                 self._set_auth_properties(
                     {
-                        con.FAB_AUTH_MODE: "managed_identity",
+                        con.IDENTITY_TYPE: "managed_identity",
                     }
                 )
-            elif self.get_auth_mode() == "service_principal":
+            elif self.get_identity_type() == "service_principal":
                 self.app = msal.ConfidentialClientApplication(
                     client_id=self._get_auth_property(con.FAB_SPN_CLIENT_ID),
                     authority=self._get_authority_url(),
@@ -244,10 +250,10 @@ class FabAuth:
                 )
                 self._set_auth_properties(
                     {
-                        con.FAB_AUTH_MODE: "service_principal",
+                        con.IDENTITY_TYPE: "service_principal",
                     }
                 )
-            elif self.get_auth_mode() == "user":
+            elif self.get_identity_type() == "user":
                 # Load the cache into the MSAL application
                 self.app = msal.PublicClientApplication(
                     client_id=con.AUTH_DEFAULT_CLIENT_ID,
@@ -257,7 +263,7 @@ class FabAuth:
                 )
                 self._set_auth_properties(
                     {
-                        con.FAB_AUTH_MODE: "user",
+                        con.IDENTITY_TYPE: "user",
                     }
                 )
         return self.app
@@ -310,20 +316,20 @@ class FabAuth:
     def get_tenant_id(self):
         return self._get_auth_property(con.FAB_TENANT_ID)
 
-    def get_auth_mode(self):
-        return self._get_auth_property(con.FAB_AUTH_MODE)
+    def get_identity_type(self):
+        return self._get_auth_property(con.IDENTITY_TYPE)
 
     def set_access_mode(self, mode, tenant_id=None):
-        if mode not in con.AUTH_KEYS[con.FAB_AUTH_MODE]:
+        if mode not in con.AUTH_KEYS[con.IDENTITY_TYPE]:
             raise FabricCLIError(
-                f"Invalid access mode: {mode}. Allowed values are: {con.AUTH_KEYS[con.FAB_AUTH_MODE]}",
+                f"Invalid access mode: {mode}. Allowed values are: {con.AUTH_KEYS[con.IDENTITY_TYPE]}",
                 status_code=con.ERROR_INVALID_ACCESS_MODE,
             )
-        if mode != self.get_auth_mode():
+        if mode != self.get_identity_type():
             self.logout()
         if tenant_id and self.get_tenant_id() != tenant_id:
             self.set_tenant(tenant_id)
-        self._set_auth_property(con.FAB_AUTH_MODE, mode)
+        self._set_auth_property(con.IDENTITY_TYPE, mode)
 
     def set_tenant(self, tenant_id):
         if tenant_id is not None:
@@ -375,7 +381,7 @@ class FabAuth:
 
         auth_properties = {
             con.FAB_SPN_CLIENT_ID: client_id,
-            con.FAB_AUTH_MODE: "service_principal",
+            con.IDENTITY_TYPE: "service_principal",
         }
         self._set_auth_properties(auth_properties)
 
@@ -403,7 +409,7 @@ class FabAuth:
         self._set_auth_properties(
             {
                 con.FAB_SPN_CLIENT_ID: client_id,
-                con.FAB_AUTH_MODE: "managed_identity",
+                con.IDENTITY_TYPE: "managed_identity",
             }
         )
 
@@ -428,10 +434,12 @@ class FabAuth:
         token = None
         env_var_token = self._get_access_token_from_env_vars_if_exist(scope)
 
-        if self._get_auth_property(con.FAB_AUTH_MODE) == "service_principal":
+        identity_type = self.get_identity_type()
+
+        if identity_type == "service_principal":
             token = self._get_app().acquire_token_for_client(scopes=scope)
 
-        elif self._get_auth_property(con.FAB_AUTH_MODE) == "managed_identity":
+        elif identity_type == "managed_identity":
             # remove the .default from the scope
             resource = scope[0].replace("/.default", "")
             try:
@@ -451,7 +459,7 @@ class FabAuth:
             token = {
                 "access_token": env_var_token,
             }
-        elif self._get_auth_property(con.FAB_AUTH_MODE) == "user":
+        elif identity_type == "user":
             # Use the cache to get the token
             accounts = self._get_app().get_accounts()
             account = None
@@ -462,7 +470,7 @@ class FabAuth:
             if (
                 token is None
                 and interactive_renew
-                and self._get_auth_property(con.FAB_AUTH_MODE) == "user"
+                and identity_type == "user"
             ):
                 token = self._get_app().acquire_token_interactive(
                     scopes=scope,

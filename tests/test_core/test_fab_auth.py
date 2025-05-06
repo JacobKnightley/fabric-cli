@@ -148,7 +148,7 @@ def test_load_pfx_certificate_with_invalid_password(monkeypatch):
 
 def test_get_access_token_user_silent_success():
     auth = FabAuth()
-    auth._auth_info = { "fab_auth_mode" : "user" }
+    auth._auth_info = { con.IDENTITY_TYPE : "user" }
     expected_token = "silent_token"
 
     with patch.object(auth, 'set_tenant', wraps=auth.set_tenant) as set_tenant_spy, \
@@ -161,7 +161,7 @@ def test_get_access_token_user_silent_success():
             
 def test_get_access_token_user_interactive_error_response_failure():
     auth = FabAuth()
-    auth._auth_info = { "fab_auth_mode" : "user" }
+    auth._auth_info = { con.IDENTITY_TYPE : "user" }
 
     with patch.object(auth, 'set_tenant', wraps=auth.set_tenant) as set_tenant_spy, \
         patch.object(auth, 'app', wraps=auth.app) as mock_app:
@@ -178,7 +178,7 @@ def test_get_access_token_user_interactive_error_response_failure():
             
 def test_get_access_token_user_interactive_success():
     auth = FabAuth()
-    auth._auth_info = { con.FAB_AUTH_MODE : "user" }
+    auth._auth_info = { con.IDENTITY_TYPE : "user" }
     expected_tenant = "tenant_id"
     expected_token = "interactive_token"
  
@@ -404,7 +404,7 @@ def test_get_token_claim_missing_claim(monkeypatch):
 def test_get_access_token_service_principal(monkeypatch):
     auth = FabAuth()
     # Force auth mode to service_principal
-    monkeypatch.setattr(auth, "_get_auth_property", lambda key: "service_principal" if key == con.FAB_AUTH_MODE else "dummy_authority")
+    monkeypatch.setattr(auth, "_get_auth_property", lambda key: "service_principal" if key == con.IDENTITY_TYPE else "dummy_authority")
     # Fake app with acquire_token_for_client method returning valid token
     class FakeApp:
         def acquire_token_for_client(self, *, scopes):
@@ -419,7 +419,7 @@ def test_get_access_token_service_principal(monkeypatch):
 def test_get_access_token_managed_identity_success(monkeypatch):
     auth = FabAuth()
     # Force auth mode to managed_identity
-    monkeypatch.setattr(auth, "_get_auth_property", lambda key: "managed_identity" if key == con.FAB_AUTH_MODE else "dummy_authority")
+    monkeypatch.setattr(auth, "_get_auth_property", lambda key: "managed_identity" if key == con.IDENTITY_TYPE else "dummy_authority")
     # Fake app with acquire_token_for_client method returning valid token
     class FakeMIApp:
         def acquire_token_for_client(self, *, resource):
@@ -432,7 +432,7 @@ def test_get_access_token_managed_identity_success(monkeypatch):
 def test_get_access_token_managed_identity_connection_error(monkeypatch):
     auth = FabAuth()
     # Force auth mode to managed_identity
-    monkeypatch.setattr(auth, "_get_auth_property", lambda key: "managed_identity" if key == con.FAB_AUTH_MODE else "dummy_authority")
+    monkeypatch.setattr(auth, "_get_auth_property", lambda key: "managed_identity" if key == con.IDENTITY_TYPE else "dummy_authority")
     # Fake app that raises ConnectionError when trying to acquire token
     class FakeMIApp:
         def acquire_token_for_client(self, *, resource):
@@ -446,7 +446,7 @@ def test_get_access_token_managed_identity_connection_error(monkeypatch):
 def test_get_access_token_managed_identity_generic_exception(monkeypatch):
     auth = FabAuth()
     # Force auth mode to managed_identity
-    monkeypatch.setattr(auth, "_get_auth_property", lambda key: "managed_identity" if key == con.FAB_AUTH_MODE else "dummy_authority")
+    monkeypatch.setattr(auth, "_get_auth_property", lambda key: "managed_identity" if key == con.IDENTITY_TYPE else "dummy_authority")
     # Fake app that raises a generic Exception
     class FakeMIApp:
         def acquire_token_for_client(self, *, resource):
@@ -463,7 +463,7 @@ def test_get_access_token_managed_identity_generic_exception(monkeypatch):
 def test_get_access_token_env_var(monkeypatch):
     auth = FabAuth()
     # Let _get_auth_property return a mode that falls into the env var branch 
-    monkeypatch.setattr(auth, "_get_auth_property", lambda key: None if key == con.FAB_AUTH_MODE else "dummy_authority")
+    monkeypatch.setattr(auth, "_get_auth_property", lambda key: None if key == con.IDENTITY_TYPE else "dummy_authority")
     # Patch _get_access_token_from_env_vars_if_exist to return a token string
     monkeypatch.setattr(auth, "_get_access_token_from_env_vars_if_exist", lambda scope: "env_token")
     token = auth.get_access_token(["dummy_scope"])
@@ -475,7 +475,7 @@ def test_get_access_token_env_var(monkeypatch):
 def test_get_access_token_user_interactive(monkeypatch):
     auth = FabAuth()
     # Force auth mode to user
-    monkeypatch.setattr(auth, "_get_auth_property", lambda key: "user" if key == con.FAB_AUTH_MODE else "dummy_authority")
+    monkeypatch.setattr(auth, "_get_auth_property", lambda key: "user" if key == con.IDENTITY_TYPE else "dummy_authority")
     # Fake app that returns empty accounts and fails silent acquisition 
     class FakeUserApp:
         def get_accounts(self):
@@ -500,7 +500,7 @@ def test_get_access_token_user_interactive(monkeypatch):
 def test_get_access_token_no_token(monkeypatch):
     auth = FabAuth()
     # Return a mode so that none of the branches produce valid token
-    monkeypatch.setattr(auth, "_get_auth_property", lambda key: "user" if key == con.FAB_AUTH_MODE else "dummy_authority")
+    monkeypatch.setattr(auth, "_get_auth_property", lambda key: "user" if key == con.IDENTITY_TYPE else "dummy_authority")
     # Fake app that returns empty accounts and silent returns None, and interactive is disabled.
     class FakeUserApp:
         def get_accounts(self):
@@ -516,7 +516,7 @@ def test_get_access_token_no_token(monkeypatch):
 def test_get_access_token_token_error(monkeypatch):
     auth = FabAuth()
     # Force auth mode to service_principal
-    monkeypatch.setattr(auth, "_get_auth_property", lambda key: "service_principal" if key == con.FAB_AUTH_MODE else "dummy_authority")
+    monkeypatch.setattr(auth, "_get_auth_property", lambda key: "service_principal" if key == con.IDENTITY_TYPE else "dummy_authority")
     # Fake app returns token with an error field
     class FakeApp:
         def acquire_token_for_client(self, *, scopes):
@@ -531,9 +531,9 @@ def test_set_access_mode_success(monkeypatch):
     """Test setting a valid access mode"""
     auth = FabAuth()
     auth.set_access_mode("user")
-    assert auth.get_auth_mode() == "user"
+    assert auth.get_identity_type() == "user"
     auth.set_access_mode("service_principal")
-    assert auth.get_auth_mode() == "service_principal"
+    assert auth.get_identity_type() == "service_principal"
 
 def test_set_access_mode_invalid(monkeypatch):
     """Test setting an invalid access mode"""
@@ -547,7 +547,7 @@ def test_set_access_mode_with_tenant(monkeypatch):
     auth = FabAuth()
     tenant_id = "12345678-1234-1234-1234-123456789012"
     auth.set_access_mode("user", tenant_id=tenant_id)
-    assert auth.get_auth_mode() == "user"
+    assert auth.get_identity_type() == "user"
     assert auth.get_tenant_id() == tenant_id
 
 def test_validate_environment_vars_managed_identity_with_secret(monkeypatch):
@@ -659,11 +659,11 @@ def test_auth_file_cleanup_on_logout(monkeypatch):
         
         auth = FabAuth()
 
-        # Create mock auth file with old FAB_AUTH_MODE configuration
+        # Create mock auth file with old IDENTITY_TYPE configuration
         auth.auth_file = os.path.join(temp_dir, "auth.json")
         test_auth_data = {
             con.FAB_TENANT_ID: "test-tenant-id",
-            con.FAB_AUTH_MODE: "user"        }
+            con.IDENTITY_TYPE: "user"        }
 
         with open(auth.auth_file, "w") as f:
             json.dump(test_auth_data, f)
@@ -706,25 +706,42 @@ def test_get_authority_url(monkeypatch):
         expected_url = f"{con.AUTH_TENANT_AUTHORITY}{test_tenant_id}"
         assert auth._get_authority_url() == expected_url, "Should return URL with tenant_id when tenant is set"
         
-def test_authority_url_migration(monkeypatch):
+def test_authority_url_migration(tmp_path):
     auth_tenant_id = "test-tenant-id"
-    clear_environment_variables(monkeypatch)
-    
-    with tempfile.TemporaryDirectory() as temp_dir:
-    
-        monkeypatch.setattr(
-            "fabric_cli.core.fab_state_config.config_location", lambda: temp_dir
-        )
-        
-        auth_data = {
-            con.FAB_AUTHORITY: con.AUTH_DEFAULT_AUTHORITY,
-            con.FAB_TENANT_ID: auth_tenant_id,
-        }
-        
-        with open(os.path.join(temp_dir, "auth.json"), "w") as f:
-            json.dump(auth_data, f)
-    
-        auth = FabAuth()
-        updated_auth_data = auth._auth_info
-        assert con.FAB_AUTHORITY not in updated_auth_data, "FAB_AUTHORITY not removed after migration"
-        assert con.FAB_TENANT_ID in updated_auth_data, "FAB_TENANT_ID removed after migration"
+    auth_data = {
+        con.FAB_AUTHORITY: con.AUTH_DEFAULT_AUTHORITY,
+        con.FAB_TENANT_ID: auth_tenant_id,
+    }
+
+    with open(os.path.join(tmp_path, "auth.json"), "w") as f:
+        json.dump(auth_data, f)
+
+    auth = FabAuth()
+    # TODO: remove _load_auth call as constructor calls it internally. Check how to patch it
+    auth.auth_file = os.path.join(tmp_path, "auth.json")
+    auth._load_auth()
+
+    updated_auth_data = auth._auth_info
+    assert updated_auth_data[con.FAB_TENANT_ID] == auth_tenant_id, "FAB_TENANT_ID removed after migration"
+    assert con.FAB_AUTHORITY not in updated_auth_data, "FAB_AUTHORITY not removed after migration"
+
+def test_auth_mode_migration(tmp_path):
+    auth_data = {
+        con.FAB_AUTHORITY: con.AUTH_DEFAULT_AUTHORITY,
+        con.FAB_AUTH_MODE: "user"
+    }
+
+    with open(os.path.join(tmp_path, "auth.json"), "w") as f:
+        json.dump(auth_data, f)
+
+    auth = FabAuth()
+    # TODO: remove _load_auth call as constructor calls it internally. Check how to patch it
+    auth.auth_file = os.path.join(tmp_path, "auth.json")
+    auth._load_auth()
+
+    updated_auth_data = auth._auth_info
+
+    assert con.IDENTITY_TYPE in updated_auth_data, "IDENTITY_TYPE missing after migration"
+    assert updated_auth_data[con.IDENTITY_TYPE] == "user", "Wrong value migrated"
+    assert con.FAB_AUTH_MODE not in updated_auth_data, "FAB_AUTH_MODE not removed after migration"
+    assert auth.get_identity_type() == "user", "get_identity_type returns wrong value after migration"
