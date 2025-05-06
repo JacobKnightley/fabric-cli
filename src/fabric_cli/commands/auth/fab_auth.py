@@ -184,6 +184,7 @@ def status(args: Namespace) -> None:
     upn = token_info.get("upn") or "N/A"
     oid = token_info.get("oid") or "N/A"
     tid = token_info.get("tid", tenant_id) or "N/A"
+    appid = token_info.get("appid") or "N/A"
 
     def __mask_token(scope):
         try:
@@ -216,6 +217,7 @@ def status(args: Namespace) -> None:
         f"""{login_status}
   - Account: {upn} ({oid})
   - Tenant ID: {tid}
+  - App ID: {appid}
   - Token (fabric/powerbi): {fabric_secret}
   - Token (storage): {storage_secret}
   - Token (azure): {azure_secret}"""
@@ -225,10 +227,4 @@ def status(args: Namespace) -> None:
 # Utils
 def _get_token_info_from_bearer_token(bearer_token: str) -> dict[str, str]:
     # https://learn.microsoft.com/en-us/entra/identity-platform/access-token-claims-reference
-
-    claims = FabAuth().get_claims_from_token(bearer_token, ['upn', 'oid', 'tid'])
-    return {
-        "upn": claims['upn'],
-        "oid": claims['oid'],
-        "tid": claims['tid'],
-    }
+    return FabAuth().get_claims_from_token(bearer_token, ["upn", "oid", "tid", "appid"])

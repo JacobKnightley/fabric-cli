@@ -641,7 +641,11 @@ class TestAuth:
         args = MagicMock()
         with patch(
             "fabric_cli.commands.auth.fab_auth._get_token_info_from_bearer_token",
-            return_value={"upn": "mocked_upn", "oid": "mocke_oid"},
+            return_value={
+                "appid": "mocked_appid",
+                "upn": "mocked_upn",
+                "oid": "mocke_oid",
+            },
         ):
             # Act
             fab_auth.status(args)
@@ -653,6 +657,9 @@ class TestAuth:
             assert any(
                 "Tenant ID" in call.args[0]
                 for call in mock_questionary_print.mock_calls
+            )
+            assert any(
+                "App ID" in call.args[0] for call in mock_questionary_print.mock_calls
             )
             assert any(
                 "Token (fabric/powerbi)" in call.args[0]
