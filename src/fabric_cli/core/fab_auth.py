@@ -253,8 +253,7 @@ class FabAuth:
                     client_id=con.AUTH_DEFAULT_CLIENT_ID,
                     authority=self._get_authority_url(),
                     token_cache=self.cache,
-                    # enable the following line after broker redirect URL is added to fabric-cli app registration
-                    # enable_broker_on_windows=True,
+                    enable_broker_on_windows=True
                 )
                 self._set_auth_properties(
                     {
@@ -468,8 +467,7 @@ class FabAuth:
                 token = self._get_app().acquire_token_interactive(
                     scopes=scope,
                     prompt="select_account",
-                    # enable after broker redirect URL is added to fabric-cli app registration
-                    # parent_window_handle=msal.PublicClientApplication.CONSOLE_WINDOW_HANDLE, 
+                    parent_window_handle=msal.PublicClientApplication.CONSOLE_WINDOW_HANDLE, 
                 )
                 if token is not None and "id_token_claims" in token:
                     self.set_tenant(token.get("id_token_claims")["tid"])

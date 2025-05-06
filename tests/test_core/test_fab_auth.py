@@ -482,7 +482,7 @@ def test_get_access_token_user_interactive(monkeypatch):
             return []
         def acquire_token_silent(self, *, scopes, account):
             return None
-        def acquire_token_interactive(self, *, scopes, prompt):
+        def acquire_token_interactive(self, *, scopes, prompt, parent_window_handle):
             return {"access_token": "user_token_interactive", "id_token_claims": {"tid": "new_tenant"}}
     monkeypatch.setattr(auth, "_get_app", lambda: FakeUserApp())
     # Patch set_tenant to simply record the tenant (we could override it and check the value)
