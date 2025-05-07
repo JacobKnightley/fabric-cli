@@ -81,12 +81,18 @@ def init(args: Namespace) -> Any:
                 )
 
                 tenant_id = utils_ui.prompt_ask("Enter tenant ID:")
-                if not tenant_id:
+                if tenant_id is None:  # User pressed CTRL+C
+                    return
+
+                if tenant_id.strip() == "":
                     fab_logger.log_error(ErrorMessages.Auth.spn_auth_missing_tenant_id())
-                    return 
+                    return
 
                 client_id = utils_ui.prompt_ask("Enter client ID:")
-                if not client_id:
+                if client_id is None:  # User pressed CTRL+C
+                    return
+
+                if client_id.strip() == "":
                     fab_logger.log_error(ErrorMessages.Auth.spn_auth_missing_client_id())
                     return
 
@@ -94,7 +100,10 @@ def init(args: Namespace) -> Any:
                     cert_path = utils_ui.prompt_ask(
                         "Enter certificate path (PEM, PKCS12 formats):"
                     )
-                    if not cert_path:
+                    if cert_path is None:  # User pressed CTRL+C
+                        return
+
+                    if cert_path.strip() == "":
                         fab_logger.log_error(ErrorMessages.Auth.spn_auth_missing_cert_path())
                         return
                     cert_password = utils_ui.prompt_password(
@@ -104,7 +113,10 @@ def init(args: Namespace) -> Any:
                     cert_path = None
                     client_secret = utils_ui.prompt_password(
                         "Enter client secret:")
-                    if not client_secret:
+                    if client_secret is None:  # User pressed CTRL+C
+                        return
+
+                    if client_secret.strip() == "":
                         fab_logger.log_error(ErrorMessages.Auth.spn_auth_missing_client_secret())
                         return
                 elif (
@@ -114,7 +126,10 @@ def init(args: Namespace) -> Any:
                     cert_path = None
                     client_secret = None
                     federated_token = utils_ui.prompt_password("Enter federated token:")
-                    if not federated_token:
+                    if federated_token is None:  # User pressed CTRL+C
+                        return
+
+                    if federated_token.strip() == "":
                         fab_logger.log_error(ErrorMessages.Auth.spn_auth_missing_federated_token())
                         return
 
