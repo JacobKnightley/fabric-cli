@@ -345,12 +345,14 @@ def workspace_factory(vcr_instance, cassette_name):
     # Keep track of all workspaces created during this test
     created_workspaces = []
 
-    def _create_workspace():
+    def _create_workspace(special_character=None):
         """
         Actually creates the workspace resource and returns an EntityMetadata object.
         """
         # Use the test's specific recording file
         generated_name = generate_random_string(vcr_instance, cassette_name)
+        if special_character:
+            generated_name += special_character
         workspace_name = f"{generated_name}.Workspace"
         workspace_path = f"/{workspace_name}"
 

@@ -2,6 +2,7 @@
 # Licensed under the EULA license.
 
 import argparse
+import html
 import re
 import sys
 
@@ -296,8 +297,9 @@ class InteractiveCLI:
             try:
                 context = Context().context
                 pwd_context = f"/{context.path.strip('/')}"
+
                 prompt_text = HTML(
-                    f"<prompt>fab</prompt><detail>:</detail><context>{pwd_context}</context><detail>$</detail> "
+                    f"<prompt>fab</prompt><detail>:</detail><context>{html.escape(pwd_context)}</context><detail>$</detail> "
                 )
 
                 user_input = self.session.prompt(
