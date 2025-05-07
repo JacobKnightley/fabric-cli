@@ -1,15 +1,16 @@
+import json
+import os
+import tempfile
+from unittest.mock import patch
+
 import jwt
 import pytest
-import os
+import requests
 
 from fabric_cli.core import fab_constant as con
 from fabric_cli.core.fab_auth import FabAuth
 from fabric_cli.core.fab_exceptions import FabricCLIError
-from unittest.mock import patch
-import json
-import requests
-from msal import ManagedIdentityClient, UserAssignedManagedIdentity, SystemAssignedManagedIdentity
-import tempfile
+
 
 @pytest.fixture(autouse=True)
 def temp_dir_fixture(monkeypatch, tmp_path):
@@ -158,14 +159,14 @@ def test_get_access_token_user_silent_success():
         token = auth.get_access_token([con.SCOPE_FABRIC_DEFAULT])
         assert token == expected_token
         set_tenant_spy.assert_not_called()
-            
+
 def test_get_access_token_user_interactive_error_response_failure():
     auth = FabAuth()
     auth._auth_info = { con.IDENTITY_TYPE : "user" }
 
     with patch.object(auth, 'set_tenant', wraps=auth.set_tenant) as set_tenant_spy, \
         patch.object(auth, 'app', wraps=auth.app) as mock_app:
-            
+
         mock_app.acquire_token_silent.return_value = None
         mock_app.acquire_token_interactive.return_value = {
             "error": "token acquisition failed"
@@ -175,7 +176,7 @@ def test_get_access_token_user_interactive_error_response_failure():
             auth.get_access_token([con.SCOPE_FABRIC_DEFAULT])
         set_tenant_spy.assert_not_called()
         mock_app.acquire_token_interactive.assert_called()
-            
+
 def test_get_access_token_user_interactive_success():
     auth = FabAuth()
     auth._auth_info = { con.IDENTITY_TYPE : "user" }
@@ -380,8 +381,9 @@ def test_get_token_claim_success(monkeypatch):
     # Patch _decode_jwt_token to return our dummy payload.
     monkeypatch.setattr(auth, "_decode_jwt_token", lambda token, expected_audience=None: dummy_payload if token == dummy_token else {})
 
-    result = auth.get_token_claim(dummy_scope, dummy_claim_name)
-    assert result == "expected_claim"
+    result = auth.get_token_claims(dummy_scope, [dummy_claim_name])
+    assert result == {"sub": "expected_claim"}
+
 
 def test_get_token_claim_missing_claim(monkeypatch):
     dummy_scope = ["dummy_scope"]
@@ -395,7 +397,7 @@ def test_get_token_claim_missing_claim(monkeypatch):
     monkeypatch.setattr(auth, "get_access_token", lambda scope, interactive_renew=False: dummy_token)
     monkeypatch.setattr(auth, "_decode_jwt_token", lambda token, expected_audience=None: dummy_payload)
 
-    result = auth.get_token_claim(dummy_scope, dummy_claim_name)
+    result = auth.get_token_claims(dummy_scope, [dummy_claim_name])
     assert result is None
 
 # -----------------------------
@@ -593,18 +595,18 @@ def test_is_token_defined_invalid_scope(monkeypatch):
 def test_get_claims_from_token_multiple_claims(monkeypatch):
     """Test getting multiple claims from a token"""
     auth = FabAuth()
-    
+
     dummy_token = "dummy.token"
     dummy_payload = {
         "sub": "123",
         "name": "Test User",
         "email": "test@example.com"
     }
-    
+
     # Mock _decode_jwt_token to return our dummy payload
     monkeypatch.setattr(auth, "_decode_jwt_token", lambda token, expected_audience=None: dummy_payload)
-    
-    claims = auth.get_claims_from_token(dummy_token, ["sub", "name", "email"])
+
+    claims = auth._get_claims_from_token(dummy_token, ["sub", "name", "email"])
     assert claims == {
         "sub": "123",
         "name": "Test User",
@@ -614,35 +616,34 @@ def test_get_claims_from_token_multiple_claims(monkeypatch):
 def test_get_claims_from_token_missing_claims(monkeypatch):
     """Test getting claims when some are missing from the token"""
     auth = FabAuth()
-    
+
     dummy_token = "dummy.token"
     dummy_payload = {
         "sub": "123",
         "name": "Test User"
     }
-    
+
     # Mock _decode_jwt_token to return our dummy payload
     monkeypatch.setattr(auth, "_decode_jwt_token", lambda token, expected_audience=None: dummy_payload)
-    
-    claims = auth.get_claims_from_token(dummy_token, ["sub", "name", "email"])
+
+    claims = auth._get_claims_from_token(dummy_token, ["sub", "name", "email"])
     assert claims == {
         "sub": "123",
         "name": "Test User",
-        "email": None
     }
 
 def test_get_claims_from_token_decode_error(monkeypatch):
     """Test getting claims when token decoding fails"""
     auth = FabAuth()
-    
+
     # Mock _decode_jwt_token to raise an exception
     def mock_decode_error(*args, **kwargs):
         raise FabricCLIError("Failed to decode token", con.ERROR_AUTHENTICATION_FAILED)
-        
+
     monkeypatch.setattr(auth, "_decode_jwt_token", mock_decode_error)
-    
+
     with pytest.raises(FabricCLIError) as exc_info:
-        auth.get_claims_from_token("dummy.token", ["sub"])
+        auth._get_claims_from_token("dummy.token", ["sub"])
     assert exc_info.value.status_code == con.ERROR_AUTHENTICATION_FAILED
     assert exc_info.value.status_code == con.ERROR_AUTHENTICATION_FAILED
 

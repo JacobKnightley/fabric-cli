@@ -528,17 +528,17 @@ def mock_get_access_token(vcr_mode):
 
 
 @pytest.fixture(autouse=True)
-def mock_get_token_claim(request, vcr_mode):
+def mock_get_token_claims(request, vcr_mode):
     # Use a marker "custom_upn" from the test node to override the default.
-    marker = request.node.get_closest_marker("token_claim")
-    token_claim = marker.args[0] if marker else "some claim"
+    marker = request.node.get_closest_marker("token_claims")
+    token_claims = marker.args[0] if marker else "some claim"
 
-    def fake_get_token_claim(scope, claim_name):
-        return token_claim
+    def fake_get_token_claims(scope, claim_names):
+        return token_claims
 
     fab_auth_instance = FabAuth()  # Singleton
     with patch.object(
-        fab_auth_instance, "get_token_claim", side_effect=fake_get_token_claim
+        fab_auth_instance, "get_token_claims", side_effect=fake_get_token_claims
     ) as mock:
         yield mock
 

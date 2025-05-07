@@ -3,6 +3,7 @@
 
 import webbrowser
 from argparse import Namespace
+from typing import Optional
 
 from fabric_cli.core import fab_constant, fab_logger, fab_state_config
 from fabric_cli.core.fab_auth import FabAuth
@@ -51,12 +52,26 @@ def _open_in_browser(url: str, name: str) -> None:
             "Only supported with user authentication", COMMAND)
         return
     else:
-        upn = FabAuth().get_token_claim(fab_constant.SCOPE_FABRIC_DEFAULT, "upn")
-        if upn:
-            separator = "&" if "?" in url else "?"
-            url = f"{url}{separator}upn={upn}"
+        claims = FabAuth().get_token_claims(
+            fab_constant.SCOPE_FABRIC_DEFAULT, ["upn", "tid"]
+        )
+
+        # Rename the "tid" key to "ctid" for the query parameter
+        if claims and "tid" in claims:
+            claims["ctid"] = claims.pop("tid")
+
+        url = _add_claims_as_query_param(url, claims)
 
         webbrowser.open_new(url)
+
+
+def _add_claims_as_query_param(url: str, claims: Optional[dict[str, str]]) -> str:
+    if claims:
+        for key, value in claims.items():
+            separator = "&" if "?" in url else "?"
+            url = f"{url}{separator}{key}={value}"
+
+    return url
 
 
 def _get_ux_experience() -> str:

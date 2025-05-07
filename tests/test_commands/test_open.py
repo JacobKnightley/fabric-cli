@@ -14,9 +14,10 @@ from fabric_cli.core.fab_types import ItemType, uri_mapping
 class TestOpen:
 
     mocked_upn = "my.upn@example.com"
+    mocked_ctid = "my.tid"
     # region Workspace
 
-    @pytest.mark.token_claim(mocked_upn)
+    @pytest.mark.token_claims({"upn": mocked_upn, "tid": mocked_ctid})
     def test_open_workspace_success(
         self, workspace, mock_webbrowser_open_new, mock_questionary_print
     ):
@@ -29,13 +30,13 @@ class TestOpen:
 
         # Assert
         mock_webbrowser_open_new.assert_called_once_with(
-            f"{constant.WEB_URI}/{workspace_id}/list?experience={constant.FAB_DEFAULT_OPEN_EXPERIENCE_FABRIC}&upn={self.mocked_upn}"
+            f"{constant.WEB_URI}/{workspace_id}/list?experience={constant.FAB_DEFAULT_OPEN_EXPERIENCE_FABRIC}&upn={self.mocked_upn}&ctid={self.mocked_ctid}"
         )
 
     # endregion
 
     # region Item
-    @pytest.mark.token_claim(mocked_upn)
+    @pytest.mark.token_claims({"upn": mocked_upn, "tid": mocked_ctid})
     def test_open_notebook_success(
         self, item_factory, mock_webbrowser_open_new, mock_questionary_print
     ):
@@ -51,7 +52,7 @@ class TestOpen:
 
         # Assert
         mock_webbrowser_open_new.assert_called_once_with(
-            f"{constant.WEB_URI}/{workspace_id}/{uri_mapping.get(ItemType.NOTEBOOK)}/{item_id}/?experience={constant.FAB_DEFAULT_OPEN_EXPERIENCE_FABRIC}&upn={self.mocked_upn}"
+            f"{constant.WEB_URI}/{workspace_id}/{uri_mapping.get(ItemType.NOTEBOOK)}/{item_id}/?experience={constant.FAB_DEFAULT_OPEN_EXPERIENCE_FABRIC}&upn={self.mocked_upn}&ctid={self.mocked_ctid}"
         )
 
     # endregion

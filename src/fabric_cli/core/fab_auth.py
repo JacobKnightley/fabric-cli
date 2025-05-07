@@ -273,7 +273,9 @@ class FabAuth:
             match scope:
                 case con.SCOPE_FABRIC_DEFAULT:
                     # this call will validate the token we got from the env var
-                    self._decode_jwt_token(os.environ["FAB_TOKEN"], con.FABRIC_TOKEN_AUDIENCE)
+                    self._decode_jwt_token(
+                        os.environ["FAB_TOKEN"], con.FABRIC_TOKEN_AUDIENCE
+                    )
                     return os.environ["FAB_TOKEN"]
                 case con.SCOPE_ONELAKE_DEFAULT:
                     # this call will validate the token we got from the env var
@@ -533,14 +535,11 @@ class FabAuth:
         config.set_config(con.FAB_DEFAULT_AZ_RESOURCE_GROUP, "")
         config.set_config(con.FAB_DEFAULT_AZ_LOCATION, "")
 
-    def get_token_claim(self, scope, claim_name):
+    def get_token_claims(
+        self, scope: list[str], claim_names: list[str]
+    ) -> Optional[dict[str, str]]:
         token = self.get_access_token(scope, interactive_renew=False)
-        return self.get_claim_from_token(token, claim_name)
-
-    def get_claim_from_token(self, token, claim_name):
-        """Get a single claim from the token by reusing get_claims_from_token"""
-        claims = self.get_claims_from_token(token, [claim_name])
-        return claims[claim_name]
+        return self._get_claims_from_token(token, claim_names)
 
     def _fetch_public_key_from_aad(self, token):
         jwks_url = f"{self._get_authority_url()}/discovery/v2.0/keys"
@@ -592,11 +591,12 @@ class FabAuth:
         self.aad_public_key = key
         return payload
 
-    def get_claims_from_token(self, token, claim_names):
+    def _get_claims_from_token(self, token, claim_names) -> Optional[dict[str, str]]:
         """Get multiple claims from the token with a single decode operation"""
         payload = self._decode_jwt_token(token)
-        return {claim_name: payload.get(claim_name) for claim_name in claim_names}
- 
+        claims = {claim_name: payload.get(claim_name) for claim_name in claim_names if payload.get(claim_name) is not None}
+        return claims or None
+
     @staticmethod
     def _verify_valid_guid_parameter(parameter_value, parameter_name):
         try:
@@ -736,7 +736,7 @@ class FabAuth:
         fingerprint = cert.fingerprint(hashes.SHA1())
 
         return self._Cert(pem_bytes, private_key, fingerprint)
-    
+
     def _get_authority_url(self):
         tenant_id = self.get_tenant_id()
         if tenant_id is None:
