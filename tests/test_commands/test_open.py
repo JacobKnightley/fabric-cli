@@ -33,6 +33,38 @@ class TestOpen:
             f"{constant.WEB_URI}/{workspace_id}/list?experience={constant.FAB_DEFAULT_OPEN_EXPERIENCE_FABRIC}&upn={self.mocked_upn}&ctid={self.mocked_ctid}"
         )
 
+    @pytest.mark.token_claims({"upn": mocked_upn, "email": "mocked_email"})
+    def test_open_workspace_without_query_param_rename_success(
+        self, workspace, mock_webbrowser_open_new, mock_questionary_print
+    ):
+        # Setup
+        get(workspace.full_path, query="id")
+        workspace_id = mock_questionary_print.call_args[0][0]
+
+        # Execute command
+        open(workspace.full_path)
+
+        # Assert
+        mock_webbrowser_open_new.assert_called_once_with(
+            f"{constant.WEB_URI}/{workspace_id}/list?experience={constant.FAB_DEFAULT_OPEN_EXPERIENCE_FABRIC}&upn={self.mocked_upn}&email=mocked_email"
+        )
+
+    @pytest.mark.token_claims({})
+    def test_open_workspace_when_claims_none_success(
+        self, workspace, mock_webbrowser_open_new, mock_questionary_print
+    ):
+        # Setup
+        get(workspace.full_path, query="id")
+        workspace_id = mock_questionary_print.call_args[0][0]
+
+        # Execute command
+        open(workspace.full_path)
+
+        # Assert
+        mock_webbrowser_open_new.assert_called_once_with(
+            f"{constant.WEB_URI}/{workspace_id}/list?experience={constant.FAB_DEFAULT_OPEN_EXPERIENCE_FABRIC}"
+        )
+
     # endregion
 
     # region Item
