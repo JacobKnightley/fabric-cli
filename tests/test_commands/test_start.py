@@ -217,6 +217,7 @@ def _build_get_args(path, output=None, query=None, verbose=False):
         output=output,
         query=[query] if query else None,
         verbose=verbose,
+        force=True,
     )
 
 

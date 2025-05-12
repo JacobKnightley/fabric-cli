@@ -17,6 +17,8 @@ from fabric_cli.commands.fs.get import (
 from fabric_cli.commands.fs.get import fab_fs_get_onelake as get_onelake
 from fabric_cli.commands.fs.get import fab_fs_get_sparkpool as get_sparkpool
 from fabric_cli.commands.fs.get import fab_fs_get_workspace as get_workspace
+from fabric_cli.core import fab_constant
+from fabric_cli.core.fab_commands import Command
 from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.core.fab_types import (
     OneLakeItemType,
@@ -31,6 +33,7 @@ from fabric_cli.core.hiearchy.fab_hiearchy import (
     VirtualWorkspaceItem,
     Workspace,
 )
+from fabric_cli.utils import fab_ui as utils_ui
 from fabric_cli.utils import fab_util as utils
 
 
@@ -43,7 +46,8 @@ def exec_command(args: Namespace, context: FabricElement) -> None:
     elif isinstance(context, VirtualWorkspaceItem):
         _get_virtual_ws_item(context, args)
     elif isinstance(context, Item):
-        get_item.exec(context, args)
+        if (_validate_sensitivity_label_warning(args, context)):
+            get_item.exec(context, args)
     elif isinstance(context, VirtualItem):
         _get_virtual_item(context, args)
     elif isinstance(context, OneLakeItem):
@@ -81,3 +85,19 @@ def _get_virtual_item(virtual_item: VirtualItem, args: Namespace) -> None:
             get_externaldatashare.exec(virtual_item, args)
         case _:
             raise FabricCLIError("Not supported")
+
+def _validate_sensitivity_label_warning(args: Namespace, item: Item) -> bool:
+    # refactor to make the condition for get item with definition in one place
+    if args.query and args.query in fab_constant.ITEM_METADATA_PROPERTIES:
+        return True
+
+    try:
+        item.check_command_support(Command.FS_EXPORT)
+    except Exception:
+        return True
+
+    if args.force:
+        utils_ui.print_warning("Item definition is retrieved without its sensitivity label")
+        return True
+    else:
+        return utils_ui.prompt_confirm("Item definition is retrieved without its sensitivity label. Are you sure?")

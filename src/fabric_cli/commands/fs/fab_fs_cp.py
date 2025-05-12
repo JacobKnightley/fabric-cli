@@ -14,6 +14,7 @@ from fabric_cli.core.hiearchy.fab_hiearchy import (
     OneLakeItem,
     Workspace,
 )
+from fabric_cli.utils import fab_ui as utils_ui
 
 
 def exec_command(
@@ -23,10 +24,12 @@ def exec_command(
 
     # Workspaces
     if isinstance(from_context, Workspace) and isinstance(to_context, Workspace):
+        _check_for_sensitivity_label_warning(args)
         cp_item.cp_bulk_items(args, from_context, to_context)
 
     # Items
     elif isinstance(from_context, Item) and isinstance(to_context, Item):
+        _check_for_sensitivity_label_warning(args)
         cp_item.cp_single_item(args, from_context, to_context)
 
     # OneLake to OneLake
@@ -51,3 +54,7 @@ def exec_command(
         raise FabricCLIError(
             fab_constant.WARNING_INVALID_PATHS, fab_constant.ERROR_NOT_SUPPORTED
         )
+
+def _check_for_sensitivity_label_warning(args: Namespace) -> None:
+    if args.force:
+        utils_ui.print_warning("Item definition is copied without its sensitivity label")

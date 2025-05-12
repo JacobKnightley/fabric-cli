@@ -15,7 +15,7 @@ from tests.test_commands.commands_parser import CLIExecutor
 
 class TestCP:
     def test_cp_workspace_to_workspace_success(
-        self, workspace_factory, item_factory, mock_print_done, mock_questionary_print, cli_executor: CLIExecutor
+        self, workspace_factory, item_factory, mock_print_done, mock_questionary_print, cli_executor: CLIExecutor, mock_print_warning
     ):
         # Setup
         ws1 = workspace_factory()
@@ -26,6 +26,7 @@ class TestCP:
 
         # Reset mock
         mock_print_done.reset_mock()
+        mock_print_warning.reset_mock()
 
         with (
             patch("questionary.checkbox") as mock_checkbox,
@@ -43,6 +44,7 @@ class TestCP:
 
             # Assert
             mock_print_done.assert_called()
+            mock_print_warning.assert_called_once()
             assert any(
                 call.args[0].startswith("2 items")
                 for call in mock_print_done.mock_calls

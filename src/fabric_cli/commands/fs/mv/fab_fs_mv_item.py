@@ -62,7 +62,11 @@ def move_bulk_items(
             item for item in supported_items if item.name in selected_items
         ]
 
-        if args.force or utils_ui.prompt_confirm():
+        # delete_from_item is true when calling move command
+        is_move_command = delete_from_item if delete_from_item is not None else False
+        confirm_message = _get_confirm_copy_move_message(is_move_command)
+
+        if args.force or utils_ui.prompt_confirm(confirm_message):
             successful_moves = 0
             from_workspace_path = args.from_path
             to_workspace_path = args.to_path
@@ -114,7 +118,8 @@ def move_single_item(
 
     # Move with definition (across workspaces supported)
     try:
-        if _confirm_move(args.force):
+        is_move_command = delete_from_item if delete_from_item is not None else False
+        if _confirm_move(args.force, is_move_command):
             item_already_exists = False
             # Check if the item already exists
             if any(
@@ -146,9 +151,10 @@ def move_single_item(
 
 
 # Utils
-def _confirm_move(bypass_confirmation: bool) -> bool:
+def _confirm_move(bypass_confirmation: bool, is_move_command: bool) -> bool:
     if not bool(bypass_confirmation):
-        return utils_ui.prompt_confirm()
+        confirm_message = _get_confirm_copy_move_message(is_move_command)
+        return utils_ui.prompt_confirm(confirm_message)
     return True
 
 
@@ -207,3 +213,10 @@ def _move_item_with_definition(
 
         if definition:
             utils_ui.print_done(f"{'Move' if delete_from_item else 'Copy'} completed")
+
+def _get_confirm_copy_move_message(is_move_command: bool) -> str:
+    confirm_message = (
+        "Item definition is moved without its sensitivity label. Are you sure?" if is_move_command == True else
+        "Item definition is copied without its sensitivity label. Are you sure?"
+    )
+    return confirm_message

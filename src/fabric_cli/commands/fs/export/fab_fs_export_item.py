@@ -63,7 +63,7 @@ def export_bulk_items(workspace: Workspace, args: Namespace) -> None:
             item for item in supported_items if item.name in selected_items
         ]
 
-        if args.force or utils_ui.prompt_confirm():
+        if args.force or utils_ui.prompt_confirm("Item definition is exported without its sensitivity label. Are you sure?"):
             successful_exports = 0
 
             for item in filtered_items:
@@ -84,7 +84,7 @@ def export_single_item(
 ) -> dict:
     item_def = {}
 
-    if args.force or utils_ui.prompt_confirm():
+    if args.force or utils_ui.prompt_confirm("Item definition is exported without its sensitivity label. Are you sure?"):
         workspace_id = item.workspace.id
         item_id = item.id
         item_type = item.item_type

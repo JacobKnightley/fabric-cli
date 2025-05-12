@@ -8,13 +8,14 @@ from fabric_cli.core.fab_types import ItemType
 class TestExport:
     # region EXPORT
     def test_export_item_success(
-        self, item_factory, cli_executor, mock_print_done, tmp_path
+        self, item_factory, cli_executor, mock_print_done, tmp_path, mock_print_warning,
     ):
         # Setup
         notebook = item_factory(ItemType.NOTEBOOK)
 
         # Reset mock
         mock_print_done.reset_mock()
+        mock_print_warning.reset_mock()
 
         # Execute command
         cli_executor.exec_command(
@@ -29,9 +30,10 @@ class TestExport:
         assert any(file.suffix == ".ipynb" for file in files)
         assert any(file.name == ".platform" for file in files)
         mock_print_done.assert_called_once()
+        mock_print_warning.assert_called_once()
 
     def test_export_item_home_directory_path_success(
-        self, item_factory, cli_executor, mock_print_done, tmp_path, monkeypatch
+        self, item_factory, cli_executor, mock_print_done, tmp_path, monkeypatch, mock_print_warning
     ):
         # Setup mock home directory
         home_dir = tmp_path / "home"
@@ -45,6 +47,7 @@ class TestExport:
 
         # Reset mock
         mock_print_done.reset_mock()
+        mock_print_warning.reset_mock()
 
         # Execute command using ~/path notation
         cli_executor.exec_command(
@@ -59,6 +62,7 @@ class TestExport:
         assert any(file.suffix == ".ipynb" for file in files)
         assert any(file.name == ".platform" for file in files)
         mock_print_done.assert_called_once()
+        mock_print_warning.assert_called_once()
 
         # Cleanup is handled automatically by tmp_path fixture
 
@@ -79,7 +83,7 @@ class TestExport:
         assert_fabric_cli_error(constant.ERROR_INVALID_PATH)
 
     def test_export_workspace_success(
-        self, item_factory, cli_executor, workspace, mock_print_done, tmp_path
+        self, item_factory, cli_executor, workspace, mock_print_done, tmp_path, mock_print_warning
     ):
         # Setup
         notebook = item_factory(ItemType.NOTEBOOK)  # item has a definition
@@ -91,6 +95,7 @@ class TestExport:
 
         # Reset mock
         mock_print_done.reset_mock()
+        mock_print_warning.reset_mock()
 
         with patch("questionary.checkbox") as mock_checkbox:
             mock_checkbox.return_value.ask.return_value = [
@@ -111,6 +116,7 @@ class TestExport:
             ]
 
             mock_print_done.assert_called()
+            mock_print_warning.assert_called_once()
             assert any(
                 call.args[0] == "2 items exported successfully"
                 for call in mock_print_done.mock_calls

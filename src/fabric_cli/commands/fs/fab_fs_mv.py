@@ -14,6 +14,7 @@ from fabric_cli.core.hiearchy.fab_hiearchy import (
     OneLakeItem,
     Workspace,
 )
+from fabric_cli.utils import fab_ui as utils_ui
 
 
 def exec_command(
@@ -24,8 +25,10 @@ def exec_command(
 
     if from_context.type == to_context.type:
         if isinstance(from_context, Workspace) and isinstance(to_context, Workspace):
+            _check_for_sensitivity_label_warning(args)
             _move_workspace_items_if_types_match(from_context, to_context, args)
         elif isinstance(from_context, Item) and isinstance(to_context, Item):
+            _check_for_sensitivity_label_warning(args)
             _move_item_if_types_match(from_context, to_context, args)
         elif isinstance(from_context, OneLakeItem) and isinstance(
             to_context, OneLakeItem
@@ -72,3 +75,7 @@ def _move_item_if_types_match(
         raise FabricCLIError(
             fab_constant.WARNING_DIFFERENT_ITEM_TYPES, fab_constant.ERROR_INVALID_INPUT
         )
+
+def _check_for_sensitivity_label_warning(args: Namespace) -> None:
+    if args.force:
+        utils_ui.print_warning("Item definition is moved without its sensitivity label")

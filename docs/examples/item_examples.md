@@ -39,31 +39,33 @@ fab:/ws1.Workspace/nb1.Notebook$ cd ../lh1.Lakehouse
 ```
 
 ### Copying an item to a workspace
-Copy an item to a workspace (same or different workspace). Use `-f` to force.
+Copy an item to a workspace (same or different workspace). Use `-f` (force flag) to override confirmation prompts, overwrite the item if already exists, and copy the item definition without its sensitivity label.
+
+> **Note**:
+> * When you copy an item definition, the sensitivity label is not a part of the definition.
+> * Some items with dependencies may not work as expected. In such cases, export the item, modify its metadata, and then re-import the updated item.
 
 ```
 # same workspace
-fab:/ws1.Workspace$ cp nb1.Notebook cp_nb1.Notebook -f
-fab:/ws1.Workspace$ cp sj1.SparkJobDefinition cp_sj1.SparkJobDefinition -f
-fab:/ws1.Workspace$ cp pip1.DataPipeline cp_pip1.DataPipeline -f
-fab:/ws1.Workspace$ cp rep1.Report cp_rep1.Report -f
-fab:/ws1.Workspace$ cp sem1.SemanticModel cp_sem1.SemanticModel -f
-fab:/ws1.Workspace$ cp kqldb1.KQLDatabase cp_kqldb1.KQLDatabase -f
-fab:/ws1.Workspace$ cp kqldh1.KQLDashboard cp_kqldh1.KQLDashboard -f
-fab:/ws1.Workspace$ cp kqlqs1.KQLQueryset cp_kqlqs1.KQLQueryset -f
-fab:/ws1.Workspace$ cp eh1.Eventhouse cp_eh1.Eventhouse -f
-fab:/ws1.Workspace$ cp evs1.Eventstream cp_evs1.Eventstream -f
-fab:/ws1.Workspace$ cp mir1.MirroredDatabase cp_mir1.MirroredDatabase -f
-fab:/ws1.Workspace$ cp ref1.Reflex cp_ref1.Reflex -f
-fab:/ws1.Workspace$ cp adf1.MountedDataFactory cp_adf1.MountedDataFactory -f
-fab:/ws1.Workspace$ cp cj1.CopyJob cp_cj1.CopyJob -f
-fab:/ws1.Workspace$ cp var1.VariableLibrary cp_var1.VariableLibrary -f
+fab:/ws1.Workspace$ cp nb1.Notebook cp_nb1.Notebook
+fab:/ws1.Workspace$ cp sj1.SparkJobDefinition cp_sj1.SparkJobDefinition
+fab:/ws1.Workspace$ cp pip1.DataPipeline cp_pip1.DataPipeline
+fab:/ws1.Workspace$ cp rep1.Report cp_rep1.Report
+fab:/ws1.Workspace$ cp sem1.SemanticModel cp_sem1.SemanticModel
+fab:/ws1.Workspace$ cp kqldb1.KQLDatabase cp_kqldb1.KQLDatabase
+fab:/ws1.Workspace$ cp kqldh1.KQLDashboard cp_kqldh1.KQLDashboard
+fab:/ws1.Workspace$ cp kqlqs1.KQLQueryset cp_kqlqs1.KQLQueryset
+fab:/ws1.Workspace$ cp eh1.Eventhouse cp_eh1.Eventhouse
+fab:/ws1.Workspace$ cp evs1.Eventstream cp_evs1.Eventstream
+fab:/ws1.Workspace$ cp mir1.MirroredDatabase cp_mir1.MirroredDatabase
+fab:/ws1.Workspace$ cp ref1.Reflex cp_ref1.Reflex
+fab:/ws1.Workspace$ cp adf1.MountedDataFactory cp_adf1.MountedDataFactory
+fab:/ws1.Workspace$ cp cj1.CopyJob cp_cj1.CopyJob
+fab:/ws1.Workspace$ cp var1.VariableLibrary cp_var1.VariableLibrary
 
 # different workspace (use relative or absolute paths)
-fab:/ws1.Workspace$ cp nb1.Notebook /ws2.Workspace/cp_nb1.Notebook -f
+fab:/ws1.Workspace$ cp nb1.Notebook /ws2.Workspace/cp_nb1.Notebook
 ```
-
-> **Note**: some items with dependencies may not work as expected. In such cases, export the item, modify its metadata, and then re-import the updated item.
 
 ### Checking if an item exists
 Verify if an item exists.
@@ -77,7 +79,9 @@ fab:/$ exists ws1.Workspace/nb1_.Notebook
 ```
 
 ### Exporting an item to Local
-Export an item to a local directory. Only items with supporting definitions are included. Use `-f` to force.
+Export an item to a local directory. Only items with supporting definitions are included. Use `-f` (force flag) to override confirmation prompts, export the item definition without its sensitivity label.
+
+> **Note**: When you export item definition, the sensitivity label is not a part of the definition. 
 
 Exportable items:
 
@@ -99,29 +103,17 @@ Exportable items:
 
 ```
 # export individual items
-fab:/ws1.Workspace$ export nb1.Notebook -o /tmp -f
-fab:/ws1.Workspace$ export sjd1.SparkJobDefinition -o /tmp -f
-fab:/ws1.Workspace$ export pip1.DataPipeline -o /tmp -f
-fab:/ws1.Workspace$ export rep1.Report -o /tmp -f
-fab:/ws1.Workspace$ export sem1.SemanticModel -o /tmp -f
-fab:/ws1.Workspace$ export kqldb1.KQLDatabase -o /tmp -f
-fab:/ws1.Workspace$ export kqlqs1.KQLQueryset -o /tmp -f
-fab:/ws1.Workspace$ export kqldh1.KQLDashboard -o /tmp -f
-fab:/ws1.Workspace$ export evh1.Eventhouse -o /tmp -f
-fab:/ws1.Workspace$ export evs1.Eventstream -o /tmp -f
-fab:/ws1.Workspace$ export mir1.MirroredDatabase -o /tmp -f
-fab:/ws1.Workspace$ export ref1.Reflex -o /tmp -f
-fab:/ws1.Workspace$ export adf1.MountedDataFactory -o /tmp -f
-fab:/ws1.Workspace$ export cj1.CopyJob -o /tmp -f
-fab:/ws1.Workspace$ export var1.VariableLibrary -o /tmp -f
+fab:/ws1.Workspace$ export nb1.Notebook -o /tmp
 ```
 
 ### Exporting an item to Lakehouse
-Export an item to `Lakehouse/Files` (use relative or absolute paths). Use `-f` to force.
+Export an item to `Lakehouse/Files` (use relative or absolute paths). Use `-f` (force flag) to override confirmation prompts, export the item definition without its sensitivity label.
+
+> **Note**: When you export item definition, the sensitivity label is not a part of the definition. 
 
 ```
 # export to lakehouse
-fab:/ws1.Workspace$ export nb1.Notebook -o /ws1.Workspace/lh1.Lakehouse/Files/export1 -f
+fab:/ws1.Workspace$ export nb1.Notebook -o /ws1.Workspace/lh1.Lakehouse/Files/export1
 ```
 
 ### Getting and querying item details
@@ -274,31 +266,33 @@ fab:/ws1.Workspace$ create wh1.Warehouse
 ```
 
 ### Moving an item to a workspace
-Move an item to a workspace (same or different workspace). Use `-f` to force. 
+Move an item to a workspace (same or different workspace). Use `-f` (force flag) to override confirmation prompts, overwrite the item if already exists, and move the item definition without its sensitivity label.
+
+> **Note**:
+> * When you move item definition, the sensitivity label is not a part of the definition.
+> * Some items with dependencies may not work as expected. In such cases, export the item, modify its metadata, and then re-import the updated item.
 
 ```
 # same workspace
-fab:/ws1.Workspace$ mv nb1.Notebook mv_nb1.Notebook -f
-fab:/ws1.Workspace$ mv sj1.SparkJobDefinition mv_sj1.SparkJobDefinition -f
-fab:/ws1.Workspace$ mv pip1.DataPipeline mv_pip1.DataPipeline -f
-fab:/ws1.Workspace$ mv rep1.Report mv_rep1.Report -f
-fab:/ws1.Workspace$ mv sem1.SemanticModel mv_sem1.SemanticModel -f
-fab:/ws1.Workspace$ mv kqldb1.KQLDatabase mv_kqldb1.KQLDatabase -f
-fab:/ws1.Workspace$ mv kqldh1.KQLDashboard mv_kqldh1.KQLDashboard -f
-fab:/ws1.Workspace$ mv kqlqs1.KQLQueryset mv_kqlqs1.KQLQueryset -f
-fab:/ws1.Workspace$ mv evh1.Eventhouse mv_evh1.Eventhouse -f
-fab:/ws1.Workspace$ mv evs1.Eventstream mv_evs1.Eventstream -f
-fab:/ws1.Workspace$ mv mir1.MirroredDatabase mv_mir1.MirroredDatabase -f
-fab:/ws1.Workspace$ mv ref1.Reflex mv_ref1.Reflex -f
-fab:/ws1.Workspace$ mv adf1.MountedDataFactory mv_adf1.MountedDataFactory -f
-fab:/ws1.Workspace$ mv cj1.CopyJob mv_cj1.CopyJob -f
-fab:/ws1.Workspace$ mv var1.VariableLibrary mv_var1.VariableLibrary -f
+fab:/ws1.Workspace$ mv nb1.Notebook mv_nb1.Notebook
+fab:/ws1.Workspace$ mv sj1.SparkJobDefinition mv_sj1.SparkJobDefinition
+fab:/ws1.Workspace$ mv pip1.DataPipeline mv_pip1.DataPipeline
+fab:/ws1.Workspace$ mv rep1.Report mv_rep1.Report
+fab:/ws1.Workspace$ mv sem1.SemanticModel mv_sem1.SemanticModel
+fab:/ws1.Workspace$ mv kqldb1.KQLDatabase mv_kqldb1.KQLDatabase
+fab:/ws1.Workspace$ mv kqldh1.KQLDashboard mv_kqldh1.KQLDashboard
+fab:/ws1.Workspace$ mv kqlqs1.KQLQueryset mv_kqlqs1.KQLQueryset
+fab:/ws1.Workspace$ mv evh1.Eventhouse mv_evh1.Eventhouse
+fab:/ws1.Workspace$ mv evs1.Eventstream mv_evs1.Eventstream
+fab:/ws1.Workspace$ mv mir1.MirroredDatabase mv_mir1.MirroredDatabase
+fab:/ws1.Workspace$ mv ref1.Reflex mv_ref1.Reflex
+fab:/ws1.Workspace$ mv adf1.MountedDataFactory mv_adf1.MountedDataFactory
+fab:/ws1.Workspace$ mv cj1.CopyJob mv_cj1.CopyJob
+fab:/ws1.Workspace$ mv var1.VariableLibrary mv_var1.VariableLibrary
 
 # different workspace (use relative or absolute paths)
-fab:/ws1.Workspace$ mv nb1.Notebook /ws2.Workspace/mv_nb1.Notebook -f
+fab:/ws1.Workspace$ mv nb1.Notebook /ws2.Workspace/mv_nb1.Notebook
 ```
-
-> **Note**: some items with dependencies may not work as expected. In such cases, export the item, modify its metadata, and then re-import the updated item.
 
 ### Opening an item in the web browser
 Open an item in the web browser. Item directories are not supported.

@@ -42,7 +42,9 @@ fab:/$ cd ~
 ```
 
 ### Copying workspace items to another one
-Copy items from one workspace to another. Only [items supported by export](./item_examples.md#exporting-an-item-to-local) are included. This works in `interactive` mode. Use `-f` to force.
+Copy items from one workspace to another. Only [items supported by export](./item_examples.md#exporting-an-item-to-local) are included. This works in `interactive` mode. Use `-f` (force flag) to override confirmation prompts, copy the item definition without its sensitivity label.
+
+> **Note**: When you copy item definition, the sensitivity label is not a part of the definition.
 
 ```
 # interactive mode, copy items from one workspace to another one
@@ -61,21 +63,25 @@ fab:/$ exists ws1_.Workspace
 ```
 
 ### Exporting workspace items to Local
-Export items from a workspace to local directory. Only [items supported by export](./item_examples.md#exporting-an-item-to-lakehouse) are included. Use `-f` to force and `-a` for all.
+Export items from a workspace to local directory. Only [items supported by export](./item_examples.md#exporting-an-item-to-lakehouse) are included. Use `-f` (force flag) to override confirmation prompts, export the item definition without its sensitivity label. Use `-a` for all.
+
+> **Note**: When you export item definition, the sensitivity label is not a part of the definition.
 
 ```
 # interactive mode
 fab:/$ export ws1.Workspace -o /tmp
 
 # export all
-fab:/$ export ws1.Workspace -o /tmp -f -a
+fab:/$ export ws1.Workspace -o /tmp -a
 
 # command_line mode
-~$ fab export ws1.Workspace -o /tmp -f -a
+~$ fab export ws1.Workspace -o /tmp -a
 ```
 
 ### Exporting workspace items to Lakehouse
-Export items from a workspace to lakehouse. Only [items supported by export](./item_examples.md#exporting-an-item-to-lakehouse) are included. Use `-f` to force and `-a` for all.
+Export items from a workspace to lakehouse. Only [items supported by export](./item_examples.md#exporting-an-item-to-lakehouse) are included. Use `-f` (force flag) to override confirmation prompts, export the item definition without its sensitivity label. Use `-a` for all.
+
+> **Note**: When you export item definition, the sensitivity label is not a part of the definition.
 
 ```
 # interactive mode
@@ -85,7 +91,7 @@ fab:/$ export ws1.Workspace -o /ws1.Workspace/lh1.Lakehouse/Files
 fab:/$ export ws1.Workspace -o /ws1.Workspace/lh1.Lakehouse/Files -a
 
 # command_line mode
-~$ fab export ws1.Workspace -o /ws1.Workspace/lh1.Lakehouse/Files -f -a
+~$ fab export ws1.Workspace -o /ws1.Workspace/lh1.Lakehouse/Files -a
 ```
 
 ### Getting and querying workspace details
@@ -150,7 +156,9 @@ fab:/$ create ws4.workspace -P capacityname=none
 ```
 
 ### Moving workspace items to another one
-Move items from one workspace to another. Only [items supported by export](./item_examples.md#exporting-an-item-to-local) are included. This works in `interactive` mode. Use `-f` to force.
+Move items from one workspace to another. Only [items supported by export](./item_examples.md#exporting-an-item-to-local) are included. This works in `interactive` mode. Use `-f` (force flag) to override confirmation prompts, move the item definition without its sensitivity label.
+
+> **Note**: When you move item definition, the sensitivity label is not a part of the definition.
 
 ```
 # interactive mode, move items from one workspace to another one

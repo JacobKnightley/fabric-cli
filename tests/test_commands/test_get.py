@@ -15,12 +15,16 @@ from tests.test_commands.data.static_test_data import get_static_data
 
 class TestGet:
     # region Workspace
-    def test_get_workspace_success(self, workspace, mock_questionary_print):
+    def test_get_workspace_success(self, workspace, mock_questionary_print, mock_print_warning):
+        # Reset mock
+        mock_print_warning.reset_mock()
+
         # Execute command
         get(workspace.full_path, query=".")
 
         # Assert
         mock_questionary_print.assert_called_once()
+        mock_print_warning.assert_not_called()
         assert "id" in mock_questionary_print.call_args[0][0]
         assert "displayName" in mock_questionary_print.call_args[0][0]
         assert workspace.display_name in mock_questionary_print.call_args[0][0]
@@ -31,32 +35,38 @@ class TestGet:
         assert "roleAssignments" in mock_questionary_print.call_args[0][0]
 
     def test_get_workspace_query_displayName_success(
-        self, workspace, mock_questionary_print
+        self, workspace, mock_questionary_print, mock_print_warning
     ):
+        # Reset mock
+        mock_print_warning.reset_mock()
+
         # Execute command
         get(workspace.full_path, query="displayName")
 
         # Assert
         mock_questionary_print.assert_called_once()
+        mock_print_warning.assert_not_called()
         assert workspace.display_name == mock_questionary_print.call_args[0][0]
 
     # endregion
 
     # region Item
     def test_get_item_lakehouse_query_all_success(
-        self, item_factory, mock_questionary_print
+        self, item_factory, mock_questionary_print, mock_print_warning
     ):
         # Setup
         lakehouse = item_factory(ItemType.LAKEHOUSE)
 
         # Reset mock
         mock_questionary_print.reset_mock()
+        mock_print_warning.reset_mock()
 
         # Execute command
-        get(lakehouse.full_path, query=".")
+        get(lakehouse.full_path, query=".", force=True)
 
         # Assert
         mock_questionary_print.assert_called_once()
+        mock_print_warning.assert_not_called() # lakehouse item is called with get item and not get item with definition
         assert lakehouse.display_name in mock_questionary_print.call_args[0][0]
 
         # Assert lakehouse extended properties are returned
@@ -65,18 +75,20 @@ class TestGet:
         assert "oneLakeFilesPath" in mock_questionary_print.call_args[0][0]
         assert "sqlEndpointProperties" in mock_questionary_print.call_args[0][0]
 
-    def test_get_item_environment_success(self, item_factory, mock_questionary_print):
+    def test_get_item_environment_success(self, item_factory, mock_questionary_print, mock_print_warning):
         # Setup
         environment = item_factory(ItemType.ENVIRONMENT)
 
         # Reset mock
         mock_questionary_print.reset_mock()
+        mock_print_warning.reset_mock()
 
         # Execute command
-        get(environment.full_path, query=".")
+        get(environment.full_path, query=".", force=True)
 
         # Assert
         mock_questionary_print.assert_called_once()
+        mock_print_warning.assert_not_called() # enironment item is called with get item and not get item with definition
         assert environment.display_name in mock_questionary_print.call_args[0][0]
 
         # Assert enviroment extended properties are returned
@@ -88,18 +100,20 @@ class TestGet:
         assert "published" in mock_questionary_print.call_args[0][0]
         assert "staging" in mock_questionary_print.call_args[0][0]
 
-    def test_get_item_mirroreddb_success(self, item_factory, mock_questionary_print):
+    def test_get_item_mirroreddb_success(self, item_factory, mock_questionary_print, mock_print_warning):
         # Setup
         mirroreddb = item_factory(ItemType.MIRRORED_DATABASE)
 
         # Reset mock
         mock_questionary_print.reset_mock()
+        mock_print_warning.reset_mock()
 
         # Execute command
-        get(mirroreddb.full_path, query=".")
+        get(mirroreddb.full_path, query=".", force=True)
 
         # Assert
         mock_questionary_print.assert_called_once()
+        mock_print_warning.assert_called_once() # MIRRORED_DATABASE is called with get item with definition
         assert mirroreddb.display_name in mock_questionary_print.call_args[0][0]
 
         # Assert mirroreddb definition is returned
@@ -266,13 +280,13 @@ class TestGet:
 
 
 # region Helper Methods
-def get(path, output=None, query=None, verbose=False):
-    args = _build_get_args(path, output, query, verbose)
+def get(path, output=None, query=None, verbose=False, force=False):
+    args = _build_get_args(path, output, query, verbose, force)
     context = handle_context.get_command_context(args.path)
     fab_get.exec_command(args, context)
 
 
-def _build_get_args(path, output=None, query=None, verbose=False):
+def _build_get_args(path, output=None, query=None, verbose=False, force=False):
     return argparse.Namespace(
         command="get",
         acls_command="get",
@@ -281,6 +295,7 @@ def _build_get_args(path, output=None, query=None, verbose=False):
         output=output,
         query=[query] if query else None,
         verbose=verbose,
+        force=force,
     )
 
 

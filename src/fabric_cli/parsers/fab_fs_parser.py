@@ -158,7 +158,11 @@ def register_mv_parser(subparsers: _SubParsersAction) -> None:
     #     help="Move all. Optional",
     # )
     mv_parser.add_argument(
-        "-f", "--force", required=False, action="store_true", help="Force. Optional"
+        "-f",
+        "--force",
+        required=False,
+        action="store_true",
+        help="Force. Optional, Overrides confirmation prompts. Moves the item definition without the sensitivity label and overwrites an item if already exists in the destination"
     )
 
     mv_parser.usage = f"{utils_error_parser.get_usage_prog(mv_parser)}"
@@ -195,7 +199,11 @@ def register_cp_parser(subparsers: _SubParsersAction) -> None:
     #     help="Copy all. Optional",
     # )
     cp_parser.add_argument(
-        "-f", "--force", required=False, action="store_true", help="Force. Optional"
+        "-f",
+        "--force",
+        required=False,
+        action="store_true",
+        help="Force. Optional, Overrides confirmation prompts. Copies the item definition without the sensitivity label and overwrites an item if already exists in the destination."
     )
 
     cp_parser.usage = f"{utils_error_parser.get_usage_prog(cp_parser)}"
@@ -286,7 +294,11 @@ def register_export_parser(subparsers: _SubParsersAction) -> None:
         help="Export all. Optional",
     )
     export_parser.add_argument(
-        "-f", "--force", required=False, action="store_true", help="Force. Optional"
+        "-f",
+        "--force",
+        required=False,
+        action="store_true",
+        help="Force. Optional, Overrides confirmation prompts. Exports the item definition without the sensitivity label"
     )
 
     export_parser.usage = f"{utils_error_parser.get_usage_prog(export_parser)}"
@@ -331,6 +343,13 @@ def register_get_parser(subparsers: _SubParsersAction) -> None:
         required=False,
         action="store_true",
         help="Verbose, show all JSON properties. Optional",
+    )
+    get_parser.add_argument(
+        "-f",
+        "--force",
+        required=False,
+        action="store_true",
+        help="Force. Optional, Overrides confirmation prompts. Gets the item definition without the sensitivity label"
     )
 
     get_parser.usage = f"{utils_error_parser.get_usage_prog(get_parser)}"

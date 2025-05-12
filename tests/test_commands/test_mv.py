@@ -14,7 +14,7 @@ from tests.test_commands.data.models import EntityMetadata
 
 class TestMV:
     def test_mv_workspace_to_workspace_success(
-        self, workspace_factory, item_factory, mock_print_done, mock_questionary_print, cli_executor: CLIExecutor
+        self, workspace_factory, item_factory, mock_print_done, mock_questionary_print, cli_executor: CLIExecutor, mock_print_warning
     ):
         # Setup
         ws1 = workspace_factory()
@@ -25,6 +25,7 @@ class TestMV:
 
         # Reset mock
         mock_print_done.reset_mock()
+        mock_print_warning.reset_mock()
 
         with (
             patch("questionary.checkbox") as mock_checkbox,
@@ -46,6 +47,7 @@ class TestMV:
 
             # Assert
             mock_print_done.assert_called()
+            mock_print_warning.assert_called_once()
             assert any(
                 call.args[0].startswith("2 items")
                 for call in mock_print_done.mock_calls
@@ -74,7 +76,7 @@ class TestMV:
             )
 
     def test_mv_item_to_item_success(
-        self, workspace_factory, item_factory, mock_print_done, mock_questionary_print, cli_executor: CLIExecutor
+        self, workspace_factory, item_factory, mock_print_done, mock_questionary_print, cli_executor: CLIExecutor, mock_print_warning
     ):
         # Setup
         ws1 = workspace_factory()
@@ -84,6 +86,7 @@ class TestMV:
 
         # Reset mock
         mock_print_done.reset_mock()
+        mock_print_warning.reset_mock()
 
         with patch("questionary.confirm") as mock_confirm:
 
@@ -98,6 +101,7 @@ class TestMV:
 
             # Assert
             mock_print_done.assert_called()
+            mock_print_warning.assert_called_once()
 
             mock_questionary_print.reset_mock()
             ls(ws1.full_path)
