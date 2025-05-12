@@ -44,7 +44,7 @@ API_USER_AGENT_TEST = "ms-fabric-cli-test"
 WEB_URI = "https://app.powerbi.com/groups"
 
 # Versioning
-FAB_VERSION = "1.0.0rc1"  # change pyproject.toml version too, this must be aligned
+FAB_VERSION = "1.0.0rc2"  # change pyproject.toml version too, this must be aligned
 
 # Scopes
 SCOPE_FABRIC_DEFAULT = ["https://analysis.windows.net/powerbi/api/.default"]
@@ -73,7 +73,7 @@ FAB_TENANT_ID = "fab_tenant_id"
 
 FAB_REFRESH_TOKEN = "fab_refresh_token"
 IDENTITY_TYPE = "identity_type"
-FAB_AUTH_MODE = "fab_auth_mode" # Kept for backward compatibility
+FAB_AUTH_MODE = "fab_auth_mode"  # Kept for backward compatibility
 FAB_AUTHORITY = "fab_authority"
 
 AUTH_KEYS = {
