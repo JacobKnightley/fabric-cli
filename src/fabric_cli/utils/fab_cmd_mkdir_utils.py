@@ -597,17 +597,17 @@ def get_connection_config_from_params(payload, con_type, con_type_def, params):
     provided_cred_params = params.get("credentialdetails", {})
     provided_cred_params.pop("type")
     # Get the single sign on type, use None as default
-    singleSignOnType = provided_cred_params.get("singleSignOnType", "None")
+    singleSignOnType = provided_cred_params.get("singlesignontype", "None")
     # Remove if present
-    if "singleSignOnType" in provided_cred_params:
-        provided_cred_params.pop("singleSignOnType")
+    if "singlesignontype" in provided_cred_params:
+        provided_cred_params.pop("singlesignontype")
     # Any as default (first tries Encrypted and fallbacks to NotEncrypted)
-    encryption = provided_cred_params.get("connectionEncryption", "Any")
-    if "connectionEncryption" in provided_cred_params:
-        provided_cred_params.pop("connectionEncryption")
-    skipTestConnection = provided_cred_params.get("skipTestConnection", False)
-    if "skipTestConnection" in provided_cred_params:
-        provided_cred_params.pop("skipTestConnection")
+    encryption = provided_cred_params.get("connectionencryption", "Any")
+    if "connectionencryption" in provided_cred_params:
+        provided_cred_params.pop("connectionencryption")
+    skipTestConnection = provided_cred_params.get("skiptestconnection", False)
+    if "skiptestconnection" in provided_cred_params:
+        provided_cred_params.pop("skiptestconnection")
 
     connection_params = _validate_credential_params(cred_type, provided_cred_params)
 
