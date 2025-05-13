@@ -65,7 +65,11 @@ fab:/$ exists ws1_.Workspace
 ### Exporting workspace items to Local
 Export items from a workspace to local directory. Only [items supported by export](./item_examples.md#exporting-an-item-to-lakehouse) are included. Use `-f` (force flag) to override confirmation prompts, export the item definition without its sensitivity label. Use `-a` for all.
 
-> **Note**: When you export item definition, the sensitivity label is not a part of the definition.
+> **Note**: 
+> * When you export item definition, the sensitivity label is not a part of the definition.
+> * **In Windows**, attempting to export an item with a name containing any of the following characters: `\` `/` `:` `*` `?` `"` `<` `>` `|`
+ will result in an error, as these are invalid in file names. To proceed, ensure the item name excludes these invalid characters before exporting. You can do this by providing a new, valid name directly in the output path. <br>
+For example: export ws1.Workspace/n?1.Notebook -o /tmp/n1.Notebook
 
 ```
 # interactive mode
