@@ -468,7 +468,7 @@ def _execute_command(args, subparsers, parser):
 
 
 def _print_version(args=None):
-    utils_ui.print(f"fab version {__version__} (2025)")
+    utils_ui.print(f"fab version {__version__} (05-2025)")
     utils_ui.print("https://aka.ms/fabric-cli/release-notes")
 
 
