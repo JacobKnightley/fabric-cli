@@ -1,16 +1,51 @@
 # Environment Variables and Settings
 
-### Environment variables
+### Environment Variables
 
-`FAB_TOKEN`, `FAB_TOKEN_ONELAKE`, `FAB_TOKEN_AZURE`, `FAB_TENANT_ID`: authentication tokens and tenant ID for API requests. Setting this avoids being prompted to authenticate and takes precedence over previously stored credentials.
+The CLI supports multiple authentication modes through environment variables. When environment variables are properly configured, authentication happens using these environment variables without requiring an explicit login. It is important to choose one authentication mode at a time and to provide all required variables for that mode.
 
-`FAB_SPN_CLIENT_ID`, `FAB_SPN_CLIENT_SECRET`, `FAB_TENANT_ID`: service principal client ID, client secret and tenant ID for Fabric API requests. Setting this avoids being prompted to authenticate and takes precedence over previously stored credentials.
+* **Authentication Tokens**
 
-`FAB_SPN_CLIENT_ID`, `FAB_SPN_CERT_PATH`, `FAB_SPN_CERT_PASSWORD` (optional), `FAB_TENANT_ID`: service principal client ID, certificate path, certificate password (optional) and tenant ID for Fabric API requests. Setting this avoids being prompted to authenticate and takes precedence over previously stored credentials.
+  | Environment Variable | Description |
+  |-------------------|-------------|
+  | `FAB_TOKEN` | Authentication token for Fabric |
+  | `FAB_TOKEN_ONELAKE` | Authentication token for OneLake |
+  | `FAB_TOKEN_AZURE` | Authentication token for Azure |
+  | `FAB_TENANT_ID` | Tenant ID |
 
-`FAB_SPN_CLIENT_ID`, `FAB_SPN_FEDERATED_TOKEN`, `FAB_TENANT_ID`: service principal client ID, federated token and tenant ID for Fabric API requests. Setting this avoids being prompted to authenticate and takes precedence over previously stored credentials.
+  > **Note**: You must refresh these tokens before they expire, as the CLI does not automatically refresh them.
 
-`FAB_MANAGED_IDENTITY` (values: `true`, `1`), (optional) `FAB_SPN_CLIENT_ID`: Enable Managed Identity authentication, optionally passing the service principal client ID for User Assigned Managed Identity. If not set, defaults to System Assigned. Setting this avoids being prompted to authenticate and takes precedence over previously stored credentials.
+* **Service Principal with Secret**
+
+  | Environment Variable | Description |
+  |-------------------|-------------|
+  | `FAB_SPN_CLIENT_ID` | Service principal client ID |
+  | `FAB_SPN_CLIENT_SECRET` | Service principal client secret |
+  | `FAB_TENANT_ID` | Tenant ID |
+
+* **Service Principal with Certificate**
+
+  | Environment Variable | Description |
+  |-------------------|-------------|
+  | `FAB_SPN_CLIENT_ID` | Service principal client ID |
+  | `FAB_SPN_CERT_PATH` | Certificate path |
+  | `FAB_SPN_CERT_PASSWORD` | Certificate password (optional) |
+  | `FAB_TENANT_ID` | Tenant ID |
+
+* **Service Principal with Federated Token**
+
+  | Environment Variable | Description |
+  |-------------------|-------------|
+  | `FAB_SPN_CLIENT_ID` | Service principal client ID |
+  | `FAB_SPN_FEDERATED_TOKEN` | Federated token |
+  | `FAB_TENANT_ID` | Tenant ID |
+
+* **Managed Identity**
+
+  | Environment Variable | Description |
+  |-------------------|-------------|
+  | `FAB_MANAGED_IDENTITY` | Enable Managed Identity auth (values: `true`, `1`) |
+  | `FAB_SPN_CLIENT_ID` | Service principal client ID (optional, for User Assigned) |
 
 
 ### Settings
@@ -44,12 +79,11 @@ The Fabric CLI maintains several files in the user's home directory under `.conf
 | `config.json`       | Contains non-sensitive CLI configuration settings and preferences.                                                        |
 | `auth.json`         | Maintains CLI authentication non-sensitive information                                                                  |
 
-
 ### Caching
 
 The Fabric CLI provides two types of caching for better experience and security:
 
-* **Token caching**: Tokens are managed via Microsoft Authentication Library (MSAL) extensions. By default the tokens are securely encrypted and stored as in the user’s home directory under `.config/fab/cache.bin` file. The platforms that support encryption are: Windows, MacOS and Linux. Maintain caution when handling or sharing this file, especially on systems without encryption support.
+* **Token caching**: Tokens are managed via Microsoft Authentication Library (MSAL) extensions. By default the tokens are securely encrypted and stored as in the user's home directory under `.config/fab/cache.bin` file. The platforms that support encryption are: Windows, MacOS and Linux. Maintain caution when handling or sharing this file, especially on systems without encryption support.
 
 * **HTTP response caching**: Certain endpoints are cached by default to diminish network traffic and improve overall responsiveness.
 
