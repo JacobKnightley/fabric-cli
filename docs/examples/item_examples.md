@@ -117,7 +117,9 @@ fab:/ws1.Workspace$ export nb1.Notebook -o /ws1.Workspace/lh1.Lakehouse/Files/ex
 ```
 
 ### Getting and querying item details
-Retrieve and query item details with `-q` ([JMESPath](https://jmespath.org/) query). Output the result to a local path or `Lakehouse/Files` with `-o`. Use `v` to show all JSON properties (e.g. for reports).
+Retrieve and query item details with `-q` ([JMESPath](https://jmespath.org/) query). Output the result to a local path or `Lakehouse/Files` with `-o`. Use `v` to show all JSON properties (e.g. for reports). Use `-f` (force flag) to override confirmation prompts, get the item definition without its sensitivity label.
+
+> **Note**: When you get item definition, the sensitivity label is not a part of the definition.
 
 Unsupported items:
 
