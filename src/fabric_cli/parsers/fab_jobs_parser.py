@@ -97,7 +97,7 @@ def register_parser(subparsers: _SubParsersAction) -> None:
         "-i", "--input", nargs="+", help="JSON payload, inline or path. Optional"
     )
     run_parser.add_argument(
-        "--timeout", metavar="", help="Timeout in seconds. Optional"
+        "--timeout", metavar="", help="Timeout in seconds. Optional", type=int
     )
 
     run_parser.usage = f"{utils_error_parser.get_usage_prog(run_parser)}"
