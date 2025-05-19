@@ -63,6 +63,36 @@ def test_search():
     _result = jmespath.search(_data, _expression)
     assert _result == None
 
+    # ------------------------------------------------------------------
+    # Binary-content scenarios
+    _data = {
+        "key": "value",
+        "binary": b"\x00\xff",
+        "list": [b"\x01\x02", 1]
+    }
+
+    # No expression → path discovery
+    _expression = None
+    _result = jmespath.search(_data, _expression)
+    assert _result == "key\nbinary\nlist[0]\nlist[1]"
+
+    # Directly selecting the bytes field
+    _expression = "binary"
+    _result = jmespath.search(_data, _expression)
+    # bytes are not JSON-serialisable; search() falls back to str(result)
+    assert _result == "b'\\x00\\xff'"
+
+    # Selecting the list that contains a bytes element
+    _expression = "list"
+    _result = jmespath.search(_data, _expression)
+    # dumps() redacts bytes inside collections
+    assert _result == '[\n  "__REDACTED__bytes__",\n  1\n]'
+
+    # Selecting the entire data
+    _expression = "."
+    _result = jmespath.search(_data, _expression)
+    assert _result == '{\n  "key": "value",\n  "binary": "__REDACTED__bytes__",\n  "list": [\n    "__REDACTED__bytes__",\n    1\n  ]\n}'
+
 
 def test_replace():
 
