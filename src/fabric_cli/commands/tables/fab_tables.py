@@ -29,7 +29,7 @@ def schema_command(args: Namespace) -> None:
 @handle_exceptions()
 @set_command_context()
 def load_command(args: Namespace) -> None:
-    context = handle_context.get_command_context(args.path)
+    context = handle_context.get_command_context(args.path, raise_error=False)
     context.check_command_support(Command.TABLE_LOAD)
     assert isinstance(context, OneLakeItem)
     args.wait = True
