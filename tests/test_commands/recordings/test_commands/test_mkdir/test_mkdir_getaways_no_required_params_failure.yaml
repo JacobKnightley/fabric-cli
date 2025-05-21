@@ -11,7 +11,7 @@ interactions:
       Content-Type:
       - application/json
       User-Agent:
-      - ms-fabric-cli-test/0.1.10
+      - ms-fabric-cli-test/1.0.0
     method: GET
     uri: https://api.fabric.microsoft.com/v1/gateways
   response:
@@ -166,6 +166,16 @@ interactions:
         "fabric-cli", "subnetName": "cli-vnet-gw", "resourceGroupName": "fabric-cli-tests",
         "subscriptionId": "b31abcb5-3b4c-4d34-9904-544330153631"}, "inactivityMinutesBeforeSleep":
         30, "numberOfMemberGateways": 1, "id": "f5b4f5fa-bf52-4c98-88ec-a304e42fd25e",
+        "type": "VirtualNetwork"}, {"displayName": "fabcliy3i033dksd", "capacityId":
+        "64793b60-b7d2-470e-b35e-8c29a2434af9", "virtualNetworkAzureResource": {"virtualNetworkName":
+        "fabric-cli", "subnetName": "cli-vnet-gw", "resourceGroupName": "fabric-cli-tests",
+        "subscriptionId": "b31abcb5-3b4c-4d34-9904-544330153631"}, "inactivityMinutesBeforeSleep":
+        30, "numberOfMemberGateways": 1, "id": "eca8e361-2e38-4da0-893a-62cbc9a4eb80",
+        "type": "VirtualNetwork"}, {"displayName": "fabclijet6ud4wyv", "capacityId":
+        "64793b60-b7d2-470e-b35e-8c29a2434af9", "virtualNetworkAzureResource": {"virtualNetworkName":
+        "fabric-cli", "subnetName": "cli-vnet-gw", "resourceGroupName": "fabric-cli-tests",
+        "subscriptionId": "b31abcb5-3b4c-4d34-9904-544330153631"}, "inactivityMinutesBeforeSleep":
+        30, "numberOfMemberGateways": 1, "id": "036e4b39-b538-4db4-bf17-ebba3683c25c",
         "type": "VirtualNetwork"}]}'
     headers:
       Access-Control-Expose-Headers:
@@ -175,15 +185,15 @@ interactions:
       Content-Encoding:
       - gzip
       Content-Length:
-      - '1366'
+      - '1435'
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Mon, 21 Apr 2025 14:33:35 GMT
+      - Mon, 19 May 2025 08:49:31 GMT
       Pragma:
       - no-cache
       RequestId:
-      - 5667c766-dcf9-448f-badf-eaf34894a90a
+      - 54bde817-3ca4-4bf8-b50e-73a616e3d9f4
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:

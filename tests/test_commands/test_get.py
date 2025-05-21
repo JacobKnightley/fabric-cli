@@ -15,12 +15,12 @@ from tests.test_commands.data.static_test_data import get_static_data
 
 class TestGet:
     # region Workspace
-    def test_get_workspace_success(self, workspace, mock_questionary_print, mock_print_warning):
+    def test_get_workspace_success(self, workspace, cli_executor, mock_questionary_print, mock_print_warning):
         # Reset mock
         mock_print_warning.reset_mock()
 
         # Execute command
-        get(workspace.full_path, query=".")
+        cli_executor.exec_command(f"get {workspace.full_path} --query .")
 
         # Assert
         mock_questionary_print.assert_called_once()
@@ -35,13 +35,13 @@ class TestGet:
         assert "roleAssignments" in mock_questionary_print.call_args[0][0]
 
     def test_get_workspace_query_displayName_success(
-        self, workspace, mock_questionary_print, mock_print_warning
+        self, workspace, cli_executor, mock_questionary_print, mock_print_warning
     ):
         # Reset mock
         mock_print_warning.reset_mock()
 
         # Execute command
-        get(workspace.full_path, query="displayName")
+        cli_executor.exec_command(f"get {workspace.full_path} --query displayName")
 
         # Assert
         mock_questionary_print.assert_called_once()
@@ -52,7 +52,7 @@ class TestGet:
 
     # region Item
     def test_get_item_lakehouse_query_all_success(
-        self, item_factory, mock_questionary_print, mock_print_warning
+        self, item_factory, cli_executor, mock_questionary_print, mock_print_warning
     ):
         # Setup
         lakehouse = item_factory(ItemType.LAKEHOUSE)
@@ -62,7 +62,7 @@ class TestGet:
         mock_print_warning.reset_mock()
 
         # Execute command
-        get(lakehouse.full_path, query=".", force=True)
+        cli_executor.exec_command(f"get {lakehouse.full_path} --query . --force")
 
         # Assert
         mock_questionary_print.assert_called_once()
@@ -75,7 +75,7 @@ class TestGet:
         assert "oneLakeFilesPath" in mock_questionary_print.call_args[0][0]
         assert "sqlEndpointProperties" in mock_questionary_print.call_args[0][0]
 
-    def test_get_item_environment_success(self, item_factory, mock_questionary_print, mock_print_warning):
+    def test_get_item_environment_success(self, item_factory, cli_executor, mock_questionary_print, mock_print_warning):
         # Setup
         environment = item_factory(ItemType.ENVIRONMENT)
 
@@ -84,7 +84,7 @@ class TestGet:
         mock_print_warning.reset_mock()
 
         # Execute command
-        get(environment.full_path, query=".", force=True)
+        cli_executor.exec_command(f"get {environment.full_path} --query . --force")
 
         # Assert
         mock_questionary_print.assert_called_once()
@@ -100,7 +100,7 @@ class TestGet:
         assert "published" in mock_questionary_print.call_args[0][0]
         assert "staging" in mock_questionary_print.call_args[0][0]
 
-    def test_get_item_mirroreddb_success(self, item_factory, mock_questionary_print, mock_print_warning):
+    def test_get_item_mirroreddb_success(self, item_factory, cli_executor, mock_questionary_print, mock_print_warning):
         # Setup
         mirroreddb = item_factory(ItemType.MIRRORED_DATABASE)
 
@@ -109,7 +109,7 @@ class TestGet:
         mock_print_warning.reset_mock()
 
         # Execute command
-        get(mirroreddb.full_path, query=".", force=True)
+        cli_executor.exec_command(f"get {mirroreddb.full_path} --query . --force")
 
         # Assert
         mock_questionary_print.assert_called_once()
@@ -127,10 +127,10 @@ class TestGet:
     # endregion
 
     # region OneLake
-    def test_get_onelake_success(self, item_factory, mock_questionary_print):
+    def test_get_onelake_success(self, item_factory, cli_executor, mock_questionary_print):
         # Execute command
         lakehouse = item_factory(ItemType.LAKEHOUSE)
-        get(f"{lakehouse.full_path}/Files", query=".")
+        cli_executor.exec_command(f"get {lakehouse.full_path}/Files --query .")
 
         # Assert
         mock_questionary_print.assert_called()
@@ -139,7 +139,7 @@ class TestGet:
         )
 
     def test_get_onelake_shortcut_success(
-        self, item_factory, workspace, mock_questionary_print
+        self, item_factory, workspace, cli_executor, mock_questionary_print
     ):
         # Setup
         lakehouse1 = item_factory(ItemType.LAKEHOUSE)
@@ -156,7 +156,7 @@ class TestGet:
         mock_questionary_print.reset_mock()
 
         # Execute command
-        get(shortcut_path, query=".")
+        cli_executor.exec_command(f"get {shortcut_path} --query .")
 
         # Assert
         mock_questionary_print.assert_called_once()
@@ -178,10 +178,12 @@ class TestGet:
 
     # region Virtual Workspaces
     def test_get_virtual_workspace_capacity_query_all_success(
-        self, mock_questionary_print
+        self, cli_executor, mock_questionary_print
     ):
         # Execute command
-        get(f"/.capacities/{get_static_data().capacity.name}.Capacity", query=".")
+        cli_executor.exec_command(
+            f"get /.capacities/{get_static_data().capacity.name}.Capacity --query ."
+        )
 
         # Assert
         mock_questionary_print.assert_called()
@@ -192,7 +194,7 @@ class TestGet:
         )
 
     def test_get_virtual_workspace_domain_success(
-        self, virtual_workspace_item_factory, mock_questionary_print
+        self, virtual_workspace_item_factory, cli_executor, mock_questionary_print
     ):
         # Setup
         domain = virtual_workspace_item_factory(VirtualWorkspaceType.DOMAIN)
@@ -201,7 +203,7 @@ class TestGet:
         mock_questionary_print.reset_mock()
 
         # Execute command
-        get(domain.full_path, query=".")
+        cli_executor.exec_command(f"get {domain.full_path} --query .")
 
         # Assert
         mock_questionary_print.assert_called_once()
@@ -216,7 +218,7 @@ class TestGet:
 
     # region Virtual Items
     def test_get_virtual_item_sparkpool(
-        self, virtual_item_factory, mock_questionary_print
+        self, virtual_item_factory, cli_executor, mock_questionary_print
     ):
         # Setup
         sparkpool = virtual_item_factory(VirtualItemContainerType.SPARK_POOL)
@@ -225,14 +227,14 @@ class TestGet:
         mock_questionary_print.reset_mock()
 
         # Execute command
-        get(sparkpool.full_path, query=".")
+        cli_executor.exec_command(f"get {sparkpool.full_path} --query .")
 
         # Assert
         mock_questionary_print.assert_called_once()
         assert sparkpool.display_name in mock_questionary_print.call_args[0][0]
 
     def test_get_virtual_item_managed_private_endpoint(
-        self, virtual_item_factory, mock_questionary_print
+        self, virtual_item_factory, cli_executor, mock_questionary_print
     ):
         # Setup
         managed_private_endpoint = virtual_item_factory(
@@ -243,7 +245,7 @@ class TestGet:
         mock_questionary_print.reset_mock()
 
         # Execute command
-        get(managed_private_endpoint.full_path, query=".")
+        cli_executor.exec_command(f"get {managed_private_endpoint.full_path} --query .")
 
         # Assert
         mock_questionary_print.assert_called_once()
@@ -256,7 +258,7 @@ class TestGet:
         time.sleep(120)
 
     def test_get_virtual_item_external_data_share(
-        self, virtual_item_factory, mock_questionary_print, mock_fab_logger_log_warning
+        self, virtual_item_factory, cli_executor, mock_questionary_print, mock_fab_logger_log_warning
     ):
         # Setup
         external_data_share = virtual_item_factory(
@@ -268,7 +270,7 @@ class TestGet:
         mock_fab_logger_log_warning.reset_mock()
 
         # Execute command
-        get(external_data_share.full_path, query=".")
+        cli_executor.exec_command(f"get {external_data_share.full_path} --query .")
 
         # Assert
         # Verify call to get was made

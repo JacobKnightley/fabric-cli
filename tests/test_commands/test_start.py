@@ -2,13 +2,11 @@ import argparse
 import time
 from unittest.mock import patch
 
-import pytest
 import fabric_cli.commands.fs.fab_fs_get as fab_get
 import fabric_cli.commands.fs.fab_fs_start as fab_start
 import fabric_cli.commands.fs.fab_fs_stop as fab_stop
 from fabric_cli.core import fab_constant as constant
 from fabric_cli.core import fab_handle_context as handle_context
-from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.core.fab_types import ItemType, VirtualWorkspaceType
 
 
@@ -17,6 +15,7 @@ class TestStart:
     def test_start_capacity_success(
         self,
         virtual_workspace_item_factory,
+        cli_executor,
         setup_config_values_for_capacity,
         mock_print_done,
         mock_questionary_print,
@@ -29,7 +28,7 @@ class TestStart:
         mock_print_done.reset_mock()
 
         # Execute command
-        start(capacity.full_path)
+        cli_executor.exec_command(f"start {capacity.full_path} --force")
 
         # Assert
         mock_print_done.assert_called_once()
@@ -46,6 +45,7 @@ class TestStart:
         self,
         virtual_workspace_item_factory,
         setup_config_values_for_capacity,
+        cli_executor,
         mock_print_done,
         mock_questionary_print,
         mock_print_warning
@@ -60,8 +60,9 @@ class TestStart:
 
         with patch("questionary.confirm") as mock_confirm:
             mock_confirm.return_value.ask.return_value = True
+
             # Execute command
-            start(capacity.full_path, force=False)
+            cli_executor.exec_command(f"start {capacity.full_path}")
 
         # Assert
         mock_print_done.assert_called_once()
@@ -77,6 +78,7 @@ class TestStart:
     def test_start_capacity_without_force_cancel_operation_success(
         self,
         virtual_workspace_item_factory,
+        cli_executor,
         setup_config_values_for_capacity,
         mock_print_done,
         mock_questionary_print,
@@ -94,8 +96,9 @@ class TestStart:
         with patch("questionary.confirm") as mock_confirm:
             # Simulate user cancel the operation
             mock_confirm.return_value.ask.return_value = False
+
             # Execute command
-            start(capacity.full_path, force=False)
+            cli_executor.exec_command(f"start {capacity.full_path}")
 
         # Assert
         mock_print_warning.assert_called_once()
@@ -114,17 +117,17 @@ class TestStart:
         assert '"state": "Paused"' in mock_questionary_print.call_args[0][0]
 
     def test_start_capacity_already_active_failure(
-        self, virtual_workspace_item_factory, setup_config_values_for_capacity
+        self, virtual_workspace_item_factory, cli_executor, assert_fabric_cli_error, setup_config_values_for_capacity
     ):
         # Setup
         capacity = virtual_workspace_item_factory(VirtualWorkspaceType.CAPACITY)
 
         # Execute command
-        with pytest.raises(FabricCLIError) as e:
-            start(capacity.full_path)
+
+        cli_executor.exec_command(f"start {capacity.full_path} --force")
 
         # Assert
-        assert e.value.status_code == constant.ERROR_ALREADY_RUNNING
+        assert_fabric_cli_error(constant.ERROR_ALREADY_RUNNING)
 
     # endregion
 
@@ -132,6 +135,7 @@ class TestStart:
     def test_start_mirrored_db_success(
         self,
         item_factory,
+        cli_executor,
         mock_print_done,
         mock_questionary_confirm,
         mock_questionary_print,
@@ -140,10 +144,11 @@ class TestStart:
         mirrored_db = item_factory(ItemType.MIRRORED_DATABASE)
         mock_print_done.reset_mock()
 
-        # Execute command
         # TODO: delete this line after mirrored db fix the API GAP for Create
         time.sleep(60)
-        start(mirrored_db.full_path)
+
+        # Execute command
+        cli_executor.exec_command(f"start {mirrored_db.full_path} --force")
 
         # Assert
         mock_print_done.assert_called_once()
@@ -158,7 +163,7 @@ class TestStart:
         mock_questionary_print.assert_called_once()
         assert '"status": "Running"' in mock_questionary_print.call_args[0][0]
 
-    def test_start_mirrored_db_already_active_failure(self, item_factory):
+    def test_start_mirrored_db_already_active_failure(self, item_factory, cli_executor, assert_fabric_cli_error):
         # Setup
         mirrored_db = item_factory(ItemType.MIRRORED_DATABASE)
         # TODO: delete this line after mirrored db fix the API GAP for Create
@@ -167,12 +172,12 @@ class TestStart:
 
         # The status is Initializing, so we need to wait until it is Running
         time.sleep(30)
+
         # Execute command
-        with pytest.raises(FabricCLIError) as e:
-            start(mirrored_db.full_path)
+        cli_executor.exec_command(f"start {mirrored_db.full_path} --force")
 
         # Assert
-        assert e.value.status_code == constant.ERROR_ALREADY_RUNNING
+        assert_fabric_cli_error(constant.ERROR_ALREADY_RUNNING)
 
     # endregion
 

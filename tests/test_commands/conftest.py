@@ -189,7 +189,7 @@ def assert_fabric_cli_error(mock_fab_logger_log_error):
             error_call.args[0].message != None
         ), "expected error message to not be None"
         if expected_message is not None:
-            assert error_call.args[0].message == expected_message
+            assert expected_message in error_call.args[0].message
 
     return _assert_fabric_cli_error
 

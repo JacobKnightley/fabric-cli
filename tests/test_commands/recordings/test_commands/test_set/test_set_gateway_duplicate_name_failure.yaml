@@ -11,7 +11,7 @@ interactions:
       Content-Type:
       - application/json
       User-Agent:
-      - ms-fabric-cli-test/0.1.10
+      - ms-fabric-cli-test/1.0.0
     method: GET
     uri: https://api.fabric.microsoft.com/v1/gateways
   response:
@@ -166,6 +166,11 @@ interactions:
         "fabric-cli", "subnetName": "cli-vnet-gw", "resourceGroupName": "fabric-cli-tests",
         "subscriptionId": "b31abcb5-3b4c-4d34-9904-544330153631"}, "inactivityMinutesBeforeSleep":
         30, "numberOfMemberGateways": 1, "id": "f5b4f5fa-bf52-4c98-88ec-a304e42fd25e",
+        "type": "VirtualNetwork"}, {"displayName": "fabcliy3i033dksd", "capacityId":
+        "64793b60-b7d2-470e-b35e-8c29a2434af9", "virtualNetworkAzureResource": {"virtualNetworkName":
+        "fabric-cli", "subnetName": "cli-vnet-gw", "resourceGroupName": "fabric-cli-tests",
+        "subscriptionId": "b31abcb5-3b4c-4d34-9904-544330153631"}, "inactivityMinutesBeforeSleep":
+        30, "numberOfMemberGateways": 1, "id": "eca8e361-2e38-4da0-893a-62cbc9a4eb80",
         "type": "VirtualNetwork"}]}'
     headers:
       Access-Control-Expose-Headers:
@@ -175,15 +180,15 @@ interactions:
       Content-Encoding:
       - gzip
       Content-Length:
-      - '1366'
+      - '1401'
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Mon, 21 Apr 2025 13:37:54 GMT
+      - Mon, 19 May 2025 06:24:53 GMT
       Pragma:
       - no-cache
       RequestId:
-      - 29f08265-ac20-42e7-a464-6345483d8ab6
+      - 68f1fba2-c392-4499-b85b-f8e8e7bdb3c2
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -209,7 +214,7 @@ interactions:
       Content-Type:
       - application/json
       User-Agent:
-      - ms-fabric-cli-test/0.1.10
+      - ms-fabric-cli-test/1.0.0
     method: GET
     uri: https://api.fabric.microsoft.com/v1/capacities
   response:
@@ -224,24 +229,25 @@ interactions:
         {"id": "738bfc7b-790d-4792-8279-08ffc06a6fda", "displayName": "fabcli08f4kkfv8i",
         "sku": "F2", "region": "West Europe", "state": "Inactive"}, {"id": "64ee055e-0b8b-4770-91f8-9c6fcc90b203",
         "displayName": "Trial-20250210T100058Z-1afak0-COE66foVrvivDZg", "sku": "FT1",
-        "region": "West Europe", "state": "Active"}, {"id": "64793b60-b7d2-470e-b35e-8c29a2434af9",
-        "displayName": "fabriccli", "sku": "F16", "region": "West Europe", "state":
-        "Active"}, {"id": "8a7ff913-7419-47b7-99e7-9d97087cc5dc", "displayName": "fabcliumv332otm4",
-        "sku": "F2", "region": "West Europe", "state": "Active"}, {"id": "679bacb5-ad98-49b4-8fa1-8f8c78d13aba",
-        "displayName": "fabclitzzocuqrod", "sku": "F2", "region": "West Europe", "state":
-        "Active"}, {"id": "57803e50-7616-48b7-8a94-11659a9668a4", "displayName": "fabclitxsdd1kmiz",
-        "sku": "F2", "region": "West Europe", "state": "Active"}, {"id": "20b6f944-a1ca-4223-96fa-fe4ffd66cdb2",
-        "displayName": "fabcliob595v588l", "sku": "F2", "region": "West Europe", "state":
-        "Active"}, {"id": "eb6fef16-4f16-4666-bb89-213b42578bb1", "displayName": "fabclild4h17zm7z",
-        "sku": "F4", "region": "West Europe", "state": "Active"}, {"id": "edec9fcc-1c09-49b1-ac32-489632e546f5",
-        "displayName": "fabclikmvqixu3yd", "sku": "F2", "region": "West Europe", "state":
-        "Active"}, {"id": "7a86cf6d-ec3f-4271-9146-6e4300757b95", "displayName": "fabcli7rfr0s717i",
-        "sku": "F4", "region": "West Europe", "state": "Active"}, {"id": "c645c750-70ac-4a8d-801c-f9d483d9eb82",
-        "displayName": "fabcli5z6rexwx5q", "sku": "F4", "region": "West Europe", "state":
-        "Active"}, {"id": "8c46ac08-f61a-48b1-8dce-ebb72ec30ed1", "displayName": "erandomcapacity",
-        "sku": "F4", "region": "West Europe", "state": "Active"}, {"id": "bcfca9d6-82cc-4f39-b824-bd06ab35e145",
-        "displayName": "Premium Per User - Reserved", "sku": "PP3", "region": "West
-        Europe", "state": "Active"}]}'
+        "region": "West Europe", "state": "Active"}, {"id": "e385cc26-1d7a-400e-a1d0-ce2b90b8a2c2",
+        "displayName": "testtestalon", "sku": "A2", "region": "West Europe", "state":
+        "Active"}, {"id": "64793b60-b7d2-470e-b35e-8c29a2434af9", "displayName": "fabriccli",
+        "sku": "F16", "region": "West Europe", "state": "Active"}, {"id": "8a7ff913-7419-47b7-99e7-9d97087cc5dc",
+        "displayName": "fabcliumv332otm4", "sku": "F2", "region": "West Europe", "state":
+        "Active"}, {"id": "679bacb5-ad98-49b4-8fa1-8f8c78d13aba", "displayName": "fabclitzzocuqrod",
+        "sku": "F2", "region": "West Europe", "state": "Active"}, {"id": "57803e50-7616-48b7-8a94-11659a9668a4",
+        "displayName": "fabclitxsdd1kmiz", "sku": "F2", "region": "West Europe", "state":
+        "Active"}, {"id": "20b6f944-a1ca-4223-96fa-fe4ffd66cdb2", "displayName": "fabcliob595v588l",
+        "sku": "F2", "region": "West Europe", "state": "Active"}, {"id": "eb6fef16-4f16-4666-bb89-213b42578bb1",
+        "displayName": "fabclild4h17zm7z", "sku": "F4", "region": "West Europe", "state":
+        "Active"}, {"id": "edec9fcc-1c09-49b1-ac32-489632e546f5", "displayName": "fabclikmvqixu3yd",
+        "sku": "F2", "region": "West Europe", "state": "Active"}, {"id": "7a86cf6d-ec3f-4271-9146-6e4300757b95",
+        "displayName": "fabcli7rfr0s717i", "sku": "F4", "region": "West Europe", "state":
+        "Active"}, {"id": "c645c750-70ac-4a8d-801c-f9d483d9eb82", "displayName": "fabcli5z6rexwx5q",
+        "sku": "F4", "region": "West Europe", "state": "Active"}, {"id": "8c46ac08-f61a-48b1-8dce-ebb72ec30ed1",
+        "displayName": "erandomcapacity", "sku": "F4", "region": "West Europe", "state":
+        "Active"}, {"id": "bcfca9d6-82cc-4f39-b824-bd06ab35e145", "displayName": "Premium
+        Per User - Reserved", "sku": "PP3", "region": "West Europe", "state": "Active"}]}'
     headers:
       Access-Control-Expose-Headers:
       - RequestId
@@ -250,15 +256,15 @@ interactions:
       Content-Encoding:
       - gzip
       Content-Length:
-      - '760'
+      - '804'
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Mon, 21 Apr 2025 13:37:59 GMT
+      - Mon, 19 May 2025 06:24:58 GMT
       Pragma:
       - no-cache
       RequestId:
-      - cb8a6075-804c-483f-ae12-e0c71a2e78d3
+      - 61bdf57b-e986-43c4-98bb-04603ca01faf
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -284,7 +290,7 @@ interactions:
       Content-Type:
       - application/json
       User-Agent:
-      - ms-fabric-cli-test/0.1.10
+      - ms-fabric-cli-test/1.0.0
     method: GET
     uri: https://management.azure.com/subscriptions?api-version=2022-12-01
   response:
@@ -304,7 +310,7 @@ interactions:
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Mon, 21 Apr 2025 13:37:59 GMT
+      - Mon, 19 May 2025 06:24:59 GMT
       Expires:
       - '-1'
       Pragma:
@@ -316,15 +322,15 @@ interactions:
       X-Content-Type-Options:
       - nosniff
       X-MSEdge-Ref:
-      - 'Ref A: E310C3942F3C41B08CD1893A56EAEA3A Ref B: MRS211050619025 Ref C: 2025-04-21T13:38:00Z'
+      - 'Ref A: 71B97AC86DA5413596E6280D71FECB13 Ref B: MRS211050313039 Ref C: 2025-05-19T06:24:59Z'
       x-ms-correlation-request-id:
-      - e8422972-e52d-44c8-8a11-6f0310d6cad4
+      - 780e67fa-b15a-4095-94e8-f984e8f6bfaa
       x-ms-ratelimit-remaining-tenant-reads:
       - '249'
       x-ms-request-id:
-      - e8422972-e52d-44c8-8a11-6f0310d6cad4
+      - 780e67fa-b15a-4095-94e8-f984e8f6bfaa
       x-ms-routing-request-id:
-      - ISRAELCENTRAL:20250421T133800Z:e8422972-e52d-44c8-8a11-6f0310d6cad4
+      - ISRAELCENTRAL:20250519T062459Z:780e67fa-b15a-4095-94e8-f984e8f6bfaa
     status:
       code: 200
       message: OK
@@ -340,47 +346,52 @@ interactions:
       Content-Type:
       - application/json
       User-Agent:
-      - ms-fabric-cli-test/0.1.10
+      - ms-fabric-cli-test/1.0.0
     method: GET
     uri: https://management.azure.com/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/providers/Microsoft.Network/virtualNetworks?api-version=2024-05-01
   response:
     body:
       string: '{"value": [{"name": "fabric-cli", "id": "/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/resourceGroups/fabric-cli-tests/providers/Microsoft.Network/virtualNetworks/fabric-cli",
-        "etag": "W/\"d2de5cbd-d306-436a-9c6c-1985f4dec0c5\"", "type": "Microsoft.Network/virtualNetworks",
+        "etag": "W/\"acbc0ef3-779d-4004-86fa-a99e785adbac\"", "type": "Microsoft.Network/virtualNetworks",
         "location": "westeurope", "tags": {}, "properties": {"provisioningState":
         "Succeeded", "resourceGuid": "eb220674-96a8-459c-a139-923b4218c802", "addressSpace":
         {"addressPrefixes": ["10.0.0.0/16"]}, "privateEndpointVNetPolicies": "Disabled",
         "subnets": [{"name": "default", "id": "/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/resourceGroups/fabric-cli-tests/providers/Microsoft.Network/virtualNetworks/fabric-cli/subnets/default",
-        "etag": "W/\"d2de5cbd-d306-436a-9c6c-1985f4dec0c5\"", "properties": {"provisioningState":
+        "etag": "W/\"acbc0ef3-779d-4004-86fa-a99e785adbac\"", "properties": {"provisioningState":
         "Succeeded", "addressPrefixes": ["10.0.0.0/24"], "ipConfigurations": [{"id":
-        "/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/resourceGroups/FABRIC-CLI-TESTS/providers/Microsoft.Network/networkInterfaces/TEST-FABRIC-CLI-MI52_Z1/ipConfigurations/IPCONFIG1"}],
+        "/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/resourceGroups/FABRIC-CLI-TESTS/providers/Microsoft.Network/networkInterfaces/CLI-TEST-VM331_Z1/ipConfigurations/IPCONFIG1"}],
         "delegations": [], "privateEndpointNetworkPolicies": "Disabled", "privateLinkServiceNetworkPolicies":
         "Enabled"}, "type": "Microsoft.Network/virtualNetworks/subnets"}, {"name":
         "cli-vnet-gw", "id": "/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/resourceGroups/fabric-cli-tests/providers/Microsoft.Network/virtualNetworks/fabric-cli/subnets/cli-vnet-gw",
-        "etag": "W/\"d2de5cbd-d306-436a-9c6c-1985f4dec0c5\"", "properties": {"provisioningState":
+        "etag": "W/\"acbc0ef3-779d-4004-86fa-a99e785adbac\"", "properties": {"provisioningState":
         "Succeeded", "addressPrefixes": ["10.0.2.0/24"], "serviceAssociationLinks":
         [{"name": "PowerPlatformSAL", "id": "/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/resourceGroups/fabric-cli-tests/providers/Microsoft.Network/virtualNetworks/fabric-cli/subnets/cli-vnet-gw/serviceAssociationLinks/PowerPlatformSAL",
-        "etag": "W/\"d2de5cbd-d306-436a-9c6c-1985f4dec0c5\"", "type": "Microsoft.Network/virtualNetworks/subnets/serviceAssociationLinks",
+        "etag": "W/\"acbc0ef3-779d-4004-86fa-a99e785adbac\"", "type": "Microsoft.Network/virtualNetworks/subnets/serviceAssociationLinks",
         "properties": {"provisioningState": "Succeeded", "linkedResourceType": "Microsoft.PowerPlatform/vnetaccesslinks",
         "enabledForArmDeployments": false, "allowDelete": false, "subnetId": "00000000-0000-0000-0000-000000000000",
         "locations": []}}], "serviceEndpoints": [{"provisioningState": "Succeeded",
         "service": "Microsoft.Sql", "locations": ["westeurope"]}], "delegations":
         [{"name": "Microsoft.PowerPlatform/vnetaccesslinks", "id": "/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/resourceGroups/fabric-cli-tests/providers/Microsoft.Network/virtualNetworks/fabric-cli/subnets/cli-vnet-gw/delegations/Microsoft.PowerPlatform/vnetaccesslinks",
-        "etag": "W/\"d2de5cbd-d306-436a-9c6c-1985f4dec0c5\"", "properties": {"provisioningState":
+        "etag": "W/\"acbc0ef3-779d-4004-86fa-a99e785adbac\"", "properties": {"provisioningState":
         "Succeeded", "serviceName": "Microsoft.PowerPlatform/vnetaccesslinks", "actions":
         ["Microsoft.Network/virtualNetworks/subnets/join/action"]}, "type": "Microsoft.Network/virtualNetworks/subnets/delegations"}],
         "privateEndpointNetworkPolicies": "Disabled", "privateLinkServiceNetworkPolicies":
+        "Enabled"}, "type": "Microsoft.Network/virtualNetworks/subnets"}, {"name":
+        "AzureBastionSubnet", "id": "/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/resourceGroups/fabric-cli-tests/providers/Microsoft.Network/virtualNetworks/fabric-cli/subnets/AzureBastionSubnet",
+        "etag": "W/\"acbc0ef3-779d-4004-86fa-a99e785adbac\"", "properties": {"provisioningState":
+        "Succeeded", "addressPrefix": "10.0.1.0/26", "ipConfigurations": [{"id": "/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/resourceGroups/FABRIC-CLI-TESTS/providers/Microsoft.Network/bastionHosts/FABRIC-CLI-BASTION/bastionHostIpConfigurations/IPCONF"}],
+        "delegations": [], "privateEndpointNetworkPolicies": "Disabled", "privateLinkServiceNetworkPolicies":
         "Enabled"}, "type": "Microsoft.Network/virtualNetworks/subnets"}], "virtualNetworkPeerings":
         [], "enableDdosProtection": false}}]}'
     headers:
       Cache-Control:
       - no-cache
       Content-Length:
-      - '3013'
+      - '3706'
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Mon, 21 Apr 2025 13:38:00 GMT
+      - Mon, 19 May 2025 06:25:00 GMT
       Expires:
       - '-1'
       Pragma:
@@ -392,21 +403,21 @@ interactions:
       X-Content-Type-Options:
       - nosniff
       X-MSEdge-Ref:
-      - 'Ref A: F3F5ABD23E1048E0BD12D450D6615A42 Ref B: MRS211050619049 Ref C: 2025-04-21T13:38:00Z'
+      - 'Ref A: 8AED75EFF8284289A85CC7A20C4609AF Ref B: MRS211050315053 Ref C: 2025-05-19T06:25:00Z'
       x-ms-arm-service-request-id:
-      - a2cdb18a-fa0a-4494-8140-55fa7e9cd6d3
+      - d852a4a9-f0d4-4f59-983c-49c6dbc79712
       x-ms-correlation-request-id:
-      - 63def477-e7af-4511-af7c-22760b0156c0
+      - 18ef1fd8-886e-4cd9-89a5-96946312a70f
       x-ms-original-request-ids:
-      - e760c9b4-44e5-4342-9af1-73a0f7976664
+      - bd9c9ee4-5bf6-47d4-a891-11fee1a56da9
       x-ms-ratelimit-remaining-subscription-global-reads:
       - '3749'
       x-ms-ratelimit-remaining-subscription-reads:
       - '249'
       x-ms-request-id:
-      - 63def477-e7af-4511-af7c-22760b0156c0
+      - 18ef1fd8-886e-4cd9-89a5-96946312a70f
       x-ms-routing-request-id:
-      - ISRAELCENTRAL:20250421T133801Z:63def477-e7af-4511-af7c-22760b0156c0
+      - ISRAELCENTRAL:20250519T062500Z:18ef1fd8-886e-4cd9-89a5-96946312a70f
     status:
       code: 200
       message: OK
@@ -428,7 +439,7 @@ interactions:
       Content-Type:
       - application/json
       User-Agent:
-      - ms-fabric-cli-test/0.1.10
+      - ms-fabric-cli-test/1.0.0
     method: POST
     uri: https://api.fabric.microsoft.com/v1/gateways
   response:
@@ -437,7 +448,7 @@ interactions:
         "virtualNetworkAzureResource": {"virtualNetworkName": "fabric-cli", "subnetName":
         "cli-vnet-gw", "resourceGroupName": "fabric-cli-tests", "subscriptionId":
         "b31abcb5-3b4c-4d34-9904-544330153631"}, "inactivityMinutesBeforeSleep": 30,
-        "numberOfMemberGateways": 1, "id": "144854ea-16a3-4105-8b0a-94257a2ff337",
+        "numberOfMemberGateways": 1, "id": "360248c3-2b63-4b43-b8db-53399035b450",
         "type": "VirtualNetwork"}'
     headers:
       Access-Control-Expose-Headers:
@@ -451,13 +462,13 @@ interactions:
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Mon, 21 Apr 2025 13:38:09 GMT
+      - Mon, 19 May 2025 06:25:08 GMT
       Location:
-      - https://api.fabric.microsoft.com/v1/gateways/144854ea-16a3-4105-8b0a-94257a2ff337
+      - https://api.fabric.microsoft.com/v1/gateways/360248c3-2b63-4b43-b8db-53399035b450
       Pragma:
       - no-cache
       RequestId:
-      - 4a2f8712-cb38-469f-95fc-11bc0947ed92
+      - 132d16d3-e450-4043-9353-b41f9c85b8a9
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -483,7 +494,7 @@ interactions:
       Content-Type:
       - application/json
       User-Agent:
-      - ms-fabric-cli-test/0.1.10
+      - ms-fabric-cli-test/1.0.0
     method: GET
     uri: https://api.fabric.microsoft.com/v1/gateways
   response:
@@ -638,11 +649,16 @@ interactions:
         "fabric-cli", "subnetName": "cli-vnet-gw", "resourceGroupName": "fabric-cli-tests",
         "subscriptionId": "b31abcb5-3b4c-4d34-9904-544330153631"}, "inactivityMinutesBeforeSleep":
         30, "numberOfMemberGateways": 1, "id": "f5b4f5fa-bf52-4c98-88ec-a304e42fd25e",
+        "type": "VirtualNetwork"}, {"displayName": "fabcliy3i033dksd", "capacityId":
+        "64793b60-b7d2-470e-b35e-8c29a2434af9", "virtualNetworkAzureResource": {"virtualNetworkName":
+        "fabric-cli", "subnetName": "cli-vnet-gw", "resourceGroupName": "fabric-cli-tests",
+        "subscriptionId": "b31abcb5-3b4c-4d34-9904-544330153631"}, "inactivityMinutesBeforeSleep":
+        30, "numberOfMemberGateways": 1, "id": "eca8e361-2e38-4da0-893a-62cbc9a4eb80",
         "type": "VirtualNetwork"}, {"displayName": "fabcli000001", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9",
         "virtualNetworkAzureResource": {"virtualNetworkName": "fabric-cli", "subnetName":
         "cli-vnet-gw", "resourceGroupName": "fabric-cli-tests", "subscriptionId":
         "b31abcb5-3b4c-4d34-9904-544330153631"}, "inactivityMinutesBeforeSleep": 30,
-        "numberOfMemberGateways": 1, "id": "144854ea-16a3-4105-8b0a-94257a2ff337",
+        "numberOfMemberGateways": 1, "id": "360248c3-2b63-4b43-b8db-53399035b450",
         "type": "VirtualNetwork"}]}'
     headers:
       Access-Control-Expose-Headers:
@@ -652,15 +668,15 @@ interactions:
       Content-Encoding:
       - gzip
       Content-Length:
-      - '1400'
+      - '1436'
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Mon, 21 Apr 2025 13:38:09 GMT
+      - Mon, 19 May 2025 06:25:09 GMT
       Pragma:
       - no-cache
       RequestId:
-      - a6446f91-621a-4509-8dc9-0a11e7bc91a1
+      - aecf141c-e89c-43ba-9813-8d157b05cc71
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -686,7 +702,7 @@ interactions:
       Content-Type:
       - application/json
       User-Agent:
-      - ms-fabric-cli-test/0.1.10
+      - ms-fabric-cli-test/1.0.0
     method: GET
     uri: https://api.fabric.microsoft.com/v1/capacities
   response:
@@ -701,24 +717,25 @@ interactions:
         {"id": "738bfc7b-790d-4792-8279-08ffc06a6fda", "displayName": "fabcli08f4kkfv8i",
         "sku": "F2", "region": "West Europe", "state": "Inactive"}, {"id": "64ee055e-0b8b-4770-91f8-9c6fcc90b203",
         "displayName": "Trial-20250210T100058Z-1afak0-COE66foVrvivDZg", "sku": "FT1",
-        "region": "West Europe", "state": "Active"}, {"id": "64793b60-b7d2-470e-b35e-8c29a2434af9",
-        "displayName": "fabriccli", "sku": "F16", "region": "West Europe", "state":
-        "Active"}, {"id": "8a7ff913-7419-47b7-99e7-9d97087cc5dc", "displayName": "fabcliumv332otm4",
-        "sku": "F2", "region": "West Europe", "state": "Active"}, {"id": "679bacb5-ad98-49b4-8fa1-8f8c78d13aba",
-        "displayName": "fabclitzzocuqrod", "sku": "F2", "region": "West Europe", "state":
-        "Active"}, {"id": "57803e50-7616-48b7-8a94-11659a9668a4", "displayName": "fabclitxsdd1kmiz",
-        "sku": "F2", "region": "West Europe", "state": "Active"}, {"id": "20b6f944-a1ca-4223-96fa-fe4ffd66cdb2",
-        "displayName": "fabcliob595v588l", "sku": "F2", "region": "West Europe", "state":
-        "Active"}, {"id": "eb6fef16-4f16-4666-bb89-213b42578bb1", "displayName": "fabclild4h17zm7z",
-        "sku": "F4", "region": "West Europe", "state": "Active"}, {"id": "edec9fcc-1c09-49b1-ac32-489632e546f5",
-        "displayName": "fabclikmvqixu3yd", "sku": "F2", "region": "West Europe", "state":
-        "Active"}, {"id": "7a86cf6d-ec3f-4271-9146-6e4300757b95", "displayName": "fabcli7rfr0s717i",
-        "sku": "F4", "region": "West Europe", "state": "Active"}, {"id": "c645c750-70ac-4a8d-801c-f9d483d9eb82",
-        "displayName": "fabcli5z6rexwx5q", "sku": "F4", "region": "West Europe", "state":
-        "Active"}, {"id": "8c46ac08-f61a-48b1-8dce-ebb72ec30ed1", "displayName": "erandomcapacity",
-        "sku": "F4", "region": "West Europe", "state": "Active"}, {"id": "bcfca9d6-82cc-4f39-b824-bd06ab35e145",
-        "displayName": "Premium Per User - Reserved", "sku": "PP3", "region": "West
-        Europe", "state": "Active"}]}'
+        "region": "West Europe", "state": "Active"}, {"id": "e385cc26-1d7a-400e-a1d0-ce2b90b8a2c2",
+        "displayName": "testtestalon", "sku": "A2", "region": "West Europe", "state":
+        "Active"}, {"id": "64793b60-b7d2-470e-b35e-8c29a2434af9", "displayName": "fabriccli",
+        "sku": "F16", "region": "West Europe", "state": "Active"}, {"id": "8a7ff913-7419-47b7-99e7-9d97087cc5dc",
+        "displayName": "fabcliumv332otm4", "sku": "F2", "region": "West Europe", "state":
+        "Active"}, {"id": "679bacb5-ad98-49b4-8fa1-8f8c78d13aba", "displayName": "fabclitzzocuqrod",
+        "sku": "F2", "region": "West Europe", "state": "Active"}, {"id": "57803e50-7616-48b7-8a94-11659a9668a4",
+        "displayName": "fabclitxsdd1kmiz", "sku": "F2", "region": "West Europe", "state":
+        "Active"}, {"id": "20b6f944-a1ca-4223-96fa-fe4ffd66cdb2", "displayName": "fabcliob595v588l",
+        "sku": "F2", "region": "West Europe", "state": "Active"}, {"id": "eb6fef16-4f16-4666-bb89-213b42578bb1",
+        "displayName": "fabclild4h17zm7z", "sku": "F4", "region": "West Europe", "state":
+        "Active"}, {"id": "edec9fcc-1c09-49b1-ac32-489632e546f5", "displayName": "fabclikmvqixu3yd",
+        "sku": "F2", "region": "West Europe", "state": "Active"}, {"id": "7a86cf6d-ec3f-4271-9146-6e4300757b95",
+        "displayName": "fabcli7rfr0s717i", "sku": "F4", "region": "West Europe", "state":
+        "Active"}, {"id": "c645c750-70ac-4a8d-801c-f9d483d9eb82", "displayName": "fabcli5z6rexwx5q",
+        "sku": "F4", "region": "West Europe", "state": "Active"}, {"id": "8c46ac08-f61a-48b1-8dce-ebb72ec30ed1",
+        "displayName": "erandomcapacity", "sku": "F4", "region": "West Europe", "state":
+        "Active"}, {"id": "bcfca9d6-82cc-4f39-b824-bd06ab35e145", "displayName": "Premium
+        Per User - Reserved", "sku": "PP3", "region": "West Europe", "state": "Active"}]}'
     headers:
       Access-Control-Expose-Headers:
       - RequestId
@@ -727,15 +744,15 @@ interactions:
       Content-Encoding:
       - gzip
       Content-Length:
-      - '760'
+      - '804'
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Mon, 21 Apr 2025 13:38:11 GMT
+      - Mon, 19 May 2025 06:25:12 GMT
       Pragma:
       - no-cache
       RequestId:
-      - f3516778-5abc-40f4-9598-03cffabc6420
+      - 9f4811d8-7dba-41e6-8c2b-cca2ae2f4910
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -761,7 +778,7 @@ interactions:
       Content-Type:
       - application/json
       User-Agent:
-      - ms-fabric-cli-test/0.1.10
+      - ms-fabric-cli-test/1.0.0
     method: GET
     uri: https://management.azure.com/subscriptions?api-version=2022-12-01
   response:
@@ -781,7 +798,7 @@ interactions:
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Mon, 21 Apr 2025 13:38:12 GMT
+      - Mon, 19 May 2025 06:25:13 GMT
       Expires:
       - '-1'
       Pragma:
@@ -793,15 +810,15 @@ interactions:
       X-Content-Type-Options:
       - nosniff
       X-MSEdge-Ref:
-      - 'Ref A: 44CF8DF64AF944549A5B82C6AAB97951 Ref B: MRS211050618049 Ref C: 2025-04-21T13:38:12Z'
+      - 'Ref A: 7F9A0E831C97423A8641A2E39E8A3B59 Ref B: MRS211050313049 Ref C: 2025-05-19T06:25:13Z'
       x-ms-correlation-request-id:
-      - 5281f17c-15d0-489a-8483-08ee721f4f3d
+      - e89876b6-5858-4d35-955f-c648c3b4360c
       x-ms-ratelimit-remaining-tenant-reads:
       - '249'
       x-ms-request-id:
-      - 5281f17c-15d0-489a-8483-08ee721f4f3d
+      - e89876b6-5858-4d35-955f-c648c3b4360c
       x-ms-routing-request-id:
-      - ISRAELCENTRAL:20250421T133813Z:5281f17c-15d0-489a-8483-08ee721f4f3d
+      - ISRAELCENTRAL:20250519T062513Z:e89876b6-5858-4d35-955f-c648c3b4360c
     status:
       code: 200
       message: OK
@@ -817,47 +834,52 @@ interactions:
       Content-Type:
       - application/json
       User-Agent:
-      - ms-fabric-cli-test/0.1.10
+      - ms-fabric-cli-test/1.0.0
     method: GET
     uri: https://management.azure.com/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/providers/Microsoft.Network/virtualNetworks?api-version=2024-05-01
   response:
     body:
       string: '{"value": [{"name": "fabric-cli", "id": "/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/resourceGroups/fabric-cli-tests/providers/Microsoft.Network/virtualNetworks/fabric-cli",
-        "etag": "W/\"d2de5cbd-d306-436a-9c6c-1985f4dec0c5\"", "type": "Microsoft.Network/virtualNetworks",
+        "etag": "W/\"acbc0ef3-779d-4004-86fa-a99e785adbac\"", "type": "Microsoft.Network/virtualNetworks",
         "location": "westeurope", "tags": {}, "properties": {"provisioningState":
         "Succeeded", "resourceGuid": "eb220674-96a8-459c-a139-923b4218c802", "addressSpace":
         {"addressPrefixes": ["10.0.0.0/16"]}, "privateEndpointVNetPolicies": "Disabled",
         "subnets": [{"name": "default", "id": "/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/resourceGroups/fabric-cli-tests/providers/Microsoft.Network/virtualNetworks/fabric-cli/subnets/default",
-        "etag": "W/\"d2de5cbd-d306-436a-9c6c-1985f4dec0c5\"", "properties": {"provisioningState":
+        "etag": "W/\"acbc0ef3-779d-4004-86fa-a99e785adbac\"", "properties": {"provisioningState":
         "Succeeded", "addressPrefixes": ["10.0.0.0/24"], "ipConfigurations": [{"id":
-        "/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/resourceGroups/FABRIC-CLI-TESTS/providers/Microsoft.Network/networkInterfaces/TEST-FABRIC-CLI-MI52_Z1/ipConfigurations/IPCONFIG1"}],
+        "/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/resourceGroups/FABRIC-CLI-TESTS/providers/Microsoft.Network/networkInterfaces/CLI-TEST-VM331_Z1/ipConfigurations/IPCONFIG1"}],
         "delegations": [], "privateEndpointNetworkPolicies": "Disabled", "privateLinkServiceNetworkPolicies":
         "Enabled"}, "type": "Microsoft.Network/virtualNetworks/subnets"}, {"name":
         "cli-vnet-gw", "id": "/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/resourceGroups/fabric-cli-tests/providers/Microsoft.Network/virtualNetworks/fabric-cli/subnets/cli-vnet-gw",
-        "etag": "W/\"d2de5cbd-d306-436a-9c6c-1985f4dec0c5\"", "properties": {"provisioningState":
+        "etag": "W/\"acbc0ef3-779d-4004-86fa-a99e785adbac\"", "properties": {"provisioningState":
         "Succeeded", "addressPrefixes": ["10.0.2.0/24"], "serviceAssociationLinks":
         [{"name": "PowerPlatformSAL", "id": "/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/resourceGroups/fabric-cli-tests/providers/Microsoft.Network/virtualNetworks/fabric-cli/subnets/cli-vnet-gw/serviceAssociationLinks/PowerPlatformSAL",
-        "etag": "W/\"d2de5cbd-d306-436a-9c6c-1985f4dec0c5\"", "type": "Microsoft.Network/virtualNetworks/subnets/serviceAssociationLinks",
+        "etag": "W/\"acbc0ef3-779d-4004-86fa-a99e785adbac\"", "type": "Microsoft.Network/virtualNetworks/subnets/serviceAssociationLinks",
         "properties": {"provisioningState": "Succeeded", "linkedResourceType": "Microsoft.PowerPlatform/vnetaccesslinks",
         "enabledForArmDeployments": false, "allowDelete": false, "subnetId": "00000000-0000-0000-0000-000000000000",
         "locations": []}}], "serviceEndpoints": [{"provisioningState": "Succeeded",
         "service": "Microsoft.Sql", "locations": ["westeurope"]}], "delegations":
         [{"name": "Microsoft.PowerPlatform/vnetaccesslinks", "id": "/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/resourceGroups/fabric-cli-tests/providers/Microsoft.Network/virtualNetworks/fabric-cli/subnets/cli-vnet-gw/delegations/Microsoft.PowerPlatform/vnetaccesslinks",
-        "etag": "W/\"d2de5cbd-d306-436a-9c6c-1985f4dec0c5\"", "properties": {"provisioningState":
+        "etag": "W/\"acbc0ef3-779d-4004-86fa-a99e785adbac\"", "properties": {"provisioningState":
         "Succeeded", "serviceName": "Microsoft.PowerPlatform/vnetaccesslinks", "actions":
         ["Microsoft.Network/virtualNetworks/subnets/join/action"]}, "type": "Microsoft.Network/virtualNetworks/subnets/delegations"}],
         "privateEndpointNetworkPolicies": "Disabled", "privateLinkServiceNetworkPolicies":
+        "Enabled"}, "type": "Microsoft.Network/virtualNetworks/subnets"}, {"name":
+        "AzureBastionSubnet", "id": "/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/resourceGroups/fabric-cli-tests/providers/Microsoft.Network/virtualNetworks/fabric-cli/subnets/AzureBastionSubnet",
+        "etag": "W/\"acbc0ef3-779d-4004-86fa-a99e785adbac\"", "properties": {"provisioningState":
+        "Succeeded", "addressPrefix": "10.0.1.0/26", "ipConfigurations": [{"id": "/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/resourceGroups/FABRIC-CLI-TESTS/providers/Microsoft.Network/bastionHosts/FABRIC-CLI-BASTION/bastionHostIpConfigurations/IPCONF"}],
+        "delegations": [], "privateEndpointNetworkPolicies": "Disabled", "privateLinkServiceNetworkPolicies":
         "Enabled"}, "type": "Microsoft.Network/virtualNetworks/subnets"}], "virtualNetworkPeerings":
         [], "enableDdosProtection": false}}]}'
     headers:
       Cache-Control:
       - no-cache
       Content-Length:
-      - '3013'
+      - '3706'
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Mon, 21 Apr 2025 13:38:13 GMT
+      - Mon, 19 May 2025 06:25:13 GMT
       Expires:
       - '-1'
       Pragma:
@@ -869,21 +891,21 @@ interactions:
       X-Content-Type-Options:
       - nosniff
       X-MSEdge-Ref:
-      - 'Ref A: 4DC7B2753F5E492E9658AE598B51FDAA Ref B: MRS211050618053 Ref C: 2025-04-21T13:38:13Z'
+      - 'Ref A: 3A537EC44D314C339F0BD150EFCE73CE Ref B: MRS211050618011 Ref C: 2025-05-19T06:25:14Z'
       x-ms-arm-service-request-id:
-      - 845ff321-9790-4f2c-be74-5af2a3935d5b
+      - c491ed72-a60c-499c-b1d9-57af5e1acec9
       x-ms-correlation-request-id:
-      - ef319ab2-4f08-408b-b71a-c3fd2f4763e9
+      - c1bca643-3d5c-4ebd-b9b4-365724339024
       x-ms-original-request-ids:
-      - d8fa0d02-604d-4ea5-905c-f6f17fc263fc
+      - dc36ae4c-8dc8-4507-aea9-c057ba2bbc08
       x-ms-ratelimit-remaining-subscription-global-reads:
       - '3749'
       x-ms-ratelimit-remaining-subscription-reads:
       - '249'
       x-ms-request-id:
-      - ef319ab2-4f08-408b-b71a-c3fd2f4763e9
+      - c1bca643-3d5c-4ebd-b9b4-365724339024
       x-ms-routing-request-id:
-      - ISRAELCENTRAL:20250421T133813Z:ef319ab2-4f08-408b-b71a-c3fd2f4763e9
+      - ISRAELCENTRAL:20250519T062514Z:c1bca643-3d5c-4ebd-b9b4-365724339024
     status:
       code: 200
       message: OK
@@ -905,7 +927,7 @@ interactions:
       Content-Type:
       - application/json
       User-Agent:
-      - ms-fabric-cli-test/0.1.10
+      - ms-fabric-cli-test/1.0.0
     method: POST
     uri: https://api.fabric.microsoft.com/v1/gateways
   response:
@@ -914,7 +936,7 @@ interactions:
         "virtualNetworkAzureResource": {"virtualNetworkName": "fabric-cli", "subnetName":
         "cli-vnet-gw", "resourceGroupName": "fabric-cli-tests", "subscriptionId":
         "b31abcb5-3b4c-4d34-9904-544330153631"}, "inactivityMinutesBeforeSleep": 30,
-        "numberOfMemberGateways": 1, "id": "118eac33-e26b-4f11-a616-1d71e48fdf88",
+        "numberOfMemberGateways": 1, "id": "00dc23a1-2d0c-49ca-b8e1-e5647e7a1d60",
         "type": "VirtualNetwork"}'
     headers:
       Access-Control-Expose-Headers:
@@ -924,17 +946,17 @@ interactions:
       Content-Encoding:
       - gzip
       Content-Length:
-      - '286'
+      - '289'
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Mon, 21 Apr 2025 13:38:20 GMT
+      - Mon, 19 May 2025 06:25:23 GMT
       Location:
-      - https://api.fabric.microsoft.com/v1/gateways/118eac33-e26b-4f11-a616-1d71e48fdf88
+      - https://api.fabric.microsoft.com/v1/gateways/00dc23a1-2d0c-49ca-b8e1-e5647e7a1d60
       Pragma:
       - no-cache
       RequestId:
-      - 7a1c9394-18cc-4681-bad2-8910fdca07a1
+      - 71a3b1ad-29e7-420f-b590-28bc6cd9feed
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -960,7 +982,7 @@ interactions:
       Content-Type:
       - application/json
       User-Agent:
-      - ms-fabric-cli-test/0.1.10
+      - ms-fabric-cli-test/1.0.0
     method: GET
     uri: https://api.fabric.microsoft.com/v1/gateways
   response:
@@ -1115,16 +1137,21 @@ interactions:
         "fabric-cli", "subnetName": "cli-vnet-gw", "resourceGroupName": "fabric-cli-tests",
         "subscriptionId": "b31abcb5-3b4c-4d34-9904-544330153631"}, "inactivityMinutesBeforeSleep":
         30, "numberOfMemberGateways": 1, "id": "f5b4f5fa-bf52-4c98-88ec-a304e42fd25e",
+        "type": "VirtualNetwork"}, {"displayName": "fabcliy3i033dksd", "capacityId":
+        "64793b60-b7d2-470e-b35e-8c29a2434af9", "virtualNetworkAzureResource": {"virtualNetworkName":
+        "fabric-cli", "subnetName": "cli-vnet-gw", "resourceGroupName": "fabric-cli-tests",
+        "subscriptionId": "b31abcb5-3b4c-4d34-9904-544330153631"}, "inactivityMinutesBeforeSleep":
+        30, "numberOfMemberGateways": 1, "id": "eca8e361-2e38-4da0-893a-62cbc9a4eb80",
         "type": "VirtualNetwork"}, {"displayName": "fabcli000001", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9",
         "virtualNetworkAzureResource": {"virtualNetworkName": "fabric-cli", "subnetName":
         "cli-vnet-gw", "resourceGroupName": "fabric-cli-tests", "subscriptionId":
         "b31abcb5-3b4c-4d34-9904-544330153631"}, "inactivityMinutesBeforeSleep": 30,
-        "numberOfMemberGateways": 1, "id": "144854ea-16a3-4105-8b0a-94257a2ff337",
+        "numberOfMemberGateways": 1, "id": "360248c3-2b63-4b43-b8db-53399035b450",
         "type": "VirtualNetwork"}, {"displayName": "fabcli000002", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9",
         "virtualNetworkAzureResource": {"virtualNetworkName": "fabric-cli", "subnetName":
         "cli-vnet-gw", "resourceGroupName": "fabric-cli-tests", "subscriptionId":
         "b31abcb5-3b4c-4d34-9904-544330153631"}, "inactivityMinutesBeforeSleep": 30,
-        "numberOfMemberGateways": 1, "id": "118eac33-e26b-4f11-a616-1d71e48fdf88",
+        "numberOfMemberGateways": 1, "id": "00dc23a1-2d0c-49ca-b8e1-e5647e7a1d60",
         "type": "VirtualNetwork"}]}'
     headers:
       Access-Control-Expose-Headers:
@@ -1134,15 +1161,15 @@ interactions:
       Content-Encoding:
       - gzip
       Content-Length:
-      - '1435'
+      - '1471'
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Mon, 21 Apr 2025 13:38:20 GMT
+      - Mon, 19 May 2025 06:25:24 GMT
       Pragma:
       - no-cache
       RequestId:
-      - b9c8554f-be6a-4197-8d68-0daf675a1903
+      - 28d6869d-ebde-4a2c-b40c-f1995015f643
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -1168,16 +1195,16 @@ interactions:
       Content-Type:
       - application/json
       User-Agent:
-      - ms-fabric-cli-test/0.1.10
+      - ms-fabric-cli-test/1.0.0
     method: GET
-    uri: https://api.fabric.microsoft.com/v1/gateways/144854ea-16a3-4105-8b0a-94257a2ff337
+    uri: https://api.fabric.microsoft.com/v1/gateways/360248c3-2b63-4b43-b8db-53399035b450
   response:
     body:
       string: '{"displayName": "fabcli000001", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9",
         "virtualNetworkAzureResource": {"virtualNetworkName": "fabric-cli", "subnetName":
         "cli-vnet-gw", "resourceGroupName": "fabric-cli-tests", "subscriptionId":
         "b31abcb5-3b4c-4d34-9904-544330153631"}, "inactivityMinutesBeforeSleep": 30,
-        "numberOfMemberGateways": 1, "id": "144854ea-16a3-4105-8b0a-94257a2ff337",
+        "numberOfMemberGateways": 1, "id": "360248c3-2b63-4b43-b8db-53399035b450",
         "type": "VirtualNetwork"}'
     headers:
       Access-Control-Expose-Headers:
@@ -1191,11 +1218,11 @@ interactions:
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Mon, 21 Apr 2025 13:38:21 GMT
+      - Mon, 19 May 2025 06:25:25 GMT
       Pragma:
       - no-cache
       RequestId:
-      - ea8b40a6-a1c0-44c7-ae9a-b4d676fafdd1
+      - 8821e422-0531-4917-8f26-eb0a95cd7124
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -1224,12 +1251,12 @@ interactions:
       Content-Type:
       - application/json
       User-Agent:
-      - ms-fabric-cli-test/0.1.10
+      - ms-fabric-cli-test/1.0.0
     method: PATCH
-    uri: https://api.fabric.microsoft.com/v1/gateways/144854ea-16a3-4105-8b0a-94257a2ff337
+    uri: https://api.fabric.microsoft.com/v1/gateways/360248c3-2b63-4b43-b8db-53399035b450
   response:
     body:
-      string: '{"requestId": "6f33926c-af51-4130-a257-db182c198c64", "errorCode":
+      string: '{"requestId": "480533f9-8851-4b54-b387-ef4d785be807", "errorCode":
         "DuplicateGatewayName", "message": "The gateway DisplayName input is already
         being used by another gateway"}'
     headers:
@@ -1240,11 +1267,11 @@ interactions:
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Mon, 21 Apr 2025 13:38:25 GMT
+      - Mon, 19 May 2025 06:25:31 GMT
       Pragma:
       - no-cache
       RequestId:
-      - 6f33926c-af51-4130-a257-db182c198c64
+      - 480533f9-8851-4b54-b387-ef4d785be807
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       Transfer-Encoding:
@@ -1274,7 +1301,7 @@ interactions:
       Content-Type:
       - application/json
       User-Agent:
-      - ms-fabric-cli-test/0.1.10
+      - ms-fabric-cli-test/1.0.0
     method: GET
     uri: https://api.fabric.microsoft.com/v1/gateways
   response:
@@ -1429,16 +1456,21 @@ interactions:
         "fabric-cli", "subnetName": "cli-vnet-gw", "resourceGroupName": "fabric-cli-tests",
         "subscriptionId": "b31abcb5-3b4c-4d34-9904-544330153631"}, "inactivityMinutesBeforeSleep":
         30, "numberOfMemberGateways": 1, "id": "f5b4f5fa-bf52-4c98-88ec-a304e42fd25e",
+        "type": "VirtualNetwork"}, {"displayName": "fabcliy3i033dksd", "capacityId":
+        "64793b60-b7d2-470e-b35e-8c29a2434af9", "virtualNetworkAzureResource": {"virtualNetworkName":
+        "fabric-cli", "subnetName": "cli-vnet-gw", "resourceGroupName": "fabric-cli-tests",
+        "subscriptionId": "b31abcb5-3b4c-4d34-9904-544330153631"}, "inactivityMinutesBeforeSleep":
+        30, "numberOfMemberGateways": 1, "id": "eca8e361-2e38-4da0-893a-62cbc9a4eb80",
         "type": "VirtualNetwork"}, {"displayName": "fabcli000001", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9",
         "virtualNetworkAzureResource": {"virtualNetworkName": "fabric-cli", "subnetName":
         "cli-vnet-gw", "resourceGroupName": "fabric-cli-tests", "subscriptionId":
         "b31abcb5-3b4c-4d34-9904-544330153631"}, "inactivityMinutesBeforeSleep": 30,
-        "numberOfMemberGateways": 1, "id": "144854ea-16a3-4105-8b0a-94257a2ff337",
+        "numberOfMemberGateways": 1, "id": "360248c3-2b63-4b43-b8db-53399035b450",
         "type": "VirtualNetwork"}, {"displayName": "fabcli000002", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9",
         "virtualNetworkAzureResource": {"virtualNetworkName": "fabric-cli", "subnetName":
         "cli-vnet-gw", "resourceGroupName": "fabric-cli-tests", "subscriptionId":
         "b31abcb5-3b4c-4d34-9904-544330153631"}, "inactivityMinutesBeforeSleep": 30,
-        "numberOfMemberGateways": 1, "id": "118eac33-e26b-4f11-a616-1d71e48fdf88",
+        "numberOfMemberGateways": 1, "id": "00dc23a1-2d0c-49ca-b8e1-e5647e7a1d60",
         "type": "VirtualNetwork"}]}'
     headers:
       Access-Control-Expose-Headers:
@@ -1448,15 +1480,15 @@ interactions:
       Content-Encoding:
       - gzip
       Content-Length:
-      - '1435'
+      - '1471'
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Mon, 21 Apr 2025 13:38:26 GMT
+      - Mon, 19 May 2025 06:25:32 GMT
       Pragma:
       - no-cache
       RequestId:
-      - 0864d28c-c0a0-45c1-9e38-df64d3788b17
+      - de10bc65-0347-454b-8340-102d11c3cd64
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -1484,9 +1516,9 @@ interactions:
       Content-Type:
       - application/json
       User-Agent:
-      - ms-fabric-cli-test/0.1.10
+      - ms-fabric-cli-test/1.0.0
     method: DELETE
-    uri: https://api.fabric.microsoft.com/v1/gateways/144854ea-16a3-4105-8b0a-94257a2ff337
+    uri: https://api.fabric.microsoft.com/v1/gateways/360248c3-2b63-4b43-b8db-53399035b450
   response:
     body:
       string: ''
@@ -1502,11 +1534,11 @@ interactions:
       Content-Type:
       - application/octet-stream
       Date:
-      - Mon, 21 Apr 2025 13:38:27 GMT
+      - Mon, 19 May 2025 06:25:33 GMT
       Pragma:
       - no-cache
       RequestId:
-      - 97078c21-a4d2-4d2f-a24e-ec8a7aaa80b8
+      - 4b72cd5e-a7aa-4b18-93c9-44c6530816f0
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -1532,7 +1564,7 @@ interactions:
       Content-Type:
       - application/json
       User-Agent:
-      - ms-fabric-cli-test/0.1.10
+      - ms-fabric-cli-test/1.0.0
     method: GET
     uri: https://api.fabric.microsoft.com/v1/gateways
   response:
@@ -1687,11 +1719,16 @@ interactions:
         "fabric-cli", "subnetName": "cli-vnet-gw", "resourceGroupName": "fabric-cli-tests",
         "subscriptionId": "b31abcb5-3b4c-4d34-9904-544330153631"}, "inactivityMinutesBeforeSleep":
         30, "numberOfMemberGateways": 1, "id": "f5b4f5fa-bf52-4c98-88ec-a304e42fd25e",
+        "type": "VirtualNetwork"}, {"displayName": "fabcliy3i033dksd", "capacityId":
+        "64793b60-b7d2-470e-b35e-8c29a2434af9", "virtualNetworkAzureResource": {"virtualNetworkName":
+        "fabric-cli", "subnetName": "cli-vnet-gw", "resourceGroupName": "fabric-cli-tests",
+        "subscriptionId": "b31abcb5-3b4c-4d34-9904-544330153631"}, "inactivityMinutesBeforeSleep":
+        30, "numberOfMemberGateways": 1, "id": "eca8e361-2e38-4da0-893a-62cbc9a4eb80",
         "type": "VirtualNetwork"}, {"displayName": "fabcli000002", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9",
         "virtualNetworkAzureResource": {"virtualNetworkName": "fabric-cli", "subnetName":
         "cli-vnet-gw", "resourceGroupName": "fabric-cli-tests", "subscriptionId":
         "b31abcb5-3b4c-4d34-9904-544330153631"}, "inactivityMinutesBeforeSleep": 30,
-        "numberOfMemberGateways": 1, "id": "118eac33-e26b-4f11-a616-1d71e48fdf88",
+        "numberOfMemberGateways": 1, "id": "00dc23a1-2d0c-49ca-b8e1-e5647e7a1d60",
         "type": "VirtualNetwork"}]}'
     headers:
       Access-Control-Expose-Headers:
@@ -1701,15 +1738,15 @@ interactions:
       Content-Encoding:
       - gzip
       Content-Length:
-      - '1402'
+      - '1436'
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Mon, 21 Apr 2025 13:38:28 GMT
+      - Mon, 19 May 2025 06:25:34 GMT
       Pragma:
       - no-cache
       RequestId:
-      - e586b137-ff2b-46f8-b333-76d608284430
+      - 895c0f73-c855-4501-8d58-c54daa4fdd45
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -1737,9 +1774,9 @@ interactions:
       Content-Type:
       - application/json
       User-Agent:
-      - ms-fabric-cli-test/0.1.10
+      - ms-fabric-cli-test/1.0.0
     method: DELETE
-    uri: https://api.fabric.microsoft.com/v1/gateways/118eac33-e26b-4f11-a616-1d71e48fdf88
+    uri: https://api.fabric.microsoft.com/v1/gateways/00dc23a1-2d0c-49ca-b8e1-e5647e7a1d60
   response:
     body:
       string: ''
@@ -1755,11 +1792,11 @@ interactions:
       Content-Type:
       - application/octet-stream
       Date:
-      - Mon, 21 Apr 2025 13:38:29 GMT
+      - Mon, 19 May 2025 06:25:36 GMT
       Pragma:
       - no-cache
       RequestId:
-      - b39a8aa8-21a1-4f49-b879-7ec1ca5dfbb7
+      - e7353d25-2a07-4859-bb9a-262516b7d4da
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:

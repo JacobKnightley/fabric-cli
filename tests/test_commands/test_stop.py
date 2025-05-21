@@ -2,14 +2,11 @@ import argparse
 import time
 from unittest.mock import patch
 
-import pytest
-
 import fabric_cli.commands.fs.fab_fs_get as fab_get
 import fabric_cli.commands.fs.fab_fs_start as fab_start
 import fabric_cli.commands.fs.fab_fs_stop as fab_stop
 from fabric_cli.core import fab_constant as constant
 from fabric_cli.core import fab_handle_context as handle_context
-from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.core.fab_types import ItemType, VirtualWorkspaceType
 
 
@@ -18,6 +15,7 @@ class TestStop:
     def test_stop_capacity_success(
         self,
         virtual_workspace_item_factory,
+        cli_executor,
         setup_config_values_for_capacity,
         mock_print_done,
         mock_questionary_print,
@@ -29,8 +27,9 @@ class TestStop:
         
         # Reset mock
         mock_print_done.reset_mock()
+
         # Execute command
-        stop(capacity.full_path)
+        cli_executor.exec_command(f"stop {capacity.full_path} --force")
 
         # Assert
         mock_print_done.assert_called_once()
@@ -46,6 +45,7 @@ class TestStop:
     def test_stop_capacity_without_force_success(
         self,
         virtual_workspace_item_factory,
+        cli_executor,
         setup_config_values_for_capacity,
         mock_print_done,
         mock_questionary_print,
@@ -61,8 +61,9 @@ class TestStop:
 
         with patch("questionary.confirm") as mock_confirm:
             mock_confirm.return_value.ask.return_value = True
+
              # Execute command
-            stop(capacity.full_path, force=False)
+            cli_executor.exec_command(f"stop {capacity.full_path}")
 
         # Assert
         mock_print_done.assert_called_once()
@@ -78,6 +79,7 @@ class TestStop:
     def test_stop_capacity_without_force_cancel_operation_success(
         self,
         virtual_workspace_item_factory,
+        cli_executor,
         setup_config_values_for_capacity,
         mock_print_done,
         mock_questionary_print,
@@ -95,8 +97,9 @@ class TestStop:
         with patch("questionary.confirm") as mock_confirm:
             # Simulate user cancel the operation
             mock_confirm.return_value.ask.return_value = False
+
             # Execute command
-            stop(capacity.full_path, force=False)
+            cli_executor.exec_command(f"stop {capacity.full_path}")
 
         # Assert
         mock_print_warning.assert_called_once()
@@ -114,7 +117,7 @@ class TestStop:
         
 
     def test_stop_capacity_already_paused_failure(
-        self, virtual_workspace_item_factory, setup_config_values_for_capacity
+        self, virtual_workspace_item_factory, cli_executor, assert_fabric_cli_error, setup_config_values_for_capacity
     ):
         # Setup
         capacity = virtual_workspace_item_factory(
@@ -122,11 +125,10 @@ class TestStop:
         stop(capacity.full_path)
 
         # Execute command
-        with pytest.raises(FabricCLIError) as e:
-            stop(capacity.full_path)
+        cli_executor.exec_command(f"stop {capacity.full_path} --force")
 
         # Assert
-        assert e.value.status_code == constant.ERROR_NOT_RUNNING
+        assert_fabric_cli_error(constant.ERROR_NOT_RUNNING)
 
     # endregion
 
@@ -134,6 +136,7 @@ class TestStop:
     def test_stop_mirrored_db_success(
         self,
         item_factory,
+        cli_executor,
         mock_print_done,
         mock_questionary_confirm,
         mock_questionary_print,
@@ -147,8 +150,9 @@ class TestStop:
 
         # The status is starting, so we need to wait until it is running
         time.sleep(30)
+        
         # Execute command
-        stop(mirrored_db.full_path)
+        cli_executor.exec_command(f"stop {mirrored_db.full_path} --force")
 
         # Assert
         mock_print_done.assert_called_once()
@@ -157,11 +161,12 @@ class TestStop:
         mock_questionary_confirm.assert_not_called()
 
         mock_questionary_print.reset_mock()
+        time.sleep(30)
         get(mirrored_db.full_path, query=".")
         mock_questionary_print.assert_called_once()
         assert '"status": "Stopped"' in mock_questionary_print.call_args[0][0]
 
-    def test_stop_mirrored_db_already_paused_failure(self, item_factory):
+    def test_stop_mirrored_db_already_paused_failure(self, item_factory, cli_executor, assert_fabric_cli_error):
         # Setup
         mirrored_db = item_factory(ItemType.MIRRORED_DATABASE)
         # TODO: delete this line after mirrored db fix the API GAP for Create
@@ -174,11 +179,10 @@ class TestStop:
         stop(mirrored_db.full_path)
 
         # Execute command
-        with pytest.raises(FabricCLIError) as e:
-            stop(mirrored_db.full_path)
+        cli_executor.exec_command(f"stop {mirrored_db.full_path} --force")
 
         # Assert
-        assert e.value.status_code == constant.ERROR_NOT_RUNNING
+        assert_fabric_cli_error(constant.ERROR_NOT_RUNNING)
 
     # endregion
 

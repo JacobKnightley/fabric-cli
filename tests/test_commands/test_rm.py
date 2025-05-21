@@ -1,4 +1,5 @@
 import argparse
+from calendar import c
 import os
 import time
 from unittest.mock import patch
@@ -28,6 +29,7 @@ class TestRM:
     def test_rm_item_success(
         self,
         workspace,
+        cli_executor,
         mock_questionary_print,
         mock_print_warning,
         mock_print_done,
@@ -41,7 +43,7 @@ class TestRM:
         mock_print_done.reset_mock()
 
         # Execute command
-        rm(notebook.full_path)
+        cli_executor.exec_command(f"rm {notebook.full_path} --force")
 
         # Assert
         mock_print_warning.assert_called()
@@ -59,6 +61,7 @@ class TestRM:
     def test_rm_item_without_force_success(
         self,
         workspace,
+        cli_executor,
         mock_questionary_print,
         mock_print_done,
         vcr_instance,
@@ -74,8 +77,9 @@ class TestRM:
 
         with patch("questionary.confirm") as mock_confirm:
             mock_confirm.return_value.ask.return_value = True
+
             # Execute command
-            rm(notebook.full_path, force=False)
+            cli_executor.exec_command(f"rm {notebook.full_path}")
 
         # Assert
         mock_confirm.assert_called_once()
@@ -93,6 +97,7 @@ class TestRM:
     def test_rm_item_without_force_cancel_operation_success(
         self,
         workspace,
+        cli_executor,
         mock_questionary_print,
         mock_print_done,
         mock_print_warning,
@@ -109,8 +114,9 @@ class TestRM:
 
         with patch("questionary.confirm") as mock_confirm:
             mock_confirm.return_value.ask.return_value = False
+            
             # Execute command
-            rm(notebook.full_path, force=False)
+            cli_executor.exec_command(f"rm {notebook.full_path}")
 
         # Assert
         mock_print_warning.assert_called_once()
@@ -123,6 +129,7 @@ class TestRM:
     # region WORKSPACE
     def test_rm_workspace_force_success(
         self,
+        cli_executor,
         mock_questionary_print,
         mock_print_warning,
         mock_print_done,
@@ -147,7 +154,7 @@ class TestRM:
         mock_print_done.reset_mock()
 
         # Execute command
-        rm(workspace.full_path)
+        cli_executor.exec_command(f"rm {workspace.full_path} --force")
 
         # Assert
         mock_print_warning.assert_called()
@@ -170,6 +177,7 @@ class TestRM:
 
     def test_rm_workspace_tenant_level_success(
         self,
+        cli_executor,
         mock_questionary_print,
         mock_print_warning,
         mock_print_done,
@@ -204,7 +212,7 @@ class TestRM:
             mock_confirm.return_value.ask.return_value = True
 
             # Execute command
-            rm(".")
+            cli_executor.exec_command(f"rm . --force")
 
             # Assert
             mock_print_warning.assert_called()
@@ -223,6 +231,7 @@ class TestRM:
         self,
         workspace_factory,
         item_factory,
+        cli_executor,
         mock_questionary_print,
         mock_print_done,
         vcr_instance,
@@ -236,7 +245,6 @@ class TestRM:
         mkdir(notebook.full_path)
         mock_print_done.reset_mock()
 
-        # Execute command
         with (
             patch("questionary.checkbox") as mock_checkbox,
             patch("questionary.confirm") as mock_confirm,
@@ -247,7 +255,8 @@ class TestRM:
             ]
             mock_confirm.return_value.ask.return_value = True
 
-            rm(workspace.full_path, force=False)
+            # Execute command
+            cli_executor.exec_command(f"rm {workspace.full_path}")
 
             # Assert
             mock_questionary_print.assert_called()
@@ -267,6 +276,8 @@ class TestRM:
 
     def test_rm_empty_workspace_without_force_failure(
         self,
+        cli_executor,
+        assert_fabric_cli_error,
         mock_questionary_print,
         mock_print_warning,
         mock_print_done,
@@ -286,13 +297,12 @@ class TestRM:
         mock_print_done.reset_mock()
 
         # Execute command
-        with pytest.raises(FabricCLIError) as ex:
-            rm(workspace.full_path, force=False)
+        cli_executor.exec_command(f"rm {workspace.full_path}")
 
-        assert ex.value.status_code == constant.ERROR_NOT_SUPPORTED
-        assert ex.value.args[0] == "Empty workspace. Use -f to remove it"
+        # Assert
+        assert_fabric_cli_error(constant.ERROR_NOT_SUPPORTED, "Empty workspace. Use -f to remove it")
 
-        # cleanup
+        # Cleanup
         rm(workspace.full_path, force=True)
 
     # endregion
@@ -333,6 +343,7 @@ class TestRM:
     def test_rm_spark_pool_success(
         self,
         workspace,
+        cli_executor,
         mock_questionary_print,
         mock_print_warning,
         mock_print_done,
@@ -354,7 +365,7 @@ class TestRM:
         mock_print_done.reset_mock()
 
         # Execute command
-        rm(sparkpool.full_path)
+        cli_executor.exec_command(f"rm {sparkpool.full_path} --force")  
 
         # Assert
         mock_print_warning.assert_called()
@@ -375,6 +386,7 @@ class TestRM:
     def test_rm_managed_identity_success(
         self,
         virtual_item_factory,
+        cli_executor,
         delete_managed_identity_from_cache,
         spy_deprovision_managed_identity,
         mock_questionary_print,
@@ -388,7 +400,7 @@ class TestRM:
         mock_print_done.reset_mock()
 
         # Execute command
-        rm(managed_identity.full_path)
+        cli_executor.exec_command(f"rm {managed_identity.full_path} --force")
 
         # Assert
         mock_print_warning.assert_called()
@@ -412,6 +424,7 @@ class TestRM:
     def test_rm_managed_private_endpoint_success(
         self,
         virtual_item_factory,
+        cli_executor,
         delete_managed_private_endpoint_from_cache,
         spy_delete_managed_private_endpoint,
         mock_questionary_print,
@@ -427,7 +440,7 @@ class TestRM:
         mock_print_done.reset_mock()
 
         # Execute command
-        rm(managed_private_endpoint.full_path)
+        cli_executor.exec_command(f"rm {managed_private_endpoint.full_path} --force")
 
         # Assert
         mock_print_warning.assert_called()
@@ -453,6 +466,7 @@ class TestRM:
     def test_rm_external_data_share_success(
         self,
         virtual_item_factory,
+        cli_executor,
         delete_external_data_share_from_cache,
         spy_revoke_item_external_data_share,
         mock_questionary_print,
@@ -466,7 +480,7 @@ class TestRM:
         mock_print_done.reset_mock()
 
         # Execute command
-        rm(external_data_share.full_path)
+        cli_executor.exec_command(f"rm {external_data_share.full_path} --force")
 
         # Assert
         mock_print_warning.assert_called()
@@ -487,6 +501,7 @@ class TestRM:
     # region Capacity
     def test_rm_capacity_success(
         self,
+        cli_executor,
         mock_questionary_print,
         mock_print_warning,
         mock_print_done,
@@ -502,7 +517,7 @@ class TestRM:
         mock_print_done.reset_mock()
 
         # Execute command
-        rm(capacity.full_path)
+        cli_executor.exec_command(f"rm {capacity.full_path} --force")
 
         # Assert
         mock_print_warning.assert_called()
@@ -522,6 +537,7 @@ class TestRM:
     # region Domain
     def test_rm_domain_success(
         self,
+        cli_executor,
         mock_questionary_print,
         mock_print_warning,
         mock_print_done,
@@ -536,7 +552,7 @@ class TestRM:
         mock_print_done.reset_mock()
 
         # Execute command
-        rm(domain.full_path)
+        cli_executor.exec_command(f"rm {domain.full_path} --force")
 
         # Assert
         mock_print_warning.assert_called()
@@ -556,6 +572,7 @@ class TestRM:
     # region Connection
     def test_rm_connection_success(
         self,
+        cli_executor,
         mock_questionary_print,
         mock_print_warning,
         mock_print_done,
@@ -572,8 +589,9 @@ class TestRM:
 
         mock_print_done.reset_mock()
         mock_questionary_print.reset_mock()
+
         # Execute command
-        rm(connection.full_path)
+        cli_executor.exec_command(f"rm {connection.full_path} --force")
 
         # Assert
         mock_print_warning.assert_called()
@@ -593,6 +611,7 @@ class TestRM:
     # region Gateway
     def test_rm_gateway_success(
         self,
+        cli_executor,
         mock_questionary_print,
         mock_print_warning,
         mock_print_done,
@@ -609,8 +628,9 @@ class TestRM:
 
         mock_print_done.reset_mock()
         mock_questionary_print.reset_mock()
+
         # Execute command
-        rm(gateway.full_path)
+        cli_executor.exec_command(f"rm {gateway.full_path} --force")
 
         # Assert
         mock_print_warning.assert_called()

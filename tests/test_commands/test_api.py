@@ -1,20 +1,17 @@
 import argparse
 import json
 
-import pytest
-
 from fabric_cli.commands.api import fab_api
 from fabric_cli.core import fab_constant as constant
-from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.core.fab_types import ItemType
 from tests.test_commands.data.static_test_data import get_static_data
 
 
 class TestAPI:
     # region ACL GET
-    def test_api_get_workspace_success(self, workspace, mock_questionary_print):
+    def test_api_get_workspace_success(self, workspace, cli_executor, mock_questionary_print):
         # Execute command
-        api("/workspaces", "get")
+        cli_executor.exec_command(f"api workspaces")
 
         # # Assert
         mock_questionary_print.assert_called_once()
@@ -23,7 +20,7 @@ class TestAPI:
         assert "headers:" not in mock_questionary_print.mock_calls[0].args[0]
 
     def test_api_add_workspace_role_assignment_show_headers_success(
-        self, workspace, mock_questionary_print
+        self, workspace, cli_executor, mock_questionary_print
     ):
         # Setup
         workspace_id = get_workspace_id(workspace.name, mock_questionary_print)
@@ -36,14 +33,9 @@ class TestAPI:
                 "role": "Member",
             }
         )
-        api(
-            f"/workspaces/{workspace_id}/roleAssignments",
-            "post",
-            input=input,
-            show_headers=True,
-        )
+        cli_executor.exec_command(f"api workspaces/{workspace_id}/roleAssignments --method post --input {input} --show_headers")
 
-        # # Assert
+        # Assert
         mock_questionary_print.assert_called_once()
         assert '"status_code": 201,' in mock_questionary_print.mock_calls[0].args[0]
         assert get_static_data(
@@ -52,7 +44,7 @@ class TestAPI:
         assert '"headers":' in mock_questionary_print.mock_calls[0].args[0]
 
     def test_api_add_workspace_role_assignment_file_input_success(
-        self, workspace, mock_questionary_print, tmp_path
+        self, workspace, cli_executor, mock_questionary_print, tmp_path
     ):
         # Setup
         workspace_id = get_workspace_id(workspace.name, mock_questionary_print)
@@ -69,8 +61,7 @@ class TestAPI:
         with open(temp_file, "w") as file:
             json.dump(input, file)
 
-        api(f"/workspaces/{workspace_id}/roleAssignments",
-            "post", input=str(temp_file))
+        cli_executor.exec_command(f"api workspaces/{workspace_id}/roleAssignments --method post --audience fabric -i '{str(temp_file)}'")
 
         # # Assert
         mock_questionary_print.assert_called_once()
@@ -80,7 +71,7 @@ class TestAPI:
         assert "Viewer" in mock_questionary_print.mock_calls[0].args[0]
 
     def test_api_file_input_invalid_json_failure(
-        self, workspace, mock_questionary_print, tmp_path
+        self, workspace, cli_executor, assert_fabric_cli_error, mock_questionary_print, tmp_path
     ):
         # Setup
         workspace_id = get_workspace_id(workspace.name, mock_questionary_print)
@@ -92,18 +83,13 @@ class TestAPI:
             file.write(invalid_json)
 
         # Execute command
-        with pytest.raises(FabricCLIError) as excinfo:
-            api(
-                f"/workspaces/{workspace_id}/roleAssignments",
-                "post",
-                input=str(temp_file),
-            )
+        cli_executor.exec_command(f"api workspaces/{workspace_id}/roleAssignments --method post -i '{str(temp_file)}'")
 
         # Assert
-        assert excinfo.value.status_code == constant.ERROR_INVALID_JSON
+        assert_fabric_cli_error(constant.ERROR_INVALID_JSON)
 
     def test_api_list_items_with_params_success(
-        self, workspace, item_factory, mock_questionary_print
+        self, workspace, item_factory, cli_executor, mock_questionary_print
     ):
         # Setup
         lakehouse = item_factory(ItemType.LAKEHOUSE)
@@ -111,7 +97,7 @@ class TestAPI:
         mock_questionary_print.reset_mock()
 
         # Execute command
-        api(f"/workspaces/{workspace_id}/items", "get")
+        cli_executor.exec_command(f"api workspaces/{workspace_id}/items")
 
         # # Assert
         mock_questionary_print.assert_called_once()

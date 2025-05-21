@@ -4,8 +4,6 @@ import os
 import re
 import time
 
-import pytest
-
 import fabric_cli.commands.fs.fab_fs_set as fab_fs_set
 import fabric_cli.commands.jobs.fab_jobs_run as fab_jobs_run
 import fabric_cli.commands.jobs.fab_jobs_run_cancel as fab_jobs_run_cancel
@@ -17,22 +15,22 @@ import fabric_cli.core.fab_state_config as state_config
 import fabric_cli.utils.fab_cmd_job_utils as utils_job
 from fabric_cli.core import fab_constant as constant
 from fabric_cli.core import fab_handle_context as handle_context
-from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.core.fab_types import ItemType, VirtualItemContainerType
 from fabric_cli.utils import fab_storage as utils_storage
 
 
 class TestJobs:
     # region JOB RUN
-    def test_run_job_notebook(self, item_factory, mock_questionary_print):
+    def test_run_job_notebook(self, item_factory, cli_executor, mock_questionary_print):
         # Get the current path of the notebook
         nb_path = os.path.join(
             os.path.dirname(os.path.realpath(__file__)),
             "data/sample_items/example.Notebook",
         )
         notebook = item_factory(ItemType.NOTEBOOK, content_path=nb_path)
+
         # Execute command
-        job_run(notebook.full_path)
+        cli_executor.exec_command(f"job run {notebook.full_path}")
 
         # Extract the arguments passed to the mock
         calls = mock_questionary_print.call_args_list
@@ -43,10 +41,10 @@ class TestJobs:
 
         # Assert that the second call to the mock was to run the Notebook
         regex = r"∟ Job instance '(.*)' created"
-        assert re.match(regex, calls[1].args[0])
-        job_instance_id = re.match(regex, calls[1].args[0]).group(1)
+        assert re.match(regex, calls[2].args[0])
+        job_instance_id = re.match(regex, calls[2].args[0]).group(1)
 
-        assert calls[2].args[0] == "∟ Timeout: no timeout specified"
+        assert calls[3].args[0] == "∟ Timeout: no timeout specified"
 
         # All the calls in between are NotStarted or InProgress status
 
@@ -64,7 +62,7 @@ class TestJobs:
         assert calls[-1].args[0].split()[4] == "Completed"
 
     def test_run_job_notebook_timeout(
-        self, item_factory, mock_questionary_print, mock_print_warning
+        self, item_factory, cli_executor, mock_questionary_print, mock_print_warning
     ):
         # Get the current path of the notebook
         nb_path = os.path.join(
@@ -72,8 +70,9 @@ class TestJobs:
             "data/sample_items/example_wait.Notebook",
         )
         notebook = item_factory(ItemType.NOTEBOOK, content_path=nb_path)
+
         # Execute command
-        job_run(notebook.full_path, timeout=10)
+        cli_executor.exec_command(f"job run {notebook.full_path} --timeout 10")
 
         # Extract the arguments passed to the mock
         calls = mock_questionary_print.call_args_list
@@ -84,10 +83,10 @@ class TestJobs:
 
         # Assert that the second call to the mock was to run the Notebook
         regex = r"∟ Job instance '(.*)' created"
-        assert re.match(regex, calls[1].args[0])
-        job_instance_id = re.match(regex, calls[1].args[0]).group(1)
+        assert re.match(regex, calls[2].args[0])
+        job_instance_id = re.match(regex, calls[2].args[0]).group(1)
 
-        assert calls[2].args[0] == "∟ Timeout: 10 seconds"
+        assert calls[3].args[0] == "∟ Timeout: 10 seconds"
 
         # All the calls in between are NotStarted or Running status
 
@@ -113,7 +112,7 @@ class TestJobs:
         assert calls[-1].args[0].split()[4] == "Cancelled"
 
     def test_run_job_notebook_timeout_zero_sec(
-        self, item_factory, mock_questionary_print, mock_print_warning
+        self, item_factory, cli_executor, mock_questionary_print, mock_print_warning
     ):
         # Get the current path of the notebook
         nb_path = os.path.join(
@@ -121,8 +120,9 @@ class TestJobs:
             "data/sample_items/example.Notebook",
         )
         notebook = item_factory(ItemType.NOTEBOOK, content_path=nb_path)
+
         # Execute command
-        job_run(notebook.full_path, timeout=0)
+        cli_executor.exec_command(f"job run {notebook.full_path} --timeout 0")
 
         # Extract the arguments passed to the mock
         calls = mock_questionary_print.call_args_list
@@ -133,10 +133,10 @@ class TestJobs:
 
         # Assert that the second call to the mock was to run the Notebook
         regex = r"∟ Job instance '(.*)' created"
-        assert re.match(regex, calls[1].args[0])
-        job_instance_id = re.match(regex, calls[1].args[0]).group(1)
+        assert re.match(regex, calls[2].args[0])
+        job_instance_id = re.match(regex, calls[2].args[0]).group(1)
 
-        assert calls[2].args[0] == "∟ Timeout: 0 seconds"
+        assert calls[3].args[0] == "∟ Timeout: 0 seconds"
 
         # All the calls in between are NotStarted or InProgress status
 
@@ -162,7 +162,7 @@ class TestJobs:
         assert calls[-1].args[0].split()[3] == "Manual"
         assert calls[-1].args[0].split()[4] in ["Cancelled", "NotStarted"]
 
-    def test_start_job_notebook_and_cancel(self, item_factory, mock_questionary_print):
+    def test_start_job_notebook_and_cancel(self, item_factory, cli_executor, mock_questionary_print):
         # Get the current path of the notebook
         nb_path = os.path.join(
             os.path.dirname(os.path.realpath(__file__)),
@@ -175,7 +175,6 @@ class TestJobs:
         # Extract the arguments passed to the mock
         calls = mock_questionary_print.call_args_list
         mock_questionary_print.assert_called()
-
         # Assert that the first call to the mock was to create the Notebook
         assert calls[0].args[0] == f"Importing '{nb_path}' → '{notebook.full_path}'..."
 
@@ -186,7 +185,7 @@ class TestJobs:
 
         # Get the job status
         # Sleep to avoid rely => No notebook execution state found in database for the runId ...
-        time.sleep(10)
+        time.sleep(1)
         job_run_status(notebook.full_path, job_instance_id)
         # Assert that the last call to the mock was the completition message
         calls = mock_questionary_print.call_args_list
@@ -198,7 +197,10 @@ class TestJobs:
         )
 
         # Cancel the job
-        job_run_cancel(notebook.full_path, job_instance_id)
+        #job_run_cancel(notebook.full_path, job_instance_id)
+        mock_questionary_print.reset_mock()
+        cli_executor.exec_command(f"job run-cancel {notebook.full_path} --id {job_instance_id} --wait")
+
         # Assert that the last call to the mock was the completition message
         calls = mock_questionary_print.call_args_list
         assert calls[-1].args[0].split()[4] == "Cancelled"
@@ -214,7 +216,7 @@ class TestJobs:
         assert calls[-1].args[0].split()[4] == "Cancelled"
 
     def test_run_sch_notebook_no_params_failure(
-        self, item_factory, mock_questionary_print
+        self, item_factory, cli_executor, assert_fabric_cli_error, mock_questionary_print
     ):
         # Get the current path of the notebook
         nb_path = os.path.join(
@@ -222,26 +224,24 @@ class TestJobs:
             "data/sample_items/example.Notebook",
         )
         notebook = item_factory(ItemType.NOTEBOOK, content_path=nb_path)
-        # Execute command
-        with pytest.raises(FabricCLIError) as excinfo:
-            job_sch(notebook.full_path)
-        assert "Schedule configuration is required for schedule creation" in str(
-            excinfo.value
-        )
 
-    def test_run_sch_notebook(self, item_factory, mock_questionary_print):
+        # Execute command
+        cli_executor.exec_command(f"job run-sch {notebook.full_path}")
+
+        assert_fabric_cli_error(constant.ERROR_NOT_RUNNABLE, "Schedule configuration is required for schedule creation")
+
+    def test_run_sch_notebook(self, item_factory, cli_executor, mock_questionary_print):
         # Get the current path of the notebook
         nb_path = os.path.join(
             os.path.dirname(os.path.realpath(__file__)),
             "data/sample_items/example.Notebook",
         )
         notebook = item_factory(ItemType.NOTEBOOK, content_path=nb_path)
-        # Execute command
         config = "{'type': 'Cron', 'startDateTime': '2024-04-28T00:00:00', 'endDateTime': '2024-04-30T23:59:00', 'localTimeZoneId': 'Central Standard Time', 'interval': 10}"
-        job_sch(
-            notebook.full_path,
-            input="{'enabled': true, 'configuration': " + config + "}",
-        )
+        input_config="{'enabled': true, 'configuration': " + config + "}"
+        
+        # Execute command
+        cli_executor.exec_command(f"job run-sch {notebook.full_path} -i {input_config}")
 
         # List the job runs
         time.sleep(2)
@@ -282,7 +282,7 @@ class TestJobs:
         assert new_config in calls[-1].args[0]
 
     def test_run_schedule_notebook_wrong_params_failure(
-        self, item_factory, mock_questionary_print
+        self, item_factory, cli_executor, assert_fabric_cli_error, mock_fab_logger_log_error
     ):
         # Get the current path of the notebook
         nb_path = os.path.join(
@@ -290,66 +290,46 @@ class TestJobs:
             "data/sample_items/example.Notebook",
         )
         notebook = item_factory(ItemType.NOTEBOOK, content_path=nb_path)
+        config = "{'type': 'Cron', 'startDateTime': '2024-04-28T00:00:00', 'endDateTime': '2024-04-30T23:59:00', 'localTimeZoneId': 'Central Standard Time', 'interval': 10}"
+        input_config = "{'enabled': true, 'configuration': " + config + "}"
 
         # Execute command
-        config = "{'type': 'Cron', 'startDateTime': '2024-04-28T00:00:00', 'endDateTime': '2024-04-30T23:59:00', 'localTimeZoneId': 'Central Standard Time', 'interval': 10}"
-        with pytest.raises(FabricCLIError) as excinfo:
-            job_sch(
-                notebook.full_path,
-                input="{'enabled': true, 'configuration': " + config + "}",
-                type="Weekly",
-            )
-        assert "Cannot use input in combination with schedule parameters" in str(
-            excinfo.value
-        )
+        cli_executor.exec_command(f"job run-sch {notebook.full_path} --type weekly -i {input_config}")
 
-        with pytest.raises(FabricCLIError) as excinfo:
-            job_sch(notebook.full_path, type="Weekly", interval="19:43,22:00")
-        assert (
-            "`type`, `interval`, `start`, and `end` are required parameters for schedule creation"
-            in str(excinfo.value)
-        )
+        # Assert
+        assert_fabric_cli_error(constant.ERROR_NOT_RUNNABLE, "Cannot use input in combination with schedule parameters")
 
-        with pytest.raises(FabricCLIError) as excinfo:
-            job_sch(
-                notebook.full_path,
-                type="Cron",
-                interval="19:43,22:00",
-                start="2024-12-15T09:00:00",
-                end="2024-12-16T09:00:00",
-            )
-        assert "Invalid format for interval: 19:43,22:00. Must be an integer" in str(
-            excinfo.value
-        )
 
-        with pytest.raises(FabricCLIError) as excinfo:
-            job_sch(
-                notebook.full_path,
-                type="Cron",
-                interval="10",
-                start="2024-12-15 09:00",
-                end="2024-12-16T09:00:00",
-            )
-        assert (
-            "Invalid timestamp format: 2024-12-15 09:00. Must be in the format yyyy-MM-ddTHH:mm:ss"
-            in str(excinfo.value)
-        )
+        # Execute command
+        mock_fab_logger_log_error.reset_mock()
+        cli_executor.exec_command(f"job run-sch {notebook.full_path} --type weekly --interval 19:43,22:00")
+        
+        # Assert
+        assert_fabric_cli_error(constant.ERROR_NOT_RUNNABLE, "`type`, `interval`, `start`, and `end` are required parameters for schedule creation")
 
-        with pytest.raises(FabricCLIError) as excinfo:
-            job_sch(
-                notebook.full_path,
-                type="Cron",
-                interval="10",
-                start="15/12/2024 09:00:00",
-                end="2024-12-16T09:00:00",
-            )
-        assert (
-            "Invalid timestamp format: 15/12/2024 09:00:00. Must be in the format yyyy-MM-ddTHH:mm:ss"
-            in str(excinfo.value)
-        )
+        # Execute command
+        mock_fab_logger_log_error.reset_mock()
+        cli_executor.exec_command(f"job run-sch {notebook.full_path} --type cron --interval 19:43,22:00 --start 2024-12-15T09:00:00 --end 2024-12-16T09:00:00")
+
+        # Assert
+        assert_fabric_cli_error(constant.ERROR_NOT_RUNNABLE, "Invalid format for interval: 19:43,22:00. Must be an integer")
+
+        # Execute command
+        mock_fab_logger_log_error.reset_mock()
+        cli_executor.exec_command(f"job run-sch {notebook.full_path} --type cron --interval 10 --start 2024-12-1509:00 --end 2024-12-16T09:00:00")
+        
+        # Assert
+        assert_fabric_cli_error(constant.ERROR_NOT_RUNNABLE, "Invalid timestamp format: 2024-12-1509:00. Must be in the format yyyy-MM-ddTHH:mm:ss")
+
+        # Execute command
+        mock_fab_logger_log_error.reset_mock()
+        cli_executor.exec_command(f"job run-sch {notebook.full_path} --type cron --interval 10 --start 15/12/2024T09:00:00 --end 2024-12-16T09:00:00")
+
+        # Assert
+        assert_fabric_cli_error(constant.ERROR_NOT_RUNNABLE, "Invalid timestamp format: 15/12/2024T09:00:00. Must be in the format yyyy-MM-ddTHH:mm:ss")
 
     def test_run_schedule_update_notebook_wrong_params_failure(
-        self, item_factory, mock_questionary_print
+        self, item_factory, cli_executor, assert_fabric_cli_error, mock_questionary_print, mock_fab_logger_log_error
     ):
         # Get the current path of the notebook
         nb_path = os.path.join(
@@ -357,7 +337,6 @@ class TestJobs:
             "data/sample_items/example.Notebook",
         )
         notebook = item_factory(ItemType.NOTEBOOK, content_path=nb_path)
-
         config = "{'type': 'Cron', 'startDateTime': '2024-04-28T00:00:00', 'endDateTime': '2024-04-30T23:59:00', 'localTimeZoneId': 'Central Standard Time', 'interval': 10}"
         job_sch(
             notebook.full_path,
@@ -377,68 +356,41 @@ class TestJobs:
 
         # Execute command
         config = "{'type': 'Cron', 'startDateTime': '2024-04-28T00:00:00', 'endDateTime': '2024-04-30T23:59:00', 'localTimeZoneId': 'Central Standard Time', 'interval': 10}"
-        with pytest.raises(FabricCLIError) as excinfo:
-            job_update(
-                notebook.full_path,
-                schedule_id,
-                input="{'enabled': true, 'configuration': " + config + "}",
-                type="Weekly",
-            )
-        assert "Cannot use input in combination with schedule parameters" in str(
-            excinfo.value
-        )
+        input_config = "{'enabled': true, 'configuration': " + config + "}"
+        cli_executor.exec_command(f"job run-update {notebook.full_path} --id {schedule_id} --type weekly -i {input_config}")
+        
+        # Assert
+        assert_fabric_cli_error(constant.ERROR_NOT_RUNNABLE, "Cannot use input in combination with schedule parameters")
 
-        with pytest.raises(FabricCLIError) as excinfo:
-            job_update(
-                notebook.full_path, schedule_id, type="Weekly", interval="19:43,22:00"
-            )
-        assert (
-            "`type`, `interval`, `start`, and `end` are required parameters for schedule creation"
-            in str(excinfo.value)
-        )
+        # Execute command
+        mock_fab_logger_log_error.reset_mock()
+        cli_executor.exec_command(f"job run-update {notebook.full_path} --id {schedule_id} --type weekly --interval 19:43,22:00")
+        
+        # Assert
+        assert_fabric_cli_error(constant.ERROR_NOT_RUNNABLE, "`type`, `interval`, `start`, and `end` are required parameters for schedule creation")
 
-        with pytest.raises(FabricCLIError) as excinfo:
-            job_update(
-                notebook.full_path,
-                schedule_id,
-                type="Cron",
-                interval="19:43,22:00",
-                start="2024-12-15T09:00:00",
-                end="2024-12-16T09:00:00",
-            )
-        assert "Invalid format for interval: 19:43,22:00. Must be an integer" in str(
-            excinfo.value
-        )
+        # Execute command
+        mock_fab_logger_log_error.reset_mock()
+        cli_executor.exec_command(f"job run-update {notebook.full_path} --id {schedule_id} --type cron --interval 19:43,22:00 --start 2024-12-15T09:00:00 --end 2024-12-16T09:00:00")
 
-        with pytest.raises(FabricCLIError) as excinfo:
-            job_update(
-                notebook.full_path,
-                schedule_id,
-                type="Cron",
-                interval="10",
-                start="2024-12-15 09:00",
-                end="2024-12-16T09:00:00",
-            )
-        assert (
-            "Invalid timestamp format: 2024-12-15 09:00. Must be in the format yyyy-MM-ddTHH:mm:ss"
-            in str(excinfo.value)
-        )
+        # Assert
+        assert_fabric_cli_error(constant.ERROR_NOT_RUNNABLE, "Invalid format for interval: 19:43,22:00. Must be an integer")
 
-        with pytest.raises(FabricCLIError) as excinfo:
-            job_update(
-                notebook.full_path,
-                schedule_id,
-                type="Cron",
-                interval="10",
-                start="15/12/2024 09:00:00",
-                end="2024-12-16T09:00:00",
-            )
-        assert (
-            "Invalid timestamp format: 15/12/2024 09:00:00. Must be in the format yyyy-MM-ddTHH:mm:ss"
-            in str(excinfo.value)
-        )
+        # Execute command
+        mock_fab_logger_log_error.reset_mock()
+        cli_executor.exec_command(f"job run-update {notebook.full_path} --id {schedule_id} --type cron --interval 10 --start 2024-12-1509:00 --end 2024-12-16T09:00:00")
 
-    def test_run_spark_job(self, item_factory, mock_questionary_print):
+        # Assert
+        assert_fabric_cli_error(constant.ERROR_NOT_RUNNABLE, "Invalid timestamp format: 2024-12-1509:00. Must be in the format yyyy-MM-ddTHH:mm:ss")
+        
+        # Execute command
+        mock_fab_logger_log_error.reset_mock()
+        cli_executor.exec_command(f"job run-update {notebook.full_path} --id {schedule_id} --type cron --interval 10 --start 15/12/2024T09:00:00 --end 2024-12-16T09:00:00")
+
+        # Assert
+        assert_fabric_cli_error(constant.ERROR_NOT_RUNNABLE, "Invalid timestamp format: 15/12/2024T09:00:00. Must be in the format yyyy-MM-ddTHH:mm:ss")
+
+    def test_run_spark_job(self, item_factory, cli_executor, mock_questionary_print):
         data_path = os.path.join(os.path.dirname(os.path.realpath(__file__)), "data")
         sj_path = os.path.join(
             data_path, "sample_items", "Param_Test_SparkJob.SparkJobDefinition"
@@ -474,14 +426,15 @@ class TestJobs:
             spark_jd.full_path, "definition.parts[0].payload.executableFile", abfss_path
         )
 
-        job_run(spark_jd.full_path)
+        # Execute command
+        cli_executor.exec_command(f"job run {spark_jd.full_path}")
 
-        # Extract the arguments passed to the mock
+        # Assert
         calls = mock_questionary_print.call_args_list
         mock_questionary_print.assert_called()
         assert calls[-1].args[0] == "∟ Job instance status: Completed"
 
-    def test_run_pipeline(self, item_factory, mock_questionary_print):
+    def test_run_pipeline(self, item_factory, cli_executor, mock_questionary_print):
         lakehouse = item_factory(ItemType.LAKEHOUSE)
         fb_lakehouse = handle_context.get_command_context(lakehouse.full_path)
         lakehouse_id = fb_lakehouse.id
@@ -524,14 +477,15 @@ class TestJobs:
 
         pipeline = item_factory(ItemType.DATA_PIPELINE, content_path=pipeline_path)
 
-        job_run(pipeline.full_path)
+        # Execute command
+        cli_executor.exec_command(f"job run {pipeline.full_path}")
 
-        # Extract the arguments passed to the mock
+        # Assert
         calls = mock_questionary_print.call_args_list
         mock_questionary_print.assert_called()
         assert calls[-1].args[0] == "∟ Job instance status: Completed"
 
-    def test_run_param_job(self, item_factory, mock_questionary_print):
+    def test_run_param_job(self, item_factory, cli_executor, mock_questionary_print):
         lakehouse = item_factory(ItemType.LAKEHOUSE)
         fb_lakehouse = handle_context.get_command_context(lakehouse.full_path)
         lakehouse_id = fb_lakehouse.id
@@ -561,11 +515,13 @@ class TestJobs:
             "float_param:float=0.1234",
             "bool_param:bool=true",
         ]
-        job_run(notebook.full_path, params=",".join(_params))
+
+        # Execute command
+        cli_executor.exec_command(f"job run {notebook.full_path} --params {','.join(_params)}")
 
         # TODO: How we can check the output of the notebook??
 
-        # Extract the arguments passed to the mock
+        # Assert
         calls = mock_questionary_print.call_args_list
         mock_questionary_print.assert_called()
         assert calls[-1].args[0] == "∟ Job instance status: Completed"
@@ -603,17 +559,19 @@ class TestJobs:
             "array_param:array=[1,2,3]",
             "secstr_param:secureString=secret",
         ]
-        job_run(pipeline.full_path, params=",".join(_params))
+
+        # Execute command
+        cli_executor.exec_command(f"job run {pipeline.full_path} --params {','.join(_params)}")
 
         # Check the output with a get command??
 
-        # Extract the arguments passed to the mock
+        # Assert
         calls = mock_questionary_print.call_args_list
         mock_questionary_print.assert_called()
         assert calls[-1].args[0] == "∟ Job instance status: Completed"
 
     def test_run_invalid_param_types_failure(
-        self, item_factory, mock_questionary_print
+        self, item_factory, cli_executor, assert_fabric_cli_error, mock_fab_logger_log_error
     ):
         lakehouse = item_factory(ItemType.LAKEHOUSE)
         fb_lakehouse = handle_context.get_command_context(lakehouse.full_path)
@@ -621,7 +579,6 @@ class TestJobs:
         workspace_id = fb_lakehouse.parent.id
 
         # Configure and run the notebook
-
         lakehouse_dependency = {
             "default_lakehouse": lakehouse_id,
             "default_lakehouse_name": lakehouse.display_name,
@@ -637,17 +594,26 @@ class TestJobs:
         json.dump(nb_json, open(nb_content_path, "w"))
 
         notebook = item_factory(ItemType.NOTEBOOK, content_path=nb_path)
-
         _params = ["string_param:string=new_value", "wrong_param:nonvalid=10"]
-        with pytest.raises(FabricCLIError) as excinfo:
-            job_run(notebook.full_path, params=",".join(_params))
-        assert "Invalid parameter type: nonvalid" in str(excinfo.value)
 
+        # Execute command
+        cli_executor.exec_command(f"job run {notebook.full_path} --params {','.join(_params)}")
+
+        # Assert
+        assert_fabric_cli_error(
+            constant.ERROR_NOT_RUNNABLE,
+            "Invalid parameter type: nonvalid",
+        )
+
+        # Execute command
         _params = ["int_param:int=string_value"]
-        with pytest.raises(FabricCLIError) as excinfo:
-            job_run(notebook.full_path, params=",".join(_params))
-        assert "Invalid value for parameter int_param of type int: string_value" in str(
-            excinfo.value
+        mock_fab_logger_log_error.reset_mock()
+        cli_executor.exec_command(f"job run {notebook.full_path} --params {','.join(_params)}")
+
+        # Assert
+        assert_fabric_cli_error(
+            constant.ERROR_NOT_RUNNABLE,
+            "Invalid value for parameter int_param of type int: string_value",
         )
 
         # Configure and run the pipeline
@@ -674,22 +640,28 @@ class TestJobs:
 
         pipeline = item_factory(ItemType.DATA_PIPELINE, content_path=pipeline_path)
 
+        # Execute command
         _params = ["string_param:string=new_value", "wrong_param:nonvalid=10"]
-        with pytest.raises(FabricCLIError) as excinfo:
-            job_run(pipeline.full_path, params=",".join(_params))
-        assert "Invalid parameter type: nonvalid" in str(excinfo.value)
+        mock_fab_logger_log_error.reset_mock()
+        cli_executor.exec_command(f"job run {pipeline.full_path} --params {','.join(_params)}")
 
-        # Unformatted json object
-        _params = ['obj_param:object={"key":{"key":2},"key":"value"']
-        with pytest.raises(FabricCLIError) as excinfo:
-            job_run(pipeline.full_path, params=",".join(_params))
-        assert (
-            'Invalid value for parameter obj_param of type object: {"key":{"key":2},"key":"value"'
-            in str(excinfo.value)
+        # Assert
+        assert_fabric_cli_error(
+            constant.ERROR_NOT_RUNNABLE,
+            "Invalid parameter type: nonvalid",
         )
 
+        # Unformatted json object
+        # Execute command
+        _params = ['obj_param:object={"key":{"key":2},"key":"value"']
+        mock_fab_logger_log_error.reset_mock()
+        cli_executor.exec_command(f"job run {pipeline.full_path} --params {','.join(_params)}")
+
+        # Assert
+        assert_fabric_cli_error(constant.ERROR_NOT_RUNNABLE, "Invalid value for parameter obj_param of type object: {\"key\":{\"key\":2},\"key\":\"value\"")
+
     def test_run_table_maintenance(
-        self, item_factory, virtual_item_factory, mock_questionary_print
+        self, item_factory, virtual_item_factory, cli_executor, mock_questionary_print
     ):
         lakehouse = item_factory(ItemType.LAKEHOUSE)
         fb_lakehouse = handle_context.get_command_context(lakehouse.full_path)
@@ -699,13 +671,11 @@ class TestJobs:
         fb_environment = handle_context.get_command_context(environment.full_path)
         environment_id = fb_environment.id
         spark_pool = virtual_item_factory(VirtualItemContainerType.SPARK_POOL)
-
         nb_path = os.path.join(
             os.path.dirname(os.path.realpath(__file__)),
             "data/sample_items/CreateTables.Notebook",
         )
         notebook = item_factory(ItemType.NOTEBOOK, content_path=nb_path)
-
         # Reset the mock to avoid the previous calls
         mock_questionary_print.reset_mock()
         conf = {
@@ -724,18 +694,15 @@ class TestJobs:
                 "id": environment_id,
             },
         }
-        job_run(
-            notebook.full_path,
-            config=json.dumps(conf),
-            params="string_param:string=new_value",
-        )
+
+        # Execute command
+        cli_executor.exec_command(f"job run {notebook.full_path} --config {json.dumps(conf)} --params string_param:string=new_value")
 
         # Extract the arguments passed to the mock
         calls = mock_questionary_print.call_args_list
 
         # Assert that the last call to the mock was the completition message
         assert calls[-1].args[0].split()[4] == "Completed"
-
         # Reset the mock to avoid the previous calls
         mock_questionary_print.reset_mock()
         maintenance_job_input = {
@@ -743,6 +710,8 @@ class TestJobs:
             "optimizeSettings": {"vOrder": True, "zOrderBy": ["account_id"]},
             "vacuumSettings": {"retentionPeriod": "7.01:00:00"},
         }
+
+        # Execute command
         job_run(
             lakehouse.full_path,
             input=json.dumps(maintenance_job_input),

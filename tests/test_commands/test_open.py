@@ -5,7 +5,6 @@ from unittest.mock import patch
 import pytest
 
 import fabric_cli.commands.fs.fab_fs_get as fab_get
-import fabric_cli.commands.fs.fab_fs_open as fab_open
 from fabric_cli.core import fab_constant as constant
 from fabric_cli.core import fab_handle_context as handle_context
 from fabric_cli.core.fab_types import ItemType, uri_mapping
@@ -19,14 +18,14 @@ class TestOpen:
 
     @pytest.mark.token_claims({"upn": mocked_upn, "tid": mocked_ctid})
     def test_open_workspace_success(
-        self, workspace, mock_webbrowser_open_new, mock_questionary_print
+        self, workspace, cli_executor, mock_webbrowser_open_new, mock_questionary_print
     ):
         # Setup
         get(workspace.full_path, query="id")
         workspace_id = mock_questionary_print.call_args[0][0]
 
         # Execute command
-        open(workspace.full_path)
+        cli_executor.exec_command(f"open {workspace.full_path}")
 
         # Assert
         mock_webbrowser_open_new.assert_called_once_with(
@@ -35,14 +34,14 @@ class TestOpen:
 
     @pytest.mark.token_claims({"upn": mocked_upn, "email": "mocked_email"})
     def test_open_workspace_without_query_param_rename_success(
-        self, workspace, mock_webbrowser_open_new, mock_questionary_print
+        self, workspace, cli_executor, mock_webbrowser_open_new, mock_questionary_print
     ):
         # Setup
         get(workspace.full_path, query="id")
         workspace_id = mock_questionary_print.call_args[0][0]
 
         # Execute command
-        open(workspace.full_path)
+        cli_executor.exec_command(f"open {workspace.full_path}")
 
         # Assert
         mock_webbrowser_open_new.assert_called_once_with(
@@ -51,14 +50,14 @@ class TestOpen:
 
     @pytest.mark.token_claims({})
     def test_open_workspace_when_claims_none_success(
-        self, workspace, mock_webbrowser_open_new, mock_questionary_print
+        self, workspace,cli_executor, mock_webbrowser_open_new, mock_questionary_print
     ):
         # Setup
         get(workspace.full_path, query="id")
         workspace_id = mock_questionary_print.call_args[0][0]
 
         # Execute command
-        open(workspace.full_path)
+        cli_executor.exec_command(f"open {workspace.full_path}")
 
         # Assert
         mock_webbrowser_open_new.assert_called_once_with(
@@ -70,7 +69,7 @@ class TestOpen:
     # region Item
     @pytest.mark.token_claims({"upn": mocked_upn, "tid": mocked_ctid})
     def test_open_notebook_success(
-        self, item_factory, mock_webbrowser_open_new, mock_questionary_print
+        self, item_factory, cli_executor, mock_webbrowser_open_new, mock_questionary_print
     ):
         # Setup
         notebook = item_factory(ItemType.NOTEBOOK)
@@ -80,7 +79,7 @@ class TestOpen:
         workspace_id = data["workspaceId"]
 
         # Execute command
-        open(notebook.full_path)
+        cli_executor.exec_command(f"open {notebook.full_path}")
 
         # Assert
         mock_webbrowser_open_new.assert_called_once_with(
@@ -106,19 +105,6 @@ def mock_fab_auth_for_class(vcr_mode):
 
 
 # region Helper Methods
-def open(path):
-    args = _build_open_args(path)
-    context = handle_context.get_command_context(args.path)
-    fab_open.exec_command(args, context)
-
-
-def _build_open_args(path):
-    return argparse.Namespace(
-        command="open",
-        command_path="open",
-        path=path,
-    )
-
 
 def get(path, output=None, query=None, verbose=False):
     args = _build_get_args(path, output, query, verbose)
