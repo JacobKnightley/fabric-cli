@@ -1,5 +1,5 @@
 
-# Fabric CLI (Preview)
+# Microsoft Fabric CLI
 
 <br/>
 
@@ -30,8 +30,8 @@ Explore, automate, and script your Fabric environment—right from your terminal
 pip install ms-fabric-cli
 ```
 
-The command installs the latest preview version of `fab` on Windows, macOS, and Linux.
-If you’re upgrading from an earlier preview, simply run the same command with `‑‑upgrade`.
+The command installs the latest version of `fab` on Windows, macOS, and Linux.
+If you’re upgrading from an earlier version, simply run the same command with `‑‑upgrade`.
 
 *Need a different method?* See the [release notes](./release-notes.md) for standalone binaries and package managers as they become available.
 
@@ -115,9 +115,9 @@ From here you can run any command—the full list is in the [Cheatsheet](./chea
 
 ## 💬 Feedback & Support
 
-**Have thoughts on the preview?** We review every submission and your input directly shapes the Fabric CLI roadmap.
+**Have thoughts on the Fabric CLI?** We review every submission and your input directly shapes the Fabric CLI roadmap.
 
-- **Submit preview feedback**  
+- **Submit feedback**  
   Use our short [Microsoft Form](https://forms.office.com/r/uhL6b6tNsi) to report issues, request enhancements, or ask questions.
 
 - **Stay in the loop**  
