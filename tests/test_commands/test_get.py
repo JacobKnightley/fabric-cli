@@ -15,7 +15,9 @@ from tests.test_commands.data.static_test_data import get_static_data
 
 class TestGet:
     # region Workspace
-    def test_get_workspace_success(self, workspace, cli_executor, mock_questionary_print, mock_print_warning):
+    def test_get_workspace_success(
+        self, workspace, cli_executor, mock_questionary_print, mock_print_warning
+    ):
         # Reset mock
         mock_print_warning.reset_mock()
 
@@ -66,7 +68,7 @@ class TestGet:
 
         # Assert
         mock_questionary_print.assert_called_once()
-        mock_print_warning.assert_not_called() # lakehouse item is called with get item and not get item with definition
+        mock_print_warning.assert_not_called()  # lakehouse item is called with get item and not get item with definition
         assert lakehouse.display_name in mock_questionary_print.call_args[0][0]
 
         # Assert lakehouse extended properties are returned
@@ -75,7 +77,9 @@ class TestGet:
         assert "oneLakeFilesPath" in mock_questionary_print.call_args[0][0]
         assert "sqlEndpointProperties" in mock_questionary_print.call_args[0][0]
 
-    def test_get_item_environment_success(self, item_factory, cli_executor, mock_questionary_print, mock_print_warning):
+    def test_get_item_environment_success(
+        self, item_factory, cli_executor, mock_questionary_print, mock_print_warning
+    ):
         # Setup
         environment = item_factory(ItemType.ENVIRONMENT)
 
@@ -88,7 +92,7 @@ class TestGet:
 
         # Assert
         mock_questionary_print.assert_called_once()
-        mock_print_warning.assert_not_called() # enironment item is called with get item and not get item with definition
+        mock_print_warning.assert_not_called()  # enironment item is called with get item and not get item with definition
         assert environment.display_name in mock_questionary_print.call_args[0][0]
 
         # Assert enviroment extended properties are returned
@@ -100,7 +104,9 @@ class TestGet:
         assert "published" in mock_questionary_print.call_args[0][0]
         assert "staging" in mock_questionary_print.call_args[0][0]
 
-    def test_get_item_mirroreddb_success(self, item_factory, cli_executor, mock_questionary_print, mock_print_warning):
+    def test_get_item_mirroreddb_success(
+        self, item_factory, cli_executor, mock_questionary_print, mock_print_warning
+    ):
         # Setup
         mirroreddb = item_factory(ItemType.MIRRORED_DATABASE)
 
@@ -113,7 +119,7 @@ class TestGet:
 
         # Assert
         mock_questionary_print.assert_called_once()
-        mock_print_warning.assert_called_once() # MIRRORED_DATABASE is called with get item with definition
+        mock_print_warning.assert_called_once()  # MIRRORED_DATABASE is called with get item with definition
         assert mirroreddb.display_name in mock_questionary_print.call_args[0][0]
 
         # Assert mirroreddb definition is returned
@@ -127,7 +133,9 @@ class TestGet:
     # endregion
 
     # region OneLake
-    def test_get_onelake_success(self, item_factory, cli_executor, mock_questionary_print):
+    def test_get_onelake_success(
+        self, item_factory, cli_executor, mock_questionary_print
+    ):
         # Execute command
         lakehouse = item_factory(ItemType.LAKEHOUSE)
         cli_executor.exec_command(f"get {lakehouse.full_path}/Files --query .")
@@ -258,7 +266,11 @@ class TestGet:
         time.sleep(120)
 
     def test_get_virtual_item_external_data_share(
-        self, virtual_item_factory, cli_executor, mock_questionary_print, mock_fab_logger_log_warning
+        self,
+        virtual_item_factory,
+        cli_executor,
+        mock_questionary_print,
+        mock_fab_logger_log_warning,
     ):
         # Setup
         external_data_share = virtual_item_factory(

@@ -85,7 +85,9 @@ def init(args: Namespace) -> Any:
                     return
 
                 if tenant_id.strip() == "":
-                    fab_logger.log_error(ErrorMessages.Auth.spn_auth_missing_tenant_id())
+                    fab_logger.log_error(
+                        ErrorMessages.Auth.spn_auth_missing_tenant_id()
+                    )
                     return
 
                 client_id = utils_ui.prompt_ask("Enter client ID:")
@@ -93,7 +95,9 @@ def init(args: Namespace) -> Any:
                     return
 
                 if client_id.strip() == "":
-                    fab_logger.log_error(ErrorMessages.Auth.spn_auth_missing_client_id())
+                    fab_logger.log_error(
+                        ErrorMessages.Auth.spn_auth_missing_client_id()
+                    )
                     return
 
                 if selected_auth == "Service principal authentication with certificate":
@@ -104,20 +108,23 @@ def init(args: Namespace) -> Any:
                         return
 
                     if cert_path.strip() == "":
-                        fab_logger.log_error(ErrorMessages.Auth.spn_auth_missing_cert_path())
+                        fab_logger.log_error(
+                            ErrorMessages.Auth.spn_auth_missing_cert_path()
+                        )
                         return
                     cert_password = utils_ui.prompt_password(
                         "Enter certificate password (optional):"
                     )
                 elif selected_auth == "Service principal authentication with secret":
                     cert_path = None
-                    client_secret = utils_ui.prompt_password(
-                        "Enter client secret:")
+                    client_secret = utils_ui.prompt_password("Enter client secret:")
                     if client_secret is None:  # User pressed CTRL+C
                         return
 
                     if client_secret.strip() == "":
-                        fab_logger.log_error(ErrorMessages.Auth.spn_auth_missing_client_secret())
+                        fab_logger.log_error(
+                            ErrorMessages.Auth.spn_auth_missing_client_secret()
+                        )
                         return
                 elif (
                     selected_auth
@@ -130,7 +137,9 @@ def init(args: Namespace) -> Any:
                         return
 
                     if federated_token.strip() == "":
-                        fab_logger.log_error(ErrorMessages.Auth.spn_auth_missing_federated_token())
+                        fab_logger.log_error(
+                            ErrorMessages.Auth.spn_auth_missing_federated_token()
+                        )
                         return
 
                 FabAuth().set_access_mode("service_principal", tenant_id)
@@ -154,6 +163,10 @@ def init(args: Namespace) -> Any:
                 client_id = utils_ui.prompt_ask(
                     "Enter client ID (only for User Assigned):"
                 )
+
+                if client_id is None:  # User pressed CTRL+C
+                    return
+
                 FabAuth().set_access_mode("managed_identity")
                 FabAuth().set_managed_identity(client_id)
                 FabAuth().get_access_token(scope=fab_constant.SCOPE_FABRIC_DEFAULT)
@@ -186,7 +199,10 @@ def status(args: Namespace) -> None:
         try:
             token = auth.get_access_token(scope, interactive_renew=False)
         except FabricCLIError as e:
-            if e.status_code in [fab_constant.ERROR_UNAUTHORIZED, fab_constant.ERROR_AUTHENTICATION_FAILED]:
+            if e.status_code in [
+                fab_constant.ERROR_UNAUTHORIZED,
+                fab_constant.ERROR_AUTHENTICATION_FAILED,
+            ]:
                 return {}
             else:
                 raise e
@@ -205,7 +221,10 @@ def status(args: Namespace) -> None:
         try:
             token = auth.get_access_token(scope, interactive_renew=False)
         except FabricCLIError as e:
-            if e.status_code in [fab_constant.ERROR_UNAUTHORIZED, fab_constant.ERROR_AUTHENTICATION_FAILED]:
+            if e.status_code in [
+                fab_constant.ERROR_UNAUTHORIZED,
+                fab_constant.ERROR_AUTHENTICATION_FAILED,
+            ]:
                 return "N/A"
             else:
                 raise e

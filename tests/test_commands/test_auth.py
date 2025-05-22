@@ -587,13 +587,15 @@ class TestAuth:
             )
             assert_fab_auth_not_called(mock_fab_auth)
 
-    def test_init_with_system_assigned_mi_auth(
-        self, mock_fab_auth, mock_fab_context, mock_fab_logger_log_warning
+    def test_init_with_mi_auth_system_assigned(
+        self,
+        mock_fab_auth,
+        mock_fab_context,
     ):
         # Arrange
         def mock_prompt_ask(ask):
             if ask == "Enter client ID (only for User Assigned):":
-                return None
+                return ""
             else:
                 return "unknown ask"
 
@@ -617,7 +619,7 @@ class TestAuth:
             mock_fab_auth_instance.set_access_mode.assert_called_with(
                 "managed_identity"
             )
-            mock_fab_auth_instance.set_managed_identity.assert_called_with(None)
+            mock_fab_auth_instance.set_managed_identity.assert_called_with("")
             mock_fab_auth_instance.get_access_token.assert_any_call(
                 scope=fab_constant.SCOPE_FABRIC_DEFAULT
             )
@@ -634,9 +636,7 @@ class TestAuth:
                 name="Unknown", id="mocked_tenant_id"
             )
 
-    def test_init_with_user_assigned_mi_auth(
-        self, mock_fab_auth, mock_fab_context, mock_fab_logger_log_warning
-    ):
+    def test_init_with_mi_auth_user_assigned(self, mock_fab_auth, mock_fab_context):
         # Arrange
         def mock_prompt_ask(ask):
             if ask == "Enter client ID (only for User Assigned):":
@@ -672,8 +672,8 @@ class TestAuth:
 
             assert_fab_context(mock_fab_context)
 
-    def test_init_with_system_assigned_command_line_auth(
-        self, mock_fab_auth, mock_fab_context, mock_fab_logger_log_warning
+    def test_init_with_mi_auth_system_assigned_command_line(
+        self, mock_fab_auth, mock_fab_context
     ):
         args = prepare_auth_args({"identity": True})
 
@@ -690,6 +690,42 @@ class TestAuth:
         assert mock_fab_context_instance.context == Tenant(
             name="Unknown", id="mocked_tenant_id"
         )
+
+    def test_init_with_mi_auth_ctrlc(
+        self,
+        mock_fab_auth,
+        mock_fab_logger_log_warning,
+        mock_fab_logger_log_error,
+        capsys,
+    ):
+        # Arrange
+        def mock_prompt_ask(ask):
+            if ask == "Enter client ID (only for User Assigned):":
+                return cancelled_prompt()
+            else:
+                return "unknown ask"
+
+        with (
+            patch(
+                "fabric_cli.utils.fab_ui.prompt_select_item",
+                return_value="Managed identity authentication",
+            ),
+            patch(
+                "fabric_cli.utils.fab_ui.prompt_ask",
+                side_effect=mock_prompt_ask,
+            ),
+        ):
+            args = prepare_auth_args()
+
+            # Act
+            result = fab_auth.init(args)
+
+            # Assert
+            assert result is None
+            mock_fab_logger_log_warning.assert_called_once()
+            mock_fab_logger_log_error.assert_not_called()  # No error message for CTRL+C
+            assert_fab_auth_not_called(mock_fab_auth)
+            assert_prompt_cancelled(capsys)
 
     def test_init_with_tenant_args_auth(
         self, mock_fab_auth, mock_fab_context, mock_fab_logger_log_warning
