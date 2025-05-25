@@ -6,6 +6,7 @@ from typing import Any
 
 from fabric_cli.client import fab_api_connection as connection_api
 from fabric_cli.core.hiearchy.fab_hiearchy import VirtualWorkspace
+from fabric_cli.utils import fab_cmd_ls_utils as utils_ls
 from fabric_cli.utils import fab_mem_store as utils_mem_store
 from fabric_cli.utils import fab_ui as utils_ui
 
@@ -22,12 +23,8 @@ def exec(vws: VirtualWorkspace, args, show_details):
         "privacyLevel": "privacyLevel",
     }
     connections = utils_mem_store.get_connections(vws.tenant)
-    sorted_connections = sorted(
-        [
-            {"name": c.name, "id": c.id, "displayName": c.short_name}
-            for c in connections
-        ],
-        key=lambda item: item["name"],
+    sorted_connections = utils_ls.sort_elements(
+        [{"name": c.name, "id": c.id, "displayName": c.short_name} for c in connections]
     )
 
     if show_details:

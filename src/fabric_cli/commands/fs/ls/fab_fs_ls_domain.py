@@ -14,9 +14,8 @@ from fabric_cli.utils import fab_ui as utils_ui
 def exec(vws: VirtualWorkspace, args, show_details):
     fab_logger.log_warning(fab_constant.WARNING_FABRIC_ADMIN_ROLE)
     domains = utils_mem_store.get_domains(vws.tenant)
-    sorted_domains = sorted(
-        [{"name": d.name, "id": d.id} for d in domains],
-        key=lambda item: item["name"],
+    sorted_domains = utils_ls.sort_elements(
+        [{"name": d.name, "id": d.id} for d in domains]
     )
 
     base_cols = ["name"]

@@ -5,6 +5,7 @@ import json
 
 from fabric_cli.client import fab_api_workspace as workspace_api
 from fabric_cli.core.hiearchy.fab_hiearchy import VirtualItemContainer
+from fabric_cli.utils import fab_cmd_ls_utils as utils_ls
 from fabric_cli.utils import fab_mem_store as utils_mem_store
 from fabric_cli.utils import fab_ui as utils_ui
 
@@ -13,9 +14,8 @@ def exec(vic: VirtualItemContainer, args, show_details):
     spark_pools = utils_mem_store.get_spark_pools(vic)
 
     if spark_pools:
-        sorted_spark_pools = sorted(
-            [{"name": sp.name, "id": sp.id} for sp in spark_pools],
-            key=lambda item: item["name"],
+        sorted_spark_pools = utils_ls.sort_elements(
+            [{"name": sp.name, "id": sp.id} for sp in spark_pools]
         )
         base_cols = ["name"]
 

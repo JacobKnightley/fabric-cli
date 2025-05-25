@@ -15,7 +15,9 @@ def exec(tenant: Tenant, args):
     workspaces = utils_mem_store.get_workspaces(tenant)
 
     if workspaces:
-        sorted_workspaces = utils_ls.get_sorted_workspaces(workspaces)
+        sorted_workspaces = utils_ls.sort_elements(
+            [{"name": ws.name, "id": ws.id} for ws in workspaces]
+        )
 
         if show_details:
             capacities, workspaces_details = utils_ls.get_capacities_and_workspaces(

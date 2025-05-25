@@ -5,6 +5,7 @@ import json
 
 from fabric_cli.client import fab_api_workspace as workspace_api
 from fabric_cli.core.hiearchy.fab_hiearchy import VirtualItemContainer
+from fabric_cli.utils import fab_cmd_ls_utils as utils_ls
 from fabric_cli.utils import fab_mem_store as utils_mem_store
 from fabric_cli.utils import fab_ui as utils_ui
 
@@ -13,9 +14,8 @@ def exec(vic: VirtualItemContainer, args, show_details):
     managed_identities = utils_mem_store.get_managed_identities(vic)
 
     if managed_identities:
-        sorted_managed_identities = sorted(
-            [{"name": mi.name, "id": mi.id} for mi in managed_identities],
-            key=lambda item: item["name"],
+        sorted_managed_identities = utils_ls.sort_elements(
+            [{"name": mi.name, "id": mi.id} for mi in managed_identities]
         )
         base_cols = ["name"]
         if show_details:

@@ -3,15 +3,22 @@
 
 import json
 from argparse import Namespace
+from typing import Union
 
 from fabric_cli.client import fab_api_capacity as capacity_api
 from fabric_cli.client import fab_api_workspace as workspace_api
-from fabric_cli.core.hiearchy.fab_hiearchy import VirtualWorkspaceItem, Workspace
+from fabric_cli.core.hiearchy.fab_element import FabricElement
+from fabric_cli.core.hiearchy.fab_hiearchy import VirtualWorkspaceItem
 
 
-def get_sorted_workspaces(workspaces: list[Workspace]) -> list[dict[str, str]]:
-    sorted_workspaces = [{"name": ws.name, "id": ws.id} for ws in workspaces]
-    return sorted(sorted_workspaces, key=lambda item: item["name"])
+def sort_elements(
+    elements: list[dict[str, str]], key: str = "name"
+) -> list[dict[str, str]]:
+    """
+    Returns a given list of FabricElement objects by a key (default "name") in a case-insensitive manner.
+    If a specified key is missing in an element, it is treated as an empty string during sorting.
+    """
+    return sorted(elements, key=lambda element: element.get(key, "").lower())
 
 
 def get_capacities_and_workspaces(args: Namespace) -> tuple:

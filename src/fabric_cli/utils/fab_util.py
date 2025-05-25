@@ -136,9 +136,9 @@ def sort_items_by_config(ws_items: list[Item]) -> list[Item]:
     ):
         return sorted(
             ws_items,
-            key=lambda item: (str(item.item_type.name), item.short_name),
+            key=lambda item: (str(item.item_type.name), item.short_name.lower()),
         )
-    return sorted(ws_items, key=lambda item: item.short_name)
+    return sorted(ws_items, key=lambda item: item.short_name.lower())
 
 
 # Item utils
