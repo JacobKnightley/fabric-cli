@@ -16,8 +16,10 @@ from fabric_cli.core.fab_exceptions import (
     FabricCLIError,
     OnelakeAPIError,
 )
+from fabric_cli.errors import ErrorMessages
 from fabric_cli.utils import fab_files as files_utils
 from fabric_cli.utils import fab_ui as utils_ui
+from fabric_cli.utils import fab_error_parser as utils_errors
 
 
 class ApiResponse:
@@ -41,7 +43,10 @@ class ApiResponse:
 
             self.text = json.dumps(original_text)
         except json.JSONDecodeError as e:
-            raise FabricCLIError(f"Error decoding JSON: {e}")
+            raise FabricCLIError(
+                ErrorMessages.Common.json_decode_error(str(e)),
+                fab_constant.ERROR_INVALID_JSON,
+            )
 
     def json(self):
         return json.loads(self.text)
@@ -114,7 +119,8 @@ def do_request(
             headers.update(args.headers)
         else:
             raise FabricCLIError(
-                "Invalid headers format. Expected dictionary.", fab_constant
+                ErrorMessages.Common.invalid_headers_format(),
+                fab_constant.ERROR_INVALID_OPERATION,
             )
 
     try:
@@ -159,17 +165,17 @@ def do_request(
             match response.status_code:
                 case 401:
                     raise FabricCLIError(
-                        "Unauthorized access - please check your credentials",
+                        ErrorMessages.Common.unauthorized(),
                         fab_constant.ERROR_UNAUTHORIZED,
                     )
                 case 403:
                     raise FabricCLIError(
-                        "Forbidden access - you do not have permission to access this resource",
+                        ErrorMessages.Common.forbidden(),
                         fab_constant.ERROR_FORBIDDEN,
                     )
                 case 404:
                     raise FabricCLIError(
-                        "Resource not found - please check the resource name",
+                        ErrorMessages.Common.resource_not_found(),
                         fab_constant.ERROR_NOT_FOUND,
                     )
                 case 429:
@@ -217,18 +223,27 @@ def do_request(
                     elif fab_constant.API_ENDPOINT_AZURE in url:
                         raise AzureAPIError(response.text)
                     raise FabricCLIError(
-                        f"Unexpected error: {response.status_code} - {response.text}",
-                        response.status_code,
+                        ErrorMessages.Common.unexpected_error_response(
+                            response.status_code,
+                            response.text,
+                        ),
+                        utils_errors.map_http_status_code_to_error_code(
+                            response.status_code
+                        ),
                     )
 
         raise FabricCLIError(
-            f"Max retries exceeded ({retries_count})",
+            ErrorMessages.Common.max_retries_exceeded(retries_count),
             fab_constant.ERROR_MAX_RETRIES_EXCEEDED,
         )
 
     except requests.RequestException as ex:
         fab_logger.log_debug_http_request_exception(ex)
-        raise FabricCLIError(f"Unexpected error: {ex}")
+        # TODO handle specific error code
+        raise FabricCLIError(
+            ErrorMessages.Common.unexpected_error(str(ex)),
+            fab_constant.ERROR_UNEXPECTED_ERROR,
+        ) from ex
 
 
 # Utils
@@ -287,20 +302,12 @@ def _handle_fab_long_running_op(response: ApiResponse, max_attempts=10) -> ApiRe
     # https://learn.microsoft.com/en-us/rest/api/fabric/articles/long-running-operation
     if response.headers.get("x-ms-operation-id") is None:
         if not response.headers.get("Location"):
-            # raise FabricCLIError(
-            #     f"Unexpected response: {response.status_code} - {response.text}",
-            #     response.status_code,
-            # )
             return response
         uri = response.headers["Location"]
         # Match the URI with the fab_constant.API_ENDPOINT_FABRIC and remove it and all previous characters from the URI
         # The default endpoint is "api.fabric.microsoft.com" but it can be different in some cases (e.g. "msit.fabric.microsoft.com")
         _endpoint = fab_constant.API_ENDPOINT_FABRIC.replace("api.", "")
         if not _endpoint in uri:
-            # raise FabricCLIError(
-            #     f"Unexpected response: {response.status_code} - {response.text}",
-            #     response.status_code,
-            # )
             return response
         _api_version = fab_constant.API_VERSION_FABRIC
         uri = uri[uri.find(_endpoint) + len(f"{_endpoint}/{_api_version}") :]
@@ -325,10 +332,7 @@ def _handle_azure_async_op(response: ApiResponse, max_attempts=10) -> ApiRespons
 
     # If no header is found or the URI doesn't match the expected pattern, raise an error
     if uri is None or not fab_constant.API_ENDPOINT_AZURE in uri:
-        raise FabricCLIError(
-            f"Unexpected response: {response.status_code} - {response.text}",
-            response.status_code,
-        )
+        raise AzureAPIError(response.text)
 
     # Match the URI with the fab_constant.API_ENDPOINT_AZURE and remove it and all previous characters from the URI
     uri = uri[
@@ -378,13 +382,17 @@ def _poll_operation(
                 elif status == "Failed":
                     fab_logger.log_progress(status)
                     raise FabricCLIError(
-                        f"Operation failed: {result_json.get('error')}",
+                        ErrorMessages.Common.operation_failed(
+                            str(result_json.get("error"))
+                        ),
                         fab_constant.ERROR_OPERATION_FAILED,
                     )
                 elif status == "Cancelled":
                     fab_logger.log_progress(status)
                     raise FabricCLIError(
-                        f"Operation cancelled: {result_json.get('error')}",
+                        ErrorMessages.Common.operation_cancelled(
+                            str(result_json.get("error"))
+                        ),
                         fab_constant.ERROR_OPERATION_CANCELLED,
                     )
                 else:
@@ -400,8 +408,11 @@ def _poll_operation(
             attempts += 1
         else:
             raise FabricCLIError(
-                f"Unexpected error: {response.status_code} - {response.text}",
-                response.status_code,
+                ErrorMessages.Common.unexpected_error_response(
+                    response.status_code,
+                    response.text,
+                ),
+                utils_errors.map_http_status_code_to_error_code(response.status_code),
             )
     return original_response
 

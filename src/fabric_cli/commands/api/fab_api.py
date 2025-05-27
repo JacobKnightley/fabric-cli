@@ -9,6 +9,7 @@ from fabric_cli.commands.api import fab_api_request as api_request
 from fabric_cli.core import fab_constant
 from fabric_cli.core.fab_decorators import handle_exceptions, set_command_context
 from fabric_cli.core.fab_exceptions import FabricCLIError
+from fabric_cli.errors import ErrorMessages
 from fabric_cli.utils import fab_util as utils
 
 
@@ -71,7 +72,7 @@ def _parse_config_args(args: Namespace) -> None:
                 configuration = json.load(file)
         except Exception as e:
             raise FabricCLIError(
-                f"Invalid JSON content: {normalized_content}. Error: {str(e)}",
+                ErrorMessages.Common.invalid_json_content(normalized_content, str(e)),
                 fab_constant.ERROR_INVALID_JSON,
             )
     args.input = configuration

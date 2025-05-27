@@ -6,6 +6,7 @@ from typing import List
 
 import fabric_cli.core.fab_constant as fab_constant
 from fabric_cli.core.fab_exceptions import FabricCLIError
+from fabric_cli.errors import ErrorMessages
 
 ####################################################################################################
 # Fabric Element Types and Sub-Types                                                               #
@@ -55,8 +56,8 @@ class FabricElementType(Enum):
                 except Exception:
                     pass
                 raise FabricCLIError(
-                    f"{elem_type_str} is not a valid Fabric Element",
-                    fab_constant.WARNING_INVALID_ELEMENT_TYPE,
+                    ErrorMessages.Common.invalid_element_type(elem_type_str),
+                    fab_constant.ERROR_INVALID_ELEMENT_TYPE,
                 )
             case _:
                 # Try to convert it to each item and return ItemType if successful
@@ -76,8 +77,8 @@ class FabricElementType(Enum):
                 except Exception:
                     pass
                 raise FabricCLIError(
-                    f"{elem_type_str} is not a valid Fabric Element",
-                    fab_constant.WARNING_INVALID_ELEMENT_TYPE,
+                    ErrorMessages.Common.invalid_element_type(elem_type_str),
+                    fab_constant.ERROR_INVALID_ELEMENT_TYPE,
                 )
 
 
@@ -100,8 +101,8 @@ class WorkspaceType(Enum):
             if item.value.lower() == ws_type_str.lower():
                 return item
         raise FabricCLIError(
-            f"{ws_type_str} is not a valid Fabric Workspace Type",
-            fab_constant.WARNING_INVALID_WORKSPACE_TYPE,
+            ErrorMessages.Common.invalid_workspace_type(ws_type_str),
+            fab_constant.ERROR_INVALID_WORKSPACE_TYPE,
         )
 
 
@@ -130,8 +131,8 @@ class VirtualWorkspaceType(Enum):
             if item.value.lower() == vws_type_str.lower():
                 return item
         raise FabricCLIError(
-            f"{vws_type_str} is not a valid FabricVirtualWorkspaceType",
-            fab_constant.WARNING_INVALID_WORKSPACE_TYPE,
+            ErrorMessages.Common.invalid_virtual_workspace_type(vws_type_str),
+            fab_constant.ERROR_INVALID_WORKSPACE_TYPE,
         )
 
 
@@ -172,8 +173,8 @@ class VirtualWorkspaceItemType(_BaseItemType):
             if str(item).lower() == item_type_str.lower():
                 return item
         raise FabricCLIError(
-            f"{item_type_str} is not a valid FabricItemType",
-            fab_constant.WARNING_INVALID_ITEM_TYPE,
+            ErrorMessages.Common.invalid_item_type(item_type_str),
+            fab_constant.ERROR_INVALID_ITEM_TYPE,
         )
 
 
@@ -187,7 +188,6 @@ VWIMap: dict[VirtualWorkspaceType, VirtualWorkspaceItemType] = {
     # VirtualWorkspaceType.EXTERNAL_DATA_SHARE: VirtualWorkspaceItemType.EXTERNAL_DATA_SHARE,
     # VirtualWorkspaceType.CHILD_WORKSPACE: VirtualWorkspaceItemType.CHILD_WORKSPACE,
 }
-
 
 ##################################
 # Fabric Virtual Item Containers #
@@ -213,8 +213,8 @@ class VirtualItemContainerType(Enum):
             if item.value.lower() == vws_type_str.lower():
                 return item
         raise FabricCLIError(
-            f"{vws_type_str} is not a valid FabricVirtualItemContainerType.",
-            fab_constant.WARNING_INVALID_ITEM_TYPE,
+            ErrorMessages.Common.invalid_virtual_item_container_type(vws_type_str),
+            fab_constant.ERROR_INVALID_ITEM_TYPE,
         )
 
 
@@ -242,8 +242,8 @@ class VirtualItemType(_BaseItemType):
             if str(item).lower() == item_type_str.lower():
                 return item
         raise FabricCLIError(
-            f"{item_type_str} is not a valid FabricItemType",
-            fab_constant.WARNING_INVALID_ITEM_TYPE,
+            ErrorMessages.Common.invalid_item_type(item_type_str),
+            fab_constant.ERROR_INVALID_ITEM_TYPE,
         )
 
 
@@ -256,7 +256,6 @@ VICMap: dict[VirtualItemContainerType, VirtualItemType] = {
     # VirtualItemContainerType.VARIABLE: VirtualItemType.VARIABLE,
     # VirtualItemContainerType.FOLDER: VirtualItemType.FOLDER,
 }
-
 
 ################
 # Fabric Items #
@@ -316,8 +315,8 @@ class ItemType(_BaseItemType):
             if item.value.lower() == item_type_str.lower():
                 return item
         raise FabricCLIError(
-            f"{item_type_str} is not a valid FabricItemType.",
-            fab_constant.WARNING_INVALID_ITEM_TYPE,
+            ErrorMessages.Common.invalid_item_type(item_type_str),
+            fab_constant.ERROR_INVALID_ITEM_TYPE,
         )
 
 
@@ -359,7 +358,6 @@ ITJobMap: dict[ItemType, FabricJobType] = {
     ItemType.LAKEHOUSE: FabricJobType.TABLE_MAINTENANCE,
 }
 
-
 ###################################
 # Fabric Mutable Properties Types #
 ###################################
@@ -388,7 +386,6 @@ ITMutablePropMap: dict[ItemType, List[dict[str, str]]] = {
         },
     ],
 }
-
 
 #################
 # Item Folders  #
@@ -495,7 +492,6 @@ ItemOnelakeWritableFoldersMap: dict[ItemType, List[str]] = {
 # Fabric Item Format Mapping                                                                           #
 ####################################################################################################
 
-
 # Item URI in the Fabric API
 
 format_mapping = {
@@ -510,7 +506,6 @@ format_mapping = {
     ItemType.ORG_APP: "orgapps",
     ItemType.USER_DATA_FUNCTION: "userdatafunctions",
     ItemType.VARIABLE_LIBRARY: "variablelibraries",
-
     # API
     ItemType.DASHBOARD: "dashboards",
     ItemType.DATA_PIPELINE: "dataPipelines",
@@ -555,7 +550,6 @@ uri_mapping = {
     ItemType.ORG_APP: "orgapps",
     ItemType.USER_DATA_FUNCTION: "userdatafunctions",
     ItemType.VARIABLE_LIBRARY: "variable-libraries",
-
     # API
     ItemType.DASHBOARD: "dashboards",
     ItemType.DATAMART: "datamarts",

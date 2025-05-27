@@ -23,7 +23,7 @@ class VirtualItemContainer(FabricElement):
         except FabricCLIError:
             raise FabricCLIError(
                 f"Invalid type '{name}'",
-                fab_constant.WARNING_INVALID_ITEM_TYPE,
+                fab_constant.ERROR_INVALID_ITEM_TYPE,
             )
         return (str(vic_type), vic_type)
 

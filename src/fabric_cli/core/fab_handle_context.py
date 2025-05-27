@@ -36,6 +36,7 @@ from fabric_cli.core.hiearchy.fab_hiearchy import (
     VirtualWorkspaceItem,
     Workspace,
 )
+from fabric_cli.errors import ErrorMessages
 from fabric_cli.utils import fab_mem_store as mem_store
 from fabric_cli.utils import fab_ui as utils_ui
 from fabric_cli.utils import fab_util as utils
@@ -138,7 +139,9 @@ def process_path_part(
             return process_path_part(path_parts, context, raise_error)
         case x if re.match("\\.\\.\\.+", x):
             # Invalid path
-            raise FabricCLIError("Invalid path", fab_constant.ERROR_INVALID_PATH)
+            raise FabricCLIError(
+                ErrorMessages.Common.invalid_path(), fab_constant.ERROR_INVALID_PATH
+            )
         case _:
             # Process the part of the path depending on the context
             return process_context_path(
@@ -178,7 +181,7 @@ def process_context_path(
         # FabricElementType.VIRTUAL_ITEM | FabricElementType.VIRTUAL_WORKSPACE_ITEM:
     else:
         raise FabricCLIError(
-            f"Traversing into {cur_ctxt.path} is not supported",
+            ErrorMessages.Common.traversing_not_supported(cur_ctxt.path),
             fab_constant.ERROR_INVALID_PATH,
         )
 
@@ -236,12 +239,12 @@ def get_personal_workspace_name() -> str:
             if ws.ws_type == WorkspaceType.PERSONAL:
                 return ws.name
         raise FabricCLIError(
-            "Personal workspace not found",
+            ErrorMessages.Common.personal_workspace_not_found(),
             fab_constant.ERROR_NOT_FOUND,
         )
     else:
         raise FabricCLIError(
-            "Personal workspace is only available in user authentication mode",
+            ErrorMessages.Common.personal_workspace_user_auth_only(),
             fab_constant.ERROR_INVALID_OPERATION,
         )
 
@@ -430,7 +433,7 @@ def _handle_path_in_tenant(
                 VirtualWorkspaceType.DOMAIN,
             ]:
                 raise FabricCLIError(
-                    f"type {type} not supported",
+                    ErrorMessages.Common.type_not_supported(str(type)),
                     fab_constant.ERROR_INVALID_OPERATION,
                 )
             vws = VirtualWorkspace(vws_name, None, tenant)
@@ -440,7 +443,8 @@ def _handle_path_in_tenant(
         case _:
             _path = f"/{path_part}"
             raise FabricCLIError(
-                f"Invalid path '{_path}'", fab_constant.ERROR_INVALID_PATH
+                ErrorMessages.Common.invalid_path(_path),
+                fab_constant.ERROR_INVALID_PATH,
             )
 
 
@@ -454,7 +458,9 @@ def _handle_path_in_ws(
     ws_id = workspace.id
     if ws_id is None:
         raise FabricCLIError(
-            f"Workspace not found '{workspace.name}'",
+            ErrorMessages.Common.resource_not_found(
+                {"type": "Workspace", "name": workspace.name}
+            ),
             fab_constant.ERROR_NOT_FOUND,
         )
     elem_type_str = path_part
@@ -482,7 +488,7 @@ def _handle_path_in_ws(
                 VirtualItemContainerType.EXTERNAL_DATA_SHARE,
             ]:
                 raise FabricCLIError(
-                    f"type {vic_type} not supported",
+                    ErrorMessages.Common.type_not_supported(str(vic_type)),
                     fab_constant.ERROR_INVALID_OPERATION,
                 )
             vic = VirtualItemContainer(vic_name, None, workspace)
@@ -492,7 +498,8 @@ def _handle_path_in_ws(
         case _:
             _path = f"{workspace.path}/{path_part}"
             raise FabricCLIError(
-                f"Invalid path: {_path}", fab_constant.ERROR_INVALID_PATH
+                ErrorMessages.Common.invalid_path(_path),
+                fab_constant.ERROR_INVALID_PATH,
             )
 
 
@@ -510,7 +517,9 @@ def _handle_path_in_item(
     item_id = item.id
     if item_id is None:
         raise FabricCLIError(
-            f"Item not found '{item.name}'",
+            ErrorMessages.Common.resource_not_found(
+                {"type": "Item", "name": item.name}
+            ),
             fab_constant.ERROR_NOT_FOUND,
         )
     # Get the folders of the item
@@ -522,7 +531,9 @@ def _handle_path_in_item(
     )
     if folder is None:
         raise FabricCLIError(
-            f"Folder '{path_part}' not found in item '{item.name}'. Valid folders are: {item_folders}",
+            ErrorMessages.Common.folder_not_found(
+                path_part, item.name, ", ".join(item_folders)
+            ),
             fab_constant.ERROR_NOT_SUPPORTED,
         )
 
@@ -556,7 +567,7 @@ def _handle_path_in_onelake(
             )
         else:
             raise FabricCLIError(
-                f"Path '{_path}' not found",
+                ErrorMessages.Common.path_not_found(_path),
                 fab_constant.ERROR_NOT_FOUND,
             )
     assert response.status_code == 200
@@ -607,7 +618,9 @@ def _handle_path_in_vws(
 
     if cur_ctxt.item_type != item_type:
         raise FabricCLIError(
-            f"Item {item_type} not supported in {cur_ctxt.type}",
+            ErrorMessages.Common.item_not_supported_in_context(
+                str(item_type), str(cur_ctxt.type)
+            ),
             fab_constant.ERROR_INVALID_PATH,
         )
 
@@ -650,7 +663,7 @@ def _handle_path_in_vws(
             return process_path_part(path_parts, context, raise_error)
         case _:
             raise FabricCLIError(
-                f"Item {item_type} not supported yet",
+                ErrorMessages.Common.item_not_supported(str(item_type)),
                 fab_constant.ERROR_INVALID_PATH,
             )
 
@@ -666,7 +679,9 @@ def _handle_path_in_vic(
 
     if cur_ctxt.item_type != item_type:
         raise FabricCLIError(
-            f"Item {item_type} not supported in {cur_ctxt.type}",
+            ErrorMessages.Common.item_not_supported_in_context(
+                str(item_type), str(cur_ctxt.type)
+            ),
             fab_constant.ERROR_INVALID_PATH,
         )
 

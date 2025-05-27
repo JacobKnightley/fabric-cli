@@ -25,6 +25,7 @@ from fabric_cli.core import fab_logger
 from fabric_cli.core import fab_state_config as config
 from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.core.hiearchy.fab_tenant import Tenant
+from fabric_cli.errors import ErrorMessages
 from fabric_cli.utils import fab_ui as utils_ui
 
 # https://msal-python.readthedocs.io/en/latest/
@@ -105,14 +106,14 @@ class FabAuth:
                     ]
                 ):
                     raise FabricCLIError(
-                        "FAB_MANAGED_IDENTITY enabled is incompatible with FAB_SPN_CLIENT_SECRET, FAB_SPN_CERT_PATH, or FAB_SPN_FEDERATED_TOKEN",
-                        status_code=con.ERROR_AUTHENTICATION_FAILED,
+                        ErrorMessages.Auth.managed_identity_incompatible_vars(),
+                        con.ERROR_AUTHENTICATION_FAILED,
                     )
             elif "FAB_SPN_CLIENT_ID" in os.environ:
                 if "FAB_TENANT_ID" not in os.environ:
                     raise FabricCLIError(
-                        "FAB_TENANT_ID must be set for SPN authentication",
-                        status_code=con.ERROR_AUTHENTICATION_FAILED,
+                        ErrorMessages.Auth.tenant_id_env_var_required(),
+                        con.ERROR_AUTHENTICATION_FAILED,
                     )
                 # Xor check for FAB_SPN_CLIENT_SECRET and FAB_SPN_CERT_PATH and FAB_SPN_FEDERATED_TOKEN
 
@@ -122,8 +123,8 @@ class FabAuth:
                     == ("FAB_SPN_FEDERATED_TOKEN" in os.environ)
                 ):
                     raise FabricCLIError(
-                        "Either FAB_SPN_CLIENT_SECRET, FAB_SPN_CERT_PATH or FAB_SPN_FEDERATED_TOKEN must be set",
-                        status_code=con.ERROR_AUTHENTICATION_FAILED,
+                        ErrorMessages.Auth.spn_auth_missing_credential(),
+                        con.ERROR_AUTHENTICATION_FAILED,
                     )
 
     def _load_env(self):
@@ -167,8 +168,7 @@ class FabAuth:
         ].lower() in ["true", "1"]:
             client_id = os.environ.get("FAB_SPN_CLIENT_ID", None)
             if client_id:
-                self._verify_valid_guid_parameter(
-                    client_id, "FAB_SPN_CLIENT_ID")
+                self._verify_valid_guid_parameter(client_id, "FAB_SPN_CLIENT_ID")
             self.set_managed_identity(client_id)
 
     def _get_auth_property(self, key):
@@ -194,8 +194,7 @@ class FabAuth:
             if isinstance(value, bytes):
                 decoded_dict[key] = value.decode()
             elif isinstance(value, dict):
-                decoded_dict[key] = json.dumps(
-                    self._decode_dict_recursively(value))
+                decoded_dict[key] = json.dumps(self._decode_dict_recursively(value))
             else:
                 decoded_dict[key] = value
         return decoded_dict
@@ -212,8 +211,8 @@ class FabAuth:
                 persistence = FilePersistence(self.cache_file)
             else:
                 raise FabricCLIError(
-                    "Encrypted cache error. Enable plaintext auth token fallback with 'config set encryption_fallback_enabled true'",
-                    status_code=con.ERROR_ENCRYPTION_FAILED,
+                    ErrorMessages.Auth.encrypted_cache_error(),
+                    con.ERROR_ENCRYPTION_FAILED,
                 )
 
         return persistence
@@ -259,7 +258,7 @@ class FabAuth:
                     client_id=con.AUTH_DEFAULT_CLIENT_ID,
                     authority=self._get_authority_url(),
                     token_cache=self.cache,
-                    enable_broker_on_windows=True
+                    enable_broker_on_windows=True,
                 )
                 self._set_auth_properties(
                     {
@@ -279,27 +278,31 @@ class FabAuth:
                     return os.environ["FAB_TOKEN"]
                 case con.SCOPE_ONELAKE_DEFAULT:
                     # this call will validate the token we got from the env var
-                    self._decode_jwt_token(os.environ["FAB_TOKEN_ONELAKE"], con.ONELAKE_TOKEN_AUDIENCE)
+                    self._decode_jwt_token(
+                        os.environ["FAB_TOKEN_ONELAKE"], con.ONELAKE_TOKEN_AUDIENCE
+                    )
                     return os.environ["FAB_TOKEN_ONELAKE"]
                 case con.SCOPE_AZURE_DEFAULT:
                     # this call will validate the token we got from the env var
-                    self._decode_jwt_token(os.environ["FAB_TOKEN_AZURE"], con.AZURE_TOKEN_AUDIENCE)
+                    self._decode_jwt_token(
+                        os.environ["FAB_TOKEN_AZURE"], con.AZURE_TOKEN_AUDIENCE
+                    )
                     if "FAB_TOKEN_AZURE" in os.environ:
                         return os.environ["FAB_TOKEN_AZURE"]
                     else:
                         raise FabricCLIError(
-                            f"You must set FAB_TOKEN_AZURE for operations against Azure APIs.",
-                            status_code=con.ERROR_AUTHENTICATION_FAILED,
+                            ErrorMessages.Auth.azure_token_required(),
+                            con.ERROR_AUTHENTICATION_FAILED,
                         )
                 case _:
                     raise FabricCLIError(
-                        f"Invalid scope: {scope}",
+                        ErrorMessages.Auth.invalid_scope(scope),
                         status_code=con.ERROR_AUTHENTICATION_FAILED,
                     )
 
         elif "FAB_TOKEN" in os.environ or "FAB_TOKEN_ONELAKE" in os.environ:
             raise FabricCLIError(
-                "Both FAB_TOKEN and FAB_TOKEN_ONELAKE should be set",
+                ErrorMessages.Auth.both_fab_and_onelake_tokens_required(),
                 status_code=con.ERROR_AUTHENTICATION_FAILED,
             )
 
@@ -324,7 +327,9 @@ class FabAuth:
     def set_access_mode(self, mode, tenant_id=None):
         if mode not in con.AUTH_KEYS[con.IDENTITY_TYPE]:
             raise FabricCLIError(
-                f"Invalid access mode: {mode}. Allowed values are: {con.AUTH_KEYS[con.IDENTITY_TYPE]}",
+                ErrorMessages.Auth.invalid_identity_type(
+                    mode, con.AUTH_KEYS[con.IDENTITY_TYPE]
+                ),
                 status_code=con.ERROR_INVALID_ACCESS_MODE,
             )
         if mode != self.get_identity_type():
@@ -391,8 +396,7 @@ class FabAuth:
         persistence = self._get_persistence()
         self.cache = PersistedTokenCache(persistence)
         if client_id:
-            managed_identity = msal.UserAssignedManagedIdentity(
-                client_id=client_id)
+            managed_identity = msal.UserAssignedManagedIdentity(client_id=client_id)
         else:
             managed_identity = msal.SystemAssignedManagedIdentity()
 
@@ -428,7 +432,7 @@ class FabAuth:
                 return con.FAB_TOKEN_AZURE in self._get_auth_info()
             case _:
                 raise FabricCLIError(
-                    f"Invalid scope: {scope}",
+                    ErrorMessages.Auth.invalid_scope(scope),
                     status_code=con.ERROR_AUTHENTICATION_FAILED,
                 )
 
@@ -449,12 +453,12 @@ class FabAuth:
 
             except ConnectionError as e:
                 raise FabricCLIError(
-                    f"Failed to connect to the managed identity service",
+                    ErrorMessages.Auth.managed_identity_connection_failed(),
                     status_code=con.ERROR_AUTHENTICATION_FAILED,
                 )
             except Exception as e:
                 raise FabricCLIError(
-                    f"Failed to acquire token for managed identity",
+                    ErrorMessages.Auth.managed_identity_token_failed(),
                     status_code=con.ERROR_AUTHENTICATION_FAILED,
                 )
         elif env_var_token:
@@ -469,27 +473,23 @@ class FabAuth:
                 account = accounts[0]
             token = self._get_app().acquire_token_silent(scopes=scope, account=account)
 
-            if (
-                token is None
-                and interactive_renew
-                and identity_type == "user"
-            ):
+            if token is None and interactive_renew and identity_type == "user":
                 token = self._get_app().acquire_token_interactive(
                     scopes=scope,
                     prompt="select_account",
-                    parent_window_handle=msal.PublicClientApplication.CONSOLE_WINDOW_HANDLE, 
+                    parent_window_handle=msal.PublicClientApplication.CONSOLE_WINDOW_HANDLE,
                 )
                 if token is not None and "id_token_claims" in token:
                     self.set_tenant(token.get("id_token_claims")["tid"])
 
         if token and token.get("error"):
             raise FabricCLIError(
-                f"Failed to get access token: {token.get('error_description')}",
+                ErrorMessages.Auth.access_token_error(token.get("error_description")),
                 status_code=con.ERROR_AUTHENTICATION_FAILED,
             )
         if token is None or not token.get("access_token"):
             raise FabricCLIError(
-                "Failed to get access token",
+                ErrorMessages.Auth.access_token_error(),
                 status_code=con.ERROR_AUTHENTICATION_FAILED,
             )
 
@@ -552,7 +552,8 @@ class FabAuth:
         key = public_keys.get(unverified_header["kid"])
         if key is None:
             raise FabricCLIError(
-                "Public key not found in JWKS", status_code=con.ERROR_AUTHENTICATION_FAILED
+                ErrorMessages.Auth.public_key_not_found(),
+                con.ERROR_AUTHENTICATION_FAILED,
             )
         return key
 
@@ -585,7 +586,8 @@ class FabAuth:
         except Exception as e:
             fab_logger.log_debug(f"JWT decode error: {e}")
             raise FabricCLIError(
-                "Failed to decode JWT token.", status_code=con.ERROR_AUTHENTICATION_FAILED
+                ErrorMessages.Auth.jwt_decode_failed(),
+                con.ERROR_AUTHENTICATION_FAILED,
             )
         # Cache the new key for future use
         self.aad_public_key = key
@@ -594,7 +596,11 @@ class FabAuth:
     def _get_claims_from_token(self, token, claim_names) -> Optional[dict[str, str]]:
         """Get multiple claims from the token with a single decode operation"""
         payload = self._decode_jwt_token(token)
-        claims = {claim_name: payload.get(claim_name) for claim_name in claim_names if payload.get(claim_name) is not None}
+        claims = {
+            claim_name: payload.get(claim_name)
+            for claim_name in claim_names
+            if payload.get(claim_name) is not None
+        }
         return claims or None
 
     @staticmethod
@@ -603,20 +609,20 @@ class FabAuth:
             uuid.UUID(parameter_value)
         except ValueError:
             raise FabricCLIError(
-                f"{parameter_name} must be a valid GUID",
-                status_code=con.ERROR_INVALID_GIUD,
+                ErrorMessages.Common.invalid_guid(parameter_name),
+                status_code=con.ERROR_INVALID_GUID,
             )
 
     @staticmethod
     def _verify_valid_cert_parameter(parameter_value, parameter_name):
         if not os.path.exists(parameter_value):
             raise FabricCLIError(
-                f"{parameter_name} must be a valid path to a certificate file",
+                ErrorMessages.Auth.invalid_cert_path(parameter_name),
                 status_code=con.ERROR_INVALID_CERTIFICATE_PATH,
             )
         if not os.path.isfile(parameter_value):
             raise FabricCLIError(
-                f"{parameter_name} must be a valid path to a certificate file",
+                ErrorMessages.Auth.invalid_cert_path(parameter_name),
                 status_code=con.ERROR_INVALID_CERTIFICATE_PATH,
             )
         if (
@@ -625,7 +631,7 @@ class FabAuth:
             and not parameter_value.endswith(".p12")
         ):
             raise FabricCLIError(
-                f"{parameter_name} must be a valid path to a PEM or PKCS12 certificate file",
+                ErrorMessages.Auth.invalid_cert_format(parameter_name),
                 status_code=con.ERROR_INVALID_CERTIFICATE,
             )
 
@@ -638,7 +644,7 @@ class FabAuth:
             )
         except jwt.InvalidTokenError:
             raise FabricCLIError(
-                "Invalid JWT token",
+                ErrorMessages.Auth.invalid_jwt_token(),
                 status_code=con.ERROR_AUTHENTICATION_FAILED,
             )
 
@@ -666,7 +672,7 @@ class FabAuth:
                     )
                 else:
                     raise FabricCLIError(
-                        "The certificate file must be in PEM (.pem) or PKCS12 (.pfx or .p12) format.",
+                        ErrorMessages.Auth.invalid_cert_file_format(),
                         con.ERROR_INVALID_CERTIFICATE,
                     )
                 client_credential = {
@@ -676,13 +682,12 @@ class FabAuth:
                 return client_credential
         except Exception as e:
             raise FabricCLIError(
-                f"Failed to read certificate file: {e}",
+                ErrorMessages.Auth.cert_read_failed(str(e)),
                 con.ERROR_INVALID_CERTIFICATE,
             )
 
     _Cert = NamedTuple(
-        "_Cert", [("pem_bytes", bytes), ("private_key", "Any"),
-                  ("fingerprint", bytes)]
+        "_Cert", [("pem_bytes", bytes), ("private_key", "Any"), ("fingerprint", bytes)]
     )
 
     def _load_pem_certificate(
@@ -691,8 +696,7 @@ class FabAuth:
         private_key = serialization.load_pem_private_key(
             certificate_data, password, backend=default_backend()
         )
-        cert = x509.load_pem_x509_certificate(
-            certificate_data, default_backend())
+        cert = x509.load_pem_x509_certificate(certificate_data, default_backend())
         fingerprint = cert.fingerprint(hashes.SHA1())
         return self._Cert(certificate_data, private_key, fingerprint)
 

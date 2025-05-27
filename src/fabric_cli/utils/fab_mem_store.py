@@ -25,6 +25,7 @@ from fabric_cli.core.hiearchy.fab_hiearchy import (
     VirtualWorkspaceItem,
     Workspace,
 )
+from fabric_cli.errors import ErrorMessages
 from fabric_cli.utils import fab_util as utils
 
 # Workspaces
@@ -40,7 +41,7 @@ def _get_workspaces_from_api(tenant: Tenant) -> list[Workspace]:
             try:
                 ws = Workspace(ws["displayName"], ws["id"], tenant, ws["type"])
             except FabricCLIError as e:
-                if e.status_code == fab_constant.WARNING_INVALID_WORKSPACE_TYPE:
+                if e.status_code == fab_constant.ERROR_INVALID_WORKSPACE_TYPE:
                     pass
                 else:
                     raise e
@@ -89,7 +90,10 @@ def get_workspace_id(tenant: Tenant, name) -> str:
     if ws_id:
         return ws_id
 
-    raise FabricCLIError(f"Workspace not found '{name}'", fab_constant.ERROR_NOT_FOUND)
+    raise FabricCLIError(
+        ErrorMessages.Common.resource_not_found({"type": "Workspace", "name": name}),
+        fab_constant.ERROR_NOT_FOUND,
+    )
 
 
 def _upsert_workspace_to_cache_list(workspace: Workspace):
@@ -176,7 +180,10 @@ def get_capacity_id(tenant: Tenant, name) -> str:
     if capacity_id:
         return capacity_id
 
-    raise FabricCLIError(f"Capacity not found '{name}'", fab_constant.ERROR_NOT_FOUND)
+    raise FabricCLIError(
+        ErrorMessages.Common.resource_not_found({"type": "Capacity", "name": name}),
+        fab_constant.ERROR_NOT_FOUND,
+    )
 
 
 def upsert_capacity_to_cache(capacity: VirtualWorkspaceItem) -> None:
@@ -227,7 +234,10 @@ def get_connection_id(tenant: Tenant, name) -> str:
     if connection_id:
         return connection_id
 
-    raise FabricCLIError(f"Connection not found '{name}'", fab_constant.ERROR_NOT_FOUND)
+    raise FabricCLIError(
+        ErrorMessages.Common.resource_not_found({"type": "Connection", "name": name}),
+        fab_constant.ERROR_NOT_FOUND,
+    )
 
 
 def upsert_connection_to_cache(connection: VirtualWorkspaceItem) -> None:
@@ -278,7 +288,10 @@ def get_gateway_id(tenant: Tenant, name) -> str:
     if gateway_id:
         return gateway_id
 
-    raise FabricCLIError(f"Gateway not found '{name}'", fab_constant.ERROR_NOT_FOUND)
+    raise FabricCLIError(
+        ErrorMessages.Common.resource_not_found({"type": "Gateway", "name": name}),
+        fab_constant.ERROR_NOT_FOUND,
+    )
 
 
 def upsert_gateway_to_cache(gateway: VirtualWorkspaceItem) -> None:
@@ -328,7 +341,10 @@ def get_domain_id(tenant: Tenant, name) -> str:
     if domain_id:
         return domain_id
 
-    raise FabricCLIError(f"Domain not found '{name}'", fab_constant.ERROR_NOT_FOUND)
+    raise FabricCLIError(
+        ErrorMessages.Common.resource_not_found({"type": "Domain", "name": name}),
+        fab_constant.ERROR_NOT_FOUND,
+    )
 
 
 def upsert_domain_to_cache(domain: VirtualWorkspaceItem) -> None:
@@ -369,7 +385,7 @@ def _get_workspace_items_from_api(workspace: Workspace) -> list[Item]:
                     )
                 )
             except FabricCLIError as e:
-                if e.status_code == fab_constant.WARNING_INVALID_ITEM_TYPE:
+                if e.status_code == fab_constant.ERROR_INVALID_ITEM_TYPE:
                     pass
                 else:
                     raise e
@@ -408,7 +424,10 @@ def get_item_id(workspace: Workspace, name) -> str:
     if item_id:
         return item_id
 
-    raise FabricCLIError(f"Item not found '{name}'", fab_constant.ERROR_NOT_FOUND)
+    raise FabricCLIError(
+        ErrorMessages.Common.resource_not_found({"type": "Item", "name": name}),
+        fab_constant.ERROR_NOT_FOUND,
+    )
 
 
 def upsert_item_to_cache(item: Item) -> None:
@@ -492,7 +511,10 @@ def get_spark_pool_id(container: VirtualItemContainer, name) -> str:
     if spark_pool_id:
         return spark_pool_id
 
-    raise FabricCLIError(f"Spark Pool not found '{name}'", fab_constant.ERROR_NOT_FOUND)
+    raise FabricCLIError(
+        ErrorMessages.Common.resource_not_found({"type": "Spark Pool", "name": name}),
+        fab_constant.ERROR_NOT_FOUND,
+    )
 
 
 def upsert_spark_pool_to_cache(spark_pool: VirtualItem) -> None:
@@ -572,7 +594,10 @@ def get_managed_identity_id(container: VirtualItemContainer, name) -> str:
         return managed_identity_id
 
     raise FabricCLIError(
-        f"Managed Identity not found '{name}'", fab_constant.ERROR_NOT_FOUND
+        ErrorMessages.Common.resource_not_found(
+            {"type": "Managed Identity", "name": name}
+        ),
+        fab_constant.ERROR_NOT_FOUND,
     )
 
 
@@ -655,7 +680,10 @@ def get_managed_private_endpoint_id(container: VirtualItemContainer, name) -> st
         return managed_private_endpoint_id
 
     raise FabricCLIError(
-        f"Managed Private Endpoint not found '{name}'", fab_constant.ERROR_NOT_FOUND
+        ErrorMessages.Common.resource_not_found(
+            {"type": "Managed Private Endpoint", "name": name}
+        ),
+        fab_constant.ERROR_NOT_FOUND,
     )
 
 
@@ -742,7 +770,7 @@ def _get_external_data_shares_for_item_from_api(
                     )
                 )
             except FabricCLIError as e:
-                if e.status_code == fab_constant.WARNING_INVALID_ITEM_TYPE:
+                if e.status_code == fab_constant.ERROR_INVALID_ITEM_TYPE:
                     pass
                 else:
                     raise e
@@ -779,7 +807,10 @@ def get_external_data_share_id(container: VirtualItemContainer, name) -> str:
         return external_data_share_id
 
     raise FabricCLIError(
-        f"External Data Share not found '{name}'", fab_constant.ERROR_NOT_FOUND
+        ErrorMessages.Common.resource_not_found(
+            {"type": "External Data Share", "name": name}
+        ),
+        fab_constant.ERROR_NOT_FOUND,
     )
 
 

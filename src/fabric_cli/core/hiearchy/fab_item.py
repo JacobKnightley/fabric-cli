@@ -41,7 +41,7 @@ class Item(_BaseItem):
         else:
             raise FabricCLIError(
                 f"Item type {super().item_type} is not a valid ItemType",
-                fab_constant.WARNING_INVALID_ITEM_TYPE,
+                fab_constant.ERROR_INVALID_ITEM_TYPE,
             )
 
     @property
@@ -75,9 +75,7 @@ class Item(_BaseItem):
     @property
     def parent(self) -> Workspace | Folder:
         _parent = super().parent
-        assert isinstance(_parent, Workspace) or isinstance(
-            _parent, Folder
-        )
+        assert isinstance(_parent, Workspace) or isinstance(_parent, Folder)
         return _parent
 
     @property

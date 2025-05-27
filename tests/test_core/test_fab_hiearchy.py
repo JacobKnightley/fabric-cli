@@ -41,7 +41,7 @@ def test_create_invalid_workspace():
         Workspace(
             name="workspace_name", id="workspace_id", parent=tenant, type="Invalid"
         )
-    assert e.value.status_code == fab_constant.WARNING_INVALID_WORKSPACE_TYPE
+    assert e.value.status_code == fab_constant.ERROR_INVALID_WORKSPACE_TYPE
 
 
 def test_create_virtual_workspace():
@@ -65,7 +65,7 @@ def test_create_invalid_virtual_workspace():
 
     with pytest.raises(FabricCLIError) as e:
         VirtualWorkspace(name="_invalid", id="workspace_id", parent=tenant)
-    assert e.value.status_code == fab_constant.WARNING_INVALID_WORKSPACE_TYPE
+    assert e.value.status_code == fab_constant.ERROR_INVALID_WORKSPACE_TYPE
 
 
 def test_create_item():
@@ -111,7 +111,7 @@ def test_create_invalid_item():
             parent=workspace,
             item_type="Invalid",
         )
-    assert e.value.status_code == fab_constant.WARNING_INVALID_ITEM_TYPE
+    assert e.value.status_code == fab_constant.ERROR_INVALID_ITEM_TYPE
 
     with pytest.raises(FabricCLIError) as e:
         Item(
@@ -138,7 +138,7 @@ def test_create_virtual_item():
     assert item.parent == container
     assert item.workspace == workspace
     assert item.tenant.id == "0000"
-    assert item.tenant.name== "tenant_name.Tenant"
+    assert item.tenant.name == "tenant_name.Tenant"
     assert item.workspace.id == "workspace_id"
     assert item.workspace.name == "My workspace.Personal"
     assert item.id == "virtual_item_id"
@@ -273,7 +273,7 @@ def test_create_invalid_virtualworkspace_item_type():
             parent=workspace,
             item_type="Invalid",
         )
-    assert e.value.status_code == fab_constant.WARNING_INVALID_ITEM_TYPE
+    assert e.value.status_code == fab_constant.ERROR_INVALID_ITEM_TYPE
 
 
 def test_create_invalid_virtualworkspace():
@@ -281,7 +281,7 @@ def test_create_invalid_virtualworkspace():
 
     with pytest.raises(FabricCLIError) as e:
         VirtualWorkspace(name="_invalid", id="workspace_id", parent=tenant)
-    assert e.value.status_code == fab_constant.WARNING_INVALID_WORKSPACE_TYPE
+    assert e.value.status_code == fab_constant.ERROR_INVALID_WORKSPACE_TYPE
 
 
 def test_create_invalid_virtual_item_container():
@@ -292,7 +292,7 @@ def test_create_invalid_virtual_item_container():
 
     with pytest.raises(FabricCLIError) as e:
         VirtualItemContainer(name="invalid", id=None, parent=workspace)
-    assert e.value.status_code == fab_constant.WARNING_INVALID_ITEM_TYPE
+    assert e.value.status_code == fab_constant.ERROR_INVALID_ITEM_TYPE
 
 
 def test_create_invalid_virtual_item():
@@ -308,7 +308,7 @@ def test_create_invalid_virtual_item():
             parent=workspace,
             item_type="Invalid",
         )
-    assert e.value.status_code == fab_constant.WARNING_INVALID_ITEM_TYPE
+    assert e.value.status_code == fab_constant.ERROR_INVALID_ITEM_TYPE
 
 
 def test_command_support():

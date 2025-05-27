@@ -4,7 +4,7 @@
 import argparse
 from typing import Optional
 
-from fabric_cli.core import fab_logger
+from fabric_cli.core import fab_constant, fab_logger
 from fabric_cli.utils import fab_ui as utils_ui
 
 
@@ -83,3 +83,23 @@ def get_usage_prog(parser: argparse.ArgumentParser) -> str:
 
     # Combine parts for the final usage string
     return f"{command_part} {' '.join(pos_args)} {' '.join(opt_args)}"
+
+
+def map_http_status_code_to_error_code(status_code: int) -> str:
+    """
+    Map HTTP status codes to Fabric CLI error codes.
+    """
+    if status_code == 400:
+        return fab_constant.ERROR_BAD_REQUEST
+    elif status_code == 401:
+        return fab_constant.ERROR_UNAUTHORIZED
+    elif status_code == 403:
+        return fab_constant.ERROR_FORBIDDEN
+    elif status_code == 404:
+        return fab_constant.ERROR_NOT_FOUND
+    elif status_code == 409:
+        return fab_constant.ERROR_CONFLICT
+    elif status_code == 500:
+        return fab_constant.ERROR_INTERNAL_SERVER_ERROR
+    else:
+        return fab_constant.ERROR_UNEXPECTED_ERROR

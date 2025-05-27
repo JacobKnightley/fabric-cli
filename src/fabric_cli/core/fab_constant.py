@@ -167,14 +167,11 @@ COMMAND_DESCRIBE_DESCRIPTION = "Show commands supported by each Fabric element o
 # Info
 INFO_EXISTS_TRUE = "true"
 INFO_EXISTS_FALSE = "false"
-INFO_FEATURE_NOT_SUPPORTED = "Feature is not supported yet"
+INFO_FEATURE_NOT_SUPPORTED = "Feature is not supported"
 
 # Warnings
-WARNING_INVALID_ELEMENT_TYPE = "Invalid element type"
 WARNING_INVALID_WORKSPACE_NAME = "Invalid workspace name"
-WARNING_INVALID_WORKSPACE_TYPE = "Invalid workspace type"
 WARNING_INVALID_ITEM_NAME = "Invalid item name"
-WARNING_INVALID_ITEM_TYPE = "Invalid item type"
 WARNING_NOT_SUPPORTED_ITEM = "Not supported in this item type"
 WARNING_DIFFERENT_ITEM_TYPES = "Different item types, review"
 WARNING_INVALID_PATHS = (
@@ -196,23 +193,31 @@ WARNING_ONLY_SUPPORTED_WITHIN_FILES_AND_TABLES = (
 )
 
 # Error codes
+
 ERROR_ALREADY_EXISTS = "AlreadyExists"
 ERROR_ALREADY_RUNNING = "AlreadyRunning"
 ERROR_AUTHENTICATION_FAILED = "AuthenticationFailed"
+ERROR_BAD_REQUEST = "BadRequest"
+ERROR_CONFLICT = "Conflict"
 ERROR_DUPLICATE_GATEWAY_NAME = "DuplicateGatewayName"
 ERROR_ENCRYPTION_FAILED = "EncryptionFailed"
 ERROR_FORBIDDEN = "Forbidden"
 ERROR_INVALID_ACCESS_MODE = "InvalidAccessMode"
 ERROR_INVALID_CERTIFICATE = "InvalidCertificate"
 ERROR_INVALID_CERTIFICATE_PATH = "InvalidCertificatePath"
+ERROR_INVALID_ELEMENT_TYPE = "InvalidElementType"
 ERROR_INVALID_ENTRIES_FORMAT = "InvalidEntriesFormat"
-ERROR_INVALID_GIUD = "InvalidGuid"
+ERROR_INVALID_GUID = "InvalidGuid"
 ERROR_INVALID_INPUT = "InvalidInput"
+ERROR_INVALID_ITEM_TYPE = "InvalidItemType"
 ERROR_INVALID_JSON = "InvalidJson"
 ERROR_INVALID_OPERATION = "InvalidOperation"
 ERROR_INVALID_PATH = "InvalidPath"
+ERROR_INVALID_WORKSPACE_TYPE = "InvalidWorkspaceType"
+ERROR_INTERNAL_SERVER_ERROR = "InternalServerError"
 ERROR_UNSUPPORTED_ITEM_TYPE = "UnsupportedItemType"
 ERROR_UNSUPPORTED_COMMAND = "UnsupportedCommand"
+ERROR_UNEXPECTED_ERROR = "UnexpectedError"
 ERROR_ITEM_DISPLAY_NAME_ALREADY_IN_USE = "ItemDisplayNameAlreadyInUse"
 ERROR_MAX_RETRIES_EXCEEDED = "MaxRetriesExceeded"
 ERROR_NOT_FOUND = "NotFound"

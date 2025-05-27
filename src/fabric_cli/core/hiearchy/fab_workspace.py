@@ -24,7 +24,7 @@ class _BaseWorkspace(FabricElement):
 
     def __init__(self, name, id, element_type, parent: Tenant):
         super().__init__(name, id, element_type, parent)
-    
+
     @property
     def parent(self) -> Tenant:
         _parent = super().parent
@@ -92,7 +92,7 @@ class VirtualWorkspace(_BaseWorkspace):
         except FabricCLIError:
             raise FabricCLIError(
                 f"Invalid type '{name}'",
-                fab_constant.WARNING_INVALID_WORKSPACE_TYPE,
+                fab_constant.ERROR_INVALID_WORKSPACE_TYPE,
             )
         return (str(vws_type), vws_type)
 
