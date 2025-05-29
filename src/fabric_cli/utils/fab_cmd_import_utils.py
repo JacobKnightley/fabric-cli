@@ -11,6 +11,7 @@ from typing import Any, Optional
 import yaml
 
 from fabric_cli.client import fab_api_item as item_api
+from fabric_cli.core import fab_constant
 from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.core.fab_types import ItemType
 from fabric_cli.core.hiearchy.fab_hiearchy import Item
@@ -46,7 +47,8 @@ def _build_payload(input_path: Any) -> dict:
 
                 if data.get("datasetReference", {}).get("byPath") is not None:
                     raise FabricCLIError(
-                        "Definition includes byPath; switch to byConnection before importing"
+                        "Definition includes byPath; switch to byConnection before importing",
+                        fab_constant.ERROR_INVALID_DEFINITION_PAYLOAD,
                     )
 
             # Skip files named "cache.abf"

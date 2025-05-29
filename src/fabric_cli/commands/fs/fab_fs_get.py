@@ -46,7 +46,7 @@ def exec_command(args: Namespace, context: FabricElement) -> None:
     elif isinstance(context, VirtualWorkspaceItem):
         _get_virtual_ws_item(context, args)
     elif isinstance(context, Item):
-        if (_validate_sensitivity_label_warning(args, context)):
+        if _validate_sensitivity_label_warning(args, context):
             get_item.exec(context, args)
     elif isinstance(context, VirtualItem):
         _get_virtual_item(context, args)
@@ -71,7 +71,7 @@ def _get_virtual_ws_item(
         case VirtualWorkspaceItemType.GATEWAY:
             get_gateway.exec(virtual_ws_item, args)
         case _:
-            raise FabricCLIError("Not supported")
+            raise FabricCLIError("Not supported", fab_constant.ERROR_NOT_SUPPORTED)
 
 
 # Virtual Items
@@ -84,7 +84,8 @@ def _get_virtual_item(virtual_item: VirtualItem, args: Namespace) -> None:
         case VirtualItemType.EXTERNAL_DATA_SHARE:
             get_externaldatashare.exec(virtual_item, args)
         case _:
-            raise FabricCLIError("Not supported")
+            raise FabricCLIError("Not supported", fab_constant.ERROR_NOT_SUPPORTED)
+
 
 def _validate_sensitivity_label_warning(args: Namespace, item: Item) -> bool:
     # refactor to make the condition for get item with definition in one place
@@ -97,7 +98,11 @@ def _validate_sensitivity_label_warning(args: Namespace, item: Item) -> bool:
         return True
 
     if args.force:
-        utils_ui.print_warning("Item definition is retrieved without its sensitivity label")
+        utils_ui.print_warning(
+            "Item definition is retrieved without its sensitivity label"
+        )
         return True
     else:
-        return utils_ui.prompt_confirm("Item definition is retrieved without its sensitivity label. Are you sure?")
+        return utils_ui.prompt_confirm(
+            "Item definition is retrieved without its sensitivity label. Are you sure?"
+        )

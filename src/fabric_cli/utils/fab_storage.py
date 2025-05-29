@@ -13,6 +13,7 @@ from fabric_cli.core import fab_handle_context as handle_context
 from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.core.fab_types import ItemType
 from fabric_cli.core.hiearchy.fab_hiearchy import Item, OneLakeItem
+from fabric_cli.errors import ErrorMessages
 from fabric_cli.utils import fab_ui as utils_ui
 
 
@@ -112,7 +113,10 @@ def _write_to_sjd(
             if not export:
                 utils_ui.print_done("Export completed")
     except Exception as e:
-        raise FabricCLIError(f"Cannot access '{file_path}'. No such file or directory")
+        raise FabricCLIError(
+            f"Cannot access '{file_path}'. No such file or directory",
+            fab_constant.ERROR_INVALID_PATH,
+        )
 
 
 # Utils
@@ -205,7 +209,9 @@ def get_import_path(input_path: str) -> dict:
         }
 
     if export_path is None:
-        raise FabricCLIError("Invalid_path: No such file or directory")
+        raise FabricCLIError(
+            ErrorMessages.Common.invalid_path(), fab_constant.ERROR_INVALID_PATH
+        )
 
     return export_path
 

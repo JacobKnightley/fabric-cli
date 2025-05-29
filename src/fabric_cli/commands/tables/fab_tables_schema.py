@@ -6,7 +6,7 @@ from argparse import Namespace
 from typing import Optional
 
 from fabric_cli.client import fab_api_onelake as onelake_api
-from fabric_cli.core import fab_handle_context as handle_context
+from fabric_cli.core import fab_constant, fab_handle_context as handle_context
 from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.core.hiearchy.fab_hiearchy import OneLakeItem
 from fabric_cli.utils import fab_ui as utils_ui
@@ -19,7 +19,9 @@ def exec_command(args: Namespace) -> None:
         utils_ui.print_done("Schema extracted successfully")
         _pretty_print_schema(schema)
     else:
-        raise FabricCLIError("Failed to extract schema")
+        raise FabricCLIError(
+            "Failed to extract schema", fab_constant.ERROR_UNEXPECTED_ERROR
+        )
 
 
 def _pretty_print_schema(schema: str) -> None:

@@ -54,14 +54,18 @@ def parse_table_format_argument(format_arg: str) -> dict:
             continue  # Skip empty parts
 
         if "=" not in part:
-            raise FabricCLIError(f"Invalid format argument: '{part}' (missing '=')")
+            raise FabricCLIError(
+                f"Invalid format argument: '{part}' (missing '=')",
+                fab_constant.ERROR_INVALID_INPUT,
+            )
 
         k, v = part.split("=", 1)
         k, v = k.strip(), v.strip()
 
         if k not in allowed_keys:
             raise FabricCLIError(
-                f"Invalid key: '{k}'. Allowed keys are: {allowed_keys}"
+                f"Invalid key: '{k}'. Allowed keys are: {allowed_keys}",
+                fab_constant.ERROR_INVALID_INPUT,
             )
 
         # Strip quotes if present

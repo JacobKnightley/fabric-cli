@@ -101,8 +101,7 @@ def print_api_response(payload: Any) -> None:
 def print_done(text: str) -> None:
     # Escape the text to avoid HTML injection and parsing issues
     escaped_text = html.escape(text)
-    _safe_print_formatted_text(
-        f"<ansigreen>*</ansigreen> {escaped_text}", escaped_text)
+    _safe_print_formatted_text(f"<ansigreen>*</ansigreen> {escaped_text}", escaped_text)
 
 
 def print_warning(text: str, command: Optional[str] = None) -> None:
@@ -122,8 +121,7 @@ def print_warning(text: str, command: Optional[str] = None) -> None:
 def print_error(text_or_exception, command: Optional[str] = None) -> None:
     escaped_text = ""
     if isinstance(text_or_exception, FabricCLIError):
-        debug = fab_state_config.get_config(
-            fab_constant.FAB_DEBUG_ENABLED) == "true"
+        debug = fab_state_config.get_config(fab_constant.FAB_DEBUG_ENABLED) == "true"
         escaped_text = text_or_exception.formatted_message(debug)
     else:
         # Escape the text to avoid HTML injection and parsing issues
@@ -135,8 +133,7 @@ def print_error(text_or_exception, command: Optional[str] = None) -> None:
             f"<ansired>x</ansired> {command}: {escaped_text}", escaped_text
         )
     else:
-        _safe_print_formatted_text(
-            f"<ansired>x</ansired> {escaped_text}", escaped_text)
+        _safe_print_formatted_text(f"<ansired>x</ansired> {escaped_text}", escaped_text)
 
 
 def print_info(text, command: Optional[str] = None) -> None:
@@ -209,12 +206,13 @@ def print_entries_unix_style(
         else:
             _entries = entries
     else:
-        raise FabricCLIError("Invalid entries format provided.")
+        raise FabricCLIError(
+            "Invalid entries format provided", fab_constant.ERROR_INVALID_ENTRIES_FORMAT
+        )
 
     if header:
         widths = [
-            max(len(field), max(get_visual_length(entry, field)
-                for entry in _entries))
+            max(len(field), max(get_visual_length(entry, field) for entry in _entries))
             for field in fields
         ]
 

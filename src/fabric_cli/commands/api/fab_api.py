@@ -37,7 +37,7 @@ def _build_key_value_pairs(
                 key, value = map(str.strip, pair.split("=", 1))
                 result[key] = value
         except ValueError:
-            raise FabricCLIError(error_message)
+            raise FabricCLIError(error_message, fab_constant.ERROR_INVALID_INPUT)
     return result
 
 

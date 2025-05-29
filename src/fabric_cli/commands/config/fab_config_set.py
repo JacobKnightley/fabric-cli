@@ -32,7 +32,9 @@ def exec_command(args: Namespace) -> None:
             _set_config(key, value)
     else:
         raise FabricCLIError(
-            ErrorMessages.Config.invalid_configuration_value(value, key, fab_constant.CONFIG_KEYS[key]),
+            ErrorMessages.Config.invalid_configuration_value(
+                value, key, fab_constant.CONFIG_KEYS[key]
+            ),
             fab_constant.ERROR_INVALID_INPUT,
         )
 
@@ -65,11 +67,15 @@ def _set_config(key: str, value: Any, debug: bool = True) -> None:
         # fab_constant.FAB_LOCAL_COMMAND_YAML,
     ):
         if value is None:
-            raise FabricCLIError("The provided path for valueis None, which is invalid")
+            raise FabricCLIError(
+                "The provided path for value is None, which is invalid",
+                fab_constant.ERROR_INVALID_PATH,
+            )
 
         if not os.path.exists(value):
             raise FabricCLIError(
-                ErrorMessages.Common.file_or_directory_not_exists(), fab_constant.ERROR_INVALID_PATH
+                ErrorMessages.Common.file_or_directory_not_exists(),
+                fab_constant.ERROR_INVALID_PATH,
             )
 
     previous_mode = fab_state_config.get_config(key)
@@ -102,5 +108,6 @@ def _set_capacity(args: Namespace, value: str) -> None:
                 _set_config(fab_constant.FAB_DEFAULT_CAPACITY_ID, item.get("id"), False)
                 return
         raise FabricCLIError(
-            ErrorMessages.Config.invalid_capacity(value), fab_constant.ERROR_INVALID_INPUT
+            ErrorMessages.Config.invalid_capacity(value),
+            fab_constant.ERROR_INVALID_INPUT,
         )

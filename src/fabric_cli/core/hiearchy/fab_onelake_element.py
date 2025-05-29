@@ -3,6 +3,7 @@
 
 from typing import Optional, Union
 
+from fabric_cli.core import fab_constant
 from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.core.fab_types import FabricElementType, ItemType, OneLakeItemType
 from fabric_cli.core.hiearchy.fab_base_item import _BaseItem
@@ -17,7 +18,7 @@ class OneLakeItem(FabricElement):
         self,
         name: str,
         id: Optional[str],
-        parent: Union[Item, 'OneLakeItem'],
+        parent: Union[Item, "OneLakeItem"],
         nested_type: OneLakeItemType,
     ):
         super().__init__(name, id, FabricElementType.ONELAKE, parent)
@@ -33,14 +34,14 @@ class OneLakeItem(FabricElement):
         _eq_nested_type = self.nested_type == value.nested_type
         _eq_local_path = self.path.rstrip("/") == value.path.rstrip("/")
         return super().__eq__(value) and _eq_nested_type and _eq_local_path
-    
+
     @property
     def tenant(self) -> Tenant:
         assert isinstance(self.parent.tenant, Tenant)
         return self.parent.tenant
-    
+
     @property
-    def parent(self) -> Union[Item, 'OneLakeItem']:
+    def parent(self) -> Union[Item, "OneLakeItem"]:
         _parent = super().parent
         assert isinstance(_parent, Item) or isinstance(_parent, OneLakeItem)
         return _parent
@@ -57,7 +58,10 @@ class OneLakeItem(FabricElement):
         elif isinstance(self.parent, OneLakeItem):
             return self.parent.item
         else:
-            raise FabricCLIError(f"Invalid parent type: {type(self.parent)}")
+            raise FabricCLIError(
+                f"Invalid parent type: {type(self.parent)}",
+                fab_constant.ERROR_INVALID_ELEMENT_TYPE,
+            )
 
     @property
     def full_name(self):
@@ -65,7 +69,7 @@ class OneLakeItem(FabricElement):
             return f"{self.short_name}.Shortcut"
         else:
             return self.short_name
-    
+
     @property
     def nested_type(self) -> OneLakeItemType:
         return self._nested_type
