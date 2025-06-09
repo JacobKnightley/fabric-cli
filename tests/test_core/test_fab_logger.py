@@ -190,6 +190,10 @@ def test_get_logger():
 def test_get_log_file_path(monkeypatch):
     monkeypatch.setattr(platform, "system", lambda: "Windows")
     assert_log_file_path("\\AppData\\Local")
+    monkeypatch.setattr(platform, "system", lambda: "Windows")
+    # Simulate realpath returns a different path (sandbox)
+    monkeypatch.setattr("os.path.realpath", lambda x: x + "_sandbox")
+    assert_log_file_path("\\AppData\\Local", True)
     monkeypatch.setattr(platform, "system", lambda: "Darwin")
     assert_log_file_path("/Library/Logs")
     monkeypatch.setattr(platform, "system", lambda: "Linux")
@@ -199,8 +203,10 @@ def test_get_log_file_path(monkeypatch):
     assert_log_file_path("/tmp")
 
 
-def assert_log_file_path(base_dir: str):
+def assert_log_file_path(base_dir: str, is_sandbox=False):
     log_file_path = logger._get_log_file_path()
     assert log_file_path is not None
     assert log_file_path.endswith("fabcli_debug.log")
     assert base_dir in log_file_path
+    if is_sandbox:
+        assert "_sandbox" in log_file_path

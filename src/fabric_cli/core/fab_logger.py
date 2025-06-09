@@ -209,6 +209,10 @@ def user_log_dir(app_name):
         # On Windows, use the AppData/Local/<AppName>/Logs folder
         base_dir = os.getenv("LOCALAPPDATA", os.path.expanduser("~\\AppData\\Local"))
         log_dir = os.path.join(base_dir, app_name, "Logs")
+        # Check for Windows sandbox environment (e.g., running in Windows Sandbox)
+        if os.path.realpath(log_dir) != log_dir:
+            # In sandbox, use the expanded path directly (avoid realpath redirection issues)
+            log_dir = os.path.realpath(log_dir)
     elif platform.system() == "Darwin":
         # On macOS, use the Library/Logs/<AppName> folder
         base_dir = os.path.expanduser("~/Library/Logs")
