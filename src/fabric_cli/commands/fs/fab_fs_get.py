@@ -71,7 +71,10 @@ def _get_virtual_ws_item(
         case VirtualWorkspaceItemType.GATEWAY:
             get_gateway.exec(virtual_ws_item, args)
         case _:
-            raise FabricCLIError("Not supported", fab_constant.ERROR_NOT_SUPPORTED)
+            raise FabricCLIError(
+                f"The operation is not supported for type '{str(virtual_ws_item.item_type)}'",
+                fab_constant.ERROR_NOT_SUPPORTED,
+            )
 
 
 # Virtual Items
@@ -84,7 +87,10 @@ def _get_virtual_item(virtual_item: VirtualItem, args: Namespace) -> None:
         case VirtualItemType.EXTERNAL_DATA_SHARE:
             get_externaldatashare.exec(virtual_item, args)
         case _:
-            raise FabricCLIError("Not supported", fab_constant.ERROR_NOT_SUPPORTED)
+            raise FabricCLIError(
+                f"The operation is not supported for type {str(virtual_item.item_type)}",
+                fab_constant.ERROR_NOT_SUPPORTED,
+            )
 
 
 def _validate_sensitivity_label_warning(args: Namespace, item: Item) -> bool:

@@ -52,7 +52,7 @@ def exec_command(args: Namespace, context: FabricElement) -> None:
         if context.nested_type == OneLakeItemType.SHORTCUT:
             set_onelake.onelake_shortcut(context, args)
         else:
-            raise FabricCLIError("Not supported", fab_constant.ERROR_NOT_SUPPORTED)
+            raise FabricCLIError("This operation is not supported for the current OneLake item type. Only shortcuts can be modified in OneLake", fab_constant.ERROR_NOT_SUPPORTED)
 
     # If the context has changed, execute the cd command
     if _changed_context and (context.path != _old_path):

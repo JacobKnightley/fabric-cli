@@ -20,7 +20,8 @@ def exec_command(args: Namespace) -> None:
         _pretty_print_schema(schema)
     else:
         raise FabricCLIError(
-            "Failed to extract schema", fab_constant.ERROR_UNEXPECTED_ERROR
+            "Failed to extract the table schema. Please ensure the path points to a valid Delta table",
+            fab_constant.ERROR_INVALID_DETLA_TABLE,
         )
 
 

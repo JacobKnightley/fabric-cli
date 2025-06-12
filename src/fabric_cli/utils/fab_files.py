@@ -15,13 +15,13 @@ def load_json_from_path(file_path: str) -> dict:
             return data
 
     except FileNotFoundError:
-        utils_ui.print(f"The file at {file_path} was not found.")
+        utils_ui.print(f"The file at {file_path} was not found")
         raise FabricCLIError(
             f"The file at {file_path} was not found", fab_constant.ERROR_NOT_FOUND
         )
 
     except json.JSONDecodeError:
-        utils_ui.print(f"The file at {file_path} is not a valid JSON file.")
+        utils_ui.print(f"The file at {file_path} is not a valid JSON file")
         raise FabricCLIError(
             f"The file at {file_path} is not a valid JSON file",
             fab_constant.ERROR_INVALID_JSON,

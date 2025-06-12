@@ -4,8 +4,8 @@
 class StartStopErrors:
     @staticmethod
     def invalid_state_stop_capacity(capacityName: str, state: str) -> str:
-        return f"'{capacityName}' is not in a valid state to stop. State: {state}"
+        return f"The capacity '{capacityName}' cannot be stopped because it is in state '{state}'. Please ensure the capacity is in a valid state for this operation"
 
     @staticmethod
     def invalid_state_start_capacity(capacityName: str, state: str) -> str:
-        return f"'{capacityName}' is not in a valid state to start. State: {state}"
+        return f"The capacity '{capacityName}' cannot be started because it is in state '{state}'. Please ensure the capacity is in a valid state for this operation"

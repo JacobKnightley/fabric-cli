@@ -34,15 +34,15 @@ class AuthErrors:
 
     @staticmethod
     def spn_auth_missing_credential() -> str:
-        return "Either FAB_SPN_CLIENT_SECRET, FAB_SPN_CERT_PATH or FAB_SPN_FEDERATED_TOKEN must be set"
+        return "Authentication credential is missing. Either FAB_SPN_CLIENT_SECRET, FAB_SPN_CERT_PATH or FAB_SPN_FEDERATED_TOKEN must be set"
 
     @staticmethod
     def encrypted_cache_error() -> str:
-        return "Encrypted cache error. Enable plaintext auth token fallback with 'config set encryption_fallback_enabled true'"
+        return "An error occurred with the encrypted cache. Enable plaintext auth token fallback with 'config set encryption_fallback_enabled true'"
 
     @staticmethod
     def azure_token_required() -> str:
-        return "You must set FAB_TOKEN_AZURE for operations against Azure APIs"
+        return "Azure authentication token is required. You must set FAB_TOKEN_AZURE for operations against Azure APIs"
 
     @staticmethod
     def tenant_id_env_var_required() -> str:
@@ -54,15 +54,15 @@ class AuthErrors:
 
     @staticmethod
     def invalid_scope(scope: str) -> str:
-        return f"Invalid scope: {scope}"
+        return f"Invalid scope '{scope}'"
 
     @staticmethod
     def both_fab_and_onelake_tokens_required() -> str:
-        return "Both FAB_TOKEN and FAB_TOKEN_ONELAKE should be set"
+        return "Both FAB_TOKEN and FAB_TOKEN_ONELAKE are required"
 
     @staticmethod
     def invalid_identity_type(identity_type: str, allowed_values: list) -> str:
-        return f"Invalid identity type: {identity_type}. Allowed values are: {allowed_values}"
+        return f"The identity type '{identity_type}' is invalid. Allowed values are: {allowed_values}"
 
     @staticmethod
     def managed_identity_connection_failed() -> str:
@@ -82,7 +82,7 @@ class AuthErrors:
 
     @staticmethod
     def access_token_failed() -> str:
-        return "Failed to get access token"
+        return "Failed to obtain access token"
 
     @staticmethod
     def jwt_decode_failed() -> str:
@@ -90,13 +90,11 @@ class AuthErrors:
 
     @staticmethod
     def invalid_cert_path(parameter_name: str) -> str:
-        return f"{parameter_name} must be a valid path to a certificate file"
+        return f"The parameter '{parameter_name}' must be a valid path to a certificate file"
 
     @staticmethod
     def invalid_cert_format(parameter_name: str) -> str:
-        return (
-            f"{parameter_name} must be a valid path to a PEM or PKCS12 certificate file"
-        )
+        return f"The parameter '{parameter_name}' must be a valid path to a PEM or PKCS12 certificate file"
 
     @staticmethod
     def invalid_jwt_token() -> str:
@@ -104,9 +102,7 @@ class AuthErrors:
 
     @staticmethod
     def invalid_cert_file_format() -> str:
-        return (
-            "The certificate file must be in PEM (.pem) or PKCS12 (.pfx or .p12) format"
-        )
+        return "The certificate file format is invalid. It must be in PEM (.pem) or PKCS12 (.pfx or .p12) format"
 
     @staticmethod
     def cert_read_failed(error: str) -> str:

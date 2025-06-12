@@ -70,7 +70,10 @@ def _get_acls_virtual_ws_item(item: VirtualWorkspaceItem, args: Namespace) -> No
         case VirtualWorkspaceItemType.CONNECTION:
             _get_acls_connection(item, args)
         case _:
-            raise FabricCLIError("Not supported", fab_constant.ERROR_NOT_SUPPORTED)
+            raise FabricCLIError(
+                f"Access control operations are not supported for type '{str(item.item_type)}'",
+                fab_constant.ERROR_NOT_SUPPORTED,
+            )
 
 
 # Virtual Workspace Items - Gateway

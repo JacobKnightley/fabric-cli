@@ -4,9 +4,9 @@
 class MkdirErrors:
     @staticmethod
     def workspace_name_exists() -> str:
-        return "A workspace with the same name exists"
+        return "A workspace with the same name already exists. Please use a different name"
 
     @staticmethod
     def workspace_capacity_not_found() -> str:
-        return (f"Capacity not found or invalid. "
-            f"Use 'config set default_capacity <capacity_name>' or '-P capacityName=<capacity_name>'")
+        return ("The specified capacity was not found or is invalid. "
+            "Please use 'config set default_capacity <capacity_name>' or '-P capacityName=<capacity_name>' to specify a valid capacity")

@@ -381,7 +381,7 @@ def _validate_credential_params(cred_type, provided_cred_params):
             param_keys = ["key"]
         case "OAuth2":
             raise FabricCLIError(
-                "OAuth2 credential type is not supported.",
+                "OAuth2 credential type is not supported",
                 fab_constant.ERROR_NOT_SUPPORTED,
             )
         case "ServicePrincipal":

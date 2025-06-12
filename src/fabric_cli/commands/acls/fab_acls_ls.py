@@ -95,7 +95,10 @@ def _ls_acls_vwitem(item: VirtualWorkspaceItem, args: Namespace) -> None:
         case VirtualWorkspaceItemType.CONNECTION:
             _ls_acls_connection(item, args)
         case _:
-            raise FabricCLIError("Not supported", fab_constant.ERROR_NOT_SUPPORTED)
+            raise FabricCLIError(
+                f"Listing access controls is not supported for type '{str(item.item_type)}'",
+                fab_constant.ERROR_NOT_SUPPORTED,
+            )
 
 
 # Virtual Workspace Items - Gateway

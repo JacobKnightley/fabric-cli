@@ -4,7 +4,7 @@
 class ConfigErrors:
     @staticmethod
     def invalid_capacity(capacityName: str) -> str:
-        return f"'{capacityName}' is not a valid capacity"
+        return f"'{capacityName}' is not a valid capacity. Please provide a valid capacity name"
 
     @staticmethod
     def invalid_configuration_value(invalidValue: str, configurationKey: str, allowedValues: list[str]) -> str:
@@ -12,4 +12,4 @@ class ConfigErrors:
 
     @staticmethod
     def unknown_configuration_key(configurationKey: str) -> str:
-        return f"'{configurationKey}' is not a known configuration key"
+        return f"'{configurationKey}' is not a recognized configuration key. Please check the available configuration keys"

@@ -144,7 +144,7 @@ class VirtualWorkspaceType(Enum):
 class _BaseItemType(Enum):
     @classmethod
     def from_string(cls, item_type_str):
-        raise NotImplementedError("This method must be implemented in the subclass.")
+        raise NotImplementedError("This method must be implemented in the subclass")
 
 
 ##################################

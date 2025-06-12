@@ -30,7 +30,9 @@ from tests.test_commands.processors import generate_random_string
 
 class TestMkdir:
     # region ITEM
-    def test_mkdir_item_name_already_exists_failure(self, item_factory, cli_executor, assert_fabric_cli_error):
+    def test_mkdir_item_name_already_exists_failure(
+        self, item_factory, cli_executor, assert_fabric_cli_error
+    ):
         # Setup
         lakehouse = item_factory(ItemType.LAKEHOUSE)
 
@@ -41,7 +43,12 @@ class TestMkdir:
         assert_fabric_cli_error(constant.ERROR_ALREADY_EXISTS)
 
     def test_mkdir_unsupported_item_failure(
-        self, workspace_factory, cli_executor, assert_fabric_cli_error, vcr_instance, cassette_name
+        self,
+        workspace_factory,
+        cli_executor,
+        assert_fabric_cli_error,
+        vcr_instance,
+        cassette_name,
     ):
         workspace = workspace_factory()
 
@@ -123,7 +130,9 @@ class TestMkdir:
         )
 
         # Execute command
-        cli_executor.exec_command(f"mkdir {kqldatabase_full_path} -P eventhouseid={eventhouse_id}")
+        cli_executor.exec_command(
+            f"mkdir {kqldatabase_full_path} -P eventhouseid={eventhouse_id}"
+        )
 
         # Assert
         upsert_item_to_cache.assert_called_once()
@@ -186,7 +195,9 @@ class TestMkdir:
     # endregion
 
     # region WORKSPACE
-    def test_mkdir_workspace_name_already_exists_failure(self, workspace, cli_executor, assert_fabric_cli_error):
+    def test_mkdir_workspace_name_already_exists_failure(
+        self, workspace, cli_executor, assert_fabric_cli_error
+    ):
         # Execute command
         cli_executor.exec_command(f"mkdir {workspace.full_path}")
 
@@ -212,8 +223,9 @@ class TestMkdir:
 
         # Assert
         assert_fabric_cli_error(
-            constant.ERROR_INVALID_INPUT, 
-            "Capacity not found or invalid. Use 'config set default_capacity <capacity_name>' or '-P capacityName=<capacity_name>'")
+            constant.ERROR_INVALID_INPUT,
+            "The specified capacity was not found or is invalid. Please use 'config set default_capacity <capacity_name>' or '-P capacityName=<capacity_name>'",
+        )
 
         # Cleanup
         state_config.set_config(constant.FAB_DEFAULT_CAPACITY, fab_default_capacity)
@@ -236,7 +248,7 @@ class TestMkdir:
             vcr_instance,
             cassette_name,
             upsert_workspace_to_cache,
-            cli_executor
+            cli_executor,
         )
 
     def test_mkdir_workspace_with_capacity_success(
@@ -297,7 +309,9 @@ class TestMkdir:
 
         # Execute command
         if capacity_name:
-            cli_executor.exec_command(f"mkdir {workspace_full_path} -P capacityName={capacity_name}")
+            cli_executor.exec_command(
+                f"mkdir {workspace_full_path} -P capacityName={capacity_name}"
+            )
         else:
             state_config.set_config(
                 constant.FAB_DEFAULT_CAPACITY, get_static_data().capacity.name
@@ -348,7 +362,9 @@ class TestMkdir:
         # Cleanup
         # lakehouse auto clean-up removes the onelake as well
 
-    def test_mkdir_onelake_not_inside_files_failure(self, item_factory, cli_executor, assert_fabric_cli_error):
+    def test_mkdir_onelake_not_inside_files_failure(
+        self, item_factory, cli_executor, assert_fabric_cli_error
+    ):
         # Setup
         lakehouse = item_factory(ItemType.LAKEHOUSE)
         onelake_full_path = os.path.join(
@@ -361,7 +377,9 @@ class TestMkdir:
         # Assert
         assert_fabric_cli_error(constant.ERROR_NOT_SUPPORTED)
 
-    def test_mkdir_onelake_not_inside_lakehouse_failure(self, item_factory, cli_executor, assert_fabric_cli_error):
+    def test_mkdir_onelake_not_inside_lakehouse_failure(
+        self, item_factory, cli_executor, assert_fabric_cli_error
+    ):
         # Setup
         warehouse = item_factory(ItemType.WAREHOUSE)
         onelake_full_path = os.path.join(warehouse.full_path, "Files", "InvalidOnelake")
@@ -373,7 +391,9 @@ class TestMkdir:
         assert_fabric_cli_error("OperationNotAllowedOnThePath")
 
     # TODO: https://github.com/microsoft/fabric-cli/issues/311
-    def test_mkdir_onelake_invalid_pattern_failure(self, item_factory, cli_executor, assert_fabric_cli_error):
+    def test_mkdir_onelake_invalid_pattern_failure(
+        self, item_factory, cli_executor, assert_fabric_cli_error
+    ):
         # Setup
         lakehouse = item_factory(ItemType.LAKEHOUSE)
         onelake_full_path = os.path.join(
@@ -387,7 +407,9 @@ class TestMkdir:
         # Assert
         assert_fabric_cli_error(constant.ERROR_NOT_SUPPORTED)
 
-    def test_mkdir_onelake_path_is_files_failure(self, item_factory, cli_executor, assert_fabric_cli_error):
+    def test_mkdir_onelake_path_is_files_failure(
+        self, item_factory, cli_executor, assert_fabric_cli_error
+    ):
         # Setup
         lakehouse = item_factory(ItemType.LAKEHOUSE)
         onelake_full_path = os.path.join(
@@ -421,7 +443,9 @@ class TestMkdir:
         )
 
         # Execute command
-        cli_executor.exec_command(f"mkdir {sparkpool_full_path} -P nodeSize=Medium,autoScale.minNodeCount=2,autoScale.maxNodeCount=5")
+        cli_executor.exec_command(
+            f"mkdir {sparkpool_full_path} -P nodeSize=Medium,autoScale.minNodeCount=2,autoScale.maxNodeCount=5"
+        )
 
         # Assert
         upsert_spark_pool_to_cache.assert_called_once()
@@ -495,7 +519,9 @@ class TestMkdir:
         )
 
         # Execute command
-        cli_executor.exec_command(f"mkdir {sparkpool_full_path} -P autoScale.minNodeCount=3")
+        cli_executor.exec_command(
+            f"mkdir {sparkpool_full_path} -P autoScale.minNodeCount=3"
+        )
 
         # Assert
         upsert_spark_pool_to_cache.assert_called_once()
@@ -535,7 +561,9 @@ class TestMkdir:
         )
 
         # Execute command
-        cli_executor.exec_command(f"mkdir {sparkpool_full_path} -P autoScale.maxNodeCount=3")
+        cli_executor.exec_command(
+            f"mkdir {sparkpool_full_path} -P autoScale.maxNodeCount=3"
+        )
 
         # Assert
         upsert_spark_pool_to_cache.assert_called_once()
@@ -557,7 +585,9 @@ class TestMkdir:
         # Cleanup
         rm(sparkpool_full_path)
 
-    def test_mkdir_sparkpool_name_already_exists_failure(self, virtual_item_factory, cli_executor, assert_fabric_cli_error):
+    def test_mkdir_sparkpool_name_already_exists_failure(
+        self, virtual_item_factory, cli_executor, assert_fabric_cli_error
+    ):
         # Setup
         sparkpool = virtual_item_factory(VirtualItemContainerType.SPARK_POOL)
 
@@ -580,7 +610,9 @@ class TestMkdir:
     # endregion
 
     # region Capacity
-    def test_mkdir_capacity_missing_az_values_failure(self, cli_executor, assert_fabric_cli_error):
+    def test_mkdir_capacity_missing_az_values_failure(
+        self, cli_executor, assert_fabric_cli_error
+    ):
         # Setup
         fab_default_az_subscription_id = state_config.get_config(
             constant.FAB_DEFAULT_AZ_SUBSCRIPTION_ID
@@ -602,7 +634,9 @@ class TestMkdir:
             constant.FAB_DEFAULT_AZ_SUBSCRIPTION_ID, fab_default_az_subscription_id
         )
 
-    def test_mkdir_capacity_without_params_failure(self, cli_executor, mock_questionary_print):
+    def test_mkdir_capacity_without_params_failure(
+        self, cli_executor, mock_questionary_print
+    ):
         # Setup
         capacity_display_name = "capacityNoParams"
         capacity_full_path = os.path.join(
@@ -616,7 +650,9 @@ class TestMkdir:
         no_params_message = "Params for '.Capacity'. Use key=value separated by commas."
         assert no_params_message in mock_questionary_print.call_args[0][0]
 
-    def test_mkdir_capacity_missing_resource_group_failure(self, cli_executor, assert_fabric_cli_error):
+    def test_mkdir_capacity_missing_resource_group_failure(
+        self, cli_executor, assert_fabric_cli_error
+    ):
         # Setup
         fab_default_az_subscription_id = state_config.get_config(
             constant.FAB_DEFAULT_AZ_SUBSCRIPTION_ID
@@ -645,7 +681,9 @@ class TestMkdir:
             constant.FAB_DEFAULT_AZ_RESOURCE_GROUP, fab_default_az_resource_group
         )
 
-    def test_mkdir_capacity_missing_location_failure(self, cli_executor, assert_fabric_cli_error):
+    def test_mkdir_capacity_missing_location_failure(
+        self, cli_executor, assert_fabric_cli_error
+    ):
         # Setup
         fab_default_az_subscription_id = state_config.get_config(
             constant.FAB_DEFAULT_AZ_SUBSCRIPTION_ID
@@ -681,7 +719,9 @@ class TestMkdir:
             constant.FAB_DEFAULT_AZ_LOCATION, fab_default_az_location
         )
 
-    def test_mkdir_capacity_missing_admin_failure(self, cli_executor, assert_fabric_cli_error):
+    def test_mkdir_capacity_missing_admin_failure(
+        self, cli_executor, assert_fabric_cli_error
+    ):
         # Setup
         fab_default_az_subscription_id = state_config.get_config(
             constant.FAB_DEFAULT_AZ_SUBSCRIPTION_ID
@@ -806,7 +846,8 @@ class TestMkdir:
 
         # Assert
         assert_fabric_cli_error(
-            constant.ERROR_INVALID_INPUT, "Name must be between 3 and 63 characters in length"
+            constant.ERROR_INVALID_INPUT,
+            "Name must be between 3 and 63 characters in length",
         )
 
     def test_mkdir_capacity_name_length_too_long_failure(
@@ -823,7 +864,8 @@ class TestMkdir:
 
         # Assert
         assert_fabric_cli_error(
-            constant.ERROR_INVALID_INPUT, "Name must be between 3 and 63 characters in length"
+            constant.ERROR_INVALID_INPUT,
+            "Name must be between 3 and 63 characters in length",
         )
 
     def test_mkdir_capacity_name_invalid_pattern_failure(
@@ -841,7 +883,7 @@ class TestMkdir:
         # Assert
         assert_fabric_cli_error(
             constant.ERROR_INVALID_INPUT,
-            "Name must start with a lowercase letter and contain only lowercase letters or digits"
+            "Name must start with a lowercase letter and contain only lowercase letters or digits",
         )
 
     # endregion
@@ -862,7 +904,7 @@ class TestMkdir:
 
         # Execute command
         cli_executor.exec_command(f"mkdir {domain_full_path}")
-        
+
         # Assert
         upsert_domain_to_cache.assert_called_once()
         mock_print_done.assert_called_once()
@@ -895,7 +937,9 @@ class TestMkdir:
         domain_full_path = os.path.join(".domains", domain_display_name + ".Domain")
 
         # Execute command
-        cli_executor.exec_command(f"mkdir {domain_full_path} -P description=test child domain,parentDomainName={parent_domain.display_name}.Domain")
+        cli_executor.exec_command(
+            f"mkdir {domain_full_path} -P description=test child domain,parentDomainName={parent_domain.display_name}.Domain"
+        )
 
         # Assert
         upsert_domain_to_cache.assert_called_once()
@@ -916,7 +960,9 @@ class TestMkdir:
         # Cleanup
         rm(domain_full_path)
 
-    def test_mkdir_domain_without_params_failure(self, cli_executor, mock_questionary_print):
+    def test_mkdir_domain_without_params_failure(
+        self, cli_executor, mock_questionary_print
+    ):
 
         domain_display_name = "domainNoParams"
         domain_full_path = os.path.join(".domains", domain_display_name + ".Domain")
@@ -1015,7 +1061,7 @@ class TestMkdir:
         cli_executor.exec_command(
             f"mkdir {managed_private_endpoint_full_path} -P targetPrivateLinkResourceId=/subscriptions/{subscription_id}/resourceGroups/{resource_group}/providers/Microsoft.Sql/servers/{sql_server},targetSubresourceType=sqlServer"
         )
-    
+
         # Assert
         spy_create_managed_private_endpoint.assert_called_once()
         mock_print_done.assert_called_once()
@@ -1059,7 +1105,9 @@ class TestMkdir:
         sql_server = get_static_data().sql_server.server
 
         # Execute command
-        cli_executor.exec_command(f"mkdir {managed_private_endpoint_full_path} -P autoApproveEnabled=True,targetPrivateLinkResourceId=/subscriptions/{subscription_id}/resourceGroups/{resource_group}/providers/Microsoft.Sql/servers/{sql_server},targetSubresourceType=sqlServer")
+        cli_executor.exec_command(
+            f"mkdir {managed_private_endpoint_full_path} -P autoApproveEnabled=True,targetPrivateLinkResourceId=/subscriptions/{subscription_id}/resourceGroups/{resource_group}/providers/Microsoft.Sql/servers/{sql_server},targetSubresourceType=sqlServer"
+        )
 
         # Assert
         spy_create_managed_private_endpoint.assert_called_once()
@@ -1136,7 +1184,9 @@ class TestMkdir:
         )
 
         # Execute command
-        cli_executor.exec_command(f"mkdir {eds_full_path} -P paths=[Files/images/taxi_zone_map_bronx.jpg],recipient.userPrincipalName=lisa@fabrikam.com,recipient.tenantId=c51dc03f-268a-4da0-a879-25f24947ab8b,item={lakehouse.full_path}")
+        cli_executor.exec_command(
+            f"mkdir {eds_full_path} -P paths=[Files/images/taxi_zone_map_bronx.jpg],recipient.userPrincipalName=lisa@fabrikam.com,recipient.tenantId=c51dc03f-268a-4da0-a879-25f24947ab8b,item={lakehouse.full_path}"
+        )
 
         # Assert
         spy_create_item_external_data_share.assert_called_once()
@@ -1207,8 +1257,10 @@ class TestMkdir:
         )
 
         # Execute command
-        cli_executor.exec_command(f"mkdir {connection_full_path} -P connectionDetails.type=SQL,connectionDetails.parameters.server={get_static_data().sql_server.server}.database.windows.net,connectionDetails.parameters.database={get_static_data().sql_server.database},credentialDetails.type=Basic,credentialDetails.username={get_static_data().credential_details.username},credentialDetails.password={get_static_data().credential_details.password}")
-        
+        cli_executor.exec_command(
+            f"mkdir {connection_full_path} -P connectionDetails.type=SQL,connectionDetails.parameters.server={get_static_data().sql_server.server}.database.windows.net,connectionDetails.parameters.database={get_static_data().sql_server.database},credentialDetails.type=Basic,credentialDetails.username={get_static_data().credential_details.username},credentialDetails.password={get_static_data().credential_details.password}"
+        )
+
         # Assert
         mock_print_done.assert_called_once()
         assert connection_display_name in mock_print_done.call_args[0][0]
@@ -1282,7 +1334,9 @@ class TestMkdir:
         rm(connection_full_path)
         rm(gateway_full_path)
 
-    def test_mkdir_connection_no_required_params_failure(self, cli_executor, mock_questionary_print):
+    def test_mkdir_connection_no_required_params_failure(
+        self, cli_executor, mock_questionary_print
+    ):
         # Setup
         connection_display_name = "connectionNoRequiredParams"
         capacity_full_path = os.path.join(
@@ -1302,7 +1356,12 @@ class TestMkdir:
     # region Gateways
 
     def test_mkdir_gateway_with_params_success(
-        self, cli_executor, mock_print_done, mock_questionary_print, vcr_instance, cassette_name
+        self,
+        cli_executor,
+        mock_print_done,
+        mock_questionary_print,
+        vcr_instance,
+        cassette_name,
     ):
         # Setup
         gateway_display_name = generate_random_string(vcr_instance, cassette_name)
@@ -1338,7 +1397,9 @@ class TestMkdir:
         # Cleanup
         rm(gateway_full_path)
 
-    def test_mkdir_getaways_no_required_params_failure(self, cli_executor, mock_questionary_print):
+    def test_mkdir_getaways_no_required_params_failure(
+        self, cli_executor, mock_questionary_print
+    ):
         # Setup
         gateway_display_name = "getewaysNoRequiredParams"
         gateway_full_path = os.path.join(".gateways", gateway_display_name + ".Gateway")
