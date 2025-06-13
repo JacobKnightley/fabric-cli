@@ -3,6 +3,7 @@
 
 import json
 from argparse import Namespace
+from pathlib import Path
 from typing import Optional
 
 from fabric_cli.commands.api import fab_api_request as api_request
@@ -58,8 +59,11 @@ def _build_headers(args: Namespace) -> None:
 def _parse_config_args(args: Namespace) -> None:
     # Helper function to parse the execution data into a correct json format
     if not args.input:
+        args.file_path = None
         return
 
+    configuration = None
+    file_path = None
     # Normalize the content array to a single string without quotes
     normalized_content = " ".join(args.input).strip("\"'")
 
@@ -68,11 +72,17 @@ def _parse_config_args(args: Namespace) -> None:
     else:
         # Validate that the content is a valid file path
         try:
-            with open(normalized_content, "r") as file:
-                configuration = json.load(file)
+            path = Path(normalized_content)
+            if path.exists() and path.is_file():
+                if path.suffix == ".json":
+                    with open(normalized_content, "r") as f:
+                        configuration = json.load(f)
+                else:
+                    file_path = normalized_content
         except Exception as e:
             raise FabricCLIError(
                 ErrorMessages.Common.invalid_json_content(normalized_content, str(e)),
                 fab_constant.ERROR_INVALID_JSON,
             )
     args.input = configuration
+    args.file_path = file_path

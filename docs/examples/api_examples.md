@@ -25,6 +25,9 @@ fab:/$ api -X post workspaces/762811e8-e364-4817-9557-f2ca363661cb/lakehouses -i
 
 # create an empty notebook in a workspace using local JSON path
 fab:/$ api -X post workspaces/762811e8-e364-4817-9557-f2ca363661cb/lakehouses -i /tmp/test.json
+
+# Upload a whl file to a staging environment using local path
+fab:/$ api -X post workspaces/762811e8-e364-4817-9557-f2ca363661cb/environments/b12cd397b-e500-788j-ae53-1b0008014120/staging/libraries -i /tmp/mylib.whl
 ```
 
 ### Interacting with OneLake API

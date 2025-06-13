@@ -2,6 +2,7 @@
 # Licensed under the EULA license.
 
 import json
+import os
 from argparse import Namespace
 from typing import Any
 
@@ -16,6 +17,11 @@ def exec_command(args: Namespace) -> None:
     args.uri = args.endpoint
     if args.input is not None:
         response = fabric_api.do_request(args, json=args.input)
+    elif args.file_path is not None:
+        file_name = os.path.basename(args.file_path)
+        with open(args.file_path, "rb") as file:
+            file_content = {"file": (file_name, file)}
+            response = fabric_api.do_request(args, files=file_content)
     else:
         response = fabric_api.do_request(args)
 

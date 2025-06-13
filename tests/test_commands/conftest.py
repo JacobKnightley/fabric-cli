@@ -125,6 +125,13 @@ def _json_body_matcher(r1, r2):
     body1 = r1.body or b""
     body2 = r2.body or b""
 
+    if "multipart/form-data" in r1.headers.get("Content-Type"):
+        # Compare if the filenames are the same
+        filename1 = body1.split(b"filename=")[1].split(b"\r\n")[0]
+        filename2 = body2.split(b"filename=")[1].split(b"\r\n")[0]
+        assert filename1 == filename2
+        return
+
     try:
         b1 = json.loads(body1.decode("utf-8")) if body1 else {}
         b2 = json.loads(body2.decode("utf-8")) if body2 else {}
