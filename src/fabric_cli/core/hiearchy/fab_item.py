@@ -70,7 +70,10 @@ class Item(_BaseItem):
             if key in prop:
                 return prop[key]
 
-        raise FabricCLIError(f"The key '{key}' could not be found in item mutable properties", fab_constant.ERROR_INVALID_PROPERTY)
+        raise FabricCLIError(
+            f"The key '{key}' could not be found in item mutable properties",
+            fab_constant.ERROR_INVALID_PROPERTY,
+        )
 
     @property
     def parent(self) -> Workspace | Folder:
@@ -123,6 +126,8 @@ class Item(_BaseItem):
                 | ItemType.REFLEX
                 | ItemType.EVENTSTREAM
                 | ItemType.MOUNTED_DATA_FACTORY
+                | ItemType.COPYJOB
+                | ItemType.VARIABLE_LIBRARY
             ):
                 return {
                     "type": str(self.item_type),
