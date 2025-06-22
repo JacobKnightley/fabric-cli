@@ -351,3 +351,25 @@ def test_get_capacity_settings(monkeypatch):
     _params["admin"] = "new_admin"
     result = utils.get_capacity_settings(_params)
     assert result == ("new_admin", "new_loc", "new_sub_id", "new_rg", "F2")
+
+
+def test_get_os_specific_command(monkeypatch):
+    monkeypatch.setattr("platform.system", lambda: "Windows")
+    result = utils.get_os_specific_command("ls")
+    assert result == "dir"
+
+    result = utils.get_os_specific_command("rm")
+    assert result == "del"
+
+    result = utils.get_os_specific_command("unknown_command")
+    assert result == "unknown_command"
+
+    monkeypatch.setattr("platform.system", lambda: "Linux")
+    result = utils.get_os_specific_command("ls")
+    assert result == "ls"
+
+    result = utils.get_os_specific_command("rm")
+    assert result == "rm"
+
+    result = utils.get_os_specific_command("unknown_command")
+    assert result == "unknown_command"

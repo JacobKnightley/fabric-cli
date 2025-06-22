@@ -7,12 +7,13 @@ from fabric_cli.commands.labels import fab_labels as labels
 from fabric_cli.core import fab_constant
 from fabric_cli.utils import fab_error_parser as utils_error_parser
 from fabric_cli.utils import fab_ui as utils_ui
+from fabric_cli.utils.fab_util import get_os_specific_command
 
 commands = {
     "Commands": {
         "list-local": "List labels from 'local_definition_labels' setting.",
         "set": "Set a sensitivity label.",
-        utils_ui.get_os_specific_command("rm"): "Remove a sensitivity label.",
+        get_os_specific_command("rm"): "Remove a sensitivity label.",
     },
 }
 

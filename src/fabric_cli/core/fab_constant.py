@@ -257,6 +257,13 @@ OS_COMMANDS = {
 # DEBUG
 DEBUG = False
 
+# Interactive CLI messages
+INTERACTIVE_EXIT_MESSAGE = "Exiting interactive mode. Goodbye!"
+
+# Interactive command constants
+INTERACTIVE_QUIT_COMMANDS = ["quit", "q", "exit"]
+INTERACTIVE_HELP_COMMANDS = ["help", "h", "fab", "-h", "--help"]
+INTERACTIVE_VERSION_COMMANDS = ["version", "v", "-v", "--version"]
 
 # Platform metadata
 ITEM_METADATA_PROPERTIES = {

@@ -7,13 +7,12 @@ from fabric_cli.commands.acls import fab_acls as acls
 from fabric_cli.core import fab_constant
 from fabric_cli.utils import fab_error_parser as utils_error_parser
 from fabric_cli.utils import fab_ui as utils_ui
+from fabric_cli.utils.fab_util import get_os_specific_command
 
 commands = {
     "Commands": {
-        utils_ui.get_os_specific_command(
-            "ls"
-        ): "List ACLs for a workspace, item, or OneLake.",
-        utils_ui.get_os_specific_command("rm"): "Remove an ACL from a workspace.",
+        get_os_specific_command("ls"): "List ACLs for a workspace, item, or OneLake.",
+        get_os_specific_command("rm"): "Remove an ACL from a workspace.",
         "set": "Set access controls on a workspace.",
         "get": "Get ACL details for a workspace, item or OneLake.",
     },

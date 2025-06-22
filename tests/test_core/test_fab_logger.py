@@ -3,7 +3,9 @@ import logging
 import os
 import platform
 import time
+from unittest.mock import patch
 
+import pytest
 from requests import RequestException
 
 from fabric_cli.core import fab_logger as logger
@@ -143,21 +145,31 @@ def test_log_debug_http_response(monkeypatch):
 
 def test_log_debug_http_response_sample_header(monkeypatch):
     monkeypatch.setattr(fab_state_config, "get_config", lambda x: "1")
-    logger.log_debug_http_response(200, {"Some-Header": "value"}, "Response text", time.time())
+    logger.log_debug_http_response(
+        200, {"Some-Header": "value"}, "Response text", time.time()
+    )
 
     monkeypatch.setattr(fab_state_config, "get_config", lambda x: "0")
-    logger.log_debug_http_response(200, {"Some-Header": "value"}, "Response text", time.time())
+    logger.log_debug_http_response(
+        200, {"Some-Header": "value"}, "Response text", time.time()
+    )
 
 
 def test_log_debug_http_response_json(monkeypatch):
     monkeypatch.setattr(fab_state_config, "get_config", lambda x: "1")
     logger.log_debug_http_response(
-        200, {"Content-Type": "application/json"}, json.dumps({"key": "value"}), time.time()
+        200,
+        {"Content-Type": "application/json"},
+        json.dumps({"key": "value"}),
+        time.time(),
     )
 
     monkeypatch.setattr(fab_state_config, "get_config", lambda x: "0")
     logger.log_debug_http_response(
-        200, {"Content-Type": "application/json"}, json.dumps({"key": "value"}), time.time()
+        200,
+        {"Content-Type": "application/json"},
+        json.dumps({"key": "value"}),
+        time.time(),
     )
 
 
@@ -210,3 +222,39 @@ def assert_log_file_path(base_dir: str, is_sandbox=False):
     assert base_dir in log_file_path
     if is_sandbox:
         assert "_sandbox" in log_file_path
+
+
+def test_print_log_file_path_debug_enabled_success(
+    mock_get_log_file_path, mock_log_warning, monkeypatch
+):
+    monkeypatch.setattr(fab_state_config, "get_config", lambda x: "true")
+
+    mock_get_log_file_path.return_value = "/fake/path/fabcli_debug.log"
+
+    logger.print_log_file_path()
+
+    mock_get_log_file_path.assert_called_once()
+    mock_log_warning.assert_called_once()
+
+
+def test_print_log_file_path_debug_disabled_success(
+    mock_get_log_file_path, mock_log_warning, monkeypatch
+):
+    monkeypatch.setattr(fab_state_config, "get_config", lambda x: "false")
+
+    logger.print_log_file_path()
+
+    mock_get_log_file_path.assert_not_called()
+    mock_log_warning.assert_not_called()
+
+
+@pytest.fixture
+def mock_log_warning():
+    with patch("fabric_cli.core.fab_logger.log_warning") as mock:
+        yield mock
+
+
+@pytest.fixture
+def mock_get_log_file_path():
+    with patch("fabric_cli.core.fab_logger.get_log_file_path") as mock:
+        yield mock

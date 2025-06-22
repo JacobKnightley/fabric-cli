@@ -165,6 +165,7 @@ def _get_log_file_path():
     os.makedirs(log_dir, exist_ok=True)
     return os.path.join(log_dir, "fabcli_debug.log")
 
+
 def get_logger():
     """Singleton logger instance with a single file handler."""
     global _logger_instance, log_file_path
@@ -202,6 +203,13 @@ def get_log_file_path():
     if log_file_path is None:
         get_logger()  # Initialize the logger to set the log file path
     return log_file_path
+
+
+def print_log_file_path():
+    """Print log file path if debug is enabled."""
+    if fab_state_config.get_config(fab_constant.FAB_DEBUG_ENABLED) == "true":
+        log_file_path = get_log_file_path()
+        log_warning(f"'debug_enabled' is on ({log_file_path})\n")
 
 
 def user_log_dir(app_name):

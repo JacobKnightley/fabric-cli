@@ -8,6 +8,13 @@ from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.utils import fab_ui as ui
 
 
+def test_get_common_style():
+    from questionary import Style
+    
+    # Test that the function returns a Style object
+    style = ui.get_common_style()
+    assert style is not None
+    
 def test_print():
     ui.print("text")
     ui.print("")
@@ -105,8 +112,7 @@ def test_display_help():
     }
 
     ui.display_help(commands)
-    ui.display_help(
-        commands, custom_header=fab_constant.COMMAND_TABLES_DESCRIPTION)
+    ui.display_help(commands, custom_header=fab_constant.COMMAND_TABLES_DESCRIPTION)
     ui.display_help([])
     ui.display_help(None)
 
@@ -148,10 +154,7 @@ def test_print_entries_unix_style():
     ui.print_entries_unix_style(entries, fields, header=False)
 
 
-def test_get_os_specific_command(monkeypatch):
-
-    monkeypatch.setattr("platform.system", lambda: "Windows")
-    ui.get_os_specific_command("ls")
-
-    monkeypatch.setattr("platform.system", lambda: "Linux")
-    ui.get_os_specific_command("ls")
+def test_print_version():
+    ui.print_version()
+    ui.print_version(None)
+    # Just verify it doesn't crash - output verification would require mocking

@@ -2,6 +2,7 @@
 # Licensed under the EULA license.
 
 import json
+import platform
 import re
 from argparse import Namespace
 from typing import Optional
@@ -242,3 +243,10 @@ def item_types_supporting_external_data_shares() -> list:
 
 def replace_bypath_to_byconnection() -> bool:
     return True
+
+
+def get_os_specific_command(command: str) -> str:
+    if platform.system() == "Windows":
+        return fab_constant.OS_COMMANDS.get(command, {}).get("windows", command)
+    else:
+        return fab_constant.OS_COMMANDS.get(command, {}).get("unix", command)

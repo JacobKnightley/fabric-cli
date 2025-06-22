@@ -4,51 +4,44 @@
 import builtins
 import html
 import json
-import platform
 import unicodedata
 from typing import Any, Optional, Sequence
 
-import questionary
-from prompt_toolkit import HTML, print_formatted_text
-from questionary import Style
-
+from fabric_cli import __version__
 from fabric_cli.core import fab_constant, fab_state_config
 from fabric_cli.core.fab_exceptions import FabricCLIError
+from fabric_cli.utils import fab_lazy_load
 
-custom_style = Style(
-    [
-        ("qmark", "fg:#49C5B1"),
-        ("question", ""),
-        ("answer", "fg:#6c6c6c"),
-        ("pointer", "fg:#49C5B1"),
-        ("highlighted", "fg:#49C5B1"),
-        ("selected", "fg:#49C5B1"),
-        ("separator", "fg:#6c6c6c"),
-        ("instruction", "fg:#49C5B1"),
-        ("text", ""),
-        ("disabled", "fg:#858585 italic"),
-    ]
-)
+def get_common_style():
+    return fab_lazy_load.questionary().Style(
+        [
+            ("qmark", "fg:#49C5B1"),
+            ("question", ""),
+            ("answer", "fg:#6c6c6c"),
+            ("pointer", "fg:#49C5B1"),
+            ("highlighted", "fg:#49C5B1"),
+            ("selected", "fg:#49C5B1"),
+            ("separator", "fg:#6c6c6c"),
+            ("instruction", "fg:#49C5B1"),
+            ("text", ""),
+            ("disabled", "fg:#858585 italic"),
+        ]
+    )
 
 # Prompts - Questionary
 
-
 def prompt_ask(text: str = "Question") -> Any:
-    return questionary.text(text, style=custom_style).ask()
-
+    return fab_lazy_load.questionary().text(text, style=get_common_style()).ask()
 
 def prompt_password(text: str = "password") -> Any:
-    return questionary.password(text, style=custom_style).ask()
-
+    return fab_lazy_load.questionary().password(text, style=get_common_style()).ask()
 
 def prompt_confirm(text: str = "Are you sure?") -> Any:
-    return questionary.confirm(text, style=custom_style).ask()
-
+    return fab_lazy_load.questionary().confirm(text, style=get_common_style()).ask()
 
 def prompt_select_items(question: str, choices: Sequence) -> Any:
-    # Prompt the user to select multiple items from a checkbox
-    selected_items = questionary.checkbox(
-        question, choices=choices, pointer=">", style=custom_style
+    selected_items = fab_lazy_load.questionary().checkbox(
+        question, choices=choices, pointer=">", style=get_common_style()
     ).ask()
 
     return selected_items
@@ -56,8 +49,8 @@ def prompt_select_items(question: str, choices: Sequence) -> Any:
 
 def prompt_select_item(question: str, choices: Sequence) -> Any:
     # Prompt the user to select a single item from a list of choices
-    selected_item = questionary.select(
-        question, choices=choices, pointer=">", style=custom_style
+    selected_item = fab_lazy_load.questionary().select(
+        question, choices=choices, pointer=">", style=get_common_style()
     ).ask()
 
     return selected_item
@@ -93,6 +86,11 @@ def print_api_response(payload: Any) -> None:
     except (TypeError, json.JSONDecodeError):
         # If the payload is not JSON, print it as plain text
         print_grey(str(payload))
+
+
+def print_version(args=None):
+    print(f"fab version {__version__} (05-2025)")
+    print("https://aka.ms/fabric-cli/release-notes")
 
 
 # Prints - prompt_toolkit
@@ -236,27 +234,23 @@ def print_entries_unix_style(
 # Others
 
 
-def get_os_specific_command(command: str) -> str:
-    if platform.system() == "Windows":
-        return fab_constant.OS_COMMANDS.get(command, {}).get("windows", command)
-    else:
-        return fab_constant.OS_COMMANDS.get(command, {}).get("unix", command)
-
-
 # Utils
 
 
 def _safe_print(text: str, style: Optional[str] = None) -> None:
     try:
+        questionary_module = fab_lazy_load.questionary()
         if style:
-            questionary.print(text, style=style)
+            questionary_module.print(text, style=style)
         else:
-            questionary.print(text)
+            questionary_module.print(text)
     except (RuntimeError, AttributeError, Exception) as e:
         _print_fallback(text, e)
 
 
 def _safe_print_formatted_text(formatted_text: str, escaped_text: str) -> None:
+    from prompt_toolkit import HTML, print_formatted_text
+
     try:
         print_formatted_text(HTML(formatted_text))
     except (RuntimeError, AttributeError, Exception) as e:
