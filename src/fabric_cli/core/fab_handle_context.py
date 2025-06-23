@@ -24,6 +24,7 @@ from fabric_cli.core.fab_types import (
     VirtualWorkspaceType,
     WorkspaceType,
 )
+from fabric_cli.core.hiearchy.fab_folder import Folder
 from fabric_cli.core.hiearchy.fab_hiearchy import (
     FabricElement,
     Item,
@@ -162,6 +163,10 @@ def process_context_path(
         )
     elif isinstance(cur_ctxt, Workspace):
         return _handle_path_in_ws(path_part, path_parts, cur_ctxt, context, raise_error)
+    elif isinstance(cur_ctxt, Folder):
+        return _handle_path_in_folder(
+            path_part, path_parts, cur_ctxt, context, raise_error
+        )
     elif isinstance(cur_ctxt, VirtualWorkspace):
         return _handle_path_in_vws(
             path_part, path_parts, cur_ctxt, context, raise_error
@@ -303,6 +308,20 @@ def _get_connection_id(
             raise e
 
     return connection_id
+
+
+def _get_folder_id(
+    workspace: Workspace, folder_name: str, raise_error: bool = True
+) -> Optional[str]:
+    try:
+        folder_id = mem_store.get_folder_id(workspace, folder_name)
+    except FabricCLIError as e:
+        if not (raise_error) and e.status_code == fab_constant.ERROR_NOT_FOUND:
+            folder_id = None
+        else:
+            raise e
+
+    return folder_id
 
 
 def _get_gateway_id(
@@ -495,8 +514,52 @@ def _handle_path_in_ws(
             context.append(vic)
 
             return process_path_part(path_parts, context, raise_error)
+        case FabricElementType.FOLDER:
+            (folder_name, folder_type) = Folder.validate_name(path_part)
+            folder_full_name = f"{folder_name}.{folder_type}"
+            _folder_id = _get_folder_id(workspace, folder_full_name, raise_error)
+            folder = Folder(folder_name, _folder_id, workspace)
+            context.append(folder)
+            return process_path_part(path_parts, context, raise_error)
         case _:
             _path = f"{workspace.path}/{path_part}"
+            raise FabricCLIError(
+                ErrorMessages.Common.invalid_path(_path),
+                fab_constant.ERROR_INVALID_PATH,
+            )
+
+
+def _handle_path_in_folder(
+    path_part, path_parts, folder: Folder, context: deque[FabricElement], raise_error
+) -> FabricElement:
+    folder_id = folder.id
+    if folder_id is None:
+        raise FabricCLIError(
+            ErrorMessages.Common.folder_not_found(folder.name),
+            fab_constant.ERROR_NOT_FOUND,
+        )
+    elem_type_str = path_part.split(".")[-1]
+    try:
+        elem = FabricElementType.from_string(elem_type_str)
+    except FabricCLIError:
+        elem = None
+    match elem:
+        case FabricElementType.ITEM:
+            (item_name, item_type) = Item.validate_name(path_part)
+            item_full_name = f"{item_name}.{item_type.value}"
+            _item_id = _get_item_id(folder.workspace, item_full_name, raise_error)
+            item = Item(item_name, _item_id, folder, str(item_type))
+            context.append(item)
+            return process_path_part(path_parts, context, raise_error)
+        case FabricElementType.FOLDER:
+            (folder_name, folder_type) = Folder.validate_name(path_part)
+            folder_full_name = f"{folder_name}.{folder_type}"
+            _folder_id = _get_folder_id(folder.workspace, folder_full_name, raise_error)
+            folder = Folder(folder_name, _folder_id, folder)
+            context.append(folder)
+            return process_path_part(path_parts, context, raise_error)
+        case _:
+            _path = f"{folder.path}/{path_part}"
             raise FabricCLIError(
                 ErrorMessages.Common.invalid_path(_path),
                 fab_constant.ERROR_INVALID_PATH,
@@ -531,7 +594,7 @@ def _handle_path_in_item(
     )
     if folder is None:
         raise FabricCLIError(
-            ErrorMessages.Common.folder_not_found(
+            ErrorMessages.Common.folder_not_found_in_item(
                 path_part, item.name, ", ".join(item_folders)
             ),
             fab_constant.ERROR_NOT_SUPPORTED,

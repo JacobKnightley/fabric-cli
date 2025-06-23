@@ -106,6 +106,7 @@ FAB_DEFAULT_AZ_ADMIN = "default_az_admin"
 FAB_JOB_CANCEL_ONTIMEOUT = "job_cancel_ontimeout"
 FAB_OUTPUT_ITEM_SORT_CRITERIA = "output_item_sort_criteria"
 # FAB_OUTPUT = "output"
+FAB_FOLDER_SUPPORT = "folder_support"
 
 CONFIG_KEYS = {
     FAB_CACHE_ENABLED: ["false", "true"],
@@ -123,6 +124,7 @@ CONFIG_KEYS = {
     FAB_DEFAULT_AZ_ADMIN: [],
     FAB_DEFAULT_CAPACITY: [],
     FAB_DEFAULT_OPEN_EXPERIENCE: ["fabric", "powerbi"],
+    FAB_FOLDER_SUPPORT: ["false", "true"],
     # Add more keys and their respective allowed values as needed
 }
 
@@ -135,6 +137,7 @@ CONFIG_DEFAULT_VALUES = {
     FAB_ENCRYPTION_FALLBACK_ENABLED: "false",
     FAB_DEFAULT_OPEN_EXPERIENCE: "fabric",
     FAB_OUTPUT_ITEM_SORT_CRITERIA: "byname",
+    FAB_FOLDER_SUPPORT: "false",
 }
 
 # Command descriptions

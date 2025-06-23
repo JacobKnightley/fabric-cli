@@ -48,12 +48,17 @@ class Item(_BaseItem):
     def job_type(self) -> FabricJobType:
         return ITJobMap[self.item_type]
 
+    @property
+    def folder_id(self) -> str | None:
+        return self.parent.id if isinstance(self.parent, Folder) else None
+
     def get_mutable_properties(self) -> List[str]:
         item_type = self.item_type
         properties = []
 
         if item_type in ITMutablePropMap:
             properties = [list(prop.keys())[0] for prop in ITMutablePropMap[item_type]]
+        # folderId is not supported in the API
         return properties + ["displayName", "description"]
 
     def get_property_value(self, key: str) -> str:
@@ -61,6 +66,7 @@ class Item(_BaseItem):
         properties = [
             {"displayName": "displayName"},
             {"description": "description"},
+            # {"folderId": "folderId"}, folderId is not supported in the API
         ]
 
         if item_type in ITMutablePropMap:
@@ -85,7 +91,8 @@ class Item(_BaseItem):
     def workspace(self) -> Workspace:
         if isinstance(self.parent, Workspace):
             return self.parent
-        elif isinstance(self.parent, Folder):
+        else:
+            assert isinstance(self.parent, Folder)
             return self.parent.workspace
 
     def get_payload(self, definition, input_format=None) -> dict:
@@ -95,6 +102,7 @@ class Item(_BaseItem):
                 return {
                     "type": str(self.item_type),
                     "description": "Imported from fab",
+                    "folderId": self.folder_id,
                     "displayName": self.short_name,
                     "definition": {
                         "format": "SparkJobDefinitionV1",
@@ -105,6 +113,7 @@ class Item(_BaseItem):
                 return {
                     "type": str(self.item_type),
                     "description": "Imported from fab",
+                    "folderId": self.folder_id,
                     "displayName": self.short_name,
                     "definition": {
                         **(
@@ -132,6 +141,7 @@ class Item(_BaseItem):
                 return {
                     "type": str(self.item_type),
                     "description": "Imported from fab",
+                    "folderId": self.folder_id,
                     "displayName": self.short_name,
                     "definition": definition,
                 }

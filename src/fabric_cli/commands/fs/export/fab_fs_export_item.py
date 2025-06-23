@@ -3,13 +3,14 @@
 
 import os
 from argparse import Namespace
-from typing import Optional
+from typing import Optional, Union
 
 from fabric_cli.client import fab_api_item as item_api
 from fabric_cli.core import fab_constant
 from fabric_cli.core.fab_commands import Command
 from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.core.fab_types import ItemType, definition_format_mapping
+from fabric_cli.core.hiearchy.fab_folder import Folder
 from fabric_cli.core.hiearchy.fab_hiearchy import Item, Workspace
 from fabric_cli.utils import fab_cmd_export_utils as utils_export
 from fabric_cli.utils import fab_mem_store as utils_mem_store
@@ -28,7 +29,7 @@ def export_bulk_items(workspace: Workspace, args: Namespace) -> None:
             fab_constant.ERROR_INVALID_OPERATION,
         )
 
-    supported_items = []
+    supported_items: list[Union[Item, Folder]] = []
     for item in ws_items:
         try:
             if item.check_command_support(Command.FS_EXPORT):
@@ -46,7 +47,7 @@ def export_bulk_items(workspace: Workspace, args: Namespace) -> None:
     export_path = utils_storage.get_export_path(args.output)
 
     # Sort output by config
-    sorted_supported_items = utils.sort_items_by_config(supported_items)
+    sorted_supported_items = utils.sort_ws_elems_by_config(supported_items)
 
     if args.all:
         selected_items = [item.name for item in sorted_supported_items]
@@ -60,10 +61,14 @@ def export_bulk_items(workspace: Workspace, args: Namespace) -> None:
         utils_ui.print_grey("\n".join(selected_items))
         utils_ui.print_grey("------------------------------")
         filtered_items = [
-            item for item in supported_items if item.name in selected_items
+            item
+            for item in supported_items
+            if isinstance(item, Item) and item.name in selected_items
         ]
 
-        if args.force or utils_ui.prompt_confirm("Item definition is exported without its sensitivity label. Are you sure?"):
+        if args.force or utils_ui.prompt_confirm(
+            "Item definition is exported without its sensitivity label. Are you sure?"
+        ):
             successful_exports = 0
 
             for item in filtered_items:
@@ -84,7 +89,9 @@ def export_single_item(
 ) -> dict:
     item_def = {}
 
-    if args.force or utils_ui.prompt_confirm("Item definition is exported without its sensitivity label. Are you sure?"):
+    if args.force or utils_ui.prompt_confirm(
+        "Item definition is exported without its sensitivity label. Are you sure?"
+    ):
         workspace_id = item.workspace.id
         item_id = item.id
         item_type = item.item_type

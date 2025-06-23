@@ -5,7 +5,7 @@ import json
 import platform
 import re
 from argparse import Namespace
-from typing import Optional
+from typing import Optional, Union
 
 from fabric_cli.client import fab_api_item as item_api
 from fabric_cli.commands.fs.export import fab_fs_export_item as export_item
@@ -13,6 +13,7 @@ from fabric_cli.core import fab_constant, fab_state_config
 from fabric_cli.core.fab_commands import Command
 from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.core.fab_types import ItemType, format_mapping
+from fabric_cli.core.hiearchy.fab_folder import Folder
 from fabric_cli.core.hiearchy.fab_hiearchy import FabricElement, Item, OneLakeItem
 
 
@@ -130,16 +131,24 @@ def remove_keys_from_dict(_dict: dict, keys: list) -> dict:
     return _dict
 
 
-def sort_items_by_config(ws_items: list[Item]) -> list[Item]:
+def _get_elem_type(elem: FabricElement) -> str:
+    return str(elem.item_type.name) if isinstance(elem, Item) else str(elem.type)
+
+
+def sort_ws_elems_by_config(
+    ws_items: list[Union[Item, Folder]],
+) -> list[Union[Item, Folder]]:
     if (
         fab_state_config.get_config(fab_constant.FAB_OUTPUT_ITEM_SORT_CRITERIA)
         == "bytype"
     ):
         return sorted(
             ws_items,
-            key=lambda item: (str(item.item_type.name), item.short_name.lower()),
+            key=lambda elem: (_get_elem_type(elem), elem.short_name.lower()),
         )
-    return sorted(ws_items, key=lambda item: item.short_name.lower())
+    return sorted(
+        ws_items, key=lambda elem: (elem.short_name.lower(), _get_elem_type(elem))
+    )
 
 
 # Item utils

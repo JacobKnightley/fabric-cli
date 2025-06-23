@@ -16,7 +16,10 @@ from fabric_cli.core.fab_types import (
     VirtualWorkspaceItemType,
     WorkspaceType,
 )
+from fabric_cli.core.hiearchy.fab_folder import Folder
 from fabric_cli.core.hiearchy.fab_hiearchy import FabricElement, _BaseItem
+from fabric_cli.core.hiearchy.fab_tenant import Tenant
+from fabric_cli.core.hiearchy.fab_workspace import Workspace
 from fabric_cli.utils import fab_error_parser as utils_error_parser
 from fabric_cli.utils import fab_ui as utils_ui
 from fabric_cli.utils import fab_util as utils
@@ -76,7 +79,10 @@ def _show_commands_supported(args: Namespace) -> None:
 
 
 def _print_supported_commands_by_element(element_or_path: str) -> None:
-    enum_class, item_type = _get_enum_type_from_string_element(element_or_path)
+    enum_class, sub_type = _get_enum_type_from_string_element(element_or_path)
+
+    element_type = None
+    base_element: FabricElement | None = None
 
     if enum_class == ItemType:
         element_type = FabricElementType.ITEM
@@ -87,17 +93,42 @@ def _print_supported_commands_by_element(element_or_path: str) -> None:
     elif enum_class == WorkspaceType:
         element_type = FabricElementType.WORKSPACE
 
-    base_item = _BaseItem(
-        name="fab",
-        id=None,
-        element_type=element_type,
-        parent=None,
-        item_type=item_type,
-    )
+    if element_type in (
+        FabricElementType.ITEM,
+        FabricElementType.VIRTUAL_ITEM,
+        FabricElementType.VIRTUAL_WORKSPACE_ITEM,
+    ):
+        base_element = _BaseItem(
+            name="fab",
+            id=None,
+            element_type=element_type,
+            parent=None,
+            item_type=sub_type,
+        )
+    elif element_type == FabricElementType.WORKSPACE:
+        base_element = Workspace(
+            name="fab",
+            id=None,
+            parent=Tenant(name="fab", id=None),
+            type=sub_type,
+        )
+    elif element_or_path.lower().endswith(".folder"):
+        base_element = Folder(
+            name="fab",
+            id=None,
+            parent=Workspace(
+                name="fab",
+                id=None,
+                type=WorkspaceType.WORKSPACE.value,
+                parent=Tenant(name="fab", id=None),
+            ),
+        )
+        sub_type = "Folder"
 
-    commands = cmd.get_all_supported_commands()
-    available_commands = _get_available_commands(base_item, commands)
-    _print_available_commands(f".{item_type}", available_commands)
+    if base_element:
+        commands = cmd.get_all_supported_commands()
+        available_commands = _get_available_commands(base_element, commands)
+        _print_available_commands(f".{sub_type}", available_commands)
 
 
 def _get_enum_type_from_string_element(s: str) -> tuple:
@@ -135,7 +166,7 @@ def _get_available_commands(context: FabricElement, commands: Any) -> list:
 
 
 def _get_available_elements() -> list:
-    available_elements = []
+    available_elements = [".Folder"]
     for enum_class in [
         ItemType,
         VirtualItemType,

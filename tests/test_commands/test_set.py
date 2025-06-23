@@ -18,12 +18,15 @@ from fabric_cli.core.fab_types import (
     VirtualItemContainerType,
     VirtualWorkspaceType,
 )
+from fabric_cli.core.hiearchy.fab_onelake_element import OneLakeItem
 from tests.test_commands.data.models import EntityMetadata
 
 
 class TestSET:
     # region Item
-    def test_set_item_invalid_query_failure(self, item_factory, cli_executor, assert_fabric_cli_error, upsert_item_to_cache):
+    def test_set_item_invalid_query_failure(
+        self, item_factory, cli_executor, assert_fabric_cli_error, upsert_item_to_cache
+    ):
         # Setup
         lakehouse = item_factory(ItemType.LAKEHOUSE)
 
@@ -31,10 +34,14 @@ class TestSET:
         upsert_item_to_cache.reset_mock()
 
         # Execute command
-        cli_executor.exec_command(f"set {lakehouse.full_path} --query non_existent_query --input new_value --force")
+        cli_executor.exec_command(
+            f"set {lakehouse.full_path} --query non_existent_query --input new_value --force"
+        )
 
         # Assert
-        assert_fabric_cli_error(constant.ERROR_INVALID_INPUT, "Invalid query 'non_existent_query'")
+        assert_fabric_cli_error(
+            constant.ERROR_INVALID_INPUT, "Invalid query 'non_existent_query'"
+        )
         upsert_item_to_cache.assert_not_called()
 
     @pytest.mark.parametrize("metadata_to_set", ["description", "displayName"])
@@ -53,7 +60,7 @@ class TestSET:
             mock_print_done,
             upsert_item_to_cache,
             metadata_to_set,
-            cli_executor
+            cli_executor,
         )
 
     def test_set_item_report_definition_semantic_model_id_success(
@@ -80,7 +87,9 @@ class TestSET:
         property_alias = "semanticModelId"
 
         # Execute command
-        cli_executor.exec_command(f"set {report.full_path} --query {property_alias} --input {new_semantic_model_id} --force")
+        cli_executor.exec_command(
+            f"set {report.full_path} --query {property_alias} --input {new_semantic_model_id} --force"
+        )
 
         # Assert
         mock_print_done.assert_called_once()
@@ -101,13 +110,21 @@ class TestSET:
 
     # region Workspace
     def test_set_workspace_invalid_query_failure(
-        self, workspace, cli_executor, assert_fabric_cli_error, upsert_workspace_to_cache
+        self,
+        workspace,
+        cli_executor,
+        assert_fabric_cli_error,
+        upsert_workspace_to_cache,
     ):
         # Execute command
-        cli_executor.exec_command(f"set {workspace.full_path} --query non_existent_query --input new_value --force")
+        cli_executor.exec_command(
+            f"set {workspace.full_path} --query non_existent_query --input new_value --force"
+        )
 
         # Assert
-        assert_fabric_cli_error(constant.ERROR_INVALID_INPUT, "Invalid query 'non_existent_query'")
+        assert_fabric_cli_error(
+            constant.ERROR_INVALID_INPUT, "Invalid query 'non_existent_query'"
+        )
         upsert_workspace_to_cache.assert_not_called()
 
     @pytest.mark.parametrize("metadata_to_set", ["description", "displayName"])
@@ -118,7 +135,7 @@ class TestSET:
         mock_print_done,
         upsert_workspace_to_cache,
         metadata_to_set,
-        cli_executor
+        cli_executor,
     ):
         self._test_set_metadata_success(
             workspace_factory(),
@@ -126,7 +143,7 @@ class TestSET:
             mock_print_done,
             upsert_workspace_to_cache,
             metadata_to_set,
-            cli_executor
+            cli_executor,
         )
 
     @pytest.mark.parametrize(
@@ -154,7 +171,9 @@ class TestSET:
         upsert_workspace_to_cache.reset_mock()
 
         # Execute command
-        cli_executor.exec_command(f"set {workspace.full_path} --query {query} --input {input} --force")
+        cli_executor.exec_command(
+            f"set {workspace.full_path} --query {query} --input {input} --force"
+        )
 
         # Assert
         upsert_workspace_to_cache.assert_called_once()
@@ -184,10 +203,14 @@ class TestSET:
         upsert_spark_pool_to_cache.reset_mock()
 
         # Execute command
-        cli_executor.exec_command(f"set {sparkpool.full_path} --query non_existent_query --input new_value --force")
+        cli_executor.exec_command(
+            f"set {sparkpool.full_path} --query non_existent_query --input new_value --force"
+        )
 
         # Assert
-        assert_fabric_cli_error(constant.ERROR_INVALID_INPUT, "Invalid query 'non_existent_query'")
+        assert_fabric_cli_error(
+            constant.ERROR_INVALID_INPUT, "Invalid query 'non_existent_query'"
+        )
         upsert_spark_pool_to_cache.assert_not_called()
 
     @pytest.mark.parametrize(
@@ -221,7 +244,9 @@ class TestSET:
         upsert_spark_pool_to_cache.reset_mock()
 
         # Execute command
-        cli_executor.exec_command(f"set {sparkpool.full_path} --query {query} --input {input} --force")
+        cli_executor.exec_command(
+            f"set {sparkpool.full_path} --query {query} --input {input} --force"
+        )
 
         # Assert
         upsert_spark_pool_to_cache.assert_called_once()
@@ -250,10 +275,14 @@ class TestSET:
         mock_print_done.reset_mock()
 
         # Execute command
-        cli_executor.exec_command(f"set {capacity.full_path} --query non_existent_query --input new_value --force")
+        cli_executor.exec_command(
+            f"set {capacity.full_path} --query non_existent_query --input new_value --force"
+        )
 
         # Assert
-        assert_fabric_cli_error(constant.ERROR_INVALID_INPUT, "Invalid query 'non_existent_query'")
+        assert_fabric_cli_error(
+            constant.ERROR_INVALID_INPUT, "Invalid query 'non_existent_query'"
+        )
 
     @pytest.mark.parametrize("query, input", [("sku.name", "F4")])
     def test_set_capacity_success(
@@ -264,7 +293,7 @@ class TestSET:
         cli_executor,
         mock_questionary_print,
         mock_print_done,
-        setup_config_values_for_capacity
+        setup_config_values_for_capacity,
     ):
         # Setup
         capacity = virtual_workspace_item_factory(VirtualWorkspaceType.CAPACITY)
@@ -274,7 +303,9 @@ class TestSET:
         mock_print_done.reset_mock()
 
         # Execute command
-        cli_executor.exec_command(f"set {capacity.full_path} --query {query} --input {input} --force")
+        cli_executor.exec_command(
+            f"set {capacity.full_path} --query {query} --input {input} --force"
+        )
 
         # Assert
         mock_print_done.assert_called_once()
@@ -286,12 +317,12 @@ class TestSET:
 
     # region Domain
     def test_set_domain_invalid_query_failure(
-        self, 
-        virtual_workspace_item_factory, 
-        cli_executor, 
-        assert_fabric_cli_error, 
-        mock_questionary_print, 
-        mock_print_done
+        self,
+        virtual_workspace_item_factory,
+        cli_executor,
+        assert_fabric_cli_error,
+        mock_questionary_print,
+        mock_print_done,
     ):
         # Setup
         domain = virtual_workspace_item_factory(VirtualWorkspaceType.DOMAIN)
@@ -301,10 +332,14 @@ class TestSET:
         mock_print_done.reset_mock()
 
         # Execute command
-        cli_executor.exec_command(f"set {domain.full_path} --query non_existent_query --input new_value --force")
+        cli_executor.exec_command(
+            f"set {domain.full_path} --query non_existent_query --input new_value --force"
+        )
 
         # Assert
-        assert_fabric_cli_error(constant.ERROR_INVALID_INPUT, "Invalid query 'non_existent_query'")
+        assert_fabric_cli_error(
+            constant.ERROR_INVALID_INPUT, "Invalid query 'non_existent_query'"
+        )
 
     @pytest.mark.parametrize("metadata_to_set", ["description", "displayName"])
     def test_set_domain_metadata_success(
@@ -314,7 +349,7 @@ class TestSET:
         mock_print_done,
         upsert_domain_to_cache,
         metadata_to_set,
-        cli_executor
+        cli_executor,
     ):
         self._test_set_metadata_success(
             virtual_workspace_item_factory(VirtualWorkspaceType.DOMAIN),
@@ -322,7 +357,7 @@ class TestSET:
             mock_print_done,
             upsert_domain_to_cache,
             metadata_to_set,
-            cli_executor
+            cli_executor,
         )
 
     @pytest.mark.parametrize("query, input", [("contributorsScope", "AdminsOnly")])
@@ -345,7 +380,9 @@ class TestSET:
         upsert_domain_to_cache.reset_mock()
 
         # Execute command
-        cli_executor.exec_command(f"set {domain.full_path} --query {query} --input {input} --force")
+        cli_executor.exec_command(
+            f"set {domain.full_path} --query {query} --input {input} --force"
+        )
 
         # Assert
         upsert_domain_to_cache.assert_called_once()
@@ -368,18 +405,18 @@ class TestSET:
         mock_print_done,
     ):
         # Setup
-        connection = virtual_workspace_item_factory(
-            VirtualWorkspaceType.CONNECTION)
+        connection = virtual_workspace_item_factory(VirtualWorkspaceType.CONNECTION)
 
         # Reset mocks
         mock_questionary_print.reset_mock()
         mock_print_done.reset_mock()
 
         # Execute command
-        cli_executor.exec_command(f"set {connection.full_path} --query {query} --input {input} --force")
+        cli_executor.exec_command(
+            f"set {connection.full_path} --query {query} --input {input} --force"
+        )
 
-        full_path_new = connection.full_path.replace(
-            connection.display_name, input)
+        full_path_new = connection.full_path.replace(connection.display_name, input)
         # Assert
         mock_print_done.assert_called_once()
 
@@ -410,7 +447,9 @@ class TestSET:
         mock_print_done.reset_mock()
 
         # Execute command
-        cli_executor.exec_command(f"set {gateway.full_path} --query {query} --input {input} --force")
+        cli_executor.exec_command(
+            f"set {gateway.full_path} --query {query} --input {input} --force"
+        )
 
         full_path_new = gateway.full_path.replace(gateway.display_name, input)
         # Assert
@@ -439,16 +478,26 @@ class TestSET:
         mock_print_done.reset_mock()
 
         # Execute command
-        cli_executor.exec_command(f"set {gateway1.full_path} --query displayName --input {gateway2.display_name} --force")
+        cli_executor.exec_command(
+            f"set {gateway1.full_path} --query displayName --input {gateway2.display_name} --force"
+        )
 
         # Assert
-        assert_fabric_cli_error(constant.ERROR_DUPLICATE_GATEWAY_NAME, "The gateway DisplayName input is already being used by another gateway")
+        assert_fabric_cli_error(
+            constant.ERROR_DUPLICATE_GATEWAY_NAME,
+            "The gateway DisplayName input is already being used by another gateway",
+        )
 
     # endregion
 
     # region Shortcuts
     def test_set_shortcut_invalid_query_failure(
-        self, item_factory, cli_executor, assert_fabric_cli_error, mock_questionary_print, mock_print_done
+        self,
+        item_factory,
+        cli_executor,
+        assert_fabric_cli_error,
+        mock_questionary_print,
+        mock_print_done,
     ):
         # Setup
         lakehouse1 = item_factory(ItemType.LAKEHOUSE)
@@ -471,10 +520,14 @@ class TestSET:
         mock_print_done.reset_mock()
 
         # Execute command
-        cli_executor.exec_command(f"set {shortcut.full_path} --query non_existent_query --input new_value --force")
+        cli_executor.exec_command(
+            f"set {shortcut.full_path} --query non_existent_query --input new_value --force"
+        )
 
         # Assert
-        assert_fabric_cli_error(constant.ERROR_INVALID_INPUT, "Invalid query 'non_existent_query'")
+        assert_fabric_cli_error(
+            constant.ERROR_INVALID_INPUT, "Invalid query 'non_existent_query'"
+        )
 
     # MIG Aitor (Badea to review)
     # @pytest.mark.parametrize("metadata_to_set", ["name"])
@@ -503,9 +556,53 @@ class TestSET:
 
     # endregion
 
+    # region Folder
+
+    @pytest.mark.parametrize("query, input", [("displayName", "randomFolder")])
+    def test_set_folder_success(
+        self,
+        query,
+        input,
+        folder_factory,
+        cli_executor,
+        mock_questionary_print,
+        mock_print_done,
+        upsert_folder_to_cache,
+    ):
+        # Setup
+        folder = folder_factory()
+
+        # Reset mocks
+        mock_questionary_print.reset_mock()
+        mock_print_done.reset_mock()
+        upsert_folder_to_cache.reset_mock()
+
+        # Execute command
+        cli_executor.exec_command(
+            f"set {folder.full_path} --query {query} --input {input} --force"
+        )
+
+        full_path_new = folder.full_path.replace(folder.display_name, input)
+        # Assert
+        upsert_folder_to_cache.assert_called_once()
+        mock_print_done.assert_called_once()
+
+        get(full_path_new, query=query)
+        assert mock_questionary_print.call_args[0][0].lower() == input.lower()
+
+        # Clean up - update the full path of the renamed entities so the factory can clean them up
+        set(full_path_new, query=query, input=folder.display_name)
+
+    # endregion
+
     # region Not Supported Entities
     def test_set_onelake_not_supported_failure(
-        self, item_factory, cli_executor, assert_fabric_cli_error, mock_questionary_print, mock_print_done
+        self,
+        item_factory,
+        cli_executor,
+        assert_fabric_cli_error,
+        mock_questionary_print,
+        mock_print_done,
     ):
         # Setup
         lakehouse = item_factory(ItemType.LAKEHOUSE)
@@ -515,13 +612,20 @@ class TestSET:
         mock_print_done.reset_mock()
 
         # Execute command
-        cli_executor.exec_command(f"set {lakehouse.full_path}/Files --query description --input 'new value' --force")
+        cli_executor.exec_command(
+            f"set {lakehouse.full_path}/Files --query description --input 'new value' --force"
+        )
 
         # Assert
         assert_fabric_cli_error(constant.ERROR_NOT_SUPPORTED)
 
     def test_virtual_item_not_supported_failure(
-        self, virtual_item_factory, cli_executor, assert_fabric_cli_error, mock_questionary_print, mock_print_done
+        self,
+        virtual_item_factory,
+        cli_executor,
+        assert_fabric_cli_error,
+        mock_questionary_print,
+        mock_print_done,
     ):
         # Setup
         virtual_item = virtual_item_factory(VirtualItemContainerType.MANAGED_IDENTITY)
@@ -531,7 +635,9 @@ class TestSET:
         mock_print_done.reset_mock()
 
         # Execute command
-        cli_executor.exec_command(f"set {virtual_item.full_path} --query description --input 'new value' --force")
+        cli_executor.exec_command(
+            f"set {virtual_item.full_path} --query description --input 'new value' --force"
+        )
 
         # Assert
         assert_fabric_cli_error(constant.ERROR_UNSUPPORTED_COMMAND)
@@ -545,7 +651,7 @@ class TestSET:
         mock_print_done,
         upsert_entity_to_cache,
         metadata_to_set,
-        cli_executor
+        cli_executor,
     ):
         # Setup
         new_metadata_value = entity.display_name + "_new"
@@ -557,7 +663,9 @@ class TestSET:
             upsert_entity_to_cache.reset_mock()
 
         # Execute command
-        cli_executor.exec_command(f"set {entity.full_path} --query {metadata_to_set} --input {new_metadata_value} --force")
+        cli_executor.exec_command(
+            f"set {entity.full_path} --query {metadata_to_set} --input {new_metadata_value} --force"
+        )
 
         # Assert
         mock_print_done.assert_called_once()
@@ -639,6 +747,7 @@ def _build_get_args(path, output=None, query=None, verbose=False):
 def ln(path, type="oneLake", target=None, input=None, force=True):
     args = _build_ln_args(path, type, target, input, force)
     context = handle_context.get_command_context(args.path, False)
+    assert isinstance(context, OneLakeItem)
     fab_ln.exec_command(args, context)
 
 
@@ -676,6 +785,12 @@ def upsert_spark_pool_to_cache():
 @pytest.fixture()
 def upsert_item_to_cache():
     with patch("fabric_cli.utils.fab_mem_store.upsert_item_to_cache") as mock:
+        yield mock
+
+
+@pytest.fixture()
+def upsert_folder_to_cache():
+    with patch("fabric_cli.utils.fab_mem_store.upsert_folder_to_cache") as mock:
         yield mock
 
 

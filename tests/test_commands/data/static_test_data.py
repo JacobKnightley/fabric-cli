@@ -4,12 +4,12 @@ from pathlib import Path
 
 from tests.test_commands.data.models import (
     Capacity,
+    CredentialDetails,
     Label,
     ServicePrincipal,
     SQLServer,
     User,
     VNet,
-    CredentialDetails
 )
 
 # Define a static, pre-determined path at the module level
@@ -37,7 +37,8 @@ class StaticTestData:
         self._sql_server = SQLServer(raw_data.get("sqlServer", {}))
         self._vnet = VNet(raw_data.get("vnet", {}))
         self._credential_details = CredentialDetails(
-            raw_data.get("credentialDetails", {}))
+            raw_data.get("credentialDetails", {})
+        )
 
     @property
     def admin(self):

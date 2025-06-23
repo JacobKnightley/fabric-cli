@@ -65,6 +65,7 @@ def extract_json_schema(schema: dict, definition: bool = True) -> tuple:
     name_description_properties = {
         "displayName": schema.get("displayName", ""),
         "description": schema.get("description", ""),
+        # "folderId": schema.get("folderId", ""), folderId is not supported in the API
     }
 
     definition_properties = None

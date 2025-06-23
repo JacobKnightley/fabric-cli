@@ -5,7 +5,9 @@ from tests.test_commands.data.static_test_data import get_static_data
 
 class TestExists:
     # region EXISTS
-    def test_exists_workspace_exists_success(self, workspace, mock_print_done, cli_executor):
+    def test_exists_workspace_exists_success(
+        self, workspace, mock_print_done, cli_executor
+    ):
         # Execute command
         cli_executor.exec_command(f"exists {workspace.full_path}")
 
@@ -13,7 +15,9 @@ class TestExists:
         mock_print_done.assert_called_once()
         assert constant.INFO_EXISTS_TRUE in mock_print_done.call_args[0][0]
 
-    def test_exists_item_exists_success(self, item_factory, mock_print_done, cli_executor):
+    def test_exists_item_exists_success(
+        self, item_factory, mock_print_done, cli_executor
+    ):
         # Setup
         lakehouse = item_factory(ItemType.LAKEHOUSE)
 
@@ -31,13 +35,17 @@ class TestExists:
         self, mock_print_done, cli_executor
     ):
         # Execute command
-        cli_executor.exec_command(f"exists /.capacities/{get_static_data().capacity.name}.Capacity")
+        cli_executor.exec_command(
+            f"exists /.capacities/{get_static_data().capacity.name}.Capacity"
+        )
 
         # Assert
         mock_print_done.assert_called_once()
         assert constant.INFO_EXISTS_TRUE in mock_print_done.call_args[0][0]
 
-    def test_exists_onelake_exists_success(self, item_factory, mock_print_done, cli_executor):
+    def test_exists_onelake_exists_success(
+        self, item_factory, mock_print_done, cli_executor
+    ):
         # Setup
         lakehouse = item_factory(ItemType.LAKEHOUSE)
 
@@ -51,7 +59,9 @@ class TestExists:
         mock_print_done.assert_called_once()
         assert constant.INFO_EXISTS_TRUE in mock_print_done.call_args[0][0]
 
-    def test_exists_item_doesnt_exist_success(self, item_factory, mock_print_done, cli_executor):
+    def test_exists_item_doesnt_exist_success(
+        self, item_factory, mock_print_done, cli_executor
+    ):
         # Setup
         lakehouse = item_factory(ItemType.LAKEHOUSE)
 
@@ -66,7 +76,9 @@ class TestExists:
         mock_print_done.assert_called_once()
         assert constant.INFO_EXISTS_FALSE in mock_print_done.call_args[0][0]
 
-    def test_exists_onelake_doesnt_exist_success(self, item_factory, mock_print_done, cli_executor):
+    def test_exists_onelake_doesnt_exist_success(
+        self, item_factory, mock_print_done, cli_executor
+    ):
         # Setup
         lakehouse = item_factory(ItemType.LAKEHOUSE)
 
@@ -74,7 +86,57 @@ class TestExists:
         mock_print_done.reset_mock()
 
         # Execute command
-        cli_executor.exec_command(f"exists {lakehouse.full_path}/Files/non_existent_file.txt")
+        cli_executor.exec_command(
+            f"exists {lakehouse.full_path}/Files/non_existent_file.txt"
+        )
+
+        # Assert
+        mock_print_done.assert_called_once()
+        assert constant.INFO_EXISTS_FALSE in mock_print_done.call_args[0][0]
+
+    def test_exists_folder_exists_success(
+        self, folder_factory, mock_print_done, cli_executor
+    ):
+        # Setup
+        folder = folder_factory()
+
+        # Reset mock
+        mock_print_done.reset_mock()
+
+        # Execute command
+        cli_executor.exec_command(f"exists {folder.full_path}")
+
+        # Assert
+        mock_print_done.assert_called_once()
+        assert constant.INFO_EXISTS_TRUE in mock_print_done.call_args[0][0]
+
+    def test_exists_subfolder_exists_success(
+        self, folder_factory, mock_print_done, cli_executor
+    ):
+        # Setup
+        folder = folder_factory()
+        subfolder = folder_factory(path=folder.full_path)
+
+        # Reset mock
+        mock_print_done.reset_mock()
+
+        # Execute command
+        cli_executor.exec_command(f"exists {subfolder.full_path}")
+
+        # Assert
+        mock_print_done.assert_called_once()
+        assert constant.INFO_EXISTS_TRUE in mock_print_done.call_args[0][0]
+
+    def test_exists_folder_doesnt_exist_success(
+        self, workspace, mock_print_done, cli_executor
+    ):
+        # Setup
+
+        # Reset mock
+        mock_print_done.reset_mock()
+
+        # Execute command
+        cli_executor.exec_command(f"exists {workspace.full_path}/random_folder.Folder")
 
         # Assert
         mock_print_done.assert_called_once()

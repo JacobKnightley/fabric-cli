@@ -15,14 +15,20 @@ from tests.test_commands.commands_parser import CLIExecutor
 
 class TestCP:
     def test_cp_workspace_to_workspace_success(
-        self, workspace_factory, item_factory, mock_print_done, mock_questionary_print, cli_executor: CLIExecutor, mock_print_warning
+        self,
+        workspace_factory,
+        item_factory,
+        mock_print_done,
+        mock_questionary_print,
+        cli_executor: CLIExecutor,
+        mock_print_warning,
     ):
         # Setup
         ws1 = workspace_factory()
         ws2 = workspace_factory()
         # Create 2 items in ws1
-        notebook = item_factory(ItemType.NOTEBOOK, workspace_path=ws1.full_path)
-        eventhouse = item_factory(ItemType.EVENTHOUSE, workspace_path=ws1.full_path)
+        notebook = item_factory(ItemType.NOTEBOOK, path=ws1.full_path)
+        eventhouse = item_factory(ItemType.EVENTHOUSE, path=ws1.full_path)
 
         # Reset mock
         mock_print_done.reset_mock()
@@ -73,7 +79,12 @@ class TestCP:
             )
 
     def test_cp_item_to_item_success(
-        self, workspace_factory, item_factory, mock_print_done, mock_questionary_print, cli_executor: CLIExecutor
+        self,
+        workspace_factory,
+        item_factory,
+        mock_print_done,
+        mock_questionary_print,
+        cli_executor: CLIExecutor,
     ):
         # Setup
         ws1 = workspace_factory()
@@ -109,36 +120,53 @@ class TestCP:
                 for call in mock_questionary_print.mock_calls
             )
 
-    def test_cp_workspace_to_workspace_type_mismatch_failure(self, workspace, assert_fabric_cli_error, cli_executor: CLIExecutor):
+    def test_cp_workspace_to_workspace_type_mismatch_failure(
+        self, workspace, assert_fabric_cli_error, cli_executor: CLIExecutor
+    ):
         to_path = "My workspace.Personal"
         cli_executor.exec_command(f"cp {workspace.full_path} {to_path} --force")
 
         # Assert
         assert_fabric_cli_error(constant.ERROR_INVALID_INPUT)
 
-    def test_cp_workspace_to_item_type_mismatch_failure(self, workspace, item_factory, assert_fabric_cli_error, cli_executor: CLIExecutor):
+    def test_cp_workspace_to_item_type_mismatch_failure(
+        self,
+        workspace,
+        item_factory,
+        assert_fabric_cli_error,
+        cli_executor: CLIExecutor,
+    ):
         # Setup
         notebook = item_factory(ItemType.NOTEBOOK)
 
         # Execute command
-        cli_executor.exec_command(f"cp {workspace.full_path} {notebook.full_path} --force")
+        cli_executor.exec_command(
+            f"cp {workspace.full_path} {notebook.full_path} --force"
+        )
 
         # Assert
         assert_fabric_cli_error(constant.ERROR_INVALID_INPUT)
 
-    def test_cp_item_to_item_type_mismatch_failure(self, item_factory, assert_fabric_cli_error, cli_executor: CLIExecutor):
+    def test_cp_item_to_item_type_mismatch_failure(
+        self, item_factory, assert_fabric_cli_error, cli_executor: CLIExecutor
+    ):
         # Setup
         notebook = item_factory(ItemType.NOTEBOOK)
         eventhouse = item_factory(ItemType.EVENTHOUSE)
 
         # Execute command
-        cli_executor.exec_command(f"cp {eventhouse.full_path} {notebook.full_path} --force")
+        cli_executor.exec_command(
+            f"cp {eventhouse.full_path} {notebook.full_path} --force"
+        )
 
         # Assert
         assert_fabric_cli_error(constant.ERROR_INVALID_INPUT)
 
     def test_cp_virtual_workspace_item_domain_not_supported_failure(
-        self, virtual_workspace_item_factory, assert_fabric_cli_error, cli_executor: CLIExecutor
+        self,
+        virtual_workspace_item_factory,
+        assert_fabric_cli_error,
+        cli_executor: CLIExecutor,
     ):
         # Setup
         domain = virtual_workspace_item_factory(VirtualWorkspaceType.DOMAIN)
@@ -150,7 +178,11 @@ class TestCP:
         assert_fabric_cli_error(constant.ERROR_UNSUPPORTED_COMMAND)
 
     def test_cp_onelake_to_onelake_success(
-        self, item_factory, mock_print_done, mock_questionary_print, cli_executor: CLIExecutor
+        self,
+        item_factory,
+        mock_print_done,
+        mock_questionary_print,
+        cli_executor: CLIExecutor,
     ):
         # Setup
         lakehouse1 = item_factory(ItemType.LAKEHOUSE)
@@ -180,7 +212,9 @@ class TestCP:
                 os.remove(file_path)
 
                 # Execute command
-                cli_executor.exec_command(f"cp {lakehouse1_onelake_full_path} {lakehouse2_onelake_full_path}")
+                cli_executor.exec_command(
+                    f"cp {lakehouse1_onelake_full_path} {lakehouse2_onelake_full_path}"
+                )
                 # Assert
                 mock_print_done.assert_called()
                 mock_questionary_print.reset_mock()
@@ -195,7 +229,9 @@ class TestCP:
                 lakehouse2_onelake_full_path_rn = os.path.join(
                     lakehouse2.full_path, "Files", renamed_file_name
                 )
-                cli_executor.exec_command(f"cp {lakehouse1_onelake_full_path} {lakehouse2_onelake_full_path_rn}")
+                cli_executor.exec_command(
+                    f"cp {lakehouse1_onelake_full_path} {lakehouse2_onelake_full_path_rn}"
+                )
                 # Assert
                 mock_print_done.assert_called()
                 mock_questionary_print.reset_mock()
@@ -206,7 +242,12 @@ class TestCP:
                 )
 
     def test_cp_from_onelake_recursive_unsupported(
-        self, item_factory, mock_print_done, mock_questionary_print, assert_fabric_cli_error, cli_executor: CLIExecutor
+        self,
+        item_factory,
+        mock_print_done,
+        mock_questionary_print,
+        assert_fabric_cli_error,
+        cli_executor: CLIExecutor,
     ):
         # Setup
         lakehouse1 = item_factory(ItemType.LAKEHOUSE)
@@ -222,12 +263,18 @@ class TestCP:
             mock_confirm.return_value.ask.return_value = True
 
             # Execute command
-            cli_executor.exec_command(f"cp {lakehouse1_onelake_full_path} {lakehouse2_onelake_full_path}")
+            cli_executor.exec_command(
+                f"cp {lakehouse1_onelake_full_path} {lakehouse2_onelake_full_path}"
+            )
 
             assert_fabric_cli_error(constant.ERROR_NOT_SUPPORTED)
 
     def test_cp_local_to_onelake_success(
-        self, item_factory, mock_print_done, mock_questionary_print, cli_executor: CLIExecutor
+        self,
+        item_factory,
+        mock_print_done,
+        mock_questionary_print,
+        cli_executor: CLIExecutor,
     ):
         # Setup
         lakehouse = item_factory(ItemType.LAKEHOUSE)
@@ -247,7 +294,9 @@ class TestCP:
                     fp.write(b"Hello world!\n")
 
                 # Execute command
-                cli_executor.exec_command(f"cp {file_path} {lakehouse_onelake_full_path}")
+                cli_executor.exec_command(
+                    f"cp {file_path} {lakehouse_onelake_full_path}"
+                )
                 # Assert
                 mock_print_done.assert_called()
                 mock_questionary_print.reset_mock()
@@ -263,7 +312,9 @@ class TestCP:
                 lakehouse_onelake_full_path_rn = os.path.join(
                     lakehouse.full_path, "Files", renamed_file_name
                 )
-                cli_executor.exec_command(f"cp {file_path} {lakehouse_onelake_full_path_rn}")
+                cli_executor.exec_command(
+                    f"cp {file_path} {lakehouse_onelake_full_path_rn}"
+                )
                 # Assert
                 mock_print_done.assert_called()
                 mock_questionary_print.reset_mock()
@@ -277,7 +328,12 @@ class TestCP:
                 os.remove(file_path)
 
     def test_cp_from_local_recursive_unsupported(
-        self, item_factory, mock_print_done, mock_questionary_print, assert_fabric_cli_error, cli_executor: CLIExecutor
+        self,
+        item_factory,
+        mock_print_done,
+        mock_questionary_print,
+        assert_fabric_cli_error,
+        cli_executor: CLIExecutor,
     ):
         # Setup
         lakehouse = item_factory(ItemType.LAKEHOUSE)
@@ -296,7 +352,11 @@ class TestCP:
         shutil.rmtree(td.name, ignore_errors=True)
 
     def test_cp_onelake_to_local_success(
-        self, item_factory, mock_print_done, mock_questionary_print, cli_executor: CLIExecutor
+        self,
+        item_factory,
+        mock_print_done,
+        mock_questionary_print,
+        cli_executor: CLIExecutor,
     ):
         # Setup
         lakehouse = item_factory(ItemType.LAKEHOUSE)

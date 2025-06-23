@@ -3,6 +3,7 @@
 
 
 from typing import Optional, Tuple
+
 from requests import Response
 
 
@@ -120,7 +121,9 @@ class CommonErrors:
         return "The personal workspace is only available with user authentication"
 
     @staticmethod
-    def folder_not_found(folder: str, item_name: str, valid_folders: str) -> str:
+    def folder_not_found_in_item(
+        folder: str, item_name: str, valid_folders: str
+    ) -> str:
         return f"The folder '{folder}' could not be found in item '{item_name}'. Valid folders are: {valid_folders}"
 
     @staticmethod
@@ -134,3 +137,7 @@ class CommonErrors:
     @staticmethod
     def item_not_supported(item_type: str) -> str:
         return f"The item type '{item_type}' is not supported"
+
+    @staticmethod
+    def folder_not_found(folder_name: str) -> str:
+        return f"Folder '{folder_name}' not found"

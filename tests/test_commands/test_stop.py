@@ -22,9 +22,8 @@ class TestStop:
         mock_questionary_confirm,
     ):
         # Setup
-        capacity = virtual_workspace_item_factory(
-            VirtualWorkspaceType.CAPACITY)
-        
+        capacity = virtual_workspace_item_factory(VirtualWorkspaceType.CAPACITY)
+
         # Reset mock
         mock_print_done.reset_mock()
 
@@ -50,11 +49,10 @@ class TestStop:
         mock_print_done,
         mock_questionary_print,
         mock_questionary_confirm,
-        mock_print_warning
+        mock_print_warning,
     ):
         # Setup
-        capacity = virtual_workspace_item_factory(
-            VirtualWorkspaceType.CAPACITY)
+        capacity = virtual_workspace_item_factory(VirtualWorkspaceType.CAPACITY)
         # Reset mock
         mock_print_done.reset_mock()
         mock_questionary_print.reset_mock()
@@ -62,7 +60,7 @@ class TestStop:
         with patch("questionary.confirm") as mock_confirm:
             mock_confirm.return_value.ask.return_value = True
 
-             # Execute command
+            # Execute command
             cli_executor.exec_command(f"stop {capacity.full_path}")
 
         # Assert
@@ -83,12 +81,11 @@ class TestStop:
         setup_config_values_for_capacity,
         mock_print_done,
         mock_questionary_print,
-        mock_print_warning
+        mock_print_warning,
     ):
         # Setup
-        capacity = virtual_workspace_item_factory(
-            VirtualWorkspaceType.CAPACITY)
-        
+        capacity = virtual_workspace_item_factory(VirtualWorkspaceType.CAPACITY)
+
         # Reset mock
         mock_print_done.reset_mock()
         mock_questionary_print.reset_mock()
@@ -114,14 +111,16 @@ class TestStop:
         get(capacity.full_path, query=".")
         mock_questionary_print.assert_called_once()
         assert '"state": "Paused"' not in mock_questionary_print.call_args[0][0]
-        
 
     def test_stop_capacity_already_paused_failure(
-        self, virtual_workspace_item_factory, cli_executor, assert_fabric_cli_error, setup_config_values_for_capacity
+        self,
+        virtual_workspace_item_factory,
+        cli_executor,
+        assert_fabric_cli_error,
+        setup_config_values_for_capacity,
     ):
         # Setup
-        capacity = virtual_workspace_item_factory(
-            VirtualWorkspaceType.CAPACITY)
+        capacity = virtual_workspace_item_factory(VirtualWorkspaceType.CAPACITY)
         stop(capacity.full_path)
 
         # Execute command
@@ -150,7 +149,7 @@ class TestStop:
 
         # The status is starting, so we need to wait until it is running
         time.sleep(30)
-        
+
         # Execute command
         cli_executor.exec_command(f"stop {mirrored_db.full_path} --force")
 
@@ -164,9 +163,15 @@ class TestStop:
         time.sleep(30)
         get(mirrored_db.full_path, query=".")
         mock_questionary_print.assert_called_once()
-        assert '"status": "Stopped"' in mock_questionary_print.call_args[0][0]
+        # Status can be Stopping or Stopped
+        assert (
+            '"status": "Stopping"' in mock_questionary_print.call_args[0][0]
+            or '"status": "Stopped"' in mock_questionary_print.call_args[0][0]
+        )
 
-    def test_stop_mirrored_db_already_paused_failure(self, item_factory, cli_executor, assert_fabric_cli_error):
+    def test_stop_mirrored_db_already_paused_failure(
+        self, item_factory, cli_executor, assert_fabric_cli_error
+    ):
         # Setup
         mirrored_db = item_factory(ItemType.MIRRORED_DATABASE)
         # TODO: delete this line after mirrored db fix the API GAP for Create
@@ -227,7 +232,7 @@ def _build_get_args(path, output=None, query=None, verbose=False):
         output=output,
         query=[query] if query else None,
         verbose=verbose,
-        force=True
+        force=True,
     )
 
 

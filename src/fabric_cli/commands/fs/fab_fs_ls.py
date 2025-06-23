@@ -7,6 +7,7 @@ from fabric_cli.commands.fs.ls import fab_fs_ls_domain as ls_domain
 from fabric_cli.commands.fs.ls import (
     fab_fs_ls_externaldatashare as ls_externaldatashare,
 )
+from fabric_cli.commands.fs.ls import fab_fs_ls_folder as ls_folder
 from fabric_cli.commands.fs.ls import fab_fs_ls_gateway as ls_gateway
 from fabric_cli.commands.fs.ls import fab_fs_ls_item as ls_item
 from fabric_cli.commands.fs.ls import fab_fs_ls_managedidentity as ls_managedidentity
@@ -17,6 +18,7 @@ from fabric_cli.commands.fs.ls import fab_fs_ls_onelake as ls_onelake
 from fabric_cli.commands.fs.ls import fab_fs_ls_sparkpool as ls_sparkpool
 from fabric_cli.commands.fs.ls import fab_fs_ls_workspace as ls_workspace
 from fabric_cli.core.fab_types import VirtualItemContainerType, VirtualWorkspaceType
+from fabric_cli.core.hiearchy.fab_folder import Folder
 from fabric_cli.core.hiearchy.fab_hiearchy import (
     FabricElement,
     Item,
@@ -36,6 +38,8 @@ def exec_command(args, context: FabricElement):
         _ls_virtual_workspace(context, args)
     elif isinstance(context, Workspace):
         ls_item.exec(context, args)
+    elif isinstance(context, Folder):
+        ls_folder.exec(context, args)
     elif isinstance(context, Item):
         ls_onelake.list_item_folders(context, args)
     elif isinstance(context, OneLakeItem):

@@ -66,3 +66,18 @@ def test_context_item():
     assert ctxt.context == _item
 
     Context().reset_context()
+
+
+def test_context_folder():
+    _tenant = hierarchy.Tenant(name="tenant_name", id="0000")
+    _workspace = hierarchy.Workspace(
+        name="workspace_name", id="workspace_id", parent=_tenant, type="Workspace"
+    )
+    _folder = hierarchy.Folder(name="folder_name", id="folder_id", parent=_workspace)
+
+    Context().context = _folder
+
+    ctxt = Context()
+    assert ctxt.context == _folder
+
+    Context().reset_context()

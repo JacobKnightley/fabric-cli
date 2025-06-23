@@ -1413,6 +1413,59 @@ class TestMkdir:
 
     # endregion
 
+    # region Folders
+
+    def test_mkdir_folder_success(self, workspace, cli_executor, mock_print_done):
+        # Setup
+        folder_display_name = "folder"
+        folder_full_path = os.path.join(workspace.full_path, folder_display_name)
+
+        # Execute command
+        cli_executor.exec_command(f"mkdir {folder_full_path}")
+
+        # Assert
+        mock_print_done.assert_called_once()
+        assert folder_display_name in mock_print_done.call_args[0][0]
+
+        # Cleanup
+        rm(folder_full_path)
+
+    def test_mkdir_subfolder_success(
+        self, vcr_instance, cassette_name, workspace, cli_executor, mock_print_done
+    ):
+        # Setup
+        folder_name = f"{generate_random_string(vcr_instance, cassette_name)}.Folder"
+        folder_full_path = os.path.join(workspace.full_path, folder_name)
+        subfolder_name = f"{generate_random_string(vcr_instance, cassette_name)}.Folder"
+        subfolder_full_path = os.path.join(folder_full_path, subfolder_name)
+
+        # Execute command
+        cli_executor.exec_command(f"mkdir {folder_full_path}")
+        mock_print_done.assert_called_once()
+        mock_print_done.reset_mock()
+        cli_executor.exec_command(f"mkdir {subfolder_full_path}")
+
+        # Assert
+        mock_print_done.assert_called_once()
+        assert subfolder_name in mock_print_done.call_args[0][0]
+
+        # Cleanup
+        rm(subfolder_full_path)
+        rm(folder_full_path)
+
+    def test_mkdir_folder_name_already_exists_failure(
+        self, folder_factory, cli_executor, assert_fabric_cli_error
+    ):
+        # Setup
+        folder = folder_factory()
+
+        # Execute command
+        cli_executor.exec_command(f"mkdir {folder.full_path}")
+
+        assert_fabric_cli_error(constant.ERROR_ALREADY_EXISTS)
+
+    # endregion
+
 
 # region Helper Methods
 def mkdir(path, params=["run=true"]):

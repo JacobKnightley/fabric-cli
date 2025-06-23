@@ -1,4 +1,5 @@
 import argparse
+import json
 import os
 import time
 
@@ -10,6 +11,7 @@ from fabric_cli.core.fab_types import (
     VirtualItemContainerType,
     VirtualWorkspaceType,
 )
+from fabric_cli.core.hiearchy.fab_onelake_element import OneLakeItem
 from tests.test_commands.data.static_test_data import get_static_data
 
 
@@ -292,6 +294,50 @@ class TestGet:
 
     # endregion
 
+    # region Folder
+
+    def test_get_folder_success(
+        self, folder_factory, cli_executor, mock_questionary_print
+    ):
+        # Setup
+        folder = folder_factory()
+
+        # Reset mock
+        mock_questionary_print.reset_mock()
+
+        # Execute command
+        cli_executor.exec_command(f"get {folder.full_path} --query .")
+
+        # Assert
+        mock_questionary_print.assert_called_once()
+        assert "id" in mock_questionary_print.call_args[0][0]
+        assert "displayName" in mock_questionary_print.call_args[0][0]
+        assert "workspaceId" in mock_questionary_print.call_args[0][0]
+        assert "parentFolderId" not in mock_questionary_print.call_args[0][0]
+        assert folder.display_name in mock_questionary_print.call_args[0][0]
+
+        # Extract the folder id from the response
+        json_response = json.loads(mock_questionary_print.call_args[0][0])
+        folder_id = json_response["id"]
+
+        subfolder = folder_factory(path=folder.full_path)
+        mock_questionary_print.reset_mock()
+
+        # Execute command
+        cli_executor.exec_command(f"get {subfolder.full_path} --query .")
+
+        # Assert
+        mock_questionary_print.assert_called_once()
+        assert "id" in mock_questionary_print.call_args[0][0]
+        assert "displayName" in mock_questionary_print.call_args[0][0]
+        assert "workspaceId" in mock_questionary_print.call_args[0][0]
+        assert (
+            f'"parentFolderId": "{folder_id}"' in mock_questionary_print.call_args[0][0]
+        )
+        assert subfolder.display_name in mock_questionary_print.call_args[0][0]
+
+    # endregion
+
 
 # region Helper Methods
 def get(path, output=None, query=None, verbose=False, force=False):
@@ -316,6 +362,7 @@ def _build_get_args(path, output=None, query=None, verbose=False, force=False):
 def ln(path, type="oneLake", target=None, input=None, force=True):
     args = _build_ln_args(path, type, target, input, force)
     context = handle_context.get_command_context(args.path, False)
+    assert isinstance(context, OneLakeItem)
     fab_ln.exec_command(args, context)
 
 

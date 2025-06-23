@@ -50,6 +50,7 @@ def exec(item: Item, args: Namespace) -> str | None:
         "description": "Created by fab",
         "displayName": item_name,
         "type": str(item_type),
+        "folderId": item.folder_id,
     }
     payload = mkdir_utils.add_type_specific_payload(item, args, payload)
     json_payload = json.dumps(payload)
@@ -67,6 +68,6 @@ def exec(item: Item, args: Namespace) -> str | None:
             return _item_id
         else:
             # If the response does not contain an id, invalidate the cache
-            utils_mem_store.invalidate_item_cache(item.get_workspace())
+            utils_mem_store.invalidate_item_cache(item.workspace)
             return None
     return None

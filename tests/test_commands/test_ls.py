@@ -1,6 +1,8 @@
 import os
 import time
 
+import fabric_cli.core.fab_state_config as state_config
+from fabric_cli.core import fab_constant
 from fabric_cli.core.fab_types import (
     ItemType,
     VirtualItemContainerType,
@@ -176,7 +178,9 @@ class TestLS:
     # endregion
 
     # region WORKSPACE
-    def test_ls_workspaces_success(self, workspace, mock_questionary_print, cli_executor: CLIExecutor):
+    def test_ls_workspaces_success(
+        self, workspace, mock_questionary_print, cli_executor: CLIExecutor
+    ):
         # Test 1: without args
         cli_executor.exec_command("ls")
 
@@ -292,7 +296,9 @@ class TestLS:
     # endregion
 
     # region ITEM FOLDERS
-    def test_ls_item_folders_success(self, item_factory, mock_questionary_print, cli_executor: CLIExecutor):
+    def test_ls_item_folders_success(
+        self, item_factory, mock_questionary_print, cli_executor: CLIExecutor
+    ):
         # Setup
         lakehouse = item_factory(ItemType.LAKEHOUSE)
         expected_output = ["Files", "Tables", "TableMaintenance"]
@@ -327,7 +333,11 @@ class TestLS:
 
     # region SparkPool
     def test_ls_spark_pool_success(
-        self, workspace, virtual_item_factory, mock_questionary_print, cli_executor: CLIExecutor
+        self,
+        workspace,
+        virtual_item_factory,
+        mock_questionary_print,
+        cli_executor: CLIExecutor,
     ):
         # Setup
         sparkpool = virtual_item_factory(VirtualItemContainerType.SPARK_POOL)
@@ -368,7 +378,11 @@ class TestLS:
 
     # region ManagedIdentities
     def test_ls_managed_identities_success(
-        self, workspace, virtual_item_factory, mock_questionary_print, cli_executor: CLIExecutor
+        self,
+        workspace,
+        virtual_item_factory,
+        mock_questionary_print,
+        cli_executor: CLIExecutor,
     ):
         # Setup
         managed_identity = virtual_item_factory(
@@ -412,7 +426,11 @@ class TestLS:
 
     # region ManagedPrivateEndpoints
     def test_ls_managed_private_endpoints_success(
-        self, workspace, virtual_item_factory, mock_questionary_print, cli_executor: CLIExecutor
+        self,
+        workspace,
+        virtual_item_factory,
+        mock_questionary_print,
+        cli_executor: CLIExecutor,
     ):
         # Setup
         managed_private_endpoint = virtual_item_factory(
@@ -461,7 +479,11 @@ class TestLS:
 
     # region ExternalDataShares
     def test_ls_external_data_shares_success(
-        self, workspace, virtual_item_factory, mock_questionary_print, cli_executor: CLIExecutor
+        self,
+        workspace,
+        virtual_item_factory,
+        mock_questionary_print,
+        cli_executor: CLIExecutor,
     ):
         # Setup
         external_data_share = virtual_item_factory(
@@ -554,7 +576,10 @@ class TestLS:
 
     # region Domain
     def test_ls_domain_success(
-        self, virtual_workspace_item_factory, mock_questionary_print, cli_executor: CLIExecutor
+        self,
+        virtual_workspace_item_factory,
+        mock_questionary_print,
+        cli_executor: CLIExecutor,
     ):
         # Setup
         domain = virtual_workspace_item_factory(VirtualWorkspaceType.DOMAIN)
@@ -687,8 +712,245 @@ class TestLS:
 
     # endregion
 
+    # region Folder
+
+    def test_ls_folder_success(
+        self,
+        workspace,
+        folder_factory,
+        mock_questionary_print,
+        cli_executor: CLIExecutor,
+    ):
+        # Setup
+        folder = folder_factory()
+
+        # Test 1: without args
+        cli_executor.exec_command(f"ls {workspace.full_path}")
+
+        # Assert
+        mock_questionary_print.assert_called()
+        _assert_strings_in_mock_calls(
+            [folder.display_name], True, mock_questionary_print.mock_calls
+        )
+        _assert_strings_in_mock_calls(
+            self._workspace_items_long_columns, False, mock_questionary_print.mock_calls
+        )
+
+        mock_questionary_print.reset_mock()
+
+        # Test 2: with long
+        cli_executor.exec_command(f"ls {workspace.full_path} --long")
+
+        # Assert
+        mock_questionary_print.assert_called()
+        _assert_strings_in_mock_calls(
+            [folder.display_name], True, mock_questionary_print.mock_calls
+        )
+        _assert_strings_in_mock_calls(
+            self._workspace_items_long_columns,
+            True,
+            mock_questionary_print.mock_calls,
+            require_all_in_same_args=True,
+        )
+
+    def test_ls_subfolder_success(
+        self,
+        workspace,
+        folder_factory,
+        mock_questionary_print,
+        cli_executor: CLIExecutor,
+    ):
+
+        # Setup
+        folder = folder_factory()
+        subfolder = folder_factory(path=folder.full_path)
+
+        # Test 1: without args
+        cli_executor.exec_command(f"ls {folder.full_path}")
+
+        # Assert
+        mock_questionary_print.assert_called()
+        _assert_strings_in_mock_calls(
+            [subfolder.display_name], True, mock_questionary_print.mock_calls
+        )
+        _assert_strings_in_mock_calls(
+            self._workspace_items_long_columns, False, mock_questionary_print.mock_calls
+        )
+
+        mock_questionary_print.reset_mock()
+
+        # Test 2: with long
+        cli_executor.exec_command(f"ls {folder.full_path} --long")
+
+        # Assert
+        mock_questionary_print.assert_called()
+        _assert_strings_in_mock_calls(
+            [subfolder.display_name], True, mock_questionary_print.mock_calls
+        )
+        _assert_strings_in_mock_calls(
+            self._workspace_items_long_columns,
+            True,
+            mock_questionary_print.mock_calls,
+            require_all_in_same_args=True,
+        )
+
+    def test_ls_folder_content_success(
+        self,
+        workspace,
+        folder_factory,
+        item_factory,
+        mock_questionary_print,
+        cli_executor: CLIExecutor,
+    ):
+        # Setup
+        folder = folder_factory()
+
+        # Setup 3 items
+        notebook = item_factory(ItemType.NOTEBOOK, path=folder.full_path)
+        lakehouse = item_factory(ItemType.LAKEHOUSE, path=folder.full_path)
+        data_pipeline = item_factory(ItemType.DATA_PIPELINE, path=folder.full_path)
+
+        # Test 1: without args
+        cli_executor.exec_command(f"ls {folder.full_path}")
+
+        # Assert
+        mock_questionary_print.assert_called()
+        _assert_strings_in_mock_calls(
+            [notebook.display_name, lakehouse.display_name, data_pipeline.display_name],
+            True,
+            mock_questionary_print.mock_calls,
+        )
+        _assert_strings_in_mock_calls(
+            self._workspace_items_long_columns, False, mock_questionary_print.mock_calls
+        )
+
+        mock_questionary_print.reset_mock()
+
+        # Test 2: with long
+        cli_executor.exec_command(f"ls {folder.full_path} --long")
+
+        # Assert
+        mock_questionary_print.assert_called()
+        _assert_strings_in_mock_calls(
+            [notebook.display_name, lakehouse.display_name, data_pipeline.display_name],
+            True,
+            mock_questionary_print.mock_calls,
+        )
+        _assert_strings_in_mock_calls(
+            self._workspace_items_long_columns,
+            True,
+            mock_questionary_print.mock_calls,
+            require_all_in_same_args=True,
+        )
+
+        mock_questionary_print.reset_mock()
+
+        # Test 3: with all
+        cli_executor.exec_command(f"ls {folder.full_path} --all")
+
+        # Assert
+        mock_questionary_print.assert_called()
+        _assert_strings_in_mock_calls(
+            [notebook.display_name, lakehouse.display_name, data_pipeline.display_name],
+            True,
+            mock_questionary_print.mock_calls,
+        )
+        _assert_strings_in_mock_calls(
+            self._workspace_items_long_columns, False, mock_questionary_print.mock_calls
+        )
+
+        mock_questionary_print.reset_mock()
+
+        # Test 4: with all and long
+        cli_executor.exec_command(f"ls {folder.full_path} --long --all")
+
+        # Assert
+        mock_questionary_print.assert_called()
+        _assert_strings_in_mock_calls(
+            [notebook.display_name, lakehouse.display_name, data_pipeline.display_name],
+            True,
+            mock_questionary_print.mock_calls,
+        )
+        _assert_strings_in_mock_calls(
+            self._workspace_items_long_columns,
+            True,
+            mock_questionary_print.mock_calls,
+            require_all_in_same_args=True,
+        )
+
+    def test_ls_workspace_items_no_folder_support_success(
+        self,
+        workspace,
+        folder_factory,
+        item_factory,
+        mock_questionary_print,
+        cli_executor: CLIExecutor,
+    ):
+        # Setup
+        folder = folder_factory()
+
+        # Setup 3 items
+        notebook = item_factory(ItemType.NOTEBOOK)
+        lakehouse = item_factory(ItemType.LAKEHOUSE, path=folder.full_path)
+        data_pipeline = item_factory(ItemType.DATA_PIPELINE, path=folder.full_path)
+
+        # Test 1: workspace ls
+        cli_executor.exec_command(f"ls {workspace.full_path}")
+
+        # Assert that only the notebook and folder are listed
+        mock_questionary_print.assert_called()
+        _assert_strings_in_mock_calls(
+            [notebook.display_name, folder.display_name],
+            True,
+            mock_questionary_print.mock_calls,
+        )
+        _assert_strings_in_mock_calls(
+            self._workspace_items_long_columns, False, mock_questionary_print.mock_calls
+        )
+
+        mock_questionary_print.reset_mock()
+
+        # Test 2: Folder ls
+        cli_executor.exec_command(f"ls {folder.full_path}")
+
+        # Assert that only the lakehouse and data pipeline are listed
+        mock_questionary_print.assert_called()
+        _assert_strings_in_mock_calls(
+            [lakehouse.display_name, data_pipeline.display_name],
+            True,
+            mock_questionary_print.mock_calls,
+        )
+        _assert_strings_in_mock_calls(
+            self._workspace_items_long_columns, False, mock_questionary_print.mock_calls
+        )
+
+        mock_questionary_print.reset_mock()
+
+        # Disable folder support
+        state_config.set_config(fab_constant.FAB_FOLDER_SUPPORT, "false")
+
+        # Test 3: workspace ls
+        cli_executor.exec_command(f"ls {workspace.full_path}")
+
+        # Assert that only the items are listed
+        mock_questionary_print.assert_called()
+        _assert_strings_in_mock_calls(
+            [notebook.display_name, lakehouse.display_name, data_pipeline.display_name],
+            True,
+            mock_questionary_print.mock_calls,
+        )
+        _assert_strings_in_mock_calls(
+            self._workspace_items_long_columns, False, mock_questionary_print.mock_calls
+        )
+
+        # Enable folder support for cleanup
+        state_config.set_config(fab_constant.FAB_FOLDER_SUPPORT, "true")
+
+    # endregion
+
 
 # region Helper Methods
+
 
 def _assert_strings_in_mock_calls(
     strings: list[str],

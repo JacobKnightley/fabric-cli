@@ -300,12 +300,15 @@ def test_create_invalid_virtual_item():
     workspace = Workspace(
         name="workspace_name", id="workspace_id", parent=tenant, type="Workspace"
     )
+    virtual_item_container = VirtualItemContainer(
+        name=".sparkpools", id=None, parent=workspace
+    )
 
     with pytest.raises(FabricCLIError) as e:
         VirtualItem(
             name="myFolder",
             id="virtual_item_id",
-            parent=workspace,
+            parent=virtual_item_container,
             item_type="Invalid",
         )
     assert e.value.status_code == fab_constant.ERROR_INVALID_ITEM_TYPE
@@ -390,6 +393,7 @@ def test_get_item_payloads():
         "type": "Notebook",
         "description": "Imported from fab",
         "displayName": "item_name",
+        "folderId": None,
         "definition": {"format": "ipynb", "parts": _base_payload["parts"]},
     }
 
@@ -408,6 +412,7 @@ def test_get_item_payloads():
         "type": "SparkJobDefinition",
         "description": "Imported from fab",
         "displayName": "item_name",
+        "folderId": None,
         "definition": {
             "format": "SparkJobDefinitionV1",
             "parts": _base_payload["parts"],
@@ -429,6 +434,7 @@ def test_get_item_payloads():
         "type": "Eventhouse",
         "description": "Imported from fab",
         "displayName": "item_name",
+        "folderId": None,
         "definition": _base_payload,
     }
 
@@ -447,6 +453,7 @@ def test_get_item_payloads():
         "type": "Report",
         "description": "Imported from fab",
         "displayName": "item_name",
+        "folderId": None,
         "definition": _base_payload,
     }
 
@@ -463,3 +470,45 @@ def test_get_item_payloads():
         )
         unsupported_item.get_payload(_base_payload)
     assert e.value.status_code == fab_constant.ERROR_UNSUPPORTED_COMMAND
+
+
+def test_create_folder():
+    tenant = Tenant(name="tenant_name", id="0000")
+    workspace = Workspace(
+        name="workspace_name", id="workspace_id", parent=tenant, type="Workspace"
+    )
+    folder = Folder(name="folder_name", id="folder_id", parent=workspace)
+    assert folder.parent == workspace
+    assert folder.tenant.id == "0000"
+    assert folder.tenant.name == "tenant_name.Tenant"
+    assert folder.workspace.id == "workspace_id"
+    assert folder.workspace.name == "workspace_name.Workspace"
+    assert folder.id == "folder_id"
+    assert folder.name == "folder_name.Folder"
+    assert folder.type == FabricElementType.FOLDER
+    assert folder.path == "/workspace_name.Workspace/folder_name.Folder"
+    assert folder.check_command_support(Command.FS_LS)
+
+
+def test_create_subfolder():
+    tenant = Tenant(name="tenant_name", id="0000")
+    workspace = Workspace(
+        name="workspace_name", id="workspace_id", parent=tenant, type="Workspace"
+    )
+    folder = Folder(name="folder_name", id="folder_id", parent=workspace)
+    subfolder = Folder(name="subfolder_name", id="subfolder_id", parent=folder)
+    assert subfolder.parent == folder
+    assert subfolder.tenant.id == "0000"
+    assert subfolder.tenant.name == "tenant_name.Tenant"
+    assert subfolder.workspace.id == "workspace_id"
+    assert subfolder.workspace.name == "workspace_name.Workspace"
+    assert subfolder.parent.id == "folder_id"
+    assert subfolder.parent.name == "folder_name.Folder"
+    assert subfolder.id == "subfolder_id"
+    assert subfolder.name == "subfolder_name.Folder"
+    assert subfolder.type == FabricElementType.FOLDER
+    assert (
+        subfolder.path
+        == "/workspace_name.Workspace/folder_name.Folder/subfolder_name.Folder"
+    )
+    assert subfolder.check_command_support(Command.FS_LS)

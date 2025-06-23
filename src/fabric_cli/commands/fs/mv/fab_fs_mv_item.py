@@ -3,7 +3,7 @@
 
 import json
 from argparse import Namespace
-from typing import Optional
+from typing import Optional, Union
 
 from fabric_cli.client import fab_api_item as item_api
 from fabric_cli.core import fab_constant
@@ -12,7 +12,9 @@ from fabric_cli.core import fab_logger
 from fabric_cli.core.fab_commands import Command
 from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.core.fab_types import ItemType
+from fabric_cli.core.hiearchy.fab_folder import Folder
 from fabric_cli.core.hiearchy.fab_hiearchy import Item, Workspace
+from fabric_cli.errors import ErrorMessages
 from fabric_cli.utils import fab_mem_store as utils_mem_store
 from fabric_cli.utils import fab_ui as utils_ui
 from fabric_cli.utils import fab_util as utils
@@ -33,7 +35,7 @@ def move_bulk_items(
         )
 
     # Only filter those items supporting definition
-    supported_items = []
+    supported_items: list[Union[Item, Folder]] = []
     for item in ws_items:
         try:
             if item.check_command_support(Command.FS_EXPORT):
@@ -48,7 +50,7 @@ def move_bulk_items(
         )
 
     # Sort output by config
-    sorted_supported_items = utils.sort_items_by_config(supported_items)
+    sorted_supported_items = utils.sort_ws_elems_by_config(supported_items)
 
     selected_items = utils_ui.prompt_select_items(
         "Select items:",
@@ -59,7 +61,9 @@ def move_bulk_items(
         utils_ui.print_grey("\n".join(selected_items))
         utils_ui.print_grey("------------------------------")
         filtered_items = [
-            item for item in supported_items if item.name in selected_items
+            item
+            for item in supported_items
+            if item.name in selected_items and isinstance(item, Item)
         ]
 
         # delete_from_item is true when calling move command
@@ -119,6 +123,17 @@ def move_single_item(
     # Move with definition (across workspaces supported)
     try:
         is_move_command = delete_from_item if delete_from_item is not None else False
+
+        if (
+            is_move_command
+            and from_context.workspace == to_context.workspace
+            and from_context.parent != to_context.parent
+        ):
+            raise FabricCLIError(
+                ErrorMessages.Mv.mv_items_accross_folders_within_ws(),
+                fab_constant.ERROR_NOT_SUPPORTED,
+            )
+
         if _confirm_move(args.force, is_move_command):
             item_already_exists = False
             # Check if the item already exists
@@ -179,6 +194,7 @@ def _move_item_with_definition(
                 "description": item["description"],
                 "displayName": to_item.short_name,
                 "definition": item["definition"],
+                "folderId": to_item.folder_id,
             }
         )
 
@@ -214,9 +230,11 @@ def _move_item_with_definition(
         if definition:
             utils_ui.print_done(f"{'Move' if delete_from_item else 'Copy'} completed")
 
+
 def _get_confirm_copy_move_message(is_move_command: bool) -> str:
     confirm_message = (
-        "Item definition is moved without its sensitivity label. Are you sure?" if is_move_command == True else
-        "Item definition is copied without its sensitivity label. Are you sure?"
+        "Item definition is moved without its sensitivity label. Are you sure?"
+        if is_move_command == True
+        else "Item definition is copied without its sensitivity label. Are you sure?"
     )
     return confirm_message

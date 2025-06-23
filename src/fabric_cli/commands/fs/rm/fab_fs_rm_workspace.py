@@ -2,12 +2,14 @@
 # Licensed under the EULA license.
 
 from argparse import Namespace
+from typing import Union
 
 from fabric_cli.client import fab_api_item as item_api
 from fabric_cli.client import fab_api_workspace as workspace_api
 from fabric_cli.core import fab_constant
 from fabric_cli.core.fab_commands import Command
 from fabric_cli.core.fab_exceptions import FabricCLIError
+from fabric_cli.core.hiearchy.fab_folder import Folder
 from fabric_cli.core.hiearchy.fab_hiearchy import Item, Tenant, Workspace
 from fabric_cli.utils import fab_mem_store as utils_mem_store
 from fabric_cli.utils import fab_ui as utils_ui
@@ -66,7 +68,7 @@ def single(workspace: Workspace, args: Namespace, force_delete: bool) -> None:
         )
 
     # Filter items supporting rm
-    supported_items = []
+    supported_items: list[Union[Item, Folder]] = []
     for item in ws_items:
         try:
             if item.check_command_support(Command.FS_RM):
@@ -89,7 +91,7 @@ def single(workspace: Workspace, args: Namespace, force_delete: bool) -> None:
             )
         else:
             # Sort output by config
-            sorted_items = utils.sort_items_by_config(supported_items)
+            sorted_items = utils.sort_ws_elems_by_config(supported_items)
 
             names = [item.name for item in sorted_items]
             selected_items = utils_ui.prompt_select_items("Select items:", names)
@@ -98,7 +100,9 @@ def single(workspace: Workspace, args: Namespace, force_delete: bool) -> None:
                     utils_ui.print_grey(item_str)
                 utils_ui.print_grey("------------------------------")
                 filtered_items = [
-                    item for item in sorted_items if item.name in selected_items
+                    item
+                    for item in sorted_items
+                    if item.name in selected_items and isinstance(item, Item)
                 ]
                 if utils_ui.prompt_confirm():
 

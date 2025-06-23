@@ -3,6 +3,7 @@ import pytest
 from fabric_cli.core import fab_handle_context as handle_context
 from fabric_cli.core.fab_context import Context
 from fabric_cli.core.fab_types import ItemType
+from fabric_cli.core.hiearchy.fab_folder import Folder
 from fabric_cli.core.hiearchy.fab_hiearchy import Item, Tenant, Workspace
 
 
@@ -96,6 +97,51 @@ class TestCD:
         mock_print_done.assert_called_once()
         assert isinstance(Context().context, Item)
         assert Context().context.name == lakehouse.name
+
+        # Reset context
+        reset_context()
+
+    def test_cd_folder_success(self, folder_factory, mock_print_done, cli_executor):
+        # Setup
+        folder = folder_factory()
+        mock_print_done.reset_mock()
+
+        #  Execute command
+        cli_executor.exec_command(f"cd {folder.full_path}")
+
+        # Assert
+        mock_print_done.assert_called_once()
+        assert isinstance(Context().context, Folder)
+        assert Context().context.name == folder.name
+
+        # Reset context
+        reset_context()
+
+    def test_cd_subfolder_success(self, folder_factory, mock_print_done, cli_executor):
+        # Setup
+        folder = folder_factory()
+        subfolder = folder_factory(path=folder.full_path)
+        nested_subfolder = folder_factory(path=subfolder.full_path)
+        mock_print_done.reset_mock()
+
+        #  Execute subfolder command
+        cli_executor.exec_command(f"cd {subfolder.full_path}")
+
+        # Assert
+        mock_print_done.assert_called_once()
+        assert isinstance(Context().context, Folder)
+        assert Context().context.name == subfolder.name
+
+        # Reset context
+        mock_print_done.reset_mock()
+
+        #  Execute nested_folder command
+        cli_executor.exec_command(f"cd {nested_subfolder.full_path}")
+
+        # Assert
+        mock_print_done.assert_called_once()
+        assert isinstance(Context().context, Folder)
+        assert Context().context.name == nested_subfolder.name
 
         # Reset context
         reset_context()

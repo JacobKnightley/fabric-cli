@@ -108,6 +108,7 @@ def _import_create_environment_item(
         "type": str(item.item_type),
         "description": "Imported from fab",
         "displayName": item.short_name,
+        "folderId": item.folder_id,
     }
     item_payload_str = json.dumps(item_payload)
 

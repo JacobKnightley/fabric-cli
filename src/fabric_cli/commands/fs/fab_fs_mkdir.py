@@ -9,6 +9,7 @@ from fabric_cli.commands.fs.mkdir import fab_fs_mkdir_domain as mkdir_domain
 from fabric_cli.commands.fs.mkdir import (
     fab_fs_mkdir_externaldatashare as mkdir_externaldatashare,
 )
+from fabric_cli.commands.fs.mkdir import fab_fs_mkdir_folder as mkdir_folder
 from fabric_cli.commands.fs.mkdir import fab_fs_mkdir_gateway as mkdir_gateway
 from fabric_cli.commands.fs.mkdir import fab_fs_mkdir_item as mkdir_item
 from fabric_cli.commands.fs.mkdir import (
@@ -23,6 +24,7 @@ from fabric_cli.commands.fs.mkdir import fab_fs_mkdir_workspace as mkdir_workspa
 from fabric_cli.core import fab_constant
 from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.core.fab_types import VirtualItemType, VirtualWorkspaceItemType
+from fabric_cli.core.hiearchy.fab_folder import Folder
 from fabric_cli.core.hiearchy.fab_hiearchy import (
     FabricElement,
     Item,
@@ -63,6 +65,8 @@ def exec_command(args: Namespace, context: FabricElement) -> None:
         _mkdir_virtual_ws_item(context, args)
     elif isinstance(context, OneLakeItem):
         mkdir_onelake.create_directory(context, args)
+    elif isinstance(context, Folder):
+        mkdir_folder.exec(context, args)
 
 
 # Virtual Workspace Items

@@ -234,7 +234,7 @@ def item_factory(vcr_instance, cassette_name, workspace):
 
     def _create_item(
         type: ItemType,
-        workspace_path=workspace.full_path,
+        path=workspace.full_path,
         content_path=None,
         should_clean=True,
     ):
@@ -244,7 +244,7 @@ def item_factory(vcr_instance, cassette_name, workspace):
         # Use the test's specific recording file
         generated_name = generate_random_string(vcr_instance, cassette_name)
         item_name = f"{generated_name}.{type}"
-        item_path = os.path.join(workspace_path, item_name)
+        item_path = os.path.join(path, item_name)
 
         if content_path:
             import_cmd(item_path, content_path)
@@ -262,6 +262,42 @@ def item_factory(vcr_instance, cassette_name, workspace):
     # Remove all items in inverse order of creation to avoid dependencies
     for metadata in reversed(created_items):
         rm(metadata.full_path)
+
+
+@pytest.fixture
+def folder_factory(vcr_instance, cassette_name, workspace):
+    # Keep track of all folders created during this test
+    current_config = state_config.get_config(fab_constant.FAB_FOLDER_SUPPORT)
+    state_config.set_config(fab_constant.FAB_FOLDER_SUPPORT, "true")
+    created_folders = []
+
+    def _create_folder(
+        path=workspace.full_path,
+        should_clean=True,
+    ):
+        """
+        Actually creates the folder resource and returns an EntityMetadata object.
+        """
+        # Use the test's specific recording file
+        generated_name = generate_random_string(vcr_instance, cassette_name)
+        folder_name = f"{generated_name}.Folder"
+        folder_path = os.path.join(path, folder_name)
+
+        mkdir(folder_path)
+
+        # Build the metadata for the created resource
+        metadata = EntityMetadata(generated_name, folder_name, folder_path)
+        if should_clean:
+            created_folders.append(metadata)
+        return metadata
+
+    yield _create_folder
+
+    # Remove all folders in inverse order of creation to avoid dependencies
+    for metadata in reversed(created_folders):
+        rm(metadata.full_path)
+
+    state_config.set_config(fab_constant.FAB_FOLDER_SUPPORT, current_config)
 
 
 @pytest.fixture

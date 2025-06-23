@@ -11,7 +11,6 @@ For a list of commands available in the CLI, see the [Commands page](cheatsheet.
 - [Managing Gateways](./examples/gateway_examples.md)
 - [Managing Domains](./examples/domain_examples.md)
 
-
 ### Workspaces
 
 - [Managing Workspaces](./examples/workspace_examples.md)
@@ -19,7 +18,6 @@ For a list of commands available in the CLI, see the [Commands page](cheatsheet.
 - [Managing Managed Identities](./examples/managedidentity_examples.md)
 - [Managing Managed Private Endpoints](./examples/managedprivateendpoint_examples.md)
 - [Managing Spark Pools](./examples/sparkpool_examples.md)
-
 
 ### Items
 

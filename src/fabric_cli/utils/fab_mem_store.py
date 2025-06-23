@@ -9,6 +9,7 @@ from cachetools import TTLCache, cached, keys
 from fabric_cli.client import fab_api_capacity as capacity_api
 from fabric_cli.client import fab_api_connection as connection_api
 from fabric_cli.client import fab_api_domain as domain_api
+from fabric_cli.client import fab_api_folders as folders_api
 from fabric_cli.client import fab_api_gateway as gateway_api
 from fabric_cli.client import fab_api_item as item_api
 from fabric_cli.client import fab_api_workspace as workspace_api
@@ -18,6 +19,7 @@ from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.core.fab_types import VirtualItemType, VirtualWorkspaceItemType
 from fabric_cli.core.hiearchy.fab_hiearchy import (
     ExternalDataShareVirtualItem,
+    Folder,
     Item,
     Tenant,
     VirtualItem,
@@ -380,7 +382,11 @@ def _get_workspace_items_from_api(workspace: Workspace) -> list[Item]:
                     Item(
                         item["displayName"],
                         item["id"],
-                        workspace,
+                        (
+                            workspace
+                            if "folderId" not in item
+                            else get_folder(workspace, item["folderId"])
+                        ),
                         item["type"],
                     )
                 )
@@ -445,6 +451,127 @@ def invalidate_item_cache(workspace: Workspace) -> None:
 def delete_item_from_cache(item: Item) -> None:
     # Due to dependent elements (e.g. SQLEndpoint for Lakehouse), we need to invalidate the cache
     invalidate_item_cache(item.parent)
+
+
+# Folders
+
+
+# We add the explicit function to build the cache key for the folder id
+# This is necessary because unnamed and named arguments generate different cache keys
+# by default, and we need to be able to generate the same cache key for the same arguments
+def build_folder_cache_key(workspace: Workspace):
+    # Combine args and kwargs into a single key
+    return keys.hashkey((workspace.tenant.id, workspace.id))
+
+
+def _extract_root_folders(
+    folder: dict, cli_folders: list[Folder], workspace: Workspace
+) -> bool:
+    if "parentFolderId" not in folder:
+        cli_folders.append(Folder(folder["displayName"], folder["id"], workspace))
+        return True
+    return False
+
+
+def _extract_nested_folders(folder: dict, cli_folders: list[Folder]) -> bool:
+    parent_folder = next(
+        (f for f in cli_folders if f.id == folder["parentFolderId"]), None
+    )
+    if parent_folder:
+        cli_folders.append(
+            Folder(
+                folder["displayName"],
+                folder["id"],
+                parent_folder,
+            )
+        )
+        return True
+    return False
+
+
+def _get_workspace_folders_from_api(workspace: Workspace) -> list[Folder]:
+    cli_folders: list[Folder] = []
+    args = Namespace()
+    args.ws_id = workspace.id
+    response = folders_api.list_folders(args)
+    # Seems to be a bug in the API, for which Mirrored Databases are duplicated, one as a MirroredDatabase and other as MirroredWarehouse
+    if response.status_code in (200, 201):
+        data = json.loads(response.text)
+        json_folders = data["value"]
+        # Extract Root folders
+        json_folders[:] = [
+            f
+            for f in json_folders
+            if not _extract_root_folders(f, cli_folders, workspace)
+        ]
+
+        while len(json_folders) > 0:
+            json_folders[:] = [
+                f for f in json_folders if not _extract_nested_folders(f, cli_folders)
+            ]
+
+    return cli_folders
+
+
+@cached(TTLCache(maxsize=1024, ttl=60), key=build_folder_cache_key)
+def _get_workspace_folders_from_cache(workspace: Workspace) -> list[Folder]:
+    return _get_workspace_folders_from_api(workspace)
+
+
+def get_workspace_folders(workspace: Workspace) -> list[Folder]:
+    if state_config.get_config(fab_constant.FAB_CACHE_ENABLED) == "true":
+        return _get_workspace_folders_from_cache(workspace)
+    return _get_workspace_folders_from_api(workspace)
+
+
+def _get_folder_id(workspace: Workspace, folder_name: str) -> str:
+    ws_folders = get_workspace_folders(workspace)
+    for folder in ws_folders:
+        if folder.name == folder_name:
+            return folder.id
+    return None
+
+
+def get_folder_id(workspace: Workspace, name) -> str:
+    folder_name = name.strip("/")
+    folder_id = _get_folder_id(workspace, folder_name)
+
+    # if not found, invalidate the cache and try again
+    if folder_id is None:
+        _get_workspace_folders_from_cache.cache.clear()
+        folder_id = _get_folder_id(workspace, folder_name)
+
+    if folder_id:
+        return folder_id
+
+    raise FabricCLIError(
+        ErrorMessages.Common.folder_not_found(name), fab_constant.ERROR_NOT_FOUND
+    )
+
+
+def get_folder(workspace: Workspace, id: str) -> Folder:
+    ws_folders = get_workspace_folders(workspace)
+    for folder in ws_folders:
+        if folder.id == id:
+            return folder
+    return None
+
+
+def upsert_folder_to_cache(folder: Folder) -> None:
+    # Due to dependent elements (e.g. SQLEndpoint for Lakehouse), we need to invalidate the cache
+    invalidate_folder_cache(folder.workspace)
+
+
+def invalidate_folder_cache(workspace: Workspace) -> None:
+    # Invalidation of the cache for the workspace
+    cache_key = build_folder_cache_key(workspace)
+    if _get_workspace_folders_from_cache.cache.get(cache_key, None) is not None:
+        del _get_workspace_folders_from_cache.cache[cache_key]
+
+
+def delete_folder_from_cache(folder: Folder) -> None:
+    # Due to dependent elements (e.g. SQLEndpoint for Lakehouse), we need to invalidate the cache
+    invalidate_folder_cache(folder.workspace)
 
 
 # Virtual Items

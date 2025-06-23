@@ -7,6 +7,7 @@ from fabric_cli.commands.fs import fab_fs_cd as fs_cd
 from fabric_cli.commands.fs.set import fab_fs_set_capacity as set_capacity
 from fabric_cli.commands.fs.set import fab_fs_set_connection as set_connection
 from fabric_cli.commands.fs.set import fab_fs_set_domain as set_domain
+from fabric_cli.commands.fs.set import fab_fs_set_folder as set_folder
 from fabric_cli.commands.fs.set import fab_fs_set_gateway as set_gateway
 from fabric_cli.commands.fs.set import fab_fs_set_item as set_item
 from fabric_cli.commands.fs.set import fab_fs_set_onelake as set_onelake
@@ -20,6 +21,7 @@ from fabric_cli.core.fab_types import (
     VirtualItemType,
     VirtualWorkspaceItemType,
 )
+from fabric_cli.core.hiearchy.fab_folder import Folder
 from fabric_cli.core.hiearchy.fab_hiearchy import (
     FabricElement,
     Item,
@@ -52,7 +54,12 @@ def exec_command(args: Namespace, context: FabricElement) -> None:
         if context.nested_type == OneLakeItemType.SHORTCUT:
             set_onelake.onelake_shortcut(context, args)
         else:
-            raise FabricCLIError("This operation is not supported for the current OneLake item type. Only shortcuts can be modified in OneLake", fab_constant.ERROR_NOT_SUPPORTED)
+            raise FabricCLIError(
+                "This operation is not supported for the current OneLake item type. Only shortcuts can be modified in OneLake",
+                fab_constant.ERROR_NOT_SUPPORTED,
+            )
+    elif isinstance(context, Folder):
+        set_folder.exec(context, args)
 
     # If the context has changed, execute the cd command
     if _changed_context and (context.path != _old_path):

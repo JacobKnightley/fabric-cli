@@ -38,6 +38,14 @@ def ls_workspace_items(args: Namespace, workspace_id: str) -> ApiResponse:
     return fabric_api.do_request(args)
 
 
+def ls_workspace_folders(args: Namespace, workspace_id: str) -> ApiResponse:
+    """https://learn.microsoft.com/en-us/rest/api/fabric/core/folders/list-folders?tabs=HTTP"""
+    args.uri = f"workspaces/{workspace_id}/folders?recursive=False"
+    args.method = "get"
+
+    return fabric_api.do_request(args)
+
+
 def delete_workspace(
     args: Namespace, bypass_confirmation: Optional[bool] = False
 ) -> bool:

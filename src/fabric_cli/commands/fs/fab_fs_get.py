@@ -9,6 +9,7 @@ from fabric_cli.commands.fs.get import fab_fs_get_domain as get_domain
 from fabric_cli.commands.fs.get import (
     fab_fs_get_externaldatashare as get_externaldatashare,
 )
+from fabric_cli.commands.fs.get import fab_fs_get_folder as get_folder
 from fabric_cli.commands.fs.get import fab_fs_get_gateway as get_gateway
 from fabric_cli.commands.fs.get import fab_fs_get_item as get_item
 from fabric_cli.commands.fs.get import (
@@ -25,6 +26,7 @@ from fabric_cli.core.fab_types import (
     VirtualItemType,
     VirtualWorkspaceItemType,
 )
+from fabric_cli.core.hiearchy.fab_folder import Folder
 from fabric_cli.core.hiearchy.fab_hiearchy import (
     FabricElement,
     Item,
@@ -55,6 +57,8 @@ def exec_command(args: Namespace, context: FabricElement) -> None:
             get_onelake.onelake_shortcut(context, args)
         else:
             get_onelake.onelake_resource(context, args)
+    elif isinstance(context, Folder):
+        get_folder.exec(context, args)
 
 
 # Virtual Workspace Items
