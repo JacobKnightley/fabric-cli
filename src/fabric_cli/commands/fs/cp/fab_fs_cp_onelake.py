@@ -115,14 +115,9 @@ def copy_onelake_2_local(
 
             # Write the contents to a local file using the file path property
             try:
-                encoding = file_content.get_content_encoding()
-                if encoding:
-                    encoded_content = content.encode(encoding)
-                else:
-                    # If the content type is not set, assume utf-8 encoding
-                    encoded_content = content.encode("utf-8")
+                # Write binary content directly without encoding
                 with open(to_context.path, "wb") as file:
-                    file.write(encoded_content)
+                    file.write(content)
             except Exception as e:
                 raise FabricCLIError(
                     f"Error writing file: {e}", fab_constant.ERROR_INVALID_PATH

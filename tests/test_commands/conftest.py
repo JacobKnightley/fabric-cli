@@ -125,11 +125,18 @@ def _json_body_matcher(r1, r2):
     body1 = r1.body or b""
     body2 = r2.body or b""
 
-    if "multipart/form-data" in r1.headers.get("Content-Type"):
+    content_type = r1.headers.get("Content-Type")
+
+    if "multipart/form-data" in content_type:
         # Compare if the filenames are the same
         filename1 = body1.split(b"filename=")[1].split(b"\r\n")[0]
         filename2 = body2.split(b"filename=")[1].split(b"\r\n")[0]
         assert filename1 == filename2
+        return
+
+    if "application/octet-stream" in content_type:
+        # For octet-stream, we compare the raw bytes directly
+        assert body1 == body2, "Raw body mismatch!\nGot: {body1}\nExpected: {body2}"
         return
 
     try:

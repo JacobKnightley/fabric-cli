@@ -17,14 +17,14 @@ from fabric_cli.utils import fab_ui as utils_ui
 
 
 class OneLakeFileContent:
-    def __init__(self, properties: dict, content: str) -> None:
+    def __init__(self, properties: dict, content: bytes) -> None:
         self.properties = properties
         self.content = content
 
     def get_properties(self) -> dict:
         return self.properties
 
-    def get_content(self) -> str:
+    def get_content(self) -> bytes:
         return self.content
 
     def get_content_length(self) -> int:
@@ -42,16 +42,16 @@ def upload_file_onelake(
 ) -> None:
     response = onelake_api.touch_file(args)
     if response.status_code == 201:
-        content: bytes | str = b""
+        content: bytes = b""
         # Infer the content type from the file extension
         if isinstance(file_content, bytes):
             content = file_content
             content_type = _infer_content_type(args.to_path)
-            content_length = len(file_content)
         elif isinstance(file_content, OneLakeFileContent):
             content = file_content.get_content()
             content_type = file_content.get_content_type()
-            content_length = file_content.get_content_length()
+
+        content_length = len(content)
 
         onelake_api.append_file(args, content, 0, content_type, content_length)
         onelake_api.flush_file(args, content_length, content_type)
@@ -62,7 +62,7 @@ def get_file_content_onelake(args: Namespace) -> OneLakeFileContent:
     response = onelake_api.get(args)
     # Transform the headers into a dictionary
     properties = dict(response.headers)
-    return OneLakeFileContent(properties, response.text)
+    return OneLakeFileContent(properties, response.content)
 
 
 def get_onelake_file_destination(
@@ -82,8 +82,7 @@ def get_onelake_file_destination(
         return to_context
     # If the destination is a file or not exists (undefined and no id), return the context as is
     elif to_context.nested_type == OneLakeItemType.FILE or (
-        to_context.nested_type == OneLakeItemType.UNDEFINED
-        and to_context.id is None
+        to_context.nested_type == OneLakeItemType.UNDEFINED and to_context.id is None
     ):
         return to_context
 

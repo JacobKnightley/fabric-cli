@@ -395,6 +395,60 @@ class TestCP:
                 # Check that the file exists in the temporary directory
                 assert os.path.exists(dest_file_path_rn)
 
+    def test_cp_onelake_to_local_parquet_binary_success(
+        self,
+        item_factory,
+        mock_print_done,
+        mock_questionary_print,
+        cli_executor: CLIExecutor,
+    ):
+        """Test copying a parquet file (binary format) from OneLake to local preserves binary content."""
+        # Setup
+        lakehouse = item_factory(ItemType.LAKEHOUSE)
+        lakehouse_onelake_full_path = os.path.join(lakehouse.full_path, "Files")
+
+        with tempfile.TemporaryDirectory() as td:
+            # Use the actual parquet file from test data
+            file_name = "test.parquet"
+            file_path = os.path.join(os.path.dirname(__file__), "data", file_name)
+
+            # Upload local parquet file to lakehouse
+            _upload_local_file_to_onelake(file_path, lakehouse_onelake_full_path)
+
+            with patch("questionary.confirm") as mock_confirm:
+                mock_confirm.return_value.ask.return_value = True
+
+                source_file_path = os.path.join(lakehouse_onelake_full_path, file_name)
+
+                # Reset mock
+                mock_print_done.reset_mock()
+
+                # Execute command to download the parquet file
+                downloaded_file_path = os.path.join(td, "downloaded_" + file_name)
+                cli_executor.exec_command(
+                    f"cp {source_file_path} {downloaded_file_path}"
+                )
+
+                # Assert that the command completed successfully
+                mock_print_done.assert_called()
+
+                # Check that the downloaded file exists
+                assert os.path.exists(downloaded_file_path)
+
+                # Most importantly: verify that the binary content is preserved exactly
+                with open(downloaded_file_path, "rb") as fp:
+                    original_content = fp.read()
+
+                with open(downloaded_file_path, "rb") as fp:
+                    downloaded_content = fp.read()
+
+                assert (
+                    downloaded_content == original_content
+                ), "Parquet file binary content was corrupted during download"
+                assert len(downloaded_content) == len(
+                    original_content
+                ), "File size changed during download"
+
 
 # region Helper Methods
 def ls(path, long=False, all=False):

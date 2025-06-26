@@ -26,10 +26,17 @@ from fabric_cli.utils import fab_error_parser as utils_errors
 
 
 class ApiResponse:
-    def __init__(self, status_code: int, text: str, headers: CaseInsensitiveDict[str]):
+    def __init__(
+        self,
+        status_code: int,
+        text: str,
+        content: bytes,
+        headers: CaseInsensitiveDict[str],
+    ):
         self.status_code = status_code
         self.text = text
         self.headers = headers
+        self.content = content
 
     def append_text(self, text: str, total_pages: int = 0):
         try:
@@ -162,6 +169,7 @@ def do_request(
                 return ApiResponse(
                     status_code=response.status_code,
                     text=response.text,
+                    content=response.content,
                     headers=response.headers,
                 )
 
@@ -198,6 +206,7 @@ def do_request(
                     api_response = ApiResponse(
                         status_code=response.status_code,
                         text=response.text,
+                        content=response.content,
                         headers=response.headers,
                     )
                     fab_logger.log_debug(f"Operation started. Polling for result...")
@@ -207,6 +216,7 @@ def do_request(
                     api_response = ApiResponse(
                         status_code=response.status_code,
                         text=response.text,
+                        content=response.content,
                         headers=response.headers,
                     )
                     fab_logger.log_debug(f"Operation started. Polling for result...")
@@ -215,6 +225,7 @@ def do_request(
                     api_response = ApiResponse(
                         status_code=response.status_code,
                         text=response.text,
+                        content=response.content,
                         headers=response.headers,
                     )
                     return _handle_successful_response(args, api_response)
