@@ -4,7 +4,6 @@
 from argparse import Namespace
 from typing import Any, Optional
 
-import jwt
 
 from fabric_cli.core import fab_constant, fab_logger, fab_state_config
 from fabric_cli.core.fab_auth import FabAuth
@@ -260,7 +259,6 @@ def status(args: Namespace) -> None:
 
 # Utils
 def _get_token_info_from_bearer_token(bearer_token: str) -> Optional[dict[str, str]]:
-    # https://learn.microsoft.com/en-us/entra/identity-platform/access-token-claims-reference
     return FabAuth()._get_claims_from_token(
         bearer_token, ["upn", "oid", "tid", "appid"]
     )

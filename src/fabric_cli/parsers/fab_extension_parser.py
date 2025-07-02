@@ -14,5 +14,4 @@ def register_parser(subparsers: _SubParsersAction) -> None:
 
 
 def show_help(args: Namespace) -> None:
-    fab_logger.log_warning(
-        fab_constant.INFO_FEATURE_NOT_SUPPORTED, args.command_path)
+    fab_logger.log_warning(fab_constant.INFO_FEATURE_NOT_SUPPORTED, args.command_path)

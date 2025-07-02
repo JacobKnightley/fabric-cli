@@ -42,7 +42,6 @@ def onelake_shortcut(onelake: OneLakeItem, args: Namespace) -> None:
                 fab_constant.ERROR_INVALID_INPUT,
             )
 
-        # Remove the key-value pair where the key is "target.type"
         if "target" in updated_def and "type" in updated_def["target"]:
             del updated_def["target"]["type"]
         json_payload = updated_def

@@ -47,7 +47,6 @@ def exec_command(args: Namespace, context: FabricElement) -> None:
         isinstance(context, VirtualWorkspaceItem)
         and context.item_type == VirtualWorkspaceItemType.CONNECTION
     ):
-        # Example: -P connectionDetails.parameters.server=serverName
         args.params = utils.get_dict_from_params(args.params, max_depth=3)
     else:
         args.params = utils.get_dict_from_params(args.params)

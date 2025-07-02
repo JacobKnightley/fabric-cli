@@ -28,7 +28,7 @@ def exec(workspace: Workspace, args: Namespace, debug: Optional[bool] = True) ->
                 workspace_def["managedPrivateEndpoints"] = (
                     managed_private_endpoints_def["value"]
                 )
-        except Exception as e:
+        except Exception:
             pass
 
         # Add Spark settings
@@ -37,7 +37,7 @@ def exec(workspace: Workspace, args: Namespace, debug: Optional[bool] = True) ->
             if spark_settings.status_code == 200:
                 spark_settings_def = json.loads(spark_settings.text)
                 workspace_def["sparkSettings"] = spark_settings_def
-        except Exception as e:
+        except Exception:
             pass
 
         # Add role assignments
@@ -46,7 +46,7 @@ def exec(workspace: Workspace, args: Namespace, debug: Optional[bool] = True) ->
             if acls.status_code == 200:
                 acls_def = json.loads(acls.text)
                 workspace_def["roleAssignments"] = acls_def["value"]
-        except Exception as e:
+        except Exception:
             pass
 
         utils_get.query_and_export(workspace_def, args, workspace.full_name, debug)

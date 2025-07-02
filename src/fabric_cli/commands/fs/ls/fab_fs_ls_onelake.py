@@ -30,7 +30,6 @@ def list_item_folders(item: Item, args):
     return None
 
 
-# Onelake - SubFolder, Shortcut, File
 def list_onelake(onelake: OneLakeItem, args):
     show_details = bool(args.long)
 

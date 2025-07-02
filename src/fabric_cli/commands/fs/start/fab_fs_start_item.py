@@ -11,7 +11,6 @@ from fabric_cli.core.fab_types import ItemType
 from fabric_cli.core.hiearchy.fab_hiearchy import Item
 
 
-# Items - Mirrored Database
 def exec(item: Item, args: Namespace, force_start: bool) -> None:
     args.ws_id = item.workspace.id
     args.id = item.id

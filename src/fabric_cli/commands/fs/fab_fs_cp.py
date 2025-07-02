@@ -55,6 +55,9 @@ def exec_command(
             fab_constant.WARNING_INVALID_PATHS, fab_constant.ERROR_NOT_SUPPORTED
         )
 
+
 def _check_for_sensitivity_label_warning(args: Namespace) -> None:
     if args.force:
-        utils_ui.print_warning("Item definition is copied without its sensitivity label")
+        utils_ui.print_warning(
+            "Item definition is copied without its sensitivity label"
+        )

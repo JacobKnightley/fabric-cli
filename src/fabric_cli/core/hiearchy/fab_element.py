@@ -2,7 +2,6 @@
 # Licensed under the EULA license.
 
 from abc import ABC, abstractmethod
-from typing import Any
 
 from fabric_cli.core import fab_commands as cmd
 from fabric_cli.core import fab_constant
@@ -56,7 +55,7 @@ class FabricElement(ABC):
         return self._type
 
     @property
-    def parent(self) -> 'FabricElement':
+    def parent(self) -> "FabricElement":
         return self._parent
 
     @property
@@ -73,7 +72,7 @@ class FabricElement(ABC):
 
     @property
     @abstractmethod
-    def tenant(self) -> 'FabricElement':
+    def tenant(self) -> "FabricElement":
         """Return the tenant of the element."""
         pass
 

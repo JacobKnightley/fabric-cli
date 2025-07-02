@@ -26,10 +26,9 @@ def search(data: Any, expression: str, verbose: Optional[bool] = False) -> str |
                 return _dumps(result, indent=2)
             return str(result)
         except Exception as e:
-            fab_logger.log_error(
-                "Not a valid jmespath query (https://jmespath.org)"
-            )
+            fab_logger.log_error("Not a valid jmespath query (https://jmespath.org)")
             return None
+
 
 def replace(data: Any, expression: Any, new_value: Any) -> Any:
     """
@@ -121,16 +120,17 @@ def _get_json_paths(json_obj, current_path="", depth=0, max_depth=4):
                 paths.append(new_path)
 
     else:
-        # If it's neither a dictionary nor a list, it's a leaf node (a scalar value)
         paths.append(current_path)
 
     return paths
-    
+
+
 def _dumps(obj: Any, **kw) -> str:
     def _default(o):
         if isinstance(o, (bytes, bytearray)):
             return "__REDACTED__bytes__"
-        raise TypeError(f'Object of type {o.__class__.__name__} '
-                        f'is not JSON serializable')
+        raise TypeError(
+            f"Object of type {o.__class__.__name__} is not JSON serializable"
+        )
 
     return json.dumps(obj, default=_default, **kw)

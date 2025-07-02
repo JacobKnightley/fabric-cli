@@ -65,7 +65,6 @@ def extract_json_schema(schema: dict, definition: bool = True) -> tuple:
     name_description_properties = {
         "displayName": schema.get("displayName", ""),
         "description": schema.get("description", ""),
-        # "folderId": schema.get("folderId", ""), folderId is not supported in the API
     }
 
     definition_properties = None
@@ -88,8 +87,6 @@ def _encode_payload(item_def: dict) -> dict:
                 path = part.get("path", "")
 
                 # Only encode if the path ends with .json or .ipynb
-                # if path.endswith(".json") or path.endswith(".ipynb") or path.endswith(".pbir"):
-                # Check if the payload is a dictionary and needs to be encoded
 
                 if path.endswith(".ipynb"):
                     is_ipynb = True
@@ -131,9 +128,6 @@ def _decode_payload(item_def: dict) -> dict:
                 payload_base64 = part["payload"]
 
                 if payload_base64:
-                    path = part.get("path", "")
-
-                    # if path.endswith(".json") or path.endswith(".ipynb") or path.endswith(".pbir"):
                     decoded_payload = base64.b64decode(payload_base64).decode("utf-8")
                     decoded_payload = json.loads(decoded_payload)
                     # Store the decoded payload

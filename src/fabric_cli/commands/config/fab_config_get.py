@@ -22,7 +22,6 @@ def exec_command(args: Namespace) -> None:
             utils_ui.print_grey(value)
 
 
-# TODO: Remove normalize when bumping breaking change version
 def _normalize_key(key: str) -> str:
     """
     Removes the 'fab_' prefix from the key if it exists.

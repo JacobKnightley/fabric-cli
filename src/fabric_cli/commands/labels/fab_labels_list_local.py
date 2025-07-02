@@ -18,15 +18,16 @@ def exec_command(args: Namespace) -> None:
         raise FabricCLIError(
             ErrorMessages.Common.invalid_json_format(), fab_constant.ERROR_INVALID_JSON
         )
-    except Exception as e:
+    except Exception:
         raise FabricCLIError(
-            ErrorMessages.Common.file_or_directory_not_exists(), fab_constant.ERROR_INVALID_PATH
+            ErrorMessages.Common.file_or_directory_not_exists(),
+            fab_constant.ERROR_INVALID_PATH,
         )
 
     try:
         columns = ["name", "id"]
         utils_ui.print_entries_unix_style(data["labels"], columns, header=True)
-    except Exception as e:
+    except Exception:
         raise FabricCLIError(
             ErrorMessages.Labels.invalid_entries_format(),
             fab_constant.ERROR_INVALID_ENTRIES_FORMAT,

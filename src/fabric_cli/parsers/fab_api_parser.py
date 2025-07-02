@@ -56,7 +56,6 @@ def register_parser(subparsers: _SubParsersAction) -> None:
         "--headers",
         metavar="",
         nargs="+",
-        # action="append",
         help="Additional headers in key=value format, separated by commas. Optional",
     )
     api_parser.add_argument(

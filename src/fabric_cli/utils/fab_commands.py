@@ -38,7 +38,6 @@ COMMANDS = {
         "auth": fab_constant.COMMAND_AUTH_DESCRIPTION,
         "config": fab_constant.COMMAND_CONFIG_DESCRIPTION,
         "desc": fab_constant.COMMAND_DESCRIBE_DESCRIPTION,
-        # "extension": fab_constant.COMMAND_EXTENSIONS_DESCRIPTION,
     },
     "Flags": {
         "--help": "Show help for command.",

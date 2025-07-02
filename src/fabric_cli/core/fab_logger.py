@@ -124,7 +124,6 @@ def log_debug_http_response(status_code, headers, response_text, start_time):
         logger.debug(f"    '{key}': '{value}'")
 
     # Body
-    # Check if the response is JSON based on Content-Type header
     logger.debug("< Response body:")
     if response_text is None or response_text == "":
         logger.debug("    None")

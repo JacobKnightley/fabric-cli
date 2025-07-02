@@ -1,8 +1,6 @@
 # Copyright (c) Microsoft Corporation.
 # Licensed under the EULA license.
 
-from fabric_cli.core import fab_constant
-from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.core.fab_types import FabricElementType, VirtualWorkspaceItemType
 from fabric_cli.core.hiearchy.fab_base_item import _BaseItem
 from fabric_cli.core.hiearchy.fab_workspace import VirtualWorkspace
@@ -30,7 +28,7 @@ class VirtualWorkspaceItem(_BaseItem):
         _parent = super().parent
         assert isinstance(_parent, VirtualWorkspace)
         return _parent
-    
+
     @property
     def workspace(self) -> VirtualWorkspace:
         assert isinstance(self.parent, VirtualWorkspace)

@@ -3,7 +3,7 @@
 
 import json
 from argparse import Namespace
-from typing import Dict, Optional
+from typing import Dict
 
 from fabric_cli.client import fab_api_sparkpool as sparkpool_api
 from fabric_cli.core import fab_constant

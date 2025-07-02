@@ -2,9 +2,7 @@
 # Licensed under the EULA license.
 
 
-from typing import Optional, Tuple
-
-from requests import Response
+from typing import Optional
 
 
 class CommonErrors:

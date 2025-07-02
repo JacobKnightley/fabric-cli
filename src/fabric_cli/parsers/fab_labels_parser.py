@@ -69,7 +69,6 @@ def register_parser(subparsers: _SubParsersAction) -> None:
     rm_parser.usage = f"{utils_error_parser.get_usage_prog(rm_parser)}"
     rm_parser.set_defaults(func=labels.rm_command)
 
-    # Subcommand for 'list-local'. This is temporary
     listlocal_examples = [
         "# list locally defined labels",
         "$ label list-local",

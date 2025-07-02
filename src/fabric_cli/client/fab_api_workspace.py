@@ -73,7 +73,6 @@ def update_workspace(args: Namespace, payload: str) -> ApiResponse:
 
 
 # ACLs
-# There is another admin endpoint too https://learn.microsoft.com/en-us/rest/api/fabric/admin/workspaces/list-workspace-access-details?tabs=HTTP
 def acl_list_from_workspace(args: Namespace) -> ApiResponse:
     """https://learn.microsoft.com/en-us/rest/api/fabric/core/workspaces/list-workspace-role-assignments?tabs=HTTP"""
     args.uri = f"workspaces/{args.ws_id}/roleAssignments"

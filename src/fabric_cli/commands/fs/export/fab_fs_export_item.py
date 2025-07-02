@@ -19,7 +19,6 @@ from fabric_cli.utils import fab_ui as utils_ui
 from fabric_cli.utils import fab_util as utils
 
 
-# Workspace Items (not workspace itself, multi-item selection)
 def export_bulk_items(workspace: Workspace, args: Namespace) -> None:
     ws_items = utils_mem_store.get_workspace_items(workspace)
 
@@ -34,7 +33,7 @@ def export_bulk_items(workspace: Workspace, args: Namespace) -> None:
         try:
             if item.check_command_support(Command.FS_EXPORT):
                 supported_items.append(item)
-        except Exception as e:
+        except Exception:
             pass
 
     if not supported_items:
@@ -44,7 +43,7 @@ def export_bulk_items(workspace: Workspace, args: Namespace) -> None:
         )
 
     # Add path validation before item selection
-    export_path = utils_storage.get_export_path(args.output)
+    utils_storage.get_export_path(args.output)
 
     # Sort output by config
     sorted_supported_items = utils.sort_ws_elems_by_config(supported_items)

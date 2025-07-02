@@ -14,9 +14,6 @@ from fabric_cli.utils import fab_ui as utils_ui
 
 
 def exec(folder: Folder, args: Namespace) -> str | None:
-    # Params
-    params = args.params
-
     if folder.id is not None:
         raise FabricCLIError(
             ErrorMessages.Mkdir.folder_name_exists(), fab_constant.ERROR_ALREADY_EXISTS

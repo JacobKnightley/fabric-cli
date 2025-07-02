@@ -59,10 +59,7 @@ def wait_for_job_completion(
     # Wait for 5 second before the first attempt to internal bug in the API
     time.sleep(5)
 
-    start_time = time.time()
-
     # Retry until the job is completed or the timeout is reached
-    # We use the total_wait_time to check the timeout, since testing invalidates time.sleep
     while timeout is None or total_wait_time < timeout:
         interval = int((2**attempts - 1) / 2 if attempts > 0 else 0)
         time.sleep(interval)
@@ -84,7 +81,6 @@ def wait_for_job_completion(
                     fab_logger.log_warning(
                         f"Job instance {job_ins_id} finished with status: {status}"
                     )
-                # utils_ui.print_entries_unix_style([content], content.keys(), header=True)
                 return
             elif status == "Failed":
                 fab_logger.log_error(f"Job instance '{job_ins_id}' Failed")
@@ -368,9 +364,6 @@ def _process_params(args: Namespace, item: Item) -> None:
                         params[name] = _process_notebook_param(_type, value)
                     case FabricJobType.PIPELINE:
                         params[name] = _process_pipeline_param(_type, value)
-                    # case FabricJobType.SPARK_JOB:
-                    # Unsupported, see https://github.com/microsoft/fabric-cli/issues/42#issuecomment-2522849959
-                    # params[name] = _process_spark_job_param(_type, value)
                     case _:
                         raise FabricCLIError(
                             f"Parameters not supported for job type: {job_type.value}. Please use the input argument instead",

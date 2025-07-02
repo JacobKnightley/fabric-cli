@@ -46,6 +46,4 @@ def exec_command(args: Namespace) -> None:
             utils_ui.print_api_response(payload_jmespath)
             return
 
-    # Remove None values from the payload
-    # payload = {k: v for k, v in payload.items() if v is not None}
     utils_ui.print_api_response(payload)

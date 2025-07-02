@@ -34,7 +34,6 @@ def exec(item: Item, args: Namespace) -> None:
             item_def, query_value, args.input, decode_encode=True
         )
 
-        # Separate definition + displayName and description item properties
         definition_base64_to_update, name_description_properties = (
             utils_set.extract_json_schema(updated_def)
         )
@@ -52,7 +51,7 @@ def exec(item: Item, args: Namespace) -> None:
                 Command.FS_EXPORT
             ):
                 item_api.update_item_definition(args, update_item_definition_payload)
-        except Exception as e:
+        except Exception:
             utils_ui.print_grey(
                 "Item supports only updating displayName or description, not definition",
             )

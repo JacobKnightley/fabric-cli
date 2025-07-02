@@ -9,7 +9,7 @@ import re
 class FabricCLIError(Exception):
     def __init__(self, message, status_code=None):
         super().__init__(message)
-        self.message = message.rstrip('.')
+        self.message = message.rstrip(".")
         self.status_code = status_code
 
     def __str__(self):
@@ -116,8 +116,6 @@ class OnelakeAPIError(FabricCLIError):
         code = error_data.get("code")
         message = error_data.get("message")
 
-        # Check for 'RequestId=' in message, extract it, and remove from message
-        # Check for 'Time=' in message, extract it, and remove from message
         if message:
             message = re.sub(r"\n(?=RequestId:)", "", message)
             match = re.search(r"RequestId:(\S+)", message)

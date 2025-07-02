@@ -23,7 +23,6 @@ def exec_command(args: Namespace, item: Item) -> None:
     if response.status_code == 202:
         if args.wait:
             utils_ui.print_grey(f"∟ Job instance '{job_instance_id}' created")
-            # retry_after = int(response.headers.get("Retry-After"))
             timeout = getattr(args, "timeout", None)
             if timeout is not None:
                 utils_ui.print_grey(f"∟ Timeout: {timeout} seconds")

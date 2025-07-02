@@ -49,7 +49,6 @@ def _can_key_contain_value(key: str, value: str) -> bool:
     return False
 
 
-# TODO: Remove normalize when bumping breaking change version
 def _normalize_key(key: str) -> str:
     """
     Removes the 'fab_' prefix from the key if it exists.
@@ -62,10 +61,7 @@ def _normalize_key(key: str) -> str:
 
 def _set_config(key: str, value: Any, debug: bool = True) -> None:
     # Check if path exists
-    if key in (
-        fab_constant.FAB_LOCAL_DEFINITION_LABELS,
-        # fab_constant.FAB_LOCAL_COMMAND_YAML,
-    ):
+    if key in (fab_constant.FAB_LOCAL_DEFINITION_LABELS,):
         if value is None:
             raise FabricCLIError(
                 "The provided path for value is None, which is invalid",

@@ -2,7 +2,6 @@
 # Licensed under the EULA license.
 
 from fabric_cli.core.fab_auth import FabAuth
-from fabric_cli.core.fab_types import FabricElementType
 from fabric_cli.core.hiearchy.fab_element import FabricElement
 from fabric_cli.core.hiearchy.fab_tenant import Tenant
 from fabric_cli.utils import fab_ui as utils_ui

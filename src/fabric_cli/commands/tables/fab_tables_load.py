@@ -60,7 +60,6 @@ def exec_command(args: Namespace, context: OneLakeItem) -> None:
                 f"Invalid format: '{format_value}'. Allowed formats are: 'Csv', 'Parquet'"
             )
 
-        # If format is 'Parquet', ignore other options (header, delimiter)
         if format_value == "Parquet":
             _payload["formatOptions"]["format"] = format_value
         else:

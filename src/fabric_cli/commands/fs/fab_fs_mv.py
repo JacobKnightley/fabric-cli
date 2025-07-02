@@ -40,7 +40,6 @@ def exec_command(
         )
 
 
-# Workspace Items (not workspace itself, multi-item selection)
 def _move_workspace_items_if_types_match(
     from_context: Workspace,
     to_context: Workspace,
@@ -75,6 +74,7 @@ def _move_item_if_types_match(
         raise FabricCLIError(
             fab_constant.WARNING_DIFFERENT_ITEM_TYPES, fab_constant.ERROR_INVALID_INPUT
         )
+
 
 def _check_for_sensitivity_label_warning(args: Namespace) -> None:
     if args.force:

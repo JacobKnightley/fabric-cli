@@ -53,7 +53,6 @@ def exec_command(args: Namespace, context: Item) -> None:
         # If the configuration only provides the schedule, add the enabled key
         payload = json.dumps({"configuration": _configuration, "enabled": args.enable})
 
-    # Catch the special case for the EntityConflict => Cannot create a schedule for a job that is already scheduled
     try:
         response = jobs_api.create_item_schedule(args, payload)
 

@@ -13,7 +13,6 @@ from fabric_cli.utils import fab_ui as utils_ui
 from fabric_cli.utils import fab_util as utils
 
 
-# OneLake - Files and Folders
 def copy_onelake_2_onelake(
     from_context: OneLakeItem, to_context: OneLakeItem, args: Namespace
 ) -> None:
@@ -43,9 +42,6 @@ def copy_onelake_2_onelake(
             raise FabricCLIError(
                 "Recursive copy not supported", fab_constant.ERROR_NOT_SUPPORTED
             )
-
-
-# Local to OneLake - Files and Folders
 
 
 def copy_local_2_onelake(
@@ -90,7 +86,6 @@ def copy_local_2_onelake(
         raise e
 
 
-# OneLake to Local - Files and Folders
 def copy_onelake_2_local(
     from_context: OneLakeItem, to_context: LocalPath, args: Namespace
 ) -> None:

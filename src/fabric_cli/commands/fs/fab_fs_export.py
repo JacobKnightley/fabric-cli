@@ -19,6 +19,9 @@ def exec_command(args: Namespace, context: FabricElement) -> None:
         _check_for_sensitivity_label_warning(args)
         export_item.export_single_item(context, args)
 
+
 def _check_for_sensitivity_label_warning(args: Namespace) -> None:
     if args.force:
-        utils_ui.print_warning("Item definition is exported without its sensitivity label")
+        utils_ui.print_warning(
+            "Item definition is exported without its sensitivity label"
+        )

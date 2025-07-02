@@ -8,7 +8,6 @@ from fabric_cli.commands.fs import fab_fs as fs
 from fabric_cli.utils import fab_error_parser as utils_error_parser
 
 
-# Command for 'ls' ('dir')
 def register_ls_parser(subparsers: _SubParsersAction) -> None:
     ls_aliases = ["dir"]
     ls_examples = [
@@ -103,7 +102,6 @@ def register_cd_parser(subparsers: _SubParsersAction) -> None:
     cd_parser.set_defaults(func=fs.cd_command)
 
 
-# Command for 'rm' ('del')
 def register_rm_parser(subparsers: _SubParsersAction) -> None:
     rm_aliases = ["del"]
     rm_examples = [
@@ -129,7 +127,6 @@ def register_rm_parser(subparsers: _SubParsersAction) -> None:
     rm_parser.set_defaults(func=fs.rm_command)
 
 
-# Command for 'mv' ('move')
 def register_mv_parser(subparsers: _SubParsersAction) -> None:
     mv_aliases = ["move"]
     mv_examples = [
@@ -150,26 +147,18 @@ def register_mv_parser(subparsers: _SubParsersAction) -> None:
     )
     mv_parser.add_argument("from_path", nargs="+", type=str, help="Source path")
     mv_parser.add_argument("to_path", nargs="+", type=str, help="Target path")
-    # mv_parser.add_argument(
-    #     "-a",
-    #     "--all",
-    #     required=False,
-    #     action="store_true",
-    #     help="Move all. Optional",
-    # )
     mv_parser.add_argument(
         "-f",
         "--force",
         required=False,
         action="store_true",
-        help="Force. Optional, Overrides confirmation prompts. Moves the item definition without the sensitivity label and overwrites an item if already exists in the destination"
+        help="Force. Optional, Overrides confirmation prompts. Moves the item definition without the sensitivity label and overwrites an item if already exists in the destination",
     )
 
     mv_parser.usage = f"{utils_error_parser.get_usage_prog(mv_parser)}"
     mv_parser.set_defaults(func=fs.mv_command)
 
 
-# Command for 'cp' ('copy')
 def register_cp_parser(subparsers: _SubParsersAction) -> None:
     cp_aliases = ["copy"]
     cp_examples = [
@@ -191,19 +180,12 @@ def register_cp_parser(subparsers: _SubParsersAction) -> None:
 
     cp_parser.add_argument("from_path", nargs="+", type=str, help="Source path")
     cp_parser.add_argument("to_path", nargs="+", type=str, help="Target path")
-    # cp_parser.add_argument(
-    #     "-a",
-    #     "--all",
-    #     required=False,
-    #     action="store_true",
-    #     help="Copy all. Optional",
-    # )
     cp_parser.add_argument(
         "-f",
         "--force",
         required=False,
         action="store_true",
-        help="Force. Optional, Overrides confirmation prompts. Copies the item definition without the sensitivity label and overwrites an item if already exists in the destination."
+        help="Force. Optional, Overrides confirmation prompts. Copies the item definition without the sensitivity label and overwrites an item if already exists in the destination.",
     )
 
     cp_parser.usage = f"{utils_error_parser.get_usage_prog(cp_parser)}"
@@ -298,7 +280,7 @@ def register_export_parser(subparsers: _SubParsersAction) -> None:
         "--force",
         required=False,
         action="store_true",
-        help="Force. Optional, Overrides confirmation prompts. Exports the item definition without the sensitivity label"
+        help="Force. Optional, Overrides confirmation prompts. Exports the item definition without the sensitivity label",
     )
 
     export_parser.usage = f"{utils_error_parser.get_usage_prog(export_parser)}"
@@ -349,7 +331,7 @@ def register_get_parser(subparsers: _SubParsersAction) -> None:
         "--force",
         required=False,
         action="store_true",
-        help="Force. Optional, Overrides confirmation prompts. Gets the item definition without the sensitivity label"
+        help="Force. Optional, Overrides confirmation prompts. Gets the item definition without the sensitivity label",
     )
 
     get_parser.usage = f"{utils_error_parser.get_usage_prog(get_parser)}"
@@ -435,7 +417,6 @@ def register_clear_parser(subparsers: _SubParsersAction) -> None:
     clear_parser.set_defaults(func=do_clear)
 
 
-# Command for 'ln' ('mklink')
 def register_ln_parser(subparsers: _SubParsersAction) -> None:
     ln_aliases = ["mklink"]
     ln_examples = [

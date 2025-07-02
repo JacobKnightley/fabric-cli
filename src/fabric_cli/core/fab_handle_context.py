@@ -73,9 +73,6 @@ def get_command_context(
     if len(path) > 1:
         path = path.rstrip("/")
 
-        # Remove from multiline support => Needed for scape characters
-        # path = path.replace("\\", "").strip()
-
     try:
         # Special cases for root and parent are handled here to avoid unnecessary API calls
         if path == "/" or path == "/..":
@@ -105,7 +102,6 @@ def get_command_context(
                 f"{local_path} not found in Fabric, checking local file system"
             )
             # If the local path exists in the local file system, return the local path
-            # TODO: Check for writing permissions only in the case that the command is writing to the local path
             if os.path.exists(local_path) and os.access(local_path, os.R_OK):
                 return LocalPath(local_path)
             # IF the parent directory of the local path exists in the local file system, return the local path
@@ -183,7 +179,6 @@ def process_context_path(
         return _handle_path_in_onelake(
             path_part, path_parts, cur_ctxt, context, raise_error
         )
-        # FabricElementType.VIRTUAL_ITEM | FabricElementType.VIRTUAL_WORKSPACE_ITEM:
     else:
         raise FabricCLIError(
             ErrorMessages.Common.traversing_not_supported(cur_ctxt.path),
@@ -428,7 +423,6 @@ def _handle_path_in_tenant(
     raise_error,
 ) -> FabricElement:
     elem_type_str = path_part
-    # There are two types of path parts: Name.ElementType and .VirtualWorkspaceType
     if not path_part.startswith("."):
         elem_type_str = path_part.split(".")[-1]
     try:
@@ -483,7 +477,6 @@ def _handle_path_in_ws(
             fab_constant.ERROR_NOT_FOUND,
         )
     elem_type_str = path_part
-    # There are two types of path parts: Name.ElementType and .VirtualWorkspaceType
     if not path_part.startswith("."):
         elem_type_str = path_part.split(".")[-1]
     try:
@@ -571,10 +564,6 @@ def _handle_path_in_item(
 ) -> FabricElement:
     # Only support traversing into onelake items.
     # Onelake items are items which support the FS_LS command
-    # _item_type = item.item_type
-    # _supp_items = cmd.get_supported_items(Command.FS_LS)
-    # _unsupp_items = cmd.get_unsupported_items(Command.FS_LS)
-    # if _item_type in _supp_items and _item_type not in _unsupp_items:
 
     item.check_command_support(Command.FS_LS)
     item_id = item.id
@@ -587,7 +576,6 @@ def _handle_path_in_item(
         )
     # Get the folders of the item
     item_folders = item.get_folders()
-    # Perform a case-insensitive match
     folder = next(
         (folder for folder in item_folders if folder.lower() == path_part.lower()),
         None,
@@ -621,8 +609,6 @@ def _handle_path_in_onelake(
         _path = f"{onelake_resource.path_id}/{_path_part}".lstrip("/")
         response = _get_onelake_details(_path)
     if response is None:
-        # If the path is not found, it depends on the raise_error flag
-        # and if it is the last element of the path (e.g. for the "exists" and "mkdir" commands)
         if not raise_error and len(path_parts) == 0:
             # A path that does not exists is undefined and has no id
             return OneLakeItem(
@@ -634,9 +620,6 @@ def _handle_path_in_onelake(
                 fab_constant.ERROR_NOT_FOUND,
             )
     assert response.status_code == 200
-    # If the path is within a shortcut, we also have the header "x-ms-onelake-from-shortcut-path": "true"
-    # If it is a shortcut, it will have the "x-ms-onelake-shortcut-path": "true",
-    # In order to check if it is a table, we check if parent folder is Tables
     match response.headers.get("x-ms-resource-type", "undefined"):
         case "directory":
             if response.headers.get("x-ms-onelake-shortcut-path", "false") == "true":
@@ -655,7 +638,6 @@ def _handle_path_in_onelake(
     return process_path_part(path_parts, context, raise_error)
 
 
-# OneLake - Shortcut, File and Folder
 def _get_onelake_details(path: str) -> Optional[ApiResponse]:
 
     args = Namespace()

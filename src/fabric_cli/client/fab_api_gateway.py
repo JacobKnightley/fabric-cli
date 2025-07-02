@@ -54,32 +54,6 @@ def list_gateways(args: Namespace) -> ApiResponse:
 # Members
 
 
-# def update_gateway_member(args: Namespace, payload: str) -> ApiResponse:
-#     """https://learn.microsoft.com/en-us/rest/api/fabric/core/gateways/update-gateway-member?tabs=HTTP"""
-#     args.uri = f"gateways/{args.id}/members/{args.member_id}"
-#     args.method = "patch"
-
-#     return fabric_api.do_request(args, data=payload)
-
-
-# def list_gateway_members(args: Namespace) -> ApiResponse:
-#     """https://learn.microsoft.com/en-us/rest/api/fabric/core/gateways/list-gateway-members?tabs=HTTP"""
-#     args.uri = f"gateways/{args.id}/members"
-#     args.method = "get"
-
-#     return fabric_api.do_request(args)
-
-
-# def delete_gateway_member(
-#     args: Namespace, bypass_confirmation: Optional[bool] = False
-# ) -> bool:
-#     """https://learn.microsoft.com/en-us/rest/api/fabric/core/gateways/delete-gateway-member?tabs=HTTP"""
-#     args.uri = f"gateways/{args.id}/members/{args.member_id}"
-#     args.method = "delete"
-
-#     return api_utils.delete_resource(args, bypass_confirmation)
-
-
 # ACLs
 
 
@@ -89,35 +63,3 @@ def acl_list_from_gateway(args: Namespace) -> ApiResponse:
     args.method = "get"
 
     return fabric_api.do_request(args)
-
-
-# def acl_delete_from_gateway(args: Namespace) -> ApiResponse:
-#     """https://learn.microsoft.com/en-us/rest/api/fabric/core/gateways/delete-gateway-role-assignment?tabs=HTTP"""
-#     args.uri = f"gateways/{args.gw_id}/roleAssignments/{args.id}"
-#     args.method = "delete"
-
-#     return fabric_api.do_request(args)
-
-
-# def acl_add_for_gateway(args: Namespace, payload: str) -> ApiResponse:
-#     """https://learn.microsoft.com/en-us/rest/api/fabric/core/gateways/add-gateway-role-assignment?tabs=HTTP"""
-#     args.uri = f"gateways/{args.gw_id}/roleAssignments"
-#     args.method = "post"
-
-#     return fabric_api.do_request(args, data=payload)
-
-
-# def acl_update_for_gateway(args: Namespace, payload: str) -> ApiResponse:
-#     """https://learn.microsoft.com/en-us/rest/api/fabric/core/gateways/update-gateway-role-assignment?tabs=HTTP"""
-#     args.uri = f"gateways/{args.gw_id}/roleAssignments/{args.id}"
-#     args.method = "patch"
-
-#     return fabric_api.do_request(args, data=payload)
-
-
-# def acl_get_for_gateway(args: Namespace) -> ApiResponse:
-#     """https://learn.microsoft.com/en-us/rest/api/fabric/core/gateways/get-gateway-role-assignment?tabs=HTTP"""
-#     args.uri = f"gateways/{args.gw_id}/roleAssignments/{args.id}"
-#     args.method = "get"
-
-#     return fabric_api.do_request(args)

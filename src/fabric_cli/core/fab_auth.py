@@ -13,7 +13,6 @@ import requests
 from cryptography import x509
 from cryptography.hazmat.backends import default_backend
 from cryptography.hazmat.primitives import hashes, serialization
-from cryptography.hazmat.primitives.asymmetric.rsa import RSAPrivateKey
 from msal_extensions import (
     FilePersistence,
     PersistedTokenCache,
@@ -27,8 +26,6 @@ from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.core.hiearchy.fab_tenant import Tenant
 from fabric_cli.errors import ErrorMessages
 from fabric_cli.utils import fab_ui as utils_ui
-
-# https://msal-python.readthedocs.io/en/latest/
 
 
 def singleton(class_):
@@ -207,7 +204,6 @@ class FabAuth:
             fab_logger.log_debug(f"Error using encrypted cache: {e}")
 
             if config.get_config(con.FAB_ENCRYPTION_FALLBACK_ENABLED) == "true":
-                # Fallback to non-encrypted file-based token cache
                 persistence = FilePersistence(self.cache_file)
             else:
                 raise FabricCLIError(
@@ -315,7 +311,6 @@ class FabAuth:
         )
 
     def get_tenant_name(self):
-        # TODO: Get the tenant name from the tenant ID
         return "Unknown"
 
     def get_tenant_id(self):
@@ -361,9 +356,6 @@ class FabAuth:
         if cert_path:
             credential = self._parse_certificate(cert_path, password)
         elif client_assertion:
-            # https://msal-python.readthedocs.io/en/latest/#clientapplication
-            # Validate the client assertion is a valid JWT token
-            # self._verify_jwt_token(client_assertion)
             credential = {
                 "client_assertion": client_assertion,
             }
@@ -451,12 +443,12 @@ class FabAuth:
             try:
                 token = self._get_app().acquire_token_for_client(resource=resource)
 
-            except ConnectionError as e:
+            except ConnectionError:
                 raise FabricCLIError(
                     ErrorMessages.Auth.managed_identity_connection_failed(),
                     status_code=con.ERROR_AUTHENTICATION_FAILED,
                 )
-            except Exception as e:
+            except Exception:
                 raise FabricCLIError(
                     ErrorMessages.Auth.managed_identity_token_failed(),
                     status_code=con.ERROR_AUTHENTICATION_FAILED,

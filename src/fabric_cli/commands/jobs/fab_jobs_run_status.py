@@ -19,6 +19,4 @@ def exec_command(args: Namespace, context: Item) -> None:
 
     if response.status_code == 200:
         content = json.loads(response.text)
-        # instance_id = content["id"]
-        # utils_ui.print_done(f"Job instance {instance_id} status:")
         utils_ui.print_entries_unix_style(content, content.keys(), header=True)

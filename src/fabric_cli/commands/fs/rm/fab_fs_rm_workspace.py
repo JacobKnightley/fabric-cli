@@ -53,7 +53,6 @@ def bulk(tenant: Tenant, args: Namespace, force_delete: bool) -> None:
             utils_ui.print_done(f"{deleted_workspaces} workspaces deleted successfully")
 
 
-# Single Workspace (-f) workspace items
 def single(workspace: Workspace, args: Namespace, force_delete: bool) -> None:
     args.ws_id = workspace.id
     args.name = workspace.name
@@ -73,7 +72,7 @@ def single(workspace: Workspace, args: Namespace, force_delete: bool) -> None:
         try:
             if item.check_command_support(Command.FS_RM):
                 supported_items.append(item)
-        except Exception as e:
+        except Exception:
             pass
 
     if force_delete:

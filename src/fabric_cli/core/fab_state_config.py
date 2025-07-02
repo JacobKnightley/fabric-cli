@@ -17,15 +17,14 @@ def config_location():
     return _location
 
 
-# config_file = 'config.json'
 config_file = os.path.join(config_location(), "config.json")
 
-# auth_file = 'auth.json'
 auth_file = os.path.join(config_location(), "auth.json")
 
 # Store the key in memory, only valid for the current session
 _key = Fernet.generate_key()
-    
+
+
 def read_config(file_path) -> dict:
     try:
         with open(file_path, "r") as file:
@@ -34,6 +33,7 @@ def read_config(file_path) -> dict:
         return {}
     except json.JSONDecodeError:
         return {}
+
 
 def write_config(data):
     with open(config_file, "w") as file:
@@ -71,14 +71,14 @@ def list_configs():
     config = read_config(config_file)
     return {**config}
 
+
 def init_defaults():
     """
     Ensures that all known config keys have default values if they are not already set.
     """
     current_config = read_config(config_file)
-    
+
     for key in fab_constant.CONFIG_KEYS:
-        # TODO: Remove old_key code once we go public
         old_key = f"fab_{key}"
         if old_key in current_config:
             # Transfer value if not already set under the new key
@@ -87,5 +87,5 @@ def init_defaults():
             del current_config[old_key]
         if key not in current_config and key in fab_constant.CONFIG_DEFAULT_VALUES:
             current_config[key] = fab_constant.CONFIG_DEFAULT_VALUES[key]
-    
+
     write_config(current_config)

@@ -1,11 +1,10 @@
 # Copyright (c) Microsoft Corporation.
 # Licensed under the EULA license.
 
-from typing import Any, Dict
+from typing import Any
 
 from fabric_cli.core import fab_constant
 from fabric_cli.core.fab_exceptions import FabricCLIError
-from fabric_cli.core.fab_types import OneLakeItemType
 from fabric_cli.core.hiearchy.fab_onelake_element import OneLakeItem
 
 
@@ -21,16 +20,6 @@ def add_table_props_to_args(args: Any, context: OneLakeItem) -> None:
     args.lakehouse_path = context.item.path
 
     table_path = context.local_path.split("/")
-    # TODO improve underlying delta_log checking and proper error
-    # Check if the path starts with "Tables" and has exactly 2 (Tables/table) or 3 components (Tables/schema/table)
-    # if context.nested_type not in [
-    #     OneLakeItemType.TABLE,
-    #     OneLakeItemType.SHORTCUT,
-    # ]:
-    #     raise FabricCLIError(
-    #         f"Invalid path. Please provide a valid table path",
-    #         fab_constant.ERROR_INVALID_PATH,
-    #     )
     args.table_name = table_path[-1]
     args.schema = table_path[-2] if len(table_path) == 3 else None
 

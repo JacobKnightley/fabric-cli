@@ -2,7 +2,6 @@
 # Licensed under the EULA license.
 
 from argparse import Namespace
-from typing import Any
 
 from fabric_cli.client import fab_api_onelake as onelake_api
 from fabric_cli.core import fab_constant
@@ -80,7 +79,6 @@ def get_onelake_file_destination(
             OneLakeItemType.FILE,
         )
         return to_context
-    # If the destination is a file or not exists (undefined and no id), return the context as is
     elif to_context.nested_type == OneLakeItemType.FILE or (
         to_context.nested_type == OneLakeItemType.UNDEFINED and to_context.id is None
     ):

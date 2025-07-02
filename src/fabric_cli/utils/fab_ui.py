@@ -12,6 +12,7 @@ from fabric_cli.core import fab_constant, fab_state_config
 from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.utils import fab_lazy_load
 
+
 def get_common_style():
     return fab_lazy_load.questionary().Style(
         [
@@ -28,35 +29,38 @@ def get_common_style():
         ]
     )
 
-# Prompts - Questionary
 
 def prompt_ask(text: str = "Question") -> Any:
     return fab_lazy_load.questionary().text(text, style=get_common_style()).ask()
 
+
 def prompt_password(text: str = "password") -> Any:
     return fab_lazy_load.questionary().password(text, style=get_common_style()).ask()
+
 
 def prompt_confirm(text: str = "Are you sure?") -> Any:
     return fab_lazy_load.questionary().confirm(text, style=get_common_style()).ask()
 
+
 def prompt_select_items(question: str, choices: Sequence) -> Any:
-    selected_items = fab_lazy_load.questionary().checkbox(
-        question, choices=choices, pointer=">", style=get_common_style()
-    ).ask()
+    selected_items = (
+        fab_lazy_load.questionary()
+        .checkbox(question, choices=choices, pointer=">", style=get_common_style())
+        .ask()
+    )
 
     return selected_items
 
 
 def prompt_select_item(question: str, choices: Sequence) -> Any:
     # Prompt the user to select a single item from a list of choices
-    selected_item = fab_lazy_load.questionary().select(
-        question, choices=choices, pointer=">", style=get_common_style()
-    ).ask()
+    selected_item = (
+        fab_lazy_load.questionary()
+        .select(question, choices=choices, pointer=">", style=get_common_style())
+        .ask()
+    )
 
     return selected_item
-
-
-# Prints - Questionary
 
 
 def print(text: str) -> None:
@@ -91,9 +95,6 @@ def print_api_response(payload: Any) -> None:
 def print_version(args=None):
     print(f"fab version {__version__} (05-2025)")
     print("https://aka.ms/fabric-cli/release-notes")
-
-
-# Prints - prompt_toolkit
 
 
 def print_done(text: str) -> None:
@@ -190,7 +191,6 @@ def get_visual_length(entry: Any, field: Any) -> int:
     return _get_visual_length(str(entry.get(field, "")))
 
 
-# Prints a list of entries in Unix-like format based on specified fields
 def print_entries_unix_style(
     entries: Any, fields: Any, header: Optional[bool] = False
 ) -> None:
@@ -259,7 +259,6 @@ def _safe_print_formatted_text(formatted_text: str, escaped_text: str) -> None:
 
 def _print_fallback(text: str, e: Exception) -> None:
     # Fallback print
-    # https://github.com/prompt-toolkit/python-prompt-toolkit/issues/406
     builtins.print(text)
     if isinstance(e, AttributeError):  # Only re-raise AttributeError (pytest)
         raise

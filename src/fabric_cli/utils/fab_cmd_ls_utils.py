@@ -3,11 +3,9 @@
 
 import json
 from argparse import Namespace
-from typing import Union
 
 from fabric_cli.client import fab_api_capacity as capacity_api
 from fabric_cli.client import fab_api_workspace as workspace_api
-from fabric_cli.core.hiearchy.fab_element import FabricElement
 from fabric_cli.core.hiearchy.fab_hiearchy import VirtualWorkspaceItem
 
 
@@ -51,9 +49,6 @@ def update_entry_name_and_type(entry: dict, local_path: str) -> None:
     if entry.get("isShortcut"):
         entry["name"] = f"{original_name}.Shortcut"
         entry["type"] = "Shortcut"
-    # elif "Tables" in entry["name"]:
-    #     entry["name"] = original_name
-    #     entry["type"] = "TablePath"
     elif entry.get("isDirectory"):
         entry["name"] = original_name
         entry["type"] = "Directory"

@@ -558,7 +558,6 @@ def get_folder(workspace: Workspace, id: str) -> Folder:
 
 
 def upsert_folder_to_cache(folder: Folder) -> None:
-    # Due to dependent elements (e.g. SQLEndpoint for Lakehouse), we need to invalidate the cache
     invalidate_folder_cache(folder.workspace)
 
 
@@ -570,7 +569,6 @@ def invalidate_folder_cache(workspace: Workspace) -> None:
 
 
 def delete_folder_from_cache(folder: Folder) -> None:
-    # Due to dependent elements (e.g. SQLEndpoint for Lakehouse), we need to invalidate the cache
     invalidate_folder_cache(folder.workspace)
 
 
@@ -830,7 +828,6 @@ def invalidate_managed_private_endpoint_cache(container: VirtualItemContainer) -
 def delete_managed_private_endpoint_from_cache(
     managed_private_endpoint: VirtualItem,
 ) -> None:
-    # TODO: Improve logic
     invalidate_managed_private_endpoint_cache(managed_private_endpoint.parent)
 
 
@@ -944,7 +941,6 @@ def get_external_data_share_id(container: VirtualItemContainer, name) -> str:
 def upsert_external_data_share_to_cache(
     external_data_share: VirtualItem, item: Item
 ) -> None:
-    # TODO: Improve logic
     if state_config.get_config(fab_constant.FAB_CACHE_ENABLED) == "true":
         _invalidate_external_data_share_cache(external_data_share.parent, item)
 
@@ -952,7 +948,6 @@ def upsert_external_data_share_to_cache(
 def _invalidate_external_data_share_cache(
     container: VirtualItemContainer, item: Item
 ) -> None:
-    # TODO: Improve logic
     # Invalidation of the cache for the workspace Item
     item_cache_key = build_virtual_item_id_cache_key(container, item)
     if (
@@ -965,7 +960,6 @@ def _invalidate_external_data_share_cache(
 def delete_external_data_share_from_cache(
     external_data_share: VirtualItem,
 ) -> None:
-    # TODO: Improve logic
     if state_config.get_config(fab_constant.FAB_CACHE_ENABLED) == "true":
         item_name = utils.get_item_name_from_eds_name(external_data_share.name)
         ws_container = external_data_share.workspace

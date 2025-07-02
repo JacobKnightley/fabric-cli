@@ -23,7 +23,6 @@ def decode_payload(item_def: dict) -> dict:
                     try:
                         decoded_bytes = base64.b64decode(payload_base64)
 
-                        # Try decoding as UTF-8, otherwise keep raw bytes
                         try:
                             decoded_payload = decoded_bytes.decode("utf-8")
 
@@ -73,11 +72,13 @@ def export_json_parts(definition: dict, export_path: dict) -> None:
 
 
 def clean_notebook_cells(ntbk_json: dict, tags_to_clean: list) -> dict:
-    if ("definition" in ntbk_json and
-            "parts" in ntbk_json["definition"] and
-            len(ntbk_json["definition"]["parts"]) > 0 and
-            "payload" in ntbk_json["definition"]["parts"][0] and
-            "cells" in ntbk_json["definition"]["parts"][0]["payload"]):
+    if (
+        "definition" in ntbk_json
+        and "parts" in ntbk_json["definition"]
+        and len(ntbk_json["definition"]["parts"]) > 0
+        and "payload" in ntbk_json["definition"]["parts"][0]
+        and "cells" in ntbk_json["definition"]["parts"][0]["payload"]
+    ):
         for cell in ntbk_json["definition"]["parts"][0]["payload"]["cells"]:
             for tag in tags_to_clean:
                 if tag in cell:

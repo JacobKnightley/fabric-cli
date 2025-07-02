@@ -228,7 +228,10 @@ def extract_from_to_paths(
                     or isinstance(context, Item)
                     or isinstance(context, LocalPath)
                     for context in (from_context, to_context)
-                ) or (isinstance(from_context, Workspace) and isinstance(to_context, Workspace)):
+                ) or (
+                    isinstance(from_context, Workspace)
+                    and isinstance(to_context, Workspace)
+                ):
                     return from_context, to_context
             except FabricCLIError:
                 continue
@@ -281,7 +284,6 @@ def _search_capacity_id(capacity_name: str) -> str | None:
     subscriptions = json.loads(api_response.text)["value"]
     for sub in subscriptions:
         sub_id = sub["id"].split("/")[-1]
-        sub_name = sub["displayName"]
         _args = Namespace()
         _args.subscription_id = sub_id
         capacities_req = capacity_api.list_capacities_azure(_args)
@@ -291,10 +293,6 @@ def _search_capacity_id(capacity_name: str) -> str | None:
             None,
         )
         if capacity:
-            rg_name = capacity["id"].split("/")[4]
-            # utils_ui.print_grey(
-            #     f"Found Capacity '{cp_name}' in Subscription '{sub_name}' with id '{sub_id}' and Resource Group '{rg_name}'"
-            # )
             return capacity["id"]
 
     return None
@@ -332,7 +330,6 @@ def get_all_az_capacities() -> list:
     capacities = []
     for sub in subscriptions:
         sub_id = sub["id"].split("/")[-1]
-        sub_name = sub["displayName"]
         _args = Namespace()
         _args.subscription_id = sub_id
         capacities_req = capacity_api.list_capacities_azure(_args)
@@ -385,7 +382,6 @@ def check_fabric_capacity(virtual_ws_item: VirtualWorkspaceItem) -> None:
     if fab_response.status_code in {200, 201}:
         _capacities: list = json.loads(fab_response.text)["value"]
         _capacity = _find_capacity(virtual_ws_item, _capacities)
-        # Chek that the capacity sku matches the expression F\d+
         if not re.match(r"F\d+", _capacity.get("sku", "Unknown")):
             raise FabricCLIError(
                 f"Capacity {virtual_ws_item.name} is not a F SKU. Only Fabric capacities are supported",

@@ -17,7 +17,6 @@ from fabric_cli.utils import fab_ui as utils_ui
 
 
 def import_single_item(item: Item, args: Namespace) -> None:
-    # Validate --format
     _input_format = None
     if args.format:
         _input_format = args.format
@@ -117,7 +116,6 @@ def _import_create_environment_item(
     data = json.loads(response.text)
     args.id = data["id"]
 
-    # Publish environment details (definition)
     utils_import.publish_environment_item(args, payload)
     return response
 

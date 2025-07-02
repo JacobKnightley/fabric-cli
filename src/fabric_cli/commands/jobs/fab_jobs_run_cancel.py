@@ -10,15 +10,6 @@ from fabric_cli.utils import fab_ui as utils_ui
 
 
 def exec_command(args: Namespace, item: Item) -> None:
-    # if args.schedule:
-    #    utils_ui.print_grey(
-    #        f"Disabling job schedule for item {item.get_path()} with id: '{args.id}'..."
-    #    )
-    #    args.schedule_id = args.id
-    #    args.enable = False
-    #    args.disable = False
-    #    jobs.run_update_command(args)
-    # else:
 
     utils_ui.print_grey(
         f"Cancelling job instance for item {item.path} with id: '{args.id}'..."

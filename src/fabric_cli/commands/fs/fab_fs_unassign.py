@@ -1,7 +1,6 @@
 # Copyright (c) Microsoft Corporation.
 # Licensed under the EULA license.
 
-import json
 from argparse import Namespace
 
 from fabric_cli.commands.fs.unassign import (
@@ -12,7 +11,6 @@ from fabric_cli.core.fab_types import VirtualWorkspaceItemType
 from fabric_cli.core.hiearchy.fab_hiearchy import (
     FabricElement,
     VirtualWorkspaceItem,
-    Workspace,
 )
 
 

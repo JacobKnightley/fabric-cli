@@ -1,8 +1,6 @@
 # Copyright (c) Microsoft Corporation.
 # Licensed under the EULA license.
 
-from fabric_cli.core import fab_constant
-from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.core.fab_types import FabricElementType, VirtualItemType
 from fabric_cli.core.hiearchy.fab_base_item import _BaseItem
 from fabric_cli.core.hiearchy.fab_virtual_item_container import VirtualItemContainer

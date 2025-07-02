@@ -27,9 +27,7 @@ class Item(_BaseItem):
         if id is None:
             (_, _type) = Item.validate_name(f"{name}.{item_type}")
         else:
-            _type = ItemType.from_string(
-                str(item_type)
-            )  # TODO: Do the same for the rest of Items that inherit from the _BaseItem class
+            _type = ItemType.from_string(str(item_type))
 
         super().__init__(name, id, FabricElementType.ITEM, parent, _type)
 
@@ -66,7 +64,6 @@ class Item(_BaseItem):
         properties = [
             {"displayName": "displayName"},
             {"description": "description"},
-            # {"folderId": "folderId"}, folderId is not supported in the API
         ]
 
         if item_type in ITMutablePropMap:

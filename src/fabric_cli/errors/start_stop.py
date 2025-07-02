@@ -1,6 +1,7 @@
 # Copyright (c) Microsoft Corporation.
 # Licensed under the EULA license.
 
+
 class StartStopErrors:
     @staticmethod
     def invalid_state_stop_capacity(capacityName: str, state: str) -> str:

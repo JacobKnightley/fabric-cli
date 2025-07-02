@@ -18,6 +18,7 @@ def handle_exceptions():
     Decorator that catches FabricCLIError, logs the error, and returns
     an appropriate exit code based on error type.
     """
+
     def decorator(func):
         @wraps(func)
         def wrapper(*args, **kwargs):
@@ -41,6 +42,7 @@ def set_command_context():
     Decorator that captures the command path from the first argument
     and sets it in the Context before calling the function.
     """
+
     def decorator(func):
         @wraps(func)
         def wrapper(*args, **kwargs):

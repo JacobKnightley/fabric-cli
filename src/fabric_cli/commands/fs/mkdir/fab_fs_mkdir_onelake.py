@@ -1,9 +1,7 @@
 # Copyright (c) Microsoft Corporation.
 # Licensed under the EULA license.
 
-import json
 from argparse import Namespace
-from typing import Optional
 
 from fabric_cli.client import fab_api_onelake as onelake_api
 from fabric_cli.core import fab_constant

@@ -32,7 +32,7 @@ def exec(
 
         connections_def = json.loads(connections.text)
         item_def["connections"] = connections_def["value"]
-    except Exception as e:
+    except Exception:
         pass
 
     # Schedules
@@ -46,21 +46,21 @@ def exec(
             if schedules.status_code == 200:
                 schedules_def = json.loads(schedules.text)
                 item_def["schedules"] = schedules_def["value"]
-    except Exception as e:
+    except Exception:
         pass
 
     # Environment
     if item.item_type == ItemType.ENVIRONMENT:
         try:
             item_def = utils_get.get_environment_metadata(item_def, args)
-        except Exception as e:
+        except Exception:
             pass
 
     # Mirrored Database
     if item.item_type == ItemType.MIRRORED_DATABASE:
         try:
             item_def = utils_get.get_mirroreddb_metadata(item_def, args)
-        except Exception as e:
+        except Exception:
             pass
 
     utils_get.query_and_export(item_def, args, item.full_name, debug)

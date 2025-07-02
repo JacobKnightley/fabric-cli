@@ -10,7 +10,6 @@ from fabric_cli.utils import fab_cmd_get_utils as utils_get
 from fabric_cli.utils import fab_util as utils
 
 
-# OneLake - File and Folder
 def onelake_resource(
     context: OneLakeItem, args: Namespace, debug: Optional[bool] = True
 ) -> dict:
@@ -28,7 +27,6 @@ def onelake_resource(
     return onelake_def
 
 
-# OneLake - Shortcut
 def onelake_shortcut(
     shortcut: OneLakeItem, args: Namespace, debug: Optional[bool] = True
 ) -> dict:

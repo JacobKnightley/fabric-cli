@@ -62,8 +62,6 @@ def exec(managed_private_endpoint: VirtualItem, args: Namespace) -> None:
         s_args.ws_id = managed_private_endpoint.workspace.id
         s_args.id = managed_private_endpoint.id
         state = "Unknown"
-        # List of states: https://learn.microsoft.com/en-us/rest/api/fabric/core/managed-private-endpoints/get-workspace-managed-private-endpoint?tabs=HTTP#privateendpointprovisioningstate
-        # Deleting Failed Provisioning Succeeded Updating
         iteration = 0
         while True:
             try:

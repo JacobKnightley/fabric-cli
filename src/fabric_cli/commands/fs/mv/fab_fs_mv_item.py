@@ -120,7 +120,6 @@ def move_single_item(
         to_context.workspace
     )
 
-    # Move with definition (across workspaces supported)
     try:
         is_move_command = delete_from_item if delete_from_item is not None else False
 
@@ -219,7 +218,6 @@ def _move_item_with_definition(
             # Remove from mem_store
             utils_mem_store.delete_item_from_cache(from_item)
 
-        # Update the item ID in the target workspace (only for new items)
         if not item_already_exists:
             data = json.loads(response.text)
             to_item._id = data["id"]

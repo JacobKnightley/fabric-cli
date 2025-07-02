@@ -253,7 +253,6 @@ def do_request(
 
     except requests.RequestException as ex:
         fab_logger.log_debug_http_request_exception(ex)
-        # TODO handle specific error code
         raise FabricCLIError(
             ErrorMessages.Common.unexpected_error(str(ex)),
             fab_constant.ERROR_UNEXPECTED_ERROR,
@@ -313,13 +312,10 @@ def _print_response_details(response: ApiResponse) -> None:
 
 def _handle_fab_long_running_op(response: ApiResponse, max_attempts=10) -> ApiResponse:
     # Poll for the result of a long running operation
-    # https://learn.microsoft.com/en-us/rest/api/fabric/articles/long-running-operation
     if response.headers.get("x-ms-operation-id") is None:
         if not response.headers.get("Location"):
             return response
         uri = response.headers["Location"]
-        # Match the URI with the fab_constant.API_ENDPOINT_FABRIC and remove it and all previous characters from the URI
-        # The default endpoint is "api.fabric.microsoft.com" but it can be different in some cases (e.g. "msit.fabric.microsoft.com")
         _endpoint = fab_constant.API_ENDPOINT_FABRIC.replace("api.", "")
         if not _endpoint in uri:
             return response
@@ -327,15 +323,12 @@ def _handle_fab_long_running_op(response: ApiResponse, max_attempts=10) -> ApiRe
         uri = uri[uri.find(_endpoint) + len(f"{_endpoint}/{_api_version}") :]
     else:
         uri = f"operations/{response.headers['x-ms-operation-id']}"
-    # ignore Retry-After header for now and use exponential backoff
-    # interval = int(response.headers.get("Retry-After", "15"))
     return _poll_operation(
         "fabric", uri, response, fab_constant.SCOPE_FABRIC_DEFAULT, True, max_attempts
     )
 
 
 def _handle_azure_async_op(response: ApiResponse, max_attempts=10) -> ApiResponse:
-    # First check for the Azure-AsyncOperation header
     uri = response.headers.get("Azure-AsyncOperation")
     if uri is None:
         # Check fot the Location header
@@ -348,13 +341,10 @@ def _handle_azure_async_op(response: ApiResponse, max_attempts=10) -> ApiRespons
     if uri is None or not fab_constant.API_ENDPOINT_AZURE in uri:
         raise AzureAPIError(response.text)
 
-    # Match the URI with the fab_constant.API_ENDPOINT_AZURE and remove it and all previous characters from the URI
     uri = uri[
         uri.find(fab_constant.API_ENDPOINT_AZURE)
         + len(fab_constant.API_ENDPOINT_AZURE) :
     ]
-    # ignore Retry-After header for now and use exponential backoff
-    # interval = int(response.headers.get("Retry-After", "15"))
     return _poll_operation(
         "azure",
         uri,

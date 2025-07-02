@@ -8,7 +8,7 @@ from prompt_toolkit.cursor_shapes import CursorShape
 from prompt_toolkit.history import InMemoryHistory
 from prompt_toolkit.styles import Style
 
-from fabric_cli.core import fab_constant, fab_logger, fab_state_config
+from fabric_cli.core import fab_constant, fab_logger
 from fabric_cli.core.fab_commands import Command
 from fabric_cli.core.fab_context import Context
 from fabric_cli.utils import fab_commands
@@ -75,10 +75,8 @@ class InteractiveCLI:
                         utils_ui.print(
                             f"No function associated with the command: {command.strip()}"
                         )
-                except SystemExit as e:
+                except SystemExit:
                     # Catch SystemExit raised by ArgumentParser and prevent exiting
-                    # print(f"Error: {e}\n")  # Optionally show the error message
-                    # subparser.print_help()  # Print the help for the subparser
                     return
             else:
                 self.parser.error(f"invalid choice: '{command.strip()}'")
@@ -105,8 +103,6 @@ class InteractiveCLI:
                     cursor=CursorShape.BLINKING_BEAM,
                     enable_history_search=True,
                 )
-                # TODO review history fab > help > quit > fab
-                # self.history.append_string(user_input)  # Explicitly add the command to history
                 should_exit = self.handle_command(user_input)
                 if should_exit:  # Check if the command was to exit
                     break

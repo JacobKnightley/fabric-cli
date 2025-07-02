@@ -76,7 +76,6 @@ def _get_acls_virtual_ws_item(item: VirtualWorkspaceItem, args: Namespace) -> No
             )
 
 
-# Virtual Workspace Items - Gateway
 def _get_acls_gateway(gateway: VirtualWorkspaceItem, args: Namespace) -> None:
     gw_id = gateway.id
     args.gw_id = gw_id
@@ -92,7 +91,6 @@ def _get_acls_gateway(gateway: VirtualWorkspaceItem, args: Namespace) -> None:
         )
 
 
-# Virtual Workspace Items - Connection
 def _get_acls_connection(connection: VirtualWorkspaceItem, args: Namespace) -> None:
     con_id = connection.id
     args.con_id = con_id
@@ -127,7 +125,6 @@ def _get_acls_item(item: Item, args: Namespace) -> None:
         )
 
 
-# OneLake - Lakehouse
 def _get_acls_onelake(context: OneLakeItem, args: Namespace) -> None:
     workspace_name = context.workspace.name
     workspace_id = context.workspace.id

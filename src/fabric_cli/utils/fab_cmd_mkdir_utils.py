@@ -31,8 +31,6 @@ def add_type_specific_payload(item: Item, args, payload):
         case ItemType.LAKEHOUSE:
             if params.get("enableschemas", "False").lower() == "true":
                 payload_dict["creationPayload"] = {"enableSchemas": True}
-                # is this needed at all?
-                # args.params.pop("enableSchemas")
 
         case ItemType.WAREHOUSE:
             payload_dict["creationPayload"] = {
@@ -42,9 +40,6 @@ def add_type_specific_payload(item: Item, args, payload):
                 payload_dict["creationPayload"] = {
                     "defaultCollation": "Latin1_General_100_CI_AS_KS_WS_SC_UTF8"
                 }
-            # is this needed at all?
-            # if params.get("enablecaseinsensitive"):
-            # args.params.pop("enableCaseSensitive")
 
         case ItemType.KQL_DATABASE:
             _eventhouse_id = params.get("eventhouseid")
@@ -188,10 +183,6 @@ def add_type_specific_payload(item: Item, args, payload):
                 ]
             }
 
-    # is this needed at all?
-    # if payload_dict.get("creationPayload"):
-    #    payload_dict["creationPayload"].update(args.params)
-
     return payload_dict
 
 
@@ -243,7 +234,6 @@ def _create_payload(directory, params, type=None, semantic_model_id=None, encode
                 data["properties"]["target"]["typeProperties"]["defaultSchema"] = (
                     params.get("defaultschema", "dbo")
                 )
-                # Mounted Tables Parameter in form of 'schema.table,schema.table'
                 if params.get("mountedtables"):
                     _mounted_tables = []
                     for table in params.get("mountedtables").split(","):
@@ -369,7 +359,6 @@ def check_required_params(params, required_params):
 
 
 def _validate_credential_params(cred_type, provided_cred_params):
-    # Documented credential types: https://learn.microsoft.com/en-us/rest/api/fabric/core/connections/create-connection?tabs=HTTP#credentialtype
     ignored_params = []
     params = {}
     match cred_type:
@@ -601,7 +590,6 @@ def get_connection_config_from_params(payload, con_type, con_type_def, params):
     # Remove if present
     if "singlesignontype" in provided_cred_params:
         provided_cred_params.pop("singlesignontype")
-    # Any as default (first tries Encrypted and fallbacks to NotEncrypted)
     encryption = provided_cred_params.get("connectionencryption", "Any")
     if "connectionencryption" in provided_cred_params:
         provided_cred_params.pop("connectionencryption")
@@ -632,7 +620,6 @@ def find_vnet_subnet(vnet_name, subnet_name) -> tuple:
     subscriptions = json.loads(api_response.text)["value"]
     for sub in subscriptions:
         sub_id = sub["id"].split("/")[-1]
-        sub_name = sub["displayName"]
         _args = type("", (), {})()
         _args.subscription_id = sub_id
         vnet_req = azure_api.list_vnets_azure(_args)
@@ -653,7 +640,6 @@ def find_vnet_subnet(vnet_name, subnet_name) -> tuple:
                 None,
             )
         if vnet and subnet:
-            # TODO: Add support for adding subnet delegation to Microsoft.PowerPlatform/vnetaccesslinks if missing
             subnet_id = subnet["id"]
             rg_name = subnet_id.split("/")[4]
             return sub_id, rg_name

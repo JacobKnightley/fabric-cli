@@ -79,7 +79,6 @@ def register_parser(subparsers: _SubParsersAction) -> None:
     parser_ls.usage = f"{utils_error_parser.get_usage_prog(parser_ls)}"
     parser_ls.set_defaults(func=config.list_configs)
 
-    # Subcommand for 'clear-cache'
     clearcache_examples = ["# clear CLI cache", "$ config clear-cache"]
 
     parser_clear_cache = config_subparsers.add_parser(

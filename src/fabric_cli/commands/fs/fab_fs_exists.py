@@ -40,7 +40,6 @@ def _check_if_element_exists(element: FabricElement, args: Namespace) -> None:
         utils_ui.print_done(f"{fab_constant.INFO_EXISTS_FALSE}")
 
 
-# OneLake - Shortcut, File and Folder
 def _check_if_onelake_file_or_directory_exists(
     context: OneLakeItem, args: Namespace
 ) -> None:

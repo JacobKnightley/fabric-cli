@@ -1,8 +1,6 @@
 # Copyright (c) Microsoft Corporation.
 # Licensed under the EULA license.
 
-from abc import abstractmethod
-from typing import Any
 
 from fabric_cli.core.fab_types import FabricElementType
 from fabric_cli.core.hiearchy.fab_element import FabricElement
@@ -22,5 +20,5 @@ class Tenant(FabricElement):
         return "/"
 
     @property
-    def tenant(self) -> 'Tenant':
+    def tenant(self) -> "Tenant":
         return self

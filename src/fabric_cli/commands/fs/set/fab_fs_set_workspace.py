@@ -35,7 +35,6 @@ def exec(workspace: Workspace, args: Namespace) -> None:
             workspace_def, query, args.input, decode_encode=False
         )
 
-        # Separate definition + displayName and description item properties
         definition_base64_to_update, name_description_properties = (
             utils_set.extract_json_schema(updated_def, definition=False)
         )

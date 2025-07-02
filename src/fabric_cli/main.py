@@ -2,14 +2,12 @@
 # Licensed under the EULA license.
 
 import argparse
-import html
 import re
 import sys
 
 from fabric_cli.commands.auth import fab_auth as login
 from fabric_cli.core import fab_constant, fab_logger, fab_state_config
 from fabric_cli.core.fab_commands import Command
-from fabric_cli.core.fab_context import Context
 from fabric_cli.parsers import fab_acls_parser as acls_parser
 from fabric_cli.parsers import fab_api_parser as api_parser
 from fabric_cli.parsers import fab_auth_parser as auth_parser
@@ -42,7 +40,6 @@ class CustomHelpFormatter(argparse.HelpFormatter):
         self.fab_learnmore = fab_learnmore or []
 
     def _format_args(self, action, default_metavar):
-        # For nargs='*' or '+', show only the metavar without '[...]'
         if action.nargs in ("*", "+"):
             if action.option_strings:
                 return ""
@@ -56,7 +53,6 @@ class CustomHelpFormatter(argparse.HelpFormatter):
             # For no metavar and simple arguments
             return ", ".join(action.option_strings)
         elif action.nargs in ("*", "+"):
-            # For nargs='*' or '+', ensure metavar or default formatting
             metavar = self._format_args(action, action.dest)
             return ", ".join(action.option_strings) + metavar
         else:
@@ -80,7 +76,6 @@ class CustomHelpFormatter(argparse.HelpFormatter):
         help_message = help_message.replace("[-help] ", "")
         help_message = help_message.replace("[-help]", "")
 
-        # Check if there are any flags (options) and omit if none
         if "Flags:" in help_message:
             flags_section = help_message.split("Flags:")[1].strip()
             if not flags_section:  # If no flags follow the "Flags:" line, remove it
@@ -262,7 +257,6 @@ def main():
                 fab_logger.print_log_file_path()
                 parser.set_mode(fab_constant.FAB_MODE_COMMANDLINE)
 
-                # Non-intective mode with multi -c option
                 if isinstance(args.command, list):
                     commands_execs = 0
                     for index, command in enumerate(args.command):
@@ -280,7 +274,6 @@ def main():
                         utils_ui.print("\n")
                         utils_ui.print_done(f"{len(args.command)} commands executed.")
 
-                # Non-interactive mode without -c
                 else:
                     last_exit_code = _execute_command(args, subparsers, parser)
 
@@ -294,7 +287,6 @@ def main():
         else:
             # Display help if "fab"
             utils_ui.display_help(COMMANDS)
-
 
     except KeyboardInterrupt:
         utils_ui.print_error("Operation cancelled")

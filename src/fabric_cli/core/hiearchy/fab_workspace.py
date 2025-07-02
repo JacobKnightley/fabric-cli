@@ -2,15 +2,11 @@
 # Licensed under the EULA license.
 
 import re
-from abc import ABC
 
 from fabric_cli.core import fab_constant
 from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.core.fab_types import (
     FabricElementType,
-    VICMap,
-    VirtualItemContainerType,
-    VirtualItemType,
     VirtualWorkspaceItemType,
     VirtualWorkspaceType,
     VWIMap,
@@ -33,7 +29,7 @@ class _BaseWorkspace(FabricElement):
 
     @property
     def path(self) -> str:
-        name_scaped = self.name.replace("/", "\/")
+        name_scaped = self.name.replace("/", r"\/")
         return f"{self.parent.path.rstrip('/')}/{name_scaped}"
 
     @property

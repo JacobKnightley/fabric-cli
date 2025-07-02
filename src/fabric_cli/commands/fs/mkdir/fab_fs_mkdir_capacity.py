@@ -66,22 +66,12 @@ def exec(capacity: VirtualWorkspaceItem, args: Namespace) -> None:
 
     # Remove all unwanted keys from the params
     utils.remove_keys_from_dict(args.params, ["properties", "run"])
-    # if args.params.get("sku"):
-    #     if not args.params.get("sku").get("tier"):
-    #         args.params["sku"]["tier"] = "Fabric"
-
-    # payload.update(args.params)
-
-    # if args.params.get("sku"):
-    #     _sku: str = str(args.params.get("sku"))
-    #     payload["sku"]["name"] = _sku
 
     json_payload = json.dumps(payload)
 
     response = capacity_api.create_capacity(args, payload=json_payload)
     if response.status_code in (200, 201):
         utils_ui.print_done(f"'{capacity.name}' created")
-        # data = json.loads(response.text)
         # In here we use a different approach since the id responded by the API is not the same as the id we use in the code
         # The id in the response is the fully qualified azure resource ID for the resource
         # The id in Fabric is the giud of the resource

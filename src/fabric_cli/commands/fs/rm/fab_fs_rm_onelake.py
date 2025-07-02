@@ -12,7 +12,6 @@ from fabric_cli.core.hiearchy.fab_hiearchy import OneLakeItem
 from fabric_cli.utils import fab_util as utils
 
 
-# OneLake - Shortcut, File and Folder
 def shortcut_file_or_folder(
     onelake: OneLakeItem,
     args: Namespace,

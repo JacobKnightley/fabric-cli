@@ -42,11 +42,9 @@ def exec_command(args: Namespace, context: Item) -> None:
 
             # Build the payload
             _configuration = json.loads(args.configuration)
-            # Check if the _configuration already contains the schedule and enabled keys (--input is provided)
             if "enabled" in _configuration and "configuration" in _configuration:
                 payload = args.configuration
             else:
-                # Configuration built from schedule properties (--input is not provided)
                 payload = json.dumps(
                     {"configuration": _configuration, "enabled": args.enable}
                 )

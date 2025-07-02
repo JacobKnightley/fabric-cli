@@ -26,7 +26,7 @@ def exec(
             if response.status_code == 200:
                 _assigned_workspaces: list = json.loads(response.text)["value"]
                 virtual_ws_item_def["domainWorkspaces"] = _assigned_workspaces
-        except Exception as e:
+        except Exception:
             pass
 
         utils_get.query_and_export(

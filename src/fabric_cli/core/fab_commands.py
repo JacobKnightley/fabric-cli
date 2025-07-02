@@ -8,7 +8,6 @@ from enum import Enum
 import yaml
 from yaml import Loader
 
-from fabric_cli.core import fab_constant, fab_state_config
 from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.core.fab_types import (
     FabricElementType,
@@ -112,13 +111,6 @@ class Command(Enum):
         return cli_command_string
 
 
-# TODO: Add support for CLoader, breaks the mypy type checking
-# try:
-#    from yaml import CLoader as Loader
-# except ImportError:
-#    from yaml import Loader
-
-
 def _snake_to_camel(snake_str):
     return snake_str.title().replace("_", "")
 
@@ -134,8 +126,6 @@ def get_command_support_dict():
             "fab_config",
             "command_support.yaml",
         )
-        # yaml_file = fab_state_config.get_config(fab_constant.FAB_LOCAL_COMMAND_YAML)
-        # if not yaml_file:
         yaml_file = default_yaml_file
 
         stream = open(yaml_file, "r")
@@ -168,8 +158,7 @@ def _get_property_from_commands_and_subcommands(
     )
 
     # Get the supported items for the sub_command
-    _sub_command_dict = _command_group_dict.get(
-        "subcommands", {}).get(_sub_command, {})
+    _sub_command_dict = _command_group_dict.get("subcommands", {}).get(_sub_command, {})
     _sub_command_dict = {} if _sub_command_dict is None else _sub_command_dict
 
     return _command_group_elements + _sub_command_dict.get(property, [])
@@ -177,8 +166,7 @@ def _get_property_from_commands_and_subcommands(
 
 def get_supported_elements(command: Command) -> list[FabricElementType]:
     _map_key = "supported_elements"
-    elements: list[str] = _get_property_from_commands_and_subcommands(
-        command, _map_key)
+    elements: list[str] = _get_property_from_commands_and_subcommands(command, _map_key)
     # Convert elements to FabricElementType Enum objects
     elements_camel = [_snake_to_camel(e) for e in elements]
     elements_typed = []
@@ -191,8 +179,7 @@ def get_supported_elements(command: Command) -> list[FabricElementType]:
 
 
 def _get_items(command: Command, key: str) -> list[_BaseItemType]:
-    items: list[str] = _get_property_from_commands_and_subcommands(
-        command, key)
+    items: list[str] = _get_property_from_commands_and_subcommands(command, key)
     items_camel = [_snake_to_camel(e) for e in items]
     item_typed = []
     for i in items_camel:

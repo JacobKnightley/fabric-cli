@@ -40,7 +40,6 @@ def _build_payload(input_path: Any) -> dict:
             full_path = os.path.join(root, file)
             relative_path = os.path.relpath(full_path, directory)
 
-            # Check if byPath (only byConnection allowed)
             if "definition.pbir" in full_path:
                 with open(full_path, "rb") as file:
                     data = json.load(file)
@@ -51,7 +50,6 @@ def _build_payload(input_path: Any) -> dict:
                         fab_constant.ERROR_INVALID_DEFINITION_PAYLOAD,
                     )
 
-            # Skip files named "cache.abf"
             if "cache.abf" in full_path:
                 continue
 
@@ -104,7 +102,6 @@ def publish_environment_item(args: Namespace, payload: dict) -> None:
     utils_ui.print_info(f"Published")
 
 
-# https://github.com/microsoft/fabric-cicd/blob/main/src/fabric_cicd/_items/_environment.py
 def _check_environment_publish_state(
     args: Namespace, initial_check: bool = False
 ) -> None:
@@ -174,7 +171,6 @@ def _build_environment_payload(input_path: Any) -> dict:
     return {"parts": parts}
 
 
-# https://github.com/microsoft/fabric-cicd/blob/main/src/fabric_cicd/_items/_environment.py
 def _convert_environment_compute_to_camel(input_dict: dict) -> dict:
     new_input_dict = {}
 
@@ -191,7 +187,6 @@ def _convert_environment_compute_to_camel(input_dict: dict) -> dict:
         if isinstance(value, dict):
             value = _convert_environment_compute_to_camel(value)
 
-        # Add the new key-value pair to the new dictionary
         new_input_dict[new_key] = value
 
     return new_input_dict
@@ -271,7 +266,6 @@ def _remove_library(args: Namespace, file_name: str) -> None:
     utils_ui.print_info(f"Removed {file_name}")
 
 
-# https://github.com/microsoft/fabric-cicd/blob/main/src/fabric_cicd/_common/_fabric_endpoint.py#L289
 def _handle_retry(
     attempt: int,
     base_delay: float,

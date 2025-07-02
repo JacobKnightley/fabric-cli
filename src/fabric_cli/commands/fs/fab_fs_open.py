@@ -48,8 +48,7 @@ def _open_in_browser(url: str, name: str) -> None:
     utils_ui.print_done(f"{url}")
 
     if FabAuth()._get_auth_property(fab_constant.IDENTITY_TYPE) != "user":
-        fab_logger.log_error(
-            "Only supported with user authentication", COMMAND)
+        fab_logger.log_error("Only supported with user authentication", COMMAND)
         return
     else:
         claims = FabAuth().get_token_claims(

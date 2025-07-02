@@ -5,8 +5,7 @@ from typing import Optional, Union
 
 from fabric_cli.core import fab_constant
 from fabric_cli.core.fab_exceptions import FabricCLIError
-from fabric_cli.core.fab_types import FabricElementType, ItemType, OneLakeItemType
-from fabric_cli.core.hiearchy.fab_base_item import _BaseItem
+from fabric_cli.core.fab_types import FabricElementType, OneLakeItemType
 from fabric_cli.core.hiearchy.fab_element import FabricElement
 from fabric_cli.core.hiearchy.fab_item import Item
 from fabric_cli.core.hiearchy.fab_tenant import Tenant
@@ -58,7 +57,10 @@ class OneLakeItem(FabricElement):
         elif isinstance(self.parent, OneLakeItem):
             return self.parent.item
         else:
-            raise FabricCLIError(f"The parent type '{type(self.parent)}' is invalid", fab_constant.ERROR_INVALID_ELEMENT_TYPE)
+            raise FabricCLIError(
+                f"The parent type '{type(self.parent)}' is invalid",
+                fab_constant.ERROR_INVALID_ELEMENT_TYPE,
+            )
 
     @property
     def full_name(self):

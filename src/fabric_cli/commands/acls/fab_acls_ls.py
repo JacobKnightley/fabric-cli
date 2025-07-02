@@ -101,7 +101,6 @@ def _ls_acls_vwitem(item: VirtualWorkspaceItem, args: Namespace) -> None:
             )
 
 
-# Virtual Workspace Items - Gateway
 def _ls_acls_gateway(gateway: VirtualWorkspaceItem, args: Namespace) -> None:
     show_all = bool(args.long)
     args.gw_id = gateway.id
@@ -133,7 +132,6 @@ def _ls_acls_gateway(gateway: VirtualWorkspaceItem, args: Namespace) -> None:
             utils_ui.print_entries_unix_style(sorted_acls, columns, header=True)
 
 
-# Virtual Workspace Items - Connection
 def _ls_acls_connection(connection: VirtualWorkspaceItem, args: Namespace) -> None:
     show_all = bool(args.long)
     args.con_id = connection.id
@@ -212,7 +210,6 @@ def _ls_acls_item(item: Item, args: Namespace) -> None:
             utils_ui.print_entries_unix_style(sorted_acls, columns, header=True)
 
 
-# OneLake - Lakehouse
 def _ls_acls_onelake(context: OneLakeItem, args: Namespace) -> None:
     show_all = bool(args.long)
     workspace_name = context.workspace.name

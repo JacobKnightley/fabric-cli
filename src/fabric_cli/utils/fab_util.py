@@ -56,7 +56,6 @@ def get_dict_from_params(params: str | list[str], max_depth: int = 2) -> dict:
     # Result ['key1.key2=hello', 'key2={"hello":"testing","bye":2}', 'key3=[1,2,3]', 'key4={"key5":"value5"}']
     # Example key1.key2=hello
     # Result ['key1.key=hello']
-    # TODO fix this to support key=value, key=value with spaces
     pattern = r"((?:[\w\.]+=.+?)(?=(?:,[\w\.]+=)|$))"
 
     if params:
@@ -169,7 +168,6 @@ def get_item_with_definition(
         item_def = json.loads(response.text)
     else:
         try:
-            # Obtain item + definition
             item.check_command_support(Command.FS_EXPORT)
             item_def = export_item.export_single_item(
                 item, args, do_export=False, decode=decode, item_uri=True
