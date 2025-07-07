@@ -4,9 +4,11 @@
 from typing import Union
 
 from fabric_cli.core import fab_constant, fab_state_config
+from fabric_cli.core.fab_output import FabricCLIOutput
 from fabric_cli.core.fab_types import VirtualItemContainerType
 from fabric_cli.core.hiearchy.fab_folder import Folder
 from fabric_cli.core.hiearchy.fab_hiearchy import Item, Workspace
+from fabric_cli.utils import fab_cmd_ls_utils as utils_ls
 from fabric_cli.utils import fab_mem_store as utils_mem_store
 from fabric_cli.utils import fab_ui as utils_ui
 from fabric_cli.utils import fab_util as utils
@@ -15,15 +17,22 @@ from fabric_cli.utils import fab_util as utils
 def exec(workspace: Workspace, args):
     show_details = bool(args.long)
     show_all = bool(args.all)
-
     ws_elements: list[Union[Item, Folder]] = get_ws_elements(workspace)
-    sort_and_print_ws_elements(ws_elements, show_details)
+    sorted_elements_dict = sort_ws_elements(ws_elements, show_details)
 
-    if show_all or fab_state_config.get_config(fab_constant.FAB_SHOW_HIDDEN) == "true":
-        utils_ui.print_grey("------------------------------")
-        sorted_vic = sorted(VirtualItemContainerType, key=lambda vic: vic.value)
-        for vic in sorted_vic:
-            utils_ui.print_grey(vic.value)
+    show_hidden = (
+        show_all or fab_state_config.get_config(fab_constant.FAB_SHOW_HIDDEN) == "true"
+    )
+
+    fab_output = FabricCLIOutput(
+        command=getattr(args, "command", None),
+        output_format_type=getattr(args, "output_format", None),
+        show_headers=show_details,
+        data=sorted_elements_dict,
+        hidden_data=VirtualItemContainerType if show_hidden else None,
+    )
+
+    utils_ui.print_output_format(fab_output)
 
 
 def get_ws_elements(parent: Workspace | Folder) -> list[Union[Item, Folder]]:
@@ -44,15 +53,15 @@ def get_ws_elements(parent: Workspace | Folder) -> list[Union[Item, Folder]]:
 
     return ws_elements
 
+def sort_ws_elements(ws_elements: list[Union[Item, Folder]], show_details):
+    
+    if not ws_elements:
+        return []
+    
+    sorted_elements = utils.sort_ws_elems_by_config(ws_elements)
+    columns = ["name", "id"] if show_details else ["name"]
 
-def sort_and_print_ws_elements(ws_elements: list[Union[Item, Folder]], show_details):
-    if ws_elements:
-        sorted_elements = utils.sort_ws_elems_by_config(ws_elements)
-        sorted_elements_dict = [
-            {"name": item.name, "id": item.id} for item in sorted_elements
-        ]
-
-        columns = ["name", "id"] if show_details else ["name"]
-        utils_ui.print_entries_unix_style(
-            sorted_elements_dict, columns, header=show_details
-        )
+    return [
+        {key: getattr(item, key) for key in columns if hasattr(item, key)}
+        for item in sorted_elements
+    ]

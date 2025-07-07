@@ -15,6 +15,7 @@ from fabric_cli.parsers import fab_config_parser as config_parser
 from fabric_cli.parsers import fab_describe_parser as describe_parser
 from fabric_cli.parsers import fab_extension_parser as extension_parser
 from fabric_cli.parsers import fab_fs_parser as fs_parser
+from fabric_cli.parsers import fab_global_params
 from fabric_cli.parsers import fab_jobs_parser as jobs_parser
 from fabric_cli.parsers import fab_labels_parser as labels_parser
 from fabric_cli.parsers import fab_tables_parser as tables_parser
@@ -119,8 +120,8 @@ class CustomArgumentParser(argparse.ArgumentParser):
             fab_learnmore=fab_learnmore,
         )
         super().__init__(*args, **kwargs)
-        # Add custom help flags
-        self.add_argument("-help", action="help")
+        # Add custom help and format flags
+        fab_global_params.add_global_flags(self)
         self.fab_mode = fab_constant.FAB_MODE_COMMANDLINE
         self.fab_examples = fab_examples or []
         self.fab_aliases = fab_aliases or []

@@ -4,12 +4,15 @@
 import builtins
 import html
 import json
+import sys
 import unicodedata
 from typing import Any, Optional, Sequence
 
 from fabric_cli import __version__
 from fabric_cli.core import fab_constant, fab_state_config
 from fabric_cli.core.fab_exceptions import FabricCLIError
+from fabric_cli.core.fab_output import FabricCLIOutput, OutputStatus
+from fabric_cli.errors import ErrorMessages
 from fabric_cli.utils import fab_lazy_load
 
 
@@ -71,30 +74,46 @@ def print_fabric(text: str) -> None:
     _safe_print(text, style="fg:#49C5B1")
 
 
-def print_grey(text: str) -> None:
-    _safe_print(text, style="fg:grey")
+def print_grey(text: str, to_stderr: bool = True) -> None:
+    _safe_print(text, style="fg:grey", to_stderr=to_stderr)
 
 
 def print_progress(text, progress: Optional[str] = None) -> None:
-    if progress:
-        print_grey(f"∟ {text}: {progress}%")
-    else:
-        print_grey(f"∟ {text}")
+    progress_text = f": {progress}%" if progress else ""
+    print_grey(f"∟ {text}{progress_text}")
 
 
 def print_api_response(payload: Any) -> None:
     # Print the JSON payload in a readable format
     try:
         pretty_json = json.dumps(payload, indent=2)
-        print_grey(pretty_json)
+        print_grey(pretty_json, to_stderr=False)
     except (TypeError, json.JSONDecodeError):
         # If the payload is not JSON, print it as plain text
-        print_grey(str(payload))
+        print_grey(str(payload), to_stderr=False)
 
 
 def print_version(args=None):
     print(f"fab version {__version__} (05-2025)")
     print("https://aka.ms/fabric-cli/release-notes")
+
+
+def print_output_format(output: FabricCLIOutput) -> None:
+    # Get format from output or config
+    format_type = output.output_format_type or fab_state_config.get_config(
+        fab_constant.FAB_OUTPUT_FORMAT
+    )
+
+    match format_type:
+        case "json":
+            _print_output_format_json(output.to_json())
+        case "text":
+            _print_output_format_result_text(output)
+        case _:
+            raise FabricCLIError(
+                ErrorMessages.Common.output_format_not_supported(str(format_type)),
+                fab_constant.ERROR_NOT_SUPPORTED,
+            )
 
 
 def print_done(text: str) -> None:
@@ -107,14 +126,35 @@ def print_warning(text: str, command: Optional[str] = None) -> None:
     # Escape the text to avoid HTML injection and parsing issues
     text = text.rstrip(".")
     escaped_text = html.escape(text)
-    if command:
-        _safe_print_formatted_text(
-            f"<ansiyellow>!</ansiyellow> {command}: {escaped_text}", escaped_text
-        )
-    else:
-        _safe_print_formatted_text(
-            f"<ansiyellow>!</ansiyellow> {escaped_text}", escaped_text
-        )
+    command_text = f"{command}: " if command else ""
+    _safe_print_formatted_text(
+        f"<ansiyellow>!</ansiyellow> {command_text}{escaped_text}",
+        escaped_text,
+        to_stderr=True,
+    )
+
+
+def print_error_format(text_or_exception, command: Optional[str] = None) -> None:
+    format_type = fab_state_config.get_config("output_format")
+    match format_type:
+        case "json":
+            _print_output_format_json(
+                FabricCLIOutput(
+                    status=OutputStatus.Failure,
+                    error_code=text_or_exception.status_code,
+                    command=command,
+                    message=text_or_exception.message,
+                ).to_json()
+            )
+            return
+        case "text":
+            print_error(text_or_exception, command)
+            return
+        case _:
+            raise FabricCLIError(
+                ErrorMessages.Common.output_format_not_supported(str(format_type)),
+                fab_constant.ERROR_NOT_SUPPORTED,
+            )
 
 
 def print_error(text_or_exception, command: Optional[str] = None) -> None:
@@ -127,25 +167,21 @@ def print_error(text_or_exception, command: Optional[str] = None) -> None:
         text_or_exception = text_or_exception.rstrip(".")
         escaped_text = html.escape(text_or_exception)
 
-    if command:
-        _safe_print_formatted_text(
-            f"<ansired>x</ansired> {command}: {escaped_text}", escaped_text
-        )
-    else:
-        _safe_print_formatted_text(f"<ansired>x</ansired> {escaped_text}", escaped_text)
+    command_text = f"{command}: " if command else ""
+    _safe_print_formatted_text(
+        f"<ansired>x</ansired> {command_text}{escaped_text}", escaped_text
+    )
 
 
 def print_info(text, command: Optional[str] = None) -> None:
     # Escape the text to avoid HTML injection and parsing issues
     escaped_text = html.escape(text.rstrip("."))
-    if command:
-        _safe_print_formatted_text(
-            f"<ansiblue>*</ansiblue> {command}: {escaped_text}", escaped_text
-        )
-    else:
-        _safe_print_formatted_text(
-            f"<ansiblue>*</ansiblue> {escaped_text}", escaped_text
-        )
+    command_text = f"{command}: " if command else ""
+    _safe_print_formatted_text(
+        f"<ansiblue>*</ansiblue> {command_text}{escaped_text}",
+        escaped_text,
+        to_stderr=True,
+    )
 
 
 # Display
@@ -191,6 +227,7 @@ def get_visual_length(entry: Any, field: Any) -> int:
     return _get_visual_length(str(entry.get(field, "")))
 
 
+# Prints a list of entries in Unix-like format based on specified fields
 def print_entries_unix_style(
     entries: Any, fields: Any, header: Optional[bool] = False
 ) -> None:
@@ -223,12 +260,12 @@ def print_entries_unix_style(
     # Adjust this value for more space if needed
     widths = [w + 2 for w in widths]
     if header:
-        print_grey(_format_unix_style_field(fields, widths))
+        print_grey(_format_unix_style_field(fields, widths), to_stderr=False)
         # Print a separator line, offset of 1 for each field
-        print_grey("-" * (sum(widths) + len(widths)))
+        print_grey("-" * (sum(widths) + len(widths)), to_stderr=False)
 
     for entry in _entries:
-        print_grey(_format_unix_style_entry(entry, fields, widths))
+        print_grey(_format_unix_style_entry(entry, fields, widths), to_stderr=False)
 
 
 # Others
@@ -237,29 +274,65 @@ def print_entries_unix_style(
 # Utils
 
 
-def _safe_print(text: str, style: Optional[str] = None) -> None:
+def _safe_print(
+    text: str, style: Optional[str] = None, to_stderr: bool = False
+) -> None:
+
     try:
+        # Redirect to stderr if `to_stderr` is True
+        output_stream = sys.stderr if to_stderr else sys.stdout
         questionary_module = fab_lazy_load.questionary()
-        if style:
-            questionary_module.print(text, style=style)
-        else:
-            questionary_module.print(text)
+        questionary_module.print(text, style=style, file=output_stream)
+
     except (RuntimeError, AttributeError, Exception) as e:
-        _print_fallback(text, e)
+        _print_fallback(text, e, to_stderr=to_stderr)
 
 
-def _safe_print_formatted_text(formatted_text: str, escaped_text: str) -> None:
+def _safe_print_formatted_text(
+    formatted_text: str, escaped_text: str, to_stderr: bool = False
+) -> None:
     from prompt_toolkit import HTML, print_formatted_text
 
     try:
-        print_formatted_text(HTML(formatted_text))
+        output_stream = sys.stderr if to_stderr else sys.stdout
+        print_formatted_text(HTML(formatted_text), file=output_stream)
     except (RuntimeError, AttributeError, Exception) as e:
-        _print_fallback(escaped_text, e)
+        _print_fallback(escaped_text, e, to_stderr)
 
 
-def _print_fallback(text: str, e: Exception) -> None:
+def _print_output_format_result_text(output: FabricCLIOutput) -> None:
+    if output.result is None:
+        return
+
+    show_headers = output.show_headers
+    data = output.result.data
+    data_keys = output.result.get_data_keys() if data else []
+
+    if data:
+        print_entries_unix_style(
+            data,
+            data_keys,
+            header=show_headers,
+        )
+
+    if output.result.hidden_data:
+        print_grey("------------------------------")
+        for item in output.result.hidden_data:
+            print_grey(item)
+
+    if output.result and output.result.message:
+        print_done(output.result.message)
+
+
+def _print_output_format_json(output_json: str) -> None:
+    print_grey(output_json, to_stderr=False)
+
+
+def _print_fallback(text: str, e: Exception, to_stderr: bool = False) -> None:
     # Fallback print
-    builtins.print(text)
+    # https://github.com/prompt-toolkit/python-prompt-toolkit/issues/406
+    output_stream = sys.stderr if to_stderr else sys.stdout
+    builtins.print(text, file=output_stream)
     if isinstance(e, AttributeError):  # Only re-raise AttributeError (pytest)
         raise
 

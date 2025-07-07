@@ -526,12 +526,6 @@ def disable_debug():
 
 
 @pytest.fixture
-def mock_questionary_print():
-    with patch("questionary.print") as mock:
-        yield mock
-
-
-@pytest.fixture
 def mock_questionary_confirm():
     with patch("questionary.confirm") as mock:
         yield mock
@@ -655,6 +649,5 @@ def setup_config_values_for_capacity():
         fab_constant.FAB_DEFAULT_AZ_LOCATION, fab_default_az_location
     )
     state_config.set_config(fab_constant.FAB_DEFAULT_AZ_ADMIN, fab_default_az_admin)
-
 
 # endregion

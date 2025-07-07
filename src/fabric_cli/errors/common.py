@@ -137,5 +137,9 @@ class CommonErrors:
         return f"The item type '{item_type}' is not supported"
 
     @staticmethod
+    def output_format_not_supported(output_type: str) -> str:
+        return f"Output format {output_type} not supported"
+    
+    @staticmethod
     def folder_not_found(folder_name: str) -> str:
         return f"Folder '{folder_name}' not found"

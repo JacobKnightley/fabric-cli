@@ -1,4 +1,5 @@
 import argparse
+import json
 import os
 import re
 import time
@@ -1257,9 +1258,7 @@ class TestMkdir:
         )
 
         # Execute command
-        cli_executor.exec_command(
-            f"mkdir {connection_full_path} -P connectionDetails.type=SQL,connectionDetails.parameters.server={get_static_data().sql_server.server}.database.windows.net,connectionDetails.parameters.database={get_static_data().sql_server.database},credentialDetails.type=Basic,credentialDetails.username={get_static_data().credential_details.username},credentialDetails.password={get_static_data().credential_details.password}"
-        )
+        cli_executor.exec_command(f"mkdir {connection_full_path} -P connectionDetails.type=SQL,connectionDetails.parameters.server={get_static_data().sql_server.server}.database.windows.net,connectionDetails.parameters.database={get_static_data().sql_server.database},credentialDetails.type=Basic,credentialDetails.username={get_static_data().credential_details.username},credentialDetails.password={get_static_data().credential_details.password}")
 
         # Assert
         mock_print_done.assert_called_once()
@@ -1413,6 +1412,84 @@ class TestMkdir:
 
     # endregion
 
+    # region Output Tests
+    def _verify_mkdir_workspace_output(
+        self,
+        cli_executor,
+        workspace_display_name,
+        capsys,
+        output_format,
+    ):
+
+        workspace_full_path = f"/{workspace_display_name}.Workspace"
+
+        # Execute command
+        cli_executor.exec_command(
+            f"mkdir {workspace_full_path} -P capacityName={get_static_data().capacity.name} -F {output_format}"
+        )
+
+        # Get captured output
+        captured = capsys.readouterr()
+
+        # Verify exact stderr message
+        assert captured.err.strip() == "Creating a new Workspace..."
+
+        # Return captured output and path for specific format verification
+        return captured, workspace_full_path
+
+    def test_mkdir_workspace_verify_stderr_stdout_messages_text_format_success(
+        self,
+        cli_executor,
+        capsys,
+        vcr_instance,
+        cassette_name,
+    ):
+        workspace_display_name = generate_random_string(vcr_instance, cassette_name)
+        captured, workspace_full_path = self._verify_mkdir_workspace_output(
+            cli_executor,
+            workspace_display_name,
+            capsys,
+            "text",
+        )
+
+        # Verify exact stdout message in text format
+        assert captured.out.strip() == f"* '{workspace_display_name}.Workspace' created"
+
+        # Cleanup
+        rm(workspace_full_path)
+
+    def test_mkdir_workspace_verify_stderr_stdout_messages_json_format_success(
+        self,
+        cli_executor,
+        capsys,
+        vcr_instance,
+        cassette_name,
+        mock_fab_set_state_config,
+    ):
+        # Set output format to json
+        mock_fab_set_state_config(constant.FAB_OUTPUT_FORMAT, "json")
+        workspace_display_name = generate_random_string(vcr_instance, cassette_name)
+        captured, workspace_full_path = self._verify_mkdir_workspace_output(
+            cli_executor,
+            workspace_display_name,
+            capsys,
+            "json",
+        )
+
+        # Verify exact stdout message in JSON format
+        output = json.loads(captured.out)
+        assert (
+            output["result"]["message"]
+            == f"'{workspace_display_name}.Workspace' created"
+        )
+        assert output["status"] == "Success"
+        assert output["command"] == "mkdir"
+
+        # Cleanup
+        rm(workspace_full_path)
+
+    # endregion
+
     # region Folders
 
     def test_mkdir_folder_success(self, workspace, cli_executor, mock_print_done):
@@ -1465,7 +1542,6 @@ class TestMkdir:
         assert_fabric_cli_error(constant.ERROR_ALREADY_EXISTS)
 
     # endregion
-
 
 # region Helper Methods
 def mkdir(path, params=["run=true"]):
@@ -1586,6 +1662,4 @@ def spy_create_item_external_data_share():
     ) as mock:
         yield mock
 
-
-# endregion
 # endregion

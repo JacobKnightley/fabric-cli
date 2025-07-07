@@ -1,8 +1,12 @@
+import json
 import os
 import time
 
+import pytest
+
 import fabric_cli.core.fab_state_config as state_config
 from fabric_cli.core import fab_constant
+from fabric_cli.core.fab_output import OutputStatus
 from fabric_cli.core.fab_types import (
     ItemType,
     VirtualItemContainerType,
@@ -13,6 +17,13 @@ from tests.test_commands.data.static_test_data import get_static_data
 
 
 class TestLS:
+
+    @pytest.fixture(
+        autouse=True
+    )  # autouse=True makes it run for all tests automatically
+    def setup_default_format(self, mock_fab_set_state_config):
+        mock_fab_set_state_config(fab_constant.FAB_OUTPUT_FORMAT, "text")
+
     _workspace_long_columns = [
         "name",
         "id",
@@ -175,11 +186,81 @@ class TestLS:
             self._virtual_workspace_items, True, mock_questionary_print.mock_calls
         )
 
+    def test_ls_item_show_hidden_from_config_success(
+        self,
+        item_factory,
+        workspace,
+        mock_questionary_print,
+        cli_executor: CLIExecutor,
+        mock_fab_set_state_config,
+    ):
+        # Setup
+        mock_fab_set_state_config(fab_constant.FAB_OUTPUT_FORMAT, "json")
+        mock_fab_set_state_config(fab_constant.FAB_SHOW_HIDDEN, "true")
+        notebook = item_factory(ItemType.NOTEBOOK)
+        mock_questionary_print.reset_mock()
+
+        # Test: ls without --all flag but with FAB_SHOW_HIDDEN=true config
+        cli_executor.exec_command(f"ls {workspace.full_path}")
+
+        # Assert
+        mock_questionary_print.assert_called()
+        actual_json = json.loads(mock_questionary_print.mock_calls[0].args[0])
+
+        # Check hidden_data is present despite no --all flag
+        assert actual_json["result"]["hidden_data"] is not None
+        expected_hidden_data_keys = [vws.value for vws in VirtualItemContainerType]
+        for key in expected_hidden_data_keys:
+            assert any(key in k for k in actual_json["result"]["hidden_data"])
+
+    def test_ls_item_json_format_success(
+        self,
+        item_factory,
+        workspace,
+        mock_questionary_print,
+        cli_executor: CLIExecutor,
+        mock_fab_set_state_config,
+    ):
+        # Setup
+        mock_fab_set_state_config(fab_constant.FAB_OUTPUT_FORMAT, "json")
+        notebook = item_factory(ItemType.NOTEBOOK)
+
+        # Test 1: without args
+        cli_executor.exec_command(f"ls {workspace.full_path}")
+
+        # Assert
+        mock_questionary_print.assert_called()
+        _assert_output_json_format_response(
+            json.loads(mock_questionary_print.mock_calls[1].args[0])
+        )
+        mock_questionary_print.reset_mock()
+
+        # Test 2: with all and long
+        cli_executor.exec_command(f"ls {workspace.full_path} --long --all")
+
+        # Assert
+        mock_questionary_print.assert_called()
+
+        actual_json = json.loads(mock_questionary_print.mock_calls[0].args[0])
+        # check --all flag
+        assert actual_json["result"]["hidden_data"] is not None
+        expected_hidden_data_keys = [vws.value for vws in VirtualItemContainerType]
+        for key in expected_hidden_data_keys:
+            assert any(key in k for k in actual_json["result"]["hidden_data"])
+
+        # check --long flag
+        expected_keys = {"name", "id"}
+        assert expected_keys.issubset(actual_json["result"]["data"][0].keys())
+
     # endregion
 
     # region WORKSPACE
     def test_ls_workspaces_success(
-        self, workspace, mock_questionary_print, cli_executor: CLIExecutor
+        self,
+        workspace,
+        mock_questionary_print,
+        mock_fab_set_state_config,
+        cli_executor: CLIExecutor,
     ):
         # Test 1: without args
         cli_executor.exec_command("ls")
@@ -272,26 +353,99 @@ class TestLS:
         _assert_strings_in_mock_calls(
             self._virtual_workspaces, True, mock_questionary_print.mock_calls
         )
-        # Execute command
-        cli_executor.exec_command("ls --all")
+
+        mock_questionary_print.reset_mock()
+
+        # Test 5: with -F flag to override output format
+        cli_executor.exec_command("ls --output_format json")
+
+        # Verify JSON output despite text config
+        actual_json = json.loads(mock_questionary_print.mock_calls[0].args[0])
+        assert isinstance(actual_json, dict)
+        assert "result" in actual_json
+        assert "data" in actual_json["result"]
+
+        mock_questionary_print.reset_mock()
+
+        # Test 6: with -F flag to override output format from json to text
+        mock_fab_set_state_config(fab_constant.FAB_OUTPUT_FORMAT, "json")
+        cli_executor.exec_command("ls --output_format text")
+
+        # Verify text output despite json config
+        with pytest.raises(json.JSONDecodeError):
+            json.loads(mock_questionary_print.mock_calls[0].args[0])
 
         # Assert
         mock_questionary_print.assert_called()
         _assert_strings_in_mock_calls(
-            self._workspace_long_columns, True, mock_questionary_print.mock_calls
-        )
-        _assert_strings_in_mock_calls(
-            [
-                workspace.display_name,
-                get_static_data().capacity.id,
-                get_static_data().capacity.name,
-            ],
+            [workspace.display_name],
             True,
             mock_questionary_print.mock_calls,
+            require_all_in_same_args=True,
         )
         _assert_strings_in_mock_calls(
-            self._virtual_workspaces, True, mock_questionary_print.mock_calls
+            self._workspace_long_columns, False, mock_questionary_print.mock_calls
         )
+        _assert_strings_in_mock_calls(
+            self._virtual_workspaces, False, mock_questionary_print.mock_calls
+        )
+
+    def test_ls_workspaces_json_format_success(
+        self,
+        workspace,
+        mock_questionary_print,
+        mock_fab_set_state_config,
+        cli_executor: CLIExecutor,
+    ):
+        # Setup
+        mock_fab_set_state_config(fab_constant.FAB_OUTPUT_FORMAT, "json")
+
+        # Test 1: without args
+        cli_executor.exec_command("ls")
+
+        # Assert
+        mock_questionary_print.assert_called()
+        _assert_output_json_format_response(
+            json.loads(mock_questionary_print.mock_calls[0].args[0])
+        )
+
+        # Reset mock
+        mock_questionary_print.reset_mock()
+
+        # Test 2: with long
+        cli_executor.exec_command("ls --long")
+
+        # Assert
+        mock_questionary_print.assert_called()
+
+        actual_json = json.loads(mock_questionary_print.mock_calls[0].args[0])
+        assert "hidden_data" not in actual_json["result"]
+
+        # check header fields are present
+        expected_keys = {
+            "name",
+            "id",
+            "capacityName",
+            "capacityId",
+            "capacityRegion",
+        }
+        assert expected_keys.issubset(actual_json["result"]["data"][0].keys())
+
+        # Reset mock
+        mock_questionary_print.reset_mock()
+
+        # Test 3: with all
+        cli_executor.exec_command("ls -a")
+
+        # Assert
+        mock_questionary_print.assert_called()
+
+        actual_json = json.loads(mock_questionary_print.mock_calls[0].args[0])
+        # check --all flag adds hidden_data
+        assert actual_json["result"]["hidden_data"] is not None
+        expected_hidden_data_keys = [vws.value for vws in VirtualWorkspaceType]
+        for key in expected_hidden_data_keys:
+            assert any(key in k for k in actual_json["result"]["hidden_data"])
 
     # endregion
 
@@ -951,7 +1105,6 @@ class TestLS:
 
 # region Helper Methods
 
-
 def _assert_strings_in_mock_calls(
     strings: list[str],
     should_exist: bool,
@@ -989,6 +1142,21 @@ def _assert_strings_in_mock_calls(
         assert (
             not match_found
         ), f"Expected strings {strings} to {'not all be present together' if require_all_in_same_args else 'not be present'} in the mock calls, but they were found."
+
+
+def _assert_output_json_format_response(actual_result: dict):
+    expected_json = {
+        "status": OutputStatus.Success,
+        "command": "ls",
+    }
+
+    for key, value in expected_json.items():
+        assert actual_result[key] == value
+
+    assert "data" in actual_result["result"]
+    assert "hidden_data" not in actual_result["result"]
+    assert "message" not in actual_result["result"]
+    assert "error_code" not in actual_result
 
 
 # endregion
