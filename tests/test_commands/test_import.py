@@ -1,5 +1,6 @@
 import argparse
 import os
+import platform
 from unittest.mock import ANY, patch
 
 import pytest
@@ -12,6 +13,7 @@ from fabric_cli.core import fab_handle_context as handle_context
 from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.core.fab_types import ItemType
 from tests.test_commands.commands_parser import CLIExecutor
+from tests.test_commands.utils import cli_path_join
 
 
 class TestImport:
@@ -284,7 +286,8 @@ class TestImport:
         # Setup mock home directory
         home_dir = tmp_path / "home"
         home_dir.mkdir()
-        monkeypatch.setenv("HOME", str(home_dir))
+        home_dir_env = "USERPROFILE" if platform.system() == "Windows" else "HOME"
+        monkeypatch.setenv(home_dir_env, str(home_dir))
 
         # Create test directory under mock home
         input_dir = home_dir / "test_import"
@@ -795,7 +798,7 @@ class TestImport:
         # Setup
         lh_item = item_factory(ItemType.LAKEHOUSE)
         item_name = f"newName.{str(item_type)}"
-        new_item_path = os.path.join(workspace.full_path, item_name)
+        new_item_path = cli_path_join(workspace.full_path, item_name)
 
         # Reset mock
         mock_print_done.reset_mock()
@@ -828,7 +831,7 @@ class TestImport:
     ):
         # Setup
         item_name = f"newName.{str(ItemType.NOTEBOOK)}"
-        new_item_path = os.path.join(workspace.full_path, item_name)
+        new_item_path = cli_path_join(workspace.full_path, item_name)
 
         # Execute command
         cli_executor.exec_command(
@@ -932,7 +935,7 @@ def _import_create_new_item_fail(
 ):
     # Setup
     item_name = f"newName.{str(item_type)}"
-    new_item_path = os.path.join(workspace.full_path, item_name)
+    new_item_path = cli_path_join(workspace.full_path, item_name)
 
     # Execute command
     cli_executor.exec_command(f"import {new_item_path} --input {str(tmp_path)} --force")
@@ -985,6 +988,19 @@ def spy_create_item():
 def upsert_item_to_cache():
     with patch("fabric_cli.utils.fab_mem_store.upsert_item_to_cache") as mock:
         yield mock
+
+
+# On windows default writing to file is \r\n while in linux is \n. Keeping it as \n for all
+@pytest.fixture(autouse=True, scope="module")
+def mock_open():
+    def custom_open(file_path, mode, *args, **kwargs):
+        if mode == "w" and kwargs["encoding"] == "utf-8":
+            return open(file_path, mode, encoding="utf-8", newline="\n")
+        else:
+            return open(file_path, mode)
+
+    with patch("fabric_cli.utils.fab_storage.open", side_effect=custom_open):
+        yield
 
 
 # endregion

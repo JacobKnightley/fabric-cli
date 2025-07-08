@@ -14,6 +14,7 @@ from fabric_cli.core.fab_types import (
 )
 from tests.test_commands.commands_parser import CLIExecutor
 from tests.test_commands.data.static_test_data import get_static_data
+from tests.test_commands.utils import cli_path_join
 
 
 class TestLS:
@@ -495,7 +496,7 @@ class TestLS:
     ):
         # Setup
         sparkpool = virtual_item_factory(VirtualItemContainerType.SPARK_POOL)
-        sparkpools_path = os.path.join(
+        sparkpools_path = cli_path_join(
             workspace.full_path, str(VirtualItemContainerType.SPARK_POOL)
         )
 
@@ -542,7 +543,7 @@ class TestLS:
         managed_identity = virtual_item_factory(
             VirtualItemContainerType.MANAGED_IDENTITY
         )
-        managed_identities_path = os.path.join(
+        managed_identities_path = cli_path_join(
             workspace.full_path, str(VirtualItemContainerType.MANAGED_IDENTITY)
         )
         # Test 1: without args
@@ -590,7 +591,7 @@ class TestLS:
         managed_private_endpoint = virtual_item_factory(
             VirtualItemContainerType.MANAGED_PRIVATE_ENDPOINT
         )
-        managed_private_endpoints_path = os.path.join(
+        managed_private_endpoints_path = cli_path_join(
             workspace.full_path, str(VirtualItemContainerType.MANAGED_PRIVATE_ENDPOINT)
         )
         # Test 1: without args
@@ -643,7 +644,7 @@ class TestLS:
         external_data_share = virtual_item_factory(
             VirtualItemContainerType.EXTERNAL_DATA_SHARE
         )
-        external_data_shares_path = os.path.join(
+        external_data_shares_path = cli_path_join(
             workspace.full_path, str(VirtualItemContainerType.EXTERNAL_DATA_SHARE)
         )
         # Test 1: without args

@@ -39,7 +39,6 @@ def exec_command(args: Namespace) -> None:
         )
 
 
-# Utils
 def _can_key_contain_value(key: str, value: str) -> bool:
     if key in fab_constant.CONFIG_KEYS:
         allowed_values = fab_constant.CONFIG_KEYS[key]
@@ -60,7 +59,6 @@ def _normalize_key(key: str) -> str:
 
 
 def _set_config(key: str, value: Any, debug: bool = True) -> None:
-    # Check if path exists
     if key in (fab_constant.FAB_LOCAL_DEFINITION_LABELS,):
         if value is None:
             raise FabricCLIError(
@@ -81,7 +79,6 @@ def _set_config(key: str, value: Any, debug: bool = True) -> None:
 
     current_mode = fab_state_config.get_config(fab_constant.FAB_MODE)
 
-    # Check for Mode transition and exit
     if (
         key == fab_constant.FAB_MODE
         and current_mode == fab_constant.FAB_MODE_COMMANDLINE
@@ -92,7 +89,6 @@ def _set_config(key: str, value: Any, debug: bool = True) -> None:
 
 
 def _set_capacity(args: Namespace, value: str) -> None:
-    # Remove .Capacity from name if provided
     value = utils.remove_dot_suffix(value, ".Capacity")
 
     response = capacity_api.list_capacities(args)

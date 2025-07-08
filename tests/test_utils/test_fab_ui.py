@@ -1,4 +1,5 @@
 import json
+import platform
 from argparse import Namespace
 from enum import Enum
 from typing import Callable, Optional
@@ -16,6 +17,7 @@ from fabric_cli.utils import fab_ui as ui
 class OutputType(Enum):
     STDOUT = "stdout"
     STDERR = "stderr"
+
 
 def verify_output(capsys: pytest.CaptureFixture, output_type: OutputType) -> None:
     """Helper to verify output appears in the correct stream.
@@ -41,6 +43,10 @@ def test_get_common_style():
     assert style is not None
 
 
+@pytest.mark.skipif(
+    platform.system() == "Windows",
+    reason="Failed to run on windows with vscode - no real console",
+)
 def test_print_success(capsys):
     """Test standard print function (stdout only)."""
     with pytest.raises(AttributeError):
@@ -51,6 +57,10 @@ def test_print_success(capsys):
     verify_output(capsys, OutputType.STDOUT)
 
 
+@pytest.mark.skipif(
+    platform.system() == "Windows",
+    reason="Failed to run on windows with vscode - no real console",
+)
 def test_print_fabric_success(capsys):
     """Test fabric print function (stdout only)."""
     with pytest.raises(AttributeError):
@@ -61,6 +71,10 @@ def test_print_fabric_success(capsys):
     verify_output(capsys, OutputType.STDOUT)
 
 
+@pytest.mark.skipif(
+    platform.system() == "Windows",
+    reason="Failed to run on windows with vscode - no real console",
+)
 def test_print_grey_success(capsys):
     """Test grey print function (configurable output stream)."""
 
@@ -152,6 +166,7 @@ def test_print_progress_success(capsys):
     ui.print_progress(None)
     verify_output(capsys, OutputType.STDERR)
 
+
 def test_display_help_success(capsys):
     """Test help display function (stdout)."""
     commands = {
@@ -215,6 +230,7 @@ def test_print_entries_unix_style_success(capsys):
     ui.print_entries_unix_style(entries, fields, header=True)
     verify_output(capsys, OutputType.STDOUT)
 
+
 def test_print_error_format_text_success(mock_fab_set_state_config, capsys):
     # Setup
     mock_fab_set_state_config(constant.FAB_OUTPUT_FORMAT, "text")
@@ -226,7 +242,9 @@ def test_print_error_format_text_success(mock_fab_set_state_config, capsys):
     verify_output(capsys, OutputType.STDOUT)
 
 
-def test_print_error_format_json_success(mock_questionary_print, mock_fab_set_state_config):
+def test_print_error_format_json_success(
+    mock_questionary_print, mock_fab_set_state_config
+):
     """Test error format in JSON mode (verifies both JSON structure and output stream)."""
     # Set output format to json
     mock_fab_set_state_config(constant.FAB_OUTPUT_FORMAT, "json")
@@ -413,7 +431,7 @@ def test_print_output_format_text_success(
 def test_print_output_format_text_print_to_stdout_success(
     mock_fab_set_state_config, capsys
 ):
-    # set output format config to text 
+    # set output format config to text
     mock_fab_set_state_config(constant.FAB_OUTPUT_FORMAT, "text")
 
     # Test output with show_headers=True
@@ -421,7 +439,7 @@ def test_print_output_format_text_print_to_stdout_success(
         data=[{"name": "test1"}, {"name": "test2"}],
         status=OutputStatus.Success,
         message="Test message",
-        show_headers=True
+        show_headers=True,
     )
 
     ui.print_output_format(output_mock)
@@ -429,19 +447,21 @@ def test_print_output_format_text_print_to_stdout_success(
     verify_output(capsys, OutputType.STDOUT)
 
 
-def test_print_output_format_with_F_flag(mock_questionary_print, mock_fab_set_state_config):
+def test_print_output_format_with_F_flag(
+    mock_questionary_print, mock_fab_set_state_config
+):
     # set output format config to text
     mock_fab_set_state_config(constant.FAB_OUTPUT_FORMAT, "text")
-   
+
     # Test -F json flag overrides config
     output_mock = FabricCLIOutput(
         data=[{"name": "test1"}, {"name": "test2"}],
         status=OutputStatus.Success,
-        command="test-json", 
+        command="test-json",
         output_format_type="json",
         message="Test message",
     )
-    
+
     ui.print_output_format(output_mock)
 
     # Verify json output format

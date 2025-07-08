@@ -10,11 +10,18 @@ from fabric_cli.core.fab_types import ItemType
 from tests.test_commands.commands_parser import CLIExecutor
 from tests.test_commands.conftest import mkdir
 from tests.test_commands.data.models import EntityMetadata
+from tests.test_commands.utils import cli_path_join
 
 
 class TestMV:
     def test_mv_workspace_to_workspace_success(
-        self, workspace_factory, item_factory, mock_print_done, mock_questionary_print, cli_executor: CLIExecutor, mock_print_warning
+        self,
+        workspace_factory,
+        item_factory,
+        mock_print_done,
+        mock_questionary_print,
+        cli_executor: CLIExecutor,
+        mock_print_warning,
     ):
         # Setup
         ws1 = workspace_factory()
@@ -42,8 +49,8 @@ class TestMV:
             cli_executor.exec_command(f"mv {ws1.full_path} {ws2.full_path} --force")
 
             # Clean up - update the full path of the moved items so the factory can clean them up
-            notebook.full_path = os.path.join(ws2.full_path, notebook.name)
-            eventhouse.full_path = os.path.join(ws2.full_path, eventhouse.name)
+            notebook.full_path = cli_path_join(ws2.full_path, notebook.name)
+            eventhouse.full_path = cli_path_join(ws2.full_path, eventhouse.name)
 
             # Assert
             mock_print_done.assert_called()
@@ -76,7 +83,13 @@ class TestMV:
             )
 
     def test_mv_item_to_item_success(
-        self, workspace_factory, item_factory, mock_print_done, mock_questionary_print, cli_executor: CLIExecutor, mock_print_warning
+        self,
+        workspace_factory,
+        item_factory,
+        mock_print_done,
+        mock_questionary_print,
+        cli_executor: CLIExecutor,
+        mock_print_warning,
     ):
         # Setup
         ws1 = workspace_factory()
@@ -93,11 +106,11 @@ class TestMV:
             mock_confirm.return_value.ask.return_value = True
 
             # Execute command
-            target_path = os.path.join(ws2.full_path, notebook.name)
+            target_path = cli_path_join(ws2.full_path, notebook.name)
             cli_executor.exec_command(f"mv {notebook.full_path} {target_path} --force")
 
             # Clean up - update the full path of the moved items so the factory can clean them up
-            notebook.full_path = os.path.join(ws2.full_path, notebook.name)
+            notebook.full_path = cli_path_join(ws2.full_path, notebook.name)
 
             # Assert
             mock_print_done.assert_called()
@@ -118,7 +131,12 @@ class TestMV:
             )
 
     def test_mv_workspace_to_workspace_item_already_exists_success(
-        self, workspace_factory, item_factory, mock_print_done, mock_questionary_print, cli_executor: CLIExecutor
+        self,
+        workspace_factory,
+        item_factory,
+        mock_print_done,
+        mock_questionary_print,
+        cli_executor: CLIExecutor,
     ):
         # Setup
         ws1 = workspace_factory()
@@ -130,7 +148,7 @@ class TestMV:
         notebook2 = EntityMetadata(
             notebook1.display_name,
             notebook1.name,
-            os.path.join(ws2.full_path, notebook1.name),
+            cli_path_join(ws2.full_path, notebook1.name),
         )
         mkdir(notebook2.full_path)
 
@@ -148,7 +166,7 @@ class TestMV:
             cli_executor.exec_command(f"mv {ws1.full_path} {ws2.full_path} --force")
 
             # Clean up - update the full path of the moved items so the factory can clean them up
-            notebook1.full_path = os.path.join(ws2.full_path, notebook1.name)
+            notebook1.full_path = cli_path_join(ws2.full_path, notebook1.name)
 
             # Assert
             mock_print_done.assert_called()
@@ -189,7 +207,7 @@ class TestMV:
         notebook2 = EntityMetadata(
             notebook1.display_name,
             notebook1.name,
-            os.path.join(ws2.full_path, notebook1.name),
+            cli_path_join(ws2.full_path, notebook1.name),
         )
         mkdir(notebook2.full_path)
 
@@ -200,11 +218,11 @@ class TestMV:
         with patch("questionary.confirm") as mock_confirm:
             mock_confirm.return_value.ask.return_value = True
             # Execute command
-            target_path = os.path.join(ws2.full_path, notebook1.name)
+            target_path = cli_path_join(ws2.full_path, notebook1.name)
             cli_executor.exec_command(f"mv {notebook1.full_path} {target_path} --force")
 
             # Clean up - update the full path of the moved items so the factory can clean them up
-            notebook1.full_path = os.path.join(ws2.full_path, notebook1.name)
+            notebook1.full_path = cli_path_join(ws2.full_path, notebook1.name)
 
             # Assert
             mock_print_done.assert_called()
@@ -282,7 +300,7 @@ class TestMV:
         with patch("questionary.confirm") as mock_confirm:
             mock_confirm.return_value.ask.return_value = False
 
-            target_path = os.path.join(ws2.full_path, notebook1.name)
+            target_path = cli_path_join(ws2.full_path, notebook1.name)
             cli_executor.exec_command(f"mv {notebook1.full_path} {target_path}")
 
         # assert
@@ -295,11 +313,11 @@ class TestMV:
     #     # Setup
     #     lakehouse1 = item_factory(ItemType.LAKEHOUSE)
     #     lakehouse2 = item_factory(ItemType.LAKEHOUSE)
-    #     lakehouse1_files_full_path = os.path.join(lakehouse1.full_path, "Files")
-    #     lakehouse2_files_full_path = os.path.join(lakehouse2.full_path, "Files")
+    #     lakehouse1_files_full_path = cli_path_join(lakehouse1.full_path, "Files")
+    #     lakehouse2_files_full_path = cli_path_join(lakehouse2.full_path, "Files")
 
     #     shortcut_display_name = "testShortcut"
-    #     shortcut_full_path = os.path.join(lakehouse1_files_full_path, f"{shortcut_display_name}.Shortcut")
+    #     shortcut_full_path = cli_path_join(lakehouse1_files_full_path, f"{shortcut_display_name}.Shortcut")
     #     ln(shortcut_full_path, target=lakehouse2_files_full_path)
 
     #     # Reset mock
@@ -310,7 +328,7 @@ class TestMV:
     #         mock_confirm.return_value.ask.return_value = True
 
     #         # Execute command
-    #         new_shortcut_full_path = os.path.join(lakehouse2_files_full_path, f"{shortcut_display_name}.Shortcut")
+    #         new_shortcut_full_path = cli_path_join(lakehouse2_files_full_path, f"{shortcut_display_name}.Shortcut")
     #         mv(shortcut_full_path, new_shortcut_full_path)
 
     #         # Assert
@@ -324,7 +342,9 @@ class TestMV:
     #         ls(lakehouse1_files_full_path)
     #         assert all(shortcut_display_name not in call.args[0] for call in mock_questionary_print.mock_calls)
 
-    def test_mv_workspace_to_workspace_type_mismatch_failure(self, workspace, cli_executor: CLIExecutor, assert_fabric_cli_error):
+    def test_mv_workspace_to_workspace_type_mismatch_failure(
+        self, workspace, cli_executor: CLIExecutor, assert_fabric_cli_error
+    ):
         target_path = "My workspace.Personal"
         cli_executor.exec_command(f"mv {workspace.full_path} {target_path} --force")
 
@@ -332,21 +352,33 @@ class TestMV:
         assert_fabric_cli_error(constant.ERROR_INVALID_INPUT)
 
     # TODO: https://github.com/microsoft/fabric-cli/issues/339
-    def test_mv_workspace_to_item_type_mismatch_failure(self, workspace, item_factory, cli_executor: CLIExecutor, assert_fabric_cli_error):
+    def test_mv_workspace_to_item_type_mismatch_failure(
+        self,
+        workspace,
+        item_factory,
+        cli_executor: CLIExecutor,
+        assert_fabric_cli_error,
+    ):
         # Setup
         notebook = item_factory(ItemType.NOTEBOOK)
 
-        cli_executor.exec_command(f"mv {workspace.full_path} {notebook.full_path} --force")
+        cli_executor.exec_command(
+            f"mv {workspace.full_path} {notebook.full_path} --force"
+        )
 
         # Assert
         assert_fabric_cli_error(constant.ERROR_INVALID_INPUT)
 
-    def test_mv_item_to_item_type_mismatch_failure(self, item_factory, cli_executor: CLIExecutor, assert_fabric_cli_error):
+    def test_mv_item_to_item_type_mismatch_failure(
+        self, item_factory, cli_executor: CLIExecutor, assert_fabric_cli_error
+    ):
         # Setup
         notebook = item_factory(ItemType.NOTEBOOK)
         eventhouse = item_factory(ItemType.EVENTHOUSE)
 
-        cli_executor.exec_command(f"mv {eventhouse.full_path} {notebook.full_path} --force")
+        cli_executor.exec_command(
+            f"mv {eventhouse.full_path} {notebook.full_path} --force"
+        )
 
         # Assert
         assert_fabric_cli_error(constant.ERROR_INVALID_INPUT)

@@ -11,6 +11,7 @@ from fabric_cli.core import fab_handle_context as handle_context
 from fabric_cli.core.fab_types import ItemType, VirtualWorkspaceType
 from fabric_cli.core.hiearchy.fab_hiearchy import LocalPath, OneLakeItem
 from tests.test_commands.commands_parser import CLIExecutor
+from tests.test_commands.utils import cli_path_join
 
 
 class TestCP:
@@ -100,7 +101,7 @@ class TestCP:
             mock_confirm.return_value.ask.return_value = True
 
             # Execute command
-            to_path = os.path.join(ws2.full_path, notebook.display_name + ".Notebook")
+            to_path = cli_path_join(ws2.full_path, notebook.display_name + ".Notebook")
             cli_executor.exec_command(f"cp {notebook.full_path} {to_path}")
 
             # Assert
@@ -194,10 +195,10 @@ class TestCP:
             with open(file_path, "wb") as fp:
                 fp.write(b"Hello world!\n")
 
-            lakehouse1_onelake_full_path = os.path.join(
+            lakehouse1_onelake_full_path = cli_path_join(
                 lakehouse1.full_path, "Files", file_name
             )
-            lakehouse2_onelake_full_path = os.path.join(lakehouse2.full_path, "Files")
+            lakehouse2_onelake_full_path = cli_path_join(lakehouse2.full_path, "Files")
 
             # Reset mock
             mock_print_done.reset_mock()
@@ -226,7 +227,7 @@ class TestCP:
 
                 # Execute command on renamed file
                 renamed_file_name = "renamed_" + file_name
-                lakehouse2_onelake_full_path_rn = os.path.join(
+                lakehouse2_onelake_full_path_rn = cli_path_join(
                     lakehouse2.full_path, "Files", renamed_file_name
                 )
                 cli_executor.exec_command(
@@ -252,8 +253,8 @@ class TestCP:
         # Setup
         lakehouse1 = item_factory(ItemType.LAKEHOUSE)
         lakehouse2 = item_factory(ItemType.LAKEHOUSE)
-        lakehouse1_onelake_full_path = os.path.join(lakehouse1.full_path, "Files")
-        lakehouse2_onelake_full_path = os.path.join(lakehouse2.full_path, "Files")
+        lakehouse1_onelake_full_path = cli_path_join(lakehouse1.full_path, "Files")
+        lakehouse2_onelake_full_path = cli_path_join(lakehouse2.full_path, "Files")
 
         # Reset mock
         mock_print_done.reset_mock()
@@ -278,7 +279,7 @@ class TestCP:
     ):
         # Setup
         lakehouse = item_factory(ItemType.LAKEHOUSE)
-        lakehouse_onelake_full_path = os.path.join(lakehouse.full_path, "Files")
+        lakehouse_onelake_full_path = cli_path_join(lakehouse.full_path, "Files")
 
         # Reset mock
         mock_print_done.reset_mock()
@@ -309,7 +310,7 @@ class TestCP:
 
                 # Execute command on renamed file
                 renamed_file_name = "renamed_" + file_name
-                lakehouse_onelake_full_path_rn = os.path.join(
+                lakehouse_onelake_full_path_rn = cli_path_join(
                     lakehouse.full_path, "Files", renamed_file_name
                 )
                 cli_executor.exec_command(
@@ -337,7 +338,7 @@ class TestCP:
     ):
         # Setup
         lakehouse = item_factory(ItemType.LAKEHOUSE)
-        lakehouse_onelake_full_path = os.path.join(lakehouse.full_path, "Files")
+        lakehouse_onelake_full_path = cli_path_join(lakehouse.full_path, "Files")
         td = tempfile.TemporaryDirectory()
         # Reset mock
         mock_print_done.reset_mock()
@@ -360,7 +361,7 @@ class TestCP:
     ):
         # Setup
         lakehouse = item_factory(ItemType.LAKEHOUSE)
-        lakehouse_onelake_full_path = os.path.join(lakehouse.full_path, "Files")
+        lakehouse_onelake_full_path = cli_path_join(lakehouse.full_path, "Files")
         with tempfile.TemporaryDirectory() as td:
             file_name = "test_cp_ol2lo.txt"
             file_path = os.path.join(td, file_name)
@@ -373,7 +374,7 @@ class TestCP:
             with patch("questionary.confirm") as mock_confirm:
                 mock_confirm.return_value.ask.return_value = True
 
-                source_file_path = os.path.join(lakehouse_onelake_full_path, file_name)
+                source_file_path = cli_path_join(lakehouse_onelake_full_path, file_name)
                 # Reset mock
                 mock_print_done.reset_mock()
                 # Execute command
@@ -405,7 +406,7 @@ class TestCP:
         """Test copying a parquet file (binary format) from OneLake to local preserves binary content."""
         # Setup
         lakehouse = item_factory(ItemType.LAKEHOUSE)
-        lakehouse_onelake_full_path = os.path.join(lakehouse.full_path, "Files")
+        lakehouse_onelake_full_path = cli_path_join(lakehouse.full_path, "Files")
 
         with tempfile.TemporaryDirectory() as td:
             # Use the actual parquet file from test data
@@ -418,7 +419,7 @@ class TestCP:
             with patch("questionary.confirm") as mock_confirm:
                 mock_confirm.return_value.ask.return_value = True
 
-                source_file_path = os.path.join(lakehouse_onelake_full_path, file_name)
+                source_file_path = cli_path_join(lakehouse_onelake_full_path, file_name)
 
                 # Reset mock
                 mock_print_done.reset_mock()

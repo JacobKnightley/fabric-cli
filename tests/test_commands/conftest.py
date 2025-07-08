@@ -31,6 +31,7 @@ from tests.test_commands.processors import (
     replace_names_in_request,
     replace_names_in_response,
 )
+from tests.test_commands.utils import cli_path_join
 
 FILTER_HEADERS = [
     "authorization",
@@ -251,7 +252,7 @@ def item_factory(vcr_instance, cassette_name, workspace):
         # Use the test's specific recording file
         generated_name = generate_random_string(vcr_instance, cassette_name)
         item_name = f"{generated_name}.{type}"
-        item_path = os.path.join(path, item_name)
+        item_path = cli_path_join(path, item_name)
 
         if content_path:
             import_cmd(item_path, content_path)
@@ -288,7 +289,7 @@ def folder_factory(vcr_instance, cassette_name, workspace):
         # Use the test's specific recording file
         generated_name = generate_random_string(vcr_instance, cassette_name)
         folder_name = f"{generated_name}.Folder"
-        folder_path = os.path.join(path, folder_name)
+        folder_path = cli_path_join(path, folder_name)
 
         mkdir(folder_path)
 
@@ -325,7 +326,7 @@ def virtual_item_factory(
         """
         generated_name = generate_random_string(vcr_instance, cassette_name)
         virtual_item_name = f"{generated_name}.{str(VICMap[type])}"
-        virtual_item_path = os.path.join(workspace_path, str(type), virtual_item_name)
+        virtual_item_path = cli_path_join(workspace_path, str(type), virtual_item_name)
 
         match type:
 
@@ -350,7 +351,7 @@ def virtual_item_factory(
                 # Override name and path to contain actual name
                 generated_name = ".".join(parts[:2])
                 virtual_item_name = f"{generated_name}.{str(VICMap[type])}"
-                virtual_item_path = os.path.join(
+                virtual_item_path = cli_path_join(
                     workspace.full_path,
                     str(type),
                     virtual_item_name,
@@ -367,7 +368,7 @@ def virtual_item_factory(
             case VirtualItemContainerType.MANAGED_IDENTITY:
                 generated_name = workspace.display_name
                 virtual_item_name = f"{generated_name}.{str(VICMap[type])}"
-                virtual_item_path = os.path.join(
+                virtual_item_path = cli_path_join(
                     workspace.full_path,
                     str(type),
                     virtual_item_name,
@@ -434,7 +435,9 @@ def virtual_workspace_item_factory(vcr_instance, cassette_name):
         # Use the test's specific recording file
         generated_name = generate_random_string(vcr_instance, cassette_name)
         virtual_workspace_name = f"{generated_name}.{str(VWIMap[type])}"
-        virtual_workspace_item_path = os.path.join(str(type), virtual_workspace_name)
+        virtual_workspace_item_path = cli_path_join(
+            f"/{str(type)}", virtual_workspace_name
+        )
         params = None
 
         match type:

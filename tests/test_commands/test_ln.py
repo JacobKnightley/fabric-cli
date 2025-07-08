@@ -6,11 +6,17 @@ from fabric_cli.core import fab_constant as constant
 from fabric_cli.core import fab_handle_context as handle_context
 from fabric_cli.core.fab_types import ItemType
 from tests.test_commands.commands_parser import CLIExecutor
+from tests.test_commands.utils import cli_path_join
 
 
 class TestLN:
     def test_ln_onelake_target_success(
-        self, workspace, item_factory, mock_print_done, mock_questionary_print, cli_executor: CLIExecutor
+        self,
+        workspace,
+        item_factory,
+        mock_print_done,
+        mock_questionary_print,
+        cli_executor: CLIExecutor,
     ):
         # Setup
         lakehouse1 = item_factory(ItemType.LAKEHOUSE)
@@ -20,11 +26,13 @@ class TestLN:
         mock_print_done.reset_mock()
 
         # Act
-        shortcut_path = os.path.join(
+        shortcut_path = cli_path_join(
             lakehouse1.full_path, "Files", "testShortcut.Shortcut"
         )
-        target_path = os.path.join(lakehouse2.full_path, "Files")
-        cli_executor.exec_command(f"ln {shortcut_path} --type oneLake --target {target_path} --force")
+        target_path = cli_path_join(lakehouse2.full_path, "Files")
+        cli_executor.exec_command(
+            f"ln {shortcut_path} --type oneLake --target {target_path} --force"
+        )
 
         # Assert
         mock_print_done.assert_called_once()
@@ -38,7 +46,12 @@ class TestLN:
         # assert f'"workspaceId": "{workspace_id}"' in mock_print_done.call_args.args[0]
 
     def test_ln_onelake_input_success(
-        self, workspace, item_factory, mock_print_done, mock_questionary_print, cli_executor: CLIExecutor
+        self,
+        workspace,
+        item_factory,
+        mock_print_done,
+        mock_questionary_print,
+        cli_executor: CLIExecutor,
     ):
         # Setup
         lakehouse1 = item_factory(ItemType.LAKEHOUSE)
@@ -48,7 +61,7 @@ class TestLN:
         mock_print_done.reset_mock()
 
         # Act
-        shortcut_path = os.path.join(
+        shortcut_path = cli_path_join(
             lakehouse1.full_path, "Files", "testShortcut.Shortcut"
         )
         input = (
@@ -56,7 +69,9 @@ class TestLN:
             + f'"workspaceId":"{workspace_id}","itemId":"{lakehouse_2_id}","path":"Tables"'
             + "}"
         )
-        cli_executor.exec_command(f"ln {shortcut_path} --type oneLake --input {input} --force")
+        cli_executor.exec_command(
+            f"ln {shortcut_path} --type oneLake --input {input} --force"
+        )
 
         # Assert
         mock_print_done.assert_called_once()
@@ -69,75 +84,107 @@ class TestLN:
         # assert '"path": "Tables"' in mock_print_done.call_args.args[0]
         # assert f'"workspaceId": "{workspace_id}"' in mock_print_done.call_args.args[0]
 
-    def test_ln_in_tablemaintenance_failure(self, item_factory, cli_executor: CLIExecutor, assert_fabric_cli_error):
+    def test_ln_in_tablemaintenance_failure(
+        self, item_factory, cli_executor: CLIExecutor, assert_fabric_cli_error
+    ):
         # Setup
         lakehouse1 = item_factory(ItemType.LAKEHOUSE)
-        shortcut_path = os.path.join(
+        shortcut_path = cli_path_join(
             lakehouse1.full_path, "TableMaintenance", "shortcut.Short"
         )
 
         # Act
         input = "{}"
-        cli_executor.exec_command(f"ln {shortcut_path} --type oneLake --input {input} --force")
+        cli_executor.exec_command(
+            f"ln {shortcut_path} --type oneLake --input {input} --force"
+        )
 
         # Assert
-        assert_fabric_cli_error(constant.ERROR_INVALID_PATH, constant.WARNING_ONLY_SUPPORTED_WITHIN_FILES_AND_TABLES)
+        assert_fabric_cli_error(
+            constant.ERROR_INVALID_PATH,
+            constant.WARNING_ONLY_SUPPORTED_WITHIN_FILES_AND_TABLES,
+        )
 
-    def test_ln_in_warehouse_failure(self, item_factory, cli_executor: CLIExecutor, assert_fabric_cli_error):
+    def test_ln_in_warehouse_failure(
+        self, item_factory, cli_executor: CLIExecutor, assert_fabric_cli_error
+    ):
         # Setup
         warehouse = item_factory(ItemType.WAREHOUSE)
-        shortcut_path = os.path.join(warehouse.full_path, "Files", "shortcut.Short")
+        shortcut_path = cli_path_join(warehouse.full_path, "Files", "shortcut.Short")
 
         # Act
         input = "{}"
-        cli_executor.exec_command(f"ln {shortcut_path} --type oneLake --input {input} --force")
+        cli_executor.exec_command(
+            f"ln {shortcut_path} --type oneLake --input {input} --force"
+        )
 
         # Assert
-        assert_fabric_cli_error(constant.ERROR_INVALID_PATH, constant.WARNING_ONLY_SUPPORTED_WITHIN_LAKEHOUSE)
+        assert_fabric_cli_error(
+            constant.ERROR_INVALID_PATH,
+            constant.WARNING_ONLY_SUPPORTED_WITHIN_LAKEHOUSE,
+        )
 
-    def test_ln_no_shortcut_extension_in_path_failure(self, item_factory, cli_executor: CLIExecutor, assert_fabric_cli_error):
+    def test_ln_no_shortcut_extension_in_path_failure(
+        self, item_factory, cli_executor: CLIExecutor, assert_fabric_cli_error
+    ):
         # Setup
         lakehouse1 = item_factory(ItemType.LAKEHOUSE)
-        shortcut_path = os.path.join(lakehouse1.full_path, "Files", "shortcut.Short")
+        shortcut_path = cli_path_join(lakehouse1.full_path, "Files", "shortcut.Short")
 
         # Act
         input = "{}"
-        cli_executor.exec_command(f"ln {shortcut_path} --type oneLake --input {input} --force")
+        cli_executor.exec_command(
+            f"ln {shortcut_path} --type oneLake --input {input} --force"
+        )
 
         # Assert
         assert_fabric_cli_error(constant.ERROR_INVALID_PATH)
 
-    def test_ln_invalid_shortcut_name_failure(self, item_factory, cli_executor: CLIExecutor, assert_fabric_cli_error):
+    def test_ln_invalid_shortcut_name_failure(
+        self, item_factory, cli_executor: CLIExecutor, assert_fabric_cli_error
+    ):
         # Setup
         lakehouse1 = item_factory(ItemType.LAKEHOUSE)
-        shortcut_path = os.path.join(
+        shortcut_path = cli_path_join(
             lakehouse1.full_path, "Files", "shortcut<.Shortcut"
         )
 
         # Act
         input = "{}"
-        cli_executor.exec_command(f"ln {shortcut_path} --type oneLake --input {input} --force")
+        cli_executor.exec_command(
+            f"ln {shortcut_path} --type oneLake --input {input} --force"
+        )
 
         # Assert
         assert_fabric_cli_error(constant.ERROR_INVALID_PATH)
 
-    def test_ln_input_and_target_specified_failure(self, item_factory, cli_executor: CLIExecutor, assert_fabric_cli_error):
+    def test_ln_input_and_target_specified_failure(
+        self, item_factory, cli_executor: CLIExecutor, assert_fabric_cli_error
+    ):
         # Setup
         lakehouse1 = item_factory(ItemType.LAKEHOUSE)
-        shortcut_path = os.path.join(lakehouse1.full_path, "Files", "shortcut.Shortcut")
+        shortcut_path = cli_path_join(
+            lakehouse1.full_path, "Files", "shortcut.Shortcut"
+        )
 
         # Act
         target = "target"
         input = "{}"
-        cli_executor.exec_command(f"ln {shortcut_path} --type oneLake --input {input} --target {target} --force")
+        cli_executor.exec_command(
+            f"ln {shortcut_path} --type oneLake --input {input} --target {target} --force"
+        )
 
         # Assert
         assert_fabric_cli_error(constant.ERROR_INVALID_INPUT)
 
-    def test_ln_input_and_target_not_specified_failure(self, item_factory, cli_executor: CLIExecutor, assert_fabric_cli_error):
+    def test_ln_input_and_target_not_specified_failure(
+        self, item_factory, cli_executor: CLIExecutor, assert_fabric_cli_error
+    ):
         # Setup
         lakehouse1 = item_factory(ItemType.LAKEHOUSE)
-        shortcut_path = os.path.join(lakehouse1.full_path, "Files", "shortcut.Shortcut")
+        shortcut_path = cli_path_join(
+            lakehouse1.full_path, "Files", "shortcut.Shortcut"
+        )
 
         # Act
         cli_executor.exec_command(f"ln {shortcut_path} --type oneLake --force")
@@ -145,15 +192,21 @@ class TestLN:
         # Assert
         assert_fabric_cli_error(constant.ERROR_INVALID_INPUT)
 
-    def test_ln_target_with_non_oneLake_type_failure(self, item_factory, cli_executor: CLIExecutor, assert_fabric_cli_error):
+    def test_ln_target_with_non_oneLake_type_failure(
+        self, item_factory, cli_executor: CLIExecutor, assert_fabric_cli_error
+    ):
         # Setup
         lakehouse1 = item_factory(ItemType.LAKEHOUSE)
-        shortcut_path = os.path.join(lakehouse1.full_path, "Files", "shortcut.Shortcut")
+        shortcut_path = cli_path_join(
+            lakehouse1.full_path, "Files", "shortcut.Shortcut"
+        )
 
         # Act
         type = "amazonS3"
         target = "target"
-        cli_executor.exec_command(f"ln {shortcut_path} --type {type} --target {target} --force")
+        cli_executor.exec_command(
+            f"ln {shortcut_path} --type {type} --target {target} --force"
+        )
 
         # Assert
         assert_fabric_cli_error(constant.ERROR_INVALID_INPUT)
@@ -162,7 +215,7 @@ class TestLN:
     # def test_ln_input_is_invalid_json_failure(self, item_factory):
     #     # Setup
     #     lakehouse1 = item_factory(ItemType.LAKEHOUSE)
-    #     shortcut_path = os.path.join(lakehouse1.full_path, "Files", "shortcut.Shortcut")
+    #     shortcut_path = cli_path_join(lakehouse1.full_path, "Files", "shortcut.Shortcut")
 
     #     # Act
     #     with pytest.raises(FabricCLIError) as e:

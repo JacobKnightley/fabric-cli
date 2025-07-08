@@ -40,7 +40,6 @@ def exec_command(args: Namespace, context: Item) -> None:
             if not args.enable and args.disable:
                 args.enable = content["enabled"]
 
-            # Build the payload
             _configuration = json.loads(args.configuration)
             if "enabled" in _configuration and "configuration" in _configuration:
                 payload = args.configuration
@@ -49,7 +48,6 @@ def exec_command(args: Namespace, context: Item) -> None:
                     {"configuration": _configuration, "enabled": args.enable}
                 )
 
-        # Update the job schedule
         response = jobs_api.update_item_schedule(args, payload)
 
         if response.status_code == 200:

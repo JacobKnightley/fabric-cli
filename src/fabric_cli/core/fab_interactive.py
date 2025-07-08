@@ -21,7 +21,7 @@ class InteractiveCLI:
         self.parser.set_mode(fab_constant.FAB_MODE_INTERACTIVE)
         self.subparsers = subparsers
         self.history = InMemoryHistory()
-        self.session = PromptSession(history=self.history)
+        self.session = self.init_session(self.history)
         self.custom_style = Style(
             [
                 ("prompt", "fg:#49C5B1"),  # Prompt color, original #49C5B1
@@ -30,6 +30,9 @@ class InteractiveCLI:
                 ("input", "fg:white"),  # Input color
             ]
         )
+
+    def init_session(self, session_history: InMemoryHistory) -> PromptSession:
+        return PromptSession(history=session_history)
 
     def handle_command(self, command):
         """Process the user command."""

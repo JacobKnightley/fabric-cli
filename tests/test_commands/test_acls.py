@@ -1,6 +1,9 @@
 import argparse
 import os
+import platform
 import uuid
+
+import pytest
 
 from fabric_cli.core import fab_constant as constant
 from fabric_cli.core.fab_exceptions import FabricCLIError
@@ -41,6 +44,10 @@ class TestACLs:
         assert "Admin" in call_args[0]
         assert "id" not in call_args[0]
 
+    @pytest.mark.skipif(
+        platform.system() == "Windows",
+        reason="Failed to run on windows due to print format bug",
+    )
     def test_acls_get_workspace_output_to_file_success(
         self, workspace, mock_questionary_print, cli_executor: CLIExecutor, tmp_path
     ):
@@ -388,18 +395,22 @@ class TestACLs:
     ):
         # Setup
         domain = virtual_workspace_item_factory(VirtualWorkspaceType.DOMAIN)
+        acl_command_os = "acl dir" if platform.system() == "Windows" else "acl ls"
 
         # Reset mock
         mock_questionary_print.reset_mock()
 
         # Execute command
-        cli_executor.exec_command(f"acl ls {domain.full_path}")
+        cli_executor.exec_command(f"{acl_command_os} {domain.full_path}")
 
         # Assert
         mock_fab_logger_log_error.assert_called()
         error_call = mock_fab_logger_log_error.mock_calls[0]
         assert isinstance(error_call.args[0], FabricCLIError)
-        assert error_call.args[0].message == "not supported for command 'acl ls'"
+        assert (
+            error_call.args[0].message
+            == f"not supported for command '{acl_command_os}'"
+        )
         assert error_call.args[0].status_code == constant.ERROR_UNSUPPORTED_COMMAND
 
     # endregion

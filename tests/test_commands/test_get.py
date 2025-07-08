@@ -13,6 +13,7 @@ from fabric_cli.core.fab_types import (
 )
 from fabric_cli.core.hiearchy.fab_onelake_element import OneLakeItem
 from tests.test_commands.data.static_test_data import get_static_data
+from tests.test_commands.utils import cli_path_join
 
 
 class TestGet:
@@ -157,10 +158,10 @@ class TestGet:
         workspace_id = _get_id(workspace.full_path, mock_questionary_print)
         lakehouse_2_id = _get_id(lakehouse2.full_path, mock_questionary_print)
 
-        shortcut_path = os.path.join(
+        shortcut_path = cli_path_join(
             lakehouse1.full_path, "Files", "testShortcut.Shortcut"
         )
-        target_path = os.path.join(lakehouse2.full_path, "Files")
+        target_path = cli_path_join(lakehouse2.full_path, "Files")
         ln(shortcut_path, target=target_path)
 
         mock_questionary_print.reset_mock()

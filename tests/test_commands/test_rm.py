@@ -22,6 +22,7 @@ from fabric_cli.core.fab_types import ItemType, VirtualItemContainerType
 from tests.test_commands.data.models import EntityMetadata
 from tests.test_commands.data.static_test_data import get_static_data
 from tests.test_commands.processors import generate_random_string
+from tests.test_commands.utils import cli_path_join
 
 
 class TestRM:
@@ -322,7 +323,7 @@ class TestRM:
     # ):
     #     # Setup
     #     lakehouse = item_factory(ItemType.LAKEHOUSE)
-    #     onelake_path = os.path.join(lakehouse.full_path, "Files", "new_table")
+    #     onelake_path = cli_path_join(lakehouse.full_path, "Files", "new_table")
     #     onelake = EntityMetadata("new_table", "new_table", onelake_path)
     #     mkdir(onelake.full_path)
     #     mock_questionary_print.reset_mock()
@@ -361,7 +362,7 @@ class TestRM:
         # Setup
         sparkpool_display_name = generate_random_string(vcr_instance, cassette_name)
         sparkpool_name = f"{sparkpool_display_name}.SparkPool"
-        sparkpool_full_path = os.path.join(
+        sparkpool_full_path = cli_path_join(
             workspace.full_path, ".sparkpools", sparkpool_name
         )
         sparkpool = EntityMetadata(
@@ -813,7 +814,7 @@ def _assert_found(full_path: str):
 def set_entity_metadata(vcr_instance, cassette_name, type, path=""):
     display_name = generate_random_string(vcr_instance, cassette_name)
     name = f"{display_name}.{type}"
-    full_path = os.path.join(path, name)
+    full_path = cli_path_join(path, name)
     entity = EntityMetadata(display_name, name, full_path)
 
     return entity

@@ -1,6 +1,7 @@
 import argparse
 import json
 import os
+
 import re
 import time
 from unittest.mock import patch
@@ -27,6 +28,7 @@ from fabric_cli.core.fab_types import (
 from tests.test_commands.data.models import EntityMetadata
 from tests.test_commands.data.static_test_data import get_static_data
 from tests.test_commands.processors import generate_random_string
+from tests.test_commands.utils import cli_path_join
 
 
 class TestMkdir:
@@ -60,7 +62,7 @@ class TestMkdir:
         paginatedReport_name = (
             f"{paginatedReport_display_name}.{ItemType.PAGINATED_REPORT}"
         )
-        paginatedReport_full_path = os.path.join(
+        paginatedReport_full_path = cli_path_join(
             workspace.full_path, paginatedReport_name
         )
         paginatedReport = EntityMetadata(
@@ -86,7 +88,7 @@ class TestMkdir:
         upsert_item_to_cache,
     ):
         lakehouse_display_name = generate_random_string(vcr_instance, cassette_name)
-        lakehouse_full_path = os.path.join(
+        lakehouse_full_path = cli_path_join(
             workspace.full_path, f"{lakehouse_display_name}.{ItemType.LAKEHOUSE}"
         )
 
@@ -126,7 +128,7 @@ class TestMkdir:
         mock_print_done.reset_mock()
         upsert_item_to_cache.reset_mock()
         kqldatabase_display_name = generate_random_string(vcr_instance, cassette_name)
-        kqldatabase_full_path = os.path.join(
+        kqldatabase_full_path = cli_path_join(
             workspace.full_path, f"{kqldatabase_display_name}.{ItemType.KQL_DATABASE}"
         )
 
@@ -161,7 +163,7 @@ class TestMkdir:
     ):
         # Setup
         kqldatabase_display_name = generate_random_string(vcr_instance, cassette_name)
-        kqldatabase_full_path = os.path.join(
+        kqldatabase_full_path = cli_path_join(
             workspace.full_path, f"{kqldatabase_display_name}.{ItemType.KQL_DATABASE}"
         )
 
@@ -346,7 +348,7 @@ class TestMkdir:
         lakehouse = item_factory(ItemType.LAKEHOUSE)
         mock_print_done.reset_mock()
         onelake_display_name = generate_random_string(vcr_instance, cassette_name)
-        onelake_full_path = os.path.join(
+        onelake_full_path = cli_path_join(
             lakehouse.full_path, "Files", f"{onelake_display_name}"
         )
 
@@ -368,7 +370,7 @@ class TestMkdir:
     ):
         # Setup
         lakehouse = item_factory(ItemType.LAKEHOUSE)
-        onelake_full_path = os.path.join(
+        onelake_full_path = cli_path_join(
             lakehouse.full_path, "Tables", "InvalidOnelake"
         )
 
@@ -383,7 +385,9 @@ class TestMkdir:
     ):
         # Setup
         warehouse = item_factory(ItemType.WAREHOUSE)
-        onelake_full_path = os.path.join(warehouse.full_path, "Files", "InvalidOnelake")
+        onelake_full_path = cli_path_join(
+            warehouse.full_path, "Files", "InvalidOnelake"
+        )
 
         # Execute command
         cli_executor.exec_command(f"mkdir {onelake_full_path}")
@@ -397,7 +401,7 @@ class TestMkdir:
     ):
         # Setup
         lakehouse = item_factory(ItemType.LAKEHOUSE)
-        onelake_full_path = os.path.join(
+        onelake_full_path = cli_path_join(
             lakehouse.full_path,
             "Filesfolder",
         )
@@ -413,7 +417,7 @@ class TestMkdir:
     ):
         # Setup
         lakehouse = item_factory(ItemType.LAKEHOUSE)
-        onelake_full_path = os.path.join(
+        onelake_full_path = cli_path_join(
             lakehouse.full_path,
             "Files",
         )
@@ -439,7 +443,7 @@ class TestMkdir:
     ):
         # Setup
         sparkpool_display_name = generate_random_string(vcr_instance, cassette_name)
-        sparkpool_full_path = os.path.join(
+        sparkpool_full_path = cli_path_join(
             workspace.full_path, ".sparkpools", sparkpool_display_name + ".SparkPool"
         )
 
@@ -478,7 +482,7 @@ class TestMkdir:
     ):
         # Setup
         sparkpool_display_name = generate_random_string(vcr_instance, cassette_name)
-        sparkpool_full_path = os.path.join(
+        sparkpool_full_path = cli_path_join(
             workspace.full_path, ".sparkpools", sparkpool_display_name + ".SparkPool"
         )
 
@@ -515,7 +519,7 @@ class TestMkdir:
     ):
         # Setup
         sparkpool_display_name = generate_random_string(vcr_instance, cassette_name)
-        sparkpool_full_path = os.path.join(
+        sparkpool_full_path = cli_path_join(
             workspace.full_path, ".sparkpools", sparkpool_display_name + ".SparkPool"
         )
 
@@ -557,7 +561,7 @@ class TestMkdir:
     ):
         # Setup
         sparkpool_display_name = generate_random_string(vcr_instance, cassette_name)
-        sparkpool_full_path = os.path.join(
+        sparkpool_full_path = cli_path_join(
             workspace.full_path, ".sparkpools", sparkpool_display_name + ".SparkPool"
         )
 
@@ -620,7 +624,7 @@ class TestMkdir:
         )
         state_config.set_config(constant.FAB_DEFAULT_AZ_SUBSCRIPTION_ID, "")
         capacity_display_name = "invalidcapacity"
-        capacity_full_path = os.path.join(
+        capacity_full_path = cli_path_join(
             ".capacities", capacity_display_name + ".Capacity"
         )
 
@@ -640,7 +644,7 @@ class TestMkdir:
     ):
         # Setup
         capacity_display_name = "capacityNoParams"
-        capacity_full_path = os.path.join(
+        capacity_full_path = cli_path_join(
             ".capacities", capacity_display_name + ".Capacity"
         )
 
@@ -664,7 +668,7 @@ class TestMkdir:
         state_config.set_config(constant.FAB_DEFAULT_AZ_SUBSCRIPTION_ID, "placeholder")
         state_config.set_config(constant.FAB_DEFAULT_AZ_RESOURCE_GROUP, "")
         capacity_display_name = "invalidcapacity"
-        capacity_full_path = os.path.join(
+        capacity_full_path = cli_path_join(
             ".capacities", capacity_display_name + ".Capacity"
         )
 
@@ -699,7 +703,7 @@ class TestMkdir:
         state_config.set_config(constant.FAB_DEFAULT_AZ_RESOURCE_GROUP, "placeholder")
         state_config.set_config(constant.FAB_DEFAULT_AZ_LOCATION, "")
         capacity_display_name = "invalidcapacity"
-        capacity_full_path = os.path.join(
+        capacity_full_path = cli_path_join(
             ".capacities", capacity_display_name + ".Capacity"
         )
 
@@ -739,7 +743,7 @@ class TestMkdir:
         state_config.set_config(constant.FAB_DEFAULT_AZ_LOCATION, "placeholder")
         state_config.set_config(constant.FAB_DEFAULT_AZ_ADMIN, "")
         capacity_display_name = "invalidcapacity"
-        capacity_full_path = os.path.join(
+        capacity_full_path = cli_path_join(
             ".capacities", capacity_display_name + ".Capacity"
         )
 
@@ -772,7 +776,7 @@ class TestMkdir:
     ):
         # Setup
         capacity_display_name = generate_random_string(vcr_instance, cassette_name)
-        capacity_full_path = os.path.join(
+        capacity_full_path = cli_path_join(
             ".capacities", capacity_display_name + ".Capacity"
         )
 
@@ -808,7 +812,7 @@ class TestMkdir:
     ):
         # Setup
         capacity_display_name = generate_random_string(vcr_instance, cassette_name)
-        capacity_full_path = os.path.join(
+        capacity_full_path = cli_path_join(
             ".capacities", capacity_display_name + ".Capacity"
         )
 
@@ -838,7 +842,7 @@ class TestMkdir:
     ):
         # Setup
         capacity_display_name = "ca"
-        capacity_full_path = os.path.join(
+        capacity_full_path = cli_path_join(
             ".capacities", capacity_display_name + ".Capacity"
         )
 
@@ -856,7 +860,7 @@ class TestMkdir:
     ):
         # Setup
         capacity_display_name = "c" * 64
-        capacity_full_path = os.path.join(
+        capacity_full_path = cli_path_join(
             ".capacities", capacity_display_name + ".Capacity"
         )
 
@@ -874,7 +878,7 @@ class TestMkdir:
     ):
         # Setup
         capacity_display_name = "CapaciTy"
-        capacity_full_path = os.path.join(
+        capacity_full_path = cli_path_join(
             ".capacities", capacity_display_name + ".Capacity"
         )
 
@@ -901,7 +905,7 @@ class TestMkdir:
     ):
         # Setup
         domain_display_name = generate_random_string(vcr_instance, cassette_name)
-        domain_full_path = os.path.join(".domains", domain_display_name + ".Domain")
+        domain_full_path = cli_path_join(".domains", domain_display_name + ".Domain")
 
         # Execute command
         cli_executor.exec_command(f"mkdir {domain_full_path}")
@@ -935,7 +939,7 @@ class TestMkdir:
         mock_print_done.reset_mock()
         upsert_domain_to_cache.reset_mock()
         domain_display_name = generate_random_string(vcr_instance, cassette_name)
-        domain_full_path = os.path.join(".domains", domain_display_name + ".Domain")
+        domain_full_path = cli_path_join(".domains", domain_display_name + ".Domain")
 
         # Execute command
         cli_executor.exec_command(
@@ -966,7 +970,7 @@ class TestMkdir:
     ):
 
         domain_display_name = "domainNoParams"
-        domain_full_path = os.path.join(".domains", domain_display_name + ".Domain")
+        domain_full_path = cli_path_join(".domains", domain_display_name + ".Domain")
 
         # with params=[] we simulate -P without args
         cli_executor.exec_command(f"mkdir {domain_full_path} -P")
@@ -1005,7 +1009,7 @@ class TestMkdir:
             vcr_instance, cassette_name
         )
         type = VirtualItemContainerType.MANAGED_IDENTITY
-        managed_identity_full_path = os.path.join(
+        managed_identity_full_path = cli_path_join(
             workspace.full_path,
             str(type),
             f"{managed_identity_display_name}.{str(VICMap[type])}",
@@ -1023,7 +1027,7 @@ class TestMkdir:
         spy_provision_managed_identity.assert_called_once()
 
         # Cleanup
-        managed_identity_full_path = os.path.join(
+        managed_identity_full_path = cli_path_join(
             workspace.full_path,
             str(type),
             f"{workspace.display_name}.{str(VICMap[type])}",
@@ -1049,7 +1053,7 @@ class TestMkdir:
             vcr_instance, cassette_name
         )
         type = VirtualItemContainerType.MANAGED_PRIVATE_ENDPOINT
-        managed_private_endpoint_full_path = os.path.join(
+        managed_private_endpoint_full_path = cli_path_join(
             workspace.full_path,
             str(type),
             f"{managed_private_endpoint_display_name}.{str(VICMap[type])}",
@@ -1096,7 +1100,7 @@ class TestMkdir:
             vcr_instance, cassette_name
         )
         type = VirtualItemContainerType.MANAGED_PRIVATE_ENDPOINT
-        managed_private_endpoint_full_path = os.path.join(
+        managed_private_endpoint_full_path = cli_path_join(
             workspace.full_path,
             str(type),
             f"{managed_private_endpoint_display_name}.{str(VICMap[type])}",
@@ -1146,7 +1150,7 @@ class TestMkdir:
             vcr_instance, cassette_name
         )
         type = VirtualItemContainerType.MANAGED_PRIVATE_ENDPOINT
-        managed_private_endpoint_full_path = os.path.join(
+        managed_private_endpoint_full_path = cli_path_join(
             workspace.full_path,
             str(type),
             f"{managed_private_endpoint_display_name}.{str(VICMap[type])}",
@@ -1180,7 +1184,7 @@ class TestMkdir:
         mock_print_done.reset_mock()
         eds_display_name = generate_random_string(vcr_instance, cassette_name)
         type = VirtualItemContainerType.EXTERNAL_DATA_SHARE
-        eds_full_path = os.path.join(
+        eds_full_path = cli_path_join(
             workspace.full_path, str(type), f"{eds_display_name}.{str(VICMap[type])}"
         )
 
@@ -1206,7 +1210,7 @@ class TestMkdir:
         parts = eds_long_name.split(".")
 
         generated_name = ".".join(parts[:2])
-        eds_full_path = os.path.join(
+        eds_full_path = cli_path_join(
             workspace.full_path, str(type), f"{generated_name}.{str(VICMap[type])}"
         )
 
@@ -1228,7 +1232,7 @@ class TestMkdir:
         # Setup
         eds_display_name = generate_random_string(vcr_instance, cassette_name)
         type = VirtualItemContainerType.EXTERNAL_DATA_SHARE
-        eds_full_path = os.path.join(
+        eds_full_path = cli_path_join(
             workspace.full_path, str(type), f"{eds_display_name}.{str(VICMap[type])}"
         )
 
@@ -1253,7 +1257,7 @@ class TestMkdir:
         cassette_name,
     ):
         connection_display_name = generate_random_string(vcr_instance, cassette_name)
-        connection_full_path = os.path.join(
+        connection_full_path = cli_path_join(
             ".connections", connection_display_name + ".Connection"
         )
 
@@ -1292,7 +1296,9 @@ class TestMkdir:
     ):
         # Setup
         gateway_display_name = generate_random_string(vcr_instance, cassette_name)
-        gateway_full_path = os.path.join(".gateways", gateway_display_name + ".Gateway")
+        gateway_full_path = cli_path_join(
+            ".gateways", gateway_display_name + ".Gateway"
+        )
         mkdir(
             gateway_full_path,
             params=[
@@ -1300,7 +1306,7 @@ class TestMkdir:
             ],
         )
         connection_display_name = generate_random_string(vcr_instance, cassette_name)
-        connection_full_path = os.path.join(
+        connection_full_path = cli_path_join(
             ".connections", connection_display_name + ".Connection"
         )
 
@@ -1338,7 +1344,7 @@ class TestMkdir:
     ):
         # Setup
         connection_display_name = "connectionNoRequiredParams"
-        capacity_full_path = os.path.join(
+        capacity_full_path = cli_path_join(
             ".connections", connection_display_name + ".Connection"
         )
 
@@ -1364,7 +1370,9 @@ class TestMkdir:
     ):
         # Setup
         gateway_display_name = generate_random_string(vcr_instance, cassette_name)
-        gateway_full_path = os.path.join(".gateways", gateway_display_name + ".Gateway")
+        gateway_full_path = cli_path_join(
+            ".gateways", gateway_display_name + ".Gateway"
+        )
 
         # Execute command
         cli_executor.exec_command(
@@ -1401,7 +1409,9 @@ class TestMkdir:
     ):
         # Setup
         gateway_display_name = "getewaysNoRequiredParams"
-        gateway_full_path = os.path.join(".gateways", gateway_display_name + ".Gateway")
+        gateway_full_path = cli_path_join(
+            ".gateways", gateway_display_name + ".Gateway"
+        )
 
         # Execute command
         # with params=[] we simulate -P without args
@@ -1495,7 +1505,7 @@ class TestMkdir:
     def test_mkdir_folder_success(self, workspace, cli_executor, mock_print_done):
         # Setup
         folder_display_name = "folder"
-        folder_full_path = os.path.join(workspace.full_path, folder_display_name)
+        folder_full_path = cli_path_join(workspace.full_path, folder_display_name)
 
         # Execute command
         cli_executor.exec_command(f"mkdir {folder_full_path}")
@@ -1512,9 +1522,9 @@ class TestMkdir:
     ):
         # Setup
         folder_name = f"{generate_random_string(vcr_instance, cassette_name)}.Folder"
-        folder_full_path = os.path.join(workspace.full_path, folder_name)
+        folder_full_path = cli_path_join(workspace.full_path, folder_name)
         subfolder_name = f"{generate_random_string(vcr_instance, cassette_name)}.Folder"
-        subfolder_full_path = os.path.join(folder_full_path, subfolder_name)
+        subfolder_full_path = cli_path_join(folder_full_path, subfolder_name)
 
         # Execute command
         cli_executor.exec_command(f"mkdir {folder_full_path}")

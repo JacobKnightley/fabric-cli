@@ -20,6 +20,7 @@ from fabric_cli.core.fab_types import (
 )
 from fabric_cli.core.hiearchy.fab_onelake_element import OneLakeItem
 from tests.test_commands.data.models import EntityMetadata
+from tests.test_commands.utils import cli_path_join
 
 
 class TestSET:
@@ -503,10 +504,10 @@ class TestSET:
         lakehouse1 = item_factory(ItemType.LAKEHOUSE)
         lakehouse2 = item_factory(ItemType.LAKEHOUSE)
 
-        shortcut_path = os.path.join(
+        shortcut_path = cli_path_join(
             lakehouse1.full_path, "Files", "testShortcut.Shortcut"
         )
-        target_path = os.path.join(lakehouse2.full_path, "Files")
+        target_path = cli_path_join(lakehouse2.full_path, "Files")
         ln(shortcut_path, target=target_path)
 
         shortcut = EntityMetadata(
@@ -538,10 +539,10 @@ class TestSET:
     #     lakehouse1 = item_factory(ItemType.LAKEHOUSE)
     #     lakehouse2 = item_factory(ItemType.LAKEHOUSE)
 
-    #     shortcut_path = os.path.join(
+    #     shortcut_path = cli_path_join(
     #         lakehouse1.full_path, "Files", "testShortcut.Shortcut"
     #     )
-    #     target_path = os.path.join(lakehouse2.full_path, "Files")
+    #     target_path = cli_path_join(lakehouse2.full_path, "Files")
     #     ln(shortcut_path, target=target_path)
 
     #     shortcut = EntityMetadata(
