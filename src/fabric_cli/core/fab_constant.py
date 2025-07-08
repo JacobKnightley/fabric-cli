@@ -92,6 +92,7 @@ FAB_MODE_COMMANDLINE = "command_line"
 # CLI settings
 FAB_MODE = "mode"
 FAB_CACHE_ENABLED = "cache_enabled"
+FAB_CONTEXT_PERSISTENCE_ENABLED = "context_persistence_enabled"
 FAB_DEBUG_ENABLED = "debug_enabled"
 FAB_ENCRYPTION_FALLBACK_ENABLED = "encryption_fallback_enabled"
 FAB_SHOW_HIDDEN = "show_hidden"
@@ -109,6 +110,7 @@ FAB_FOLDER_SUPPORT = "folder_support"
 
 CONFIG_KEYS = {
     FAB_CACHE_ENABLED: ["false", "true"],
+    FAB_CONTEXT_PERSISTENCE_ENABLED: ["false", "true"],
     FAB_DEBUG_ENABLED: ["false", "true"],
     FAB_ENCRYPTION_FALLBACK_ENABLED: ["false", "true"],
     FAB_JOB_CANCEL_ONTIMEOUT: ["false", "true"],
@@ -130,6 +132,7 @@ CONFIG_KEYS = {
 CONFIG_DEFAULT_VALUES = {
     FAB_MODE: FAB_MODE_COMMANDLINE,
     FAB_CACHE_ENABLED: "true",
+    FAB_CONTEXT_PERSISTENCE_ENABLED: "false",
     FAB_JOB_CANCEL_ONTIMEOUT: "true",
     FAB_DEBUG_ENABLED: "false",
     FAB_SHOW_HIDDEN: "false",
@@ -202,6 +205,7 @@ ERROR_ALREADY_RUNNING = "AlreadyRunning"
 ERROR_AUTHENTICATION_FAILED = "AuthenticationFailed"
 ERROR_BAD_REQUEST = "BadRequest"
 ERROR_CONFLICT = "Conflict"
+ERROR_CONTEXT_LOAD_FAILED = "ContextLoadFailed"
 ERROR_DUPLICATE_GATEWAY_NAME = "DuplicateGatewayName"
 ERROR_ENCRYPTION_FAILED = "EncryptionFailed"
 ERROR_FORBIDDEN = "Forbidden"

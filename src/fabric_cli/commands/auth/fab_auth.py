@@ -4,7 +4,6 @@
 from argparse import Namespace
 from typing import Any, Optional
 
-
 from fabric_cli.core import fab_constant, fab_logger, fab_state_config
 from fabric_cli.core.fab_auth import FabAuth
 from fabric_cli.core.fab_context import Context
@@ -24,6 +23,9 @@ def init(args: Namespace) -> Any:
     ]
 
     utils_mem_store.clear_caches()
+
+    # Clean up stale context files when logging in
+    Context().cleanup_context_files(cleanup_all_stale=True, cleanup_current=False)
 
     if args.identity:
         FabAuth().set_access_mode("managed_identity")
@@ -183,7 +185,7 @@ def init(args: Namespace) -> Any:
 def logout(args: Namespace) -> None:
     FabAuth().logout()
 
-    # Clear cache and context
+    # Clear cache and context including current and stale context files
     utils_mem_store.clear_caches()
     Context().reset_context()
 

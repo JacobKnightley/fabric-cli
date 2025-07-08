@@ -1,0 +1,35 @@
+#!/usr/bin/env python3
+"""
+Test script for verifying multiple session isolation with different PPIDs.
+This script is executed as a subprocess to test context file isolation between sessions.
+"""
+import os
+import sys
+
+# Add the src directory to the path so we can import fabric_cli modules
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(__file__))), "src"))
+
+from fabric_cli.core.fab_context import Context
+from fabric_cli.core import fab_state_config
+
+def main():
+    # Get the config directory from command line argument
+    config_dir = sys.argv[1] if len(sys.argv) > 1 else "/tmp/test_fab_sessions"
+    
+    # Mock the config location to use a temp directory
+    import fabric_cli.core.fab_state_config as fsc
+    fsc.config_location = lambda: config_dir
+    
+    # Create contexts from two different "sessions" (processes)
+    context = Context()
+    ppid = os.getppid()
+    expected_file = f"context-{ppid}.json"
+    
+    print(f"PPID: {ppid}")
+    print(f"Context file: {os.path.basename(context._context_file)}")
+    print(f"Expected: {expected_file}")
+    assert expected_file in context._context_file
+    print("SUCCESS")
+
+if __name__ == "__main__":
+    main()

@@ -8,8 +8,8 @@ from typing import Any
 
 from fabric_cli.client import fab_api_capacity as capacity_api
 from fabric_cli.core import fab_constant, fab_state_config
-from fabric_cli.errors import ErrorMessages
 from fabric_cli.core.fab_exceptions import FabricCLIError
+from fabric_cli.errors import ErrorMessages
 from fabric_cli.utils import fab_ui as utils_ui
 from fabric_cli.utils import fab_util as utils
 
@@ -78,6 +78,12 @@ def _set_config(key: str, value: Any, debug: bool = True) -> None:
         utils_ui.print_done(f"Configuration '{key}' set to '{value}'")
 
     current_mode = fab_state_config.get_config(fab_constant.FAB_MODE)
+
+    # Clean up context files when changing mode
+    if key == fab_constant.FAB_MODE:
+        from fabric_cli.core.fab_context import Context
+
+        Context().cleanup_context_files(cleanup_all_stale=True, cleanup_current=True)
 
     if (
         key == fab_constant.FAB_MODE
