@@ -11,7 +11,7 @@ interactions:
       Content-Type:
       - application/json
       User-Agent:
-      - ms-fabric-cli-test/0.1.10
+      - ms-fabric-cli-test/1.0.0
     method: GET
     uri: https://api.fabric.microsoft.com/v1/admin/domains
   response:
@@ -61,11 +61,11 @@ interactions:
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Tue, 22 Apr 2025 10:29:59 GMT
+      - Tue, 08 Jul 2025 06:24:46 GMT
       Pragma:
       - no-cache
       RequestId:
-      - 53606660-8c9c-4bac-be1e-29fc5c4c6db9
+      - 1614af87-88ca-46a1-96f7-47e74f5832bc
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -93,12 +93,12 @@ interactions:
       Content-Type:
       - application/json
       User-Agent:
-      - ms-fabric-cli-test/0.1.10
+      - ms-fabric-cli-test/1.0.0
     method: POST
     uri: https://api.fabric.microsoft.com/v1/admin/domains
   response:
     body:
-      string: '{"id": "3bbfb93a-2a01-41c2-9157-b20c3062d548", "displayName": "fabcli000001",
+      string: '{"id": "47d787cc-d1bd-4aed-8b6a-4407921ee531", "displayName": "fabcli000001",
         "description": "", "contributorsScope": "AllTenant"}'
     headers:
       Access-Control-Expose-Headers:
@@ -108,17 +108,17 @@ interactions:
       Content-Encoding:
       - gzip
       Content-Length:
-      - '133'
+      - '131'
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Tue, 22 Apr 2025 10:30:00 GMT
+      - Tue, 08 Jul 2025 06:24:46 GMT
       Location:
-      - https://api.fabric.microsoft.com/v1/admin/domains/3bbfb93a-2a01-41c2-9157-b20c3062d548
+      - https://api.fabric.microsoft.com/v1/admin/domains/47d787cc-d1bd-4aed-8b6a-4407921ee531
       Pragma:
       - no-cache
       RequestId:
-      - fb9bc18c-8cf4-45c0-a27c-d18e1e9ed744
+      - 0526b44e-bcc9-4247-b3c7-8bc13bf2b4b7
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -144,7 +144,7 @@ interactions:
       Content-Type:
       - application/json
       User-Agent:
-      - ms-fabric-cli-test/0.1.10
+      - ms-fabric-cli-test/1.0.0
     method: GET
     uri: https://api.fabric.microsoft.com/v1/admin/domains
   response:
@@ -181,7 +181,7 @@ interactions:
         {"id": "a6b570b9-7e26-45b7-8d8d-3ac2025b38ed", "displayName": "fabcliaggpubcjym",
         "description": "", "contributorsScope": "AllTenant"}, {"id": "7cd10f45-ef5d-4205-89cb-79c7da378632",
         "displayName": "fabcli7f09iukylc", "description": "", "contributorsScope":
-        "AllTenant"}, {"id": "3bbfb93a-2a01-41c2-9157-b20c3062d548", "displayName":
+        "AllTenant"}, {"id": "47d787cc-d1bd-4aed-8b6a-4407921ee531", "displayName":
         "fabcli000001", "description": "", "contributorsScope": "AllTenant"}]}'
     headers:
       Access-Control-Expose-Headers:
@@ -195,11 +195,11 @@ interactions:
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Tue, 22 Apr 2025 10:30:01 GMT
+      - Tue, 08 Jul 2025 06:24:45 GMT
       Pragma:
       - no-cache
       RequestId:
-      - 52baa395-20f7-4cbf-8bc4-8fb5cd68281a
+      - d47739c9-606a-43c9-91d8-7bb9f4ebbe74
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -225,7 +225,7 @@ interactions:
       Content-Type:
       - application/json
       User-Agent:
-      - ms-fabric-cli-test/0.1.10
+      - ms-fabric-cli-test/1.0.0
     method: GET
     uri: https://api.fabric.microsoft.com/v1/admin/domains
   response:
@@ -262,7 +262,7 @@ interactions:
         {"id": "a6b570b9-7e26-45b7-8d8d-3ac2025b38ed", "displayName": "fabcliaggpubcjym",
         "description": "", "contributorsScope": "AllTenant"}, {"id": "7cd10f45-ef5d-4205-89cb-79c7da378632",
         "displayName": "fabcli7f09iukylc", "description": "", "contributorsScope":
-        "AllTenant"}, {"id": "3bbfb93a-2a01-41c2-9157-b20c3062d548", "displayName":
+        "AllTenant"}, {"id": "47d787cc-d1bd-4aed-8b6a-4407921ee531", "displayName":
         "fabcli000001", "description": "", "contributorsScope": "AllTenant"}]}'
     headers:
       Access-Control-Expose-Headers:
@@ -276,11 +276,11 @@ interactions:
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Tue, 22 Apr 2025 10:30:01 GMT
+      - Tue, 08 Jul 2025 06:24:46 GMT
       Pragma:
       - no-cache
       RequestId:
-      - 391fcd61-c527-41ba-ab76-a54060620d35
+      - 2cf88875-8beb-4e5c-9863-340057ba4fe2
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -308,9 +308,9 @@ interactions:
       Content-Type:
       - application/json
       User-Agent:
-      - ms-fabric-cli-test/0.1.10
+      - ms-fabric-cli-test/1.0.0
     method: DELETE
-    uri: https://api.fabric.microsoft.com/v1/admin/domains/3bbfb93a-2a01-41c2-9157-b20c3062d548
+    uri: https://api.fabric.microsoft.com/v1/admin/domains/47d787cc-d1bd-4aed-8b6a-4407921ee531
   response:
     body:
       string: ''
@@ -326,11 +326,11 @@ interactions:
       Content-Type:
       - application/octet-stream
       Date:
-      - Tue, 22 Apr 2025 10:30:01 GMT
+      - Tue, 08 Jul 2025 06:24:46 GMT
       Pragma:
       - no-cache
       RequestId:
-      - ea0189bf-e78f-494c-89ae-0360be523d3f
+      - 9292b539-abe1-4e7f-bed2-a3f026a6d94b
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:

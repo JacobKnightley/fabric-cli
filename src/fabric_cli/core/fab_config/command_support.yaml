@@ -26,8 +26,18 @@ commands:
           - semantic_model
           - environment
           - dashboard
-      set:
       rm:
+        supported_elements:
+          - workspace
+        supported_items:
+          - gateway
+          - connection
+      set:
+        supported_elements:
+          - workspace
+        supported_items:
+          - gateway
+          - connection
   
   job:
     supported_items:

@@ -1,4 +1,4 @@
-import argparse
+import json
 import os
 import platform
 import uuid
@@ -186,11 +186,7 @@ class TestACLs:
         cli_executor.exec_command(f"acl get {domain.full_path}")
 
         # Assert
-        mock_fab_logger_log_error.assert_called()
-        error_call = mock_fab_logger_log_error.mock_calls[0]
-        assert isinstance(error_call.args[0], FabricCLIError)
-        assert error_call.args[0].message == "not supported for command 'acl get'"
-        assert error_call.args[0].status_code == constant.ERROR_UNSUPPORTED_COMMAND
+        _validate_unsupported_command_failure(mock_fab_logger_log_error, "get")
 
     # endregion
     def test_acls_get_onelake_failure(
@@ -221,8 +217,9 @@ class TestACLs:
     ):
         # Setup
         role = "member"
+        spn_id = get_static_data().service_principal.id
         cli_executor.exec_command(
-            f"acl set {workspace.full_path} --identity {get_static_data().service_principal.id} --role {role} --force"
+            f"acl set {workspace.full_path} --identity {spn_id} --role {role} --force"
         )
 
         # Execute command
@@ -248,9 +245,7 @@ class TestACLs:
         )
 
         # Clean up
-        cli_executor.exec_command(
-            f"acl rm {workspace.full_path} --identity {get_static_data().service_principal.id} --force"
-        )
+        _cleanup_acl(cli_executor, workspace.full_path, spn_id)
 
     def test_acls_ls_workspace_long_success(
         self,
@@ -404,14 +399,7 @@ class TestACLs:
         cli_executor.exec_command(f"{acl_command_os} {domain.full_path}")
 
         # Assert
-        mock_fab_logger_log_error.assert_called()
-        error_call = mock_fab_logger_log_error.mock_calls[0]
-        assert isinstance(error_call.args[0], FabricCLIError)
-        assert (
-            error_call.args[0].message
-            == f"not supported for command '{acl_command_os}'"
-        )
-        assert error_call.args[0].status_code == constant.ERROR_UNSUPPORTED_COMMAND
+        _validate_unsupported_command_failure(mock_fab_logger_log_error, "ls")
 
     # endregion
 
@@ -424,23 +412,22 @@ class TestACLs:
     ):
         # Execute command
         sp_id = get_static_data().service_principal.id
-        role = "member"
+        role = "Member"
         cli_executor.exec_command(
             f"acl set {workspace.full_path} --identity {sp_id} --role {role} --force"
         )
 
         # Assert
-        cli_executor.exec_command(f"acl get {workspace.full_path} --query .")
-        call_args, _ = mock_questionary_print.call_args
-        mock_questionary_print.assert_called()
-
-        assert sp_id in call_args[0]
-        assert "ServicePrincipal" in call_args[0]
+        _validate_role_added(
+            mock_questionary_print,
+            cli_executor,
+            workspace.full_path,
+            sp_id,
+            role,
+        )
 
         # Clean up
-        cli_executor.exec_command(
-            f"acl rm {workspace.full_path} --identity {sp_id} --force"
-        )
+        _cleanup_acl(cli_executor, workspace.full_path, sp_id)
 
     def test_acls_set_workspace_user_success(
         self,
@@ -451,22 +438,18 @@ class TestACLs:
         # Execute command
         user = get_static_data().user.id
         userUPN = get_static_data().user.upn
-        role = "member"
+        role = "Member"
         cli_executor.exec_command(
             f"acl set {workspace.full_path} --identity {user} --role {role} --force"
         )
 
         # Assert
-        cli_executor.exec_command(f"acl get {workspace.full_path} --query .")
-        call_args, _ = mock_questionary_print.call_args
-        mock_questionary_print.assert_called()
-
-        assert user in call_args[0]
+        _validate_role_added(
+            mock_questionary_print, cli_executor, workspace.full_path, user, role
+        )
 
         # Clean up
-        cli_executor.exec_command(
-            f"acl rm {workspace.full_path} --identity {userUPN} --force"
-        )
+        _cleanup_acl(cli_executor, workspace.full_path, userUPN)
 
     def test_acls_set_workspace_user_override_existing_role_success(
         self,
@@ -478,39 +461,35 @@ class TestACLs:
         # Execute command
         user = get_static_data().user.id
         userUPN = get_static_data().user.upn
-        role = "member"
+        role = "Member"
         cli_executor.exec_command(
             f"acl set {workspace.full_path} --identity {user} --role {role} --force"
         )
 
         # Assert
-        cli_executor.exec_command(f"acl get {workspace.full_path} --query .")
-        call_args, _ = mock_questionary_print.call_args
-        mock_questionary_print.assert_called()
-
-        assert user in call_args[0]
-        assert role in call_args[0].lower()
+        _validate_role_added(
+            mock_questionary_print, cli_executor, workspace.full_path, user, role
+        )
 
         # Override role
-        new_role = "viewer"
+        new_role = "Viewer"
         cli_executor.exec_command(
             f"acl set {workspace.full_path} --identity {user} --role {new_role} --force"
         )
         mock_questionary_confirm.assert_not_called()  # force is enabled
 
-        # Assert
-        cli_executor.exec_command(f"acl get {workspace.full_path} --query .")
-        call_args, _ = mock_questionary_print.call_args
-        mock_questionary_print.assert_called()
-
-        assert user in call_args[0]
-        assert role not in call_args[0].lower()
-        assert new_role in call_args[0].lower()
+        # Assert updated role
+        _validate_role_updated(
+            mock_questionary_print,
+            cli_executor,
+            workspace.full_path,
+            user,
+            new_role,
+            role,
+        )
 
         # Clean up
-        cli_executor.exec_command(
-            f"acl rm {workspace.full_path} --identity {userUPN} --force"
-        )
+        _cleanup_acl(cli_executor, workspace.full_path, userUPN)
 
     def test_acls_set_workspace_without_force_success(
         self, workspace, mock_questionary_confirm, cli_executor: CLIExecutor
@@ -536,13 +515,321 @@ class TestACLs:
         )
 
         # Assert
-        # assert excinfo.value.status_code == constant.ERROR_NOT_FOUND
+        _validate_invalid_identity_failure(mock_fab_logger_log_error, sp_id)
+
+    def test_acls_set_workspace_invalid_role_failure(
+        self, workspace, mock_fab_logger_log_error, cli_executor: CLIExecutor
+    ):
+        # Execute command
+        user = get_static_data().user.id
+        invalid_role = "invalid_role"
+
+        cli_executor.exec_command(
+            f"acl set {workspace.full_path} --identity {user} --role {invalid_role} --force"
+        )
 
         # Assert
-        mock_fab_logger_log_error.assert_called()
-        error_call = mock_fab_logger_log_error.mock_calls[0]
-        assert isinstance(error_call.args[0], FabricCLIError)
-        assert error_call.args[0].status_code == constant.ERROR_NOT_FOUND
+        _validate_invalid_role_failure(
+            mock_fab_logger_log_error, invalid_role, "workspace"
+        )
+
+    def test_acls_set_connection_without_force_success(
+        self,
+        virtual_workspace_item_factory,
+        mock_questionary_confirm,
+        cli_executor: CLIExecutor,
+    ):
+        # Setup
+        connection = virtual_workspace_item_factory(VirtualWorkspaceType.CONNECTION)
+        user = get_static_data().user.id
+        role = "User"
+
+        # Execute command - add ACL
+        cli_executor.exec_command(
+            f"acl set {connection.full_path} --identity {user} --role {role}"
+        )
+
+        # Assert
+        mock_questionary_confirm.assert_called()
+
+    def test_acls_set_connection_user_add_success(
+        self,
+        virtual_workspace_item_factory,
+        mock_questionary_print,
+        cli_executor: CLIExecutor,
+    ):
+        # Setup
+        connection = virtual_workspace_item_factory(VirtualWorkspaceType.CONNECTION)
+        user = get_static_data().user.id
+        role = "User"
+
+        # Execute command - add ACL
+        cli_executor.exec_command(
+            f"acl set {connection.full_path} --identity {user} --role {role} --force"
+        )
+
+        # Assert
+        _validate_role_added(
+            mock_questionary_print, cli_executor, connection.full_path, user, role
+        )
+
+        # Clean up
+        _cleanup_acl(cli_executor, connection.full_path, user)
+
+    def test_acls_set_connection_sp_add_success(
+        self,
+        virtual_workspace_item_factory,
+        mock_questionary_print,
+        cli_executor: CLIExecutor,
+    ):
+        # Setup
+        connection = virtual_workspace_item_factory(VirtualWorkspaceType.CONNECTION)
+        spn_id = get_static_data().service_principal.id
+        role = "User"
+
+        # Execute command - add ACL
+        cli_executor.exec_command(
+            f"acl set {connection.full_path} --identity {spn_id} --role {role} --force"
+        )
+
+        # Assert
+        _validate_role_added(
+            mock_questionary_print, cli_executor, connection.full_path, spn_id, role
+        )
+
+        # Clean up
+        _cleanup_acl(cli_executor, connection.full_path, spn_id)
+
+    def test_acls_set_connection_update_success(
+        self,
+        virtual_workspace_item_factory,
+        mock_questionary_print,
+        cli_executor: CLIExecutor,
+    ):
+        # Setup
+        connection = virtual_workspace_item_factory(VirtualWorkspaceType.CONNECTION)
+        user = get_static_data().user.id
+        initial_role = "Owner"
+        updated_role = "User"
+
+        # Execute command - add initial ACL
+        cli_executor.exec_command(
+            f"acl set {connection.full_path} --identity {user} --role {initial_role} --force"
+        )
+
+        # Verify initial role
+        _validate_role_added(
+            mock_questionary_print,
+            cli_executor,
+            connection.full_path,
+            user,
+            initial_role,
+        )
+
+        # Execute command - update ACL
+        cli_executor.exec_command(
+            f"acl set {connection.full_path} --identity {user} --role {updated_role} --force"
+        )
+
+        # Assert updated role
+        _validate_role_updated(
+            mock_questionary_print,
+            cli_executor,
+            connection.full_path,
+            user,
+            updated_role,
+            initial_role,
+        )
+
+        # Clean up
+        _cleanup_acl(cli_executor, connection.full_path, user)
+
+    def test_acls_set_connection_invalid_role_failure(
+        self,
+        virtual_workspace_item_factory,
+        mock_fab_logger_log_error,
+        cli_executor: CLIExecutor,
+    ):
+        # Setup
+        connection = virtual_workspace_item_factory(VirtualWorkspaceType.CONNECTION)
+        user = get_static_data().user.id
+        invalid_role = "invalid_role"
+
+        # Execute command
+        cli_executor.exec_command(
+            f"acl set {connection.full_path} --identity {user} --role {invalid_role} --force"
+        )
+
+        # Assert
+        _validate_invalid_role_failure(
+            mock_fab_logger_log_error, invalid_role, "connection"
+        )
+
+    def test_acls_set_connection_invalid_identity_failure(
+        self,
+        virtual_workspace_item_factory,
+        mock_fab_logger_log_error,
+        cli_executor: CLIExecutor,
+    ):
+        # Setup
+        connection = virtual_workspace_item_factory(VirtualWorkspaceType.CONNECTION)
+        invalid_identity = str(uuid.uuid4())
+        role = "User"
+
+        # Execute command
+        cli_executor.exec_command(
+            f"acl set {connection.full_path} --identity {invalid_identity} --role {role} --force"
+        )
+
+        # Assert
+        _validate_invalid_identity_failure(mock_fab_logger_log_error, invalid_identity)
+
+    def test_acls_set_gateway_without_force_success(
+        self,
+        virtual_workspace_item_factory,
+        mock_questionary_confirm,
+        cli_executor: CLIExecutor,
+    ):
+        # Setup
+        gateway = virtual_workspace_item_factory(VirtualWorkspaceType.GATEWAY)
+        user = get_static_data().user.id
+        role = "ConnectionCreator"
+
+        # Execute command - add ACL
+        cli_executor.exec_command(
+            f"acl set {gateway.full_path} --identity {user} --role {role}"
+        )
+
+        # Assert
+        mock_questionary_confirm.assert_called()
+
+    def test_acls_set_gateway_user_add_success(
+        self,
+        virtual_workspace_item_factory,
+        mock_questionary_print,
+        cli_executor: CLIExecutor,
+    ):
+        # Setup
+        gateway = virtual_workspace_item_factory(VirtualWorkspaceType.GATEWAY)
+        user = get_static_data().user.id
+        role = "ConnectionCreator"
+
+        # Execute command - add ACL
+        cli_executor.exec_command(
+            f"acl set {gateway.full_path} --identity {user} --role {role} --force"
+        )
+
+        # Assert
+        _validate_role_added(
+            mock_questionary_print, cli_executor, gateway.full_path, user, role
+        )
+
+        # Clean up
+        _cleanup_acl(cli_executor, gateway.full_path, user)
+
+    def test_acls_set_gateway_sp_add_success(
+        self,
+        virtual_workspace_item_factory,
+        mock_questionary_print,
+        cli_executor: CLIExecutor,
+    ):
+        # Setup
+        gateway = virtual_workspace_item_factory(VirtualWorkspaceType.GATEWAY)
+        spn_id = get_static_data().service_principal.id
+        role = "ConnectionCreator"
+
+        # Execute command - add ACL
+        cli_executor.exec_command(
+            f"acl set {gateway.full_path} --identity {spn_id} --role {role} --force"
+        )
+
+        # Assert
+        _validate_role_added(
+            mock_questionary_print, cli_executor, gateway.full_path, spn_id, role
+        )
+
+        # Clean up
+        _cleanup_acl(cli_executor, gateway.full_path, identity=spn_id)
+
+    def test_acls_set_gateway_update_success(
+        self,
+        virtual_workspace_item_factory,
+        mock_questionary_print,
+        cli_executor: CLIExecutor,
+    ):
+        # Setup
+        gateway = virtual_workspace_item_factory(VirtualWorkspaceType.GATEWAY)
+        user = get_static_data().user.id
+        initial_role = "ConnectionCreator"
+        updated_role = "Admin"
+
+        # Execute command - add initial ACL
+        cli_executor.exec_command(
+            f"acl set {gateway.full_path} --identity {user} --role {initial_role} --force"
+        )
+
+        # Verify initial role
+        _validate_role_added(
+            mock_questionary_print, cli_executor, gateway.full_path, user, initial_role
+        )
+
+        # Execute command - update ACL
+        cli_executor.exec_command(
+            f"acl set {gateway.full_path} --identity {user} --role {updated_role} --force"
+        )
+
+        # Assert updated role
+        _validate_role_updated(
+            mock_questionary_print,
+            cli_executor,
+            gateway.full_path,
+            user,
+            updated_role,
+            initial_role,
+        )
+
+        # Clean up
+        _cleanup_acl(cli_executor, gateway.full_path, user)
+
+    def test_acls_set_gateway_invalid_role_failure(
+        self,
+        virtual_workspace_item_factory,
+        mock_fab_logger_log_error,
+        cli_executor: CLIExecutor,
+    ):
+        # Setup
+        gateway = virtual_workspace_item_factory(VirtualWorkspaceType.GATEWAY)
+        user = get_static_data().user.id
+        invalid_role = "invalid_role"
+
+        # Execute command
+        cli_executor.exec_command(
+            f"acl set {gateway.full_path} --identity {user} --role {invalid_role} --force"
+        )
+
+        # Assert
+        _validate_invalid_role_failure(
+            mock_fab_logger_log_error, invalid_role, "gateway"
+        )
+
+    def test_acls_set_gateway_invalid_identity_failure(
+        self,
+        virtual_workspace_item_factory,
+        mock_fab_logger_log_error,
+        cli_executor: CLIExecutor,
+    ):
+        # Setup
+        gateway = virtual_workspace_item_factory(VirtualWorkspaceType.GATEWAY)
+        invalid_identity = str(uuid.uuid4())
+        role = "Admin"
+
+        # Execute command
+        cli_executor.exec_command(
+            f"acl set {gateway.full_path} --identity {invalid_identity} --role {role} --force"
+        )
+
+        # Assert
+        _validate_invalid_identity_failure(mock_fab_logger_log_error, invalid_identity)
 
     # endregion
 
@@ -553,16 +840,15 @@ class TestACLs:
     ):
         # Setup
         sp_id = get_static_data().service_principal.id
-        role = "member"
+        role = "Member"
         cli_executor.exec_command(
             f"acl set {workspace.full_path} --identity {sp_id} --role {role} --force"
         )
 
         # Assert
-        cli_executor.exec_command(f"acl get {workspace.full_path} --query .")
-        call_args, _ = mock_questionary_print.call_args
-        mock_questionary_print.assert_called()
-        assert sp_id in call_args[0]
+        _validate_role_added(
+            mock_questionary_print, cli_executor, workspace.full_path, sp_id, role
+        )
 
         # Execute command
         cli_executor.exec_command(
@@ -570,10 +856,9 @@ class TestACLs:
         )
 
         # Assert
-        cli_executor.exec_command(f"acl get {workspace.full_path} --query .")
-        call_args, _ = mock_questionary_print.call_args
-        mock_questionary_print.assert_called()
-        assert sp_id not in call_args[0]
+        _validate_role_removed(
+            mock_questionary_print, cli_executor, workspace.full_path, sp_id
+        )
 
     def test_acls_rm_workspace_user_success(
         self, workspace, mock_questionary_print, cli_executor: CLIExecutor
@@ -592,10 +877,9 @@ class TestACLs:
         )
 
         # Assert
-        cli_executor.exec_command(f"acl get {workspace.full_path} --query .")
-        call_args, _ = mock_questionary_print.call_args
-        mock_questionary_print.assert_called()
-        assert user not in call_args[0]
+        _validate_role_removed(
+            mock_questionary_print, cli_executor, workspace.full_path, user
+        )
 
     def test_acls_rm_workspace_invalid_identity_failure(
         self, workspace, mock_fab_logger_log_error, cli_executor: CLIExecutor
@@ -612,6 +896,168 @@ class TestACLs:
         error_call = mock_fab_logger_log_error.mock_calls[0]
         assert isinstance(error_call.args[0], FabricCLIError)
         assert error_call.args[0].status_code == constant.ERROR_NOT_FOUND
+
+    def test_acls_rm_connection_user_success(
+        self,
+        virtual_workspace_item_factory,
+        mock_questionary_print,
+        cli_executor: CLIExecutor,
+    ):
+        # Setup
+        connection = virtual_workspace_item_factory(VirtualWorkspaceType.CONNECTION)
+        user = get_static_data().user.id
+        role = "User"
+
+        # Execute
+        cli_executor.exec_command(
+            f"acl set {connection.full_path} --identity {user} --role {role} --force"
+        )
+
+        # Assert set success
+        _validate_role_added(
+            mock_questionary_print, cli_executor, connection.full_path, user, role
+        )
+
+        # Execute command - use user ID for connections since UPN is not available in ACL data
+        cli_executor.exec_command(
+            f"acl rm {connection.full_path} --identity {user} --force"
+        )
+
+        # Assert
+        _validate_role_removed(
+            mock_questionary_print, cli_executor, connection.full_path, user
+        )
+
+    def test_acls_rm_connection_sp_success(
+        self,
+        virtual_workspace_item_factory,
+        mock_questionary_print,
+        cli_executor: CLIExecutor,
+    ):
+        # Setup
+        connection = virtual_workspace_item_factory(VirtualWorkspaceType.CONNECTION)
+        spn_id = get_static_data().service_principal.id
+        role = "User"
+
+        # Execute
+        cli_executor.exec_command(
+            f"acl set {connection.full_path} --identity {spn_id} --role {role} --force"
+        )
+
+        # Assert set success
+        _validate_role_added(
+            mock_questionary_print, cli_executor, connection.full_path, spn_id, role
+        )
+
+        # Execute command - use user ID for connections since UPN is not available in ACL data
+        cli_executor.exec_command(
+            f"acl rm {connection.full_path} --identity {spn_id} --force"
+        )
+
+        # Assert
+        _validate_role_removed(
+            mock_questionary_print, cli_executor, connection.full_path, spn_id
+        )
+
+    def test_acls_rm_connection_invalid_identity_failure(
+        self,
+        virtual_workspace_item_factory,
+        mock_fab_logger_log_error,
+        cli_executor: CLIExecutor,
+    ):
+        # Setup
+        connection = virtual_workspace_item_factory(VirtualWorkspaceType.CONNECTION)
+        invalid_identity = str(uuid.uuid4())
+
+        # Execute command
+        cli_executor.exec_command(
+            f"acl rm {connection.full_path} --identity {invalid_identity} --force"
+        )
+
+        # Assert
+        _validate_invalid_identity_failure(mock_fab_logger_log_error, invalid_identity)
+
+    def test_acls_rm_gateway_user_success(
+        self,
+        virtual_workspace_item_factory,
+        mock_questionary_print,
+        cli_executor: CLIExecutor,
+    ):
+        # Setup
+        gateway = virtual_workspace_item_factory(VirtualWorkspaceType.GATEWAY)
+
+        user = get_static_data().user.id
+        role = "ConnectionCreator"
+
+        # Execute
+        cli_executor.exec_command(
+            f"acl set {gateway.full_path} --identity {user} --role {role} --force"
+        )
+
+        # Assert set success
+        _validate_role_added(
+            mock_questionary_print, cli_executor, gateway.full_path, user, role
+        )
+
+        # Execute command - use user ID for gateways since UPN is not available in ACL data
+        cli_executor.exec_command(
+            f"acl rm {gateway.full_path} --identity {user} --force"
+        )
+
+        # Assert
+        _validate_role_removed(
+            mock_questionary_print, cli_executor, gateway.full_path, user
+        )
+
+    def test_acls_rm_gatewa_sp_success(
+        self,
+        virtual_workspace_item_factory,
+        mock_questionary_print,
+        cli_executor: CLIExecutor,
+    ):
+        # Setup
+        gateway = virtual_workspace_item_factory(VirtualWorkspaceType.GATEWAY)
+
+        spn_id = get_static_data().service_principal.id
+        role = "ConnectionCreator"
+
+        # Execute
+        cli_executor.exec_command(
+            f"acl set {gateway.full_path} --identity {spn_id} --role {role} --force"
+        )
+
+        # Assert set success
+        _validate_role_added(
+            mock_questionary_print, cli_executor, gateway.full_path, spn_id, role
+        )
+
+        # Execute command - use user ID for gateways since UPN is not available in ACL data
+        cli_executor.exec_command(
+            f"acl rm {gateway.full_path} --identity {spn_id} --force"
+        )
+
+        # Assert
+        _validate_role_removed(
+            mock_questionary_print, cli_executor, gateway.full_path, spn_id
+        )
+
+    def test_acls_rm_gateway_invalid_identity_failure(
+        self,
+        virtual_workspace_item_factory,
+        mock_fab_logger_log_error,
+        cli_executor: CLIExecutor,
+    ):
+        # Setup
+        gateway = virtual_workspace_item_factory(VirtualWorkspaceType.GATEWAY)
+        invalid_identity = str(uuid.uuid4())
+
+        # Execute command
+        cli_executor.exec_command(
+            f"acl rm {gateway.full_path} --identity {invalid_identity} --force"
+        )
+
+        # Assert
+        _validate_invalid_identity_failure(mock_fab_logger_log_error, invalid_identity)
 
     # endregion
 
@@ -636,6 +1082,100 @@ def acls_ls_vws_assestion(mock_questionary_print, long=False):
         assert not any(
             "id" in call.args[0] for call in mock_questionary_print.mock_calls
         )
+
+
+def _validate_invalid_identity_failure(mock_fab_logger_log_error, invalid_identity):
+    """Validates that an invalid identity error was logged correctly."""
+    mock_fab_logger_log_error.assert_called()
+    error_call = mock_fab_logger_log_error.mock_calls[0]
+    assert isinstance(error_call.args[0], FabricCLIError)
+    assert error_call.args[0].status_code == constant.ERROR_NOT_FOUND
+    assert f"'{invalid_identity}' identity not found" in error_call.args[0].message
+
+
+def _validate_invalid_role_failure(
+    mock_fab_logger_log_error, invalid_role, resource_type
+):
+    """Validates that an invalid role error was logged correctly."""
+    mock_fab_logger_log_error.assert_called()
+    error_call = mock_fab_logger_log_error.mock_calls[0]
+    assert isinstance(error_call.args[0], FabricCLIError)
+    assert error_call.args[0].status_code == constant.ERROR_INVALID_INPUT
+    assert (
+        f"Invalid role '{invalid_role}' for {resource_type.lower()}"
+        in error_call.args[0].message
+    )
+
+
+def _validate_unsupported_command_failure(mock_fab_logger_log_error, command):
+    """Validates that an unsupported command error was logged correctly."""
+    mock_fab_logger_log_error.assert_called()
+    error_call = mock_fab_logger_log_error.mock_calls[0]
+    assert isinstance(error_call.args[0], FabricCLIError)
+    assert error_call.args[0].status_code == constant.ERROR_UNSUPPORTED_COMMAND
+    assert f"not supported for command 'acl {command}'" in error_call.args[0].message
+
+
+def _validate_role_added(
+    mock_questionary_print, cli_executor, resource_path, user_id, role
+):
+    """Validates that a user and role appear in ACL output."""
+    mock_questionary_print.reset_mock()
+    cli_executor.exec_command(f"acl get {resource_path} --query .")
+    call_args, _ = mock_questionary_print.call_args
+    mock_questionary_print.assert_called()
+
+    assert user_id in call_args[0]
+    assert role in call_args[0]
+
+
+def _validate_role_removed(
+    mock_questionary_print, cli_executor, resource_path, user_id
+):
+    """Validates that a user does NOT appear in ACL output."""
+    cli_executor.exec_command(f"acl get {resource_path} --query .")
+    call_args, _ = mock_questionary_print.call_args
+    mock_questionary_print.assert_called()
+
+    assert user_id not in call_args[0]
+
+
+def _validate_role_updated(
+    mock_questionary_print,
+    cli_executor,
+    resource_path,
+    user_id,
+    expected_role,
+    old_role=None,
+):
+    """Validates role update with JSON parsing for complex verification."""
+    mock_questionary_print.reset_mock()
+    cli_executor.exec_command(f"acl get {resource_path} --query .")
+    mock_questionary_print.assert_called()
+    call_args, _ = mock_questionary_print.call_args
+    response = json.loads(call_args[0])
+
+    # Find the user's ACL entry and verify the role
+    user_acl = next(
+        (entry for entry in response if entry["principal"]["id"] == user_id), None
+    )
+    assert user_acl is not None, f"User {user_id} not found in ACL data"
+    assert (
+        user_acl["role"] == expected_role
+    ), f"Expected role {expected_role}, got {user_acl['role']}"
+
+    # Verify the old role is no longer present for this user
+    if old_role:
+        assert (
+            user_acl["role"] != old_role
+        ), f"Old role {old_role} should not be present"
+
+
+def _cleanup_acl(cli_executor, resource_path, identity, resource_type="workspace"):
+    """Removes ACL for cleanup purposes, using appropriate identity format."""
+    # For workspaces, we can use UPN if available, otherwise use ID
+    # For VWS items (connections/gateways), we must use ID
+    cli_executor.exec_command(f"acl rm {resource_path} --identity {identity} --force")
 
 
 # endregion

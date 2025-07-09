@@ -12,7 +12,9 @@ from fabric_cli.utils.fab_util import get_os_specific_command
 commands = {
     "Commands": {
         get_os_specific_command("ls"): "List ACLs for a workspace, item, or OneLake.",
-        get_os_specific_command("rm"): "Remove an ACL from a workspace.",
+        get_os_specific_command(
+            "rm"
+        ): "Remove an ACL from a workspace, gateway or connection.",
         "set": "Set access controls on a workspace.",
         "get": "Get ACL details for a workspace, item or OneLake.",
     },
@@ -136,8 +138,7 @@ def register_parser(subparsers: _SubParsersAction) -> None:
         "--role",
         metavar="",
         required=True,
-        help="Role (admin, member, contributor, viewer)",
-        choices=["admin", "member", "contributor", "viewer"],
+        help="Role to assign. Use Admin, Member, Contributor, Viewer for workspaces, Owner, User, UserWithReshare for connections, or Admin, ConnectionCreator, ConnectionCreatorWithResharing for gateways",
     )
     set_parser.add_argument(
         "-f", "--force", action="store_true", help="Force. Optional"
