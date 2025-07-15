@@ -4,6 +4,20 @@ The following contains all major, minor, and patch version release notes.
 
 🆕 New Items Support   |   ✨ New Functionality   |   🔧 Bug Fix   |   ⚡ Additional Optimizations   |   📝 Documentation Update |   ⚠️ Breaking Change
 
+## [v1.0.1](https://pypi.org/project/ms-fabric-cli/1.0.1/)
+
+*Release date: 2025-07-15*
+
+* 🔧 Fixed `get` command results for items whose definitions include binary files
+* 🔧 Fixed `--timeout` parameter being parsed as string so it’s now correctly parsed as an integer
+* 🔧 Fixed `table load` command when the table doesn't exist
+* 🔧 Fixed printed output when exiting login with Ctrl+C during managed identity authentication
+* 🔧 Fixed incorrect sorting of results in the `ls` command
+* 🔧 Fixed resolution of the log file’s real path in Windows sandbox environments
+* 🔧 Fixed handling of `CopyJob` and `VariableLibrary` items in the `import` command
+* ⚡ Improved error messages
+* ⚡ Added support for custom files in `api` commands
+
 ## [v1.0.0](https://pypi.org/project/ms-fabric-cli/1.0.0/)
 
 *Release date: 2025-05-14*
