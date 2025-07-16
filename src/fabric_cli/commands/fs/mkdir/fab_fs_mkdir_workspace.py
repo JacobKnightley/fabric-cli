@@ -77,10 +77,12 @@ def exec(workspace: Workspace, args: Namespace) -> None:
 
     response = workspace_api.create_workspace(args, json_payload)
     if response.status_code in (200, 201):
-        output = FabricCLIOutput(
-            message=f"'{workspace.name}' created", command=args.command
+        fab_output = FabricCLIOutput(
+            command=getattr(args, "command", None),
+            output_format_type=getattr(args, "output_format", None),
+            message=f"'{workspace.name}' created"
         )
-        utils_ui.print_output_format(output)
+        utils_ui.print_output_format(fab_output)
         data = json.loads(response.text)
         workspace._id = data["id"]
 

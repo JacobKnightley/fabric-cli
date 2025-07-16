@@ -19,12 +19,6 @@ from tests.test_commands.utils import cli_path_join
 
 class TestLS:
 
-    @pytest.fixture(
-        autouse=True
-    )  # autouse=True makes it run for all tests automatically
-    def setup_default_format(self, mock_fab_set_state_config):
-        mock_fab_set_state_config(fab_constant.FAB_OUTPUT_FORMAT, "text")
-
     _workspace_long_columns = [
         "name",
         "id",
@@ -226,13 +220,15 @@ class TestLS:
         mock_fab_set_state_config(fab_constant.FAB_OUTPUT_FORMAT, "json")
         notebook = item_factory(ItemType.NOTEBOOK)
 
+        mock_questionary_print.reset_mock()
+
         # Test 1: without args
         cli_executor.exec_command(f"ls {workspace.full_path}")
 
         # Assert
         mock_questionary_print.assert_called()
         _assert_output_json_format_response(
-            json.loads(mock_questionary_print.mock_calls[1].args[0])
+            json.loads(mock_questionary_print.mock_calls[0].args[0])
         )
         mock_questionary_print.reset_mock()
 
@@ -1105,6 +1101,7 @@ class TestLS:
 
 
 # region Helper Methods
+
 
 def _assert_strings_in_mock_calls(
     strings: list[str],

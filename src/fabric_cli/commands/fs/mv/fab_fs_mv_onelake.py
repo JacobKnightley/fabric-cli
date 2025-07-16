@@ -7,6 +7,7 @@ from argparse import Namespace
 from fabric_cli.client import fab_api_onelake as onelake_api
 from fabric_cli.core import fab_constant
 from fabric_cli.core.fab_exceptions import FabricCLIError
+from fabric_cli.core.fab_output import FabricCLIOutput
 from fabric_cli.core.fab_types import ItemType
 from fabric_cli.core.hiearchy.fab_hiearchy import Item, OneLakeItem
 from fabric_cli.utils import fab_ui as utils_ui
@@ -45,7 +46,12 @@ def move_onelake_file(
 
             response = onelake_api.move_rename(args)
             if response.status_code in (200, 201):
-                utils_ui.print_done("Done")
+                fab_output = FabricCLIOutput(
+                    command=getattr(args, "command", None),
+                    output_format_type=getattr(args, "output_format", None),
+                    message="Move onelake file completed succesfully",
+                )
+                utils_ui.print_output_format(fab_output)
     else:
         raise FabricCLIError(
             fab_constant.WARNING_MKDIR_INVALID_ONELAKE, fab_constant.ERROR_NOT_SUPPORTED

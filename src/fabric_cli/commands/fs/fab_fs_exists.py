@@ -6,6 +6,7 @@ from argparse import Namespace
 from fabric_cli.client import fab_api_onelake as onelake_api
 from fabric_cli.core import fab_constant
 from fabric_cli.core.fab_exceptions import FabricCLIError
+from fabric_cli.core.fab_output import FabricCLIOutput
 from fabric_cli.core.hiearchy.fab_folder import Folder
 from fabric_cli.core.hiearchy.fab_hiearchy import (
     FabricElement,
@@ -34,12 +35,11 @@ def exec_command(args: Namespace, context: FabricElement) -> None:
 
 # Workspaces and Items
 def _check_if_element_exists(element: FabricElement, args: Namespace) -> None:
-    if element.id:
-        utils_ui.print_done(f"{fab_constant.INFO_EXISTS_TRUE}")
-    else:
-        utils_ui.print_done(f"{fab_constant.INFO_EXISTS_FALSE}")
+    text_message = fab_constant.INFO_EXISTS_TRUE if element.id else fab_constant.INFO_EXISTS_FALSE
+    print_result(args, text_message)
 
 
+# OneLake - Shortcut, File and Folder
 def _check_if_onelake_file_or_directory_exists(
     context: OneLakeItem, args: Namespace
 ) -> None:
@@ -50,9 +50,19 @@ def _check_if_onelake_file_or_directory_exists(
     args.directory = f"{workspace_id}/?recursive=false&resource=filesystem&directory={item_id}/{local_path}&getShortcutMetadata=true"
     try:
         onelake_api.list_tables_files_recursive(args)
-        utils_ui.print_done(f"{fab_constant.INFO_EXISTS_TRUE}")
+        print_result(args, fab_constant.INFO_EXISTS_TRUE)
     except FabricCLIError as e:
         if e.status_code == fab_constant.ERROR_NOT_FOUND:
-            utils_ui.print_done(f"{fab_constant.INFO_EXISTS_FALSE}")
+            print_result(args, fab_constant.INFO_EXISTS_FALSE)
         else:
             raise e
+
+
+def print_result(args: Namespace, message: str) -> None:
+    fab_output = FabricCLIOutput(
+        command=getattr(args, "command", None),
+        output_format_type=getattr(args, "output_format", None),
+        message=message
+    )
+    
+    utils_ui.print_output_format(fab_output)

@@ -519,6 +519,11 @@ def delete_cassette_if_record_mode_all(vcr_instance, cassette_name):
 
 # region mock fixtures
 @pytest.fixture(autouse=True)
+def setup_default_format(mock_fab_set_state_config):
+    mock_fab_set_state_config(fab_constant.FAB_OUTPUT_FORMAT, "text")
+
+
+@pytest.fixture(autouse=True)
 def disable_cache():
     state_config.set_config(fab_constant.FAB_CACHE_ENABLED, "false")
 
@@ -652,5 +657,6 @@ def setup_config_values_for_capacity():
         fab_constant.FAB_DEFAULT_AZ_LOCATION, fab_default_az_location
     )
     state_config.set_config(fab_constant.FAB_DEFAULT_AZ_ADMIN, fab_default_az_admin)
+
 
 # endregion

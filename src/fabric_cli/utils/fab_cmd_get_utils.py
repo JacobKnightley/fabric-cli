@@ -7,6 +7,7 @@ from typing import Any, Optional
 
 from fabric_cli.client import fab_api_item as item_api
 from fabric_cli.client import fab_api_mirroring as mirroring_api
+from fabric_cli.core.fab_output import FabricCLIOutput
 from fabric_cli.utils import fab_jmespath as utils_jmespath
 from fabric_cli.utils import fab_storage as utils_storage
 from fabric_cli.utils import fab_ui as utils_ui
@@ -20,7 +21,12 @@ def query_and_export(
     if args.output:
         utils_storage.do_output(data=json_path_response, file_name=file_name, args=args)
     elif json_path_response and debug:
-        utils_ui.print_grey(json_path_response)
+        fab_output = FabricCLIOutput(
+            command=getattr(args, "command", None),
+            output_format_type=getattr(args, "output_format", None),
+            data=json_path_response,
+        )
+        utils_ui.print_output_format(fab_output)
 
 
 def get_environment_metadata(item_def: dict, args: Namespace) -> dict:

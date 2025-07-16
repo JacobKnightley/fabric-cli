@@ -6,7 +6,8 @@ import html
 import json
 import sys
 import unicodedata
-from typing import Any, Optional, Sequence
+from argparse import Namespace
+from typing import Any, Dict, Optional, Sequence
 
 from fabric_cli import __version__
 from fabric_cli.core import fab_constant, fab_state_config
@@ -306,22 +307,37 @@ def _print_output_format_result_text(output: FabricCLIOutput) -> None:
 
     show_headers = output.show_headers
     data = output.result.data
-    data_keys = output.result.get_data_keys() if data else []
 
     if data:
-        print_entries_unix_style(
-            data,
-            data_keys,
-            header=show_headers,
-        )
+        if show_headers:
+            data_keys = output.result.get_data_keys() if data else []
+            print_entries_unix_style(data, data_keys, header=True)
+        else:
+            _print_raw_data(data)
 
     if output.result.hidden_data:
         print_grey("------------------------------")
-        for item in output.result.hidden_data:
-            print_grey(item)
+        _print_raw_data(output.result.hidden_data)
 
     if output.result and output.result.message:
         print_done(output.result.message)
+
+
+def _print_raw_data(data: list[Any], to_stderr: bool = False) -> None:
+    """Print raw data without headers/formatting"""
+    for item in data:
+        if isinstance(item, dict):
+            # For dict objects, print values or a simple representation
+            if len(item) == 1:
+                # Single key-value, print just the value
+                print_grey(str(list(item.values())[0]), to_stderr)
+            else:
+                # Multiple keys, print a simple representation
+                values = [str(v) for v in item.values()]
+                print_grey(" ".join(values), to_stderr)
+        else:
+            # For non-dict items, print directly
+            print_grey(str(item), to_stderr)
 
 
 def _print_output_format_json(output_json: str) -> None:
