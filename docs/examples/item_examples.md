@@ -281,11 +281,8 @@ fab:/ws1.Workspace$ mv sj1.SparkJobDefinition mv_sj1.SparkJobDefinition
 fab:/ws1.Workspace$ mv pip1.DataPipeline mv_pip1.DataPipeline
 fab:/ws1.Workspace$ mv rep1.Report mv_rep1.Report
 fab:/ws1.Workspace$ mv sem1.SemanticModel mv_sem1.SemanticModel
-fab:/ws1.Workspace$ mv kqldb1.KQLDatabase mv_kqldb1.KQLDatabase
 fab:/ws1.Workspace$ mv kqldh1.KQLDashboard mv_kqldh1.KQLDashboard
 fab:/ws1.Workspace$ mv kqlqs1.KQLQueryset mv_kqlqs1.KQLQueryset
-fab:/ws1.Workspace$ mv evh1.Eventhouse mv_evh1.Eventhouse
-fab:/ws1.Workspace$ mv evs1.Eventstream mv_evs1.Eventstream
 fab:/ws1.Workspace$ mv mir1.MirroredDatabase mv_mir1.MirroredDatabase
 fab:/ws1.Workspace$ mv ref1.Reflex mv_ref1.Reflex
 fab:/ws1.Workspace$ mv adf1.MountedDataFactory mv_adf1.MountedDataFactory

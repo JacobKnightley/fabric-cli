@@ -106,10 +106,7 @@ def move_single_item(
 ) -> bool:
     # Check supported for mv or if it's a Lakehouse.
     # A Lakehouse is whitelisted to support underlying OneLake move and copy operations
-    if (
-        not from_context.check_command_support(Command.FS_MV)
-        or from_context.item_type == ItemType.LAKEHOUSE
-    ):
+    if from_context.item_type == ItemType.LAKEHOUSE:
         raise FabricCLIError(
             fab_constant.WARNING_NOT_SUPPORTED_ITEM, fab_constant.ERROR_NOT_SUPPORTED
         )

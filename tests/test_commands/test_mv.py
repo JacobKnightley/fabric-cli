@@ -28,7 +28,7 @@ class TestMV:
         ws2 = workspace_factory()
         # Create 2 items in ws1
         notebook = item_factory(ItemType.NOTEBOOK, ws1.full_path)
-        eventhouse = item_factory(ItemType.EVENTHOUSE, ws1.full_path)
+        data_pipeline = item_factory(ItemType.DATA_PIPELINE, ws1.full_path)
 
         # Reset mock
         mock_print_done.reset_mock()
@@ -41,7 +41,7 @@ class TestMV:
 
             mock_checkbox.return_value.ask.return_value = [
                 notebook.name,
-                eventhouse.name,
+                data_pipeline.name,
             ]
             mock_confirm.return_value.ask.return_value = True
 
@@ -50,7 +50,7 @@ class TestMV:
 
             # Clean up - update the full path of the moved items so the factory can clean them up
             notebook.full_path = cli_path_join(ws2.full_path, notebook.name)
-            eventhouse.full_path = cli_path_join(ws2.full_path, eventhouse.name)
+            data_pipeline.full_path = cli_path_join(ws2.full_path, data_pipeline.name)
 
             # Assert
             mock_print_done.assert_called()
@@ -67,7 +67,7 @@ class TestMV:
                 for call in mock_questionary_print.mock_calls
             )
             assert all(
-                eventhouse.display_name not in call.args[0]
+                data_pipeline.display_name not in call.args[0]
                 for call in mock_questionary_print.mock_calls
             )
 
@@ -78,7 +78,7 @@ class TestMV:
                 for call in mock_questionary_print.mock_calls
             )
             assert any(
-                eventhouse.display_name in call.args[0]
+                data_pipeline.display_name in call.args[0]
                 for call in mock_questionary_print.mock_calls
             )
 
@@ -129,6 +129,59 @@ class TestMV:
                 notebook.display_name in call.args[0]
                 for call in mock_questionary_print.mock_calls
             )
+
+    def test_mv_item_to_item_unsupported_failure(
+        self,
+        workspace_factory,
+        item_factory,
+        mock_print_done,
+        assert_fabric_cli_error,
+        mock_fab_logger_log_error,
+        cli_executor: CLIExecutor,
+        mock_print_warning,
+    ):
+        # Setup
+        ws1 = workspace_factory()
+        ws2 = workspace_factory()
+        # Create 2 items in ws1
+        eventhouse = item_factory(ItemType.EVENTHOUSE, ws1.full_path)
+        kql_db = item_factory(ItemType.KQL_DATABASE, ws1.full_path)
+        eventstream = item_factory(ItemType.EVENTSTREAM, ws1.full_path)
+
+        # Reset mock
+        mock_print_done.reset_mock()
+        mock_print_warning.reset_mock()
+
+        with patch("questionary.confirm") as mock_confirm:
+
+            mock_confirm.return_value.ask.return_value = True
+
+            # Execute command
+            # EventHouse
+            target_path = cli_path_join(ws2.full_path, eventhouse.name)
+            cli_executor.exec_command(
+                f"mv {eventhouse.full_path} {target_path} --force"
+            )
+
+            assert_fabric_cli_error(constant.ERROR_UNSUPPORTED_COMMAND)
+
+            mock_fab_logger_log_error.reset_mock()
+
+            # KqlDB
+            target_path = cli_path_join(ws2.full_path, kql_db.name)
+            cli_executor.exec_command(f"mv {kql_db.full_path} {target_path} --force")
+
+            assert_fabric_cli_error(constant.ERROR_UNSUPPORTED_COMMAND)
+
+            mock_fab_logger_log_error.reset_mock()
+
+            # EventStream
+            target_path = cli_path_join(ws2.full_path, eventstream.name)
+            cli_executor.exec_command(
+                f"mv {eventstream.full_path} {target_path} --force"
+            )
+
+            assert_fabric_cli_error(constant.ERROR_UNSUPPORTED_COMMAND)
 
     def test_mv_workspace_to_workspace_item_already_exists_success(
         self,
@@ -374,10 +427,10 @@ class TestMV:
     ):
         # Setup
         notebook = item_factory(ItemType.NOTEBOOK)
-        eventhouse = item_factory(ItemType.EVENTHOUSE)
+        data_pipeline = item_factory(ItemType.DATA_PIPELINE)
 
         cli_executor.exec_command(
-            f"mv {eventhouse.full_path} {notebook.full_path} --force"
+            f"mv {data_pipeline.full_path} {notebook.full_path} --force"
         )
 
         # Assert
