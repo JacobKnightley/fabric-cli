@@ -8,7 +8,6 @@ from fabric_cli.client import fab_api_connection as connection_api
 from fabric_cli.core.hiearchy.fab_hiearchy import VirtualWorkspace
 from fabric_cli.utils import fab_cmd_ls_utils as utils_ls
 from fabric_cli.utils import fab_mem_store as utils_mem_store
-from fabric_cli.utils import fab_ui as utils_ui
 
 
 def exec(vws: VirtualWorkspace, args, show_details):
@@ -55,4 +54,10 @@ def exec(vws: VirtualWorkspace, args, show_details):
             connection["gatewayName"] = gateway_name
 
     columns = _base_cols + list(_details_cols.values()) if show_details else ["name"]
-    utils_ui.print_entries_unix_style(sorted_connections, columns, header=show_details)
+
+    utils_ls.format_and_print_output(
+        data=sorted_connections,
+        columns=columns,
+        args=args,
+        show_details=show_details
+    )

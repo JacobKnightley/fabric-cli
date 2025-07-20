@@ -10,6 +10,7 @@ from fabric_cli.client import (
 )
 from fabric_cli.core import fab_constant
 from fabric_cli.core.fab_exceptions import FabricCLIError
+from fabric_cli.core.fab_output import FabricCLIOutput
 from fabric_cli.core.hiearchy.fab_hiearchy import VirtualItem
 from fabric_cli.utils import fab_cmd_mkdir_utils as mkdir_utils
 from fabric_cli.utils import fab_mem_store as utils_mem_store
@@ -31,22 +32,23 @@ def exec(managed_private_endpoint: VirtualItem, args: Namespace) -> None:
 
     # Check required
     mkdir_utils.check_required_params(params, required_params)
+    utils_ui.print_grey(
+        f"Creating a new Managed Private Endpoint. It may take same time (waiting until provisioned)..."
+    )
+
+    managed_private_endpoint_name = managed_private_endpoint.short_name
 
     payload = {
-        "name": f"{managed_private_endpoint.short_name}",
+        "name": managed_private_endpoint_name,
         "targetPrivateLinkResourceId": params.get("targetprivatelinkresourceid"),
         "targetSubresourceType": params.get("targetsubresourcetype"),
         "requestMessage": "Created by fab",
     }
 
-    json_payload = json.dumps(payload)
     args.ws_id = managed_private_endpoint.workspace.id
 
-    utils_ui.print_grey(
-        f"Creating a new Managed Private Endpoint. It may take same time (waiting until provisioned)..."
-    )
     response = managed_private_endpoint_api.create_managed_private_endpoint(
-        args, payload=json_payload
+        args, payload= json.dumps(payload)
     )
     if response.status_code in (200, 201):
         data = json.loads(response.text)
@@ -63,6 +65,7 @@ def exec(managed_private_endpoint: VirtualItem, args: Namespace) -> None:
         s_args.id = managed_private_endpoint.id
         state = "Unknown"
         iteration = 0
+        result_message = ""
         while True:
             try:
                 response = managed_private_endpoint_api.get_managed_private_endpoint(
@@ -93,8 +96,7 @@ def exec(managed_private_endpoint: VirtualItem, args: Namespace) -> None:
                 f"Managed Private Endpoint was created on Fabric but encountered an issue on Azure provisioning. State: {state}",
                 fab_constant.ERROR_OPERATION_FAILED,
             )
-
-        utils_ui.print_done(f"'{managed_private_endpoint.name}' created")
+        result_message = f"'{managed_private_endpoint.name}' created"
 
         if params.get("autoapproveenabled", "false").lower() == "true":
 
@@ -118,9 +120,7 @@ def exec(managed_private_endpoint: VirtualItem, args: Namespace) -> None:
                         _args
                     )
                     if response.status_code == 200:
-                        utils_ui.print_done(
-                            f"'{managed_private_endpoint.name}' approved"
-                        )
+                        result_message=f"'{managed_private_endpoint.name}' approved"
                     else:
                         raise Exception("Approval failed")
             except Exception:
@@ -128,3 +128,11 @@ def exec(managed_private_endpoint: VirtualItem, args: Namespace) -> None:
                     f"Approval for Managed Private Endpoint failed",
                     fab_constant.ERROR_OPERATION_FAILED,
                 )
+            
+    fab_output = FabricCLIOutput(
+        command=getattr(args, "command", None),
+        output_format_type=getattr(args, "output_format", None),
+        message=result_message,
+    )
+
+    utils_ui.print_output_format(fab_output)

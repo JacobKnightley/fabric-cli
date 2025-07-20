@@ -9,6 +9,7 @@ from fabric_cli.client import fab_api_gateway as gateway_api
 from fabric_cli.core import fab_constant
 from fabric_cli.core import fab_handle_context as handle_context
 from fabric_cli.core.fab_exceptions import FabricCLIError
+from fabric_cli.core.fab_output import FabricCLIOutput
 from fabric_cli.core.hiearchy.fab_hiearchy import VirtualWorkspaceItem
 from fabric_cli.utils import fab_cmd_mkdir_utils as mkdir_utils
 from fabric_cli.utils import fab_mem_store as utils_mem_store
@@ -125,7 +126,13 @@ def exec(connection: VirtualWorkspaceItem, args: Namespace) -> None:
 
     response = connection_api.create_connection(args, payload=json_payload)
     if response.status_code in (200, 201):
-        utils_ui.print_done(f"'{connection.name}' created")
+        fab_output = FabricCLIOutput(
+            command=getattr(args, "command", None),
+            output_format_type=getattr(args, "output_format", None),
+            message=f"'{connection.name}' created",
+        )
+        utils_ui.print_output_format(fab_output)
+        
         data = json.loads(response.text)
         connection._id = data["id"]
 

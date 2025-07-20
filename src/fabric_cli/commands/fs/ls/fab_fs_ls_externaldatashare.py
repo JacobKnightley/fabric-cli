@@ -4,7 +4,6 @@
 from fabric_cli.core.hiearchy.fab_hiearchy import VirtualItemContainer
 from fabric_cli.utils import fab_cmd_ls_utils as utils_ls
 from fabric_cli.utils import fab_mem_store as utils_mem_store
-from fabric_cli.utils import fab_ui as utils_ui
 from fabric_cli.utils import fab_util as utils
 
 
@@ -59,6 +58,10 @@ def exec(vic: VirtualItemContainer, args, show_details):
             if show_details
             else base_cols
         )
-        utils_ui.print_entries_unix_style(
-            sorted_external_data_shares, columns, header=show_details
+
+        utils_ls.format_and_print_output(
+            data=sorted_external_data_shares,
+            columns=columns,
+            args=args,
+            show_details=show_details
         )

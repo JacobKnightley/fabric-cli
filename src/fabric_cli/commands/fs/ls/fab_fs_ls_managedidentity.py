@@ -7,7 +7,6 @@ from fabric_cli.client import fab_api_workspace as workspace_api
 from fabric_cli.core.hiearchy.fab_hiearchy import VirtualItemContainer
 from fabric_cli.utils import fab_cmd_ls_utils as utils_ls
 from fabric_cli.utils import fab_mem_store as utils_mem_store
-from fabric_cli.utils import fab_ui as utils_ui
 
 
 def exec(vic: VirtualItemContainer, args, show_details):
@@ -40,6 +39,10 @@ def exec(vic: VirtualItemContainer, args, show_details):
                         managed_identity[col] = mi_details.get(col, "Unknown")
 
         columns = base_cols + mi_detail_cols if show_details else base_cols
-        utils_ui.print_entries_unix_style(
-            sorted_managed_identities, columns, header=show_details
+
+        utils_ls.format_and_print_output(
+            data=sorted_managed_identities,
+            columns=columns,
+            args=args,
+            show_details=show_details
         )

@@ -8,6 +8,7 @@ from fabric_cli.client import fab_api_item as item_api
 from fabric_cli.core import fab_constant
 from fabric_cli.core import fab_handle_context as handle_context
 from fabric_cli.core.fab_exceptions import FabricCLIError
+from fabric_cli.core.fab_output import FabricCLIOutput
 from fabric_cli.core.hiearchy.fab_hiearchy import VirtualItem
 from fabric_cli.core.hiearchy.fab_item import Item
 from fabric_cli.utils import fab_cmd_mkdir_utils as mkdir_utils
@@ -69,7 +70,13 @@ def exec(external_data_share: VirtualItem, args: Namespace) -> None:
         external_data_share._name = utils.get_external_data_share_name(
             item.name, external_data_share.id
         )
-        utils_ui.print_done(f"'{external_data_share.name}' created")
+        
+        fab_output = FabricCLIOutput(
+            command=getattr(args, "command", None),
+            output_format_type=getattr(args, "output_format", None),
+            message=f"'{external_data_share.name}' created",
+        )
+        utils_ui.print_output_format(fab_output)
 
         # Add to mem_store
         utils_mem_store.upsert_external_data_share_to_cache(external_data_share, item)

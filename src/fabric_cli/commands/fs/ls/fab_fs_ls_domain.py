@@ -8,7 +8,6 @@ from fabric_cli.core import fab_constant, fab_logger
 from fabric_cli.core.hiearchy.fab_hiearchy import VirtualWorkspace
 from fabric_cli.utils import fab_cmd_ls_utils as utils_ls
 from fabric_cli.utils import fab_mem_store as utils_mem_store
-from fabric_cli.utils import fab_ui as utils_ui
 
 
 def exec(vws: VirtualWorkspace, args, show_details):
@@ -44,4 +43,10 @@ def exec(vws: VirtualWorkspace, args, show_details):
         domains_detail_cols.insert(3, "parentDomainName")
 
     columns = base_cols + domains_detail_cols if show_details else base_cols
-    utils_ui.print_entries_unix_style(sorted_domains, columns, header=show_details)
+
+    utils_ls.format_and_print_output(
+        data=sorted_domains,
+        columns=columns,
+        args=args,
+        show_details=show_details
+    )

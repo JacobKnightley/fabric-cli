@@ -6,7 +6,6 @@ import json
 from fabric_cli.client import fab_api_onelake as onelake_api
 from fabric_cli.core.hiearchy.fab_hiearchy import Item, OneLakeItem
 from fabric_cli.utils import fab_cmd_ls_utils as utils_ls
-from fabric_cli.utils import fab_ui as utils_ui
 from fabric_cli.utils import fab_util as utils
 
 
@@ -26,9 +25,14 @@ def list_item_folders(item: Item, args):
             )
 
         columns = ["permissions", "lastModified", "name"] if show_details else ["name"]
-        utils_ui.print_entries_unix_style(paths, columns, header=show_details)
-    return None
 
+        utils_ls.format_and_print_output(
+            data=paths,
+            columns=columns,
+            args=args,
+            show_details=show_details
+        )
+    return None
 
 def list_onelake(onelake: OneLakeItem, args):
     show_details = bool(args.long)
@@ -45,6 +49,7 @@ def list_onelake(onelake: OneLakeItem, args):
             response_data = json.loads(response.text)
             paths = response_data.get("paths", [])
 
+            output_data = []
             if paths:
                 for entry in paths:
                     utils_ls.update_entry_name_and_type(entry, local_path)
@@ -54,6 +59,12 @@ def list_onelake(onelake: OneLakeItem, args):
                     if show_details
                     else ["name"]
                 )
-                utils_ui.print_entries_unix_style(paths, columns, header=show_details)
-            else:
-                utils_ui.print_grey("[]")
+                
+                output_data = paths
+                
+            utils_ls.format_and_print_output(
+                data=output_data,
+                columns=columns,
+                args=args,
+                show_details=show_details
+            )
