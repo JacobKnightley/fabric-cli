@@ -9,7 +9,7 @@ from fabric_cli.core import fab_constant
 from fabric_cli.core import fab_handle_context as handle_context
 from fabric_cli.core import fab_state_config
 from fabric_cli.core.fab_exceptions import FabricCLIError
-from fabric_cli.core.fab_output import FabricCLIOutput
+from fabric_cli.core.fab_output import create_success_output
 from fabric_cli.core.hiearchy.fab_hiearchy import Workspace
 from fabric_cli.errors import ErrorMessages
 from fabric_cli.utils import fab_cmd_mkdir_utils as mkdir_utils
@@ -77,11 +77,7 @@ def exec(workspace: Workspace, args: Namespace) -> None:
 
     response = workspace_api.create_workspace(args, json_payload)
     if response.status_code in (200, 201):
-        fab_output = FabricCLIOutput(
-            command=getattr(args, "command", None),
-            output_format_type=getattr(args, "output_format", None),
-            message=f"'{workspace.name}' created"
-        )
+        fab_output = create_success_output(args, message=f"'{workspace.name}' created")
         utils_ui.print_output_format(fab_output)
         data = json.loads(response.text)
         workspace._id = data["id"]

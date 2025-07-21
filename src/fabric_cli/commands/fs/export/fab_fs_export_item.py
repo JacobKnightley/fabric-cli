@@ -9,7 +9,7 @@ from fabric_cli.client import fab_api_item as item_api
 from fabric_cli.core import fab_constant
 from fabric_cli.core.fab_commands import Command
 from fabric_cli.core.fab_exceptions import FabricCLIError
-from fabric_cli.core.fab_output import FabricCLIOutput
+from fabric_cli.core.fab_output import create_success_output
 from fabric_cli.core.fab_types import ItemType, definition_format_mapping
 from fabric_cli.core.hiearchy.fab_folder import Folder
 from fabric_cli.core.hiearchy.fab_hiearchy import Item, Workspace
@@ -75,10 +75,8 @@ def export_bulk_items(workspace: Workspace, args: Namespace) -> None:
                 args.force = True  # Already confirmed for workspace
                 if export_single_item(item, args):
                     successful_exports = successful_exports + 1
-            fab_output = FabricCLIOutput(
-                command=getattr(args, "command", None),
-                output_format_type=getattr(args, "output_format", None),
-                message=f"{successful_exports} items exported successfully"
+            fab_output = create_success_output(
+                args, message=f"{successful_exports} items exported successfully"
             )
             utils_ui.print_output_format(fab_output)
 
@@ -123,10 +121,8 @@ def export_single_item(
                 os.makedirs(_to_path, exist_ok=True)
             utils_ui.print_grey(f"Exporting '{args.from_path}' → '{_to_path}'...")
             utils_export.export_json_parts(item_def["definition"], export_path)
-            fab_output = FabricCLIOutput(
-                command=getattr(args, "command", None),
-                output_format_type=getattr(args, "output_format", None),
-                message=f"'{item.full_name}' exported"
+            fab_output = create_success_output(
+                args, message=f"'{item.full_name}' exported"
             )
             utils_ui.print_output_format(fab_output)
 

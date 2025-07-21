@@ -2,6 +2,7 @@
 # Licensed under the EULA license.
 
 import json
+from argparse import Namespace
 from datetime import datetime
 from enum import Enum
 from typing import Any, Dict, List, Optional
@@ -146,3 +147,32 @@ class FabricCLIOutput:
             json_dict["command"] = self._command
 
         return json_dict
+
+
+def create_success_output(
+    args: Namespace,
+    message: Optional[str] = None,
+    data: Optional[Any] = None,
+    hidden_data: Optional[Any] = None,
+    show_headers: bool = False,
+) -> FabricCLIOutput:
+    """Create a FabricCLIOutput instance with standard success configuration.
+    
+    Args:
+        args: The command arguments namespace containing command and output_format
+        message: Success message to display
+        data: Optional data to include in output
+        hidden_data: Optional hidden data to include in output  
+        show_headers: Whether to show headers in the output (default: False)
+        
+    Returns:
+        FabricCLIOutput: Configured output instance ready for printing
+    """
+    return FabricCLIOutput(
+        command=getattr(args, "command", None),
+        output_format_type=getattr(args, "output_format", None),
+        message=message,
+        data=data,
+        hidden_data=hidden_data,
+        show_headers=show_headers,
+    )

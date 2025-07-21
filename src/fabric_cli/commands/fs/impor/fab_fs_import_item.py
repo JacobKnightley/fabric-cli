@@ -8,7 +8,7 @@ from fabric_cli.client import fab_api_item as item_api
 from fabric_cli.client.fab_api_client import ApiResponse
 from fabric_cli.core import fab_constant, fab_logger
 from fabric_cli.core.fab_exceptions import FabricCLIError
-from fabric_cli.core.fab_output import FabricCLIOutput
+from fabric_cli.core.fab_output import create_success_output
 from fabric_cli.core.fab_types import ItemType
 from fabric_cli.core.hiearchy.fab_hiearchy import Item
 from fabric_cli.utils import fab_cmd_import_utils as utils_import
@@ -65,9 +65,11 @@ def import_single_item(item: Item, args: Namespace) -> None:
                 else:
                     _import_update_item(args, payload)
 
-                print_output_result(args, f"'{item.name}' imported")
+                fab_output = create_success_output(
+                    args, message=f"'{item.name}' imported"
+                )
+                utils_ui.print_output_format(fab_output)
         else:
-
             # Create
             utils_ui.print_grey(f"Importing '{_input_path}' → '{item.path}'...")
 
@@ -78,7 +80,10 @@ def import_single_item(item: Item, args: Namespace) -> None:
                 response = _import_create_item(args, payload)
 
             if response.status_code in (200, 201):
-                print_output_result(args, f"'{item.name}' imported")
+                fab_output = create_success_output(
+                    args, message=f"'{item.name}' imported"
+                )
+                utils_ui.print_output_format(fab_output)
                 data = json.loads(response.text)
                 item._id = data["id"]
 
@@ -125,10 +130,3 @@ def _import_create_item(args: Namespace, payload: dict) -> ApiResponse:
     _payload = json.dumps(payload)
     return item_api.create_item(args, payload=_payload)
 
-def print_output_result(args: Namespace, message: str) -> None:
-    fab_output = FabricCLIOutput(
-        command=getattr(args, "command", None),
-        output_format_type=getattr(args, "output_format", None),
-        message=message
-    )
-    utils_ui.print_output_format(fab_output)
