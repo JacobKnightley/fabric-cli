@@ -50,6 +50,7 @@ def list_onelake(onelake: OneLakeItem, args):
             paths = response_data.get("paths", [])
 
             output_data = []
+            columns = []
             if paths:
                 for entry in paths:
                     utils_ls.update_entry_name_and_type(entry, local_path)

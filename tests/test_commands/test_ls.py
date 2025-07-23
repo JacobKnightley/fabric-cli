@@ -1099,6 +1099,27 @@ class TestLS:
 
     # endregion
 
+    # region OneLake
+    def test_ls_onelake_empty_paths_success(
+        self,
+        item_factory,
+        mock_questionary_print,
+        cli_executor: CLIExecutor,
+    ):
+        # Setup
+        lakehouse = item_factory(ItemType.LAKEHOUSE)
+        onelake_path = cli_path_join(lakehouse.full_path, "Files")
+
+        # Execute
+        cli_executor.exec_command(f"ls {onelake_path}")
+
+        # Assert
+        mock_questionary_print.assert_called()
+        call_args = mock_questionary_print.call_args.args[0]
+        assert call_args is not None
+
+    # endregion
+
 
 # region Helper Methods
 
