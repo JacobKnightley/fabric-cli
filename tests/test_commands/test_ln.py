@@ -1,5 +1,4 @@
 import argparse
-import os
 
 import fabric_cli.commands.fs.fab_fs_get as fab_get
 from fabric_cli.core import fab_constant as constant
@@ -21,29 +20,21 @@ class TestLN:
         # Setup
         lakehouse1 = item_factory(ItemType.LAKEHOUSE)
         lakehouse2 = item_factory(ItemType.LAKEHOUSE)
-        workspace_id = _get_id(workspace.full_path, mock_questionary_print)
-        lakehouse_2_id = _get_id(lakehouse2.full_path, mock_questionary_print)
         mock_print_done.reset_mock()
 
-        # Act
         shortcut_path = cli_path_join(
             lakehouse1.full_path, "Files", "testShortcut.Shortcut"
         )
+
         target_path = cli_path_join(lakehouse2.full_path, "Files")
+
+        # Act
         cli_executor.exec_command(
             f"ln {shortcut_path} --type oneLake --target {target_path} --force"
         )
 
         # Assert
         mock_print_done.assert_called_once()
-        # assert '"name": "testShortcut"' in mock_print_done.call_args.args[0]
-        # assert '"type": "OneLake"' in mock_print_done.call_args.args[0]
-        # assert '"path": "Files"' in mock_print_done.call_args.args[0]
-
-        # # Assert target
-        # assert f'"itemId": "{lakehouse_2_id}"' in mock_print_done.call_args.args[0]
-        # assert '"path": "Files"' in mock_print_done.call_args.args[0]
-        # assert f'"workspaceId": "{workspace_id}"' in mock_print_done.call_args.args[0]
 
     def test_ln_onelake_input_success(
         self,
@@ -59,8 +50,6 @@ class TestLN:
         workspace_id = _get_id(workspace.full_path, mock_questionary_print)
         lakehouse_2_id = _get_id(lakehouse2.full_path, mock_questionary_print)
         mock_print_done.reset_mock()
-
-        # Act
         shortcut_path = cli_path_join(
             lakehouse1.full_path, "Files", "testShortcut.Shortcut"
         )
@@ -69,20 +58,14 @@ class TestLN:
             + f'"workspaceId":"{workspace_id}","itemId":"{lakehouse_2_id}","path":"Tables"'
             + "}"
         )
+
+        # Act
         cli_executor.exec_command(
             f"ln {shortcut_path} --type oneLake --input {input} --force"
         )
 
         # Assert
         mock_print_done.assert_called_once()
-        # assert '"name": "testShortcut"' in mock_print_done.call_args.args[0]
-        # assert '"type": "OneLake"' in mock_print_done.call_args.args[0]
-        # assert '"path": "Files"' in mock_print_done.call_args.args[0]
-
-        # # Assert target
-        # assert f'"itemId": "{lakehouse_2_id}"' in mock_print_done.call_args.args[0]
-        # assert '"path": "Tables"' in mock_print_done.call_args.args[0]
-        # assert f'"workspaceId": "{workspace_id}"' in mock_print_done.call_args.args[0]
 
     def test_ln_in_tablemaintenance_failure(
         self, item_factory, cli_executor: CLIExecutor, assert_fabric_cli_error
@@ -210,19 +193,6 @@ class TestLN:
 
         # Assert
         assert_fabric_cli_error(constant.ERROR_INVALID_INPUT)
-
-    # TODO: https://github.com/microsoft/fabric-cli/issues/340
-    # def test_ln_input_is_invalid_json_failure(self, item_factory):
-    #     # Setup
-    #     lakehouse1 = item_factory(ItemType.LAKEHOUSE)
-    #     shortcut_path = cli_path_join(lakehouse1.full_path, "Files", "shortcut.Shortcut")
-
-    #     # Act
-    #     with pytest.raises(FabricCLIError) as e:
-    #         ln(shortcut_path, input="invalid_json")
-
-    #     # Assert
-    #     assert e.value.status_code == constant.ERROR_INVALID_JSON
 
 
 # region Helper Methods

@@ -26,9 +26,6 @@ class TestCD:
         assert isinstance(Context().context, Workspace)
         assert Context().context.name == workspace.name
 
-        # Reset context
-        reset_context()
-
     @pytest.mark.parametrize(
         "special_character",
         [
@@ -82,9 +79,6 @@ class TestCD:
         assert isinstance(Context().context, Workspace)
         assert Context().context.name == workspace.name
 
-        # Reset context and cleanup
-        reset_context()
-
     def test_cd_item_success(self, item_factory, mock_print_done, cli_executor):
         # Setup
         lakehouse = item_factory(ItemType.LAKEHOUSE)
@@ -98,9 +92,6 @@ class TestCD:
         assert isinstance(Context().context, Item)
         assert Context().context.name == lakehouse.name
 
-        # Reset context
-        reset_context()
-
     def test_cd_folder_success(self, folder_factory, mock_print_done, cli_executor):
         # Setup
         folder = folder_factory()
@@ -113,9 +104,6 @@ class TestCD:
         mock_print_done.assert_called_once()
         assert isinstance(Context().context, Folder)
         assert Context().context.name == folder.name
-
-        # Reset context
-        reset_context()
 
     def test_cd_subfolder_success(self, folder_factory, mock_print_done, cli_executor):
         # Setup
@@ -143,13 +131,12 @@ class TestCD:
         assert isinstance(Context().context, Folder)
         assert Context().context.name == nested_subfolder.name
 
-        # Reset context
-        reset_context()
-
     # endregion
 
 
+@pytest.fixture(autouse=True)
 def reset_context():
+    yield
     # Reset context
     context = handle_context.get_command_context("/")
     Context().context = context

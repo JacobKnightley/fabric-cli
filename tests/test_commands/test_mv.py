@@ -1,5 +1,4 @@
 import argparse
-import os
 from unittest.mock import patch
 
 import fabric_cli.commands.fs.fab_fs_ln as fab_ln
@@ -26,7 +25,6 @@ class TestMV:
         # Setup
         ws1 = workspace_factory()
         ws2 = workspace_factory()
-        # Create 2 items in ws1
         notebook = item_factory(ItemType.NOTEBOOK, ws1.full_path)
         data_pipeline = item_factory(ItemType.DATA_PIPELINE, ws1.full_path)
 
@@ -94,7 +92,6 @@ class TestMV:
         # Setup
         ws1 = workspace_factory()
         ws2 = workspace_factory()
-        # Create 2 items in ws1
         notebook = item_factory(ItemType.NOTEBOOK, ws1.full_path)
 
         # Reset mock
@@ -143,7 +140,6 @@ class TestMV:
         # Setup
         ws1 = workspace_factory()
         ws2 = workspace_factory()
-        # Create 2 items in ws1
         eventhouse = item_factory(ItemType.EVENTHOUSE, ws1.full_path)
         kql_db = item_factory(ItemType.KQL_DATABASE, ws1.full_path)
         eventstream = item_factory(ItemType.EVENTSTREAM, ws1.full_path)
@@ -195,9 +191,7 @@ class TestMV:
         ws1 = workspace_factory()
         ws2 = workspace_factory()
 
-        # Create item in ws1
         notebook1 = item_factory(ItemType.NOTEBOOK, ws1.full_path)
-        # Create item in ws2
         notebook2 = EntityMetadata(
             notebook1.display_name,
             notebook1.name,
@@ -254,9 +248,7 @@ class TestMV:
         ws1 = workspace_factory()
         ws2 = workspace_factory()
 
-        # Create item in ws1
         notebook1 = item_factory(ItemType.NOTEBOOK, ws1.full_path)
-        # Create item in ws2
         notebook2 = EntityMetadata(
             notebook1.display_name,
             notebook1.name,
@@ -302,7 +294,6 @@ class TestMV:
         workspace_factory,
         cli_executor: CLIExecutor,
         assert_fabric_cli_error,
-        item_factory,
         mock_print_done,
         mock_questionary_print,
         mock_fab_logger_log_warning,
@@ -322,13 +313,6 @@ class TestMV:
 
             # Assert
             assert_fabric_cli_error(constant.ERROR_INVALID_OPERATION)
-
-            # assert
-            # ck_fab_logger_log_warning.assert_called_once()
-            # assert any(
-            #    f"Your workspace is empty" in call.args[0]
-            #    for call in mock_fab_logger_log_warning.mock_calls
-            # )
 
     def test_mv_item_workspace_to_workspace_no_confirmation_failure(
         self,
@@ -354,6 +338,8 @@ class TestMV:
             mock_confirm.return_value.ask.return_value = False
 
             target_path = cli_path_join(ws2.full_path, notebook1.name)
+
+            # Execute command
             cli_executor.exec_command(f"mv {notebook1.full_path} {target_path}")
 
         # assert
@@ -361,50 +347,17 @@ class TestMV:
         assert mock_print_done.call_count == 0
         assert mock_confirm.call_count == 1
 
-    # TODO: https://github.com/microsoft/fabric-cli/issues/338
-    # def test_mv_onelake_to_onelake_shortcut_success(self, item_factory, mock_print_done, mock_questionary_print):
-    #     # Setup
-    #     lakehouse1 = item_factory(ItemType.LAKEHOUSE)
-    #     lakehouse2 = item_factory(ItemType.LAKEHOUSE)
-    #     lakehouse1_files_full_path = cli_path_join(lakehouse1.full_path, "Files")
-    #     lakehouse2_files_full_path = cli_path_join(lakehouse2.full_path, "Files")
-
-    #     shortcut_display_name = "testShortcut"
-    #     shortcut_full_path = cli_path_join(lakehouse1_files_full_path, f"{shortcut_display_name}.Shortcut")
-    #     ln(shortcut_full_path, target=lakehouse2_files_full_path)
-
-    #     # Reset mock
-    #     mock_print_done.reset_mock()
-
-    #     with patch("questionary.confirm") as mock_confirm:
-
-    #         mock_confirm.return_value.ask.return_value = True
-
-    #         # Execute command
-    #         new_shortcut_full_path = cli_path_join(lakehouse2_files_full_path, f"{shortcut_display_name}.Shortcut")
-    #         mv(shortcut_full_path, new_shortcut_full_path)
-
-    #         # Assert
-    #         mock_print_done.assert_called()
-
-    #         mock_questionary_print.reset_mock()
-    #         ls(lakehouse2_files_full_path)
-    #         assert any(shortcut_display_name in call.args[0] for call in mock_questionary_print.mock_calls)
-
-    #         mock_questionary_print.reset_mock()
-    #         ls(lakehouse1_files_full_path)
-    #         assert all(shortcut_display_name not in call.args[0] for call in mock_questionary_print.mock_calls)
-
     def test_mv_workspace_to_workspace_type_mismatch_failure(
         self, workspace, cli_executor: CLIExecutor, assert_fabric_cli_error
     ):
         target_path = "My workspace.Personal"
+
+        # Execute command
         cli_executor.exec_command(f"mv {workspace.full_path} {target_path} --force")
 
         # Assert
         assert_fabric_cli_error(constant.ERROR_INVALID_INPUT)
 
-    # TODO: https://github.com/microsoft/fabric-cli/issues/339
     def test_mv_workspace_to_item_type_mismatch_failure(
         self,
         workspace,
@@ -415,6 +368,7 @@ class TestMV:
         # Setup
         notebook = item_factory(ItemType.NOTEBOOK)
 
+        # Execute command
         cli_executor.exec_command(
             f"mv {workspace.full_path} {notebook.full_path} --force"
         )

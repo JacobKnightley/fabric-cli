@@ -23,7 +23,7 @@ from fabric_cli.utils import fab_storage as utils_storage
 class TestJobs:
     # region JOB RUN
     def test_run_job_notebook(self, item_factory, cli_executor, mock_questionary_print):
-        # Get the current path of the notebook
+        # Setup
         nb_path = os.path.join(
             os.path.dirname(os.path.realpath(__file__)),
             "data/sample_items/example.Notebook",
@@ -53,7 +53,6 @@ class TestJobs:
         # Assert that the last call to the mock was the completition message
         assert calls[-1].args[0].split()[4] == "Completed"
 
-        # Get the job runs
         job_run_status(notebook.full_path, job_instance_id)
 
         calls = mock_questionary_print.call_args_list
@@ -66,7 +65,7 @@ class TestJobs:
     def test_run_job_notebook_timeout(
         self, item_factory, cli_executor, mock_questionary_print, mock_print_warning
     ):
-        # Get the current path of the notebook
+        # Setup
         nb_path = os.path.join(
             os.path.dirname(os.path.realpath(__file__)),
             "data/sample_items/example_wait.Notebook",
@@ -104,7 +103,6 @@ class TestJobs:
         timeout_sec = int(match.group(2))
         assert timeout_sec >= 1
 
-        # Get the job runs
         job_run_status(notebook.full_path, job_instance_id)
 
         calls = mock_questionary_print.call_args_list
@@ -117,7 +115,7 @@ class TestJobs:
     def test_run_job_notebook_timeout_zero_sec(
         self, item_factory, cli_executor, mock_questionary_print, mock_print_warning
     ):
-        # Get the current path of the notebook
+        # Setup
         nb_path = os.path.join(
             os.path.dirname(os.path.realpath(__file__)),
             "data/sample_items/example.Notebook",
@@ -145,7 +143,6 @@ class TestJobs:
         # All the calls in between are NotStarted or InProgress status
 
         # Assert that the a single call to the warning mock was the timeout message
-        # Assert that the a single call to the warning mock was the timeout message
         mock_print_warning.assert_called_once()
         w_calls = mock_print_warning.call_args_list
         regex = r"Job instance '(.*)' timed out after (.*) seconds"
@@ -156,7 +153,6 @@ class TestJobs:
         timeout_sec = int(match.group(2))
         assert timeout_sec == 0
 
-        # Get the job runs
         job_run_status(notebook.full_path, job_instance_id)
 
         calls = mock_questionary_print.call_args_list
@@ -169,12 +165,13 @@ class TestJobs:
     def test_start_job_notebook_and_cancel(
         self, item_factory, cli_executor, mock_questionary_print
     ):
-        # Get the current path of the notebook
+        # Setup
         nb_path = os.path.join(
             os.path.dirname(os.path.realpath(__file__)),
             "data/sample_items/example_wait.Notebook",
         )
         notebook = item_factory(ItemType.NOTEBOOK, content_path=nb_path)
+
         # Execute command
         job_start(notebook.full_path)
 
@@ -190,7 +187,6 @@ class TestJobs:
         assert matches
         job_instance_id = matches.group(2)
 
-        # Get the job status
         # Sleep to avoid rely => No notebook execution state found in database for the runId ...
         time.sleep(1)
         job_run_status(notebook.full_path, job_instance_id)
@@ -203,8 +199,6 @@ class TestJobs:
             or calls[-1].args[0].split()[4] == "InProgress"
         )
 
-        # Cancel the job
-        # job_run_cancel(notebook.full_path, job_instance_id)
         mock_questionary_print.reset_mock()
         cli_executor.exec_command(
             f"job run-cancel {notebook.full_path} --id {job_instance_id} --wait"
@@ -214,7 +208,6 @@ class TestJobs:
         calls = mock_questionary_print.call_args_list
         assert calls[-1].args[0].split()[4] == "Cancelled"
 
-        # Get the job status
         # Sleep to avoid rely => No notebook execution state found in database for the runId ...
         time.sleep(2)
         job_run_status(notebook.full_path, job_instance_id)
@@ -231,7 +224,7 @@ class TestJobs:
         assert_fabric_cli_error,
         mock_questionary_print,
     ):
-        # Get the current path of the notebook
+        # Setup
         nb_path = os.path.join(
             os.path.dirname(os.path.realpath(__file__)),
             "data/sample_items/example.Notebook",
@@ -241,13 +234,14 @@ class TestJobs:
         # Execute command
         cli_executor.exec_command(f"job run-sch {notebook.full_path}")
 
+        # Assert
         assert_fabric_cli_error(
             constant.ERROR_NOT_RUNNABLE,
             "Schedule configuration is required for schedule creation",
         )
 
     def test_run_sch_notebook(self, item_factory, cli_executor, mock_questionary_print):
-        # Get the current path of the notebook
+        # Setup
         nb_path = os.path.join(
             os.path.dirname(os.path.realpath(__file__)),
             "data/sample_items/example.Notebook",
@@ -259,16 +253,15 @@ class TestJobs:
         # Execute command
         cli_executor.exec_command(f"job run-sch {notebook.full_path} -i {input_config}")
 
-        # List the job runs
         time.sleep(2)
         job_run_list(notebook.full_path, schedule=True)
 
+        # Assert
         calls = mock_questionary_print.call_args_list
         mock_questionary_print.assert_called()
         assert config in calls[-1].args[0]
         assert calls[-1].args[0].split()[1] == "True"
 
-        # Disable the schedule
         schedule_id = calls[-1].args[0].split()[0]
         job_update(notebook.full_path, schedule_id, disable=False)
         time.sleep(2)
@@ -278,7 +271,6 @@ class TestJobs:
         assert calls[-1].args[0].split()[1] == "False"
 
         # Change the schedule
-        # --type weekly --interval 19:43,22:00 --days Monday,Tuesday --start 2024-12-15T09:00:00 --end 2024-12-16T09:00:00 --enable
         new_config = "{'type': 'Weekly', 'startDateTime': '2024-12-15T09:00:00', 'endDateTime': '2024-12-16T09:00:00', 'localTimeZoneId': 'UTC', 'times': ['19:43', '22:00'], 'weekdays': ['Monday', 'Tuesday']}"
         job_update(
             notebook.full_path,
@@ -304,7 +296,7 @@ class TestJobs:
         assert_fabric_cli_error,
         mock_fab_logger_log_error,
     ):
-        # Get the current path of the notebook
+        # Setup
         nb_path = os.path.join(
             os.path.dirname(os.path.realpath(__file__)),
             "data/sample_items/example.Notebook",
@@ -380,7 +372,7 @@ class TestJobs:
         mock_questionary_print,
         mock_fab_logger_log_error,
     ):
-        # Get the current path of the notebook
+        # Setup
         nb_path = os.path.join(
             os.path.dirname(os.path.realpath(__file__)),
             "data/sample_items/example.Notebook",
@@ -392,15 +384,14 @@ class TestJobs:
             input="{'enabled': true, 'configuration': " + config + "}",
         )
 
-        # List the job runs
         job_run_list(notebook.full_path, schedule=True)
 
+        # Assert
         calls = mock_questionary_print.call_args_list
         mock_questionary_print.assert_called()
         assert config in calls[-1].args[0]
         assert calls[-1].args[0].split()[1] == "True"
 
-        # Disable the schedule
         schedule_id = calls[-1].args[0].split()[0]
 
         # Execute command
@@ -465,6 +456,7 @@ class TestJobs:
         )
 
     def test_run_spark_job(self, item_factory, cli_executor, mock_questionary_print):
+        # Setup
         data_path = os.path.join(os.path.dirname(os.path.realpath(__file__)), "data")
         sj_path = os.path.join(
             data_path, "sample_items", "Param_Test_SparkJob.SparkJobDefinition"
@@ -480,9 +472,8 @@ class TestJobs:
             "definition.parts[0].payload.defaultLakehouseArtifactId",
             lakehouse_id,
         )
-        # Upload the main executable file to the Lakehouse
+
         exec_file_path = os.path.join(data_path, "sample_code", "spark_job_simple.py")
-        # Load the content of the file
         # Ref: https://learn.microsoft.com/en-us/fabric/data-engineering/spark-job-definition-api#upload-the-main-definition-file-and-other-lib-files
         with open(exec_file_path, "r") as file:
             payload = file.read()
@@ -508,6 +499,7 @@ class TestJobs:
         assert calls[-1].args[0] == "∟ Job instance status: Completed"
 
     def test_run_pipeline(self, item_factory, cli_executor, mock_questionary_print):
+        # Setup
         lakehouse = item_factory(ItemType.LAKEHOUSE)
         fb_lakehouse = handle_context.get_command_context(lakehouse.full_path)
         lakehouse_id = fb_lakehouse.id
@@ -538,7 +530,6 @@ class TestJobs:
         pipeline_path = os.path.join(items_path, "Param_Test_Pipeline.DataPipeline")
         pipeline_content_path = os.path.join(pipeline_path, "pipeline-content.json")
 
-        # Load the pipeline json file, and update the notebookId and workspace
         pipeline_json = json.loads(open(pipeline_content_path).read())
         pipeline_json["properties"]["activities"][0]["typeProperties"][
             "notebookId"
@@ -559,12 +550,11 @@ class TestJobs:
         assert calls[-1].args[0] == "∟ Job instance status: Completed"
 
     def test_run_param_job(self, item_factory, cli_executor, mock_questionary_print):
+        # Setup
         lakehouse = item_factory(ItemType.LAKEHOUSE)
         fb_lakehouse = handle_context.get_command_context(lakehouse.full_path)
         lakehouse_id = fb_lakehouse.id
         workspace_id = fb_lakehouse.parent.id
-
-        # Configure and run the notebook
 
         lakehouse_dependency = {
             "default_lakehouse": lakehouse_id,
@@ -594,8 +584,6 @@ class TestJobs:
             f"job run {notebook.full_path} --params {','.join(_params)}"
         )
 
-        # TODO: How we can check the output of the notebook??
-
         # Assert
         calls = mock_questionary_print.call_args_list
         mock_questionary_print.assert_called()
@@ -613,7 +601,6 @@ class TestJobs:
         )
         pipeline_content_path = os.path.join(pipeline_path, "pipeline-content.json")
 
-        # Load the pipeline json file, and update the notebookId and workspace
         pipeline_json = json.loads(open(pipeline_content_path).read())
         pipeline_json["properties"]["activities"][0]["typeProperties"][
             "notebookId"
@@ -640,8 +627,6 @@ class TestJobs:
             f"job run {pipeline.full_path} --params {','.join(_params)}"
         )
 
-        # Check the output with a get command??
-
         # Assert
         calls = mock_questionary_print.call_args_list
         mock_questionary_print.assert_called()
@@ -654,12 +639,12 @@ class TestJobs:
         assert_fabric_cli_error,
         mock_fab_logger_log_error,
     ):
+        # Setup
         lakehouse = item_factory(ItemType.LAKEHOUSE)
         fb_lakehouse = handle_context.get_command_context(lakehouse.full_path)
         lakehouse_id = fb_lakehouse.id
         workspace_id = fb_lakehouse.parent.id
 
-        # Configure and run the notebook
         lakehouse_dependency = {
             "default_lakehouse": lakehouse_id,
             "default_lakehouse_name": lakehouse.display_name,
@@ -713,7 +698,6 @@ class TestJobs:
         )
         pipeline_content_path = os.path.join(pipeline_path, "pipeline-content.json")
 
-        # Load the pipeline json file, and update the notebookId and workspace
         pipeline_json = json.loads(open(pipeline_content_path).read())
         pipeline_json["properties"]["activities"][0]["typeProperties"][
             "notebookId"
@@ -755,6 +739,7 @@ class TestJobs:
     def test_run_table_maintenance(
         self, item_factory, virtual_item_factory, cli_executor, mock_questionary_print
     ):
+        # Setup
         lakehouse = item_factory(ItemType.LAKEHOUSE)
         fb_lakehouse = handle_context.get_command_context(lakehouse.full_path)
         lakehouse_id = fb_lakehouse.id

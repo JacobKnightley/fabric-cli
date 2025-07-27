@@ -89,9 +89,7 @@ class TestAssign:
         mock_print_warning.reset_mock()
 
         capacity_full_path = f"/.capacities/{get_static_data().capacity.name}.Capacity"
-
         with patch("questionary.confirm") as mock_confirm:
-            # simulate user cancel the operation
             mock_confirm.return_value.ask.return_value = False
             # Execute command
             cli_executor.exec_command(
@@ -102,7 +100,7 @@ class TestAssign:
         mock_print_warning.assert_called_once()
         assert "Resource assignment cancelled" in mock_print_warning.call_args[0][0]
         mock_questionary_print.assert_not_called()
-        mock_confirm.assert_called()  # force is disabled
+        mock_confirm.assert_called()
 
         # Reset mock
         mock_print_warning.reset_mock()
@@ -118,10 +116,11 @@ class TestAssign:
     def test_assign_capacity_item_not_supported_failure(
         self, item_factory, cli_executor, assert_fabric_cli_error
     ):
-        # Execute command
+        # Setup
         lakehouse = item_factory(ItemType.LAKEHOUSE)
         capacity_full_path = f"/.capacities/{get_static_data().capacity.name}.Capacity"
 
+        # Execute command
         cli_executor.exec_command(
             f"assign {capacity_full_path} --workspace {lakehouse.full_path} --force"
         )
@@ -167,7 +166,6 @@ class TestAssign:
         lakehouse = item_factory(ItemType.LAKEHOUSE)
 
         # Execute command
-
         cli_executor.exec_command(
             f"assign {domain.full_path} --workspace {lakehouse.full_path} --force"
         )
@@ -175,11 +173,12 @@ class TestAssign:
         # Assert
         assert_fabric_cli_error(constant.ERROR_NOT_SUPPORTED)
 
-
-# endregion
+    # endregion
 
 
 # region Helper Methods
+
+
 def unassign(path, workspace, force=True):
     args = _build_unassign_args(path, workspace, force)
     context = handle_context.get_command_context(args.path)

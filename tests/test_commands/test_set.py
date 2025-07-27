@@ -1,5 +1,4 @@
 import argparse
-import os
 from unittest.mock import patch
 
 import pytest
@@ -529,31 +528,6 @@ class TestSET:
         assert_fabric_cli_error(
             constant.ERROR_INVALID_INPUT, "Invalid query 'non_existent_query'"
         )
-
-    # MIG Aitor (Badea to review)
-    # @pytest.mark.parametrize("metadata_to_set", ["name"])
-    # def test_set_shortcut_metadata_success(
-    #     self, item_factory, mock_questionary_print, mock_print_done, metadata_to_set
-    # ):
-    #     # Setup
-    #     lakehouse1 = item_factory(ItemType.LAKEHOUSE)
-    #     lakehouse2 = item_factory(ItemType.LAKEHOUSE)
-
-    #     shortcut_path = cli_path_join(
-    #         lakehouse1.full_path, "Files", "testShortcut.Shortcut"
-    #     )
-    #     target_path = cli_path_join(lakehouse2.full_path, "Files")
-    #     ln(shortcut_path, target=target_path)
-
-    #     shortcut = EntityMetadata(
-    #         display_name="testShortcut",
-    #         name="testShortcut.Shortcut",
-    #         full_path=shortcut_path,
-    #     )
-
-    #     self._test_set_metadata_success(
-    #         shortcut, mock_questionary_print, mock_print_done, None, metadata_to_set
-    #     )
 
     # endregion
 

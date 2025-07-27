@@ -1,5 +1,4 @@
 import argparse
-import os
 import time
 from calendar import c
 from unittest.mock import patch
@@ -141,14 +140,12 @@ class TestRM:
         cassette_name,
     ):
         # Setup
-        # Create workspace
         workspace = set_entity_metadata(vcr_instance, cassette_name, "Workspace", "/")
         mkdir(
             workspace.full_path,
             params=[f"capacityName={get_static_data().capacity.name}"],
         )
 
-        # Create notebook
         notebook = set_entity_metadata(
             vcr_instance, cassette_name, "Notebook", workspace.full_path
         )
@@ -189,14 +186,12 @@ class TestRM:
         cassette_name,
     ):
         # Setup
-        # Create workspace
         workspace = set_entity_metadata(vcr_instance, cassette_name, "Workspace", "/")
         mkdir(
             workspace.full_path,
             params=[f"capacityName={get_static_data().capacity.name}"],
         )
 
-        # Create notebook
         notebook = set_entity_metadata(
             vcr_instance, cassette_name, "Notebook", workspace.full_path
         )
@@ -293,7 +288,6 @@ class TestRM:
         cassette_name,
     ):
         # Setup
-        # Create workspace
         workspace = set_entity_metadata(vcr_instance, cassette_name, "Workspace", "/")
         mkdir(
             workspace.full_path,
@@ -313,38 +307,6 @@ class TestRM:
 
         # Cleanup
         rm(workspace.full_path, force=True)
-
-    # endregion
-
-    # MIG Aitor - not supported by CLI
-    # region OneLake
-    # def test_rm_onelake_success(
-    #     self, item_factory, mock_questionary_print, mock_print_warning, mock_print_done
-    # ):
-    #     # Setup
-    #     lakehouse = item_factory(ItemType.LAKEHOUSE)
-    #     onelake_path = cli_path_join(lakehouse.full_path, "Files", "new_table")
-    #     onelake = EntityMetadata("new_table", "new_table", onelake_path)
-    #     mkdir(onelake.full_path)
-    #     mock_questionary_print.reset_mock()
-    #     mock_print_done.reset_mock()
-
-    #     # Execute command
-    #     rm(onelake.full_path)
-
-    #     # Assert
-    #     mock_print_warning.assert_called()
-    #     mock_questionary_print.assert_called()
-    #     mock_print_done.assert_called_once()
-    #     _assert_strings_in_mock_calls(
-    #         [onelake.full_path.lstrip("/")], True, mock_questionary_print.mock_calls
-    #     )
-    #     _assert_strings_in_mock_calls(
-    #         [onelake.full_path.lstrip("/")], True, mock_print_done.mock_calls
-    #     )
-
-    #     # Onelake APIs do not return a consistent error code for not found, we just assert that an exception is thrown
-    #     _assert_not_found(onelake.full_path, None)
 
     # endregion
 

@@ -6,11 +6,9 @@ from unittest.mock import ANY, patch
 import pytest
 
 import fabric_cli.commands.fs.fab_fs_export as fab_export
-import fabric_cli.commands.fs.fab_fs_import as fab_import
 from fabric_cli.client import fab_api_item
 from fabric_cli.core import fab_constant
 from fabric_cli.core import fab_handle_context as handle_context
-from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.core.fab_types import ItemType
 from tests.test_commands.commands_parser import CLIExecutor
 from tests.test_commands.utils import cli_path_join
@@ -582,45 +580,6 @@ class TestImport:
             assert_fabric_cli_error,
         )
 
-    # def test_import_create_new_environment_item_fail(
-    #     self,
-    #     workspace,
-    #     mock_print_done,
-    #     tmp_path,
-    #     spy_create_item,
-    #     mock_print_grey,
-    #     upsert_item_to_cache,
-    # ):
-    #     _import_create_new_item_fail(
-    #         workspace,
-    #         mock_print_done,
-    #         tmp_path,
-    #         spy_create_item,
-    #         mock_print_grey,
-    #         upsert_item_to_cache,
-    #         ItemType.ENVIRONMENT,
-    #     )
-
-    # EventStream is not supported for import
-    # def test_import_create_new_eventstream_item_fail(
-    #     self,
-    #     workspace,
-    #     mock_print_done,
-    #     tmp_path,
-    #     spy_create_item,
-    #     mock_print_grey,
-    #     upsert_item_to_cache,
-    # ):
-    #     _import_create_new_item_fail(
-    #         workspace,
-    #         mock_print_done,
-    #         tmp_path,
-    #         spy_create_item,
-    #         mock_print_grey,
-    #         upsert_item_to_cache,
-    #         ItemType.EVENTSTREAM,
-    #     )
-
     def test_import_create_new_lakehouse_item_fail(
         self,
         workspace,
@@ -940,9 +899,8 @@ def _import_create_new_item_fail(
     # Execute command
     cli_executor.exec_command(f"import {new_item_path} --input {str(tmp_path)} --force")
 
-    assert_fabric_cli_error(fab_constant.ERROR_UNSUPPORTED_COMMAND)
-
     # Assert
+    assert_fabric_cli_error(fab_constant.ERROR_UNSUPPORTED_COMMAND)
     mock_print_grey.assert_not_called()
     spy_create_item.assert_not_called()
     mock_print_done.assert_not_called()

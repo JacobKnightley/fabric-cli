@@ -1,7 +1,7 @@
 import argparse
 import json
-import os
 
+import platform
 import re
 import time
 from unittest.mock import patch
@@ -395,7 +395,6 @@ class TestMkdir:
         # Assert
         assert_fabric_cli_error("OperationNotAllowedOnThePath")
 
-    # TODO: https://github.com/microsoft/fabric-cli/issues/311
     def test_mkdir_onelake_invalid_pattern_failure(
         self, item_factory, cli_executor, assert_fabric_cli_error
     ):
@@ -548,7 +547,6 @@ class TestMkdir:
         # Cleanup
         rm(sparkpool_full_path)
 
-    # TODO: https://github.com/microsoft/fabric-cli/issues/313
     def test_mkdir_sparkpool_with_params_without_minNodeCount_success(
         self,
         workspace,
@@ -601,18 +599,6 @@ class TestMkdir:
 
         # Assert
         assert_fabric_cli_error(constant.ERROR_ALREADY_EXISTS)
-
-    # TODO: https://github.com/microsoft/fabric-cli/issues/315
-    # def test_mkdir_sparkpool_minNodeCount_larger_than_maxNodeCount_failure(self, item_factory):
-    #     # Setup
-    #     sparkpool = item_factory(ItemType.SPARKPOOL)
-
-    #     # Execute command
-    #     with pytest.raises(FabricCLIError) as ex:
-    #         mkdir(sparkpool.full_path, params=["autoScale.minNodeCount=3,autoScale.maxNodeCount=2"])
-
-    #     assert ex.value.status_code == constant.ERROR_INVALID_INPUT
-    # endregion
 
     # region Capacity
     def test_mkdir_capacity_missing_az_values_failure(
@@ -1262,7 +1248,9 @@ class TestMkdir:
         )
 
         # Execute command
-        cli_executor.exec_command(f"mkdir {connection_full_path} -P connectionDetails.type=SQL,connectionDetails.parameters.server={get_static_data().sql_server.server}.database.windows.net,connectionDetails.parameters.database={get_static_data().sql_server.database},credentialDetails.type=Basic,credentialDetails.username={get_static_data().credential_details.username},credentialDetails.password={get_static_data().credential_details.password}")
+        cli_executor.exec_command(
+            f"mkdir {connection_full_path} -P connectionDetails.type=SQL,connectionDetails.parameters.server={get_static_data().sql_server.server}.database.windows.net,connectionDetails.parameters.database={get_static_data().sql_server.database},credentialDetails.type=Basic,credentialDetails.username={get_static_data().credential_details.username},credentialDetails.password={get_static_data().credential_details.password}"
+        )
 
         # Assert
         mock_print_done.assert_called_once()
@@ -1447,6 +1435,10 @@ class TestMkdir:
         # Return captured output and path for specific format verification
         return captured, workspace_full_path
 
+    @pytest.mark.skipif(
+        platform.system() == "Windows",
+        reason="Failed to run on windows since strip returns ' char in hexadecimal char and * is not returned",
+    )
     def test_mkdir_workspace_verify_stderr_stdout_messages_text_format_success(
         self,
         cli_executor,
@@ -1552,6 +1544,7 @@ class TestMkdir:
         assert_fabric_cli_error(constant.ERROR_ALREADY_EXISTS)
 
     # endregion
+
 
 # region Helper Methods
 def mkdir(path, params=["run=true"]):
@@ -1671,5 +1664,6 @@ def spy_create_item_external_data_share():
         side_effect=fab_api_item.create_item_external_data_share,
     ) as mock:
         yield mock
+
 
 # endregion

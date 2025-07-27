@@ -1,6 +1,5 @@
 import argparse
 import json
-import os
 import time
 
 import fabric_cli.commands.fs.fab_fs_get as fab_get

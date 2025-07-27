@@ -409,7 +409,9 @@ def test_get_command_context_relative_workspace(monkeypatch):
 def test_get_command_context_relative_home_workspace_spn(monkeypatch):
     mock_get_fabric_ids(monkeypatch)
 
-    monkeypatch.setattr(auth.FabAuth(), "get_identity_type", lambda: "service_principal")
+    monkeypatch.setattr(
+        auth.FabAuth(), "get_identity_type", lambda: "service_principal"
+    )
 
     path = "~"
     with pytest.raises(FabricCLIError) as e:
@@ -698,17 +700,6 @@ def test_get_command_context_invalid_workspace_name(monkeypatch):
     with pytest.raises(FabricCLIError) as e:
         handle_context.get_command_context(path)
     assert str(e.value.status_code) == fab_constant.ERROR_INVALID_PATH
-
-
-# TODO review with J
-# def test_get_command_context_incompatible_vws_type(monkeypatch):
-#     mock_get_fabric_ids(monkeypatch)
-
-#     path = "/.capacities/item1.ExternalDataShare"
-
-#     with pytest.raises(FabricCLIError) as e:
-#         handle_context.get_command_context(path)
-#     assert str(e.value.status_code) == fab_constant.ERROR_INVALID_PATH
 
 
 def test_get_command_context_virtual_workspace(monkeypatch):

@@ -1,4 +1,3 @@
-import os
 import platform
 from unittest.mock import ANY, patch
 
@@ -47,14 +46,12 @@ class TestExport:
         monkeypatch,
         mock_print_warning,
     ):
-        # Setup mock home directory
+        # Setup
         home_dir = tmp_path / "home"
         home_dir.mkdir()
         home_dir_env = "USERPROFILE" if platform.system() == "Windows" else "HOME"
         monkeypatch.setenv(home_dir_env, str(home_dir))
         notebook = item_factory(ItemType.NOTEBOOK)
-
-        # Create directory under mock home
         output_dir = home_dir / "test_export"
         output_dir.mkdir()
 
@@ -77,8 +74,6 @@ class TestExport:
         mock_print_done.assert_called_once()
         mock_print_warning.assert_called_once()
 
-        # Cleanup is handled automatically by tmp_path fixture
-
     def test_export_item_invalid_output_path_failure(
         self, item_factory, cli_executor, mock_print_done, assert_fabric_cli_error
     ):
@@ -93,6 +88,7 @@ class TestExport:
             f"export {notebook.full_path} --output /invalid/path --force"
         )
 
+        # Assert
         assert_fabric_cli_error(constant.ERROR_INVALID_PATH)
 
     def test_export_workspace_success(

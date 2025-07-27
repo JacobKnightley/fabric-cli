@@ -20,7 +20,6 @@ class TestACLs:
         # Execute command
         cli_executor.exec_command(f"acl get {workspace.full_path}")
 
-        # Extract the arguments passed to the mock
         call_args, _ = mock_questionary_print.call_args
         mock_questionary_print.assert_called_once()
 
@@ -36,7 +35,6 @@ class TestACLs:
         # Execute command
         cli_executor.exec_command(f"acl get {workspace.full_path} --query [].role")
 
-        # Extract the arguments passed to the mock
         call_args, _ = mock_questionary_print.call_args
         mock_questionary_print.assert_called_once()
 
@@ -54,7 +52,6 @@ class TestACLs:
         # Execute command
         cli_executor.exec_command(f"acl get {workspace.full_path} --output {tmp_path}")
 
-        # Extract file path
         directory = os.path.join(tmp_path, workspace.name)
         files = os.listdir(directory)
         if len(files) != 1:
@@ -63,7 +60,6 @@ class TestACLs:
             )
         file_path = os.path.join(directory, files[0])
 
-        # Open the file
         with open(file_path, "r") as file:
             file_content = file.read()
 
@@ -97,7 +93,6 @@ class TestACLs:
         )
 
     # Region vistual workspace
-    # connection
     def test_acls_get_connection_success(
         self,
         virtual_workspace_item_factory,
@@ -111,7 +106,6 @@ class TestACLs:
         mock_questionary_print.reset_mock()
 
         # Execute command
-        # get JSON properties
         cli_executor.exec_command(f"acl get {connection.full_path}")
 
         # Assert
@@ -125,7 +119,7 @@ class TestACLs:
         # Reset mock
         mock_questionary_print.reset_mock()
 
-        # query using JMESPath
+        # Execute command
         cli_executor.exec_command(
             f"acl get {connection.full_path} --query [*].principal"
         )
@@ -134,7 +128,6 @@ class TestACLs:
         assert any("id" in call.args[0] for call in mock_questionary_print.mock_calls)
         assert any("type" in call.args[0] for call in mock_questionary_print.mock_calls)
 
-    # gateway
     def test_acls_get_gateway_success(
         self,
         virtual_workspace_item_factory,
@@ -148,7 +141,6 @@ class TestACLs:
         mock_questionary_print.reset_mock()
 
         # Execute command
-        # get JSON properties
         cli_executor.exec_command(f"acl get {gateway.full_path}")
 
         # Assert
@@ -162,7 +154,7 @@ class TestACLs:
         # Reset mock
         mock_questionary_print.reset_mock()
 
-        # query using JMESPath
+        # Execute command
         cli_executor.exec_command(f"acl get {gateway.full_path} --query [*].principal")
 
         # Assert
@@ -195,8 +187,10 @@ class TestACLs:
         mock_fab_logger_log_error,
         cli_executor: CLIExecutor,
     ):
-        # Execute command
+        # Setup
         lakehouse = item_factory(ItemType.LAKEHOUSE)
+
+        # Execute command
         cli_executor.exec_command(f"acl get {lakehouse.full_path}/Files")
 
         # Assert
@@ -272,7 +266,6 @@ class TestACLs:
         )
         assert any("name" in call.args[0] for call in mock_questionary_print.mock_calls)
 
-    # connection
     def test_acls_ls_connection_success(
         self,
         virtual_workspace_item_factory,
@@ -370,8 +363,10 @@ class TestACLs:
         mock_fab_logger_log_error,
         cli_executor: CLIExecutor,
     ):
-        # Execute command
+        # Setup
         lakehouse = item_factory(ItemType.LAKEHOUSE)
+
+        # Execute command
         cli_executor.exec_command(f"acl ls {lakehouse.full_path}/Files")
 
         # Assert
@@ -390,16 +385,16 @@ class TestACLs:
     ):
         # Setup
         domain = virtual_workspace_item_factory(VirtualWorkspaceType.DOMAIN)
-        acl_command_os = "acl dir" if platform.system() == "Windows" else "acl ls"
+        acl_command_os = "dir" if platform.system() == "Windows" else "ls"
 
         # Reset mock
         mock_questionary_print.reset_mock()
 
         # Execute command
-        cli_executor.exec_command(f"{acl_command_os} {domain.full_path}")
+        cli_executor.exec_command(f"acl {acl_command_os} {domain.full_path}")
 
         # Assert
-        _validate_unsupported_command_failure(mock_fab_logger_log_error, "ls")
+        _validate_unsupported_command_failure(mock_fab_logger_log_error, acl_command_os)
 
     # endregion
 
@@ -410,9 +405,11 @@ class TestACLs:
         mock_questionary_print,
         cli_executor: CLIExecutor,
     ):
-        # Execute command
+        # Setup
         sp_id = get_static_data().service_principal.id
         role = "Member"
+
+        # Execute command
         cli_executor.exec_command(
             f"acl set {workspace.full_path} --identity {sp_id} --role {role} --force"
         )
@@ -507,9 +504,10 @@ class TestACLs:
     def test_acls_set_workspace_invalid_identity_failure(
         self, workspace, mock_fab_logger_log_error, cli_executor: CLIExecutor
     ):
-        # Execute command
+        # Setup
         sp_id = str(uuid.uuid4())
 
+        # Execute command
         cli_executor.exec_command(
             f"acl set {workspace.full_path} --identity {sp_id} --role member --force"
         )
@@ -520,10 +518,11 @@ class TestACLs:
     def test_acls_set_workspace_invalid_role_failure(
         self, workspace, mock_fab_logger_log_error, cli_executor: CLIExecutor
     ):
-        # Execute command
+        # Setup
         user = get_static_data().user.id
         invalid_role = "invalid_role"
 
+        # Execute command
         cli_executor.exec_command(
             f"acl set {workspace.full_path} --identity {user} --role {invalid_role} --force"
         )
@@ -884,9 +883,10 @@ class TestACLs:
     def test_acls_rm_workspace_invalid_identity_failure(
         self, workspace, mock_fab_logger_log_error, cli_executor: CLIExecutor
     ):
-        # Execute command
+        # Setup
         sp_id = str(uuid.uuid4())
 
+        # Execute command
         cli_executor.exec_command(
             f"acl rm {workspace.full_path} --identity {sp_id} --force"
         )

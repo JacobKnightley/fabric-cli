@@ -27,7 +27,6 @@ class TestCP:
         # Setup
         ws1 = workspace_factory()
         ws2 = workspace_factory()
-        # Create 2 items in ws1
         notebook = item_factory(ItemType.NOTEBOOK, path=ws1.full_path)
         eventhouse = item_factory(ItemType.EVENTHOUSE, path=ws1.full_path)
 
@@ -90,7 +89,6 @@ class TestCP:
         # Setup
         ws1 = workspace_factory()
         ws2 = workspace_factory()
-        # Create 2 items in ws1
         notebook = item_factory(ItemType.NOTEBOOK, ws1.full_path)
 
         # Reset mock
@@ -124,7 +122,10 @@ class TestCP:
     def test_cp_workspace_to_workspace_type_mismatch_failure(
         self, workspace, assert_fabric_cli_error, cli_executor: CLIExecutor
     ):
+        # Setup
         to_path = "My workspace.Personal"
+
+        # Execute command
         cli_executor.exec_command(f"cp {workspace.full_path} {to_path} --force")
 
         # Assert
@@ -268,6 +269,7 @@ class TestCP:
                 f"cp {lakehouse1_onelake_full_path} {lakehouse2_onelake_full_path}"
             )
 
+            # Assert
             assert_fabric_cli_error(constant.ERROR_NOT_SUPPORTED)
 
     def test_cp_local_to_onelake_success(
@@ -298,6 +300,7 @@ class TestCP:
                 cli_executor.exec_command(
                     f"cp {file_path} {lakehouse_onelake_full_path}"
                 )
+
                 # Assert
                 mock_print_done.assert_called()
                 mock_questionary_print.reset_mock()
@@ -340,14 +343,17 @@ class TestCP:
         lakehouse = item_factory(ItemType.LAKEHOUSE)
         lakehouse_onelake_full_path = cli_path_join(lakehouse.full_path, "Files")
         td = tempfile.TemporaryDirectory()
+
         # Reset mock
         mock_print_done.reset_mock()
+
         with patch("questionary.confirm") as mock_confirm:
             mock_confirm.return_value.ask.return_value = True
 
             # Execute command
             cli_executor.exec_command(f"cp {td.name} {lakehouse_onelake_full_path}")
 
+            # Assert
             assert_fabric_cli_error(constant.ERROR_NOT_SUPPORTED)
 
         shutil.rmtree(td.name, ignore_errors=True)
@@ -375,25 +381,29 @@ class TestCP:
                 mock_confirm.return_value.ask.return_value = True
 
                 source_file_path = cli_path_join(lakehouse_onelake_full_path, file_name)
+
                 # Reset mock
                 mock_print_done.reset_mock()
+
                 # Execute command
                 cli_executor.exec_command(f"cp {source_file_path} {td}")
+
                 # Assert
                 mock_print_done.assert_called()
-                # Check that the file exists in the temporary directory
                 assert os.path.exists(os.path.join(td, file_name))
 
                 # Execute command on renamed file
                 renamed_file_name = "renamed_" + file_name
                 dest_file_path_rn = os.path.join(td, renamed_file_name)
+
                 # Reset mock
                 mock_print_done.reset_mock()
+
                 # Execute command
                 cli_executor.exec_command(f"cp {source_file_path} {dest_file_path_rn}")
+
                 # Assert
                 mock_print_done.assert_called()
-                # Check that the file exists in the temporary directory
                 assert os.path.exists(dest_file_path_rn)
 
     def test_cp_onelake_to_local_parquet_binary_success(
@@ -413,7 +423,6 @@ class TestCP:
             file_name = "test.parquet"
             file_path = os.path.join(os.path.dirname(__file__), "data", file_name)
 
-            # Upload local parquet file to lakehouse
             _upload_local_file_to_onelake(file_path, lakehouse_onelake_full_path)
 
             with patch("questionary.confirm") as mock_confirm:
@@ -432,8 +441,6 @@ class TestCP:
 
                 # Assert that the command completed successfully
                 mock_print_done.assert_called()
-
-                # Check that the downloaded file exists
                 assert os.path.exists(downloaded_file_path)
 
                 # Most importantly: verify that the binary content is preserved exactly

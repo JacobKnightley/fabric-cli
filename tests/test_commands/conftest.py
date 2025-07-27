@@ -90,7 +90,7 @@ def vcr_instance(vcr_mode, request):
     # Create and return the VCR instance
     vcr_instance = vcr.VCR(
         cassette_library_dir=cassette_library_dir,
-        record_mode=vcr_mode,  # vcr_mode,
+        record_mode=vcr_mode,
         filter_headers=FILTER_HEADERS,
         before_record_request=replace_names_in_request,
         before_record_response=replace_names_in_response,

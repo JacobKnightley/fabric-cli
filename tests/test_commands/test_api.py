@@ -8,7 +8,6 @@ from tests.test_commands.data.static_test_data import get_static_data
 
 
 class TestAPI:
-    # region ACL GET
     def test_api_get_workspace_success(
         self, workspace, cli_executor, mock_questionary_print
     ):
@@ -25,16 +24,17 @@ class TestAPI:
         self, workspace, cli_executor, mock_questionary_print
     ):
         # Setup
-        workspace_id = get_workspace_id(workspace.name, mock_questionary_print)
+        workspace_id = _get_workspace_id(workspace.name, mock_questionary_print)
         mock_questionary_print.reset_mock()
 
-        # Execute command
         input = json.dumps(
             {
                 "principal": {"id": get_static_data().user.id, "type": "User"},
                 "role": "Member",
             }
         )
+
+        # Execute command
         cli_executor.exec_command(
             f"api workspaces/{workspace_id}/roleAssignments --method post --input {input} --show_headers"
         )
@@ -50,7 +50,7 @@ class TestAPI:
         self, workspace, cli_executor, mock_questionary_print, tmp_path
     ):
         # Setup
-        workspace_id = get_workspace_id(workspace.name, mock_questionary_print)
+        workspace_id = _get_workspace_id(workspace.name, mock_questionary_print)
         mock_questionary_print.reset_mock()
         input = {
             "principal": {
@@ -59,16 +59,17 @@ class TestAPI:
             },
             "role": "Viewer",
         }
-        # Create a temporary JSON file
+
         temp_file = tmp_path / "temp.json"
         with open(temp_file, "w") as file:
             json.dump(input, file)
 
+        # Execute command
         cli_executor.exec_command(
             f"api workspaces/{workspace_id}/roleAssignments --method post --audience fabric -i '{str(temp_file)}'"
         )
 
-        # # Assert
+        # Assert
         mock_questionary_print.assert_called_once()
         assert '"status_code": 201,' in mock_questionary_print.mock_calls[0].args[0]
         assert (
@@ -86,10 +87,10 @@ class TestAPI:
         tmp_path,
     ):
         # Setup
-        workspace_id = get_workspace_id(workspace.name, mock_questionary_print)
+        workspace_id = _get_workspace_id(workspace.name, mock_questionary_print)
         mock_questionary_print.reset_mock()
         invalid_json = "random,  string"
-        # Create a temporary JSON file
+
         temp_file = tmp_path / "temp.json"
         with open(temp_file, "w") as file:
             file.write(invalid_json)
@@ -107,7 +108,7 @@ class TestAPI:
     ):
         # Setup
         lakehouse = item_factory(ItemType.LAKEHOUSE)
-        workspace_id = get_workspace_id(workspace.name, mock_questionary_print)
+        workspace_id = _get_workspace_id(workspace.name, mock_questionary_print)
         mock_questionary_print.reset_mock()
 
         # Execute command
@@ -123,8 +124,8 @@ class TestAPI:
     ):
         # Setup
         environment = item_factory(ItemType.ENVIRONMENT)
-        workspace_id = get_workspace_id(workspace.name, mock_questionary_print)
-        environment_id = get_item_id(workspace_id, environment, mock_questionary_print)
+        workspace_id = _get_workspace_id(workspace.name, mock_questionary_print)
+        environment_id = _get_item_id(workspace_id, environment, mock_questionary_print)
 
         lib_name = "upload_test-1.0.0-py3-none-any.whl"
         file_path = f"tests/test_commands/data/sample_libs/{lib_name}"
@@ -139,6 +140,7 @@ class TestAPI:
         mock_questionary_print.assert_called_once()
         assert '"status_code": 200,' in mock_questionary_print.mock_calls[0].args[0]
 
+        # Setup
         lib_name = "environment.yml"
         file_path = f"tests/test_commands/data/sample_libs/{lib_name}"
         mock_questionary_print.reset_mock()
@@ -186,7 +188,7 @@ def _build_api_args(endpoint, method, params, input, audience, headers, show_hea
     )
 
 
-def get_workspace_id(workspace, mock_questionary_print) -> str:
+def _get_workspace_id(workspace, mock_questionary_print) -> str:
     api("/workspaces", "get")
 
     # Extract the arguments passed to the mock
@@ -205,7 +207,7 @@ def get_workspace_id(workspace, mock_questionary_print) -> str:
     return workspace_id
 
 
-def get_item_id(workspace_id, item, mock_questionary_print) -> str:
+def _get_item_id(workspace_id, item, mock_questionary_print) -> str:
     api(f"/workspaces/{workspace_id}/items", "get")
 
     # Extract the arguments passed to the mock
