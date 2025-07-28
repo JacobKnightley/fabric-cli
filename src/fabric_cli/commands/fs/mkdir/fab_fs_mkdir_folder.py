@@ -7,7 +7,6 @@ from argparse import Namespace
 from fabric_cli.client import fab_api_folders as folder_api
 from fabric_cli.core import fab_constant
 from fabric_cli.core.fab_exceptions import FabricCLIError
-from fabric_cli.core.fab_output import FabricCLIOutput
 from fabric_cli.core.hiearchy.fab_folder import Folder
 from fabric_cli.errors import ErrorMessages
 from fabric_cli.utils import fab_mem_store as utils_mem_store
@@ -37,13 +36,7 @@ def exec(folder: Folder, args: Namespace) -> str | None:
 
     response = folder_api.create_folder(args, json_payload)
     if response.status_code in (200, 201):
-        fab_output = FabricCLIOutput(
-            command=getattr(args, "command", None),
-            output_format_type=getattr(args, "output_format", None),
-            message=f"'{folder.name}' created",
-        )
-        utils_ui.print_output_format(fab_output)
-        
+        utils_ui.print_output_format(args, message=f"'{folder.name}' created")
         data = json.loads(response.text)
         if data is not None and data.get("id"):
             _folder_id = data["id"]

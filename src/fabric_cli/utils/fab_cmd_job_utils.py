@@ -76,7 +76,9 @@ def wait_for_job_completion(
             if status in ["Completed", "Cancelled", "Deduped"]:
                 utils_ui.print_progress(f"Job instance status: {status}")
                 if status == "Completed":
-                    utils_ui.print_done(f"Job instance '{job_ins_id}' Completed")
+                    utils_ui.print_output_format(
+                        args, message=f"Job instance '{job_ins_id}' completed"
+                    )
                 else:
                     fab_logger.log_warning(
                         f"Job instance {job_ins_id} finished with status: {status}"

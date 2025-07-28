@@ -60,7 +60,8 @@ def exec_command(args: Namespace, context: Item) -> None:
             content = json.loads(response.text)
             instance_id = content["id"]
 
-            utils_ui.print_done(f"Job schedule '{instance_id}' created")
+            utils_ui.print_output_format(args, message=f"Job schedule '{instance_id}' created"
+            )
     except FabricCLIError as e:
         if e.status_code == "EntityConflict":
             raise FabricCLIError(

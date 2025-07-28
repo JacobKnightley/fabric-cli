@@ -4,7 +4,7 @@
 from argparse import Namespace
 
 from fabric_cli.core import fab_constant, fab_state_config
-from fabric_cli.utils import fab_ui as utils_ui
+from fabric_cli.utils import fab_cmd_ls_utils as utils_ls
 
 
 def exec_command(args: Namespace) -> None:
@@ -16,4 +16,9 @@ def exec_command(args: Namespace) -> None:
     ]
 
     columns = ["setting", "value"]
-    utils_ui.print_entries_unix_style(all_configs, columns, header=True)
+    utils_ls.format_and_print_output(
+        data=all_configs,
+        columns=columns,
+        args=args,
+        show_details=True,
+    )

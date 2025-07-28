@@ -74,4 +74,4 @@ def exec(gateway: VirtualWorkspaceItem, args: Namespace) -> None:
             # Update mem_store
             gateway._name = updated_def["displayName"]
             utils_mem_store.upsert_gateway_to_cache(gateway)
-            utils_ui.print_done("Gateway updated")
+            utils_ui.print_output_format(args, message="Gateway updated")

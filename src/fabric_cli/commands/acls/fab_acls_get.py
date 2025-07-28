@@ -168,4 +168,4 @@ def _process_query_and_export(
             data=json_path_response, file_name=output_file_name, args=args
         )
     elif json_path_response:
-        utils_ui.print_grey(json_path_response)
+        utils_ui.print_output_format(args, data=json_path_response)

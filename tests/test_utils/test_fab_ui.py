@@ -11,6 +11,7 @@ from fabric_cli.core import fab_constant
 from fabric_cli.core import fab_constant as constant
 from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.core.fab_output import FabricCLIOutput, OutputStatus
+from fabric_cli.errors import ErrorMessages
 from fabric_cli.utils import fab_ui as ui
 
 
@@ -293,7 +294,7 @@ def test_print_output_format_json_success(
             assert "data" not in actual["result"]
 
         for key, value in actual.items():
-            if key != "result":
+            if key != "result" and key != "timestamp":
                 assert value == getattr(expected, f"_{key}")
 
         assert "error_code" not in actual
@@ -314,10 +315,15 @@ def test_print_output_format_json_success(
         command="test",
         output_format_type="json",
         data=[{"name": "test1"}, {"name": "test2"}],
-        status=OutputStatus.Success,
         hidden_data=["hidden1", "hidden2"],
     )
-    ui.print_output_format(output_mock)
+
+    args = Namespace(output_format="json", command="test")
+    ui.print_output_format(
+        args,
+        data=[{"name": "test1"}, {"name": "test2"}],
+        hidden_data=["hidden1", "hidden2"],
+    )
 
     mock_questionary_print.assert_called_once()
     json_output = json.loads(mock_questionary_print.mock_calls[0].args[0])
@@ -332,7 +338,7 @@ def test_print_output_format_json_success(
         message="Test message",
         status=OutputStatus.Success,
     )
-    ui.print_output_format(output_mock)
+    ui.print_output_format(args, message="Test message")
     mock_questionary_print.assert_called_once()
     json_output = json.loads(mock_questionary_print.mock_calls[0].args[0])
     assert_json_output(output_mock, json_output)
@@ -366,15 +372,12 @@ def test_print_output_format_text_success(
     # Setup
     mock_fab_set_state_config(constant.FAB_OUTPUT_FORMAT, "text")
     # Test 1: Basic text output without headers
-    output_mock = FabricCLIOutput(
-        command="test",
+    args = Namespace(command="test")
+    ui.print_output_format(
+        args,
         data=[{"name": "test1"}, {"name": "test2"}],
-        status=OutputStatus.Success,
         message="Test message",
     )
-
-    # Test with -F text flag
-    ui.print_output_format(output_mock)
     assert mock_questionary_print.call_count == 2
     assert mock_questionary_print.mock_calls[0].args[0] == "test1"
     assert mock_questionary_print.mock_calls[1].args[0] == "test2"
@@ -382,44 +385,35 @@ def test_print_output_format_text_success(
     mock_questionary_print.reset_mock()
 
     # Test 2: Text output with hidden data
-    output_mock = FabricCLIOutput(
-        command="test",
-        output_format_type="text",
+    ui.print_output_format(
+        args,
         data=[{"name": "test1"}, {"name": "test2"}],
-        status=OutputStatus.Success,
         message="Test message",
         hidden_data=["hidden1", "hidden2"],
     )
-
-    ui.print_output_format(output_mock)
     assert mock_questionary_print.mock_calls[3].args[0] == "hidden1"
     assert mock_questionary_print.mock_calls[4].args[0] == "hidden2"
 
     mock_questionary_print.reset_mock()
 
     # Test 3: Text output without output_format_type
-    output_mock = FabricCLIOutput(
-        command="test",
-        output_format_type=None,
+    args = Namespace(command="test", output_format_type=None)
+    ui.print_output_format(
+        args,
         data=[{"name": "test1"}, {"name": "test2"}],
-        status=OutputStatus.Success,
         message="Test message",
     )
-
-    ui.print_output_format(output_mock)
     assert mock_questionary_print.call_count == 2
     mock_questionary_print.reset_mock()
 
     # Test 4: Text output with show_headers=True
-    output_mock = FabricCLIOutput(
+    ui.print_output_format(
+        args,
         data=[{"name": "test1", "id": "test_id1"}, {"name": "test2", "id": "test_id2"}],
-        status=OutputStatus.Success,
         message="Test message",
         hidden_data=["hidden1", "hidden2"],
         show_headers=True,
     )
-
-    ui.print_output_format(output_mock)
     # assert there  is headers
     assert "name" in mock_questionary_print.mock_calls[0].args[0]
     assert "id" in mock_questionary_print.mock_calls[0].args[0]
@@ -435,14 +429,13 @@ def test_print_output_format_text_print_to_stdout_success(
     mock_fab_set_state_config(constant.FAB_OUTPUT_FORMAT, "text")
 
     # Test output with show_headers=True
-    output_mock = FabricCLIOutput(
+    args = Namespace()
+    ui.print_output_format(
+        args,
         data=[{"name": "test1"}, {"name": "test2"}],
-        status=OutputStatus.Success,
         message="Test message",
         show_headers=True,
     )
-
-    ui.print_output_format(output_mock)
     # Verify text result is printed to stdout
     verify_output(capsys, OutputType.STDOUT)
 
@@ -454,15 +447,12 @@ def test_print_output_format_with_F_flag(
     mock_fab_set_state_config(constant.FAB_OUTPUT_FORMAT, "text")
 
     # Test -F json flag overrides config
-    output_mock = FabricCLIOutput(
+    args = Namespace(command="test-json", output_format="json")
+    ui.print_output_format(
+        args,
         data=[{"name": "test1"}, {"name": "test2"}],
-        status=OutputStatus.Success,
-        command="test-json",
-        output_format_type="json",
         message="Test message",
     )
-
-    ui.print_output_format(output_mock)
 
     # Verify json output format
     output = json.loads(mock_questionary_print.mock_calls[0].args[0])
@@ -478,15 +468,12 @@ def test_print_output_format_with_F_flag(
     mock_fab_set_state_config(constant.FAB_OUTPUT_FORMAT, "json")
 
     # Test -F text flag overrides config when config is json
-    output_mock = FabricCLIOutput(
+    args = Namespace(command="test-text", output_format="text")
+    ui.print_output_format(
+        args,
         data=[{"name": "test1"}, {"name": "test2"}],
-        status=OutputStatus.Success,
         message="Test message",
-        command="test",
-        output_format_type="text",
     )
-
-    ui.print_output_format(output_mock)
 
     # Verify text output format
     assert mock_questionary_print.call_count == 2
@@ -506,15 +493,12 @@ def test_print_output_format_with_force_output_success(
     # Test 1: output_format_type=json overrides config text format
     mock_fab_set_state_config(constant.FAB_OUTPUT_FORMAT, "text")
 
-    output_mock = FabricCLIOutput(
-        command="test",
-        output_format_type="json",
+    args = Namespace(command="test-json", output_format="json")
+    ui.print_output_format(
+        args,
         data=[{"name": "test1"}, {"name": "test2"}],
-        status=OutputStatus.Success,
         message="Test message",
     )
-
-    ui.print_output_format(output_mock)
 
     # Verify json output format
     output = json.loads(mock_questionary_print.mock_calls[0].args[0])
@@ -529,16 +513,12 @@ def test_print_output_format_with_force_output_success(
 
     # Test 2: output_format_type=text overrides config json format
     mock_fab_set_state_config(constant.FAB_OUTPUT_FORMAT, "json")
-
-    output_mock = FabricCLIOutput(
-        command="test",
-        output_format_type="text",
+    args = Namespace(command="test-text", output_format="text")
+    ui.print_output_format(
+        args,
         data=[{"name": "test1"}, {"name": "test2"}],
-        status=OutputStatus.Success,
         message="Test message",
     )
-
-    ui.print_output_format(output_mock)
 
     # Verify text output format
     assert mock_questionary_print.call_count == 2
@@ -555,19 +535,27 @@ def test_print_output_format_with_force_output_success(
 def test_print_output_format_failure(mock_fab_set_state_config):
     # Mock get_config to return an unsupported format
     mock_fab_set_state_config(constant.FAB_OUTPUT_FORMAT, "test")
-    output_mock = FabricCLIOutput(
-        data=[{"name": "test1"}],
-        status=OutputStatus.Success,
-        message="Test message",
-    )
+    args = Namespace(command="test")
 
     # Test with unsupported format
     with pytest.raises(FabricCLIError) as ex:
-        ui.print_output_format(output_mock)
+        ui.print_output_format(args, data=[{"name": "test1"}], message="Test message")
 
     # Verify exception properties
     assert ex.value.message == "Output format test not supported"
     assert ex.value.status_code == fab_constant.ERROR_NOT_SUPPORTED
+
+
+def test_print_output_format_text_no_result_failure():
+    args = Namespace(command="test", output_format="text")
+
+    # Execute command
+    with pytest.raises(FabricCLIError) as excinfo:
+        ui.print_output_format(args)
+
+    # Assert
+    assert excinfo.value.message == ErrorMessages.Common.invalid_result_format()
+    assert excinfo.value.status_code == constant.ERROR_INVALID_INPUT
 
 
 def test_print_version_seccess():

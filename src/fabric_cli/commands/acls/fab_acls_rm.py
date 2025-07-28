@@ -120,7 +120,7 @@ def _rm_acls_by_identity(
         response = delete_callback(args)
 
         if response.status_code == 200:
-            utils_ui.print_done(f"ACL removed")
+            utils_ui.print_output_format(args, message="ACL removed")
     else:
         raise FabricCLIError(
             f"'{identity}' identity not found", constant.ERROR_NOT_FOUND

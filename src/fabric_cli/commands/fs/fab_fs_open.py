@@ -16,36 +16,36 @@ COMMAND = "open"
 
 def exec_command(args: Namespace, context: FabricElement) -> None:
     if isinstance(context, Workspace):
-        _open_workspace(context)
+        _open_workspace(args, context)
     elif isinstance(context, Item):
-        _open_item(context)
+        _open_item(args, context)
 
 
 # Workspaces
-def _open_workspace(workspace: Workspace) -> None:
+def _open_workspace(args: Namespace, workspace: Workspace) -> None:
     workspace_id = workspace.id
     experience = _get_ux_experience()
 
     if workspace_id:
         url = f"{fab_constant.WEB_URI}/{workspace_id}/list?experience={experience}"
-        _open_in_browser(url, workspace.name)
+        _open_in_browser(args, url, workspace.name)
 
 
 # Items
-def _open_item(item: Item) -> None:
+def _open_item(args: Namespace, item: Item) -> None:
     workspace_id = item.workspace.id
     item_id = item.id
     experience = _get_ux_experience()
 
     if workspace_id and item_id:
         url = f"{fab_constant.WEB_URI}/{workspace_id}/{uri_mapping.get(item.item_type, '')}/{item_id}/?experience={experience}"
-        _open_in_browser(url, item.name)
+        _open_in_browser(args, url, item.name)
 
 
 # Utils
-def _open_in_browser(url: str, name: str) -> None:
+def _open_in_browser(args: Namespace, url: str, name: str) -> None:
     utils_ui.print_grey(f"Opening '{name}' in the web browser...")
-    utils_ui.print_done(f"{url}")
+    utils_ui.print_output_format(args, message=f"{url}")
 
     if FabAuth()._get_auth_property(fab_constant.IDENTITY_TYPE) != "user":
         fab_logger.log_error("Only supported with user authentication", COMMAND)

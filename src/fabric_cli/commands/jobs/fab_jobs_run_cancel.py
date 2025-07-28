@@ -25,7 +25,9 @@ def exec_command(args: Namespace, item: Item) -> None:
                 args.id,
             )
         else:
-            utils_ui.print_done(f"Job instance '{args.id}' cancelled (async)")
+            utils_ui.print_output_format(
+                args, message=f"Job instance '{args.id}' cancelled (async)"
+            )
             utils_ui.print_grey(
                 f"→ To see status run 'job run-status {item.path} --id {args.id}'"
             )

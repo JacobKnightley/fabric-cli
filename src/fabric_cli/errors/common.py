@@ -8,6 +8,10 @@ from typing import Optional
 class CommonErrors:
 
     @staticmethod
+    def invalid_result_format() -> str:
+        return f"Invalid result format provided - can't be None or empty"
+
+    @staticmethod
     def invalid_element_type(element_type: str) -> str:
         return f"'{element_type}' is not a valid Fabric element type"
 
@@ -139,7 +143,7 @@ class CommonErrors:
     @staticmethod
     def output_format_not_supported(output_type: str) -> str:
         return f"Output format {output_type} not supported"
-    
+
     @staticmethod
     def folder_not_found(folder_name: str) -> str:
         return f"Folder '{folder_name}' not found"

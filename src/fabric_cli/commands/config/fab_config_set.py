@@ -29,7 +29,7 @@ def exec_command(args: Namespace) -> None:
         if key == fab_constant.FAB_DEFAULT_CAPACITY:
             _set_capacity(args, value)
         else:
-            _set_config(key, value)
+            _set_config(args, key, value)
     else:
         raise FabricCLIError(
             ErrorMessages.Config.invalid_configuration_value(
@@ -58,7 +58,7 @@ def _normalize_key(key: str) -> str:
     return key
 
 
-def _set_config(key: str, value: Any, debug: bool = True) -> None:
+def _set_config(args: Namespace, key: str, value: Any, debug: bool = True) -> None:
     if key in (fab_constant.FAB_LOCAL_DEFINITION_LABELS,):
         if value is None:
             raise FabricCLIError(
@@ -75,8 +75,7 @@ def _set_config(key: str, value: Any, debug: bool = True) -> None:
     previous_mode = fab_state_config.get_config(key)
     fab_state_config.set_config(key, value)
     if debug:
-        utils_ui.print_done(f"Configuration '{key}' set to '{value}'")
-
+        utils_ui.print_output_format(args, message=f"Configuration '{key}' set to '{value}'")
     current_mode = fab_state_config.get_config(fab_constant.FAB_MODE)
 
     # Clean up context files when changing mode
@@ -102,8 +101,10 @@ def _set_capacity(args: Namespace, value: str) -> None:
         data = json.loads(response.text)
         for item in data.get("value", []):
             if item.get("displayName", "").lower() == value.lower():
-                _set_config(fab_constant.FAB_DEFAULT_CAPACITY, value)
-                _set_config(fab_constant.FAB_DEFAULT_CAPACITY_ID, item.get("id"), False)
+                _set_config(args, fab_constant.FAB_DEFAULT_CAPACITY, value)
+                _set_config(
+                    args, fab_constant.FAB_DEFAULT_CAPACITY_ID, item.get("id"), False
+                )
                 return
         raise FabricCLIError(
             ErrorMessages.Config.invalid_capacity(value),

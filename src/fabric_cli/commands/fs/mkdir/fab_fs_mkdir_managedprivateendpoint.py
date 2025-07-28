@@ -10,7 +10,6 @@ from fabric_cli.client import (
 )
 from fabric_cli.core import fab_constant
 from fabric_cli.core.fab_exceptions import FabricCLIError
-from fabric_cli.core.fab_output import FabricCLIOutput
 from fabric_cli.core.hiearchy.fab_hiearchy import VirtualItem
 from fabric_cli.utils import fab_cmd_mkdir_utils as mkdir_utils
 from fabric_cli.utils import fab_mem_store as utils_mem_store
@@ -128,11 +127,5 @@ def exec(managed_private_endpoint: VirtualItem, args: Namespace) -> None:
                     f"Approval for Managed Private Endpoint failed",
                     fab_constant.ERROR_OPERATION_FAILED,
                 )
-            
-    fab_output = FabricCLIOutput(
-        command=getattr(args, "command", None),
-        output_format_type=getattr(args, "output_format", None),
-        message=result_message,
-    )
 
-    utils_ui.print_output_format(fab_output)
+    utils_ui.print_output_format(args, message=result_message)

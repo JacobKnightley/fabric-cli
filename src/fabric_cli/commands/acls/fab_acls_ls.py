@@ -19,6 +19,7 @@ from fabric_cli.core.hiearchy.fab_hiearchy import (
     VirtualWorkspaceItem,
     Workspace,
 )
+from fabric_cli.utils import fab_cmd_ls_utils as utils_ls
 from fabric_cli.utils import fab_ui as utils_ui
 
 
@@ -84,7 +85,13 @@ def _ls_acls_workspace(workspace: Workspace, args: Namespace) -> None:
                 if show_all
                 else ["acl", "identity", "type"]
             )
-            utils_ui.print_entries_unix_style(sorted_acls, columns, header=True)
+
+            utils_ls.format_and_print_output(
+                data=sorted_acls,
+                columns=columns,
+                args=args,
+                show_details=True,
+            )
 
 
 # Virtual Workspace Items
@@ -129,7 +136,12 @@ def _ls_acls_gateway(gateway: VirtualWorkspaceItem, args: Namespace) -> None:
                 if show_all
                 else ["role", "principalId", "principalType"]
             )
-            utils_ui.print_entries_unix_style(sorted_acls, columns, header=True)
+            utils_ls.format_and_print_output(
+                data=sorted_acls,
+                columns=columns,
+                args=args,
+                show_details=True,
+            )
 
 
 def _ls_acls_connection(connection: VirtualWorkspaceItem, args: Namespace) -> None:
@@ -161,7 +173,13 @@ def _ls_acls_connection(connection: VirtualWorkspaceItem, args: Namespace) -> No
                 if show_all
                 else ["role", "principalId", "principalType"]
             )
-            utils_ui.print_entries_unix_style(sorted_acls, columns, header=True)
+
+            utils_ls.format_and_print_output(
+                data=sorted_acls,
+                columns=columns,
+                args=args,
+                show_details=True,
+            )
 
 
 # Items
@@ -207,7 +225,12 @@ def _ls_acls_item(item: Item, args: Namespace) -> None:
                 if show_all
                 else ["acl", "identity", "type"]
             )
-            utils_ui.print_entries_unix_style(sorted_acls, columns, header=True)
+            utils_ls.format_and_print_output(
+                data=sorted_acls,
+                columns=columns,
+                args=args,
+                show_details=True,
+            )
 
 
 def _ls_acls_onelake(context: OneLakeItem, args: Namespace) -> None:
@@ -273,7 +296,12 @@ def _ls_acls_onelake(context: OneLakeItem, args: Namespace) -> None:
                 if show_all
                 else ["acl", "identity", "type"]
             )
-            utils_ui.print_entries_unix_style(sorted_acls, columns, header=True)
+            utils_ls.format_and_print_output(
+                data=sorted_acls,
+                columns=columns,
+                args=args,
+                show_details=True,
+            )
 
     except FabricAPIError as e:
         if e.status_code == "BadRequest":

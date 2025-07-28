@@ -61,4 +61,4 @@ def exec(item: Item, args: Namespace) -> None:
         item._name = new_item_name
         utils_mem_store.upsert_item_to_cache(item)
 
-        utils_ui.print_done("Item updated")
+        utils_ui.print_output_format(args, message="Item updated")

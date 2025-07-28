@@ -5,8 +5,8 @@ import json
 from argparse import Namespace
 
 from fabric_cli.core import fab_constant
-from fabric_cli.errors import ErrorMessages
 from fabric_cli.core.fab_exceptions import FabricCLIError
+from fabric_cli.errors import ErrorMessages
 from fabric_cli.utils import fab_ui as utils_ui
 
 
@@ -25,8 +25,7 @@ def exec_command(args: Namespace) -> None:
         )
 
     try:
-        columns = ["name", "id"]
-        utils_ui.print_entries_unix_style(data["labels"], columns, header=True)
+        utils_ui.print_output_format(args, show_headers=True, data=data["labels"])
     except Exception:
         raise FabricCLIError(
             ErrorMessages.Labels.invalid_entries_format(),

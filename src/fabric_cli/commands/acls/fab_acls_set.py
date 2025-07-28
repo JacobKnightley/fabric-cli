@@ -166,7 +166,7 @@ def _add_acl(name: str, identity: str, args: Namespace, acl_add_callback) -> Non
         try:
             response = acl_add_callback(args, payload)
             if response.status_code in (200, 201):
-                utils_ui.print_done("ACL set")
+                utils_ui.print_output_format(args, message="ACL set")
                 success = True
                 break
         except Exception:
@@ -196,7 +196,7 @@ def _try_update_acl_if_exists(
                     response = acl_update_callback(args, payload)
 
                     if response.status_code in (200, 201):
-                        utils_ui.print_done("ACL updated")
+                        utils_ui.print_output_format(args, message="ACL updated")
 
                 return True
 

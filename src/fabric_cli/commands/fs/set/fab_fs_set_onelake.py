@@ -54,4 +54,4 @@ def onelake_shortcut(onelake: OneLakeItem, args: Namespace) -> None:
         rm_onelake.shortcut_file_or_folder(
             onelake, args, force_delete=True, debug=False
         )
-        utils_ui.print_done("Shortcut updated")
+        utils_ui.print_output_format(args, message="Shortcut updated")

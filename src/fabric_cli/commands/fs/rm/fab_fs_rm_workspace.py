@@ -50,7 +50,7 @@ def bulk(tenant: Tenant, args: Namespace, force_delete: bool) -> None:
                     utils_mem_store.delete_workspace_from_cache(workspace)
 
             utils_ui.print("")
-            utils_ui.print_done(f"{deleted_workspaces} workspaces deleted successfully")
+            utils_ui.print_output_format(args, message=f"{deleted_workspaces} workspaces deleted successfully")
 
 
 def single(workspace: Workspace, args: Namespace, force_delete: bool) -> None:
@@ -119,11 +119,11 @@ def single(workspace: Workspace, args: Namespace, force_delete: bool) -> None:
                         if item_api.delete_item(
                             args, bypass_confirmation=True, debug=False
                         ):
-                            utils_ui.print_done(f"'{args.name}' deleted")
+                            utils_ui.print_output_format(args, message=f"'{args.name}' deleted")
                             deleted_items = deleted_items + 1
 
                             # Remove from mem_store
                             utils_mem_store.delete_item_from_cache(item)
 
                     utils_ui.print("")
-                    utils_ui.print_done(f"{deleted_items} items deleted successfully")
+                    utils_ui.print_output_format(args, message=f"{deleted_items} items deleted successfully")

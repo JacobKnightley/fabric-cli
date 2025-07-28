@@ -23,7 +23,7 @@ class OutputResult:
         hidden_data: Optional[List[Any]],
         message: Optional[str],
     ):
-        self._data = (data if isinstance(data, list) else [data]) if data else None
+        self._data = data if isinstance(data, list) else ([data] if data else None)
         self._hidden_data = (
             self._create_hidden_data(hidden_data) if hidden_data is not None else None
         )
@@ -102,7 +102,6 @@ class FabricCLIOutput:
         self._output_format_type = output_format_type
         self._show_headers = show_headers
 
-        # Ensure details is always a list
         self._result = OutputResult(
             data=data,
             hidden_data=hidden_data,
@@ -147,32 +146,3 @@ class FabricCLIOutput:
             json_dict["command"] = self._command
 
         return json_dict
-
-
-def create_success_output(
-    args: Namespace,
-    message: Optional[str] = None,
-    data: Optional[Any] = None,
-    hidden_data: Optional[Any] = None,
-    show_headers: bool = False,
-) -> FabricCLIOutput:
-    """Create a FabricCLIOutput instance with standard success configuration.
-    
-    Args:
-        args: The command arguments namespace containing command and output_format
-        message: Success message to display
-        data: Optional data to include in output
-        hidden_data: Optional hidden data to include in output  
-        show_headers: Whether to show headers in the output (default: False)
-        
-    Returns:
-        FabricCLIOutput: Configured output instance ready for printing
-    """
-    return FabricCLIOutput(
-        command=getattr(args, "command", None),
-        output_format_type=getattr(args, "output_format", None),
-        message=message,
-        data=data,
-        hidden_data=hidden_data,
-        show_headers=show_headers,
-    )

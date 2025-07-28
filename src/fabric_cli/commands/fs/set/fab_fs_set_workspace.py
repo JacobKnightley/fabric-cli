@@ -60,4 +60,4 @@ def exec(workspace: Workspace, args: Namespace) -> None:
             workspace._name = name_description_properties["displayName"]
             utils_mem_store.upsert_workspace_to_cache(workspace)
 
-            utils_ui.print_done("Workspace updated")
+            utils_ui.print_output_format(args, message="Workspace updated")

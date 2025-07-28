@@ -54,7 +54,7 @@ def upload_file_onelake(
 
         onelake_api.append_file(args, content, 0, content_type, content_length)
         onelake_api.flush_file(args, content_length, content_type)
-        utils_ui.print_done("Done")
+        utils_ui.print_output_format(args, message="Done")
 
 
 def get_file_content_onelake(args: Namespace) -> OneLakeFileContent:

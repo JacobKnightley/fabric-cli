@@ -9,4 +9,4 @@ from fabric_cli.utils import fab_ui as utils_ui
 
 def exec_command(args: Namespace) -> None:
     utils_mem_store.clear_caches()
-    utils_ui.print_done("Cleared the cache")
+    utils_ui.print_output_format(args, message="Cleared the cache")

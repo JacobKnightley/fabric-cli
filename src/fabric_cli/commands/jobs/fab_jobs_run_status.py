@@ -19,4 +19,4 @@ def exec_command(args: Namespace, context: Item) -> None:
 
     if response.status_code == 200:
         content = json.loads(response.text)
-        utils_ui.print_entries_unix_style(content, content.keys(), header=True)
+        utils_ui.print_output_format(args, data=content, show_headers=True)

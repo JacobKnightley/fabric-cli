@@ -8,7 +8,6 @@ from fabric_cli.client import fab_api_gateway as gateway_api
 from fabric_cli.core import fab_constant
 from fabric_cli.core import fab_handle_context as handle_context
 from fabric_cli.core.fab_exceptions import FabricCLIError
-from fabric_cli.core.fab_output import FabricCLIOutput
 from fabric_cli.core.hiearchy.fab_hiearchy import VirtualWorkspaceItem
 from fabric_cli.utils import fab_cmd_mkdir_utils as mkdir_utils
 from fabric_cli.utils import fab_mem_store as utils_mem_store
@@ -96,13 +95,8 @@ def exec(gateway: VirtualWorkspaceItem, args: Namespace) -> None:
 
     response = gateway_api.create_gateway(args, payload=json.dumps(payload))
     if response.status_code in (200, 201):
-        fab_output = FabricCLIOutput(
-            command=getattr(args, "command", None),
-            output_format_type=getattr(args, "output_format", None),
-            message=f"'{gateway.name}' created",
-        )
-        utils_ui.print_output_format(fab_output)
-        
+        utils_ui.print_output_format(args, message=f"'{gateway.name}' created")
+
         data = json.loads(response.text)
         gateway._id = data["id"]
 

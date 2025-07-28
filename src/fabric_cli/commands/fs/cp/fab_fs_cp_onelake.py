@@ -118,7 +118,7 @@ def copy_onelake_2_local(
                     f"Error writing file: {e}", fab_constant.ERROR_INVALID_PATH
                 )
 
-            utils_ui.print_done("Done")
+            utils_ui.print_output_format(args, message="Done")
 
         case OneLakeItemType.FOLDER | OneLakeItemType.SHORTCUT | OneLakeItemType.TABLE:
             raise FabricCLIError(

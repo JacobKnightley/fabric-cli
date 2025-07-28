@@ -51,11 +51,12 @@ def exec_command(args: Namespace, item: Item) -> None:
                     response = jobs_api.cancel_item_job_instance(args)
                     if response.status_code == 202:
                         utils_ui.print_done(
-                            f"Job instance '{args.instance_id}' cancelled (async)"
+                            f"Job instance '{args.instance_id}' cancelled (async)", True
                         )
 
         else:
-            utils_ui.print_done(f"Job instance '{job_instance_id}' created")
+            utils_ui.print_output_format(args, message=f"Job instance '{job_instance_id}' created"
+            )
             utils_ui.print_grey(
                 f"→ To see status run 'job run-status {item.path} --id {job_instance_id}'"
             )

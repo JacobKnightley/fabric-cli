@@ -7,7 +7,6 @@ from argparse import Namespace
 from fabric_cli.client import fab_api_item as item_api
 from fabric_cli.core import fab_constant
 from fabric_cli.core.fab_exceptions import FabricCLIError
-from fabric_cli.core.fab_output import create_success_output
 from fabric_cli.core.fab_types import format_mapping
 from fabric_cli.core.hiearchy.fab_hiearchy import Item
 from fabric_cli.utils import fab_cmd_mkdir_utils as mkdir_utils
@@ -59,8 +58,7 @@ def exec(item: Item, args: Namespace) -> str | None:
 
     response = item_api.create_item(args, json_payload, item_uri=True)
     if response.status_code in (200, 201):
-        fab_output = create_success_output(args, message=f"'{item.name}' created")
-        utils_ui.print_output_format(fab_output)
+        utils_ui.print_output_format(args, message=f"'{item.name}' created")
         data = json.loads(response.text)
         if data is not None and data.get("id"):
             _item_id = data["id"]

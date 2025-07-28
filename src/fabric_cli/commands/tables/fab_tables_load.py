@@ -83,6 +83,6 @@ def exec_command(args: Namespace, context: OneLakeItem) -> None:
     response = tables_api.load_table(args, payload=table_load_payload)
 
     if response.status_code == 202:
-        utils_ui.print_done(f"Load table operation started")
+        utils_ui.print_output_format(args, message="Load table operation started")
     elif response.status_code in [200, 201]:
-        utils_ui.print_done(f"Table '{args.table_name}' loaded successfully")
+        utils_ui.print_output_format(args, message=f"Table '{args.table_name}' loaded successfully")

@@ -99,7 +99,35 @@ def print_version(args=None):
     print("https://aka.ms/fabric-cli/release-notes")
 
 
-def print_output_format(output: FabricCLIOutput) -> None:
+def print_output_format(
+    args: Namespace,
+    message: Optional[str] = None,
+    data: Optional[Any] = None,
+    hidden_data: Optional[Any] = None,
+    show_headers: bool = False,
+    # print_callback: bool = True,
+) -> None:
+    """Create a FabricCLIOutput instance and print it depends on the format.
+
+    Args:
+        args: The command arguments namespace containing command and output_format
+        message: Success message to display
+        data: Optional data to include in output
+        hidden_data: Optional hidden data to include in output
+        show_headers: Whether to show headers in the output (default: False)
+
+    Returns:
+        FabricCLIOutput: Configured output instance ready for printing
+    """
+    output = FabricCLIOutput(
+        command=getattr(args, "command", None),
+        output_format_type=getattr(args, "output_format", None),
+        message=message,
+        data=data,
+        hidden_data=hidden_data,
+        show_headers=show_headers,
+    )
+
     # Get format from output or config
     format_type = output.output_format_type or fab_state_config.get_config(
         fab_constant.FAB_OUTPUT_FORMAT
@@ -117,10 +145,12 @@ def print_output_format(output: FabricCLIOutput) -> None:
             )
 
 
-def print_done(text: str) -> None:
+def print_done(text: str, to_stderr: bool = False) -> None:
     # Escape the text to avoid HTML injection and parsing issues
     escaped_text = html.escape(text)
-    _safe_print_formatted_text(f"<ansigreen>*</ansigreen> {escaped_text}", escaped_text)
+    _safe_print_formatted_text(
+        f"<ansigreen>*</ansigreen> {escaped_text}", escaped_text, to_stderr
+    )
 
 
 def print_warning(text: str, command: Optional[str] = None) -> None:
@@ -243,7 +273,8 @@ def print_entries_unix_style(
             _entries = entries
     else:
         raise FabricCLIError(
-            "Invalid entries format provided", fab_constant.ERROR_INVALID_ENTRIES_FORMAT
+            ErrorMessages.Labels.invalid_entries_format(),
+            fab_constant.ERROR_INVALID_ENTRIES_FORMAT,
         )
 
     if header:
@@ -302,25 +333,36 @@ def _safe_print_formatted_text(
 
 
 def _print_output_format_result_text(output: FabricCLIOutput) -> None:
-    if output.result is None:
-        return
+    # if there is no result to print it means something went wrong
+    output_result = output.result
+    if all(
+        value is None
+        for value in [
+            output_result.data,
+            output_result.hidden_data,
+            output_result.message,
+        ]
+    ):
+        raise FabricCLIError(
+            ErrorMessages.Common.invalid_result_format(),
+            fab_constant.ERROR_INVALID_INPUT,
+        )
 
     show_headers = output.show_headers
-    data = output.result.data
 
-    if data:
+    if output_result.data:
         if show_headers:
-            data_keys = output.result.get_data_keys() if data else []
-            print_entries_unix_style(data, data_keys, header=True)
+            data_keys = output.result.get_data_keys() if output_result.data else []
+            print_entries_unix_style(output_result.data, data_keys, header=True)
         else:
-            _print_raw_data(data)
+            _print_raw_data(output_result.data)
 
-    if output.result.hidden_data:
+    if output_result.hidden_data:
         print_grey("------------------------------")
-        _print_raw_data(output.result.hidden_data)
+        _print_raw_data(output_result.hidden_data)
 
-    if output.result and output.result.message:
-        print_done(output.result.message)
+    if output_result.message:
+        print_done(output_result.message)
 
 
 def _print_raw_data(data: list[Any], to_stderr: bool = False) -> None:

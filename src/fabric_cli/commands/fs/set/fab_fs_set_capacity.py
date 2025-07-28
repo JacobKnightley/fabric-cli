@@ -47,4 +47,4 @@ def exec(virtual_ws_item: VirtualWorkspaceItem, args: Namespace) -> None:
         response = capacity_api.update_capacity(args, capacity_update_def)
 
         if response.status_code == 200:
-            utils_ui.print_done("Capacity updated")
+            utils_ui.print_output_format(args, message="Capacity updated")

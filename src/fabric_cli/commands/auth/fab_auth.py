@@ -189,7 +189,7 @@ def logout(args: Namespace) -> None:
     utils_mem_store.clear_caches()
     Context().reset_context()
 
-    utils_ui.print_done("Logged out of Fabric account")
+    utils_ui.print_output_format(args, message="Logged out of Fabric account")
 
 
 def status(args: Namespace) -> None:

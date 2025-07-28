@@ -50,4 +50,4 @@ def exec(virtual_ws_item: VirtualWorkspaceItem, args: Namespace) -> None:
             virtual_ws_item._name = new_domain_name
             utils_mem_store.upsert_domain_to_cache(virtual_ws_item)
 
-            utils_ui.print_done("Domain updated")
+            utils_ui.print_output_format(args, message="Domain updated")

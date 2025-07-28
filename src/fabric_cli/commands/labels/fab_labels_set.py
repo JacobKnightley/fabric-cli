@@ -46,4 +46,4 @@ def _set_label_item(item: Item, args: Namespace) -> None:
                 fab_constant.ERROR_FORBIDDEN,
             )
         elif response.status_code == 200:
-            utils_ui.print_done("Label set")
+            utils_ui.print_output_format(args, message="Label set")

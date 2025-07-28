@@ -49,4 +49,4 @@ def exec(connection: VirtualWorkspaceItem, args: Namespace) -> None:
             connection._name = updated_def["displayName"]
             utils_mem_store.upsert_connection_to_cache(connection)
 
-            utils_ui.print_done("Connection updated")
+            utils_ui.print_output_format(args, message="Connection updated")

@@ -4,8 +4,8 @@
 from argparse import Namespace
 
 from fabric_cli.core import fab_constant, fab_state_config
-from fabric_cli.errors import ErrorMessages
 from fabric_cli.core.fab_exceptions import FabricCLIError
+from fabric_cli.errors import ErrorMessages
 from fabric_cli.utils import fab_ui as utils_ui
 
 
@@ -19,7 +19,7 @@ def exec_command(args: Namespace) -> None:
     else:
         value = fab_state_config.get_config(key)
         if value:
-            utils_ui.print_grey(value)
+            utils_ui.print_output_format(args, data=value)
 
 
 def _normalize_key(key: str) -> str:

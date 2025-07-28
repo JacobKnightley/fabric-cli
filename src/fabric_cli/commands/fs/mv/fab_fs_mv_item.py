@@ -11,7 +11,6 @@ from fabric_cli.core import fab_handle_context as handle_context
 from fabric_cli.core import fab_logger
 from fabric_cli.core.fab_commands import Command
 from fabric_cli.core.fab_exceptions import FabricCLIError
-from fabric_cli.core.fab_output import create_success_output
 from fabric_cli.core.fab_types import ItemType
 from fabric_cli.core.hiearchy.fab_folder import Folder
 from fabric_cli.core.hiearchy.fab_hiearchy import Item, Workspace
@@ -90,11 +89,8 @@ def move_bulk_items(
                 ):
                     successful_moves = successful_moves + 1
 
-            fab_output = create_success_output(
-                args,
-                message=f"{successful_moves} items {'moved' if delete_from_item else 'copied'} successfully",
+            utils_ui.print_output_format(args, message=f"{successful_moves} items {'moved' if delete_from_item else 'copied'} successfully",
             )
-            utils_ui.print_output_format(fab_output)
 
 
 def move_single_item(
@@ -225,10 +221,8 @@ def _move_item_with_definition(
             utils_mem_store.upsert_item_to_cache(to_item)
 
         if definition:
-            fab_output = create_success_output(
-                args, message=f"{'Move' if delete_from_item else 'Copy'} completed"
+            utils_ui.print_output_format(args, message=f"{'Move' if delete_from_item else 'Copy'} completed"
             )
-            utils_ui.print_output_format(fab_output)
 
 
 def _get_confirm_copy_move_message(is_move_command: bool) -> str:

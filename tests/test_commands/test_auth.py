@@ -840,7 +840,7 @@ class TestAuth:
         self, mock_fab_context, mock_print_done, mock_fab_state_config
     ):
         # Arrange
-        args = MagicMock()
+        args = argparse.Namespace()
 
         # Act
         fab_auth.logout(args)

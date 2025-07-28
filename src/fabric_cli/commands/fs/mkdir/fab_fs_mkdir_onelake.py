@@ -6,7 +6,6 @@ from argparse import Namespace
 from fabric_cli.client import fab_api_onelake as onelake_api
 from fabric_cli.core import fab_constant
 from fabric_cli.core.fab_exceptions import FabricCLIError
-from fabric_cli.core.fab_output import FabricCLIOutput
 from fabric_cli.core.fab_types import ItemOnelakeWritableFoldersMap, ItemType
 from fabric_cli.core.hiearchy.fab_hiearchy import OneLakeItem
 from fabric_cli.utils import fab_cmd_mkdir_utils as mkdir_utils
@@ -38,9 +37,4 @@ def create_directory(onelake: OneLakeItem, args: Namespace) -> None:
 
     response = onelake_api.create_dir(args)
     if response.status_code in (200, 201):
-        fab_output = FabricCLIOutput(
-            command=getattr(args, "command", None),
-            output_format_type=getattr(args, "output_format", None),
-            message=f"'{path_name}' created",
-        )
-        utils_ui.print_output_format(fab_output)
+        utils_ui.print_output_format(args, message=f"'{path_name}' created")

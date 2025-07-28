@@ -48,4 +48,4 @@ def exec(folder: Folder, args: Namespace) -> None:
             folder._name = updated_def["displayName"]
             utils_mem_store.upsert_folder_to_cache(folder)
 
-            utils_ui.print_done("Folder updated")
+            utils_ui.print_output_format(args, message="Folder updated")

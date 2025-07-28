@@ -138,16 +138,9 @@ def _do_delete_resource(
             utils_ui.print_grey(f"{_to_gerund_capitalized(operation)} '{args.name}'...")
     response = fabric_api.do_request(args)
 
-    if response.status_code == 200:
-        if debug:
-            utils_ui.print_done(f"'{args.name}' {operation}d")
-        return True
-    elif response.status_code in [201, 202]:
-        if debug:
-            utils_ui.print_done(f"'{args.name}' is being {operation}d")
-        return True
-
-    return False
+    return _validate_success_and_print_on_debug(
+        args, f"{operation}d", response.status_code, debug
+    )
 
 
 def _do_start_resource(args: Namespace, debug: Optional[bool] = True) -> bool:
@@ -155,16 +148,9 @@ def _do_start_resource(args: Namespace, debug: Optional[bool] = True) -> bool:
         utils_ui.print_grey(f"Starting '{args.name}'...")
     response = fabric_api.do_request(args)
 
-    if response.status_code == 200:
-        if debug:
-            utils_ui.print_done(f"'{args.name}' started")
-        return True
-    elif response.status_code in [201, 202]:
-        if debug:
-            utils_ui.print_done(f"'{args.name}' is starting")
-        return True
-
-    return False
+    return _validate_success_and_print_on_debug(
+        args, "started", response.status_code, debug
+    )
 
 
 def _do_stop_resource(args: Namespace, debug: Optional[bool] = True) -> bool:
@@ -172,15 +158,9 @@ def _do_stop_resource(args: Namespace, debug: Optional[bool] = True) -> bool:
         utils_ui.print_grey(f"Stopping '{args.name}'...")
     response = fabric_api.do_request(args)
 
-    if response.status_code == 200:
-        if debug:
-            utils_ui.print_done(f"'{args.name}' stopped")
-        return True
-    elif response.status_code in [201, 202]:
-        if debug:
-            utils_ui.print_done(f"'{args.name}' is stopping")
-
-    return False
+    return _validate_success_and_print_on_debug(
+        args, "stopped", response.status_code, debug
+    )
 
 
 def _do_assign_resource(
@@ -190,16 +170,9 @@ def _do_assign_resource(
         utils_ui.print_grey(f"Assigning '{args.name}'...")
     response = fabric_api.do_request(args, data=payload)
 
-    if response.status_code == 200:
-        if debug:
-            utils_ui.print_done(f"'{args.name}' assigned")
-        return True
-    elif response.status_code in [201, 202]:
-        if debug:
-            utils_ui.print_done(f"'{args.name}' is being assigned")
-        return True
-
-    return False
+    return _validate_success_and_print_on_debug(
+        args, "assigned", response.status_code, debug
+    )
 
 
 def _do_unassign_resource(
@@ -209,17 +182,9 @@ def _do_unassign_resource(
         utils_ui.print_grey(f"Unassigning '{args.name}'...")
     response = fabric_api.do_request(args, data=payload)
 
-    if response.status_code == 200:
-        if debug:
-            utils_ui.print_done(f"'{args.name}' unassigned")
-        return True
-    elif response.status_code in [201, 202]:
-        if debug:
-            utils_ui.print_done(f"'{args.name}' is being unassigned")
-        return True
-
-    return False
-
+    return _validate_success_and_print_on_debug(
+        args, "unassigned", response.status_code, debug
+    )
 
 def _to_gerund_capitalized(operation: str) -> str:
     if operation.endswith("e") and not operation.endswith("ee"):
@@ -227,3 +192,17 @@ def _to_gerund_capitalized(operation: str) -> str:
     else:
         result = f"{operation}ing"
     return result.capitalize()
+
+
+def _validate_success_and_print_on_debug(
+    args: Namespace, action: str, status_code: int, debug: Optional[bool] = True
+) -> bool:
+    if status_code in [200, 201]:
+        if debug:
+            utils_ui.print_output_format(args, message=f"'{args.name}' {action}")
+        return True
+    if status_code == 202:
+        if debug:
+            utils_ui.print_done(f"'{args.name}' is being {action}", True)
+        return True
+    return False

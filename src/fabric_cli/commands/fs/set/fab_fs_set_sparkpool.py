@@ -52,4 +52,4 @@ def exec(virtual_item: VirtualItem, args: Namespace) -> None:
             virtual_item._name = updated_def["name"]
             utils_mem_store.upsert_spark_pool_to_cache(virtual_item)
 
-            utils_ui.print_done("Spark Pool updated")
+            utils_ui.print_output_format(args, message="Spark Pool updated")

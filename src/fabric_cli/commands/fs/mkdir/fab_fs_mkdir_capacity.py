@@ -9,7 +9,6 @@ from collections.abc import MutableMapping
 from fabric_cli.client import fab_api_capacity as capacity_api
 from fabric_cli.core import fab_constant
 from fabric_cli.core.fab_exceptions import FabricCLIError
-from fabric_cli.core.fab_output import FabricCLIOutput
 from fabric_cli.core.hiearchy.fab_hiearchy import VirtualWorkspaceItem
 from fabric_cli.utils import fab_cmd_mkdir_utils as mkdir_utils
 from fabric_cli.utils import fab_mem_store as utils_mem_store
@@ -72,13 +71,8 @@ def exec(capacity: VirtualWorkspaceItem, args: Namespace) -> None:
 
     response = capacity_api.create_capacity(args, payload=json_payload)
     if response.status_code in (200, 201):
-        fab_output = FabricCLIOutput(
-            command=getattr(args, "command", None),
-            output_format_type=getattr(args, "output_format", None),
-            message=f"'{capacity.name}' created",
-        )
-        utils_ui.print_output_format(fab_output)
-        
+        utils_ui.print_output_format(args, message=f"'{capacity.name}' created")
+
         # In here we use a different approach since the id responded by the API is not the same as the id we use in the code
         # The id in the response is the fully qualified azure resource ID for the resource
         # The id in Fabric is the giud of the resource
