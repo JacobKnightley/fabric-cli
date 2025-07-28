@@ -5,6 +5,8 @@ import argparse
 import re
 import sys
 
+import argcomplete
+
 from fabric_cli.commands.auth import fab_auth as login
 from fabric_cli.core import fab_constant, fab_logger, fab_state_config
 from fabric_cli.core.fab_commands import Command
@@ -218,6 +220,8 @@ def main():
     # version
     version_parser = subparsers.add_parser("version", help=fab_constant.COMMAND_VERSION_DESCRIPTION)
     version_parser.set_defaults(func=utils_ui.print_version)
+
+    argcomplete.autocomplete(parser)
 
     args = parser.parse_args()
 
