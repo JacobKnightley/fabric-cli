@@ -5,6 +5,7 @@ import os
 from argparse import Namespace, _SubParsersAction
 
 from fabric_cli.commands.fs import fab_fs as fs
+from fabric_cli.core import fab_constant
 from fabric_cli.utils import fab_error_parser as utils_error_parser
 
 
@@ -20,6 +21,7 @@ def register_ls_parser(subparsers: _SubParsersAction) -> None:
     ls_parser = subparsers.add_parser(
         "ls",
         aliases=ls_aliases,
+        help=fab_constant.COMMAND_FS_LS_DESCRIPTION,
         fab_examples=ls_examples,
         fab_aliases=ls_aliases,
         fab_learnmore=["_"],
@@ -62,6 +64,7 @@ def register_mkdir_parser(subparsers: _SubParsersAction) -> None:
     mkdir_parser = subparsers.add_parser(
         "mkdir",
         aliases=mkdir_aliases,
+        help=fab_constant.COMMAND_FS_MKDIR_DESCRIPTION,
         fab_examples=mkdir_examples,
         fab_aliases=mkdir_aliases,
         fab_learnmore=mkdir_learnmore,
@@ -114,6 +117,7 @@ def register_rm_parser(subparsers: _SubParsersAction) -> None:
     rm_parser = subparsers.add_parser(
         "rm",
         aliases=rm_aliases,
+        help=fab_constant.COMMAND_FS_RM_DESCRIPTION,
         fab_examples=rm_examples,
         fab_aliases=rm_aliases,
         fab_learnmore=["_"],
@@ -141,6 +145,7 @@ def register_mv_parser(subparsers: _SubParsersAction) -> None:
     mv_parser = subparsers.add_parser(
         "mv",
         aliases=mv_aliases,
+        help=fab_constant.COMMAND_FS_MV_DESCRIPTION,
         fab_examples=mv_examples,
         fab_aliases=mv_aliases,
         fab_learnmore=["_"],
@@ -173,6 +178,7 @@ def register_cp_parser(subparsers: _SubParsersAction) -> None:
     cp_parser = subparsers.add_parser(
         "cp",
         aliases=cp_aliases,
+        help=fab_constant.COMMAND_FS_CP_DESCRIPTION,
         fab_examples=cp_examples,
         fab_aliases=cp_aliases,
         fab_learnmore=["_"],
@@ -203,6 +209,7 @@ def register_exists_parser(subparsers: _SubParsersAction) -> None:
 
     exists_parser = subparsers.add_parser(
         "exists",
+        help=fab_constant.COMMAND_FS_EXISTS_DESCRIPTION,
         fab_examples=exists_examples,
         fab_learnmore=["_"],
     )
@@ -217,6 +224,7 @@ def register_pwd_parser(subparsers: _SubParsersAction) -> None:
     pwd_examples = ["# print working directory", "$ pwd"]
     pwd_parser = subparsers.add_parser(
         "pwd",
+        help=fab_constant.COMMAND_FS_PWD_DESCRIPTION,
         fab_examples=pwd_examples,
         fab_learnmore=["_"],
     )
@@ -236,6 +244,7 @@ def register_open_parser(subparsers: _SubParsersAction) -> None:
 
     open_parser = subparsers.add_parser(
         "open",
+        help=fab_constant.COMMAND_FS_OPEN_DESCRIPTION,
         fab_examples=open_examples,
         fab_learnmore=["_"],
     )
@@ -256,6 +265,7 @@ def register_export_parser(subparsers: _SubParsersAction) -> None:
 
     export_parser = subparsers.add_parser(
         "export",
+        help=fab_constant.COMMAND_FS_EXPORT_DESCRIPTION,
         fab_examples=export_examples,
         fab_learnmore=["_"],
     )
@@ -300,7 +310,10 @@ def register_get_parser(subparsers: _SubParsersAction) -> None:
     ]
 
     get_parser = subparsers.add_parser(
-        "get", fab_examples=get_examples, fab_learnmore=get_learnmore
+        "get", 
+        help=fab_constant.COMMAND_FS_GET_DESCRIPTION,
+        fab_examples=get_examples, 
+        fab_learnmore=get_learnmore
     )
     get_parser.add_argument("path", nargs="+", type=str, help="Directory path")
     get_parser.add_argument(
@@ -349,6 +362,7 @@ def register_import_parser(subparsers: _SubParsersAction) -> None:
 
     import_parser = subparsers.add_parser(
         "import",
+        help=fab_constant.COMMAND_FS_IMPORT_DESCRIPTION,
         fab_examples=import_examples,
         fab_learnmore=["_"],
     )
@@ -388,7 +402,10 @@ def register_set_parser(subparsers: _SubParsersAction) -> None:
     ]
 
     set_parser = subparsers.add_parser(
-        "set", fab_examples=set_examples, fab_learnmore=set_learnmore
+        "set", 
+        help=fab_constant.COMMAND_FS_SET_DESCRIPTION,
+        fab_examples=set_examples, 
+        fab_learnmore=set_learnmore
     )
     set_parser.add_argument("path", nargs="+", type=str, help="Directory path")
     set_parser.add_argument(
@@ -412,7 +429,7 @@ def register_set_parser(subparsers: _SubParsersAction) -> None:
 
 # Command for 'clear'
 def register_clear_parser(subparsers: _SubParsersAction) -> None:
-    clear_parser = subparsers.add_parser("clear", aliases=["cls"])
+    clear_parser = subparsers.add_parser("clear", aliases=["cls"], help=fab_constant.COMMAND_FS_CLEAR_DESCRIPTION)
     clear_parser.usage = f"{utils_error_parser.get_usage_prog(clear_parser)}"
     clear_parser.set_defaults(func=do_clear)
 
@@ -429,6 +446,7 @@ def register_ln_parser(subparsers: _SubParsersAction) -> None:
     ln_parser = subparsers.add_parser(
         "ln",
         aliases=ln_aliases,
+        help=fab_constant.COMMAND_FS_LN_DESCRIPTION,
         fab_examples=ln_examples,
         fab_aliases=ln_aliases,
         fab_learnmore=["_"],
@@ -478,6 +496,7 @@ def register_start_parser(subparsers: _SubParsersAction) -> None:
 
     start_parser = subparsers.add_parser(
         "start",
+        help=fab_constant.COMMAND_FS_START_DESCRIPTION,
         fab_examples=start_examples,
         fab_learnmore=["_"],
     )
@@ -501,6 +520,7 @@ def register_stop_parser(subparsers: _SubParsersAction) -> None:
 
     stop_parser = subparsers.add_parser(
         "stop",
+        help=fab_constant.COMMAND_FS_STOP_DESCRIPTION,
         fab_examples=stop_examples,
         fab_learnmore=["_"],
     )
@@ -524,6 +544,7 @@ def register_assign_parser(subparsers: _SubParsersAction) -> None:
 
     assign_parser = subparsers.add_parser(
         "assign",
+        help=fab_constant.COMMAND_FS_ASSIGN_DESCRIPTION,
         fab_examples=assign_examples,
         fab_learnmore=["_"],
     )
@@ -554,6 +575,7 @@ def register_unassign_parser(subparsers: _SubParsersAction) -> None:
 
     unassign_parser = subparsers.add_parser(
         "unassign",
+        help=fab_constant.COMMAND_FS_UNASSIGN_DESCRIPTION,
         fab_examples=unassign_examples,
         fab_learnmore=["_"],
     )

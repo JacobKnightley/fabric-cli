@@ -216,7 +216,7 @@ def main():
     extension_parser.register_parser(subparsers)  # extension
 
     # version
-    version_parser = subparsers.add_parser("version")
+    version_parser = subparsers.add_parser("version", help=fab_constant.COMMAND_VERSION_DESCRIPTION)
     version_parser.set_defaults(func=utils_ui.print_version)
 
     args = parser.parse_args()

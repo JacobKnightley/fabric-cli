@@ -35,6 +35,7 @@ def register_parser(subparsers: _SubParsersAction) -> None:
 
     set_parser = labels_subparsers.add_parser(
         "set",
+        help=fab_constant.COMMAND_LABELS_SET_DESCRIPTION,
         fab_examples=set_examples,
         fab_learnmore=["_"],
     )
@@ -58,6 +59,7 @@ def register_parser(subparsers: _SubParsersAction) -> None:
 
     rm_parser = labels_subparsers.add_parser(
         "rm",
+        help=fab_constant.COMMAND_LABELS_RM_DESCRIPTION,
         aliases=rm_aliases,
         fab_examples=rm_examples,
         fab_aliases=rm_aliases,
@@ -76,6 +78,7 @@ def register_parser(subparsers: _SubParsersAction) -> None:
 
     listlocal_parser = labels_subparsers.add_parser(
         "list-local",
+        help=fab_constant.COMMAND_LABELS_LIST_LOCAL_DESCRIPTION,
         fab_examples=listlocal_examples,
         fab_learnmore=["_"],
     )

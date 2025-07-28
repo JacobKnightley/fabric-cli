@@ -6,6 +6,7 @@ from argparse import Namespace, _SubParsersAction
 from typing import Any
 
 from fabric_cli.core import fab_commands as cmd
+from fabric_cli.core import fab_constant
 from fabric_cli.core import fab_handle_context as handle_context
 from fabric_cli.core import fab_logger
 from fabric_cli.core.fab_decorators import set_command_context
@@ -40,6 +41,7 @@ def register_parser(subparsers: _SubParsersAction) -> None:
 
     describe_parser = subparsers.add_parser(
         "desc",
+        help=fab_constant.COMMAND_DESCRIBE_DESCRIPTION,
         fab_examples=desc_examples,
         fab_learnmore=desc_learnmore,
     )

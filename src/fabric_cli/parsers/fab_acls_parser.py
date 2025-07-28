@@ -38,6 +38,7 @@ def register_parser(subparsers: _SubParsersAction) -> None:
     ls_parser = acls_subparsers.add_parser(
         "ls",
         aliases=ls_aliases,
+        help=fab_constant.COMMAND_ACLS_LS_DESCRIPTION,
         fab_examples=ls_examples,
         fab_aliases=ls_aliases,
         fab_learnmore=["_"],
@@ -64,6 +65,7 @@ def register_parser(subparsers: _SubParsersAction) -> None:
     rm_parser = acls_subparsers.add_parser(
         "rm",
         aliases=rm_aliases,
+        help=fab_constant.COMMAND_ACLS_RM_DESCRIPTION,
         fab_examples=rm_examples,
         fab_aliases=rm_aliases,
         fab_learnmore=["_"],
@@ -91,6 +93,7 @@ def register_parser(subparsers: _SubParsersAction) -> None:
 
     get_parser = acls_subparsers.add_parser(
         "get",
+        help=fab_constant.COMMAND_ACLS_GET_DESCRIPTION,
         fab_examples=get_examples,
         fab_learnmore=["_"],
     )
@@ -122,6 +125,7 @@ def register_parser(subparsers: _SubParsersAction) -> None:
 
     set_parser = acls_subparsers.add_parser(
         "set",
+        help=fab_constant.COMMAND_ACLS_SET_DESCRIPTION,
         fab_examples=set_examples,
         fab_learnmore=["_"],
     )

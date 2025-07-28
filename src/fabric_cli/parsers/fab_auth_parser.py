@@ -113,6 +113,7 @@ def register_parser(subparsers: _SubParsersAction) -> None:
     ]
     status_parser = auth_subparsers.add_parser(
         "status",
+        help=fab_constant.COMMAND_AUTH_STATUS_DESCRIPTION,
         fab_examples=status_examples,
         fab_learnmore=["_"],
     )
