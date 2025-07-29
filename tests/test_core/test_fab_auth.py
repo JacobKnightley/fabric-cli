@@ -852,7 +852,6 @@ def test_authority_url_migration(tmp_path):
         json.dump(auth_data, f)
 
     auth = FabAuth()
-    # TODO: remove _load_auth call as constructor calls it internally. Check how to patch it
     auth.auth_file = os.path.join(tmp_path, "auth.json")
     auth._load_auth()
 
@@ -875,7 +874,6 @@ def test_auth_mode_migration(tmp_path):
         json.dump(auth_data, f)
 
     auth = FabAuth()
-    # TODO: remove _load_auth call as constructor calls it internally. Check how to patch it
     auth.auth_file = os.path.join(tmp_path, "auth.json")
     auth._load_auth()
 
