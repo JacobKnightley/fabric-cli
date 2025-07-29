@@ -282,7 +282,7 @@ def folder_factory(vcr_instance, cassette_name, workspace):
     def _create_folder(
         path=workspace.full_path,
         should_clean=True,
-    ):
+    ) -> EntityMetadata:
         """
         Actually creates the folder resource and returns an EntityMetadata object.
         """

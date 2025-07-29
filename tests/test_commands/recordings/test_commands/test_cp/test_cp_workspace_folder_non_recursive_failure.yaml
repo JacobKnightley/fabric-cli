@@ -1,0 +1,2782 @@
+interactions:
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test/1.0.0
+    method: GET
+    uri: https://api.fabric.microsoft.com/v1/workspaces
+  response:
+    body:
+      string: '{"value": [{"id": "ded17e7a-3d23-43c9-a7d8-64e40c0800a0", "displayName":
+        "stream_analytics_test_msi", "description": "", "type": "Workspace"}, {"id":
+        "f93809ca-0c7b-4723-85ba-7514b3620e1e", "displayName": "HeadWS", "description":
+        "", "type": "Workspace"}, {"id": "f1f50722-56e7-4bd4-b93e-69c7c8be7544", "displayName":
+        "SPO Embedding", "description": "", "type": "Workspace"}, {"id": "94da8ea5-0bd6-4a9e-b717-5fdb482f4c71",
+        "displayName": "My workspace", "description": "", "type": "Personal"}, {"id":
+        "fda55039-0477-438d-af3b-ca32ff2c7778", "displayName": "random", "description":
+        "new description2", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "068905a4-52f9-4193-a3d4-cbd93e177d74", "displayName": "random2", "description":
+        "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "f8cab131-fff6-4ba7-be81-8806db234a7b", "displayName": "erandomWS",
+        "description": "Created by fab", "type": "Workspace"}, {"id": "9502687b-540d-4434-b96f-110dba433d04",
+        "displayName": "badeaTest", "description": "", "type": "Workspace", "capacityId":
+        "64ee055e-0b8b-4770-91f8-9c6fcc90b203"}, {"id": "beec0e87-ada4-49c8-90e3-9be16ac197bd",
+        "displayName": "a", "description": "Created by fab", "type": "Workspace",
+        "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"}, {"id": "9d1b4107-c3a2-4034-ac38-1f6108cf45a1",
+        "displayName": "aimurg", "description": "Created by fab", "type": "Workspace",
+        "capacityId": "64ee055e-0b8b-4770-91f8-9c6fcc90b203"}, {"id": "3c5604ea-3bd2-48de-bd17-d97fa5bd2de8",
+        "displayName": "jdc_source_example", "description": "Created by fab", "type":
+        "Workspace", "capacityId": "64ee055e-0b8b-4770-91f8-9c6fcc90b203"}, {"id":
+        "26da98a6-f95e-4daa-ba2e-11cd58c5c9f7", "displayName": "jdc_dest_example",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64ee055e-0b8b-4770-91f8-9c6fcc90b203"},
+        {"id": "bb11751e-2d4d-489d-83d0-81ffee5f991e", "displayName": "alon-demo",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "5d34a76a-1c5b-462d-ba43-2937999056bd", "displayName": "test with space
+        3", "description": "", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "9115e924-75be-4b10-9121-b6d669cc586b", "displayName": " test spaced
+        name", "description": "", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "f77421b9-95a1-492c-8aa5-0713509fe5f3", "displayName": "aviatDemo",
+        "description": "", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "74db88c2-f68f-492b-a376-5e0ede093327", "displayName": "fab_tutorial_lakehouse_87",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "5091a547-70e7-4da6-90cc-35c9adb134ee", "displayName": "fab_tutorial_lakehouse_19",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "59b1ceb8-1310-49c5-9e19-62d5f22ced8d", "displayName": "fab_tutorial_rti_87",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "43fc8018-71ee-4e14-8034-6d43d844c2dd", "displayName": "fab_tutorial_data_science_87",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "8c5219aa-dccf-4ee7-93ca-ef288d2f6f78", "displayName": "fabriccli_WorkspacePerTestclass_2025-06-26-12-10-00",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "82380c70-765b-4cdb-8e58-9cf461345537", "displayName": "fabriccli_WorkspacePerTestclass_2025-06-26-12-14-14",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "96e46d58-721b-41d4-afa7-179a92d00566", "displayName": "fabriccli_WorkspacePerTestclass_2025-06-26-12-15-52",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "167e69ad-a6b4-4cf7-b76b-b045af1dbc92", "displayName": "fabriccli_WorkspacePerTestclass_2025-06-29-10-12-41",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "fe8d67b3-9882-4085-856b-6be976b32af7", "displayName": "fabclio760izv093",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "ff4a7d7c-26c0-4764-b8b5-fc88e65606a6", "displayName": "fabcli5bmf3vvvan",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "b87c15b7-6873-40c5-866b-13eef8e2a146", "displayName": "fabclism5gbqbanr",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "96884697-6898-4152-b46f-11874ddc88f4", "displayName": "fabclibb11gpd9bk",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "6e7435b1-b236-4085-93dd-f72c6e8deedb", "displayName": "fabclin6g434mm1x",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "5b3f63ee-3528-4658-acdd-47e9b6b0e981", "displayName": "fabclimhucie6kpu",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "43060ea5-f4ff-4dce-8eef-4f749a846ef3", "displayName": "fabclil1j1e7vlh5",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "fe8f4240-dbbc-436a-9b8d-330df8cabdab", "displayName": "fabclingtopbyz5h",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "8d6399da-6750-4061-ab21-b1023556459f", "displayName": "fabcli8oooboh5mu",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "d874f27b-6cc7-4f2e-bc2a-9937d52128b2", "displayName": "testJsonFormat",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "e3d6a12d-1b60-4eb5-9744-df5b35e16680", "displayName": "fabriccli_WorkspacePerTestclass_2025-06-30-14-17-23",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "5fbbc0c9-2bda-48e5-9013-c1e473bc59cd", "displayName": "fabriccli_WorkspacePerTestclass_2025-07-01-06-11-04",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "3e64f39a-9c2e-4d35-bdd6-ea4363567ea1", "displayName": "fabriccli_WorkspacePerTestclass_2025-07-03-12-38-26",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "57816531-18ec-49f0-9c7e-18f023b6fed0", "displayName": "fabriccli_WorkspacePerTestclass_2025-07-03-12-46-39",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "574842c4-b10f-4609-aa94-bc2a92f10587", "displayName": "fabriccli_WorkspacePerTestclass_2025-07-07-10-48-59",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "7b212903-7c83-4a2c-997a-edd0355d8571", "displayName": "test_1_ws",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "d4e435c5-fdef-43aa-a5fc-bfe2a0c24e11", "displayName": "fabriccli_WorkspacePerTestclass_2025-07-09-06-19-32",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "44484068-05fa-4c0f-9084-a119166f6f98", "displayName": "fabriccli_WorkspacePerTestclass_2025-07-09-06-21-07",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "323853d6-abd0-468a-a26e-379e71aa75f5", "displayName": "fabclii0ay1n6o4p",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "cb4637a5-29ee-41ec-b84e-ce88e09f13ee", "displayName": "fabcliqcok79d3ii",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "04f77244-6a7a-41f3-8316-e5c256552ca3", "displayName": "fabclisd6fcgu319",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "05530acd-8204-4e4a-a3fa-b56d2b27fe68", "displayName": "fabriccli_WorkspacePerTestclass_2025-07-09-06-22-00",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "2e4823bd-8fb7-44e2-a7a5-b08e2b716b09", "displayName": "fabcli53s4yh18tg",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "bf5fa45f-0dfd-437c-915a-342cb5f332a4", "displayName": "fabriccli_WorkspacePerTestclass_000001",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"}]}'
+    headers:
+      Access-Control-Expose-Headers:
+      - RequestId
+      Cache-Control:
+      - no-store, must-revalidate, no-cache
+      Content-Encoding:
+      - gzip
+      Content-Length:
+      - '1893'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Wed, 09 Jul 2025 08:46:43 GMT
+      Pragma:
+      - no-cache
+      RequestId:
+      - 5a6470b9-89c6-404d-8eea-ef8bd4218b44
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      home-cluster-uri:
+      - https://wabi-west-europe-redirect.analysis.windows.net/
+      request-redirected:
+      - 'true'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test/1.0.0
+    method: GET
+    uri: https://api.fabric.microsoft.com/v1/workspaces
+  response:
+    body:
+      string: '{"value": [{"id": "ded17e7a-3d23-43c9-a7d8-64e40c0800a0", "displayName":
+        "stream_analytics_test_msi", "description": "", "type": "Workspace"}, {"id":
+        "f93809ca-0c7b-4723-85ba-7514b3620e1e", "displayName": "HeadWS", "description":
+        "", "type": "Workspace"}, {"id": "f1f50722-56e7-4bd4-b93e-69c7c8be7544", "displayName":
+        "SPO Embedding", "description": "", "type": "Workspace"}, {"id": "94da8ea5-0bd6-4a9e-b717-5fdb482f4c71",
+        "displayName": "My workspace", "description": "", "type": "Personal"}, {"id":
+        "fda55039-0477-438d-af3b-ca32ff2c7778", "displayName": "random", "description":
+        "new description2", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "068905a4-52f9-4193-a3d4-cbd93e177d74", "displayName": "random2", "description":
+        "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "f8cab131-fff6-4ba7-be81-8806db234a7b", "displayName": "erandomWS",
+        "description": "Created by fab", "type": "Workspace"}, {"id": "9502687b-540d-4434-b96f-110dba433d04",
+        "displayName": "badeaTest", "description": "", "type": "Workspace", "capacityId":
+        "64ee055e-0b8b-4770-91f8-9c6fcc90b203"}, {"id": "beec0e87-ada4-49c8-90e3-9be16ac197bd",
+        "displayName": "a", "description": "Created by fab", "type": "Workspace",
+        "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"}, {"id": "9d1b4107-c3a2-4034-ac38-1f6108cf45a1",
+        "displayName": "aimurg", "description": "Created by fab", "type": "Workspace",
+        "capacityId": "64ee055e-0b8b-4770-91f8-9c6fcc90b203"}, {"id": "3c5604ea-3bd2-48de-bd17-d97fa5bd2de8",
+        "displayName": "jdc_source_example", "description": "Created by fab", "type":
+        "Workspace", "capacityId": "64ee055e-0b8b-4770-91f8-9c6fcc90b203"}, {"id":
+        "26da98a6-f95e-4daa-ba2e-11cd58c5c9f7", "displayName": "jdc_dest_example",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64ee055e-0b8b-4770-91f8-9c6fcc90b203"},
+        {"id": "bb11751e-2d4d-489d-83d0-81ffee5f991e", "displayName": "alon-demo",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "5d34a76a-1c5b-462d-ba43-2937999056bd", "displayName": "test with space
+        3", "description": "", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "9115e924-75be-4b10-9121-b6d669cc586b", "displayName": " test spaced
+        name", "description": "", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "f77421b9-95a1-492c-8aa5-0713509fe5f3", "displayName": "aviatDemo",
+        "description": "", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "74db88c2-f68f-492b-a376-5e0ede093327", "displayName": "fab_tutorial_lakehouse_87",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "5091a547-70e7-4da6-90cc-35c9adb134ee", "displayName": "fab_tutorial_lakehouse_19",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "59b1ceb8-1310-49c5-9e19-62d5f22ced8d", "displayName": "fab_tutorial_rti_87",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "43fc8018-71ee-4e14-8034-6d43d844c2dd", "displayName": "fab_tutorial_data_science_87",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "8c5219aa-dccf-4ee7-93ca-ef288d2f6f78", "displayName": "fabriccli_WorkspacePerTestclass_2025-06-26-12-10-00",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "82380c70-765b-4cdb-8e58-9cf461345537", "displayName": "fabriccli_WorkspacePerTestclass_2025-06-26-12-14-14",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "96e46d58-721b-41d4-afa7-179a92d00566", "displayName": "fabriccli_WorkspacePerTestclass_2025-06-26-12-15-52",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "167e69ad-a6b4-4cf7-b76b-b045af1dbc92", "displayName": "fabriccli_WorkspacePerTestclass_2025-06-29-10-12-41",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "fe8d67b3-9882-4085-856b-6be976b32af7", "displayName": "fabclio760izv093",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "ff4a7d7c-26c0-4764-b8b5-fc88e65606a6", "displayName": "fabcli5bmf3vvvan",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "b87c15b7-6873-40c5-866b-13eef8e2a146", "displayName": "fabclism5gbqbanr",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "96884697-6898-4152-b46f-11874ddc88f4", "displayName": "fabclibb11gpd9bk",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "6e7435b1-b236-4085-93dd-f72c6e8deedb", "displayName": "fabclin6g434mm1x",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "5b3f63ee-3528-4658-acdd-47e9b6b0e981", "displayName": "fabclimhucie6kpu",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "43060ea5-f4ff-4dce-8eef-4f749a846ef3", "displayName": "fabclil1j1e7vlh5",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "fe8f4240-dbbc-436a-9b8d-330df8cabdab", "displayName": "fabclingtopbyz5h",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "8d6399da-6750-4061-ab21-b1023556459f", "displayName": "fabcli8oooboh5mu",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "d874f27b-6cc7-4f2e-bc2a-9937d52128b2", "displayName": "testJsonFormat",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "e3d6a12d-1b60-4eb5-9744-df5b35e16680", "displayName": "fabriccli_WorkspacePerTestclass_2025-06-30-14-17-23",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "5fbbc0c9-2bda-48e5-9013-c1e473bc59cd", "displayName": "fabriccli_WorkspacePerTestclass_2025-07-01-06-11-04",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "3e64f39a-9c2e-4d35-bdd6-ea4363567ea1", "displayName": "fabriccli_WorkspacePerTestclass_2025-07-03-12-38-26",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "57816531-18ec-49f0-9c7e-18f023b6fed0", "displayName": "fabriccli_WorkspacePerTestclass_2025-07-03-12-46-39",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "574842c4-b10f-4609-aa94-bc2a92f10587", "displayName": "fabriccli_WorkspacePerTestclass_2025-07-07-10-48-59",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "7b212903-7c83-4a2c-997a-edd0355d8571", "displayName": "test_1_ws",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "d4e435c5-fdef-43aa-a5fc-bfe2a0c24e11", "displayName": "fabriccli_WorkspacePerTestclass_2025-07-09-06-19-32",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "44484068-05fa-4c0f-9084-a119166f6f98", "displayName": "fabriccli_WorkspacePerTestclass_2025-07-09-06-21-07",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "323853d6-abd0-468a-a26e-379e71aa75f5", "displayName": "fabclii0ay1n6o4p",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "cb4637a5-29ee-41ec-b84e-ce88e09f13ee", "displayName": "fabcliqcok79d3ii",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "04f77244-6a7a-41f3-8316-e5c256552ca3", "displayName": "fabclisd6fcgu319",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "05530acd-8204-4e4a-a3fa-b56d2b27fe68", "displayName": "fabriccli_WorkspacePerTestclass_2025-07-09-06-22-00",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "2e4823bd-8fb7-44e2-a7a5-b08e2b716b09", "displayName": "fabcli53s4yh18tg",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "bf5fa45f-0dfd-437c-915a-342cb5f332a4", "displayName": "fabriccli_WorkspacePerTestclass_000001",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"}]}'
+    headers:
+      Access-Control-Expose-Headers:
+      - RequestId
+      Cache-Control:
+      - no-store, must-revalidate, no-cache
+      Content-Encoding:
+      - gzip
+      Content-Length:
+      - '1893'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Wed, 09 Jul 2025 08:46:42 GMT
+      Pragma:
+      - no-cache
+      RequestId:
+      - 46591fe8-92a2-4946-a682-a78b68b06319
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      home-cluster-uri:
+      - https://wabi-west-europe-redirect.analysis.windows.net/
+      request-redirected:
+      - 'true'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test/1.0.0
+    method: GET
+    uri: https://api.fabric.microsoft.com/v1/capacities
+  response:
+    body:
+      string: '{"value": [{"id": "e385cc26-1d7a-400e-a1d0-ce2b90b8a2c2", "displayName":
+        "testtestalon", "sku": "A2", "region": "West Europe", "state": "Inactive"},
+        {"id": "584ed24c-e53c-445d-a4b5-d1fc23d7268b", "displayName": "testcap", "sku":
+        "F2", "region": "West Europe", "state": "Inactive"}, {"id": "219099e0-a5c3-450c-bc0c-02e2171cdda1",
+        "displayName": "fabclixobxbk2ctv", "sku": "F2", "region": "West Europe", "state":
+        "Inactive"}, {"id": "66d438e8-41db-4bb6-894a-78bda9ef12aa", "displayName":
+        "fabclixj0b9iadyg", "sku": "F2", "region": "West Europe", "state": "Inactive"},
+        {"id": "ee39241a-8de1-4d68-8138-317e48e65f5a", "displayName": "fabcliivlievkyln",
+        "sku": "F2", "region": "West Europe", "state": "Inactive"}, {"id": "738bfc7b-790d-4792-8279-08ffc06a6fda",
+        "displayName": "fabcli08f4kkfv8i", "sku": "F2", "region": "West Europe", "state":
+        "Inactive"}, {"id": "64ee055e-0b8b-4770-91f8-9c6fcc90b203", "displayName":
+        "Trial-20250210T100058Z-1afak0-COE66foVrvivDZg", "sku": "FT1", "region": "West
+        Europe", "state": "Active"}, {"id": "64793b60-b7d2-470e-b35e-8c29a2434af9",
+        "displayName": "fabriccli", "sku": "F16", "region": "West Europe", "state":
+        "Active"}, {"id": "8a7ff913-7419-47b7-99e7-9d97087cc5dc", "displayName": "fabcliumv332otm4",
+        "sku": "F2", "region": "West Europe", "state": "Active"}, {"id": "679bacb5-ad98-49b4-8fa1-8f8c78d13aba",
+        "displayName": "fabclitzzocuqrod", "sku": "F2", "region": "West Europe", "state":
+        "Active"}, {"id": "57803e50-7616-48b7-8a94-11659a9668a4", "displayName": "fabclitxsdd1kmiz",
+        "sku": "F2", "region": "West Europe", "state": "Active"}, {"id": "e43e251d-e113-4a31-8550-63fcd8f65f47",
+        "displayName": "fabclir7f34gfo9m", "sku": "F2", "region": "West Europe", "state":
+        "Active"}, {"id": "20b6f944-a1ca-4223-96fa-fe4ffd66cdb2", "displayName": "fabcliob595v588l",
+        "sku": "F2", "region": "West Europe", "state": "Active"}, {"id": "eb6fef16-4f16-4666-bb89-213b42578bb1",
+        "displayName": "fabclild4h17zm7z", "sku": "F4", "region": "West Europe", "state":
+        "Active"}, {"id": "edec9fcc-1c09-49b1-ac32-489632e546f5", "displayName": "fabclikmvqixu3yd",
+        "sku": "F2", "region": "West Europe", "state": "Active"}, {"id": "7a86cf6d-ec3f-4271-9146-6e4300757b95",
+        "displayName": "fabcli7rfr0s717i", "sku": "F4", "region": "West Europe", "state":
+        "Active"}, {"id": "c645c750-70ac-4a8d-801c-f9d483d9eb82", "displayName": "fabcli5z6rexwx5q",
+        "sku": "F4", "region": "West Europe", "state": "Active"}, {"id": "8c46ac08-f61a-48b1-8dce-ebb72ec30ed1",
+        "displayName": "erandomcapacity", "sku": "F4", "region": "West Europe", "state":
+        "Active"}, {"id": "bcfca9d6-82cc-4f39-b824-bd06ab35e145", "displayName": "Premium
+        Per User - Reserved", "sku": "PP3", "region": "West Europe", "state": "Active"}]}'
+    headers:
+      Access-Control-Expose-Headers:
+      - RequestId
+      Cache-Control:
+      - no-store, must-revalidate, no-cache
+      Content-Encoding:
+      - gzip
+      Content-Length:
+      - '834'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Wed, 09 Jul 2025 08:46:48 GMT
+      Pragma:
+      - no-cache
+      RequestId:
+      - f782284f-5957-4419-a720-8614d525fd71
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      home-cluster-uri:
+      - https://wabi-west-europe-redirect.analysis.windows.net/
+      request-redirected:
+      - 'true'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: '{"description": "Created by fab", "displayName": "fabcli000001", "capacityId":
+      "64793b60-b7d2-470e-b35e-8c29a2434af9"}'
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '122'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test/1.0.0
+    method: POST
+    uri: https://api.fabric.microsoft.com/v1/workspaces
+  response:
+    body:
+      string: '{"id": "f360f910-fd87-4551-93f4-8446a0d06459", "displayName": "fabcli000001",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"}'
+    headers:
+      Access-Control-Expose-Headers:
+      - RequestId,Location
+      Cache-Control:
+      - no-store, must-revalidate, no-cache
+      Content-Encoding:
+      - gzip
+      Content-Length:
+      - '166'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Wed, 09 Jul 2025 08:46:55 GMT
+      Location:
+      - https://api.fabric.microsoft.com/v1/workspaces/f360f910-fd87-4551-93f4-8446a0d06459
+      Pragma:
+      - no-cache
+      RequestId:
+      - 23ffce78-6037-4be3-895f-46c5fb14287a
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      home-cluster-uri:
+      - https://wabi-west-europe-redirect.analysis.windows.net/
+      request-redirected:
+      - 'true'
+    status:
+      code: 201
+      message: Created
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test/1.0.0
+    method: GET
+    uri: https://api.fabric.microsoft.com/v1/workspaces
+  response:
+    body:
+      string: '{"value": [{"id": "ded17e7a-3d23-43c9-a7d8-64e40c0800a0", "displayName":
+        "stream_analytics_test_msi", "description": "", "type": "Workspace"}, {"id":
+        "f93809ca-0c7b-4723-85ba-7514b3620e1e", "displayName": "HeadWS", "description":
+        "", "type": "Workspace"}, {"id": "f1f50722-56e7-4bd4-b93e-69c7c8be7544", "displayName":
+        "SPO Embedding", "description": "", "type": "Workspace"}, {"id": "94da8ea5-0bd6-4a9e-b717-5fdb482f4c71",
+        "displayName": "My workspace", "description": "", "type": "Personal"}, {"id":
+        "fda55039-0477-438d-af3b-ca32ff2c7778", "displayName": "random", "description":
+        "new description2", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "068905a4-52f9-4193-a3d4-cbd93e177d74", "displayName": "random2", "description":
+        "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "f8cab131-fff6-4ba7-be81-8806db234a7b", "displayName": "erandomWS",
+        "description": "Created by fab", "type": "Workspace"}, {"id": "9502687b-540d-4434-b96f-110dba433d04",
+        "displayName": "badeaTest", "description": "", "type": "Workspace", "capacityId":
+        "64ee055e-0b8b-4770-91f8-9c6fcc90b203"}, {"id": "beec0e87-ada4-49c8-90e3-9be16ac197bd",
+        "displayName": "a", "description": "Created by fab", "type": "Workspace",
+        "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"}, {"id": "9d1b4107-c3a2-4034-ac38-1f6108cf45a1",
+        "displayName": "aimurg", "description": "Created by fab", "type": "Workspace",
+        "capacityId": "64ee055e-0b8b-4770-91f8-9c6fcc90b203"}, {"id": "3c5604ea-3bd2-48de-bd17-d97fa5bd2de8",
+        "displayName": "jdc_source_example", "description": "Created by fab", "type":
+        "Workspace", "capacityId": "64ee055e-0b8b-4770-91f8-9c6fcc90b203"}, {"id":
+        "26da98a6-f95e-4daa-ba2e-11cd58c5c9f7", "displayName": "jdc_dest_example",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64ee055e-0b8b-4770-91f8-9c6fcc90b203"},
+        {"id": "bb11751e-2d4d-489d-83d0-81ffee5f991e", "displayName": "alon-demo",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "5d34a76a-1c5b-462d-ba43-2937999056bd", "displayName": "test with space
+        3", "description": "", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "9115e924-75be-4b10-9121-b6d669cc586b", "displayName": " test spaced
+        name", "description": "", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "f77421b9-95a1-492c-8aa5-0713509fe5f3", "displayName": "aviatDemo",
+        "description": "", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "74db88c2-f68f-492b-a376-5e0ede093327", "displayName": "fab_tutorial_lakehouse_87",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "5091a547-70e7-4da6-90cc-35c9adb134ee", "displayName": "fab_tutorial_lakehouse_19",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "59b1ceb8-1310-49c5-9e19-62d5f22ced8d", "displayName": "fab_tutorial_rti_87",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "43fc8018-71ee-4e14-8034-6d43d844c2dd", "displayName": "fab_tutorial_data_science_87",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "8c5219aa-dccf-4ee7-93ca-ef288d2f6f78", "displayName": "fabriccli_WorkspacePerTestclass_2025-06-26-12-10-00",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "82380c70-765b-4cdb-8e58-9cf461345537", "displayName": "fabriccli_WorkspacePerTestclass_2025-06-26-12-14-14",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "96e46d58-721b-41d4-afa7-179a92d00566", "displayName": "fabriccli_WorkspacePerTestclass_2025-06-26-12-15-52",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "167e69ad-a6b4-4cf7-b76b-b045af1dbc92", "displayName": "fabriccli_WorkspacePerTestclass_2025-06-29-10-12-41",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "fe8d67b3-9882-4085-856b-6be976b32af7", "displayName": "fabclio760izv093",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "ff4a7d7c-26c0-4764-b8b5-fc88e65606a6", "displayName": "fabcli5bmf3vvvan",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "b87c15b7-6873-40c5-866b-13eef8e2a146", "displayName": "fabclism5gbqbanr",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "96884697-6898-4152-b46f-11874ddc88f4", "displayName": "fabclibb11gpd9bk",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "6e7435b1-b236-4085-93dd-f72c6e8deedb", "displayName": "fabclin6g434mm1x",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "5b3f63ee-3528-4658-acdd-47e9b6b0e981", "displayName": "fabclimhucie6kpu",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "43060ea5-f4ff-4dce-8eef-4f749a846ef3", "displayName": "fabclil1j1e7vlh5",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "fe8f4240-dbbc-436a-9b8d-330df8cabdab", "displayName": "fabclingtopbyz5h",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "8d6399da-6750-4061-ab21-b1023556459f", "displayName": "fabcli8oooboh5mu",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "d874f27b-6cc7-4f2e-bc2a-9937d52128b2", "displayName": "testJsonFormat",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "e3d6a12d-1b60-4eb5-9744-df5b35e16680", "displayName": "fabriccli_WorkspacePerTestclass_2025-06-30-14-17-23",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "5fbbc0c9-2bda-48e5-9013-c1e473bc59cd", "displayName": "fabriccli_WorkspacePerTestclass_2025-07-01-06-11-04",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "3e64f39a-9c2e-4d35-bdd6-ea4363567ea1", "displayName": "fabriccli_WorkspacePerTestclass_2025-07-03-12-38-26",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "57816531-18ec-49f0-9c7e-18f023b6fed0", "displayName": "fabriccli_WorkspacePerTestclass_2025-07-03-12-46-39",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "574842c4-b10f-4609-aa94-bc2a92f10587", "displayName": "fabriccli_WorkspacePerTestclass_2025-07-07-10-48-59",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "7b212903-7c83-4a2c-997a-edd0355d8571", "displayName": "test_1_ws",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "d4e435c5-fdef-43aa-a5fc-bfe2a0c24e11", "displayName": "fabriccli_WorkspacePerTestclass_2025-07-09-06-19-32",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "44484068-05fa-4c0f-9084-a119166f6f98", "displayName": "fabriccli_WorkspacePerTestclass_2025-07-09-06-21-07",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "323853d6-abd0-468a-a26e-379e71aa75f5", "displayName": "fabclii0ay1n6o4p",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "cb4637a5-29ee-41ec-b84e-ce88e09f13ee", "displayName": "fabcliqcok79d3ii",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "04f77244-6a7a-41f3-8316-e5c256552ca3", "displayName": "fabclisd6fcgu319",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "05530acd-8204-4e4a-a3fa-b56d2b27fe68", "displayName": "fabriccli_WorkspacePerTestclass_2025-07-09-06-22-00",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "2e4823bd-8fb7-44e2-a7a5-b08e2b716b09", "displayName": "fabcli53s4yh18tg",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "bf5fa45f-0dfd-437c-915a-342cb5f332a4", "displayName": "fabriccli_WorkspacePerTestclass_000001",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "f360f910-fd87-4551-93f4-8446a0d06459", "displayName": "fabcli000001",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"}]}'
+    headers:
+      Access-Control-Expose-Headers:
+      - RequestId
+      Cache-Control:
+      - no-store, must-revalidate, no-cache
+      Content-Encoding:
+      - gzip
+      Content-Length:
+      - '1928'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Wed, 09 Jul 2025 08:46:55 GMT
+      Pragma:
+      - no-cache
+      RequestId:
+      - 0486074d-01c3-4052-ba93-b6a3e3fd2a2c
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      home-cluster-uri:
+      - https://wabi-west-europe-redirect.analysis.windows.net/
+      request-redirected:
+      - 'true'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test/1.0.0
+    method: GET
+    uri: https://api.fabric.microsoft.com/v1/workspaces
+  response:
+    body:
+      string: '{"value": [{"id": "ded17e7a-3d23-43c9-a7d8-64e40c0800a0", "displayName":
+        "stream_analytics_test_msi", "description": "", "type": "Workspace"}, {"id":
+        "f93809ca-0c7b-4723-85ba-7514b3620e1e", "displayName": "HeadWS", "description":
+        "", "type": "Workspace"}, {"id": "f1f50722-56e7-4bd4-b93e-69c7c8be7544", "displayName":
+        "SPO Embedding", "description": "", "type": "Workspace"}, {"id": "94da8ea5-0bd6-4a9e-b717-5fdb482f4c71",
+        "displayName": "My workspace", "description": "", "type": "Personal"}, {"id":
+        "fda55039-0477-438d-af3b-ca32ff2c7778", "displayName": "random", "description":
+        "new description2", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "068905a4-52f9-4193-a3d4-cbd93e177d74", "displayName": "random2", "description":
+        "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "f8cab131-fff6-4ba7-be81-8806db234a7b", "displayName": "erandomWS",
+        "description": "Created by fab", "type": "Workspace"}, {"id": "9502687b-540d-4434-b96f-110dba433d04",
+        "displayName": "badeaTest", "description": "", "type": "Workspace", "capacityId":
+        "64ee055e-0b8b-4770-91f8-9c6fcc90b203"}, {"id": "beec0e87-ada4-49c8-90e3-9be16ac197bd",
+        "displayName": "a", "description": "Created by fab", "type": "Workspace",
+        "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"}, {"id": "9d1b4107-c3a2-4034-ac38-1f6108cf45a1",
+        "displayName": "aimurg", "description": "Created by fab", "type": "Workspace",
+        "capacityId": "64ee055e-0b8b-4770-91f8-9c6fcc90b203"}, {"id": "3c5604ea-3bd2-48de-bd17-d97fa5bd2de8",
+        "displayName": "jdc_source_example", "description": "Created by fab", "type":
+        "Workspace", "capacityId": "64ee055e-0b8b-4770-91f8-9c6fcc90b203"}, {"id":
+        "26da98a6-f95e-4daa-ba2e-11cd58c5c9f7", "displayName": "jdc_dest_example",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64ee055e-0b8b-4770-91f8-9c6fcc90b203"},
+        {"id": "bb11751e-2d4d-489d-83d0-81ffee5f991e", "displayName": "alon-demo",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "5d34a76a-1c5b-462d-ba43-2937999056bd", "displayName": "test with space
+        3", "description": "", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "9115e924-75be-4b10-9121-b6d669cc586b", "displayName": " test spaced
+        name", "description": "", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "f77421b9-95a1-492c-8aa5-0713509fe5f3", "displayName": "aviatDemo",
+        "description": "", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "74db88c2-f68f-492b-a376-5e0ede093327", "displayName": "fab_tutorial_lakehouse_87",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "5091a547-70e7-4da6-90cc-35c9adb134ee", "displayName": "fab_tutorial_lakehouse_19",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "59b1ceb8-1310-49c5-9e19-62d5f22ced8d", "displayName": "fab_tutorial_rti_87",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "43fc8018-71ee-4e14-8034-6d43d844c2dd", "displayName": "fab_tutorial_data_science_87",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "8c5219aa-dccf-4ee7-93ca-ef288d2f6f78", "displayName": "fabriccli_WorkspacePerTestclass_2025-06-26-12-10-00",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "82380c70-765b-4cdb-8e58-9cf461345537", "displayName": "fabriccli_WorkspacePerTestclass_2025-06-26-12-14-14",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "96e46d58-721b-41d4-afa7-179a92d00566", "displayName": "fabriccli_WorkspacePerTestclass_2025-06-26-12-15-52",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "167e69ad-a6b4-4cf7-b76b-b045af1dbc92", "displayName": "fabriccli_WorkspacePerTestclass_2025-06-29-10-12-41",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "fe8d67b3-9882-4085-856b-6be976b32af7", "displayName": "fabclio760izv093",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "ff4a7d7c-26c0-4764-b8b5-fc88e65606a6", "displayName": "fabcli5bmf3vvvan",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "b87c15b7-6873-40c5-866b-13eef8e2a146", "displayName": "fabclism5gbqbanr",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "96884697-6898-4152-b46f-11874ddc88f4", "displayName": "fabclibb11gpd9bk",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "6e7435b1-b236-4085-93dd-f72c6e8deedb", "displayName": "fabclin6g434mm1x",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "5b3f63ee-3528-4658-acdd-47e9b6b0e981", "displayName": "fabclimhucie6kpu",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "43060ea5-f4ff-4dce-8eef-4f749a846ef3", "displayName": "fabclil1j1e7vlh5",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "fe8f4240-dbbc-436a-9b8d-330df8cabdab", "displayName": "fabclingtopbyz5h",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "8d6399da-6750-4061-ab21-b1023556459f", "displayName": "fabcli8oooboh5mu",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "d874f27b-6cc7-4f2e-bc2a-9937d52128b2", "displayName": "testJsonFormat",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "e3d6a12d-1b60-4eb5-9744-df5b35e16680", "displayName": "fabriccli_WorkspacePerTestclass_2025-06-30-14-17-23",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "5fbbc0c9-2bda-48e5-9013-c1e473bc59cd", "displayName": "fabriccli_WorkspacePerTestclass_2025-07-01-06-11-04",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "3e64f39a-9c2e-4d35-bdd6-ea4363567ea1", "displayName": "fabriccli_WorkspacePerTestclass_2025-07-03-12-38-26",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "57816531-18ec-49f0-9c7e-18f023b6fed0", "displayName": "fabriccli_WorkspacePerTestclass_2025-07-03-12-46-39",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "574842c4-b10f-4609-aa94-bc2a92f10587", "displayName": "fabriccli_WorkspacePerTestclass_2025-07-07-10-48-59",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "7b212903-7c83-4a2c-997a-edd0355d8571", "displayName": "test_1_ws",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "d4e435c5-fdef-43aa-a5fc-bfe2a0c24e11", "displayName": "fabriccli_WorkspacePerTestclass_2025-07-09-06-19-32",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "44484068-05fa-4c0f-9084-a119166f6f98", "displayName": "fabriccli_WorkspacePerTestclass_2025-07-09-06-21-07",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "323853d6-abd0-468a-a26e-379e71aa75f5", "displayName": "fabclii0ay1n6o4p",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "cb4637a5-29ee-41ec-b84e-ce88e09f13ee", "displayName": "fabcliqcok79d3ii",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "04f77244-6a7a-41f3-8316-e5c256552ca3", "displayName": "fabclisd6fcgu319",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "05530acd-8204-4e4a-a3fa-b56d2b27fe68", "displayName": "fabriccli_WorkspacePerTestclass_2025-07-09-06-22-00",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "2e4823bd-8fb7-44e2-a7a5-b08e2b716b09", "displayName": "fabcli53s4yh18tg",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "bf5fa45f-0dfd-437c-915a-342cb5f332a4", "displayName": "fabriccli_WorkspacePerTestclass_000001",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "f360f910-fd87-4551-93f4-8446a0d06459", "displayName": "fabcli000001",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"}]}'
+    headers:
+      Access-Control-Expose-Headers:
+      - RequestId
+      Cache-Control:
+      - no-store, must-revalidate, no-cache
+      Content-Encoding:
+      - gzip
+      Content-Length:
+      - '1928'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Wed, 09 Jul 2025 08:46:56 GMT
+      Pragma:
+      - no-cache
+      RequestId:
+      - 699bc882-7fcc-42fa-b051-68ddcb3b7d1c
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      home-cluster-uri:
+      - https://wabi-west-europe-redirect.analysis.windows.net/
+      request-redirected:
+      - 'true'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test/1.0.0
+    method: GET
+    uri: https://api.fabric.microsoft.com/v1/capacities
+  response:
+    body:
+      string: '{"value": [{"id": "e385cc26-1d7a-400e-a1d0-ce2b90b8a2c2", "displayName":
+        "testtestalon", "sku": "A2", "region": "West Europe", "state": "Inactive"},
+        {"id": "584ed24c-e53c-445d-a4b5-d1fc23d7268b", "displayName": "testcap", "sku":
+        "F2", "region": "West Europe", "state": "Inactive"}, {"id": "219099e0-a5c3-450c-bc0c-02e2171cdda1",
+        "displayName": "fabclixobxbk2ctv", "sku": "F2", "region": "West Europe", "state":
+        "Inactive"}, {"id": "66d438e8-41db-4bb6-894a-78bda9ef12aa", "displayName":
+        "fabclixj0b9iadyg", "sku": "F2", "region": "West Europe", "state": "Inactive"},
+        {"id": "ee39241a-8de1-4d68-8138-317e48e65f5a", "displayName": "fabcliivlievkyln",
+        "sku": "F2", "region": "West Europe", "state": "Inactive"}, {"id": "738bfc7b-790d-4792-8279-08ffc06a6fda",
+        "displayName": "fabcli08f4kkfv8i", "sku": "F2", "region": "West Europe", "state":
+        "Inactive"}, {"id": "64ee055e-0b8b-4770-91f8-9c6fcc90b203", "displayName":
+        "Trial-20250210T100058Z-1afak0-COE66foVrvivDZg", "sku": "FT1", "region": "West
+        Europe", "state": "Active"}, {"id": "64793b60-b7d2-470e-b35e-8c29a2434af9",
+        "displayName": "fabriccli", "sku": "F16", "region": "West Europe", "state":
+        "Active"}, {"id": "8a7ff913-7419-47b7-99e7-9d97087cc5dc", "displayName": "fabcliumv332otm4",
+        "sku": "F2", "region": "West Europe", "state": "Active"}, {"id": "679bacb5-ad98-49b4-8fa1-8f8c78d13aba",
+        "displayName": "fabclitzzocuqrod", "sku": "F2", "region": "West Europe", "state":
+        "Active"}, {"id": "57803e50-7616-48b7-8a94-11659a9668a4", "displayName": "fabclitxsdd1kmiz",
+        "sku": "F2", "region": "West Europe", "state": "Active"}, {"id": "e43e251d-e113-4a31-8550-63fcd8f65f47",
+        "displayName": "fabclir7f34gfo9m", "sku": "F2", "region": "West Europe", "state":
+        "Active"}, {"id": "20b6f944-a1ca-4223-96fa-fe4ffd66cdb2", "displayName": "fabcliob595v588l",
+        "sku": "F2", "region": "West Europe", "state": "Active"}, {"id": "eb6fef16-4f16-4666-bb89-213b42578bb1",
+        "displayName": "fabclild4h17zm7z", "sku": "F4", "region": "West Europe", "state":
+        "Active"}, {"id": "edec9fcc-1c09-49b1-ac32-489632e546f5", "displayName": "fabclikmvqixu3yd",
+        "sku": "F2", "region": "West Europe", "state": "Active"}, {"id": "7a86cf6d-ec3f-4271-9146-6e4300757b95",
+        "displayName": "fabcli7rfr0s717i", "sku": "F4", "region": "West Europe", "state":
+        "Active"}, {"id": "c645c750-70ac-4a8d-801c-f9d483d9eb82", "displayName": "fabcli5z6rexwx5q",
+        "sku": "F4", "region": "West Europe", "state": "Active"}, {"id": "8c46ac08-f61a-48b1-8dce-ebb72ec30ed1",
+        "displayName": "erandomcapacity", "sku": "F4", "region": "West Europe", "state":
+        "Active"}, {"id": "bcfca9d6-82cc-4f39-b824-bd06ab35e145", "displayName": "Premium
+        Per User - Reserved", "sku": "PP3", "region": "West Europe", "state": "Active"}]}'
+    headers:
+      Access-Control-Expose-Headers:
+      - RequestId
+      Cache-Control:
+      - no-store, must-revalidate, no-cache
+      Content-Encoding:
+      - gzip
+      Content-Length:
+      - '834'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Wed, 09 Jul 2025 08:47:01 GMT
+      Pragma:
+      - no-cache
+      RequestId:
+      - 51752e84-5aba-43ea-aca8-1d349a28dd2c
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      home-cluster-uri:
+      - https://wabi-west-europe-redirect.analysis.windows.net/
+      request-redirected:
+      - 'true'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: '{"description": "Created by fab", "displayName": "fabcli000002", "capacityId":
+      "64793b60-b7d2-470e-b35e-8c29a2434af9"}'
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '122'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test/1.0.0
+    method: POST
+    uri: https://api.fabric.microsoft.com/v1/workspaces
+  response:
+    body:
+      string: '{"id": "293076c3-e190-4a9d-8beb-d8e2b0f1ba6c", "displayName": "fabcli000002",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"}'
+    headers:
+      Access-Control-Expose-Headers:
+      - RequestId,Location
+      Cache-Control:
+      - no-store, must-revalidate, no-cache
+      Content-Encoding:
+      - gzip
+      Content-Length:
+      - '166'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Wed, 09 Jul 2025 08:47:06 GMT
+      Location:
+      - https://api.fabric.microsoft.com/v1/workspaces/293076c3-e190-4a9d-8beb-d8e2b0f1ba6c
+      Pragma:
+      - no-cache
+      RequestId:
+      - 1ac27c54-c2d2-40ad-83f3-d7ecc805b411
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      home-cluster-uri:
+      - https://wabi-west-europe-redirect.analysis.windows.net/
+      request-redirected:
+      - 'true'
+    status:
+      code: 201
+      message: Created
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test/1.0.0
+    method: GET
+    uri: https://api.fabric.microsoft.com/v1/workspaces
+  response:
+    body:
+      string: '{"value": [{"id": "ded17e7a-3d23-43c9-a7d8-64e40c0800a0", "displayName":
+        "stream_analytics_test_msi", "description": "", "type": "Workspace"}, {"id":
+        "f93809ca-0c7b-4723-85ba-7514b3620e1e", "displayName": "HeadWS", "description":
+        "", "type": "Workspace"}, {"id": "f1f50722-56e7-4bd4-b93e-69c7c8be7544", "displayName":
+        "SPO Embedding", "description": "", "type": "Workspace"}, {"id": "94da8ea5-0bd6-4a9e-b717-5fdb482f4c71",
+        "displayName": "My workspace", "description": "", "type": "Personal"}, {"id":
+        "fda55039-0477-438d-af3b-ca32ff2c7778", "displayName": "random", "description":
+        "new description2", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "068905a4-52f9-4193-a3d4-cbd93e177d74", "displayName": "random2", "description":
+        "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "f8cab131-fff6-4ba7-be81-8806db234a7b", "displayName": "erandomWS",
+        "description": "Created by fab", "type": "Workspace"}, {"id": "9502687b-540d-4434-b96f-110dba433d04",
+        "displayName": "badeaTest", "description": "", "type": "Workspace", "capacityId":
+        "64ee055e-0b8b-4770-91f8-9c6fcc90b203"}, {"id": "beec0e87-ada4-49c8-90e3-9be16ac197bd",
+        "displayName": "a", "description": "Created by fab", "type": "Workspace",
+        "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"}, {"id": "9d1b4107-c3a2-4034-ac38-1f6108cf45a1",
+        "displayName": "aimurg", "description": "Created by fab", "type": "Workspace",
+        "capacityId": "64ee055e-0b8b-4770-91f8-9c6fcc90b203"}, {"id": "3c5604ea-3bd2-48de-bd17-d97fa5bd2de8",
+        "displayName": "jdc_source_example", "description": "Created by fab", "type":
+        "Workspace", "capacityId": "64ee055e-0b8b-4770-91f8-9c6fcc90b203"}, {"id":
+        "26da98a6-f95e-4daa-ba2e-11cd58c5c9f7", "displayName": "jdc_dest_example",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64ee055e-0b8b-4770-91f8-9c6fcc90b203"},
+        {"id": "bb11751e-2d4d-489d-83d0-81ffee5f991e", "displayName": "alon-demo",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "5d34a76a-1c5b-462d-ba43-2937999056bd", "displayName": "test with space
+        3", "description": "", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "9115e924-75be-4b10-9121-b6d669cc586b", "displayName": " test spaced
+        name", "description": "", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "f77421b9-95a1-492c-8aa5-0713509fe5f3", "displayName": "aviatDemo",
+        "description": "", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "74db88c2-f68f-492b-a376-5e0ede093327", "displayName": "fab_tutorial_lakehouse_87",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "5091a547-70e7-4da6-90cc-35c9adb134ee", "displayName": "fab_tutorial_lakehouse_19",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "59b1ceb8-1310-49c5-9e19-62d5f22ced8d", "displayName": "fab_tutorial_rti_87",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "43fc8018-71ee-4e14-8034-6d43d844c2dd", "displayName": "fab_tutorial_data_science_87",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "8c5219aa-dccf-4ee7-93ca-ef288d2f6f78", "displayName": "fabriccli_WorkspacePerTestclass_2025-06-26-12-10-00",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "82380c70-765b-4cdb-8e58-9cf461345537", "displayName": "fabriccli_WorkspacePerTestclass_2025-06-26-12-14-14",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "96e46d58-721b-41d4-afa7-179a92d00566", "displayName": "fabriccli_WorkspacePerTestclass_2025-06-26-12-15-52",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "167e69ad-a6b4-4cf7-b76b-b045af1dbc92", "displayName": "fabriccli_WorkspacePerTestclass_2025-06-29-10-12-41",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "fe8d67b3-9882-4085-856b-6be976b32af7", "displayName": "fabclio760izv093",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "ff4a7d7c-26c0-4764-b8b5-fc88e65606a6", "displayName": "fabcli5bmf3vvvan",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "b87c15b7-6873-40c5-866b-13eef8e2a146", "displayName": "fabclism5gbqbanr",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "96884697-6898-4152-b46f-11874ddc88f4", "displayName": "fabclibb11gpd9bk",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "6e7435b1-b236-4085-93dd-f72c6e8deedb", "displayName": "fabclin6g434mm1x",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "5b3f63ee-3528-4658-acdd-47e9b6b0e981", "displayName": "fabclimhucie6kpu",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "43060ea5-f4ff-4dce-8eef-4f749a846ef3", "displayName": "fabclil1j1e7vlh5",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "fe8f4240-dbbc-436a-9b8d-330df8cabdab", "displayName": "fabclingtopbyz5h",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "8d6399da-6750-4061-ab21-b1023556459f", "displayName": "fabcli8oooboh5mu",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "d874f27b-6cc7-4f2e-bc2a-9937d52128b2", "displayName": "testJsonFormat",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "e3d6a12d-1b60-4eb5-9744-df5b35e16680", "displayName": "fabriccli_WorkspacePerTestclass_2025-06-30-14-17-23",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "5fbbc0c9-2bda-48e5-9013-c1e473bc59cd", "displayName": "fabriccli_WorkspacePerTestclass_2025-07-01-06-11-04",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "3e64f39a-9c2e-4d35-bdd6-ea4363567ea1", "displayName": "fabriccli_WorkspacePerTestclass_2025-07-03-12-38-26",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "57816531-18ec-49f0-9c7e-18f023b6fed0", "displayName": "fabriccli_WorkspacePerTestclass_2025-07-03-12-46-39",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "574842c4-b10f-4609-aa94-bc2a92f10587", "displayName": "fabriccli_WorkspacePerTestclass_2025-07-07-10-48-59",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "7b212903-7c83-4a2c-997a-edd0355d8571", "displayName": "test_1_ws",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "d4e435c5-fdef-43aa-a5fc-bfe2a0c24e11", "displayName": "fabriccli_WorkspacePerTestclass_2025-07-09-06-19-32",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "44484068-05fa-4c0f-9084-a119166f6f98", "displayName": "fabriccli_WorkspacePerTestclass_2025-07-09-06-21-07",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "323853d6-abd0-468a-a26e-379e71aa75f5", "displayName": "fabclii0ay1n6o4p",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "cb4637a5-29ee-41ec-b84e-ce88e09f13ee", "displayName": "fabcliqcok79d3ii",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "04f77244-6a7a-41f3-8316-e5c256552ca3", "displayName": "fabclisd6fcgu319",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "05530acd-8204-4e4a-a3fa-b56d2b27fe68", "displayName": "fabriccli_WorkspacePerTestclass_2025-07-09-06-22-00",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "2e4823bd-8fb7-44e2-a7a5-b08e2b716b09", "displayName": "fabcli53s4yh18tg",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "bf5fa45f-0dfd-437c-915a-342cb5f332a4", "displayName": "fabriccli_WorkspacePerTestclass_000001",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "f360f910-fd87-4551-93f4-8446a0d06459", "displayName": "fabcli000001",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "293076c3-e190-4a9d-8beb-d8e2b0f1ba6c", "displayName": "fabcli000002",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"}]}'
+    headers:
+      Access-Control-Expose-Headers:
+      - RequestId
+      Cache-Control:
+      - no-store, must-revalidate, no-cache
+      Content-Encoding:
+      - gzip
+      Content-Length:
+      - '1964'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Wed, 09 Jul 2025 08:47:07 GMT
+      Pragma:
+      - no-cache
+      RequestId:
+      - 40db63e6-8fe4-4186-9ebc-2e4ed11b3db3
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      home-cluster-uri:
+      - https://wabi-west-europe-redirect.analysis.windows.net/
+      request-redirected:
+      - 'true'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test/1.0.0
+    method: GET
+    uri: https://api.fabric.microsoft.com/v1/workspaces/f360f910-fd87-4551-93f4-8446a0d06459/folders?recursive=True
+  response:
+    body:
+      string: '{"value": []}'
+    headers:
+      Access-Control-Expose-Headers:
+      - RequestId
+      Cache-Control:
+      - no-store, must-revalidate, no-cache
+      Content-Encoding:
+      - gzip
+      Content-Length:
+      - '32'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Wed, 09 Jul 2025 08:47:07 GMT
+      Pragma:
+      - no-cache
+      RequestId:
+      - 9db878f1-4d28-48cc-80d1-0ccafb740bec
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      home-cluster-uri:
+      - https://wabi-west-europe-redirect.analysis.windows.net/
+      request-redirected:
+      - 'true'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test/1.0.0
+    method: GET
+    uri: https://api.fabric.microsoft.com/v1/workspaces/f360f910-fd87-4551-93f4-8446a0d06459/folders?recursive=True
+  response:
+    body:
+      string: '{"value": []}'
+    headers:
+      Access-Control-Expose-Headers:
+      - RequestId
+      Cache-Control:
+      - no-store, must-revalidate, no-cache
+      Content-Encoding:
+      - gzip
+      Content-Length:
+      - '32'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Wed, 09 Jul 2025 08:47:08 GMT
+      Pragma:
+      - no-cache
+      RequestId:
+      - cc9c293f-012d-4244-bc37-02164e422d4c
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      home-cluster-uri:
+      - https://wabi-west-europe-redirect.analysis.windows.net/
+      request-redirected:
+      - 'true'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: '{"description": "Created by fab", "displayName": "fabcli000003"}'
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '68'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test/1.0.0
+    method: POST
+    uri: https://api.fabric.microsoft.com/v1/workspaces/f360f910-fd87-4551-93f4-8446a0d06459/folders
+  response:
+    body:
+      string: '{"id": "1b028ab0-a174-48f5-865c-8c0e0a0c1fa2", "displayName": "fabcli000003",
+        "workspaceId": "f360f910-fd87-4551-93f4-8446a0d06459"}'
+    headers:
+      Access-Control-Expose-Headers:
+      - RequestId,Location
+      Cache-Control:
+      - no-store, must-revalidate, no-cache
+      Content-Encoding:
+      - gzip
+      Content-Length:
+      - '133'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Wed, 09 Jul 2025 08:47:07 GMT
+      Location:
+      - https://api.fabric.microsoft.com/v1/workspaces/f360f910-fd87-4551-93f4-8446a0d06459/folders/1b028ab0-a174-48f5-865c-8c0e0a0c1fa2
+      Pragma:
+      - no-cache
+      RequestId:
+      - bb2a8488-f455-4816-826f-168e29243afa
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      home-cluster-uri:
+      - https://wabi-west-europe-redirect.analysis.windows.net/
+      request-redirected:
+      - 'true'
+    status:
+      code: 201
+      message: Created
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test/1.0.0
+    method: GET
+    uri: https://api.fabric.microsoft.com/v1/workspaces
+  response:
+    body:
+      string: '{"value": [{"id": "ded17e7a-3d23-43c9-a7d8-64e40c0800a0", "displayName":
+        "stream_analytics_test_msi", "description": "", "type": "Workspace"}, {"id":
+        "f93809ca-0c7b-4723-85ba-7514b3620e1e", "displayName": "HeadWS", "description":
+        "", "type": "Workspace"}, {"id": "f1f50722-56e7-4bd4-b93e-69c7c8be7544", "displayName":
+        "SPO Embedding", "description": "", "type": "Workspace"}, {"id": "94da8ea5-0bd6-4a9e-b717-5fdb482f4c71",
+        "displayName": "My workspace", "description": "", "type": "Personal"}, {"id":
+        "fda55039-0477-438d-af3b-ca32ff2c7778", "displayName": "random", "description":
+        "new description2", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "068905a4-52f9-4193-a3d4-cbd93e177d74", "displayName": "random2", "description":
+        "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "f8cab131-fff6-4ba7-be81-8806db234a7b", "displayName": "erandomWS",
+        "description": "Created by fab", "type": "Workspace"}, {"id": "9502687b-540d-4434-b96f-110dba433d04",
+        "displayName": "badeaTest", "description": "", "type": "Workspace", "capacityId":
+        "64ee055e-0b8b-4770-91f8-9c6fcc90b203"}, {"id": "beec0e87-ada4-49c8-90e3-9be16ac197bd",
+        "displayName": "a", "description": "Created by fab", "type": "Workspace",
+        "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"}, {"id": "9d1b4107-c3a2-4034-ac38-1f6108cf45a1",
+        "displayName": "aimurg", "description": "Created by fab", "type": "Workspace",
+        "capacityId": "64ee055e-0b8b-4770-91f8-9c6fcc90b203"}, {"id": "3c5604ea-3bd2-48de-bd17-d97fa5bd2de8",
+        "displayName": "jdc_source_example", "description": "Created by fab", "type":
+        "Workspace", "capacityId": "64ee055e-0b8b-4770-91f8-9c6fcc90b203"}, {"id":
+        "26da98a6-f95e-4daa-ba2e-11cd58c5c9f7", "displayName": "jdc_dest_example",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64ee055e-0b8b-4770-91f8-9c6fcc90b203"},
+        {"id": "bb11751e-2d4d-489d-83d0-81ffee5f991e", "displayName": "alon-demo",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "5d34a76a-1c5b-462d-ba43-2937999056bd", "displayName": "test with space
+        3", "description": "", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "9115e924-75be-4b10-9121-b6d669cc586b", "displayName": " test spaced
+        name", "description": "", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "f77421b9-95a1-492c-8aa5-0713509fe5f3", "displayName": "aviatDemo",
+        "description": "", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "74db88c2-f68f-492b-a376-5e0ede093327", "displayName": "fab_tutorial_lakehouse_87",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "5091a547-70e7-4da6-90cc-35c9adb134ee", "displayName": "fab_tutorial_lakehouse_19",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "59b1ceb8-1310-49c5-9e19-62d5f22ced8d", "displayName": "fab_tutorial_rti_87",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "43fc8018-71ee-4e14-8034-6d43d844c2dd", "displayName": "fab_tutorial_data_science_87",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "8c5219aa-dccf-4ee7-93ca-ef288d2f6f78", "displayName": "fabriccli_WorkspacePerTestclass_2025-06-26-12-10-00",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "82380c70-765b-4cdb-8e58-9cf461345537", "displayName": "fabriccli_WorkspacePerTestclass_2025-06-26-12-14-14",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "96e46d58-721b-41d4-afa7-179a92d00566", "displayName": "fabriccli_WorkspacePerTestclass_2025-06-26-12-15-52",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "167e69ad-a6b4-4cf7-b76b-b045af1dbc92", "displayName": "fabriccli_WorkspacePerTestclass_2025-06-29-10-12-41",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "fe8d67b3-9882-4085-856b-6be976b32af7", "displayName": "fabclio760izv093",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "ff4a7d7c-26c0-4764-b8b5-fc88e65606a6", "displayName": "fabcli5bmf3vvvan",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "b87c15b7-6873-40c5-866b-13eef8e2a146", "displayName": "fabclism5gbqbanr",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "96884697-6898-4152-b46f-11874ddc88f4", "displayName": "fabclibb11gpd9bk",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "6e7435b1-b236-4085-93dd-f72c6e8deedb", "displayName": "fabclin6g434mm1x",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "5b3f63ee-3528-4658-acdd-47e9b6b0e981", "displayName": "fabclimhucie6kpu",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "43060ea5-f4ff-4dce-8eef-4f749a846ef3", "displayName": "fabclil1j1e7vlh5",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "fe8f4240-dbbc-436a-9b8d-330df8cabdab", "displayName": "fabclingtopbyz5h",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "8d6399da-6750-4061-ab21-b1023556459f", "displayName": "fabcli8oooboh5mu",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "d874f27b-6cc7-4f2e-bc2a-9937d52128b2", "displayName": "testJsonFormat",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "e3d6a12d-1b60-4eb5-9744-df5b35e16680", "displayName": "fabriccli_WorkspacePerTestclass_2025-06-30-14-17-23",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "5fbbc0c9-2bda-48e5-9013-c1e473bc59cd", "displayName": "fabriccli_WorkspacePerTestclass_2025-07-01-06-11-04",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "3e64f39a-9c2e-4d35-bdd6-ea4363567ea1", "displayName": "fabriccli_WorkspacePerTestclass_2025-07-03-12-38-26",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "57816531-18ec-49f0-9c7e-18f023b6fed0", "displayName": "fabriccli_WorkspacePerTestclass_2025-07-03-12-46-39",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "574842c4-b10f-4609-aa94-bc2a92f10587", "displayName": "fabriccli_WorkspacePerTestclass_2025-07-07-10-48-59",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "7b212903-7c83-4a2c-997a-edd0355d8571", "displayName": "test_1_ws",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "d4e435c5-fdef-43aa-a5fc-bfe2a0c24e11", "displayName": "fabriccli_WorkspacePerTestclass_2025-07-09-06-19-32",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "44484068-05fa-4c0f-9084-a119166f6f98", "displayName": "fabriccli_WorkspacePerTestclass_2025-07-09-06-21-07",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "323853d6-abd0-468a-a26e-379e71aa75f5", "displayName": "fabclii0ay1n6o4p",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "cb4637a5-29ee-41ec-b84e-ce88e09f13ee", "displayName": "fabcliqcok79d3ii",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "04f77244-6a7a-41f3-8316-e5c256552ca3", "displayName": "fabclisd6fcgu319",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "05530acd-8204-4e4a-a3fa-b56d2b27fe68", "displayName": "fabriccli_WorkspacePerTestclass_2025-07-09-06-22-00",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "2e4823bd-8fb7-44e2-a7a5-b08e2b716b09", "displayName": "fabcli53s4yh18tg",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "bf5fa45f-0dfd-437c-915a-342cb5f332a4", "displayName": "fabriccli_WorkspacePerTestclass_000001",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "f360f910-fd87-4551-93f4-8446a0d06459", "displayName": "fabcli000001",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "293076c3-e190-4a9d-8beb-d8e2b0f1ba6c", "displayName": "fabcli000002",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"}]}'
+    headers:
+      Access-Control-Expose-Headers:
+      - RequestId
+      Cache-Control:
+      - no-store, must-revalidate, no-cache
+      Content-Encoding:
+      - gzip
+      Content-Length:
+      - '1964'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Wed, 09 Jul 2025 08:47:08 GMT
+      Pragma:
+      - no-cache
+      RequestId:
+      - 484f6767-3e2a-4cdb-a1be-92ac08e5b2af
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      home-cluster-uri:
+      - https://wabi-west-europe-redirect.analysis.windows.net/
+      request-redirected:
+      - 'true'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test/1.0.0
+    method: GET
+    uri: https://api.fabric.microsoft.com/v1/workspaces/293076c3-e190-4a9d-8beb-d8e2b0f1ba6c/folders?recursive=True
+  response:
+    body:
+      string: '{"value": []}'
+    headers:
+      Access-Control-Expose-Headers:
+      - RequestId
+      Cache-Control:
+      - no-store, must-revalidate, no-cache
+      Content-Encoding:
+      - gzip
+      Content-Length:
+      - '32'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Wed, 09 Jul 2025 08:47:08 GMT
+      Pragma:
+      - no-cache
+      RequestId:
+      - 23fbf267-6acb-4347-8a09-940f1807e045
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      home-cluster-uri:
+      - https://wabi-west-europe-redirect.analysis.windows.net/
+      request-redirected:
+      - 'true'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test/1.0.0
+    method: GET
+    uri: https://api.fabric.microsoft.com/v1/workspaces/293076c3-e190-4a9d-8beb-d8e2b0f1ba6c/folders?recursive=True
+  response:
+    body:
+      string: '{"value": []}'
+    headers:
+      Access-Control-Expose-Headers:
+      - RequestId
+      Cache-Control:
+      - no-store, must-revalidate, no-cache
+      Content-Encoding:
+      - gzip
+      Content-Length:
+      - '32'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Wed, 09 Jul 2025 08:47:08 GMT
+      Pragma:
+      - no-cache
+      RequestId:
+      - 53660dcb-df97-4899-b7cc-66a8eccc66bd
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      home-cluster-uri:
+      - https://wabi-west-europe-redirect.analysis.windows.net/
+      request-redirected:
+      - 'true'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: '{"description": "Created by fab", "displayName": "fabcli000004"}'
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '68'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test/1.0.0
+    method: POST
+    uri: https://api.fabric.microsoft.com/v1/workspaces/293076c3-e190-4a9d-8beb-d8e2b0f1ba6c/folders
+  response:
+    body:
+      string: '{"id": "649d7d5b-f880-49c1-a9f0-4423b681dcab", "displayName": "fabcli000004",
+        "workspaceId": "293076c3-e190-4a9d-8beb-d8e2b0f1ba6c"}'
+    headers:
+      Access-Control-Expose-Headers:
+      - RequestId,Location
+      Cache-Control:
+      - no-store, must-revalidate, no-cache
+      Content-Encoding:
+      - gzip
+      Content-Length:
+      - '133'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Wed, 09 Jul 2025 08:47:09 GMT
+      Location:
+      - https://api.fabric.microsoft.com/v1/workspaces/293076c3-e190-4a9d-8beb-d8e2b0f1ba6c/folders/649d7d5b-f880-49c1-a9f0-4423b681dcab
+      Pragma:
+      - no-cache
+      RequestId:
+      - 7cc57000-f789-4e9f-8940-5f32809249f6
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      home-cluster-uri:
+      - https://wabi-west-europe-redirect.analysis.windows.net/
+      request-redirected:
+      - 'true'
+    status:
+      code: 201
+      message: Created
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test/1.0.0
+    method: GET
+    uri: https://api.fabric.microsoft.com/v1/workspaces
+  response:
+    body:
+      string: '{"value": [{"id": "ded17e7a-3d23-43c9-a7d8-64e40c0800a0", "displayName":
+        "stream_analytics_test_msi", "description": "", "type": "Workspace"}, {"id":
+        "f93809ca-0c7b-4723-85ba-7514b3620e1e", "displayName": "HeadWS", "description":
+        "", "type": "Workspace"}, {"id": "f1f50722-56e7-4bd4-b93e-69c7c8be7544", "displayName":
+        "SPO Embedding", "description": "", "type": "Workspace"}, {"id": "94da8ea5-0bd6-4a9e-b717-5fdb482f4c71",
+        "displayName": "My workspace", "description": "", "type": "Personal"}, {"id":
+        "fda55039-0477-438d-af3b-ca32ff2c7778", "displayName": "random", "description":
+        "new description2", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "068905a4-52f9-4193-a3d4-cbd93e177d74", "displayName": "random2", "description":
+        "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "f8cab131-fff6-4ba7-be81-8806db234a7b", "displayName": "erandomWS",
+        "description": "Created by fab", "type": "Workspace"}, {"id": "9502687b-540d-4434-b96f-110dba433d04",
+        "displayName": "badeaTest", "description": "", "type": "Workspace", "capacityId":
+        "64ee055e-0b8b-4770-91f8-9c6fcc90b203"}, {"id": "beec0e87-ada4-49c8-90e3-9be16ac197bd",
+        "displayName": "a", "description": "Created by fab", "type": "Workspace",
+        "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"}, {"id": "9d1b4107-c3a2-4034-ac38-1f6108cf45a1",
+        "displayName": "aimurg", "description": "Created by fab", "type": "Workspace",
+        "capacityId": "64ee055e-0b8b-4770-91f8-9c6fcc90b203"}, {"id": "3c5604ea-3bd2-48de-bd17-d97fa5bd2de8",
+        "displayName": "jdc_source_example", "description": "Created by fab", "type":
+        "Workspace", "capacityId": "64ee055e-0b8b-4770-91f8-9c6fcc90b203"}, {"id":
+        "26da98a6-f95e-4daa-ba2e-11cd58c5c9f7", "displayName": "jdc_dest_example",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64ee055e-0b8b-4770-91f8-9c6fcc90b203"},
+        {"id": "bb11751e-2d4d-489d-83d0-81ffee5f991e", "displayName": "alon-demo",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "5d34a76a-1c5b-462d-ba43-2937999056bd", "displayName": "test with space
+        3", "description": "", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "9115e924-75be-4b10-9121-b6d669cc586b", "displayName": " test spaced
+        name", "description": "", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "f77421b9-95a1-492c-8aa5-0713509fe5f3", "displayName": "aviatDemo",
+        "description": "", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "74db88c2-f68f-492b-a376-5e0ede093327", "displayName": "fab_tutorial_lakehouse_87",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "5091a547-70e7-4da6-90cc-35c9adb134ee", "displayName": "fab_tutorial_lakehouse_19",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "59b1ceb8-1310-49c5-9e19-62d5f22ced8d", "displayName": "fab_tutorial_rti_87",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "43fc8018-71ee-4e14-8034-6d43d844c2dd", "displayName": "fab_tutorial_data_science_87",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "8c5219aa-dccf-4ee7-93ca-ef288d2f6f78", "displayName": "fabriccli_WorkspacePerTestclass_2025-06-26-12-10-00",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "82380c70-765b-4cdb-8e58-9cf461345537", "displayName": "fabriccli_WorkspacePerTestclass_2025-06-26-12-14-14",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "96e46d58-721b-41d4-afa7-179a92d00566", "displayName": "fabriccli_WorkspacePerTestclass_2025-06-26-12-15-52",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "167e69ad-a6b4-4cf7-b76b-b045af1dbc92", "displayName": "fabriccli_WorkspacePerTestclass_2025-06-29-10-12-41",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "fe8d67b3-9882-4085-856b-6be976b32af7", "displayName": "fabclio760izv093",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "ff4a7d7c-26c0-4764-b8b5-fc88e65606a6", "displayName": "fabcli5bmf3vvvan",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "b87c15b7-6873-40c5-866b-13eef8e2a146", "displayName": "fabclism5gbqbanr",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "96884697-6898-4152-b46f-11874ddc88f4", "displayName": "fabclibb11gpd9bk",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "6e7435b1-b236-4085-93dd-f72c6e8deedb", "displayName": "fabclin6g434mm1x",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "5b3f63ee-3528-4658-acdd-47e9b6b0e981", "displayName": "fabclimhucie6kpu",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "43060ea5-f4ff-4dce-8eef-4f749a846ef3", "displayName": "fabclil1j1e7vlh5",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "fe8f4240-dbbc-436a-9b8d-330df8cabdab", "displayName": "fabclingtopbyz5h",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "8d6399da-6750-4061-ab21-b1023556459f", "displayName": "fabcli8oooboh5mu",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "d874f27b-6cc7-4f2e-bc2a-9937d52128b2", "displayName": "testJsonFormat",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "e3d6a12d-1b60-4eb5-9744-df5b35e16680", "displayName": "fabriccli_WorkspacePerTestclass_2025-06-30-14-17-23",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "5fbbc0c9-2bda-48e5-9013-c1e473bc59cd", "displayName": "fabriccli_WorkspacePerTestclass_2025-07-01-06-11-04",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "3e64f39a-9c2e-4d35-bdd6-ea4363567ea1", "displayName": "fabriccli_WorkspacePerTestclass_2025-07-03-12-38-26",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "57816531-18ec-49f0-9c7e-18f023b6fed0", "displayName": "fabriccli_WorkspacePerTestclass_2025-07-03-12-46-39",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "574842c4-b10f-4609-aa94-bc2a92f10587", "displayName": "fabriccli_WorkspacePerTestclass_2025-07-07-10-48-59",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "7b212903-7c83-4a2c-997a-edd0355d8571", "displayName": "test_1_ws",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "d4e435c5-fdef-43aa-a5fc-bfe2a0c24e11", "displayName": "fabriccli_WorkspacePerTestclass_2025-07-09-06-19-32",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "44484068-05fa-4c0f-9084-a119166f6f98", "displayName": "fabriccli_WorkspacePerTestclass_2025-07-09-06-21-07",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "323853d6-abd0-468a-a26e-379e71aa75f5", "displayName": "fabclii0ay1n6o4p",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "cb4637a5-29ee-41ec-b84e-ce88e09f13ee", "displayName": "fabcliqcok79d3ii",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "04f77244-6a7a-41f3-8316-e5c256552ca3", "displayName": "fabclisd6fcgu319",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "05530acd-8204-4e4a-a3fa-b56d2b27fe68", "displayName": "fabriccli_WorkspacePerTestclass_2025-07-09-06-22-00",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "2e4823bd-8fb7-44e2-a7a5-b08e2b716b09", "displayName": "fabcli53s4yh18tg",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "bf5fa45f-0dfd-437c-915a-342cb5f332a4", "displayName": "fabriccli_WorkspacePerTestclass_000001",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "f360f910-fd87-4551-93f4-8446a0d06459", "displayName": "fabcli000001",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "293076c3-e190-4a9d-8beb-d8e2b0f1ba6c", "displayName": "fabcli000002",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"}]}'
+    headers:
+      Access-Control-Expose-Headers:
+      - RequestId
+      Cache-Control:
+      - no-store, must-revalidate, no-cache
+      Content-Encoding:
+      - gzip
+      Content-Length:
+      - '1964'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Wed, 09 Jul 2025 08:47:09 GMT
+      Pragma:
+      - no-cache
+      RequestId:
+      - 16df0116-1dba-4104-ad0f-1ddc45e6d1ef
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      home-cluster-uri:
+      - https://wabi-west-europe-redirect.analysis.windows.net/
+      request-redirected:
+      - 'true'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test/1.0.0
+    method: GET
+    uri: https://api.fabric.microsoft.com/v1/workspaces/f360f910-fd87-4551-93f4-8446a0d06459/folders?recursive=True
+  response:
+    body:
+      string: '{"value": [{"id": "1b028ab0-a174-48f5-865c-8c0e0a0c1fa2", "displayName":
+        "fabcli000003", "workspaceId": "f360f910-fd87-4551-93f4-8446a0d06459"}]}'
+    headers:
+      Access-Control-Expose-Headers:
+      - RequestId
+      Cache-Control:
+      - no-store, must-revalidate, no-cache
+      Content-Encoding:
+      - gzip
+      Content-Length:
+      - '144'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Wed, 09 Jul 2025 08:47:08 GMT
+      Pragma:
+      - no-cache
+      RequestId:
+      - d304f411-65e2-4f31-9726-ace55f50c06f
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      home-cluster-uri:
+      - https://wabi-west-europe-redirect.analysis.windows.net/
+      request-redirected:
+      - 'true'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test/1.0.0
+    method: GET
+    uri: https://api.fabric.microsoft.com/v1/workspaces
+  response:
+    body:
+      string: '{"value": [{"id": "ded17e7a-3d23-43c9-a7d8-64e40c0800a0", "displayName":
+        "stream_analytics_test_msi", "description": "", "type": "Workspace"}, {"id":
+        "f93809ca-0c7b-4723-85ba-7514b3620e1e", "displayName": "HeadWS", "description":
+        "", "type": "Workspace"}, {"id": "f1f50722-56e7-4bd4-b93e-69c7c8be7544", "displayName":
+        "SPO Embedding", "description": "", "type": "Workspace"}, {"id": "94da8ea5-0bd6-4a9e-b717-5fdb482f4c71",
+        "displayName": "My workspace", "description": "", "type": "Personal"}, {"id":
+        "fda55039-0477-438d-af3b-ca32ff2c7778", "displayName": "random", "description":
+        "new description2", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "068905a4-52f9-4193-a3d4-cbd93e177d74", "displayName": "random2", "description":
+        "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "f8cab131-fff6-4ba7-be81-8806db234a7b", "displayName": "erandomWS",
+        "description": "Created by fab", "type": "Workspace"}, {"id": "9502687b-540d-4434-b96f-110dba433d04",
+        "displayName": "badeaTest", "description": "", "type": "Workspace", "capacityId":
+        "64ee055e-0b8b-4770-91f8-9c6fcc90b203"}, {"id": "beec0e87-ada4-49c8-90e3-9be16ac197bd",
+        "displayName": "a", "description": "Created by fab", "type": "Workspace",
+        "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"}, {"id": "9d1b4107-c3a2-4034-ac38-1f6108cf45a1",
+        "displayName": "aimurg", "description": "Created by fab", "type": "Workspace",
+        "capacityId": "64ee055e-0b8b-4770-91f8-9c6fcc90b203"}, {"id": "3c5604ea-3bd2-48de-bd17-d97fa5bd2de8",
+        "displayName": "jdc_source_example", "description": "Created by fab", "type":
+        "Workspace", "capacityId": "64ee055e-0b8b-4770-91f8-9c6fcc90b203"}, {"id":
+        "26da98a6-f95e-4daa-ba2e-11cd58c5c9f7", "displayName": "jdc_dest_example",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64ee055e-0b8b-4770-91f8-9c6fcc90b203"},
+        {"id": "bb11751e-2d4d-489d-83d0-81ffee5f991e", "displayName": "alon-demo",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "5d34a76a-1c5b-462d-ba43-2937999056bd", "displayName": "test with space
+        3", "description": "", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "9115e924-75be-4b10-9121-b6d669cc586b", "displayName": " test spaced
+        name", "description": "", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "f77421b9-95a1-492c-8aa5-0713509fe5f3", "displayName": "aviatDemo",
+        "description": "", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "74db88c2-f68f-492b-a376-5e0ede093327", "displayName": "fab_tutorial_lakehouse_87",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "5091a547-70e7-4da6-90cc-35c9adb134ee", "displayName": "fab_tutorial_lakehouse_19",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "59b1ceb8-1310-49c5-9e19-62d5f22ced8d", "displayName": "fab_tutorial_rti_87",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "43fc8018-71ee-4e14-8034-6d43d844c2dd", "displayName": "fab_tutorial_data_science_87",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "8c5219aa-dccf-4ee7-93ca-ef288d2f6f78", "displayName": "fabriccli_WorkspacePerTestclass_2025-06-26-12-10-00",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "82380c70-765b-4cdb-8e58-9cf461345537", "displayName": "fabriccli_WorkspacePerTestclass_2025-06-26-12-14-14",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "96e46d58-721b-41d4-afa7-179a92d00566", "displayName": "fabriccli_WorkspacePerTestclass_2025-06-26-12-15-52",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "167e69ad-a6b4-4cf7-b76b-b045af1dbc92", "displayName": "fabriccli_WorkspacePerTestclass_2025-06-29-10-12-41",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "fe8d67b3-9882-4085-856b-6be976b32af7", "displayName": "fabclio760izv093",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "ff4a7d7c-26c0-4764-b8b5-fc88e65606a6", "displayName": "fabcli5bmf3vvvan",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "b87c15b7-6873-40c5-866b-13eef8e2a146", "displayName": "fabclism5gbqbanr",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "96884697-6898-4152-b46f-11874ddc88f4", "displayName": "fabclibb11gpd9bk",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "6e7435b1-b236-4085-93dd-f72c6e8deedb", "displayName": "fabclin6g434mm1x",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "5b3f63ee-3528-4658-acdd-47e9b6b0e981", "displayName": "fabclimhucie6kpu",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "43060ea5-f4ff-4dce-8eef-4f749a846ef3", "displayName": "fabclil1j1e7vlh5",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "fe8f4240-dbbc-436a-9b8d-330df8cabdab", "displayName": "fabclingtopbyz5h",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "8d6399da-6750-4061-ab21-b1023556459f", "displayName": "fabcli8oooboh5mu",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "d874f27b-6cc7-4f2e-bc2a-9937d52128b2", "displayName": "testJsonFormat",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "e3d6a12d-1b60-4eb5-9744-df5b35e16680", "displayName": "fabriccli_WorkspacePerTestclass_2025-06-30-14-17-23",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "5fbbc0c9-2bda-48e5-9013-c1e473bc59cd", "displayName": "fabriccli_WorkspacePerTestclass_2025-07-01-06-11-04",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "3e64f39a-9c2e-4d35-bdd6-ea4363567ea1", "displayName": "fabriccli_WorkspacePerTestclass_2025-07-03-12-38-26",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "57816531-18ec-49f0-9c7e-18f023b6fed0", "displayName": "fabriccli_WorkspacePerTestclass_2025-07-03-12-46-39",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "574842c4-b10f-4609-aa94-bc2a92f10587", "displayName": "fabriccli_WorkspacePerTestclass_2025-07-07-10-48-59",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "7b212903-7c83-4a2c-997a-edd0355d8571", "displayName": "test_1_ws",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "d4e435c5-fdef-43aa-a5fc-bfe2a0c24e11", "displayName": "fabriccli_WorkspacePerTestclass_2025-07-09-06-19-32",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "44484068-05fa-4c0f-9084-a119166f6f98", "displayName": "fabriccli_WorkspacePerTestclass_2025-07-09-06-21-07",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "323853d6-abd0-468a-a26e-379e71aa75f5", "displayName": "fabclii0ay1n6o4p",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "cb4637a5-29ee-41ec-b84e-ce88e09f13ee", "displayName": "fabcliqcok79d3ii",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "04f77244-6a7a-41f3-8316-e5c256552ca3", "displayName": "fabclisd6fcgu319",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "05530acd-8204-4e4a-a3fa-b56d2b27fe68", "displayName": "fabriccli_WorkspacePerTestclass_2025-07-09-06-22-00",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "2e4823bd-8fb7-44e2-a7a5-b08e2b716b09", "displayName": "fabcli53s4yh18tg",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "bf5fa45f-0dfd-437c-915a-342cb5f332a4", "displayName": "fabriccli_WorkspacePerTestclass_000001",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "f360f910-fd87-4551-93f4-8446a0d06459", "displayName": "fabcli000001",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "293076c3-e190-4a9d-8beb-d8e2b0f1ba6c", "displayName": "fabcli000002",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"}]}'
+    headers:
+      Access-Control-Expose-Headers:
+      - RequestId
+      Cache-Control:
+      - no-store, must-revalidate, no-cache
+      Content-Encoding:
+      - gzip
+      Content-Length:
+      - '1964'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Wed, 09 Jul 2025 08:47:09 GMT
+      Pragma:
+      - no-cache
+      RequestId:
+      - 9883892b-fb91-4fbc-a98c-9085a3641117
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      home-cluster-uri:
+      - https://wabi-west-europe-redirect.analysis.windows.net/
+      request-redirected:
+      - 'true'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test/1.0.0
+    method: GET
+    uri: https://api.fabric.microsoft.com/v1/workspaces/293076c3-e190-4a9d-8beb-d8e2b0f1ba6c/folders?recursive=True
+  response:
+    body:
+      string: '{"value": [{"id": "649d7d5b-f880-49c1-a9f0-4423b681dcab", "displayName":
+        "fabcli000004", "workspaceId": "293076c3-e190-4a9d-8beb-d8e2b0f1ba6c"}]}'
+    headers:
+      Access-Control-Expose-Headers:
+      - RequestId
+      Cache-Control:
+      - no-store, must-revalidate, no-cache
+      Content-Encoding:
+      - gzip
+      Content-Length:
+      - '142'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Wed, 09 Jul 2025 08:47:09 GMT
+      Pragma:
+      - no-cache
+      RequestId:
+      - 076b9ca8-c2ac-45b1-93be-2a899a4a1cb1
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      home-cluster-uri:
+      - https://wabi-west-europe-redirect.analysis.windows.net/
+      request-redirected:
+      - 'true'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test/1.0.0
+    method: GET
+    uri: https://api.fabric.microsoft.com/v1/workspaces
+  response:
+    body:
+      string: '{"value": [{"id": "ded17e7a-3d23-43c9-a7d8-64e40c0800a0", "displayName":
+        "stream_analytics_test_msi", "description": "", "type": "Workspace"}, {"id":
+        "f93809ca-0c7b-4723-85ba-7514b3620e1e", "displayName": "HeadWS", "description":
+        "", "type": "Workspace"}, {"id": "f1f50722-56e7-4bd4-b93e-69c7c8be7544", "displayName":
+        "SPO Embedding", "description": "", "type": "Workspace"}, {"id": "94da8ea5-0bd6-4a9e-b717-5fdb482f4c71",
+        "displayName": "My workspace", "description": "", "type": "Personal"}, {"id":
+        "fda55039-0477-438d-af3b-ca32ff2c7778", "displayName": "random", "description":
+        "new description2", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "068905a4-52f9-4193-a3d4-cbd93e177d74", "displayName": "random2", "description":
+        "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "f8cab131-fff6-4ba7-be81-8806db234a7b", "displayName": "erandomWS",
+        "description": "Created by fab", "type": "Workspace"}, {"id": "9502687b-540d-4434-b96f-110dba433d04",
+        "displayName": "badeaTest", "description": "", "type": "Workspace", "capacityId":
+        "64ee055e-0b8b-4770-91f8-9c6fcc90b203"}, {"id": "beec0e87-ada4-49c8-90e3-9be16ac197bd",
+        "displayName": "a", "description": "Created by fab", "type": "Workspace",
+        "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"}, {"id": "9d1b4107-c3a2-4034-ac38-1f6108cf45a1",
+        "displayName": "aimurg", "description": "Created by fab", "type": "Workspace",
+        "capacityId": "64ee055e-0b8b-4770-91f8-9c6fcc90b203"}, {"id": "3c5604ea-3bd2-48de-bd17-d97fa5bd2de8",
+        "displayName": "jdc_source_example", "description": "Created by fab", "type":
+        "Workspace", "capacityId": "64ee055e-0b8b-4770-91f8-9c6fcc90b203"}, {"id":
+        "26da98a6-f95e-4daa-ba2e-11cd58c5c9f7", "displayName": "jdc_dest_example",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64ee055e-0b8b-4770-91f8-9c6fcc90b203"},
+        {"id": "bb11751e-2d4d-489d-83d0-81ffee5f991e", "displayName": "alon-demo",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "5d34a76a-1c5b-462d-ba43-2937999056bd", "displayName": "test with space
+        3", "description": "", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "9115e924-75be-4b10-9121-b6d669cc586b", "displayName": " test spaced
+        name", "description": "", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "f77421b9-95a1-492c-8aa5-0713509fe5f3", "displayName": "aviatDemo",
+        "description": "", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "74db88c2-f68f-492b-a376-5e0ede093327", "displayName": "fab_tutorial_lakehouse_87",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "5091a547-70e7-4da6-90cc-35c9adb134ee", "displayName": "fab_tutorial_lakehouse_19",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "59b1ceb8-1310-49c5-9e19-62d5f22ced8d", "displayName": "fab_tutorial_rti_87",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "43fc8018-71ee-4e14-8034-6d43d844c2dd", "displayName": "fab_tutorial_data_science_87",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "8c5219aa-dccf-4ee7-93ca-ef288d2f6f78", "displayName": "fabriccli_WorkspacePerTestclass_2025-06-26-12-10-00",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "82380c70-765b-4cdb-8e58-9cf461345537", "displayName": "fabriccli_WorkspacePerTestclass_2025-06-26-12-14-14",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "96e46d58-721b-41d4-afa7-179a92d00566", "displayName": "fabriccli_WorkspacePerTestclass_2025-06-26-12-15-52",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "167e69ad-a6b4-4cf7-b76b-b045af1dbc92", "displayName": "fabriccli_WorkspacePerTestclass_2025-06-29-10-12-41",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "fe8d67b3-9882-4085-856b-6be976b32af7", "displayName": "fabclio760izv093",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "ff4a7d7c-26c0-4764-b8b5-fc88e65606a6", "displayName": "fabcli5bmf3vvvan",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "b87c15b7-6873-40c5-866b-13eef8e2a146", "displayName": "fabclism5gbqbanr",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "96884697-6898-4152-b46f-11874ddc88f4", "displayName": "fabclibb11gpd9bk",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "6e7435b1-b236-4085-93dd-f72c6e8deedb", "displayName": "fabclin6g434mm1x",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "5b3f63ee-3528-4658-acdd-47e9b6b0e981", "displayName": "fabclimhucie6kpu",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "43060ea5-f4ff-4dce-8eef-4f749a846ef3", "displayName": "fabclil1j1e7vlh5",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "fe8f4240-dbbc-436a-9b8d-330df8cabdab", "displayName": "fabclingtopbyz5h",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "8d6399da-6750-4061-ab21-b1023556459f", "displayName": "fabcli8oooboh5mu",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "d874f27b-6cc7-4f2e-bc2a-9937d52128b2", "displayName": "testJsonFormat",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "e3d6a12d-1b60-4eb5-9744-df5b35e16680", "displayName": "fabriccli_WorkspacePerTestclass_2025-06-30-14-17-23",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "5fbbc0c9-2bda-48e5-9013-c1e473bc59cd", "displayName": "fabriccli_WorkspacePerTestclass_2025-07-01-06-11-04",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "3e64f39a-9c2e-4d35-bdd6-ea4363567ea1", "displayName": "fabriccli_WorkspacePerTestclass_2025-07-03-12-38-26",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "57816531-18ec-49f0-9c7e-18f023b6fed0", "displayName": "fabriccli_WorkspacePerTestclass_2025-07-03-12-46-39",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "574842c4-b10f-4609-aa94-bc2a92f10587", "displayName": "fabriccli_WorkspacePerTestclass_2025-07-07-10-48-59",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "7b212903-7c83-4a2c-997a-edd0355d8571", "displayName": "test_1_ws",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "d4e435c5-fdef-43aa-a5fc-bfe2a0c24e11", "displayName": "fabriccli_WorkspacePerTestclass_2025-07-09-06-19-32",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "44484068-05fa-4c0f-9084-a119166f6f98", "displayName": "fabriccli_WorkspacePerTestclass_2025-07-09-06-21-07",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "323853d6-abd0-468a-a26e-379e71aa75f5", "displayName": "fabclii0ay1n6o4p",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "cb4637a5-29ee-41ec-b84e-ce88e09f13ee", "displayName": "fabcliqcok79d3ii",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "04f77244-6a7a-41f3-8316-e5c256552ca3", "displayName": "fabclisd6fcgu319",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "05530acd-8204-4e4a-a3fa-b56d2b27fe68", "displayName": "fabriccli_WorkspacePerTestclass_2025-07-09-06-22-00",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "2e4823bd-8fb7-44e2-a7a5-b08e2b716b09", "displayName": "fabcli53s4yh18tg",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "bf5fa45f-0dfd-437c-915a-342cb5f332a4", "displayName": "fabriccli_WorkspacePerTestclass_000001",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "f360f910-fd87-4551-93f4-8446a0d06459", "displayName": "fabcli000001",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "293076c3-e190-4a9d-8beb-d8e2b0f1ba6c", "displayName": "fabcli000002",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"}]}'
+    headers:
+      Access-Control-Expose-Headers:
+      - RequestId
+      Cache-Control:
+      - no-store, must-revalidate, no-cache
+      Content-Encoding:
+      - gzip
+      Content-Length:
+      - '1964'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Wed, 09 Jul 2025 08:47:09 GMT
+      Pragma:
+      - no-cache
+      RequestId:
+      - bb80aac4-69fd-4e52-ba96-2e8222da6049
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      home-cluster-uri:
+      - https://wabi-west-europe-redirect.analysis.windows.net/
+      request-redirected:
+      - 'true'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test/1.0.0
+    method: GET
+    uri: https://api.fabric.microsoft.com/v1/workspaces/293076c3-e190-4a9d-8beb-d8e2b0f1ba6c/folders?recursive=True
+  response:
+    body:
+      string: '{"value": [{"id": "649d7d5b-f880-49c1-a9f0-4423b681dcab", "displayName":
+        "fabcli000004", "workspaceId": "293076c3-e190-4a9d-8beb-d8e2b0f1ba6c"}]}'
+    headers:
+      Access-Control-Expose-Headers:
+      - RequestId
+      Cache-Control:
+      - no-store, must-revalidate, no-cache
+      Content-Encoding:
+      - gzip
+      Content-Length:
+      - '142'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Wed, 09 Jul 2025 08:47:10 GMT
+      Pragma:
+      - no-cache
+      RequestId:
+      - eb5bf794-e59d-43c7-b075-e0041a05d764
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      home-cluster-uri:
+      - https://wabi-west-europe-redirect.analysis.windows.net/
+      request-redirected:
+      - 'true'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '0'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test/1.0.0
+    method: DELETE
+    uri: https://api.fabric.microsoft.com/v1/workspaces/293076c3-e190-4a9d-8beb-d8e2b0f1ba6c/folders/649d7d5b-f880-49c1-a9f0-4423b681dcab
+  response:
+    body:
+      string: ''
+    headers:
+      Access-Control-Expose-Headers:
+      - RequestId
+      Cache-Control:
+      - no-store, must-revalidate, no-cache
+      Content-Encoding:
+      - gzip
+      Content-Length:
+      - '0'
+      Content-Type:
+      - application/octet-stream
+      Date:
+      - Wed, 09 Jul 2025 08:47:09 GMT
+      Pragma:
+      - no-cache
+      RequestId:
+      - 6874a416-12f2-4f3f-aeb4-539d495eb8b7
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      home-cluster-uri:
+      - https://wabi-west-europe-redirect.analysis.windows.net/
+      request-redirected:
+      - 'true'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test/1.0.0
+    method: GET
+    uri: https://api.fabric.microsoft.com/v1/workspaces
+  response:
+    body:
+      string: '{"value": [{"id": "ded17e7a-3d23-43c9-a7d8-64e40c0800a0", "displayName":
+        "stream_analytics_test_msi", "description": "", "type": "Workspace"}, {"id":
+        "f93809ca-0c7b-4723-85ba-7514b3620e1e", "displayName": "HeadWS", "description":
+        "", "type": "Workspace"}, {"id": "f1f50722-56e7-4bd4-b93e-69c7c8be7544", "displayName":
+        "SPO Embedding", "description": "", "type": "Workspace"}, {"id": "94da8ea5-0bd6-4a9e-b717-5fdb482f4c71",
+        "displayName": "My workspace", "description": "", "type": "Personal"}, {"id":
+        "fda55039-0477-438d-af3b-ca32ff2c7778", "displayName": "random", "description":
+        "new description2", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "068905a4-52f9-4193-a3d4-cbd93e177d74", "displayName": "random2", "description":
+        "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "f8cab131-fff6-4ba7-be81-8806db234a7b", "displayName": "erandomWS",
+        "description": "Created by fab", "type": "Workspace"}, {"id": "9502687b-540d-4434-b96f-110dba433d04",
+        "displayName": "badeaTest", "description": "", "type": "Workspace", "capacityId":
+        "64ee055e-0b8b-4770-91f8-9c6fcc90b203"}, {"id": "beec0e87-ada4-49c8-90e3-9be16ac197bd",
+        "displayName": "a", "description": "Created by fab", "type": "Workspace",
+        "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"}, {"id": "9d1b4107-c3a2-4034-ac38-1f6108cf45a1",
+        "displayName": "aimurg", "description": "Created by fab", "type": "Workspace",
+        "capacityId": "64ee055e-0b8b-4770-91f8-9c6fcc90b203"}, {"id": "3c5604ea-3bd2-48de-bd17-d97fa5bd2de8",
+        "displayName": "jdc_source_example", "description": "Created by fab", "type":
+        "Workspace", "capacityId": "64ee055e-0b8b-4770-91f8-9c6fcc90b203"}, {"id":
+        "26da98a6-f95e-4daa-ba2e-11cd58c5c9f7", "displayName": "jdc_dest_example",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64ee055e-0b8b-4770-91f8-9c6fcc90b203"},
+        {"id": "bb11751e-2d4d-489d-83d0-81ffee5f991e", "displayName": "alon-demo",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "5d34a76a-1c5b-462d-ba43-2937999056bd", "displayName": "test with space
+        3", "description": "", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "9115e924-75be-4b10-9121-b6d669cc586b", "displayName": " test spaced
+        name", "description": "", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "f77421b9-95a1-492c-8aa5-0713509fe5f3", "displayName": "aviatDemo",
+        "description": "", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "74db88c2-f68f-492b-a376-5e0ede093327", "displayName": "fab_tutorial_lakehouse_87",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "5091a547-70e7-4da6-90cc-35c9adb134ee", "displayName": "fab_tutorial_lakehouse_19",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "59b1ceb8-1310-49c5-9e19-62d5f22ced8d", "displayName": "fab_tutorial_rti_87",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "43fc8018-71ee-4e14-8034-6d43d844c2dd", "displayName": "fab_tutorial_data_science_87",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "8c5219aa-dccf-4ee7-93ca-ef288d2f6f78", "displayName": "fabriccli_WorkspacePerTestclass_2025-06-26-12-10-00",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "82380c70-765b-4cdb-8e58-9cf461345537", "displayName": "fabriccli_WorkspacePerTestclass_2025-06-26-12-14-14",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "96e46d58-721b-41d4-afa7-179a92d00566", "displayName": "fabriccli_WorkspacePerTestclass_2025-06-26-12-15-52",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "167e69ad-a6b4-4cf7-b76b-b045af1dbc92", "displayName": "fabriccli_WorkspacePerTestclass_2025-06-29-10-12-41",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "fe8d67b3-9882-4085-856b-6be976b32af7", "displayName": "fabclio760izv093",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "ff4a7d7c-26c0-4764-b8b5-fc88e65606a6", "displayName": "fabcli5bmf3vvvan",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "b87c15b7-6873-40c5-866b-13eef8e2a146", "displayName": "fabclism5gbqbanr",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "96884697-6898-4152-b46f-11874ddc88f4", "displayName": "fabclibb11gpd9bk",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "6e7435b1-b236-4085-93dd-f72c6e8deedb", "displayName": "fabclin6g434mm1x",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "5b3f63ee-3528-4658-acdd-47e9b6b0e981", "displayName": "fabclimhucie6kpu",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "43060ea5-f4ff-4dce-8eef-4f749a846ef3", "displayName": "fabclil1j1e7vlh5",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "fe8f4240-dbbc-436a-9b8d-330df8cabdab", "displayName": "fabclingtopbyz5h",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "8d6399da-6750-4061-ab21-b1023556459f", "displayName": "fabcli8oooboh5mu",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "d874f27b-6cc7-4f2e-bc2a-9937d52128b2", "displayName": "testJsonFormat",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "e3d6a12d-1b60-4eb5-9744-df5b35e16680", "displayName": "fabriccli_WorkspacePerTestclass_2025-06-30-14-17-23",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "5fbbc0c9-2bda-48e5-9013-c1e473bc59cd", "displayName": "fabriccli_WorkspacePerTestclass_2025-07-01-06-11-04",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "3e64f39a-9c2e-4d35-bdd6-ea4363567ea1", "displayName": "fabriccli_WorkspacePerTestclass_2025-07-03-12-38-26",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "57816531-18ec-49f0-9c7e-18f023b6fed0", "displayName": "fabriccli_WorkspacePerTestclass_2025-07-03-12-46-39",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "574842c4-b10f-4609-aa94-bc2a92f10587", "displayName": "fabriccli_WorkspacePerTestclass_2025-07-07-10-48-59",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "7b212903-7c83-4a2c-997a-edd0355d8571", "displayName": "test_1_ws",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "d4e435c5-fdef-43aa-a5fc-bfe2a0c24e11", "displayName": "fabriccli_WorkspacePerTestclass_2025-07-09-06-19-32",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "44484068-05fa-4c0f-9084-a119166f6f98", "displayName": "fabriccli_WorkspacePerTestclass_2025-07-09-06-21-07",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "323853d6-abd0-468a-a26e-379e71aa75f5", "displayName": "fabclii0ay1n6o4p",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "cb4637a5-29ee-41ec-b84e-ce88e09f13ee", "displayName": "fabcliqcok79d3ii",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "04f77244-6a7a-41f3-8316-e5c256552ca3", "displayName": "fabclisd6fcgu319",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "05530acd-8204-4e4a-a3fa-b56d2b27fe68", "displayName": "fabriccli_WorkspacePerTestclass_2025-07-09-06-22-00",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "2e4823bd-8fb7-44e2-a7a5-b08e2b716b09", "displayName": "fabcli53s4yh18tg",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "bf5fa45f-0dfd-437c-915a-342cb5f332a4", "displayName": "fabriccli_WorkspacePerTestclass_000001",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "f360f910-fd87-4551-93f4-8446a0d06459", "displayName": "fabcli000001",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "293076c3-e190-4a9d-8beb-d8e2b0f1ba6c", "displayName": "fabcli000002",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"}]}'
+    headers:
+      Access-Control-Expose-Headers:
+      - RequestId
+      Cache-Control:
+      - no-store, must-revalidate, no-cache
+      Content-Encoding:
+      - gzip
+      Content-Length:
+      - '1964'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Wed, 09 Jul 2025 08:47:10 GMT
+      Pragma:
+      - no-cache
+      RequestId:
+      - f1fd9088-f82e-4083-9838-106e5fda0b11
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      home-cluster-uri:
+      - https://wabi-west-europe-redirect.analysis.windows.net/
+      request-redirected:
+      - 'true'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test/1.0.0
+    method: GET
+    uri: https://api.fabric.microsoft.com/v1/workspaces/f360f910-fd87-4551-93f4-8446a0d06459/folders?recursive=True
+  response:
+    body:
+      string: '{"value": [{"id": "1b028ab0-a174-48f5-865c-8c0e0a0c1fa2", "displayName":
+        "fabcli000003", "workspaceId": "f360f910-fd87-4551-93f4-8446a0d06459"}]}'
+    headers:
+      Access-Control-Expose-Headers:
+      - RequestId
+      Cache-Control:
+      - no-store, must-revalidate, no-cache
+      Content-Encoding:
+      - gzip
+      Content-Length:
+      - '144'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Wed, 09 Jul 2025 08:47:10 GMT
+      Pragma:
+      - no-cache
+      RequestId:
+      - 0eb0d1f4-bd69-4331-9b67-b05510a62911
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      home-cluster-uri:
+      - https://wabi-west-europe-redirect.analysis.windows.net/
+      request-redirected:
+      - 'true'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '0'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test/1.0.0
+    method: DELETE
+    uri: https://api.fabric.microsoft.com/v1/workspaces/f360f910-fd87-4551-93f4-8446a0d06459/folders/1b028ab0-a174-48f5-865c-8c0e0a0c1fa2
+  response:
+    body:
+      string: ''
+    headers:
+      Access-Control-Expose-Headers:
+      - RequestId
+      Cache-Control:
+      - no-store, must-revalidate, no-cache
+      Content-Encoding:
+      - gzip
+      Content-Length:
+      - '0'
+      Content-Type:
+      - application/octet-stream
+      Date:
+      - Wed, 09 Jul 2025 08:47:10 GMT
+      Pragma:
+      - no-cache
+      RequestId:
+      - f1f2f768-6a81-4e64-a365-a500c0ad721e
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      home-cluster-uri:
+      - https://wabi-west-europe-redirect.analysis.windows.net/
+      request-redirected:
+      - 'true'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test/1.0.0
+    method: GET
+    uri: https://api.fabric.microsoft.com/v1/workspaces
+  response:
+    body:
+      string: '{"value": [{"id": "ded17e7a-3d23-43c9-a7d8-64e40c0800a0", "displayName":
+        "stream_analytics_test_msi", "description": "", "type": "Workspace"}, {"id":
+        "f93809ca-0c7b-4723-85ba-7514b3620e1e", "displayName": "HeadWS", "description":
+        "", "type": "Workspace"}, {"id": "f1f50722-56e7-4bd4-b93e-69c7c8be7544", "displayName":
+        "SPO Embedding", "description": "", "type": "Workspace"}, {"id": "94da8ea5-0bd6-4a9e-b717-5fdb482f4c71",
+        "displayName": "My workspace", "description": "", "type": "Personal"}, {"id":
+        "fda55039-0477-438d-af3b-ca32ff2c7778", "displayName": "random", "description":
+        "new description2", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "068905a4-52f9-4193-a3d4-cbd93e177d74", "displayName": "random2", "description":
+        "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "f8cab131-fff6-4ba7-be81-8806db234a7b", "displayName": "erandomWS",
+        "description": "Created by fab", "type": "Workspace"}, {"id": "9502687b-540d-4434-b96f-110dba433d04",
+        "displayName": "badeaTest", "description": "", "type": "Workspace", "capacityId":
+        "64ee055e-0b8b-4770-91f8-9c6fcc90b203"}, {"id": "beec0e87-ada4-49c8-90e3-9be16ac197bd",
+        "displayName": "a", "description": "Created by fab", "type": "Workspace",
+        "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"}, {"id": "9d1b4107-c3a2-4034-ac38-1f6108cf45a1",
+        "displayName": "aimurg", "description": "Created by fab", "type": "Workspace",
+        "capacityId": "64ee055e-0b8b-4770-91f8-9c6fcc90b203"}, {"id": "3c5604ea-3bd2-48de-bd17-d97fa5bd2de8",
+        "displayName": "jdc_source_example", "description": "Created by fab", "type":
+        "Workspace", "capacityId": "64ee055e-0b8b-4770-91f8-9c6fcc90b203"}, {"id":
+        "26da98a6-f95e-4daa-ba2e-11cd58c5c9f7", "displayName": "jdc_dest_example",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64ee055e-0b8b-4770-91f8-9c6fcc90b203"},
+        {"id": "bb11751e-2d4d-489d-83d0-81ffee5f991e", "displayName": "alon-demo",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "5d34a76a-1c5b-462d-ba43-2937999056bd", "displayName": "test with space
+        3", "description": "", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "9115e924-75be-4b10-9121-b6d669cc586b", "displayName": " test spaced
+        name", "description": "", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "f77421b9-95a1-492c-8aa5-0713509fe5f3", "displayName": "aviatDemo",
+        "description": "", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "74db88c2-f68f-492b-a376-5e0ede093327", "displayName": "fab_tutorial_lakehouse_87",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "5091a547-70e7-4da6-90cc-35c9adb134ee", "displayName": "fab_tutorial_lakehouse_19",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "59b1ceb8-1310-49c5-9e19-62d5f22ced8d", "displayName": "fab_tutorial_rti_87",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "43fc8018-71ee-4e14-8034-6d43d844c2dd", "displayName": "fab_tutorial_data_science_87",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "8c5219aa-dccf-4ee7-93ca-ef288d2f6f78", "displayName": "fabriccli_WorkspacePerTestclass_2025-06-26-12-10-00",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "82380c70-765b-4cdb-8e58-9cf461345537", "displayName": "fabriccli_WorkspacePerTestclass_2025-06-26-12-14-14",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "96e46d58-721b-41d4-afa7-179a92d00566", "displayName": "fabriccli_WorkspacePerTestclass_2025-06-26-12-15-52",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "167e69ad-a6b4-4cf7-b76b-b045af1dbc92", "displayName": "fabriccli_WorkspacePerTestclass_2025-06-29-10-12-41",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "fe8d67b3-9882-4085-856b-6be976b32af7", "displayName": "fabclio760izv093",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "ff4a7d7c-26c0-4764-b8b5-fc88e65606a6", "displayName": "fabcli5bmf3vvvan",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "b87c15b7-6873-40c5-866b-13eef8e2a146", "displayName": "fabclism5gbqbanr",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "96884697-6898-4152-b46f-11874ddc88f4", "displayName": "fabclibb11gpd9bk",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "6e7435b1-b236-4085-93dd-f72c6e8deedb", "displayName": "fabclin6g434mm1x",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "5b3f63ee-3528-4658-acdd-47e9b6b0e981", "displayName": "fabclimhucie6kpu",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "43060ea5-f4ff-4dce-8eef-4f749a846ef3", "displayName": "fabclil1j1e7vlh5",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "fe8f4240-dbbc-436a-9b8d-330df8cabdab", "displayName": "fabclingtopbyz5h",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "8d6399da-6750-4061-ab21-b1023556459f", "displayName": "fabcli8oooboh5mu",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "d874f27b-6cc7-4f2e-bc2a-9937d52128b2", "displayName": "testJsonFormat",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "e3d6a12d-1b60-4eb5-9744-df5b35e16680", "displayName": "fabriccli_WorkspacePerTestclass_2025-06-30-14-17-23",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "5fbbc0c9-2bda-48e5-9013-c1e473bc59cd", "displayName": "fabriccli_WorkspacePerTestclass_2025-07-01-06-11-04",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "3e64f39a-9c2e-4d35-bdd6-ea4363567ea1", "displayName": "fabriccli_WorkspacePerTestclass_2025-07-03-12-38-26",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "57816531-18ec-49f0-9c7e-18f023b6fed0", "displayName": "fabriccli_WorkspacePerTestclass_2025-07-03-12-46-39",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "574842c4-b10f-4609-aa94-bc2a92f10587", "displayName": "fabriccli_WorkspacePerTestclass_2025-07-07-10-48-59",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "7b212903-7c83-4a2c-997a-edd0355d8571", "displayName": "test_1_ws",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "d4e435c5-fdef-43aa-a5fc-bfe2a0c24e11", "displayName": "fabriccli_WorkspacePerTestclass_2025-07-09-06-19-32",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "44484068-05fa-4c0f-9084-a119166f6f98", "displayName": "fabriccli_WorkspacePerTestclass_2025-07-09-06-21-07",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "323853d6-abd0-468a-a26e-379e71aa75f5", "displayName": "fabclii0ay1n6o4p",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "cb4637a5-29ee-41ec-b84e-ce88e09f13ee", "displayName": "fabcliqcok79d3ii",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "04f77244-6a7a-41f3-8316-e5c256552ca3", "displayName": "fabclisd6fcgu319",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "05530acd-8204-4e4a-a3fa-b56d2b27fe68", "displayName": "fabriccli_WorkspacePerTestclass_2025-07-09-06-22-00",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "2e4823bd-8fb7-44e2-a7a5-b08e2b716b09", "displayName": "fabcli53s4yh18tg",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "bf5fa45f-0dfd-437c-915a-342cb5f332a4", "displayName": "fabriccli_WorkspacePerTestclass_000001",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "f360f910-fd87-4551-93f4-8446a0d06459", "displayName": "fabcli000001",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "293076c3-e190-4a9d-8beb-d8e2b0f1ba6c", "displayName": "fabcli000002",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"}]}'
+    headers:
+      Access-Control-Expose-Headers:
+      - RequestId
+      Cache-Control:
+      - no-store, must-revalidate, no-cache
+      Content-Encoding:
+      - gzip
+      Content-Length:
+      - '1964'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Wed, 09 Jul 2025 08:47:10 GMT
+      Pragma:
+      - no-cache
+      RequestId:
+      - 070f3171-c0ee-4083-adc3-c461d4404adf
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      home-cluster-uri:
+      - https://wabi-west-europe-redirect.analysis.windows.net/
+      request-redirected:
+      - 'true'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test/1.0.0
+    method: GET
+    uri: https://api.fabric.microsoft.com/v1/workspaces/f360f910-fd87-4551-93f4-8446a0d06459/items
+  response:
+    body:
+      string: '{"value": []}'
+    headers:
+      Access-Control-Expose-Headers:
+      - RequestId
+      Cache-Control:
+      - no-store, must-revalidate, no-cache
+      Content-Encoding:
+      - gzip
+      Content-Length:
+      - '32'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Wed, 09 Jul 2025 08:47:10 GMT
+      Pragma:
+      - no-cache
+      RequestId:
+      - 5a52288c-1777-4cd9-888b-8ac1158b08e9
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      home-cluster-uri:
+      - https://wabi-west-europe-redirect.analysis.windows.net/
+      request-redirected:
+      - 'true'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '0'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test/1.0.0
+    method: DELETE
+    uri: https://api.fabric.microsoft.com/v1/workspaces/f360f910-fd87-4551-93f4-8446a0d06459
+  response:
+    body:
+      string: ''
+    headers:
+      Access-Control-Expose-Headers:
+      - RequestId
+      Cache-Control:
+      - no-store, must-revalidate, no-cache
+      Content-Encoding:
+      - gzip
+      Content-Length:
+      - '0'
+      Content-Type:
+      - application/octet-stream
+      Date:
+      - Wed, 09 Jul 2025 08:47:12 GMT
+      Pragma:
+      - no-cache
+      RequestId:
+      - 41239895-0ab0-4225-8023-9d88f3648dad
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      home-cluster-uri:
+      - https://wabi-west-europe-redirect.analysis.windows.net/
+      request-redirected:
+      - 'true'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test/1.0.0
+    method: GET
+    uri: https://api.fabric.microsoft.com/v1/workspaces
+  response:
+    body:
+      string: '{"value": [{"id": "ded17e7a-3d23-43c9-a7d8-64e40c0800a0", "displayName":
+        "stream_analytics_test_msi", "description": "", "type": "Workspace"}, {"id":
+        "f93809ca-0c7b-4723-85ba-7514b3620e1e", "displayName": "HeadWS", "description":
+        "", "type": "Workspace"}, {"id": "f1f50722-56e7-4bd4-b93e-69c7c8be7544", "displayName":
+        "SPO Embedding", "description": "", "type": "Workspace"}, {"id": "94da8ea5-0bd6-4a9e-b717-5fdb482f4c71",
+        "displayName": "My workspace", "description": "", "type": "Personal"}, {"id":
+        "fda55039-0477-438d-af3b-ca32ff2c7778", "displayName": "random", "description":
+        "new description2", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "068905a4-52f9-4193-a3d4-cbd93e177d74", "displayName": "random2", "description":
+        "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "f8cab131-fff6-4ba7-be81-8806db234a7b", "displayName": "erandomWS",
+        "description": "Created by fab", "type": "Workspace"}, {"id": "9502687b-540d-4434-b96f-110dba433d04",
+        "displayName": "badeaTest", "description": "", "type": "Workspace", "capacityId":
+        "64ee055e-0b8b-4770-91f8-9c6fcc90b203"}, {"id": "beec0e87-ada4-49c8-90e3-9be16ac197bd",
+        "displayName": "a", "description": "Created by fab", "type": "Workspace",
+        "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"}, {"id": "9d1b4107-c3a2-4034-ac38-1f6108cf45a1",
+        "displayName": "aimurg", "description": "Created by fab", "type": "Workspace",
+        "capacityId": "64ee055e-0b8b-4770-91f8-9c6fcc90b203"}, {"id": "3c5604ea-3bd2-48de-bd17-d97fa5bd2de8",
+        "displayName": "jdc_source_example", "description": "Created by fab", "type":
+        "Workspace", "capacityId": "64ee055e-0b8b-4770-91f8-9c6fcc90b203"}, {"id":
+        "26da98a6-f95e-4daa-ba2e-11cd58c5c9f7", "displayName": "jdc_dest_example",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64ee055e-0b8b-4770-91f8-9c6fcc90b203"},
+        {"id": "bb11751e-2d4d-489d-83d0-81ffee5f991e", "displayName": "alon-demo",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "5d34a76a-1c5b-462d-ba43-2937999056bd", "displayName": "test with space
+        3", "description": "", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "9115e924-75be-4b10-9121-b6d669cc586b", "displayName": " test spaced
+        name", "description": "", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "f77421b9-95a1-492c-8aa5-0713509fe5f3", "displayName": "aviatDemo",
+        "description": "", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "74db88c2-f68f-492b-a376-5e0ede093327", "displayName": "fab_tutorial_lakehouse_87",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "5091a547-70e7-4da6-90cc-35c9adb134ee", "displayName": "fab_tutorial_lakehouse_19",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "59b1ceb8-1310-49c5-9e19-62d5f22ced8d", "displayName": "fab_tutorial_rti_87",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "43fc8018-71ee-4e14-8034-6d43d844c2dd", "displayName": "fab_tutorial_data_science_87",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "8c5219aa-dccf-4ee7-93ca-ef288d2f6f78", "displayName": "fabriccli_WorkspacePerTestclass_2025-06-26-12-10-00",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "82380c70-765b-4cdb-8e58-9cf461345537", "displayName": "fabriccli_WorkspacePerTestclass_2025-06-26-12-14-14",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "96e46d58-721b-41d4-afa7-179a92d00566", "displayName": "fabriccli_WorkspacePerTestclass_2025-06-26-12-15-52",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "167e69ad-a6b4-4cf7-b76b-b045af1dbc92", "displayName": "fabriccli_WorkspacePerTestclass_2025-06-29-10-12-41",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "fe8d67b3-9882-4085-856b-6be976b32af7", "displayName": "fabclio760izv093",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "ff4a7d7c-26c0-4764-b8b5-fc88e65606a6", "displayName": "fabcli5bmf3vvvan",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "b87c15b7-6873-40c5-866b-13eef8e2a146", "displayName": "fabclism5gbqbanr",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "96884697-6898-4152-b46f-11874ddc88f4", "displayName": "fabclibb11gpd9bk",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "6e7435b1-b236-4085-93dd-f72c6e8deedb", "displayName": "fabclin6g434mm1x",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "5b3f63ee-3528-4658-acdd-47e9b6b0e981", "displayName": "fabclimhucie6kpu",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "43060ea5-f4ff-4dce-8eef-4f749a846ef3", "displayName": "fabclil1j1e7vlh5",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "fe8f4240-dbbc-436a-9b8d-330df8cabdab", "displayName": "fabclingtopbyz5h",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "8d6399da-6750-4061-ab21-b1023556459f", "displayName": "fabcli8oooboh5mu",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "d874f27b-6cc7-4f2e-bc2a-9937d52128b2", "displayName": "testJsonFormat",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "e3d6a12d-1b60-4eb5-9744-df5b35e16680", "displayName": "fabriccli_WorkspacePerTestclass_2025-06-30-14-17-23",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "5fbbc0c9-2bda-48e5-9013-c1e473bc59cd", "displayName": "fabriccli_WorkspacePerTestclass_2025-07-01-06-11-04",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "3e64f39a-9c2e-4d35-bdd6-ea4363567ea1", "displayName": "fabriccli_WorkspacePerTestclass_2025-07-03-12-38-26",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "57816531-18ec-49f0-9c7e-18f023b6fed0", "displayName": "fabriccli_WorkspacePerTestclass_2025-07-03-12-46-39",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "574842c4-b10f-4609-aa94-bc2a92f10587", "displayName": "fabriccli_WorkspacePerTestclass_2025-07-07-10-48-59",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "7b212903-7c83-4a2c-997a-edd0355d8571", "displayName": "test_1_ws",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "d4e435c5-fdef-43aa-a5fc-bfe2a0c24e11", "displayName": "fabriccli_WorkspacePerTestclass_2025-07-09-06-19-32",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "44484068-05fa-4c0f-9084-a119166f6f98", "displayName": "fabriccli_WorkspacePerTestclass_2025-07-09-06-21-07",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "323853d6-abd0-468a-a26e-379e71aa75f5", "displayName": "fabclii0ay1n6o4p",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "cb4637a5-29ee-41ec-b84e-ce88e09f13ee", "displayName": "fabcliqcok79d3ii",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "04f77244-6a7a-41f3-8316-e5c256552ca3", "displayName": "fabclisd6fcgu319",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "05530acd-8204-4e4a-a3fa-b56d2b27fe68", "displayName": "fabriccli_WorkspacePerTestclass_2025-07-09-06-22-00",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "2e4823bd-8fb7-44e2-a7a5-b08e2b716b09", "displayName": "fabcli53s4yh18tg",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "bf5fa45f-0dfd-437c-915a-342cb5f332a4", "displayName": "fabriccli_WorkspacePerTestclass_000001",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
+        {"id": "293076c3-e190-4a9d-8beb-d8e2b0f1ba6c", "displayName": "fabcli000002",
+        "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"}]}'
+    headers:
+      Access-Control-Expose-Headers:
+      - RequestId
+      Cache-Control:
+      - no-store, must-revalidate, no-cache
+      Content-Encoding:
+      - gzip
+      Content-Length:
+      - '1930'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Wed, 09 Jul 2025 08:47:12 GMT
+      Pragma:
+      - no-cache
+      RequestId:
+      - 2910081f-a998-43f8-ac71-7b34860cc955
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      home-cluster-uri:
+      - https://wabi-west-europe-redirect.analysis.windows.net/
+      request-redirected:
+      - 'true'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test/1.0.0
+    method: GET
+    uri: https://api.fabric.microsoft.com/v1/workspaces/293076c3-e190-4a9d-8beb-d8e2b0f1ba6c/items
+  response:
+    body:
+      string: '{"value": []}'
+    headers:
+      Access-Control-Expose-Headers:
+      - RequestId
+      Cache-Control:
+      - no-store, must-revalidate, no-cache
+      Content-Encoding:
+      - gzip
+      Content-Length:
+      - '32'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Wed, 09 Jul 2025 08:47:11 GMT
+      Pragma:
+      - no-cache
+      RequestId:
+      - ef3297bb-114d-4705-9d3f-a8fbb21e691b
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      home-cluster-uri:
+      - https://wabi-west-europe-redirect.analysis.windows.net/
+      request-redirected:
+      - 'true'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '0'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - ms-fabric-cli-test/1.0.0
+    method: DELETE
+    uri: https://api.fabric.microsoft.com/v1/workspaces/293076c3-e190-4a9d-8beb-d8e2b0f1ba6c
+  response:
+    body:
+      string: ''
+    headers:
+      Access-Control-Expose-Headers:
+      - RequestId
+      Cache-Control:
+      - no-store, must-revalidate, no-cache
+      Content-Encoding:
+      - gzip
+      Content-Length:
+      - '0'
+      Content-Type:
+      - application/octet-stream
+      Date:
+      - Wed, 09 Jul 2025 08:47:12 GMT
+      Pragma:
+      - no-cache
+      RequestId:
+      - 0d5f540d-a7d9-48d7-8713-e9312032100b
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      home-cluster-uri:
+      - https://wabi-west-europe-redirect.analysis.windows.net/
+      request-redirected:
+      - 'true'
+    status:
+      code: 200
+      message: OK
+version: 1

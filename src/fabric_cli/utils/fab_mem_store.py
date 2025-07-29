@@ -3,6 +3,7 @@
 
 import json
 from argparse import Namespace
+from typing import Optional
 
 from cachetools import TTLCache, cached, keys
 
@@ -524,7 +525,7 @@ def get_workspace_folders(workspace: Workspace) -> list[Folder]:
     return _get_workspace_folders_from_api(workspace)
 
 
-def _get_folder_id(workspace: Workspace, folder_name: str) -> str:
+def _get_folder_id(workspace: Workspace, folder_name: str) -> Optional[str]:
     ws_folders = get_workspace_folders(workspace)
     for folder in ws_folders:
         if folder.name == folder_name:
@@ -540,6 +541,31 @@ def get_folder_id(workspace: Workspace, name) -> str:
     if folder_id is None:
         _get_workspace_folders_from_cache.cache.clear()
         folder_id = _get_folder_id(workspace, folder_name)
+
+    if folder_id:
+        return folder_id
+
+    raise FabricCLIError(
+        ErrorMessages.Common.folder_not_found(name), fab_constant.ERROR_NOT_FOUND
+    )
+
+
+def _get_nested_folder_id(folder: Folder, folder_name: str) -> Optional[str]:
+    ws_folders = get_workspace_folders(folder.workspace)
+    for f in ws_folders:
+        if f.parent == folder and f.name == folder_name:
+            return f.id
+    return None
+
+
+def get_nested_folder_id(folder: Folder, name) -> str:
+    folder_name = name.strip("/")
+    folder_id = _get_nested_folder_id(folder, folder_name)
+
+    # if not found, invalidate the cache and try again
+    if folder_id is None:
+        _get_workspace_folders_from_cache.cache.clear()
+        folder_id = _get_nested_folder_id(folder, folder_name)
 
     if folder_id:
         return folder_id

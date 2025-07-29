@@ -319,6 +319,20 @@ def _get_folder_id(
     return folder_id
 
 
+def _get_nested_folder_id(
+    folder: Folder, nested_folder_name: str, raise_error: bool = True
+) -> Optional[str]:
+    try:
+        nested_folder_id = mem_store.get_nested_folder_id(folder, nested_folder_name)
+    except FabricCLIError as e:
+        if not (raise_error) and e.status_code == fab_constant.ERROR_NOT_FOUND:
+            nested_folder_id = None
+        else:
+            raise e
+
+    return nested_folder_id
+
+
 def _get_gateway_id(
     tenant: Tenant, gateway_name: str, raise_error: bool = True
 ) -> Optional[str]:
@@ -547,7 +561,7 @@ def _handle_path_in_folder(
         case FabricElementType.FOLDER:
             (folder_name, folder_type) = Folder.validate_name(path_part)
             folder_full_name = f"{folder_name}.{folder_type}"
-            _folder_id = _get_folder_id(folder.workspace, folder_full_name, raise_error)
+            _folder_id = _get_nested_folder_id(folder, folder_full_name, raise_error)
             folder = Folder(folder_name, _folder_id, folder)
             context.append(folder)
             return process_path_part(path_parts, context, raise_error)

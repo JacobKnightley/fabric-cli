@@ -2,11 +2,16 @@
 # Licensed under the EULA license.
 
 from argparse import Namespace
+from typing import Optional
 
+from fabric_cli.commands.fs.cp import fab_fs_cp_folder as cp_folder
 from fabric_cli.commands.fs.cp import fab_fs_cp_item as cp_item
 from fabric_cli.commands.fs.cp import fab_fs_cp_onelake as cp_onelake
+from fabric_cli.commands.fs.cp import fab_fs_cp_workspace as cp_workspace
 from fabric_cli.core import fab_constant
+from fabric_cli.core import fab_handle_context as handle_context
 from fabric_cli.core.fab_exceptions import FabricCLIError
+from fabric_cli.core.hiearchy.fab_folder import Folder
 from fabric_cli.core.hiearchy.fab_hiearchy import (
     FabricElement,
     Item,
@@ -23,14 +28,25 @@ def exec_command(
     args.from_path, args.to_path = from_context.path, to_context.path
 
     # Workspaces
-    if isinstance(from_context, Workspace) and isinstance(to_context, Workspace):
-        _check_for_sensitivity_label_warning(args)
-        cp_item.cp_bulk_items(args, from_context, to_context)
+    if isinstance(from_context, Workspace) and isinstance(
+        to_context, Workspace | Folder
+    ):
+        _check_warnings(args)
+        cp_workspace.copy_workspace_elements(from_context, to_context, args)
+
+    # Folders
+    elif isinstance(from_context, Folder) and isinstance(
+        to_context, Workspace | Folder
+    ):
+        _check_warnings(args)
+        cp_folder.copy_folder(from_context, to_context, args)
 
     # Items
-    elif isinstance(from_context, Item) and isinstance(to_context, Item):
-        _check_for_sensitivity_label_warning(args)
-        cp_item.cp_single_item(args, from_context, to_context)
+    elif isinstance(from_context, Item) and isinstance(
+        to_context, Item | Workspace | Folder
+    ):
+        _check_warnings(args)
+        cp_item.copy_item(from_context, to_context, args)
 
     # OneLake to OneLake
     elif isinstance(from_context, OneLakeItem) and isinstance(to_context, OneLakeItem):
@@ -56,8 +72,8 @@ def exec_command(
         )
 
 
-def _check_for_sensitivity_label_warning(args: Namespace) -> None:
+def _check_warnings(args: Namespace) -> None:
     if args.force:
         utils_ui.print_warning(
-            "Item definition is copied without its sensitivity label"
+            "Item definition is copied without its sensitivity label and its data"
         )

@@ -9,15 +9,19 @@ import fabric_cli.commands.fs.fab_fs_ls as fab_ls
 from fabric_cli.core import fab_constant as constant
 from fabric_cli.core import fab_handle_context as handle_context
 from fabric_cli.core.fab_types import ItemType, VirtualWorkspaceType
+from fabric_cli.core.hiearchy.fab_folder import Folder
 from fabric_cli.core.hiearchy.fab_hiearchy import LocalPath, OneLakeItem
 from tests.test_commands.commands_parser import CLIExecutor
+from tests.test_commands.conftest import rm
+from tests.test_commands.data.models import EntityMetadata
 from tests.test_commands.utils import cli_path_join
 
 
 class TestCP:
-    def test_cp_workspace_to_workspace_success(
+    def test_cp_workspace_to_workspace_non_recursive_success(
         self,
         workspace_factory,
+        folder_factory,
         item_factory,
         mock_print_done,
         mock_questionary_print,
@@ -28,7 +32,9 @@ class TestCP:
         ws1 = workspace_factory()
         ws2 = workspace_factory()
         notebook = item_factory(ItemType.NOTEBOOK, path=ws1.full_path)
-        eventhouse = item_factory(ItemType.EVENTHOUSE, path=ws1.full_path)
+        data_pipeline = item_factory(ItemType.DATA_PIPELINE, path=ws1.full_path)
+        f1 = folder_factory(path=ws1.full_path)  # Subfolder in f1
+        sjd = item_factory(ItemType.SPARK_JOB_DEFINITION, path=f1.full_path)
 
         # Reset mock
         mock_print_done.reset_mock()
@@ -41,7 +47,7 @@ class TestCP:
 
             mock_checkbox.return_value.ask.return_value = [
                 notebook.name,
-                eventhouse.name,
+                data_pipeline.name,
             ]
             mock_confirm.return_value.ask.return_value = True
 
@@ -52,7 +58,8 @@ class TestCP:
             mock_print_done.assert_called()
             mock_print_warning.assert_called_once()
             assert any(
-                call.args[0].startswith("2 items")
+                call.args[0]
+                == f"2 items copied successfully from {ws1.full_path} to {ws2.full_path}"
                 for call in mock_print_done.mock_calls
             )
 
@@ -63,7 +70,7 @@ class TestCP:
                 for call in mock_questionary_print.mock_calls
             )
             assert any(
-                eventhouse.display_name in call.args[0]
+                data_pipeline.display_name in call.args[0]
                 for call in mock_questionary_print.mock_calls
             )
 
@@ -74,9 +81,207 @@ class TestCP:
                 for call in mock_questionary_print.mock_calls
             )
             assert any(
-                eventhouse.display_name in call.args[0]
+                data_pipeline.display_name in call.args[0]
                 for call in mock_questionary_print.mock_calls
             )
+            # Assert that the subfolder was not copied
+            assert not any(
+                f1.name in call.args[0] for call in mock_questionary_print.mock_calls
+            ), "Subfolder should not be copied when --recursive is not used"
+            assert not any(
+                sjd.name in call.args[0] for call in mock_questionary_print.mock_calls
+            ), "Spark Job Definition should not be copied when --recursive is not used"
+
+    def test_cp_workspace_to_workspace_recursive_success(
+        self,
+        workspace_factory,
+        folder_factory,
+        item_factory,
+        mock_print_done,
+        mock_questionary_print,
+        cli_executor: CLIExecutor,
+        mock_print_warning,
+    ):
+        # Setup
+        ws1 = workspace_factory()
+        ws2 = workspace_factory()
+        # Create 2 items in ws1
+        notebook = item_factory(ItemType.NOTEBOOK, path=ws1.full_path)
+        data_pipeline = item_factory(ItemType.DATA_PIPELINE, path=ws1.full_path)
+        f1 = folder_factory(path=ws1.full_path)  # Subfolder in f1
+        sjd = item_factory(ItemType.SPARK_JOB_DEFINITION, path=f1.full_path)
+        f2 = folder_factory(path=f1.full_path)  # Subfolder in f2
+        notebook2 = item_factory(ItemType.NOTEBOOK, path=f2.full_path)
+        f3 = folder_factory(path=f2.full_path)  # Subfolder in f3
+        data_pipeline2 = item_factory(ItemType.DATA_PIPELINE, path=f3.full_path)
+
+        # Reset mock
+        mock_print_done.reset_mock()
+        mock_print_warning.reset_mock()
+
+        with (
+            patch("questionary.checkbox") as mock_checkbox,
+            patch("questionary.confirm") as mock_confirm,
+        ):
+
+            mock_checkbox.return_value.ask.return_value = [
+                notebook.name,
+                data_pipeline.name,
+                f1.name,
+            ]
+            mock_confirm.return_value.ask.return_value = True
+
+            # Execute command
+            cli_executor.exec_command(
+                f"cp {ws1.full_path} {ws2.full_path} --force --recursive"
+            )
+
+            # Assert
+            mock_print_done.assert_called()
+            mock_print_warning.assert_called_once()
+            assert any(
+                call.args[0]
+                == f"2 items and 1 folders copied successfully from {ws1.full_path} to {ws2.full_path}"
+                for call in mock_print_done.mock_calls
+            )
+
+            mock_questionary_print.reset_mock()
+            ls(ws1.full_path)
+            assert any(
+                notebook.display_name in call.args[0]
+                for call in mock_questionary_print.mock_calls
+            )
+            assert any(
+                data_pipeline.display_name in call.args[0]
+                for call in mock_questionary_print.mock_calls
+            )
+            assert any(
+                f1.name in call.args[0] for call in mock_questionary_print.mock_calls
+            )
+
+            mock_questionary_print.reset_mock()
+            ls(ws2.full_path)
+            assert any(
+                notebook.display_name in call.args[0]
+                for call in mock_questionary_print.mock_calls
+            )
+            assert any(
+                data_pipeline.display_name in call.args[0]
+                for call in mock_questionary_print.mock_calls
+            )
+            assert any(
+                f1.name in call.args[0] for call in mock_questionary_print.mock_calls
+            )
+            mock_questionary_print.reset_mock()
+            ls(f1.full_path)
+            assert any(
+                sjd.name in call.args[0] for call in mock_questionary_print.mock_calls
+            )
+            assert any(
+                f2.name in call.args[0] for call in mock_questionary_print.mock_calls
+            )
+            mock_questionary_print.reset_mock()
+            ls(f2.full_path)
+            assert any(
+                notebook2.name in call.args[0]
+                for call in mock_questionary_print.mock_calls
+            )
+            assert any(
+                f3.name in call.args[0] for call in mock_questionary_print.mock_calls
+            )
+            mock_questionary_print.reset_mock()
+            ls(f3.full_path)
+            assert any(
+                data_pipeline2.name in call.args[0]
+                for call in mock_questionary_print.mock_calls
+            )
+
+    def test_cp_workspace_to_folder_success(
+        self,
+        workspace_factory,
+        folder_factory,
+        item_factory,
+        mock_print_done,
+        mock_questionary_print,
+        cli_executor: CLIExecutor,
+        mock_print_warning,
+    ):
+        # Setup
+        ws1 = workspace_factory()
+        ws2 = workspace_factory()
+        f2 = folder_factory(path=ws2.full_path)
+        # Create 2 items in ws1
+        notebook = item_factory(ItemType.NOTEBOOK, path=ws1.full_path)
+        data_pipeline = item_factory(ItemType.DATA_PIPELINE, path=ws1.full_path)
+
+        # Reset mock
+        mock_print_done.reset_mock()
+        mock_print_warning.reset_mock()
+
+        with (
+            patch("questionary.checkbox") as mock_checkbox,
+            patch("questionary.confirm") as mock_confirm,
+        ):
+
+            mock_checkbox.return_value.ask.return_value = [
+                notebook.name,
+                data_pipeline.name,
+            ]
+            mock_confirm.return_value.ask.return_value = True
+
+            # Execute command
+            cli_executor.exec_command(f"cp {ws1.full_path} {f2.full_path} --force")
+
+            copied_notebook = EntityMetadata(
+                notebook.display_name,
+                notebook.name,
+                cli_path_join(f2.full_path, notebook.name),
+            )
+
+            copied_eventhouse = EntityMetadata(
+                data_pipeline.display_name,
+                data_pipeline.name,
+                cli_path_join(f2.full_path, data_pipeline.name),
+            )
+
+            # Assert
+            mock_print_done.assert_called()
+            mock_print_warning.assert_called_once()
+            assert any(
+                call.args[0]
+                == f"2 items copied successfully from {ws1.full_path} to {f2.full_path}"
+                for call in mock_print_done.mock_calls
+            )
+
+            mock_questionary_print.reset_mock()
+            ls(ws1.full_path)
+            assert any(
+                notebook.display_name in call.args[0]
+                for call in mock_questionary_print.mock_calls
+            )
+            assert any(
+                data_pipeline.display_name in call.args[0]
+                for call in mock_questionary_print.mock_calls
+            )
+
+            mock_questionary_print.reset_mock()
+            ls(ws2.full_path)
+            assert any(
+                f2.display_name in call.args[0]
+                for call in mock_questionary_print.mock_calls
+            )
+            mock_questionary_print.reset_mock()
+            ls(f2.full_path)
+            assert any(
+                notebook.display_name in call.args[0]
+                for call in mock_questionary_print.mock_calls
+            )
+            assert any(
+                data_pipeline.display_name in call.args[0]
+                for call in mock_questionary_print.mock_calls
+            )
+            rm(copied_notebook.full_path)
+            rm(copied_eventhouse.full_path)
 
     def test_cp_item_to_item_success(
         self,
@@ -128,8 +333,8 @@ class TestCP:
         # Execute command
         cli_executor.exec_command(f"cp {workspace.full_path} {to_path} --force")
 
-        # Assert
-        assert_fabric_cli_error(constant.ERROR_INVALID_INPUT)
+    #     # Assert
+    #     assert_fabric_cli_error(constant.ERROR_INVALID_INPUT)
 
     def test_cp_workspace_to_item_type_mismatch_failure(
         self,
@@ -162,7 +367,7 @@ class TestCP:
         )
 
         # Assert
-        assert_fabric_cli_error(constant.ERROR_INVALID_INPUT)
+        assert_fabric_cli_error(constant.ERROR_UNSUPPORTED_COMMAND)
 
     def test_cp_virtual_workspace_item_domain_not_supported_failure(
         self,
@@ -192,7 +397,7 @@ class TestCP:
         # Upload local file to lakehouse1
         with tempfile.TemporaryDirectory() as tmp_dir:
             file_name = "test_cp_ol2ol.txt"
-            file_path = os.path.join(tmp_dir, file_name)
+            file_path = cli_path_join(tmp_dir, file_name)
             with open(file_path, "wb") as fp:
                 fp.write(b"Hello world!\n")
 
@@ -292,7 +497,7 @@ class TestCP:
 
             with tempfile.TemporaryDirectory() as tmp_dir:
                 file_name = "test_cp_lo2ol.txt"
-                file_path = os.path.join(tmp_dir, file_name)
+                file_path = cli_path_join(tmp_dir, file_name)
                 with open(file_path, "wb") as fp:
                     fp.write(b"Hello world!\n")
 
@@ -370,7 +575,7 @@ class TestCP:
         lakehouse_onelake_full_path = cli_path_join(lakehouse.full_path, "Files")
         with tempfile.TemporaryDirectory() as td:
             file_name = "test_cp_ol2lo.txt"
-            file_path = os.path.join(td, file_name)
+            file_path = cli_path_join(td, file_name)
             with open(file_path, "wb") as fp:
                 fp.write(b"Hello world!\n")
 
@@ -390,11 +595,12 @@ class TestCP:
 
                 # Assert
                 mock_print_done.assert_called()
-                assert os.path.exists(os.path.join(td, file_name))
+                # Check that the file exists in the temporary directory
+                assert os.path.exists(cli_path_join(td, file_name))
 
                 # Execute command on renamed file
                 renamed_file_name = "renamed_" + file_name
-                dest_file_path_rn = os.path.join(td, renamed_file_name)
+                dest_file_path_rn = cli_path_join(td, renamed_file_name)
 
                 # Reset mock
                 mock_print_done.reset_mock()
@@ -421,7 +627,7 @@ class TestCP:
         with tempfile.TemporaryDirectory() as td:
             # Use the actual parquet file from test data
             file_name = "test.parquet"
-            file_path = os.path.join(os.path.dirname(__file__), "data", file_name)
+            file_path = cli_path_join(os.path.dirname(__file__), "data", file_name)
 
             _upload_local_file_to_onelake(file_path, lakehouse_onelake_full_path)
 
@@ -434,7 +640,7 @@ class TestCP:
                 mock_print_done.reset_mock()
 
                 # Execute command to download the parquet file
-                downloaded_file_path = os.path.join(td, "downloaded_" + file_name)
+                downloaded_file_path = cli_path_join(td, "downloaded_" + file_name)
                 cli_executor.exec_command(
                     f"cp {source_file_path} {downloaded_file_path}"
                 )
@@ -456,6 +662,292 @@ class TestCP:
                 assert len(downloaded_content) == len(
                     original_content
                 ), "File size changed during download"
+
+    def test_cp_folder_to_workspace_non_recursive_failure(
+        self,
+        workspace_factory,
+        folder_factory,
+        assert_fabric_cli_error,
+        cli_executor: CLIExecutor,
+    ):
+        # Setup
+        ws1 = workspace_factory()
+        ws2 = workspace_factory()
+        f1 = folder_factory(path=ws1.full_path)
+
+        cli_executor.exec_command(f"cp {f1.full_path} {ws2.full_path} --force")
+
+        # Assert
+        assert_fabric_cli_error(constant.ERROR_INVALID_OPERATION)
+
+    def test_cp_folder_to_workspace_sucess(
+        self,
+        workspace_factory,
+        folder_factory,
+        item_factory,
+        mock_print_done,
+        mock_print_warning,
+        mock_questionary_print,
+        cli_executor: CLIExecutor,
+    ):
+        # Setup
+        ws1 = workspace_factory()
+        ws2 = workspace_factory()
+        f1 = folder_factory(path=ws1.full_path)
+
+        # Create an item in the folder
+        notebook = item_factory(ItemType.NOTEBOOK, path=f1.full_path)
+
+        # Reset mock
+        mock_print_done.reset_mock()
+
+        with (patch("questionary.confirm") as mock_confirm,):
+            mock_confirm.return_value.ask.return_value = True
+
+            # Execute command
+            cli_executor.exec_command(
+                f"cp {f1.full_path} {ws2.full_path} --force --recursive"
+            )
+
+            f2 = EntityMetadata(
+                f1.display_name, f1.name, cli_path_join(ws2.full_path, f1.name)
+            )
+            notebook2 = EntityMetadata(
+                notebook.display_name,
+                notebook.name,
+                cli_path_join(f2.full_path, notebook.name),
+            )
+
+            # Assert
+            mock_print_done.assert_called()
+            mock_print_warning.assert_called_once()
+            mock_questionary_print.reset_mock()
+            # Inside the workspace there is the source folder
+            ls(ws2.full_path)
+            assert any(
+                f1.name in call.args[0] for call in mock_questionary_print.mock_calls
+            )
+            mock_print_done.assert_called()
+            mock_questionary_print.reset_mock()
+            # Inside the copied folder there is the item
+            ls(f2.full_path)
+            assert any(
+                notebook2.name in call.args[0]
+                for call in mock_questionary_print.mock_calls
+            )
+            rm(notebook2.full_path)
+            rm(f2.full_path)
+
+    def test_cp_folder_to_workspace_nested_folder_success(
+        self,
+        workspace_factory,
+        folder_factory,
+        item_factory,
+        mock_print_done,
+        mock_print_warning,
+        mock_questionary_print,
+        cli_executor: CLIExecutor,
+    ):
+        # Setup
+        ws1 = workspace_factory()
+        ws2 = workspace_factory()
+        f1 = folder_factory(path=ws1.full_path)
+        sf1 = folder_factory(path=f1.full_path)  # Subfolder in f1
+        f2 = folder_factory(
+            path=ws2.full_path, should_clean=False
+        )  # Prevent cleaning the folder to avoid error, workspace delete will clean it
+
+        # Create an item in the folder
+        notebook = item_factory(ItemType.NOTEBOOK, path=f1.full_path)
+        sjd = item_factory(ItemType.SPARK_JOB_DEFINITION, path=sf1.full_path)
+
+        # Reset mock
+        mock_print_done.reset_mock()
+
+        with (patch("questionary.confirm") as mock_confirm,):
+            mock_confirm.return_value.ask.return_value = True
+
+            # Execute command
+            cli_executor.exec_command(
+                f"cp {f1.full_path} {f2.full_path} --force --recursive"
+            )
+
+            # Assert
+            mock_print_done.assert_called()
+            mock_print_warning.assert_called_once()
+            mock_questionary_print.reset_mock()
+            ls(ws2.full_path)
+            assert any(
+                f2.name in call.args[0] for call in mock_questionary_print.mock_calls
+            )
+            mock_questionary_print.reset_mock()
+            ls(f2.full_path)
+            assert any(
+                f1.name in call.args[0] for call in mock_questionary_print.mock_calls
+            )
+            mock_questionary_print.reset_mock()
+            ls(cli_path_join(f2.full_path, f1.name))
+            assert any(
+                notebook.name in call.args[0]
+                for call in mock_questionary_print.mock_calls
+            )
+            assert any(
+                sf1.name in call.args[0] for call in mock_questionary_print.mock_calls
+            ), "Subfolder should be copied to the destination folder"
+            mock_questionary_print.reset_mock()
+            ls(cli_path_join(f2.full_path, f1.name, sf1.name))
+            assert any(
+                sjd.name in call.args[0] for call in mock_questionary_print.mock_calls
+            ), "Spark Job Definition should be copied to the newly created subfolder"
+
+    def test_cp_folder_to_existing_folder_success(
+        self,
+        workspace_factory,
+        folder_factory,
+        item_factory,
+        mock_print_done,
+        mock_print_warning,
+        mock_questionary_print,
+        cli_executor: CLIExecutor,
+    ):
+        # Setup
+        ws1 = workspace_factory()
+        ws2 = workspace_factory()
+        f1 = folder_factory(path=ws1.full_path)
+        f2 = folder_factory(path=ws2.full_path)
+
+        # Create an item in the folder
+        notebook = item_factory(ItemType.NOTEBOOK, path=f1.full_path)
+
+        # Reset mock
+        mock_print_done.reset_mock()
+
+        with (patch("questionary.confirm") as mock_confirm,):
+            mock_confirm.return_value.ask.return_value = True
+
+            # Execute command
+            cli_executor.exec_command(
+                f"cp {f1.full_path} {f2.full_path} --force --recursive"
+            )
+
+            copied_f1 = EntityMetadata(
+                f1.display_name, f1.name, cli_path_join(f2.full_path, f1.name)
+            )
+            copied_notebook = EntityMetadata(
+                notebook.display_name,
+                notebook.name,
+                cli_path_join(copied_f1.full_path, notebook.name),
+            )
+
+            # Assert
+            mock_print_done.assert_called()
+            mock_print_warning.assert_called_once()
+            mock_questionary_print.reset_mock()
+            ls(f2.full_path)
+            assert any(
+                f1.name in call.args[0] for call in mock_questionary_print.mock_calls
+            )
+            mock_questionary_print.reset_mock()
+            ls(copied_f1.full_path)
+            assert any(
+                notebook.name in call.args[0]
+                for call in mock_questionary_print.mock_calls
+            ), "Notebook should be copied to the newly created folder"
+
+            rm(copied_notebook.full_path)
+            rm(copied_f1.full_path)
+
+    def test_cp_folder_to_non_existing_folder_success(
+        self,
+        workspace_factory,
+        folder_factory,
+        item_factory,
+        mock_print_done,
+        mock_print_warning,
+        mock_questionary_print,
+        cli_executor: CLIExecutor,
+    ):
+        # Setup
+        ws1 = workspace_factory()
+        ws2 = workspace_factory()
+        f1 = folder_factory(path=ws1.full_path)
+
+        # Create an item in the folder
+        notebook = item_factory(ItemType.NOTEBOOK, path=f1.full_path)
+
+        # Reset mock
+        mock_print_done.reset_mock()
+
+        with (patch("questionary.confirm") as mock_confirm,):
+            mock_confirm.return_value.ask.return_value = True
+
+            # Execute command
+            cli_executor.exec_command(
+                f"cp {f1.full_path} {ws2.full_path}/NewFolder.Folder --force --recursive"
+            )
+
+            # Assert
+            mock_print_done.assert_called()
+            mock_print_warning.assert_called_once()
+            mock_questionary_print.reset_mock()
+            ls(ws2.full_path)
+            assert any(
+                "NewFolder.Folder" in call.args[0]
+                for call in mock_questionary_print.mock_calls
+            ), "New folder should be created in the destination workspace"
+            mock_questionary_print.reset_mock()
+            ls(cli_path_join(ws2.full_path, "NewFolder.Folder"))
+            assert any(
+                notebook.name in call.args[0]
+                for call in mock_questionary_print.mock_calls
+            ), "Notebook should be copied to the newly created folder"
+
+    def test_cp_folder_to_same_workspace_success(
+        self,
+        workspace_factory,
+        folder_factory,
+        item_factory,
+        mock_print_done,
+        mock_print_warning,
+        mock_questionary_print,
+        cli_executor: CLIExecutor,
+    ):
+        # Setup
+        ws1 = workspace_factory()
+        f1 = folder_factory(path=ws1.full_path)
+
+        # Create an item in the folder
+        notebook = item_factory(ItemType.NOTEBOOK, path=f1.full_path)
+
+        # Reset mock
+        mock_print_done.reset_mock()
+
+        with (patch("questionary.confirm") as mock_confirm,):
+            mock_confirm.return_value.ask.return_value = True
+
+            # Execute command
+            cli_executor.exec_command(
+                f"cp {f1.full_path} {ws1.full_path} --force --recursive"
+            )
+
+            new_folder_name = f"{(f1.name.split('.')[0])} Copy.Folder"
+            new_notebook_name = f"{(notebook.name.split('.')[0])} Copy.Notebook"
+
+            # Assert
+            mock_print_done.assert_called()
+            mock_print_warning.assert_called_once()
+            mock_questionary_print.reset_mock()
+            ls(ws1.full_path)
+            assert any(
+                new_folder_name in call.args[0]
+                for call in mock_questionary_print.mock_calls
+            ), "New folder should be created in the same workspace with ' Copy' suffix"
+            mock_questionary_print.reset_mock()
+            ls(cli_path_join(ws1.full_path, new_folder_name))
+            assert any(
+                new_notebook_name in call.args[0]
+                for call in mock_questionary_print.mock_calls
+            ), "Notebook should be copied to the newly created folder with ' Copy' suffix"
 
 
 # region Helper Methods

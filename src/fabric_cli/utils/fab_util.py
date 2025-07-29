@@ -5,6 +5,7 @@ import json
 import platform
 import re
 from argparse import Namespace
+from collections.abc import Sequence
 from typing import Optional, Union
 
 from fabric_cli.client import fab_api_item as item_api
@@ -135,7 +136,7 @@ def _get_elem_type(elem: FabricElement) -> str:
 
 
 def sort_ws_elems_by_config(
-    ws_items: list[Union[Item, Folder]],
+    ws_items: Sequence[Union[Item, Folder]],
 ) -> list[Union[Item, Folder]]:
     if (
         fab_state_config.get_config(fab_constant.FAB_OUTPUT_ITEM_SORT_CRITERIA)
@@ -257,3 +258,12 @@ def get_os_specific_command(command: str) -> str:
         return fab_constant.OS_COMMANDS.get(command, {}).get("windows", command)
     else:
         return fab_constant.OS_COMMANDS.get(command, {}).get("unix", command)
+
+
+def get_confirm_copy_move_message(is_move_command: bool) -> str:
+    confirm_message = (
+        "Item definition is moved without its sensitivity label. Are you sure?"
+        if is_move_command == True
+        else "Item definition is copied without its sensitivity label. Are you sure?"
+    )
+    return confirm_message

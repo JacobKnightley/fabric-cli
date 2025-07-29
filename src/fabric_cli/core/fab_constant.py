@@ -230,6 +230,10 @@ WARNING_ONLY_SUPPORTED_WITHIN_LAKEHOUSE = "Only supported within Lakehouse"
 WARNING_ONLY_SUPPORTED_WITHIN_FILES_AND_TABLES = (
     "Only supported within Files/ and Tables/"
 )
+WARNING_MOVING_ITEMS_INSIDE_WORKSPACE_NOT_SUPPORTED = (
+    "Moving items between folders in the same workspace is not yet supported"
+)
+WARNING_WORKSPACE_EMPTY = "Workspace is empty"
 
 # Error codes
 

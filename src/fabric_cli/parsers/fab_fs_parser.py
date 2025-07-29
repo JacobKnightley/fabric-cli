@@ -159,6 +159,13 @@ def register_mv_parser(subparsers: _SubParsersAction) -> None:
         action="store_true",
         help="Force. Optional, Overrides confirmation prompts. Moves the item definition without the sensitivity label and overwrites an item if already exists in the destination",
     )
+    mv_parser.add_argument(
+        "-r",
+        "--recursive",
+        required=False,
+        action="store_true",
+        help="Recursive. Optional, moves all items in the source path recursively, including subfolders and their contents. This option is only applicable for workspaces and folders.",
+    )
 
     mv_parser.usage = f"{utils_error_parser.get_usage_prog(mv_parser)}"
     mv_parser.set_defaults(func=fs.mv_command)
@@ -192,6 +199,13 @@ def register_cp_parser(subparsers: _SubParsersAction) -> None:
         required=False,
         action="store_true",
         help="Force. Optional, Overrides confirmation prompts. Copies the item definition without the sensitivity label and overwrites an item if already exists in the destination.",
+    )
+    cp_parser.add_argument(
+        "-r",
+        "--recursive",
+        required=False,
+        action="store_true",
+        help="Recursive. Optional, copies all items in the source path recursively, including subfolders and their contents. This option is only applicable for workspaces and folders.",
     )
 
     cp_parser.usage = f"{utils_error_parser.get_usage_prog(cp_parser)}"
