@@ -237,7 +237,7 @@ def do_request(
                     elif fab_constant.API_ENDPOINT_AZURE in url:
                         raise AzureAPIError(response.text)
                     raise FabricCLIError(
-                        ErrorMessages.Common.unexpected_error_response(
+                        ErrorMessages.Client.unexpected_error_response(
                             response.status_code,
                             response.text,
                         ),
@@ -412,7 +412,7 @@ def _poll_operation(
             attempts += 1
         else:
             raise FabricCLIError(
-                ErrorMessages.Common.unexpected_error_response(
+                ErrorMessages.Client.unexpected_error_response(
                     response.status_code,
                     response.text,
                 ),

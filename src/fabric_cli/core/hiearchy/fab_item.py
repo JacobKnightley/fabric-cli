@@ -16,6 +16,7 @@ from fabric_cli.core.fab_types import (
 from fabric_cli.core.hiearchy.fab_base_item import _BaseItem
 from fabric_cli.core.hiearchy.fab_folder import Folder
 from fabric_cli.core.hiearchy.fab_workspace import Workspace
+from fabric_cli.errors import ErrorMessages
 
 
 class Item(_BaseItem):
@@ -38,7 +39,7 @@ class Item(_BaseItem):
             return _item_type
         else:
             raise FabricCLIError(
-                f"Item type {super().item_type} is not a valid ItemType",
+                ErrorMessages.Hierarchy.item_type_not_valid(str(super().item_type)),
                 fab_constant.ERROR_INVALID_ITEM_TYPE,
             )
 
@@ -74,7 +75,7 @@ class Item(_BaseItem):
                 return prop[key]
 
         raise FabricCLIError(
-            f"The key '{key}' could not be found in item mutable properties",
+            ErrorMessages.Hierarchy.key_not_found_in_properties(key),
             fab_constant.ERROR_INVALID_PROPERTY,
         )
 
@@ -144,7 +145,9 @@ class Item(_BaseItem):
                 }
             case _:
                 raise FabricCLIError(
-                    f"{self.item_type} doesn't support definition payload",
+                    ErrorMessages.Hierarchy.item_type_doesnt_support_definition_payload(
+                        str(self.item_type)
+                    ),
                     fab_constant.ERROR_UNSUPPORTED_COMMAND,
                 )
 

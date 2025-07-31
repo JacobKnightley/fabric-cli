@@ -9,6 +9,7 @@ from fabric_cli.client import fab_api_azure as azure_api
 from fabric_cli.client import fab_api_client as fabric_api
 from fabric_cli.core import fab_constant as constant
 from fabric_cli.core.fab_exceptions import FabricCLIError
+from fabric_cli.errors import ErrorMessages
 from fabric_cli.utils import fab_ui as utils_ui
 
 
@@ -124,7 +125,7 @@ def get_api_version(resource_uri: str) -> Any:
                 return rt["apiVersions"][0]
 
     raise FabricCLIError(
-        f"Resource type '{args.resource_type}' not found in provider '{args.provider_namespace}'",
+        ErrorMessages.Client.resource_type_not_found_in_provider(args.resource_type, args.provider_namespace),
         status_code=constant.ERROR_NOT_SUPPORTED,
     )
 

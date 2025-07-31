@@ -66,10 +66,6 @@ class CommonErrors:
         return f"Maximum retries ({retries_count}) exceeded. The operation could not be completed"
 
     @staticmethod
-    def unexpected_error_response(http_status_code: int, message: str) -> str:
-        return f"An unexpected error occurred with status code: {http_status_code} and message: {message}"
-
-    @staticmethod
     def unexpected_error(error: str) -> str:
         return f"An unexpected error occurred: {error}"
 
@@ -90,9 +86,7 @@ class CommonErrors:
         base_msg = f"The JSON content is invalid: {content}"
         return f"{base_msg}. Error: {error}" if error else f"{base_msg}"
 
-    @staticmethod
-    def unexpected_response(status_code: int, response_text: str) -> str:
-        return f"Received an unexpected response with status code {status_code}: {response_text}"
+
 
     @staticmethod
     def resource_not_found(resource: Optional[dict] = None) -> str:
@@ -102,9 +96,7 @@ class CommonErrors:
             else "The requested resource could not be found"
         )
 
-    @staticmethod
-    def identity_not_found(identity: str) -> str:
-        return f"The identity '{identity}' could not be found"
+
 
     @staticmethod
     def json_decode_error(error: str) -> str:
@@ -147,3 +139,31 @@ class CommonErrors:
     @staticmethod
     def folder_not_found(folder_name: str) -> str:
         return f"Folder '{folder_name}' not found"
+
+    @staticmethod
+    def file_not_accessible(file_path: str) -> str:
+        return f"Cannot access '{file_path}'. No such file or directory"
+
+    @staticmethod
+    def no_such_file_or_directory() -> str:
+        return "No such file or directory"
+
+    @staticmethod
+    def only_supported_for_lakehouse_files() -> str:
+        return "Only supported for Lakehouse/Files"
+
+    @staticmethod
+    def file_not_found(file_path: str) -> str:
+        return f"The file at {file_path} was not found"
+
+    @staticmethod
+    def file_not_valid_json(file_path: str) -> str:
+        return f"The file at {file_path} is not a valid JSON file"
+
+    @staticmethod
+    def invalid_destination_expected_file_or_folder() -> str:
+        return "Invalid destination, expected file or writable folder"
+
+    @staticmethod
+    def cannot_write_in_folder(root_folder: str, item_type: str, supported_folders: str) -> str:
+        return f"Cannot write in folder '{root_folder}' for {item_type}. Only {supported_folders} folders are supported"

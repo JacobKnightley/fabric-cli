@@ -12,6 +12,7 @@ from fabric_cli.core.fab_types import (
 from fabric_cli.core.hiearchy.fab_element import FabricElement
 from fabric_cli.core.hiearchy.fab_tenant import Tenant
 from fabric_cli.core.hiearchy.fab_workspace import Workspace
+from fabric_cli.errors import ErrorMessages
 
 
 class VirtualItemContainer(FabricElement):
@@ -22,7 +23,7 @@ class VirtualItemContainer(FabricElement):
             vic_type = VirtualItemContainerType.from_string(name)
         except FabricCLIError:
             raise FabricCLIError(
-                f"Invalid type '{name}'",
+                ErrorMessages.Hierarchy.invalid_type(name),
                 fab_constant.ERROR_INVALID_ITEM_TYPE,
             )
         return (str(vic_type), vic_type)

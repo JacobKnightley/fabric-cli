@@ -8,6 +8,7 @@ from fabric_cli.core import fab_constant
 from fabric_cli.core.fab_commands import Command
 from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.core.fab_types import FabricElementType
+from fabric_cli.errors import ErrorMessages
 
 
 class FabricElement(ABC):
@@ -81,7 +82,7 @@ class FabricElement(ABC):
         is_supported = self.type in cmd.get_supported_elements(commmand)
         if not is_supported:
             raise FabricCLIError(
-                f"not supported for command '{commmand.value}'",
+                ErrorMessages.Hierarchy.command_not_supported(commmand.value),
                 fab_constant.ERROR_UNSUPPORTED_COMMAND,
             )
         return True

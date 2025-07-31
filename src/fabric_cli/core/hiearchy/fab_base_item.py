@@ -19,6 +19,7 @@ from fabric_cli.core.hiearchy.fab_element import FabricElement
 from fabric_cli.core.hiearchy.fab_folder import Folder
 from fabric_cli.core.hiearchy.fab_virtual_item_container import VirtualItemContainer
 from fabric_cli.core.hiearchy.fab_workspace import VirtualWorkspace, Workspace
+from fabric_cli.errors import ErrorMessages
 
 
 class _BaseItem(FabricElement):
@@ -44,13 +45,15 @@ class _BaseItem(FabricElement):
                 and item_type in unsupported_types
             ):
                 raise FabricCLIError(
-                    f"{item_type} name '{match.group(1)}' contains unsupported special characters",
+                    ErrorMessages.Hierarchy.item_name_contains_unsupported_characters(
+                        str(item_type), match.group(1)
+                    ),
                     fab_constant.WARNING_INVALID_SPECIAL_CHARACTERS,
                 )
             return (match.group(1), item_type)
         else:
             raise FabricCLIError(
-                f"Invalid item name '{name}'",
+                ErrorMessages.Hierarchy.invalid_item_name(name),
                 fab_constant.WARNING_INVALID_ITEM_NAME,
             )
 
@@ -97,7 +100,7 @@ class _BaseItem(FabricElement):
         is_supported = self.item_type in cmd.get_supported_items(commmand)
         if is_unsupported:
             raise FabricCLIError(
-                f"not supported for command '{commmand.value}'",
+                ErrorMessages.Hierarchy.command_not_supported(commmand.value),
                 fab_constant.ERROR_UNSUPPORTED_COMMAND,
             )
         if is_supported:
@@ -106,7 +109,7 @@ class _BaseItem(FabricElement):
             super().check_command_support(commmand)
         except FabricCLIError:
             raise FabricCLIError(
-                f"not supported for command '{commmand.value}'",
+                ErrorMessages.Hierarchy.command_not_supported(commmand.value),
                 fab_constant.ERROR_UNSUPPORTED_COMMAND,
             )
         return True

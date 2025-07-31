@@ -10,6 +10,7 @@ from fabric_cli.core.hiearchy.fab_element import FabricElement
 from fabric_cli.core.hiearchy.fab_item import Item
 from fabric_cli.core.hiearchy.fab_tenant import Tenant
 from fabric_cli.core.hiearchy.fab_workspace import Workspace
+from fabric_cli.errors import ErrorMessages
 
 
 class OneLakeItem(FabricElement):
@@ -58,7 +59,7 @@ class OneLakeItem(FabricElement):
             return self.parent.item
         else:
             raise FabricCLIError(
-                f"The parent type '{type(self.parent)}' is invalid",
+                ErrorMessages.Hierarchy.invalid_parent_type(str(type(self.parent))),
                 fab_constant.ERROR_INVALID_ELEMENT_TYPE,
             )
 

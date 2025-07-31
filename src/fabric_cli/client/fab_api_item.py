@@ -10,6 +10,7 @@ from fabric_cli.client import fab_api_utils as api_utils
 from fabric_cli.client.fab_api_client import ApiResponse
 from fabric_cli.core import fab_constant
 from fabric_cli.core.fab_exceptions import FabricCLIError
+from fabric_cli.errors import ErrorMessages
 
 
 def create_item(
@@ -70,7 +71,7 @@ def get_item_withdefinition(args: Namespace, item_uri: Optional[bool] = False) -
         return item
     else:
         raise FabricCLIError(
-            "Response payload is not a dictionary",
+            ErrorMessages.Client.response_payload_not_dictionary(),
             fab_constant.ERROR_INVALID_DEFINITION_PAYLOAD,
         )
 

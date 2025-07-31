@@ -114,7 +114,7 @@ def _write_to_sjd(
                 utils_ui.print_done("Export completed")
     except Exception as e:
         raise FabricCLIError(
-            f"Cannot access '{file_path}'. No such file or directory",
+            ErrorMessages.Common.file_not_accessible(file_path),
             fab_constant.ERROR_INVALID_PATH,
         )
 
@@ -146,7 +146,7 @@ def get_export_path(output_path: str) -> dict:
                 return {"type": "local", "path": expanded_path}
             else:
                 raise FabricCLIError(
-                    "No such file or directory", fab_constant.ERROR_INVALID_PATH
+                    ErrorMessages.Common.no_such_file_or_directory(), fab_constant.ERROR_INVALID_PATH
                 )
 
     # Validate Fabric path if exists
@@ -159,7 +159,7 @@ def get_export_path(output_path: str) -> dict:
             or not onelake_export_path.local_path.startswith("Files")
         ):
             raise FabricCLIError(
-                "Only supported for Lakehouse/Files",
+                ErrorMessages.Common.only_supported_for_lakehouse_files(),
                 fab_constant.ERROR_NOT_SUPPORTED,
             )
         return {
@@ -168,7 +168,7 @@ def get_export_path(output_path: str) -> dict:
         }
     else:
         raise FabricCLIError(
-            "Only supported for Lakehouse/Files",
+            ErrorMessages.Common.only_supported_for_lakehouse_files(),
             fab_constant.ERROR_NOT_SUPPORTED,
         )
 
@@ -187,7 +187,7 @@ def get_import_path(input_path: str) -> dict:
             return {"type": "local", "path": expanded_path}
         else:
             raise FabricCLIError(
-                "No such file or directory", fab_constant.ERROR_INVALID_PATH
+                ErrorMessages.Common.no_such_file_or_directory(), fab_constant.ERROR_INVALID_PATH
             )
 
     # Validate Fabric path if exists
@@ -200,7 +200,7 @@ def get_import_path(input_path: str) -> dict:
             or not onelake_import_path.local_path.startswith("Files/")
         ):
             raise FabricCLIError(
-                "Only supported for Lakehouse/Files",
+                ErrorMessages.Common.only_supported_for_lakehouse_files(),
                 fab_constant.ERROR_NOT_SUPPORTED,
             )
         export_path = {

@@ -6,12 +6,13 @@ from typing import Any
 from fabric_cli.core import fab_constant
 from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.core.hiearchy.fab_onelake_element import OneLakeItem
+from fabric_cli.errors import ErrorMessages
 
 
 def add_table_props_to_args(args: Any, context: OneLakeItem) -> None:
     if not isinstance(context, OneLakeItem):
         raise FabricCLIError(
-            "Invalid path. Please provide a valid table path",
+            ErrorMessages.Table.invalid_table_path(),
             fab_constant.ERROR_INVALID_PATH,
         )
     args.ws_id = context.workspace.id
@@ -44,7 +45,7 @@ def parse_table_format_argument(format_arg: str) -> dict:
 
         if "=" not in part:
             raise FabricCLIError(
-                f"Invalid format argument: '{part}' (missing '=')",
+                ErrorMessages.Table.invalid_format_argument(part),
                 fab_constant.ERROR_INVALID_INPUT,
             )
 
@@ -53,7 +54,7 @@ def parse_table_format_argument(format_arg: str) -> dict:
 
         if k not in allowed_keys:
             raise FabricCLIError(
-                f"Invalid key: '{k}'. Allowed keys are: {allowed_keys}",
+                ErrorMessages.Table.invalid_key(k, str(allowed_keys)),
                 fab_constant.ERROR_INVALID_INPUT,
             )
 

@@ -16,6 +16,7 @@ from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.core.fab_types import ItemType, format_mapping
 from fabric_cli.core.hiearchy.fab_folder import Folder
 from fabric_cli.core.hiearchy.fab_hiearchy import FabricElement, Item, OneLakeItem
+from fabric_cli.errors import ErrorMessages
 
 
 # General utils
@@ -71,7 +72,7 @@ def get_dict_from_params(params: str | list[str], max_depth: int = 2) -> dict:
         matches = re.findall(pattern, norm_params)
         if not matches:
             raise FabricCLIError(
-                f"Invalid parameter format: {norm_params}",
+                ErrorMessages.Config.invalid_parameter_format(norm_params),
                 fab_constant.ERROR_INVALID_INPUT,
             )
 
@@ -207,22 +208,22 @@ def get_capacity_settings(
 
     if not az_subscription_id:
         raise FabricCLIError(
-            "Azure subscription ID is not set. Pass it with -P subscriptionId=<subscription_id> or set it with 'config set default_az_subscription_id <subscription_id>'",
+            ErrorMessages.Config.azure_subscription_id_not_set(),
             fab_constant.ERROR_INVALID_INPUT,
         )
     if not az_resource_group:
         raise FabricCLIError(
-            "Azure resource group is not set. Pass it with -P resourceGroup=<resource_group> or set it with 'config set default_az_resource_group <resource_group>'",
+            ErrorMessages.Config.azure_resource_group_not_set(),
             fab_constant.ERROR_INVALID_INPUT,
         )
     if not az_default_location:
         raise FabricCLIError(
-            "Azure default location is not set. Pass it with -P location=<location> or set it with 'config set default_az_location <location>'",
+            ErrorMessages.Config.azure_location_not_set(),
             fab_constant.ERROR_INVALID_INPUT,
         )
     if not az_default_admin:
         raise FabricCLIError(
-            "Azure default admin is not set. Pass it with -P admin=<admin> or set it with 'config set default_az_admin <admin>'",
+            ErrorMessages.Config.azure_admin_not_set(),
             fab_constant.ERROR_INVALID_INPUT,
         )
 

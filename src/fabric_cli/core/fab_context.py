@@ -11,6 +11,7 @@ from fabric_cli.core.fab_auth import FabAuth
 from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.core.hiearchy.fab_element import FabricElement
 from fabric_cli.core.hiearchy.fab_tenant import Tenant
+from fabric_cli.errors import ErrorMessages
 from fabric_cli.utils import fab_ui as utils_ui
 
 
@@ -210,7 +211,7 @@ class Context:
                 pass
 
             raise FabricCLIError(
-                "Context load failed. Context has been reset",
+                ErrorMessages.Context.context_load_failed(),
                 fab_constant.ERROR_CONTEXT_LOAD_FAILED,
             )
         finally:

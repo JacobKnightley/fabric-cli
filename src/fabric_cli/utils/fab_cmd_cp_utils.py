@@ -12,6 +12,7 @@ from fabric_cli.core.fab_types import (
     OneLakeItemType,
 )
 from fabric_cli.core.hiearchy.fab_hiearchy import OneLakeItem
+from fabric_cli.errors import ErrorMessages
 from fabric_cli.utils import fab_ui as utils_ui
 
 
@@ -85,7 +86,7 @@ def get_onelake_file_destination(
         return to_context
 
     raise FabricCLIError(
-        "Invalid destination, expected file or writable folder",
+        ErrorMessages.Common.invalid_destination_expected_file_or_folder(),
         fab_constant.ERROR_INVALID_PATH,
     )
 
@@ -97,7 +98,7 @@ def check_onelake_destination(to_context: OneLakeItem) -> None:
 
     if root_folder not in supported_folders:
         raise FabricCLIError(
-            f"Cannot write in folder '{root_folder}' for {item_type}. Only {supported_folders} folders are supported",
+            ErrorMessages.Common.cannot_write_in_folder(root_folder, str(item_type), str(supported_folders)),
             fab_constant.ERROR_NOT_SUPPORTED,
         )
 
