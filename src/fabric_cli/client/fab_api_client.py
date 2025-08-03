@@ -3,14 +3,17 @@
 
 import json
 import platform
+import re
 import time
 from argparse import Namespace
+from typing import Optional
+from urllib.parse import urlparse
 
 import requests
 from requests.adapters import HTTPAdapter, Retry
 from requests.structures import CaseInsensitiveDict
 
-from fabric_cli.core import fab_constant, fab_logger
+from fabric_cli.core import fab_constant, fab_logger, fab_state_config
 from fabric_cli.core.fab_auth import FabAuth
 from fabric_cli.core.fab_context import Context as FabContext
 from fabric_cli.core.fab_exceptions import (
@@ -20,9 +23,12 @@ from fabric_cli.core.fab_exceptions import (
     OnelakeAPIError,
 )
 from fabric_cli.errors import ErrorMessages
+from fabric_cli.utils import fab_error_parser as utils_errors
 from fabric_cli.utils import fab_files as files_utils
 from fabric_cli.utils import fab_ui as utils_ui
-from fabric_cli.utils import fab_error_parser as utils_errors
+
+GUID_PATTERN = r"([a-f0-9\-]{36})"
+FABRIC_WORKSPACE_URI_PATTERN = rf"workspaces/{GUID_PATTERN}"
 
 
 class ApiResponse:
@@ -69,6 +75,7 @@ def do_request(
     files=None,
     timeout_sec=240,
     continuation_token=None,
+    hostname=None,
 ) -> ApiResponse:
     json_file = getattr(args, "json_file", None)
     audience_value = getattr(args, "audience", None)
@@ -92,7 +99,9 @@ def do_request(
     # Get endpoint and token, and set continuation token if present (pbi and storage audience)
     if audience_value == "storage":
         scope = fab_constant.SCOPE_ONELAKE_DEFAULT
-        url = fab_constant.API_ENDPOINT_ONELAKE
+        url = _transform_workspace_url_for_private_link_if_needed(
+            fab_constant.API_ENDPOINT_ONELAKE, uri, is_onelake_api=True
+        )
     elif audience_value == "azure":
         scope = fab_constant.SCOPE_AZURE_DEFAULT
         url = fab_constant.API_ENDPOINT_AZURE
@@ -101,7 +110,12 @@ def do_request(
         url = fab_constant.API_ENDPOINT_POWER_BI
     else:
         scope = fab_constant.SCOPE_FABRIC_DEFAULT
-        url = f"{fab_constant.API_ENDPOINT_FABRIC}/{fab_constant.API_VERSION_FABRIC}"
+        url = _transform_workspace_url_for_private_link_if_needed(
+            url=fab_constant.API_ENDPOINT_FABRIC,
+            uri=uri,
+            hostname=hostname,
+        )
+        url += f"/{fab_constant.API_VERSION_FABRIC}"
 
     if continuation_token:
         request_params["continuationToken"] = continuation_token
@@ -165,6 +179,10 @@ def do_request(
                 response.status_code, response.headers, response.text, start_time
             )
 
+            api_error_code = response.headers.get(
+                "x-ms-public-api-error-code", None
+            ) or response.headers.get("x-ms-error-code", None)
+
             if raw_response:
                 return ApiResponse(
                     status_code=response.status_code,
@@ -177,12 +195,12 @@ def do_request(
                 case 401:
                     raise FabricCLIError(
                         ErrorMessages.Common.unauthorized(),
-                        fab_constant.ERROR_UNAUTHORIZED,
+                        api_error_code or fab_constant.ERROR_UNAUTHORIZED,
                     )
                 case 403:
                     raise FabricCLIError(
                         ErrorMessages.Common.forbidden(),
-                        fab_constant.ERROR_FORBIDDEN,
+                        api_error_code or fab_constant.ERROR_FORBIDDEN,
                     )
                 case 404:
                     raise FabricCLIError(
@@ -230,7 +248,9 @@ def do_request(
                     )
                     return _handle_successful_response(args, api_response)
                 case _:
-                    if fab_constant.API_ENDPOINT_FABRIC in url:
+                    if fab_constant.API_ENDPOINT_FABRIC in url or (
+                        hostname and hostname in url
+                    ):
                         raise FabricAPIError(response.text)
                     elif fab_constant.API_ENDPOINT_ONELAKE in url:
                         raise OnelakeAPIError(response.text)
@@ -311,20 +331,23 @@ def _print_response_details(response: ApiResponse) -> None:
 
 
 def _handle_fab_long_running_op(response: ApiResponse, max_attempts=10) -> ApiResponse:
-    # Poll for the result of a long running operation
-    if response.headers.get("x-ms-operation-id") is None:
-        if not response.headers.get("Location"):
-            return response
-        uri = response.headers["Location"]
-        _endpoint = fab_constant.API_ENDPOINT_FABRIC.replace("api.", "")
-        if not _endpoint in uri:
-            return response
-        _api_version = fab_constant.API_VERSION_FABRIC
-        uri = uri[uri.find(_endpoint) + len(f"{_endpoint}/{_api_version}") :]
-    else:
-        uri = f"operations/{response.headers['x-ms-operation-id']}"
+    location_header = response.headers.get("Location", "")
+    operation_id = response.headers.get("x-ms-operation-id", "")
+
+    if not location_header and not operation_id:
+        return response
+
+    operation_uri = f"operations/{operation_id}"
+    hostname = urlparse(location_header).hostname or fab_constant.API_ENDPOINT_FABRIC
+
     return _poll_operation(
-        "fabric", uri, response, fab_constant.SCOPE_FABRIC_DEFAULT, True, max_attempts
+        audience="fabric",
+        uri=operation_uri,
+        original_response=response,
+        scope=fab_constant.SCOPE_FABRIC_DEFAULT,
+        check_status=True,
+        max_attempts=max_attempts,
+        hostname=hostname,
     )
 
 
@@ -337,7 +360,6 @@ def _handle_azure_async_op(response: ApiResponse, max_attempts=10) -> ApiRespons
     else:
         check_status = True
 
-    # If no header is found or the URI doesn't match the expected pattern, raise an error
     if uri is None or not fab_constant.API_ENDPOINT_AZURE in uri:
         raise AzureAPIError(response.text)
 
@@ -356,7 +378,13 @@ def _handle_azure_async_op(response: ApiResponse, max_attempts=10) -> ApiRespons
 
 
 def _poll_operation(
-    audience, uri, original_response: ApiResponse, scope, check_status, max_attempts
+    audience,
+    uri,
+    original_response: ApiResponse,
+    scope,
+    check_status,
+    max_attempts,
+    hostname=None,
 ) -> ApiResponse:
     attempts = 0
     args = Namespace()
@@ -366,7 +394,7 @@ def _poll_operation(
     args.wait = False
     args.params = {}
     while attempts < max_attempts:
-        response = do_request(args)
+        response = do_request(args, hostname=hostname)
         interval = (2**attempts - 1) / 2 if attempts > 0 else 0
 
         if response.status_code == 200:
@@ -427,9 +455,13 @@ def _fetch_operation_result(
     # If it is an Operation API, fetch the result
     if "operations/" in uri:
         try:
+            location_header = response.headers.get("Location", "")
+            hostname = (
+                urlparse(location_header).hostname or fab_constant.API_ENDPOINT_FABRIC
+            )
             args.uri = f"{uri}/result"
             args.method = "get"
-            return do_request(args)
+            return do_request(args, hostname=hostname)
         except FabricAPIError as e:
             if e.status_code != "OperationHasNoResult":
                 raise e
@@ -449,6 +481,91 @@ def _log_operation_progress(result_json: dict) -> None:
         fab_logger.log_progress(status)
     else:
         fab_logger.log_progress(status, percentage_complete)
+
+
+def _transform_workspace_url_for_private_link_if_needed(
+    url: str, uri: str, is_onelake_api: bool = False, hostname: Optional[str] = None
+) -> str:
+    """
+    Transform workspace-level API URLs to use private link format when enabled.
+    Applies to both fabric and storage (onelake) audience requests.
+
+    Args:
+        url: The full URL to be transformed
+        uri: The URI part of the request (used for extracting workspace ID)
+        is_onelake_api: Whether this is an OneLake API request (default: False)
+        hostname: Optional hostname to use instead of default url
+
+    Returns:
+        Transformed URL if conditions are met, otherwise original URL
+    """
+
+    if hostname:
+        return hostname
+
+    is_private_links_config_enabled = fab_state_config.get_config(
+        fab_constant.FAB_WS_PRIVATE_LINKS_ENABLED
+    )
+    if (
+        not is_private_links_config_enabled
+        or str(is_private_links_config_enabled).lower() != "true"
+    ):
+        return url
+
+    # Extract workspace ID by checking API type and URI pattern
+    workspace_id = None
+
+    if is_onelake_api:
+        # For OneLake APIs, check if first segment is a valid GUID
+        uri_segments = uri.strip("/").split("/")
+        if uri_segments and re.match(
+            rf"^{GUID_PATTERN}$", uri_segments[0], re.IGNORECASE
+        ):
+            workspace_id = uri_segments[0]
+    elif "admin/" in uri.lower():
+        return url
+    else:
+        # For Fabric APIs, extract from workspaces/{workspace-id}/... pattern
+        match = re.search(FABRIC_WORKSPACE_URI_PATTERN, uri, re.IGNORECASE)
+        if match:
+            workspace_id = match.group(1)
+
+    if not workspace_id:
+        return url
+
+    return _construct_private_link_url(url, workspace_id, is_onelake_api)
+
+
+def _construct_private_link_url(
+    url: str, workspace_id: str, is_onelake_api: bool = False
+) -> str:
+    """
+    Construct a private link URL for the given workspace ID.
+    Applies to both fabric and storage (onelake) audience requests.
+
+    Args:
+        url: The original URL to be transformed
+        workspace_id: The workspace ID to be included in the URL
+        is_onelake_api: Whether this is an OneLake API request (default: False)
+
+    Returns:
+        The transformed private link URL
+    """
+    # Remove dashes from workspace ID and get first 2 characters for region
+    workspace_id_clean = workspace_id.replace("-", "")
+    region_code = workspace_id[:2]
+    ws_private_link_base_url = f"{workspace_id_clean}.z{region_code}"
+
+    # Transform the URL to private link format
+    # New url for OneLake DFS APIs: {workspace-id-no-dash}.z{xy}.{original-url}
+    # New url for Fabric APIs: {workspace-id-no-dash}.z{xy}.w.{original-url}
+    ws_private_link_url = (
+        f"{ws_private_link_base_url}.{url}"
+        if is_onelake_api
+        else f"{ws_private_link_base_url}.w.{url}"
+    )
+
+    return ws_private_link_url
 
 
 def check_token_expired(response: ApiResponse) -> bool:

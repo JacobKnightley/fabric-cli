@@ -107,6 +107,7 @@ FAB_JOB_CANCEL_ONTIMEOUT = "job_cancel_ontimeout"
 FAB_OUTPUT_ITEM_SORT_CRITERIA = "output_item_sort_criteria"
 FAB_OUTPUT_FORMAT = "output_format"
 FAB_FOLDER_SUPPORT = "folder_support"
+FAB_WS_PRIVATE_LINKS_ENABLED = "workspace_private_links_enabled"
 
 CONFIG_KEYS = {
     FAB_CACHE_ENABLED: ["false", "true"],
@@ -126,6 +127,7 @@ CONFIG_KEYS = {
     FAB_DEFAULT_OPEN_EXPERIENCE: ["fabric", "powerbi"],
     FAB_OUTPUT_FORMAT: ["text", "json", "yaml"],
     FAB_FOLDER_SUPPORT: ["false", "true"],
+    FAB_WS_PRIVATE_LINKS_ENABLED: ["false", "true"],
     # Add more keys and their respective allowed values as needed
 }
 
@@ -141,6 +143,7 @@ CONFIG_DEFAULT_VALUES = {
     FAB_OUTPUT_ITEM_SORT_CRITERIA: "byname",
     FAB_OUTPUT_FORMAT: "text",
     FAB_FOLDER_SUPPORT: "false",
+    FAB_WS_PRIVATE_LINKS_ENABLED: "false",
 }
 
 # Command descriptions

@@ -16,35 +16,19 @@ interactions:
     uri: https://api.fabric.microsoft.com/v1/capacities
   response:
     body:
-      string: '{"value": [{"id": "584ed24c-e53c-445d-a4b5-d1fc23d7268b", "displayName":
-        "testcap", "sku": "F2", "region": "West Europe", "state": "Inactive"}, {"id":
-        "219099e0-a5c3-450c-bc0c-02e2171cdda1", "displayName": "fabclixobxbk2ctv",
-        "sku": "F2", "region": "West Europe", "state": "Inactive"}, {"id": "66d438e8-41db-4bb6-894a-78bda9ef12aa",
-        "displayName": "fabclixj0b9iadyg", "sku": "F2", "region": "West Europe", "state":
-        "Inactive"}, {"id": "ee39241a-8de1-4d68-8138-317e48e65f5a", "displayName":
-        "fabcliivlievkyln", "sku": "F2", "region": "West Europe", "state": "Inactive"},
-        {"id": "738bfc7b-790d-4792-8279-08ffc06a6fda", "displayName": "fabcli08f4kkfv8i",
-        "sku": "F2", "region": "West Europe", "state": "Inactive"}, {"id": "64ee055e-0b8b-4770-91f8-9c6fcc90b203",
+      string: '{"value": [{"id": "e385cc26-1d7a-400e-a1d0-ce2b90b8a2c2", "displayName":
+        "testtestalon", "sku": "A2", "region": "West Europe", "state": "Inactive"},
+        {"id": "584ed24c-e53c-445d-a4b5-d1fc23d7268b", "displayName": "testcap", "sku":
+        "F2", "region": "West Europe", "state": "Inactive"}, {"id": "64ee055e-0b8b-4770-91f8-9c6fcc90b203",
         "displayName": "Trial-20250210T100058Z-1afak0-COE66foVrvivDZg", "sku": "FT1",
-        "region": "West Europe", "state": "Active"}, {"id": "e385cc26-1d7a-400e-a1d0-ce2b90b8a2c2",
-        "displayName": "testtestalon", "sku": "A2", "region": "West Europe", "state":
-        "Active"}, {"id": "64793b60-b7d2-470e-b35e-8c29a2434af9", "displayName": "fabriccli",
-        "sku": "F16", "region": "West Europe", "state": "Active"}, {"id": "8a7ff913-7419-47b7-99e7-9d97087cc5dc",
-        "displayName": "fabcliumv332otm4", "sku": "F2", "region": "West Europe", "state":
-        "Active"}, {"id": "679bacb5-ad98-49b4-8fa1-8f8c78d13aba", "displayName": "fabclitzzocuqrod",
-        "sku": "F2", "region": "West Europe", "state": "Active"}, {"id": "57803e50-7616-48b7-8a94-11659a9668a4",
-        "displayName": "fabclitxsdd1kmiz", "sku": "F2", "region": "West Europe", "state":
-        "Active"}, {"id": "20b6f944-a1ca-4223-96fa-fe4ffd66cdb2", "displayName": "fabcliob595v588l",
-        "sku": "F2", "region": "West Europe", "state": "Active"}, {"id": "eb6fef16-4f16-4666-bb89-213b42578bb1",
-        "displayName": "fabclild4h17zm7z", "sku": "F4", "region": "West Europe", "state":
-        "Active"}, {"id": "edec9fcc-1c09-49b1-ac32-489632e546f5", "displayName": "fabclikmvqixu3yd",
-        "sku": "F2", "region": "West Europe", "state": "Active"}, {"id": "7a86cf6d-ec3f-4271-9146-6e4300757b95",
-        "displayName": "fabcli7rfr0s717i", "sku": "F4", "region": "West Europe", "state":
-        "Active"}, {"id": "c645c750-70ac-4a8d-801c-f9d483d9eb82", "displayName": "fabcli5z6rexwx5q",
-        "sku": "F4", "region": "West Europe", "state": "Active"}, {"id": "8c46ac08-f61a-48b1-8dce-ebb72ec30ed1",
-        "displayName": "erandomcapacity", "sku": "F4", "region": "West Europe", "state":
-        "Active"}, {"id": "bcfca9d6-82cc-4f39-b824-bd06ab35e145", "displayName": "Premium
-        Per User - Reserved", "sku": "PP3", "region": "West Europe", "state": "Active"}]}'
+        "region": "West Europe", "state": "Active"}, {"id": "bc0404b4-5af1-4ccc-8b87-4ff11356b456",
+        "displayName": "fabricclitestcap001", "sku": "F16", "region": "West Europe",
+        "state": "Active"}, {"id": "64793b60-b7d2-470e-b35e-8c29a2434af9", "displayName":
+        "fabriccli", "sku": "F16", "region": "West Europe", "state": "Active"}, {"id":
+        "8c46ac08-f61a-48b1-8dce-ebb72ec30ed1", "displayName": "erandomcapacity",
+        "sku": "F4", "region": "West Europe", "state": "Active"}, {"id": "bcfca9d6-82cc-4f39-b824-bd06ab35e145",
+        "displayName": "Premium Per User - Reserved", "sku": "PP3", "region": "West
+        Europe", "state": "Active"}]}'
     headers:
       Access-Control-Expose-Headers:
       - RequestId
@@ -53,15 +37,15 @@ interactions:
       Content-Encoding:
       - gzip
       Content-Length:
-      - '804'
+      - '417'
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Sun, 18 May 2025 12:43:56 GMT
+      - Tue, 29 Jul 2025 07:45:44 GMT
       Pragma:
       - no-cache
       RequestId:
-      - ae2218be-4ad7-49ed-b178-fabfe880b528
+      - 60227a90-e86d-461f-a8cd-679c3bad2cd6
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -92,35 +76,19 @@ interactions:
     uri: https://api.fabric.microsoft.com/v1/capacities
   response:
     body:
-      string: '{"value": [{"id": "584ed24c-e53c-445d-a4b5-d1fc23d7268b", "displayName":
-        "testcap", "sku": "F2", "region": "West Europe", "state": "Inactive"}, {"id":
-        "219099e0-a5c3-450c-bc0c-02e2171cdda1", "displayName": "fabclixobxbk2ctv",
-        "sku": "F2", "region": "West Europe", "state": "Inactive"}, {"id": "66d438e8-41db-4bb6-894a-78bda9ef12aa",
-        "displayName": "fabclixj0b9iadyg", "sku": "F2", "region": "West Europe", "state":
-        "Inactive"}, {"id": "ee39241a-8de1-4d68-8138-317e48e65f5a", "displayName":
-        "fabcliivlievkyln", "sku": "F2", "region": "West Europe", "state": "Inactive"},
-        {"id": "738bfc7b-790d-4792-8279-08ffc06a6fda", "displayName": "fabcli08f4kkfv8i",
-        "sku": "F2", "region": "West Europe", "state": "Inactive"}, {"id": "64ee055e-0b8b-4770-91f8-9c6fcc90b203",
+      string: '{"value": [{"id": "e385cc26-1d7a-400e-a1d0-ce2b90b8a2c2", "displayName":
+        "testtestalon", "sku": "A2", "region": "West Europe", "state": "Inactive"},
+        {"id": "584ed24c-e53c-445d-a4b5-d1fc23d7268b", "displayName": "testcap", "sku":
+        "F2", "region": "West Europe", "state": "Inactive"}, {"id": "64ee055e-0b8b-4770-91f8-9c6fcc90b203",
         "displayName": "Trial-20250210T100058Z-1afak0-COE66foVrvivDZg", "sku": "FT1",
-        "region": "West Europe", "state": "Active"}, {"id": "e385cc26-1d7a-400e-a1d0-ce2b90b8a2c2",
-        "displayName": "testtestalon", "sku": "A2", "region": "West Europe", "state":
-        "Active"}, {"id": "64793b60-b7d2-470e-b35e-8c29a2434af9", "displayName": "fabriccli",
-        "sku": "F16", "region": "West Europe", "state": "Active"}, {"id": "8a7ff913-7419-47b7-99e7-9d97087cc5dc",
-        "displayName": "fabcliumv332otm4", "sku": "F2", "region": "West Europe", "state":
-        "Active"}, {"id": "679bacb5-ad98-49b4-8fa1-8f8c78d13aba", "displayName": "fabclitzzocuqrod",
-        "sku": "F2", "region": "West Europe", "state": "Active"}, {"id": "57803e50-7616-48b7-8a94-11659a9668a4",
-        "displayName": "fabclitxsdd1kmiz", "sku": "F2", "region": "West Europe", "state":
-        "Active"}, {"id": "20b6f944-a1ca-4223-96fa-fe4ffd66cdb2", "displayName": "fabcliob595v588l",
-        "sku": "F2", "region": "West Europe", "state": "Active"}, {"id": "eb6fef16-4f16-4666-bb89-213b42578bb1",
-        "displayName": "fabclild4h17zm7z", "sku": "F4", "region": "West Europe", "state":
-        "Active"}, {"id": "edec9fcc-1c09-49b1-ac32-489632e546f5", "displayName": "fabclikmvqixu3yd",
-        "sku": "F2", "region": "West Europe", "state": "Active"}, {"id": "7a86cf6d-ec3f-4271-9146-6e4300757b95",
-        "displayName": "fabcli7rfr0s717i", "sku": "F4", "region": "West Europe", "state":
-        "Active"}, {"id": "c645c750-70ac-4a8d-801c-f9d483d9eb82", "displayName": "fabcli5z6rexwx5q",
-        "sku": "F4", "region": "West Europe", "state": "Active"}, {"id": "8c46ac08-f61a-48b1-8dce-ebb72ec30ed1",
-        "displayName": "erandomcapacity", "sku": "F4", "region": "West Europe", "state":
-        "Active"}, {"id": "bcfca9d6-82cc-4f39-b824-bd06ab35e145", "displayName": "Premium
-        Per User - Reserved", "sku": "PP3", "region": "West Europe", "state": "Active"}]}'
+        "region": "West Europe", "state": "Active"}, {"id": "bc0404b4-5af1-4ccc-8b87-4ff11356b456",
+        "displayName": "fabricclitestcap001", "sku": "F16", "region": "West Europe",
+        "state": "Active"}, {"id": "64793b60-b7d2-470e-b35e-8c29a2434af9", "displayName":
+        "fabriccli", "sku": "F16", "region": "West Europe", "state": "Active"}, {"id":
+        "8c46ac08-f61a-48b1-8dce-ebb72ec30ed1", "displayName": "erandomcapacity",
+        "sku": "F4", "region": "West Europe", "state": "Active"}, {"id": "bcfca9d6-82cc-4f39-b824-bd06ab35e145",
+        "displayName": "Premium Per User - Reserved", "sku": "PP3", "region": "West
+        Europe", "state": "Active"}]}'
     headers:
       Access-Control-Expose-Headers:
       - RequestId
@@ -129,15 +97,15 @@ interactions:
       Content-Encoding:
       - gzip
       Content-Length:
-      - '804'
+      - '417'
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Sun, 18 May 2025 12:43:59 GMT
+      - Tue, 29 Jul 2025 07:45:51 GMT
       Pragma:
       - no-cache
       RequestId:
-      - 562a070a-469f-45ec-aee9-89f1e421f2fb
+      - d07b8046-3d20-41ea-9796-ccc352386415
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -183,7 +151,7 @@ interactions:
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Sun, 18 May 2025 12:44:01 GMT
+      - Tue, 29 Jul 2025 07:45:51 GMT
       Expires:
       - '-1'
       Pragma:
@@ -195,15 +163,15 @@ interactions:
       X-Content-Type-Options:
       - nosniff
       X-MSEdge-Ref:
-      - 'Ref A: 251E84F56FD54AF9ACFCB9A842D566F1 Ref B: MRS211050315011 Ref C: 2025-05-18T12:44:00Z'
+      - 'Ref A: 879F434C986B4AD2AD3BCC43D40D8410 Ref B: TLV231050409031 Ref C: 2025-07-29T07:45:51Z'
       x-ms-correlation-request-id:
-      - 24261f36-b5ea-4c70-a7fe-210f11534394
+      - 14807b74-31b4-477a-a9b5-1064d265417e
       x-ms-ratelimit-remaining-tenant-reads:
       - '249'
       x-ms-request-id:
-      - 24261f36-b5ea-4c70-a7fe-210f11534394
+      - 14807b74-31b4-477a-a9b5-1064d265417e
       x-ms-routing-request-id:
-      - ISRAELCENTRAL:20250518T124401Z:24261f36-b5ea-4c70-a7fe-210f11534394
+      - ISRAELCENTRAL:20250729T074552Z:14807b74-31b4-477a-a9b5-1064d265417e
     status:
       code: 200
       message: OK
@@ -234,68 +202,24 @@ interactions:
         "name": "testcap", "type": "Microsoft.Fabric/capacities", "location": "West
         Europe", "sku": {"name": "F2", "tier": "Fabric"}, "tags": {}}, {"properties":
         {"provisioningState": "Succeeded", "state": "Active", "administration": {"members":
-        ["admin@PbieWE1.onmicrosoft.com"]}}, "id": "/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/resourceGroups/fabric-cli-tests/providers/Microsoft.Fabric/capacities/fabclitzzocuqrod",
-        "name": "fabclitzzocuqrod", "type": "Microsoft.Fabric/capacities", "location":
-        "West Europe", "sku": {"name": "F2", "tier": "Fabric"}, "tags": {}}, {"properties":
-        {"provisioningState": "Succeeded", "state": "Active", "administration": {"members":
         ["admin@PbieWE1.onmicrosoft.com"]}}, "id": "/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/resourceGroups/fabric-cli-tests/providers/Microsoft.Fabric/capacities/erandomcapacity",
         "name": "erandomcapacity", "type": "Microsoft.Fabric/capacities", "location":
         "West Europe", "sku": {"name": "F4", "tier": "Fabric"}, "tags": {}}, {"properties":
         {"provisioningState": "Succeeded", "state": "Active", "administration": {"members":
-        ["admin@PbieWE1.onmicrosoft.com"]}}, "id": "/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/resourceGroups/fabric-cli-tests/providers/Microsoft.Fabric/capacities/fabcli5z6rexwx5q",
-        "name": "fabcli5z6rexwx5q", "type": "Microsoft.Fabric/capacities", "location":
-        "West Europe", "sku": {"name": "F4", "tier": "Fabric"}, "tags": {}}, {"properties":
-        {"provisioningState": "Succeeded", "state": "Active", "administration": {"members":
-        ["admin@PbieWE1.onmicrosoft.com"]}}, "id": "/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/resourceGroups/fabric-cli-tests/providers/Microsoft.Fabric/capacities/fabcliob595v588l",
-        "name": "fabcliob595v588l", "type": "Microsoft.Fabric/capacities", "location":
-        "West Europe", "sku": {"name": "F2", "tier": "Fabric"}, "tags": {}}, {"properties":
-        {"provisioningState": "Succeeded", "state": "Paused", "administration": {"members":
-        ["admin@PbieWE1.onmicrosoft.com"]}}, "id": "/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/resourceGroups/fabric-cli-tests/providers/Microsoft.Fabric/capacities/fabcliivlievkyln",
-        "name": "fabcliivlievkyln", "type": "Microsoft.Fabric/capacities", "location":
-        "West Europe", "sku": {"name": "F2", "tier": "Fabric"}, "tags": {}}, {"properties":
-        {"provisioningState": "Succeeded", "state": "Active", "administration": {"members":
-        ["admin@PbieWE1.onmicrosoft.com"]}}, "id": "/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/resourceGroups/fabric-cli-tests/providers/Microsoft.Fabric/capacities/fabcli7rfr0s717i",
-        "name": "fabcli7rfr0s717i", "type": "Microsoft.Fabric/capacities", "location":
-        "West Europe", "sku": {"name": "F4", "tier": "Fabric"}, "tags": {}}, {"properties":
-        {"provisioningState": "Succeeded", "state": "Active", "administration": {"members":
-        ["admin@PbieWE1.onmicrosoft.com"]}}, "id": "/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/resourceGroups/fabric-cli-tests/providers/Microsoft.Fabric/capacities/fabcliumv332otm4",
-        "name": "fabcliumv332otm4", "type": "Microsoft.Fabric/capacities", "location":
-        "West Europe", "sku": {"name": "F2", "tier": "Fabric"}, "tags": {}}, {"properties":
-        {"provisioningState": "Succeeded", "state": "Active", "administration": {"members":
-        ["admin@PbieWE1.onmicrosoft.com"]}}, "id": "/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/resourceGroups/fabric-cli-tests/providers/Microsoft.Fabric/capacities/fabclikmvqixu3yd",
-        "name": "fabclikmvqixu3yd", "type": "Microsoft.Fabric/capacities", "location":
-        "West Europe", "sku": {"name": "F2", "tier": "Fabric"}, "tags": {}}, {"properties":
-        {"provisioningState": "Succeeded", "state": "Active", "administration": {"members":
-        ["admin@PbieWE1.onmicrosoft.com"]}}, "id": "/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/resourceGroups/fabric-cli-tests/providers/Microsoft.Fabric/capacities/fabclild4h17zm7z",
-        "name": "fabclild4h17zm7z", "type": "Microsoft.Fabric/capacities", "location":
-        "West Europe", "sku": {"name": "F4", "tier": "Fabric"}, "tags": {}}, {"properties":
-        {"provisioningState": "Succeeded", "state": "Active", "administration": {"members":
-        ["admin@PbieWE1.onmicrosoft.com"]}}, "id": "/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/resourceGroups/fabric-cli-tests/providers/Microsoft.Fabric/capacities/fabclitxsdd1kmiz",
-        "name": "fabclitxsdd1kmiz", "type": "Microsoft.Fabric/capacities", "location":
-        "West Europe", "sku": {"name": "F2", "tier": "Fabric"}, "tags": {}}, {"properties":
-        {"provisioningState": "Succeeded", "state": "Paused", "administration": {"members":
-        ["admin@PbieWE1.onmicrosoft.com"]}}, "id": "/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/resourceGroups/fabric-cli-tests/providers/Microsoft.Fabric/capacities/fabcli08f4kkfv8i",
-        "name": "fabcli08f4kkfv8i", "type": "Microsoft.Fabric/capacities", "location":
-        "West Europe", "sku": {"name": "F2", "tier": "Fabric"}, "tags": {}}, {"properties":
-        {"provisioningState": "Succeeded", "state": "Paused", "administration": {"members":
-        ["admin@PbieWE1.onmicrosoft.com"]}}, "id": "/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/resourceGroups/fabric-cli-tests/providers/Microsoft.Fabric/capacities/fabclixj0b9iadyg",
-        "name": "fabclixj0b9iadyg", "type": "Microsoft.Fabric/capacities", "location":
-        "West Europe", "sku": {"name": "F2", "tier": "Fabric"}, "tags": {}}, {"properties":
-        {"provisioningState": "Succeeded", "state": "Paused", "administration": {"members":
-        ["admin@PbieWE1.onmicrosoft.com"]}}, "id": "/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/resourceGroups/fabric-cli-tests/providers/Microsoft.Fabric/capacities/fabclixobxbk2ctv",
-        "name": "fabclixobxbk2ctv", "type": "Microsoft.Fabric/capacities", "location":
-        "West Europe", "sku": {"name": "F2", "tier": "Fabric"}, "tags": {}}]}'
+        ["admin@PbieWE1.onmicrosoft.com"]}}, "id": "/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/resourceGroups/fabric-cli-tests/providers/Microsoft.Fabric/capacities/fabricclitestcap001",
+        "name": "fabricclitestcap001", "type": "Microsoft.Fabric/capacities", "location":
+        "West Europe", "sku": {"name": "F16", "tier": "Fabric"}, "tags": {}}]}'
     headers:
       Cache-Control:
       - no-cache
       Content-Length:
-      - '6113'
+      - '1621'
       Content-Security-Policy:
       - script-src 'self'
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Sun, 18 May 2025 12:44:01 GMT
+      - Tue, 29 Jul 2025 07:45:52 GMT
       Expires:
       - '-1'
       Pragma:
@@ -309,23 +233,23 @@ interactions:
       X-Frame-Options:
       - deny
       X-MSEdge-Ref:
-      - 'Ref A: 525F4D693198432C80394AE089B2A489 Ref B: MRS211050618017 Ref C: 2025-05-18T12:44:01Z'
+      - 'Ref A: A11AD4631F54492B82D253BE029D6EEB Ref B: TLV231050412062 Ref C: 2025-07-29T07:45:52Z'
       X-XSS-Protection:
       - 1; mode=block
       x-ms-correlation-request-id:
-      - 3f6a2900-b9dc-40ce-9962-cb2e905c0497
+      - f5d77f1f-e8f3-4a02-b03a-47f258f11482
       x-ms-current-utc-date:
-      - 5/18/2025 12:44:02 PM
+      - 7/29/2025 7:45:53 AM
       x-ms-original-request-ids:
-      - b16ac229-47e8-4627-b619-6321c9d621bb
+      - c0ee99d5-7bdc-40c1-9206-99c670e9728e
       x-ms-ratelimit-remaining-subscription-global-reads:
       - '3749'
       x-ms-ratelimit-remaining-subscription-reads:
       - '249'
       x-ms-request-id:
-      - 3f6a2900-b9dc-40ce-9962-cb2e905c0497
+      - f5d77f1f-e8f3-4a02-b03a-47f258f11482
       x-ms-routing-request-id:
-      - ISRAELCENTRAL:20250518T124402Z:3f6a2900-b9dc-40ce-9962-cb2e905c0497
+      - ISRAELCENTRAL:20250729T074553Z:f5d77f1f-e8f3-4a02-b03a-47f258f11482
     status:
       code: 200
       message: OK
@@ -360,7 +284,7 @@ interactions:
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Sun, 18 May 2025 12:44:03 GMT
+      - Tue, 29 Jul 2025 07:45:54 GMT
       Expires:
       - '-1'
       Pragma:
@@ -374,21 +298,21 @@ interactions:
       X-Frame-Options:
       - deny
       X-MSEdge-Ref:
-      - 'Ref A: 5D492982390549298F6CE039F6FD2F1D Ref B: MRS211050315017 Ref C: 2025-05-18T12:44:02Z'
+      - 'Ref A: A6CF38EC712543DDA770795742D1D62D Ref B: TLV231050409062 Ref C: 2025-07-29T07:45:53Z'
       X-XSS-Protection:
       - 1; mode=block
       x-ms-correlation-request-id:
-      - fe933ade-b1c6-42b0-a4e6-e6deee5651c0
+      - 887463e0-117c-437a-99f9-e1b04908dcc1
       x-ms-current-utc-date:
-      - 5/18/2025 12:44:03 PM
+      - 7/29/2025 7:45:54 AM
       x-ms-ratelimit-remaining-subscription-global-reads:
       - '3749'
       x-ms-ratelimit-remaining-subscription-reads:
       - '249'
       x-ms-request-id:
-      - f63de555-b7ee-476e-a46c-a0c370a8db90
+      - 9256de58-33f5-4e93-8f13-07e065bcba26
       x-ms-routing-request-id:
-      - ISRAELCENTRAL:20250518T124403Z:fe933ade-b1c6-42b0-a4e6-e6deee5651c0
+      - ISRAELCENTRAL:20250729T074554Z:887463e0-117c-437a-99f9-e1b04908dcc1
     status:
       code: 200
       message: OK

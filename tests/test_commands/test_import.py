@@ -867,10 +867,9 @@ def _import_update_existing_item_success(
     upsert_item_to_cache.reset_mock()
 
     # Execute command
-    with patch("fabric_cli.utils.fab_ui.prompt_confirm", return_value=True):
-        cli_executor.exec_command(
-            f"import {item.full_path} --input {str(tmp_path)}/{item.name} --force"
-        )
+    cli_executor.exec_command(
+        f"import {item.full_path} --input {str(tmp_path)}/{item.name} --force"
+    )
 
     # Assert
     mock_print_warning.assert_called_once()
