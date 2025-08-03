@@ -7,9 +7,11 @@ from typing import Optional
 
 from fabric_cli.core import fab_constant, fab_logger, fab_state_config
 from fabric_cli.core.fab_auth import FabAuth
+from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.core.fab_types import uri_mapping
 from fabric_cli.core.hiearchy.fab_hiearchy import FabricElement, Item, Workspace
-from fabric_cli.utils import fab_ui as utils_ui
+from fabric_cli.errors import ErrorMessages
+from fabric_cli.utils import fab_ui
 
 COMMAND = "open"
 
@@ -44,11 +46,17 @@ def _open_item(args: Namespace, item: Item) -> None:
 
 # Utils
 def _open_in_browser(args: Namespace, url: str, name: str) -> None:
-    utils_ui.print_grey(f"Opening '{name}' in the web browser...")
-    utils_ui.print_output_format(args, message=f"{url}")
+    fab_ui.print_grey(f"Opening '{name}' in the web browser...")
+    fab_ui.print_output_format(args, message=f"{url}")
 
     if FabAuth()._get_auth_property(fab_constant.IDENTITY_TYPE) != "user":
-        fab_logger.log_error("Only supported with user authentication", COMMAND)
+        fab_ui.print_output_error(
+            FabricCLIError(
+                ErrorMessages.Auth.only_supported_with_user_authentication(),
+                fab_constant.ERROR_AUTHENTICATION_FAILED,
+            ),
+            command=COMMAND,
+        )
         return
     else:
         claims = FabAuth().get_token_claims(

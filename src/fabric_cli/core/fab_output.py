@@ -5,7 +5,7 @@ import json
 from argparse import Namespace
 from datetime import datetime
 from enum import Enum
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, cast
 
 from fabric_cli.core import fab_constant
 from fabric_cli.core.fab_exceptions import FabricCLIError
@@ -13,7 +13,7 @@ from fabric_cli.core.fab_exceptions import FabricCLIError
 
 class OutputStatus(str, Enum):
     Success = "Success"
-    Failure = "Failure "
+    Failure = "Failure"
 
 class OutputResult:
 
@@ -22,11 +22,13 @@ class OutputResult:
         data: Optional[Any],
         hidden_data: Optional[List[Any]],
         message: Optional[str],
+        error_code: Optional[str] = None,
     ):
         self._data = data if isinstance(data, list) else ([data] if data else None)
         self._hidden_data = (
             self._create_hidden_data(hidden_data) if hidden_data is not None else None
         )
+        self._error_code = error_code
         self._message = message
 
     @property
@@ -93,11 +95,6 @@ class FabricCLIOutput:
         """
         self._timestamp = datetime.utcnow().isoformat() + "Z"
         self._status = status
-        self._error_code = (
-            error_code or fab_constant.ERROR_UNEXPECTED_ERROR
-            if status == OutputStatus.Failure
-            else None
-        )
         self._command = command
         self._output_format_type = output_format_type
         self._show_headers = show_headers
@@ -106,6 +103,11 @@ class FabricCLIOutput:
             data=data,
             hidden_data=hidden_data,
             message=message,
+            error_code=(
+                error_code or fab_constant.ERROR_UNEXPECTED_ERROR
+                if status == OutputStatus.Failure
+                else None
+            ),
         )
 
     @property
@@ -133,16 +135,15 @@ class FabricCLIOutput:
 
     def _to_dict(self) -> Dict[str, Any]:
         # Explicitly build JSON structure
-        json_dict = {
+        json_dict: Dict[str, Any] = {
             "timestamp": self._timestamp,
             "status": self._status,
-            "result": self._result.to_dict(),
         }
-
-        if self._error_code is not None:
-            json_dict["error_code"] = self._error_code
 
         if self._command is not None:
             json_dict["command"] = self._command
+
+        # Add result as the last key
+        json_dict["result"] = self._result.to_dict()
 
         return json_dict

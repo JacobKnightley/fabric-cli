@@ -13,14 +13,10 @@ from logging.handlers import RotatingFileHandler
 import fabric_cli.core.fab_constant as fab_constant
 import fabric_cli.core.fab_state_config as fab_state_config
 import fabric_cli.utils.fab_ui as utils_ui
+from fabric_cli.core.fab_exceptions import FabricCLIError
 
 _logger_instance = None  # Singleton instance
 log_file_path = None  # Path to the current log file
-
-
-def log_error(message_or_exception, command=None):
-    """Print an error message."""
-    utils_ui.print_error(message_or_exception, command)
 
 
 def log_warning(message, command=None):

@@ -107,3 +107,7 @@ class AuthErrors:
     @staticmethod
     def cert_read_failed(error: str) -> str:
         return f"Failed to read certificate file: {error}"
+
+    @staticmethod
+    def only_supported_with_user_authentication() -> str:
+        return "This operation is only supported with user authentication"

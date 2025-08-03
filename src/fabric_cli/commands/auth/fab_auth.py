@@ -10,7 +10,7 @@ from fabric_cli.core.fab_context import Context
 from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.errors import ErrorMessages
 from fabric_cli.utils import fab_mem_store as utils_mem_store
-from fabric_cli.utils import fab_ui as utils_ui
+from fabric_cli.utils import fab_ui
 
 
 def init(args: Namespace) -> Any:
@@ -61,7 +61,7 @@ def init(args: Namespace) -> Any:
             Context().context = FabAuth().get_tenant()
             fab_state_config.init_defaults()
     else:
-        selected_auth = utils_ui.prompt_select_item(
+        selected_auth = fab_ui.prompt_select_item(
             "How would you like to authenticate Fabric CLI?", auth_options
         )
         # When user cancels the prompt, selected_auth will be None
@@ -81,50 +81,66 @@ def init(args: Namespace) -> Any:
                     "Ensure tenant setting is enabled for Service Principal auth"
                 )
 
-                tenant_id = utils_ui.prompt_ask("Enter tenant ID:")
+                tenant_id = fab_ui.prompt_ask("Enter tenant ID:")
                 if tenant_id is None:  # User pressed CTRL+C
                     return
 
                 if tenant_id.strip() == "":
-                    fab_logger.log_error(
-                        ErrorMessages.Auth.spn_auth_missing_tenant_id()
+                    fab_ui.print_output_error(
+                        FabricCLIError(
+                            ErrorMessages.Auth.spn_auth_missing_tenant_id(),
+                            fab_constant.ERROR_SPN_AUTH_MISSING,
+                        ),
+                        command=args.command,
                     )
                     return
 
-                client_id = utils_ui.prompt_ask("Enter client ID:")
+                client_id = fab_ui.prompt_ask("Enter client ID:")
                 if client_id is None:  # User pressed CTRL+C
                     return
 
                 if client_id.strip() == "":
-                    fab_logger.log_error(
-                        ErrorMessages.Auth.spn_auth_missing_client_id()
+                    fab_ui.print_output_error(
+                        FabricCLIError(
+                            ErrorMessages.Auth.spn_auth_missing_client_id(),
+                            fab_constant.ERROR_SPN_AUTH_MISSING,
+                        ),
+                        command=args.command,
                     )
                     return
 
                 if selected_auth == "Service principal authentication with certificate":
-                    cert_path = utils_ui.prompt_ask(
+                    cert_path = fab_ui.prompt_ask(
                         "Enter certificate path (PEM, PKCS12 formats):"
                     )
                     if cert_path is None:  # User pressed CTRL+C
                         return
 
                     if cert_path.strip() == "":
-                        fab_logger.log_error(
-                            ErrorMessages.Auth.spn_auth_missing_cert_path()
+                        fab_ui.print_output_error(
+                            FabricCLIError(
+                                ErrorMessages.Auth.spn_auth_missing_cert_path(),
+                                fab_constant.ERROR_SPN_AUTH_MISSING,
+                            ),
+                            command=args.command,
                         )
                         return
-                    cert_password = utils_ui.prompt_password(
+                    cert_password = fab_ui.prompt_password(
                         "Enter certificate password (optional):"
                     )
                 elif selected_auth == "Service principal authentication with secret":
                     cert_path = None
-                    client_secret = utils_ui.prompt_password("Enter client secret:")
+                    client_secret = fab_ui.prompt_password("Enter client secret:")
                     if client_secret is None:  # User pressed CTRL+C
                         return
 
                     if client_secret.strip() == "":
-                        fab_logger.log_error(
-                            ErrorMessages.Auth.spn_auth_missing_client_secret()
+                        fab_ui.print_output_error(
+                            FabricCLIError(
+                                ErrorMessages.Auth.spn_auth_missing_client_secret(),
+                                fab_constant.ERROR_SPN_AUTH_MISSING,
+                            ),
+                            command=args.command,
                         )
                         return
                 elif (
@@ -133,13 +149,17 @@ def init(args: Namespace) -> Any:
                 ):
                     cert_path = None
                     client_secret = None
-                    federated_token = utils_ui.prompt_password("Enter federated token:")
+                    federated_token = fab_ui.prompt_password("Enter federated token:")
                     if federated_token is None:  # User pressed CTRL+C
                         return
 
                     if federated_token.strip() == "":
-                        fab_logger.log_error(
-                            ErrorMessages.Auth.spn_auth_missing_federated_token()
+                        fab_ui.print_output_error(
+                            FabricCLIError(
+                                ErrorMessages.Auth.spn_auth_missing_federated_token(),
+                                fab_constant.ERROR_SPN_AUTH_MISSING,
+                            ),
+                            command=args.command,
                         )
                         return
 
@@ -161,7 +181,7 @@ def init(args: Namespace) -> Any:
                 fab_logger.log_warning(
                     "Ensure tenant setting is enabled for Service Principal auth"
                 )
-                client_id = utils_ui.prompt_ask(
+                client_id = fab_ui.prompt_ask(
                     "Enter client ID (only for User Assigned):"
                 )
 
@@ -189,7 +209,7 @@ def logout(args: Namespace) -> None:
     utils_mem_store.clear_caches()
     Context().reset_context()
 
-    utils_ui.print_output_format(args, message="Logged out of Fabric account")
+    fab_ui.print_output_format(args, message="Logged out of Fabric account")
 
 
 def status(args: Namespace) -> None:
@@ -248,7 +268,7 @@ def status(args: Namespace) -> None:
         else "✗ Not logged in to app.fabric.microsoft.com"
     )
 
-    utils_ui.print_grey(
+    fab_ui.print_grey(
         f"""{login_status}
   - Account: {upn} ({oid})
   - Tenant ID: {tid}

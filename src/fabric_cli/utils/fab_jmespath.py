@@ -6,7 +6,10 @@ from typing import Any, Optional
 
 import jmespath
 
-from fabric_cli.core import fab_logger
+from fabric_cli.core import fab_constant
+from fabric_cli.core.fab_exceptions import FabricCLIError
+from fabric_cli.errors import ErrorMessages
+from fabric_cli.utils import fab_ui
 
 # Redis and others built some custom functions
 # https://redis.io/docs/latest/integrate/redis-data-integration/reference/jmespath-custom-functions/
@@ -26,7 +29,12 @@ def search(data: Any, expression: str, verbose: Optional[bool] = False) -> str |
                 return _dumps(result, indent=2)
             return str(result)
         except Exception as e:
-            fab_logger.log_error("Not a valid jmespath query (https://jmespath.org)")
+            fab_ui.print_output_error(
+                FabricCLIError(
+                    ErrorMessages.Common.invalid_jmespath_query(),
+                    fab_constant.ERROR_INVALID_INPUT,
+                ),
+            )
             return None
 
 

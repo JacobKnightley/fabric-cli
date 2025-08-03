@@ -5,6 +5,8 @@ import os
 import re
 import sys
 
+from fabric_cli.core.fab_exceptions import FabricCLIError
+from fabric_cli.errors import ErrorMessages
 from fabric_cli.utils import fab_ui as utils_ui
 
 # Define a regular expression for valid domains with wildcards
@@ -18,7 +20,12 @@ def _validate_and_get_env_variable(env_var_name: str, default_value: str) -> str
     value = value.split("/")[0]  # Extract the domain part (before any path)
 
     if not VALID_DOMAIN_REGEX.match(value):
-        utils_ui.print_error(f"Invalid domain for '{env_var_name}'")
+        utils_ui.print_output_error(
+            FabricCLIError(
+                ErrorMessages.Common.invalid_domain(env_var_name),
+                status_code=ERROR_INVALID_INPUT,
+            ),
+        )
         sys.exit(1)
     return value
 
@@ -278,6 +285,9 @@ ERROR_NOT_SUPPORTED = "NotSupported"
 ERROR_OPERATION_CANCELLED = "LongRunningOperationCancelled"
 ERROR_OPERATION_FAILED = "LongRunningOperationFailed"
 ERROR_UNAUTHORIZED = "Unauthorized"
+ERROR_UNIVERSAL_SECURITY_DISABLED = "UniversalSecurityDisabled"
+ERROR_SPN_AUTH_MISSING = "ServicePrincipalAuthMissing"
+ERROR_JOB_FAILED = "JobFailed"
 
 # Exit codes
 EXIT_CODE_SUCCESS = 0

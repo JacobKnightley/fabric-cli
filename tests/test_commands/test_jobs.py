@@ -294,7 +294,7 @@ class TestJobs:
         item_factory,
         cli_executor,
         assert_fabric_cli_error,
-        mock_fab_logger_log_error,
+        mock_fab_ui_print_error,
     ):
         # Setup
         nb_path = os.path.join(
@@ -317,7 +317,7 @@ class TestJobs:
         )
 
         # Execute command
-        mock_fab_logger_log_error.reset_mock()
+        mock_fab_ui_print_error.reset_mock()
         cli_executor.exec_command(
             f"job run-sch {notebook.full_path} --type weekly --interval 19:43,22:00"
         )
@@ -329,7 +329,7 @@ class TestJobs:
         )
 
         # Execute command
-        mock_fab_logger_log_error.reset_mock()
+        mock_fab_ui_print_error.reset_mock()
         cli_executor.exec_command(
             f"job run-sch {notebook.full_path} --type cron --interval 19:43,22:00 --start 2024-12-15T09:00:00 --end 2024-12-16T09:00:00"
         )
@@ -341,7 +341,7 @@ class TestJobs:
         )
 
         # Execute command
-        mock_fab_logger_log_error.reset_mock()
+        mock_fab_ui_print_error.reset_mock()
         cli_executor.exec_command(
             f"job run-sch {notebook.full_path} --type cron --interval 10 --start 2024-12-1509:00 --end 2024-12-16T09:00:00"
         )
@@ -353,7 +353,7 @@ class TestJobs:
         )
 
         # Execute command
-        mock_fab_logger_log_error.reset_mock()
+        mock_fab_ui_print_error.reset_mock()
         cli_executor.exec_command(
             f"job run-sch {notebook.full_path} --type cron --interval 10 --start 15/12/2024T09:00:00 --end 2024-12-16T09:00:00"
         )
@@ -370,7 +370,7 @@ class TestJobs:
         cli_executor,
         assert_fabric_cli_error,
         mock_questionary_print,
-        mock_fab_logger_log_error,
+        mock_fab_ui_print_error,
     ):
         # Setup
         nb_path = os.path.join(
@@ -408,7 +408,7 @@ class TestJobs:
         )
 
         # Execute command
-        mock_fab_logger_log_error.reset_mock()
+        mock_fab_ui_print_error.reset_mock()
         cli_executor.exec_command(
             f"job run-update {notebook.full_path} --id {schedule_id} --type weekly --interval 19:43,22:00"
         )
@@ -420,7 +420,7 @@ class TestJobs:
         )
 
         # Execute command
-        mock_fab_logger_log_error.reset_mock()
+        mock_fab_ui_print_error.reset_mock()
         cli_executor.exec_command(
             f"job run-update {notebook.full_path} --id {schedule_id} --type cron --interval 19:43,22:00 --start 2024-12-15T09:00:00 --end 2024-12-16T09:00:00"
         )
@@ -432,7 +432,7 @@ class TestJobs:
         )
 
         # Execute command
-        mock_fab_logger_log_error.reset_mock()
+        mock_fab_ui_print_error.reset_mock()
         cli_executor.exec_command(
             f"job run-update {notebook.full_path} --id {schedule_id} --type cron --interval 10 --start 2024-12-1509:00 --end 2024-12-16T09:00:00"
         )
@@ -444,7 +444,7 @@ class TestJobs:
         )
 
         # Execute command
-        mock_fab_logger_log_error.reset_mock()
+        mock_fab_ui_print_error.reset_mock()
         cli_executor.exec_command(
             f"job run-update {notebook.full_path} --id {schedule_id} --type cron --interval 10 --start 15/12/2024T09:00:00 --end 2024-12-16T09:00:00"
         )
@@ -637,7 +637,7 @@ class TestJobs:
         item_factory,
         cli_executor,
         assert_fabric_cli_error,
-        mock_fab_logger_log_error,
+        mock_fab_ui_print_error,
     ):
         # Setup
         lakehouse = item_factory(ItemType.LAKEHOUSE)
@@ -675,7 +675,7 @@ class TestJobs:
 
         # Execute command
         _params = ["int_param:int=string_value"]
-        mock_fab_logger_log_error.reset_mock()
+        mock_fab_ui_print_error.reset_mock()
         cli_executor.exec_command(
             f"job run {notebook.full_path} --params {','.join(_params)}"
         )
@@ -711,7 +711,7 @@ class TestJobs:
 
         # Execute command
         _params = ["string_param:string=new_value", "wrong_param:nonvalid=10"]
-        mock_fab_logger_log_error.reset_mock()
+        mock_fab_ui_print_error.reset_mock()
         cli_executor.exec_command(
             f"job run {pipeline.full_path} --params {','.join(_params)}"
         )
@@ -725,7 +725,7 @@ class TestJobs:
         # Unformatted json object
         # Execute command
         _params = ['obj_param:object={"key":{"key":2},"key":"value"']
-        mock_fab_logger_log_error.reset_mock()
+        mock_fab_ui_print_error.reset_mock()
         cli_executor.exec_command(
             f"job run {pipeline.full_path} --params {','.join(_params)}"
         )

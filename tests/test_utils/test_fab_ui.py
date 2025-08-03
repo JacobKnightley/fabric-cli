@@ -20,7 +20,7 @@ class OutputType(Enum):
     STDERR = "stderr"
 
 
-def verify_output(capsys: pytest.CaptureFixture, output_type: OutputType) -> None:
+def verify_output_stream(capsys: pytest.CaptureFixture, output_type: OutputType) -> None:
     """Helper to verify output appears in the correct stream.
 
     Args:
@@ -55,7 +55,7 @@ def test_print_success(capsys):
 
     test_msg = "Hello from standard print"
     ui.print(test_msg)
-    verify_output(capsys, OutputType.STDOUT)
+    verify_output_stream(capsys, OutputType.STDOUT)
 
 
 @pytest.mark.skipif(
@@ -69,7 +69,7 @@ def test_print_fabric_success(capsys):
 
     test_msg = "In color fabric text"
     ui.print_fabric(test_msg)
-    verify_output(capsys, OutputType.STDOUT)
+    verify_output_stream(capsys, OutputType.STDOUT)
 
 
 @pytest.mark.skipif(
@@ -81,12 +81,12 @@ def test_print_grey_success(capsys):
 
     test_msg = "Standard grey output"
     ui.print_grey(test_msg, to_stderr=False)
-    verify_output(capsys, OutputType.STDOUT)
+    verify_output_stream(capsys, OutputType.STDOUT)
 
     # Test stderr
     stderr_msg = "Grey output to stderr"
     ui.print_grey(stderr_msg)
-    verify_output(capsys, OutputType.STDERR)
+    verify_output_stream(capsys, OutputType.STDERR)
 
 
 def test_print_done_success(capsys):
@@ -96,11 +96,11 @@ def test_print_done_success(capsys):
 
     # Test HTML escaping
     ui.print_done("alert('test')")
-    verify_output(capsys, OutputType.STDOUT)
+    verify_output_stream(capsys, OutputType.STDOUT)
 
     # Test regular message
     ui.print_done("Operation completed")
-    verify_output(capsys, OutputType.STDOUT)
+    verify_output_stream(capsys, OutputType.STDOUT)
 
 
 def test_print_warning_success(capsys):
@@ -110,33 +110,29 @@ def test_print_warning_success(capsys):
 
     # Test HTML escaping
     ui.print_warning("alert('test')")
-    verify_output(capsys, OutputType.STDERR)
+    verify_output_stream(capsys, OutputType.STDERR)
 
     # Test with command
     ui.print_warning("warning message", command="test-cmd")
-    verify_output(capsys, OutputType.STDERR)
-
+    verify_output_stream(capsys, OutputType.STDERR)
 
 def test_print_error_success(capsys):
     """Test error function (stdout with HTML escaping)."""
-    with pytest.raises(AttributeError):
-        ui.print_error(None)
-
     # Test HTML escaping
-    ui.print_error("alert('test')")
-    verify_output(capsys, OutputType.STDOUT)
+    ui._print_error_format_text("alert('test')")
+    verify_output_stream(capsys, OutputType.STDOUT)
 
     # Test with command
-    ui.print_error("error message", command="test-cmd")
-    verify_output(capsys, OutputType.STDOUT)
+    ui._print_error_format_text("error message", command="test-cmd")
+    verify_output_stream(capsys, OutputType.STDOUT)
 
     # Test with FabricCLIError
     custom_error = FabricCLIError("error", fab_constant.ERROR_ALREADY_EXISTS)
-    ui.print_error(custom_error)
-    verify_output(capsys, OutputType.STDOUT)
+    ui._print_error_format_text(custom_error)
+    verify_output_stream(capsys, OutputType.STDOUT)
 
-    ui.print_error(custom_error, command="test-cmd")
-    verify_output(capsys, OutputType.STDOUT)
+    ui._print_error_format_text(custom_error, command="test-cmd")
+    verify_output_stream(capsys, OutputType.STDOUT)
 
 
 def test_print_info_success(capsys):
@@ -146,26 +142,26 @@ def test_print_info_success(capsys):
 
     # Test HTML escaping
     ui.print_info("alert")
-    verify_output(capsys, OutputType.STDERR)
+    verify_output_stream(capsys, OutputType.STDERR)
 
     # Test with command
     ui.print_info("info message", command="test-cmd")
-    verify_output(capsys, OutputType.STDERR)
+    verify_output_stream(capsys, OutputType.STDERR)
 
 
 def test_print_progress_success(capsys):
     """Test progress function (always writes to stderr)."""
     # Test with just text
     ui.print_progress("Processing files")
-    verify_output(capsys, OutputType.STDERR)
+    verify_output_stream(capsys, OutputType.STDERR)
 
     # Test with progress percentage
     ui.print_progress("Uploading", progress=75)
-    verify_output(capsys, OutputType.STDERR)
+    verify_output_stream(capsys, OutputType.STDERR)
 
     # Test with None
     ui.print_progress(None)
-    verify_output(capsys, OutputType.STDERR)
+    verify_output_stream(capsys, OutputType.STDERR)
 
 
 def test_display_help_success(capsys):
@@ -181,18 +177,18 @@ def test_display_help_success(capsys):
 
     # Test with regular commands
     ui.display_help(commands)
-    verify_output(capsys, OutputType.STDOUT)
+    verify_output_stream(capsys, OutputType.STDOUT)
 
     # Test with custom header
     ui.display_help(commands, custom_header=fab_constant.COMMAND_TABLES_DESCRIPTION)
-    verify_output(capsys, OutputType.STDOUT)
+    verify_output_stream(capsys, OutputType.STDOUT)
 
     # Test edge cases
     ui.display_help([])
-    verify_output(capsys, OutputType.STDOUT)
+    verify_output_stream(capsys, OutputType.STDOUT)
 
     ui.display_help(None)
-    verify_output(capsys, OutputType.STDOUT)
+    verify_output_stream(capsys, OutputType.STDOUT)
 
 
 def test_print_api_response_success(capsys):
@@ -204,12 +200,12 @@ def test_print_api_response_success(capsys):
     _payload.headers = {"header": "value"}
 
     ui.print_api_response(_payload)
-    verify_output(capsys, OutputType.STDOUT)
+    verify_output_stream(capsys, OutputType.STDOUT)
 
     # Test with string payload
     _payload_str = "guid"
     ui.print_api_response(_payload_str)
-    verify_output(capsys, OutputType.STDOUT)
+    verify_output_stream(capsys, OutputType.STDOUT)
 
 
 def test_print_entries_unix_style_success(capsys):
@@ -220,46 +216,54 @@ def test_print_entries_unix_style_success(capsys):
 
     # Test with header
     ui.print_entries_unix_style(entries, fields, header=True)
-    verify_output(capsys, OutputType.STDOUT)
+    verify_output_stream(capsys, OutputType.STDOUT)
 
     # Test without header
     ui.print_entries_unix_style(entries, fields, header=False)
-    verify_output(capsys, OutputType.STDOUT)
+    verify_output_stream(capsys, OutputType.STDOUT)
 
     # Test empty entries
     entries = []
     ui.print_entries_unix_style(entries, fields, header=True)
-    verify_output(capsys, OutputType.STDOUT)
+    verify_output_stream(capsys, OutputType.STDOUT)
 
 
-def test_print_error_format_text_success(mock_fab_set_state_config, capsys):
+def test_print_error_format_text_to_stdout_success(mock_fab_set_state_config, capsys):
     # Setup
     mock_fab_set_state_config(constant.FAB_OUTPUT_FORMAT, "text")
 
     err = FabricCLIError("print error format text", fab_constant.ERROR_NOT_SUPPORTED)
 
-    ui.print_error_format(err, command="command")
+    ui.print_output_error(err, command="command")
 
-    verify_output(capsys, OutputType.STDOUT)
+    verify_output_stream(capsys, OutputType.STDOUT)
 
 
-def test_print_error_format_json_success(
+def test_print_error_format_json_to_stdout_success(
     mock_questionary_print, mock_fab_set_state_config
 ):
     """Test error format in JSON mode (verifies both JSON structure and output stream)."""
-    # Set output format to json
     mock_fab_set_state_config(constant.FAB_OUTPUT_FORMAT, "json")
     err = FabricCLIError("print error format json", fab_constant.ERROR_NOT_SUPPORTED)
-    ui.print_error_format(err, command="command")
+    ui.print_output_error(err, command="command")
 
     output = json.loads(mock_questionary_print.mock_calls[0].args[0])
 
     # Check base level fields
     assert output["status"] == OutputStatus.Failure
-    assert output["error_code"] == fab_constant.ERROR_NOT_SUPPORTED
     assert output["command"] == "command"
-    # Check message in result
     assert output["result"]["message"] == "print error format json"
+    assert output["result"]["error_code"] == fab_constant.ERROR_NOT_SUPPORTED
+
+
+def test_print_error_format_text_success(mock_fab_set_state_config, capsys):
+    """Test error format in text mode (verifies both text structure and output stream)."""
+    mock_fab_set_state_config(constant.FAB_OUTPUT_FORMAT, "text")
+    err = FabricCLIError("print error format text", fab_constant.ERROR_NOT_SUPPORTED)
+    ui.print_output_error(err, command="test-command")
+
+    output = capsys.readouterr().out
+    assert "x test-command: [NotSupported] print error format text" in output
 
 
 def test_print_error_format_json_output_in_stdout(mock_fab_set_state_config, capsys):
@@ -267,9 +271,9 @@ def test_print_error_format_json_output_in_stdout(mock_fab_set_state_config, cap
     # Set output format to json
     mock_fab_set_state_config(constant.FAB_OUTPUT_FORMAT, "json")
     err = FabricCLIError("print error format json", fab_constant.ERROR_NOT_SUPPORTED)
-    ui.print_error_format(err, command="command")
+    ui.print_output_error(err, command="command")
 
-    verify_output(capsys, OutputType.STDOUT)
+    verify_output_stream(capsys, OutputType.STDOUT)
 
 
 def test_print_error_format_failure(mock_fab_set_state_config):
@@ -277,7 +281,7 @@ def test_print_error_format_failure(mock_fab_set_state_config):
     mock_fab_set_state_config(constant.FAB_OUTPUT_FORMAT, "test")
     err = FabricCLIError("error", fab_constant.ERROR_ALREADY_EXISTS)
     with pytest.raises(FabricCLIError) as ex:
-        ui.print_error_format(err, command="command")
+        ui.print_output_error(err, command="command")
     ex.value.message == "Output format test not supported"
     ex.value.status_code == fab_constant.ERROR_NOT_SUPPORTED
 
@@ -363,7 +367,7 @@ def test_print_output_format_json_print_to_stdout_success(
     ui.print_output_format(output_mock)
 
     # Verify output streams
-    verify_output(capsys, OutputType.STDOUT)
+    verify_output_stream(capsys, OutputType.STDOUT)
 
 
 def test_print_output_format_text_success(
@@ -437,7 +441,7 @@ def test_print_output_format_text_print_to_stdout_success(
         show_headers=True,
     )
     # Verify text result is printed to stdout
-    verify_output(capsys, OutputType.STDOUT)
+    verify_output_stream(capsys, OutputType.STDOUT)
 
 
 def test_print_output_format_with_F_flag(

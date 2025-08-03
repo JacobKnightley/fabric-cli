@@ -182,10 +182,10 @@ def set_test_user_agent(monkeypatch):
 
 
 @pytest.fixture()
-def assert_fabric_cli_error(mock_fab_logger_log_error):
+def assert_fabric_cli_error(mock_fab_ui_print_error):
     """
     Fixture to assert that a FabricCLIError is raised with the expected error code and message.
-    Automatically includes mock_fab_logger_log_error.
+    Automatically includes mock_fab_ui_print_error.
     """
 
     def _assert_fabric_cli_error(expected_error_code: str, expected_message=None):
@@ -196,8 +196,8 @@ def assert_fabric_cli_error(mock_fab_logger_log_error):
             expected_error_code (str): The expected error code
             expected_message (str, optional): The expected error message. Can be exact match or regex pattern.
         """
-        mock_fab_logger_log_error.assert_called()
-        error_call = mock_fab_logger_log_error.mock_calls[0]
+        mock_fab_ui_print_error.assert_called()
+        error_call = mock_fab_ui_print_error.mock_calls[0]
         assert isinstance(error_call.args[0], FabricCLIError)
         assert error_call.args[0].status_code == expected_error_code
         assert (
@@ -558,8 +558,8 @@ def mock_print_grey():
 
 
 @pytest.fixture
-def mock_fab_logger_log_error():
-    with patch("fabric_cli.core.fab_logger.log_error") as mock:
+def mock_fab_ui_print_error():
+    with patch("fabric_cli.utils.fab_ui.print_output_error") as mock:
         yield mock
 
 

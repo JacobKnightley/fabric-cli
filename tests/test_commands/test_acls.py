@@ -165,7 +165,7 @@ class TestACLs:
         self,
         virtual_workspace_item_factory,
         mock_questionary_print,
-        mock_fab_logger_log_error,
+        mock_fab_ui_print_error,
         cli_executor: CLIExecutor,
     ):
         # Setup
@@ -178,13 +178,13 @@ class TestACLs:
         cli_executor.exec_command(f"acl get {domain.full_path}")
 
         # Assert
-        _validate_unsupported_command_failure(mock_fab_logger_log_error, "get")
+        _validate_unsupported_command_failure(mock_fab_ui_print_error, "get")
 
     # endregion
     def test_acls_get_onelake_failure(
         self,
         item_factory,
-        mock_fab_logger_log_error,
+        mock_fab_ui_print_error,
         cli_executor: CLIExecutor,
     ):
         # Setup
@@ -194,10 +194,10 @@ class TestACLs:
         cli_executor.exec_command(f"acl get {lakehouse.full_path}/Files")
 
         # Assert
-        mock_fab_logger_log_error.assert_called()
+        mock_fab_ui_print_error.assert_called()
         assert any(
-            "Universal security disabled" in call.args[0]
-            for call in mock_fab_logger_log_error.mock_calls
+            f"Universal security is disabled for '{lakehouse.name}'" in call.args[0].message
+            for call in mock_fab_ui_print_error.mock_calls
         )
 
     # endregion
@@ -360,7 +360,7 @@ class TestACLs:
     def test_acls_ls_onelake_failure(
         self,
         item_factory,
-        mock_fab_logger_log_error,
+        mock_fab_ui_print_error,
         cli_executor: CLIExecutor,
     ):
         # Setup
@@ -370,17 +370,17 @@ class TestACLs:
         cli_executor.exec_command(f"acl ls {lakehouse.full_path}/Files")
 
         # Assert
-        mock_fab_logger_log_error.assert_called()
+        mock_fab_ui_print_error.assert_called()
         assert any(
-            "Universal security disabled" in call.args[0]
-            for call in mock_fab_logger_log_error.mock_calls
+            f"Universal security is disabled for '{lakehouse.name}'" in call.args[0].message
+            for call in mock_fab_ui_print_error.mock_calls
         )
 
     def test_acls_ls_vws_not_supported_type_failure(
         self,
         virtual_workspace_item_factory,
         mock_questionary_print,
-        mock_fab_logger_log_error,
+        mock_fab_ui_print_error,
         cli_executor: CLIExecutor,
     ):
         # Setup
@@ -394,7 +394,7 @@ class TestACLs:
         cli_executor.exec_command(f"acl {acl_command_os} {domain.full_path}")
 
         # Assert
-        _validate_unsupported_command_failure(mock_fab_logger_log_error, acl_command_os)
+        _validate_unsupported_command_failure(mock_fab_ui_print_error, acl_command_os)
 
     # endregion
 
@@ -502,7 +502,7 @@ class TestACLs:
         mock_questionary_confirm.assert_called()
 
     def test_acls_set_workspace_invalid_identity_failure(
-        self, workspace, mock_fab_logger_log_error, cli_executor: CLIExecutor
+        self, workspace, mock_fab_ui_print_error, cli_executor: CLIExecutor
     ):
         # Setup
         sp_id = str(uuid.uuid4())
@@ -513,10 +513,10 @@ class TestACLs:
         )
 
         # Assert
-        _validate_invalid_identity_failure(mock_fab_logger_log_error, sp_id)
+        _validate_invalid_identity_failure(mock_fab_ui_print_error, sp_id)
 
     def test_acls_set_workspace_invalid_role_failure(
-        self, workspace, mock_fab_logger_log_error, cli_executor: CLIExecutor
+        self, workspace, mock_fab_ui_print_error, cli_executor: CLIExecutor
     ):
         # Setup
         user = get_static_data().user.id
@@ -529,7 +529,7 @@ class TestACLs:
 
         # Assert
         _validate_invalid_role_failure(
-            mock_fab_logger_log_error, invalid_role, "workspace"
+            mock_fab_ui_print_error, invalid_role, "workspace"
         )
 
     def test_acls_set_connection_without_force_success(
@@ -646,7 +646,7 @@ class TestACLs:
     def test_acls_set_connection_invalid_role_failure(
         self,
         virtual_workspace_item_factory,
-        mock_fab_logger_log_error,
+        mock_fab_ui_print_error,
         cli_executor: CLIExecutor,
     ):
         # Setup
@@ -661,13 +661,13 @@ class TestACLs:
 
         # Assert
         _validate_invalid_role_failure(
-            mock_fab_logger_log_error, invalid_role, "connection"
+            mock_fab_ui_print_error, invalid_role, "connection"
         )
 
     def test_acls_set_connection_invalid_identity_failure(
         self,
         virtual_workspace_item_factory,
-        mock_fab_logger_log_error,
+        mock_fab_ui_print_error,
         cli_executor: CLIExecutor,
     ):
         # Setup
@@ -681,7 +681,7 @@ class TestACLs:
         )
 
         # Assert
-        _validate_invalid_identity_failure(mock_fab_logger_log_error, invalid_identity)
+        _validate_invalid_identity_failure(mock_fab_ui_print_error, invalid_identity)
 
     def test_acls_set_gateway_without_force_success(
         self,
@@ -793,7 +793,7 @@ class TestACLs:
     def test_acls_set_gateway_invalid_role_failure(
         self,
         virtual_workspace_item_factory,
-        mock_fab_logger_log_error,
+        mock_fab_ui_print_error,
         cli_executor: CLIExecutor,
     ):
         # Setup
@@ -807,14 +807,12 @@ class TestACLs:
         )
 
         # Assert
-        _validate_invalid_role_failure(
-            mock_fab_logger_log_error, invalid_role, "gateway"
-        )
+        _validate_invalid_role_failure(mock_fab_ui_print_error, invalid_role, "gateway")
 
     def test_acls_set_gateway_invalid_identity_failure(
         self,
         virtual_workspace_item_factory,
-        mock_fab_logger_log_error,
+        mock_fab_ui_print_error,
         cli_executor: CLIExecutor,
     ):
         # Setup
@@ -828,7 +826,7 @@ class TestACLs:
         )
 
         # Assert
-        _validate_invalid_identity_failure(mock_fab_logger_log_error, invalid_identity)
+        _validate_invalid_identity_failure(mock_fab_ui_print_error, invalid_identity)
 
     # endregion
 
@@ -881,7 +879,7 @@ class TestACLs:
         )
 
     def test_acls_rm_workspace_invalid_identity_failure(
-        self, workspace, mock_fab_logger_log_error, cli_executor: CLIExecutor
+        self, workspace, mock_fab_ui_print_error, cli_executor: CLIExecutor
     ):
         # Setup
         sp_id = str(uuid.uuid4())
@@ -892,8 +890,8 @@ class TestACLs:
         )
 
         # Assert
-        mock_fab_logger_log_error.assert_called()
-        error_call = mock_fab_logger_log_error.mock_calls[0]
+        mock_fab_ui_print_error.assert_called()
+        error_call = mock_fab_ui_print_error.mock_calls[0]
         assert isinstance(error_call.args[0], FabricCLIError)
         assert error_call.args[0].status_code == constant.ERROR_NOT_FOUND
 
@@ -962,7 +960,7 @@ class TestACLs:
     def test_acls_rm_connection_invalid_identity_failure(
         self,
         virtual_workspace_item_factory,
-        mock_fab_logger_log_error,
+        mock_fab_ui_print_error,
         cli_executor: CLIExecutor,
     ):
         # Setup
@@ -975,7 +973,7 @@ class TestACLs:
         )
 
         # Assert
-        _validate_invalid_identity_failure(mock_fab_logger_log_error, invalid_identity)
+        _validate_invalid_identity_failure(mock_fab_ui_print_error, invalid_identity)
 
     def test_acls_rm_gateway_user_success(
         self,
@@ -1044,7 +1042,7 @@ class TestACLs:
     def test_acls_rm_gateway_invalid_identity_failure(
         self,
         virtual_workspace_item_factory,
-        mock_fab_logger_log_error,
+        mock_fab_ui_print_error,
         cli_executor: CLIExecutor,
     ):
         # Setup
@@ -1057,7 +1055,7 @@ class TestACLs:
         )
 
         # Assert
-        _validate_invalid_identity_failure(mock_fab_logger_log_error, invalid_identity)
+        _validate_invalid_identity_failure(mock_fab_ui_print_error, invalid_identity)
 
     # endregion
 
@@ -1084,21 +1082,21 @@ def acls_ls_vws_assestion(mock_questionary_print, long=False):
         )
 
 
-def _validate_invalid_identity_failure(mock_fab_logger_log_error, invalid_identity):
+def _validate_invalid_identity_failure(mock_fab_ui_print_error, invalid_identity):
     """Validates that an invalid identity error was logged correctly."""
-    mock_fab_logger_log_error.assert_called()
-    error_call = mock_fab_logger_log_error.mock_calls[0]
+    mock_fab_ui_print_error.assert_called()
+    error_call = mock_fab_ui_print_error.mock_calls[0]
     assert isinstance(error_call.args[0], FabricCLIError)
     assert error_call.args[0].status_code == constant.ERROR_NOT_FOUND
     assert f"'{invalid_identity}' identity not found" in error_call.args[0].message
 
 
 def _validate_invalid_role_failure(
-    mock_fab_logger_log_error, invalid_role, resource_type
+    mock_fab_ui_print_error, invalid_role, resource_type
 ):
     """Validates that an invalid role error was logged correctly."""
-    mock_fab_logger_log_error.assert_called()
-    error_call = mock_fab_logger_log_error.mock_calls[0]
+    mock_fab_ui_print_error.assert_called()
+    error_call = mock_fab_ui_print_error.mock_calls[0]
     assert isinstance(error_call.args[0], FabricCLIError)
     assert error_call.args[0].status_code == constant.ERROR_INVALID_INPUT
     assert (
@@ -1106,14 +1104,12 @@ def _validate_invalid_role_failure(
         in error_call.args[0].message
     )
 
-
-def _validate_unsupported_command_failure(mock_fab_logger_log_error, command):
+def _validate_unsupported_command_failure(mock_fab_ui_print_error, command):
     """Validates that an unsupported command error was logged correctly."""
-    mock_fab_logger_log_error.assert_called()
-    error_call = mock_fab_logger_log_error.mock_calls[0]
-    assert isinstance(error_call.args[0], FabricCLIError)
-    assert error_call.args[0].status_code == constant.ERROR_UNSUPPORTED_COMMAND
+    mock_fab_ui_print_error.assert_called()
+    error_call = mock_fab_ui_print_error.mock_calls[0]
     assert f"not supported for command 'acl {command}'" in error_call.args[0].message
+    assert error_call.args[0].status_code == constant.ERROR_UNSUPPORTED_COMMAND
 
 
 def _validate_role_added(

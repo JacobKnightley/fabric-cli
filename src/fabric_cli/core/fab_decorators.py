@@ -11,6 +11,7 @@ from fabric_cli.core.fab_constant import (
 )
 from fabric_cli.core.fab_context import Context
 from fabric_cli.core.fab_exceptions import FabricCLIError
+from fabric_cli.utils import fab_ui
 
 
 def handle_exceptions():
@@ -25,7 +26,7 @@ def handle_exceptions():
             try:
                 return func(*args, **kwargs)
             except FabricCLIError as e:
-                fab_logger.log_error(e, args[0].command_path)
+                fab_ui.print_output_error(e, args[0].command_path)
                 # If the error is an unauthorized error, return 4
                 if e.status_code == ERROR_UNAUTHORIZED:
                     return EXIT_CODE_AUTHORIZATION_REQUIRED

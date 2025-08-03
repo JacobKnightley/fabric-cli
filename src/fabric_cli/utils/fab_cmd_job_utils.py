@@ -12,7 +12,8 @@ from fabric_cli.core import fab_constant, fab_logger
 from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.core.fab_types import FabricJobType
 from fabric_cli.core.hiearchy.fab_hiearchy import Item
-from fabric_cli.utils import fab_ui as utils_ui
+from fabric_cli.errors import ErrorMessages
+from fabric_cli.utils import fab_ui
 
 
 def add_item_props_to_args(args: Namespace, context: Item) -> None:
@@ -74,9 +75,9 @@ def wait_for_job_completion(
 
             # Available statuses are: NotStarted, InProgress, Completed, Deduped, Failed, Cancelled
             if status in ["Completed", "Cancelled", "Deduped"]:
-                utils_ui.print_progress(f"Job instance status: {status}")
+                fab_ui.print_progress(f"Job instance status: {status}")
                 if status == "Completed":
-                    utils_ui.print_output_format(
+                    fab_ui.print_output_format(
                         args, message=f"Job instance '{job_ins_id}' completed"
                     )
                 else:
@@ -85,21 +86,23 @@ def wait_for_job_completion(
                     )
                 return
             elif status == "Failed":
-                fab_logger.log_error(f"Job instance '{job_ins_id}' Failed")
-                utils_ui.print_entries_unix_style(
-                    [content], content.keys(), header=True
+                fab_ui.print_output_error(
+                    FabricCLIError(
+                        ErrorMessages.Common.job_instance_failed(job_ins_id),
+                        fab_constant.ERROR_JOB_FAILED,
+                    ),
+                    command=args.command_path,
                 )
+                fab_ui.print_entries_unix_style([content], content.keys(), header=True)
                 return
             elif status in ["NotStarted", "InProgress"]:
-                utils_ui.print_progress(f"Job instance status: {status}")
+                fab_ui.print_progress(f"Job instance status: {status}")
 
             else:
                 fab_logger.log_warning(
                     f"Job instance '{job_ins_id}' unknown status: {status}"
                 )
-                utils_ui.print_entries_unix_style(
-                    [content], content.keys(), header=True
-                )
+                fab_ui.print_entries_unix_style([content], content.keys(), header=True)
                 return
         attempts += 1
 

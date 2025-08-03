@@ -10,6 +10,7 @@ import argcomplete
 from fabric_cli.commands.auth import fab_auth as login
 from fabric_cli.core import fab_constant, fab_logger, fab_state_config
 from fabric_cli.core.fab_commands import Command
+from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.parsers import fab_acls_parser as acls_parser
 from fabric_cli.parsers import fab_api_parser as api_parser
 from fabric_cli.parsers import fab_auth_parser as auth_parser
@@ -294,10 +295,17 @@ def main():
             utils_ui.display_help(COMMANDS)
 
     except KeyboardInterrupt:
-        utils_ui.print_error("Operation cancelled")
+        utils_ui.print_output_error(
+            FabricCLIError(
+                "Operation cancelled",
+                fab_constant.ERROR_OPERATION_CANCELLED,
+            )
+        )
         sys.exit(fab_constant.EXIT_CODE_CANCELLED_OR_MISUSE_BUILTINS)
-    except Exception as e:
-        utils_ui.print_error(str(e))
+    except Exception as err:
+        utils_ui.print_output_error(
+            FabricCLIError(err.args[0], fab_constant.ERROR_UNEXPECTED_ERROR)
+        )
         sys.exit(fab_constant.EXIT_CODE_ERROR)
 
 

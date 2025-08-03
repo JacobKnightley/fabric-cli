@@ -8,6 +8,14 @@ from typing import Optional
 class CommonErrors:
 
     @staticmethod
+    def invalid_jmespath_query() -> str:
+        return f"Invalid jmespath query (https://jmespath.org)"
+
+    @staticmethod
+    def invalid_domain(domain: str) -> str:
+        return f"Invalid domain for '{domain}'"
+
+    @staticmethod
     def invalid_result_format() -> str:
         return f"Invalid result format provided - can't be None or empty"
 
@@ -86,8 +94,6 @@ class CommonErrors:
         base_msg = f"The JSON content is invalid: {content}"
         return f"{base_msg}. Error: {error}" if error else f"{base_msg}"
 
-
-
     @staticmethod
     def resource_not_found(resource: Optional[dict] = None) -> str:
         return (
@@ -95,8 +101,6 @@ class CommonErrors:
             if resource
             else "The requested resource could not be found"
         )
-
-
 
     @staticmethod
     def json_decode_error(error: str) -> str:
@@ -139,6 +143,14 @@ class CommonErrors:
     @staticmethod
     def folder_not_found(folder_name: str) -> str:
         return f"Folder '{folder_name}' not found"
+
+    @staticmethod
+    def universal_security_disabled(name: str) -> str:
+        return f"Universal security is disabled for '{name}'"
+
+    @staticmethod
+    def job_instance_failed(job_id: str) -> str:
+        return f"Job instance '{job_id}' Failed"
 
     @staticmethod
     def file_not_accessible(file_path: str) -> str:

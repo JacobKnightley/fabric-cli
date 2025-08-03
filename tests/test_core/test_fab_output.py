@@ -133,6 +133,7 @@ def test_fabric_cli_output_format_type_success():
     output = FabricCLIOutput()
     assert output.output_format_type is None
 
+
 def test_fabric_cli_output_error_handling_success():
     """Test error handling is successful with different status conditions."""
     # Test with failed status and error code
@@ -144,7 +145,7 @@ def test_fabric_cli_output_error_handling_success():
 
     json_output = json.loads(output.to_json())
     assert json_output["status"] == OutputStatus.Failure
-    assert json_output["error_code"] == "TEST_ERROR"
+    assert json_output["result"]["error_code"] == "TEST_ERROR"
     assert json_output["result"]["message"] == "Test error message"
 
     # Test error code not present in success status
@@ -162,4 +163,4 @@ def test_fabric_cli_output_error_handling_success():
     )
 
     json_output = json.loads(output.to_json())
-    assert json_output["error_code"] == "UnexpectedError"
+    assert json_output["result"]["error_code"] == "UnexpectedError"

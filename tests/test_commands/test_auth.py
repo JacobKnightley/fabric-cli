@@ -62,7 +62,7 @@ class TestAuth:
         self,
         mock_fab_auth,
         mock_fab_logger_log_warning,
-        mock_fab_logger_log_error,
+        mock_fab_ui_print_error,
     ):
         # Arrange
         def mock_prompt_ask(ask):
@@ -89,18 +89,23 @@ class TestAuth:
             # Assert
             assert result is None
             mock_fab_logger_log_warning.assert_called_once()
-            mock_fab_logger_log_error.assert_called_once()
+            mock_fab_ui_print_error.assert_called_once()
             assert (
-                mock_fab_logger_log_error.call_args[0][0]
+                mock_fab_ui_print_error.call_args[0][0].message
                 == ErrorMessages.Auth.spn_auth_missing_client_secret()
             )
+            assert (
+                mock_fab_ui_print_error.call_args[0][0].status_code
+                == fab_constant.ERROR_SPN_AUTH_MISSING
+            )
+
             assert_fab_auth_not_called(mock_fab_auth)
 
     def test_init_with_spn_no_client_secret_ctrlc(
         self,
         mock_fab_auth,
         mock_fab_logger_log_warning,
-        mock_fab_logger_log_error,
+        mock_fab_ui_print_error,
         capsys,
     ):
         # Arrange
@@ -130,7 +135,7 @@ class TestAuth:
             # Assert
             assert result is None
             mock_fab_logger_log_warning.assert_called_once()
-            mock_fab_logger_log_error.assert_not_called()  # No error message for CTRL+C
+            mock_fab_ui_print_error.assert_not_called()  # No error message for CTRL+C
             assert_fab_auth_not_called(mock_fab_auth)
             assert_prompt_cancelled(capsys)
 
@@ -226,7 +231,7 @@ class TestAuth:
         self,
         mock_fab_auth,
         mock_fab_logger_log_warning,
-        mock_fab_logger_log_error,
+        mock_fab_ui_print_error,
     ):
         # Arrange
         def mock_prompt_ask(ask):
@@ -256,10 +261,14 @@ class TestAuth:
             # Assert
             assert result is None
             mock_fab_logger_log_warning.assert_called_once()
-            mock_fab_logger_log_error.assert_called_once()
+            mock_fab_ui_print_error.assert_called_once()
             assert (
-                mock_fab_logger_log_error.call_args[0][0]
+                mock_fab_ui_print_error.call_args[0][0].message
                 == ErrorMessages.Auth.spn_auth_missing_federated_token()
+            )
+            assert (
+                mock_fab_ui_print_error.call_args[0][0].status_code
+                == fab_constant.ERROR_SPN_AUTH_MISSING
             )
             assert_fab_auth_not_called(mock_fab_auth)
 
@@ -267,7 +276,7 @@ class TestAuth:
         self,
         mock_fab_auth,
         mock_fab_logger_log_warning,
-        mock_fab_logger_log_error,
+        mock_fab_ui_print_error,
         capsys,
     ):
         # Arrange
@@ -298,7 +307,7 @@ class TestAuth:
             # Assert
             assert result is None
             mock_fab_logger_log_warning.assert_called_once()
-            mock_fab_logger_log_error.assert_not_called()  # No error message for CTRL+C
+            mock_fab_ui_print_error.assert_not_called()  # No error message for CTRL+C
             assert_fab_auth_not_called(mock_fab_auth)
             assert_prompt_cancelled(capsys)
 
@@ -364,7 +373,7 @@ class TestAuth:
         self,
         mock_fab_auth,
         mock_fab_logger_log_warning,
-        mock_fab_logger_log_error,
+        mock_fab_ui_print_error,
         capsys,
     ):
         # Arrange
@@ -383,7 +392,7 @@ class TestAuth:
             # Assert
             assert result is None
             mock_fab_logger_log_warning.assert_called_once()
-            mock_fab_logger_log_error.assert_not_called()  # No error message for CTRL+C
+            mock_fab_ui_print_error.assert_not_called()  # No error message for CTRL+C
             assert_fab_auth_not_called(mock_fab_auth)
             assert_prompt_cancelled(capsys)
 
@@ -391,7 +400,7 @@ class TestAuth:
         self,
         mock_fab_auth,
         mock_fab_logger_log_warning,
-        mock_fab_logger_log_error,
+        mock_fab_ui_print_error,
     ):
         # Arrange
         def mock_prompt_ask(ask):
@@ -418,10 +427,14 @@ class TestAuth:
             # Assert
             assert result is None
             mock_fab_logger_log_warning.assert_called_once()
-            mock_fab_logger_log_error.assert_called_once()
+            mock_fab_ui_print_error.assert_called_once()
             assert (
-                mock_fab_logger_log_error.call_args[0][0]
+                mock_fab_ui_print_error.call_args[0][0].message
                 == ErrorMessages.Auth.spn_auth_missing_tenant_id()
+            )
+            assert (
+                mock_fab_ui_print_error.call_args[0][0].status_code
+                == fab_constant.ERROR_SPN_AUTH_MISSING
             )
             assert_fab_auth_not_called(mock_fab_auth)
 
@@ -429,7 +442,7 @@ class TestAuth:
         self,
         mock_fab_auth,
         mock_fab_logger_log_warning,
-        mock_fab_logger_log_error,
+        mock_fab_ui_print_error,
         capsys,
     ):
         # Arrange
@@ -460,7 +473,7 @@ class TestAuth:
             # Assert
             assert result is None
             mock_fab_logger_log_warning.assert_called_once()
-            mock_fab_logger_log_error.assert_not_called()  # No error message for CTRL+C
+            mock_fab_ui_print_error.assert_not_called()  # No error message for CTRL+C
             assert_fab_auth_not_called(mock_fab_auth)
             assert_prompt_cancelled(capsys)
 
@@ -468,7 +481,7 @@ class TestAuth:
         self,
         mock_fab_auth,
         mock_fab_logger_log_warning,
-        mock_fab_logger_log_error,
+        mock_fab_ui_print_error,
     ):
         # Arrange
         def mock_prompt_ask(ask):
@@ -497,10 +510,14 @@ class TestAuth:
             # Assert
             assert result is None
             mock_fab_logger_log_warning.assert_called_once()
-            mock_fab_logger_log_error.assert_called_once()
+            mock_fab_ui_print_error.assert_called_once()
             assert (
-                mock_fab_logger_log_error.call_args[0][0]
+                mock_fab_ui_print_error.call_args[0][0].message
                 == ErrorMessages.Auth.spn_auth_missing_client_id()
+            )
+            assert (
+                mock_fab_ui_print_error.call_args[0][0].status_code
+                == fab_constant.ERROR_SPN_AUTH_MISSING
             )
             assert_fab_auth_not_called(mock_fab_auth)
 
@@ -508,7 +525,7 @@ class TestAuth:
         self,
         mock_fab_auth,
         mock_fab_logger_log_warning,
-        mock_fab_logger_log_error,
+        mock_fab_ui_print_error,
         capsys,
     ):
         # Arrange
@@ -541,7 +558,7 @@ class TestAuth:
             # Assert
             assert result is None
             mock_fab_logger_log_warning.assert_called_once()
-            mock_fab_logger_log_error.assert_not_called()  # No error message for CTRL+C
+            mock_fab_ui_print_error.assert_not_called()  # No error message for CTRL+C
             assert_fab_auth_not_called(mock_fab_auth)
             assert_prompt_cancelled(capsys)
 
@@ -549,7 +566,7 @@ class TestAuth:
         self,
         mock_fab_auth,
         mock_fab_logger_log_warning,
-        mock_fab_logger_log_error,
+        mock_fab_ui_print_error,
     ):
         # Arrange
         def mock_prompt_ask(ask):
@@ -580,10 +597,14 @@ class TestAuth:
             # Assert
             assert result is None
             mock_fab_logger_log_warning.assert_called_once()
-            mock_fab_logger_log_error.assert_called_once()
+            mock_fab_ui_print_error.assert_called_once()
             assert (
-                mock_fab_logger_log_error.call_args[0][0]
+                mock_fab_ui_print_error.call_args[0][0].message
                 == ErrorMessages.Auth.spn_auth_missing_cert_path()
+            )
+            assert (
+                mock_fab_ui_print_error.call_args[0][0].status_code
+                == fab_constant.ERROR_SPN_AUTH_MISSING
             )
             assert_fab_auth_not_called(mock_fab_auth)
 
@@ -695,7 +716,7 @@ class TestAuth:
         self,
         mock_fab_auth,
         mock_fab_logger_log_warning,
-        mock_fab_logger_log_error,
+        mock_fab_ui_print_error,
         capsys,
     ):
         # Arrange
@@ -723,7 +744,7 @@ class TestAuth:
             # Assert
             assert result is None
             mock_fab_logger_log_warning.assert_called_once()
-            mock_fab_logger_log_error.assert_not_called()  # No error message for CTRL+C
+            mock_fab_ui_print_error.assert_not_called()  # No error message for CTRL+C
             assert_fab_auth_not_called(mock_fab_auth)
             assert_prompt_cancelled(capsys)
 

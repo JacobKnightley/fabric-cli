@@ -1,10 +1,12 @@
 import pytest
 
+from fabric_cli.core import fab_constant
 from fabric_cli.utils import fab_jmespath as jmespath
 
 
-def test_search():
+def test_search(mock_fab_set_state_config):
 
+    mock_fab_set_state_config(fab_constant.FAB_OUTPUT_FORMAT, "text")
     _data = [{"key": "value"}, {"key": "value2"}]
     _expression = None
     _result = jmespath.search(_data, _expression)

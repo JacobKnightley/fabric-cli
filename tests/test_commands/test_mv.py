@@ -237,7 +237,7 @@ class TestMV:
         item_factory,
         mock_print_done,
         assert_fabric_cli_error,
-        mock_fab_logger_log_error,
+        mock_fab_ui_print_error,
         cli_executor: CLIExecutor,
         mock_print_warning,
     ):
@@ -265,7 +265,7 @@ class TestMV:
 
             assert_fabric_cli_error(constant.ERROR_UNSUPPORTED_COMMAND)
 
-            mock_fab_logger_log_error.reset_mock()
+            mock_fab_ui_print_error.reset_mock()
 
             # KqlDB
             target_path = cli_path_join(ws2.full_path, kql_db.name)
@@ -273,7 +273,7 @@ class TestMV:
 
             assert_fabric_cli_error(constant.ERROR_UNSUPPORTED_COMMAND)
 
-            mock_fab_logger_log_error.reset_mock()
+            mock_fab_ui_print_error.reset_mock()
 
             # EventStream
             target_path = cli_path_join(ws2.full_path, eventstream.name)
@@ -347,7 +347,7 @@ class TestMV:
         item_factory,
         mock_print_done,
         mock_questionary_print,
-        mock_fab_logger_log_error,
+        mock_fab_ui_print_error,
     ):
         # Setup
         ws1 = workspace_factory()
@@ -426,7 +426,7 @@ class TestMV:
         item_factory,
         mock_print_done,
         mock_questionary_print,
-        mock_fab_logger_log_error,
+        mock_fab_ui_print_error,
     ):
         # Setup
         ws1 = workspace_factory()

@@ -7,7 +7,7 @@ import json
 import sys
 import unicodedata
 from argparse import Namespace
-from typing import Any, Dict, Optional, Sequence
+from typing import Any, Optional, Sequence
 
 from fabric_cli import __version__
 from fabric_cli.core import fab_constant, fab_state_config
@@ -165,43 +165,43 @@ def print_warning(text: str, command: Optional[str] = None) -> None:
     )
 
 
-def print_error_format(text_or_exception, command: Optional[str] = None) -> None:
+def print_output_error(
+    error: FabricCLIError,
+    command: Optional[str] = None,
+) -> None:
+    """
+    Prints an error message in the specified output format defined in config file.
+
+    Args:
+        message (str): The error message to display.
+        error_code (optional): The error code to use. If None, a default
+            unexpected error code is used.
+        command (Optional[str], optional): The command associated with the error.
+
+    Raises:
+        FabricCLIError: If the output format is not supported.
+    """
+
     format_type = fab_state_config.get_config("output_format")
     match format_type:
         case "json":
-            _print_output_format_json(
+            _print_error_format_json(
                 FabricCLIOutput(
                     status=OutputStatus.Failure,
-                    error_code=text_or_exception.status_code,
+                    error_code=error.status_code,
                     command=command,
-                    message=text_or_exception.message,
+                    message=error.message,
                 ).to_json()
             )
             return
         case "text":
-            print_error(text_or_exception, command)
+            _print_error_format_text(error.formatted_message(), command)
             return
         case _:
             raise FabricCLIError(
                 ErrorMessages.Common.output_format_not_supported(str(format_type)),
                 fab_constant.ERROR_NOT_SUPPORTED,
             )
-
-
-def print_error(text_or_exception, command: Optional[str] = None) -> None:
-    escaped_text = ""
-    if isinstance(text_or_exception, FabricCLIError):
-        debug = fab_state_config.get_config(fab_constant.FAB_DEBUG_ENABLED) == "true"
-        escaped_text = text_or_exception.formatted_message(debug)
-    else:
-        # Escape the text to avoid HTML injection and parsing issues
-        text_or_exception = text_or_exception.rstrip(".")
-        escaped_text = html.escape(text_or_exception)
-
-    command_text = f"{command}: " if command else ""
-    _safe_print_formatted_text(
-        f"<ansired>x</ansired> {command_text}{escaped_text}", escaped_text
-    )
 
 
 def print_info(text, command: Optional[str] = None) -> None:
@@ -384,6 +384,15 @@ def _print_raw_data(data: list[Any], to_stderr: bool = False) -> None:
 
 def _print_output_format_json(output_json: str) -> None:
     print_grey(output_json, to_stderr=False)
+
+
+def _print_error_format_json(output: str) -> None:
+    _safe_print(output, to_stderr=False)
+
+
+def _print_error_format_text(message: str, command: Optional[str] = None) -> None:
+    command_text = f"{command}: " if command else ""
+    _safe_print_formatted_text(f"<ansired>x</ansired> {command_text}{message}", message)
 
 
 def _print_fallback(text: str, e: Exception, to_stderr: bool = False) -> None:

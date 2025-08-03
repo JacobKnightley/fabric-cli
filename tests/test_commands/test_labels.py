@@ -8,9 +8,9 @@ import pytest
 import fabric_cli.commands.labels.fab_labels_list_local as fab_labels_list_local
 import fabric_cli.core.fab_constant as constant
 from fabric_cli.core import fab_state_config
-from fabric_cli.errors import ErrorMessages
 from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.core.fab_types import ItemType
+from fabric_cli.errors import ErrorMessages
 from tests.test_commands.data.static_test_data import get_static_data
 
 LABELS_ABS_PATH = os.path.join(
@@ -39,11 +39,11 @@ class TestLabels:
 
     # region labels SET
 
-    # IMPORTANT!!! 
+    # IMPORTANT!!!
     # test_labels_set tests are relay on the labels.json file which contain the label's ids for the test user.
     # When trying to create new vcr, if the tests are failing, please check:
     # 1. Values defined in labels.json file are align with the sensativity lables define here:
-    # https://purview.microsoft.com/informationprotection/informationprotectionlabels/sensitivitylabels?tid=abd1cc82-252b-4d61-85a1-30a3cfee7b88. 
+    # https://purview.microsoft.com/informationprotection/informationprotectionlabels/sensitivitylabels?tid=abd1cc82-252b-4d61-85a1-30a3cfee7b88.
     # 2. The Information Protection settings in the Admin portal are enabled.
 
     def test_labels_set_lakehouse_with_force_success(self, item_factory, cli_executor, mock_print_done):
@@ -52,7 +52,7 @@ class TestLabels:
         # Setup
         notebook = item_factory(ItemType.LAKEHOUSE)
         valid_label_name = get_static_data().labels[1].name
-         # Reset mock
+        # Reset mock
         mock_print_done.reset_mock()
         # Execute command
         command_str = f"label set {notebook.full_path} -n {valid_label_name} -f"
@@ -78,18 +78,20 @@ class TestLabels:
         mock_print_done.assert_called()
         assert mock_print_done.call_args[0][0] == 'Label set'
 
-    def test_labels_set_invalid_label_name_failure(self, item_factory, mock_fab_logger_log_error, cli_executor):
+    def test_labels_set_invalid_label_name_failure(
+        self, item_factory, mock_fab_ui_print_error, cli_executor
+    ):
         lakehouse = item_factory(ItemType.LAKEHOUSE)
         invalid_label_name = get_static_data().labels[0].name + "?"
-        mock_fab_logger_log_error.reset_mock()
+        mock_fab_ui_print_error.reset_mock()
 
         # Execute command
         command_str = f"label set {lakehouse.full_path} -n {invalid_label_name} -f"
         cli_executor.exec_command(command_str)
 
         # Assert
-        mock_fab_logger_log_error.assert_called()
-        error_call = mock_fab_logger_log_error.mock_calls[0]
+        mock_fab_ui_print_error.assert_called()
+        error_call = mock_fab_ui_print_error.mock_calls[0]
         assert isinstance(error_call.args[0], FabricCLIError)
         assert error_call.args[0].message == f"Id not found for label '{invalid_label_name}'"
         assert error_call.args[0].status_code == constant.ERROR_INVALID_INPUT

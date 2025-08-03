@@ -19,8 +19,9 @@ from fabric_cli.core.hiearchy.fab_hiearchy import (
     VirtualWorkspaceItem,
     Workspace,
 )
+from fabric_cli.errors import ErrorMessages
 from fabric_cli.utils import fab_cmd_ls_utils as utils_ls
-from fabric_cli.utils import fab_ui as utils_ui
+from fabric_cli.utils import fab_ui
 
 
 def exec_command(args: Namespace, context: FabricElement) -> None:
@@ -305,11 +306,14 @@ def _ls_acls_onelake(context: OneLakeItem, args: Namespace) -> None:
 
     except FabricAPIError as e:
         if e.status_code == "BadRequest":
-            fab_logger.log_error(
-                f"Universal security disabled in '{item_name}'",
-                f"{args.command_path}",
+            fab_ui.print_output_error(
+                FabricCLIError(
+                    ErrorMessages.Common.universal_security_disabled(item_name),
+                    fab_constant.ERROR_UNIVERSAL_SECURITY_DISABLED,
+                ),
+                command=f"{args.command_path}",
             )
-            utils_ui.print_grey(
+            fab_ui.print_grey(
                 f"→ Run 'open /{workspace_name}/{item_name}' and enable it"
             )
         else:
