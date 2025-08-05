@@ -15,12 +15,21 @@ from tests.test_commands.data.models import (
 # Define a static, pre-determined path at the module level
 DATA_FILE_PATH = Path(__file__).parent / "static_test_data.json"
 _static_data = None
+_mock_data = None
 
 
 class StaticTestData:
-    def __init__(self):
-        with DATA_FILE_PATH.open("r", encoding="utf-8") as f:
-            raw_data = json.load(f)
+    """
+    A class that holds test data.
+    By default it will load the test data values from environment file.
+    If load_static_values is False, mock values are loaded
+    """
+
+    def __init__(self, load_static_values: bool = True):
+        raw_data = {}
+        if load_static_values:
+            with DATA_FILE_PATH.open("r", encoding="utf-8") as f:
+                raw_data = json.load(f)
         # Initialize model objects
         self._admin = User(raw_data.get("admin", {}))
         self._user = User(raw_data.get("user", {}))
@@ -34,7 +43,15 @@ class StaticTestData:
             raw_data.get("azureResourceGroup", uuid.uuid4())
         )
         self._azure_location = str(raw_data.get("azureLocation", uuid.uuid4()))
-        self._sql_server = SQLServer(raw_data.get("sqlServer", {}))
+        self._sql_server = SQLServer(
+            raw_data.get(
+                "sqlServer",
+                {
+                    "server": "mocked_sql_server_server",
+                    "database": "mocked_sql_server_database",
+                },
+            )
+        )
         self._vnet = VNet(raw_data.get("vnet", {}))
         self._credential_details = CredentialDetails(
             raw_data.get("credentialDetails", {})
@@ -86,7 +103,21 @@ class StaticTestData:
 
 
 def get_static_data() -> StaticTestData:
+    """
+    Returns test data when executing tests in live mode
+    """
     global _static_data
     if _static_data is None:
         _static_data = StaticTestData()
     return _static_data
+
+
+def get_mock_data() -> StaticTestData:
+    """
+    Returns mock values of test data.
+    Used for mocking values when recording tests and for tests assertions when executing tests in playback mode
+    """
+    global _mock_data
+    if _mock_data is None:
+        _mock_data = StaticTestData(False)
+    return _mock_data

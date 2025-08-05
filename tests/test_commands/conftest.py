@@ -25,11 +25,15 @@ from fabric_cli.core.fab_types import (
 )
 from tests.test_commands.commands_parser import CLIExecutor
 from tests.test_commands.data.models import EntityMetadata
-from tests.test_commands.data.static_test_data import get_static_data
+from tests.test_commands.data.static_test_data import (
+    StaticTestData,
+    get_mock_data,
+    get_static_data,
+)
 from tests.test_commands.processors import (
     generate_random_string,
-    replace_names_in_request,
-    replace_names_in_response,
+    process_request,
+    process_response,
 )
 from tests.test_commands.utils import cli_path_join
 
@@ -92,8 +96,8 @@ def vcr_instance(vcr_mode, request):
         cassette_library_dir=cassette_library_dir,
         record_mode=vcr_mode,
         filter_headers=FILTER_HEADERS,
-        before_record_request=replace_names_in_request,
-        before_record_response=replace_names_in_response,
+        before_record_request=process_request,
+        before_record_response=process_response,
         path_transformer=vcr.VCR.ensure_suffix(".yaml"),
         match_on=["method", "uri", "json_body"],
         ignore_hosts=["login.microsoftonline.com"],
@@ -179,6 +183,11 @@ def set_test_user_agent(monkeypatch):
 
     # Monkeypatch the Session.request method
     monkeypatch.setattr(requests.Session, "request", patched_request)
+
+
+@pytest.fixture(scope="session")
+def get_assertion_test_data(vcr_mode) -> StaticTestData:
+    return get_mock_data() if vcr_mode == "none" else get_static_data()
 
 
 @pytest.fixture()

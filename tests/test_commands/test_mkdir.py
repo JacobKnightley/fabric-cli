@@ -1240,8 +1240,10 @@ class TestMkdir:
         mock_print_done,
         mock_questionary_print,
         vcr_instance,
+        get_assertion_test_data,
         cassette_name,
     ):
+        # Setup
         connection_display_name = generate_random_string(vcr_instance, cassette_name)
         connection_full_path = cli_path_join(
             ".connections", connection_display_name + ".Connection"
@@ -1267,7 +1269,7 @@ class TestMkdir:
             in mock_questionary_print.call_args[0][0]
         )
         assert (
-            f'"path": "{get_static_data().sql_server.server}.database.windows.net;{get_static_data().sql_server.database}",'
+            f'"path": "{get_assertion_test_data.sql_server.server}.database.windows.net;{get_assertion_test_data.sql_server.database}",'
             in mock_questionary_print.call_args[0][0]
         )
 
@@ -1280,6 +1282,7 @@ class TestMkdir:
         mock_print_done,
         mock_questionary_print,
         vcr_instance,
+        get_assertion_test_data,
         cassette_name,
     ):
         # Setup
@@ -1319,7 +1322,7 @@ class TestMkdir:
             in mock_questionary_print.call_args[0][0]
         )
         assert (
-            f'"path": "{get_static_data().sql_server.server}.database.windows.net;{get_static_data().sql_server.database}",'
+            f'"path": "{get_assertion_test_data.sql_server.server}.database.windows.net;{get_assertion_test_data.sql_server.database}",'
             in mock_questionary_print.call_args[0][0]
         )
 

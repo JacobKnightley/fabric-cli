@@ -394,7 +394,7 @@ class TestSET:
     # endregion
 
     # region Connection
-    @pytest.mark.parametrize("query, input", [("displayName", "randomConnection")])
+    @pytest.mark.parametrize("query, input", [("displayName", "test_randomConnection")])
     def test_set_connection_success(
         self,
         query,

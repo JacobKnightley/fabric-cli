@@ -7,6 +7,12 @@ import string
 from collections import defaultdict
 from typing import DefaultDict
 
+from tests.test_commands.data.static_test_data import (
+    get_static_data,
+    get_mock_data,
+    StaticTestData,
+)
+
 cassette_resource_counters: DefaultDict[str, int] = defaultdict(int)
 generated_name_mapping = {}
 
@@ -43,7 +49,7 @@ def generate_random_string(
     return moniker
 
 
-def replace_names_in_request(request):
+def process_request(request):
     global generated_name_mapping
 
     if _is_text_payload(request) and request.body:
@@ -64,6 +70,8 @@ def replace_names_in_request(request):
         # 2) Specifically handle base64-encoded payloads in data["definition"]["parts"]
         _replace_inline_base64(data, generated_name_mapping)
 
+        _process_json_data_recursively(data, False)
+
         # Re-serialize the modified data back to JSON
         new_body_str = json.dumps(data)
         request.body = new_body_str
@@ -76,18 +84,14 @@ def replace_names_in_request(request):
     return request
 
 
-def replace_names_in_response(response):
+def process_response(response):
     global generated_name_mapping
 
     if _is_text_payload(response) and response["body"]["string"]:
         body = response["body"]["string"]
-        body_str = (
-            str(body, "utf-8")
-            if isinstance(body, bytes)
-            else str(body)
-        )
+        body_str = str(body, "utf-8") if isinstance(body, bytes) else str(body)
 
-        if not body_str or body_str == '' or body_str == 'null':
+        if not body_str or body_str == "" or body_str == "null":
             return response
 
         # 1) Normal JSON string replacements in any fields that aren’t base64.
@@ -102,6 +106,8 @@ def replace_names_in_response(response):
             # 2) Specifically handle base64-encoded payloads in data["definition"]["parts"]
             _replace_inline_base64(data, generated_name_mapping)
 
+            _process_json_data_recursively(data, True)
+
             # Re-serialize the modified data back to JSON
             new_body_str = json.dumps(data)
             response["body"]["string"] = new_body_str.encode("utf-8")
@@ -111,10 +117,11 @@ def replace_names_in_response(response):
 
     return response
 
+
 def _replace_inline_base64(data, mapping):
     """
-    Finds and processes any part in data["definition"]["parts"] 
-    where payloadType == "InlineBase64". Decodes the payload, 
+    Finds and processes any part in data["definition"]["parts"]
+    where payloadType == "InlineBase64". Decodes the payload,
     does string replacements, and re-encodes it.
     """
     definition = data.get("definition")
@@ -134,12 +141,61 @@ def _replace_inline_base64(data, mapping):
                 for old, new in mapping.items():
                     decoded_str = decoded_str.replace(old, new)
 
-                reencoded = base64.b64encode(decoded_str.encode("utf-8")).decode("utf-8")
+                reencoded = base64.b64encode(decoded_str.encode("utf-8")).decode(
+                    "utf-8"
+                )
                 part["payload"] = reencoded
             except Exception:
                 # If decoding fails (not valid base64) or not valid UTF-8, skip
                 pass
 
+
+def _process_json_data_recursively(data, is_response: bool):
+    _remove_credentials_details(data)
+    if is_response:
+        _replace_response_connection_details(data)
+    else:
+        _replace_request_connection_details(data)
+
+    if isinstance(data, dict):
+        for _, value in data.items():
+            _process_json_data_recursively(value, is_response)
+
+    if isinstance(data, list):
+        for obj in data:
+            _process_json_data_recursively(obj, is_response)
+
+
+def _remove_credentials_details(data: dict):
+    if isinstance(data, dict) and "credentialDetails" in data:
+        data["credentialDetails"] = "mocked_credential_details"
+
+
+def _replace_response_connection_details(data: dict):
+    if isinstance(data, dict) and "connectionDetails" in data:
+        connection_details = data["connectionDetails"]
+        if "path" in connection_details and (
+            connection_details["path"] == _get_sql_server_path(get_static_data())
+            or connection_details["path"] == _get_sql_server_path(get_mock_data())
+        ):
+            data["connectionDetails"] = {
+                "path": _get_sql_server_path(get_mock_data()),
+                "type": connection_details["type"],
+            }
+        else:
+            data["connectionDetails"] = {
+                "path": "connection_details_mock_path",
+                "type": "connection_details_mock_type",
+            }
+
+
+def _replace_request_connection_details(data: dict):
+    if isinstance(data, dict) and "connectionDetails" in data:
+        data["connectionDetails"] = "mock_request_connection_details"
+
+
+def _get_sql_server_path(test_data: StaticTestData) -> str:
+    return f"{test_data.sql_server.server}.database.windows.net;{test_data.sql_server.database}"
 
 
 def _is_text_payload(entity):
