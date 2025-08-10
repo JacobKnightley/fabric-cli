@@ -13,6 +13,7 @@ from fabric_cli.core import fab_constant, fab_logger
 from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.core.fab_types import ItemType
 from fabric_cli.core.hiearchy.fab_hiearchy import Item
+from fabric_cli.errors import ErrorMessages
 from fabric_cli.utils import fab_ui as utils_ui
 
 
@@ -458,19 +459,22 @@ def get_connection_config_from_params(payload, con_type, con_type_def, params):
                     item
                     for item in con_type_def["creationMethods"]
                     if all(
-                        k["name"]
-                        in params.get("connectiondetails").get("parameters").keys()
+                        (k.get("name") or "").lower()
+                        in [key.lower() for key in params.get("connectiondetails").get("parameters").keys()]
                         for k in item["parameters"]
                     )
                 ),
                 None,
             )
-            utils_ui.print_info(
-                f"Inferred creation method '{creation_method['name']}' from provided parameters"
-            )
+            if creation_method is not None:
+                utils_ui.print_info(
+                    f"Inferred creation method '{creation_method['name']}' from provided parameters"
+                )
         else:
             raise FabricCLIError(
-                f"Missing Connection Creation Method and Parameters. Please indicate either one of the following creation methods: {supported_creation_methods}, or provide parameters for automatic selection",
+                ErrorMessages.Common.missing_connection_creation_method_or_parameters(
+                    supported_creation_methods
+                ),
                 fab_constant.ERROR_INVALID_INPUT,
             )
     else:
@@ -486,7 +490,9 @@ def get_connection_config_from_params(payload, con_type, con_type_def, params):
 
     if creation_method is None:
         raise FabricCLIError(
-            f"Invalid creation method. Supported creation methods for {con_type} are {supported_creation_methods}",
+            ErrorMessages.Common.invalid_creation_method_for_connection(
+                con_type, supported_creation_methods
+            ),
             fab_constant.ERROR_INVALID_INPUT,
         )
 

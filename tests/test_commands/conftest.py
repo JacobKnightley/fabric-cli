@@ -491,7 +491,10 @@ def mkdir(element_full_path, params=None):
 def rm(element_full_path):
     state_config.set_config(fab_constant.FAB_CACHE_ENABLED, "false")
     args = argparse.Namespace(
-        command="rm", command_path="rm", path=element_full_path, force=True
+        command="rm",
+        command_path="rm",
+        path=element_full_path,
+        force=True,
     )
 
     context = handle_context.get_command_context(args.path)

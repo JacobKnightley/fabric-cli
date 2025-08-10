@@ -1,6 +1,5 @@
 import argparse
 import json
-
 import platform
 import re
 import time
@@ -1346,6 +1345,105 @@ class TestMkdir:
         # Assert
         no_params_message = "Params for '.Connection'. Use key=value separated by commas.\n\nRequired params:\n  connectionDetails.parameters.*\n  connectionDetails.type\n  credentialDetails.*\n  credentialDetails.type"
         assert no_params_message in mock_questionary_print.call_args[0][0]
+
+    def test_mkdir_connection_case_sensitivity_scenario_success(
+        self,
+        cli_executor,
+        mock_print_done,
+        mock_questionary_print,
+        vcr_instance,
+        get_assertion_test_data,
+        cassette_name,
+    ):
+        connection_display_name = generate_random_string(vcr_instance, cassette_name)
+        connection_full_path = cli_path_join(
+            ".connections", connection_display_name + ".Connection"
+        )
+
+        # Execute command with mixed case parameters to test case sensitivity
+        cli_executor.exec_command(
+            f"mkdir {connection_full_path} -P connectionDetails.type=SQL,connectionDetails.parameters.Server={get_static_data().sql_server.server}.database.windows.net,connectionDetails.parameters.Database={get_static_data().sql_server.database},credentialDetails.type=Basic,credentialDetails.username={get_static_data().credential_details.username},credentialDetails.password={get_static_data().credential_details.password}"
+        )
+
+        # Assert
+        mock_print_done.assert_called_once()
+        assert connection_display_name in mock_print_done.call_args[0][0]
+
+        # Cleanup
+        rm(connection_full_path)
+
+    def test_mkdir_connection_case_insensitive_parameter_matching_success(
+        self,
+        cli_executor,
+        mock_print_done,
+        mock_questionary_print,
+        vcr_instance,
+        get_assertion_test_data,
+        cassette_name,
+    ):
+        """Test that parameter name matching is case-insensitive for creation method inference."""
+        connection_display_name = generate_random_string(vcr_instance, cassette_name)
+        connection_full_path = cli_path_join(
+            ".connections", connection_display_name + ".Connection"
+        )
+
+        # Execute command with lowercase parameter names (testing case insensitivity)
+        cli_executor.exec_command(
+            f"mkdir {connection_full_path} -P connectiondetails.type=SQL,connectiondetails.parameters.Server={get_static_data().sql_server.server}.database.windows.net,connectiondetails.parameters.database={get_static_data().sql_server.database},credentialdetails.type=Basic,credentialdetails.username={get_static_data().credential_details.username},credentialdetails.password={get_static_data().credential_details.password}"
+        )
+
+        # Assert
+        mock_print_done.assert_called_once()
+        assert connection_display_name in mock_print_done.call_args[0][0]
+
+        # Cleanup
+        rm(connection_full_path)
+
+    def test_mkdir_connection_no_matching_creation_method_case_sensitivity_failure(
+        self, cli_executor, assert_fabric_cli_error
+    ):
+        """Test that no creation method is found when there's no parameter match, even with case differences."""
+        connection_display_name = "connectionNoMatchingMethod"
+        connection_full_path = cli_path_join(
+            ".connections", connection_display_name + ".Connection"
+        )
+
+        # Execute command with parameters that don't match any EventHub creation method
+        cli_executor.exec_command(
+            f"mkdir {connection_full_path} -P connectionDetails.type=EventHub,connectionDetails.parameters.server=test-server,connectionDetails.parameters.database=testdb,credentialDetails.type=Basic,credentialDetails.username=testuser,credentialDetails.password=testpass"
+        )
+
+        # Assert
+        assert_fabric_cli_error(
+            constant.ERROR_INVALID_INPUT,
+            "Invalid creation method. Supported creation methods for EventHub are ['EventHub.Contents']",
+        )
+
+    def test_mkdir_connection_parameter_name_none_safety_success(
+        self,
+        cli_executor,
+        mock_print_done,
+        mock_questionary_print,
+        vcr_instance,
+        get_assertion_test_data,
+        cassette_name,
+    ):
+        """Test that parameter name None safety doesn't break normal operation."""
+        connection_display_name = generate_random_string(vcr_instance, cassette_name)
+        connection_full_path = cli_path_join(
+            ".connections", connection_display_name + ".Connection"
+        )
+
+        # Execute command - this should work normally despite None safety checks
+        cli_executor.exec_command(
+            f"mkdir {connection_full_path} -P connectionDetails.type=SQL,connectionDetails.parameters.server={get_static_data().sql_server.server}.database.windows.net,connectionDetails.parameters.database={get_static_data().sql_server.database},credentialDetails.type=Basic,credentialDetails.username={get_static_data().credential_details.username},credentialDetails.password={get_static_data().credential_details.password}"
+        )
+
+        # Assert
+        mock_print_done.assert_called_once()
+
+        # Cleanup
+        rm(connection_full_path)
 
     # endregion
 

@@ -179,3 +179,15 @@ class CommonErrors:
     @staticmethod
     def cannot_write_in_folder(root_folder: str, item_type: str, supported_folders: str) -> str:
         return f"Cannot write in folder '{root_folder}' for {item_type}. Only {supported_folders} folders are supported"
+
+    @staticmethod
+    def invalid_creation_method_for_connection(
+        con_type: str, supported_creation_methods: list
+    ) -> str:
+        return f"Invalid creation method. Supported creation methods for {con_type} are {supported_creation_methods}"
+
+    @staticmethod
+    def missing_connection_creation_method_or_parameters(
+        supported_creation_methods: list,
+    ) -> str:
+        return f"Missing connection creation method and parameters. Please indicate either one of the following creation methods: {supported_creation_methods}, or provide parameters for automatic selection"
