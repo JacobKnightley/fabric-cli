@@ -1,4 +1,3 @@
-import os
 import sys
 
 # import Constant
@@ -16,30 +15,8 @@ def create_dataframe_from_params(spark, params):
 
 
 if __name__ == "__main__":
-    # if len(sys.argv) < 3 or len(sys.argv) % 2 == 0:
-    #    print("Usage: spark_job.py --param1 value1 --param2 value2 ...")
-    #    sys.exit(1)
-    #
-    # params = {}
-    # for i in range(1, len(sys.argv), 2):
-    #    if not sys.argv[i].startswith("--"):
-    #        print("Usage: spark_job.py --param1 value1 --param2 value2 ...")
-    #        sys.exit(1)
-    #    key = sys.argv[i][2:]
-    #    value = sys.argv[i + 1]
-    #    params[key] = value
-    
-    params = {}
-    for i in range(1, len(sys.argv), 2):
-       key = sys.argv[i]
-       value = sys.argv[i + 1]
-       params[key] = value
-
-    if params == {}:
-        params = {"param1": "value1", "param2": "value2"}
 
     spark = SparkSession.builder.appName("SampleSparkJob").getOrCreate()
-
     spark_context = spark.sparkContext
     spark_context.setLogLevel("DEBUG")
 
@@ -65,8 +42,11 @@ if __name__ == "__main__":
         + spark.conf.get("spark.dynamicAllocation.minExecutors")
     )
 
+    params = {"param1": "value1", "param2": "value2"}
     df = create_dataframe_from_params(spark, params)
     df.show()
 
     deltaTablePath = "Tables/ParamsTable"
-    df.write.option("overwriteSchema", "true").mode("overwrite").format("delta").save(deltaTablePath)
+    df.write.option("overwriteSchema", "true").mode("overwrite").format("delta").save(
+        deltaTablePath
+    )

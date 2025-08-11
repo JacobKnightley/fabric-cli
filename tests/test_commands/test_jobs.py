@@ -458,9 +458,7 @@ class TestJobs:
     def test_run_spark_job(self, item_factory, cli_executor, mock_questionary_print):
         # Setup
         data_path = os.path.join(os.path.dirname(os.path.realpath(__file__)), "data")
-        sj_path = os.path.join(
-            data_path, "sample_items", "Param_Test_SparkJob.SparkJobDefinition"
-        )
+        sj_path = os.path.join(data_path, "sample_items", "example.SparkJobDefinition")
         spark_jd = item_factory(ItemType.SPARK_JOB_DEFINITION, content_path=sj_path)
         fb_sjd = handle_context.get_command_context(spark_jd.full_path)
         fb_workspace = fb_sjd.parent
@@ -515,7 +513,7 @@ class TestJobs:
             "default_lakehouse_name": lakehouse.display_name,
             "default_lakehouse_workspace_id": workspace_id,
         }
-        nb_path = os.path.join(items_path, "Param_Test_Notebook.Notebook")
+        nb_path = os.path.join(items_path, "example.Notebook")
         nb_content_path = os.path.join(nb_path, "notebook-content.ipynb")
         nb_json = json.loads(open(nb_content_path).read())
         nb_json["metadata"]["dependencies"]["lakehouse"] = lakehouse_dependency
@@ -527,7 +525,7 @@ class TestJobs:
         notebook_id = fb_notebook.id
         ws_id = fb_notebook.parent.id
 
-        pipeline_path = os.path.join(items_path, "Param_Test_Pipeline.DataPipeline")
+        pipeline_path = os.path.join(items_path, "example.DataPipeline")
         pipeline_content_path = os.path.join(pipeline_path, "pipeline-content.json")
 
         pipeline_json = json.loads(open(pipeline_content_path).read())
@@ -563,7 +561,7 @@ class TestJobs:
         }
         nb_path = os.path.join(
             os.path.dirname(os.path.realpath(__file__)),
-            "data/sample_items/Param_Test_Notebook.Notebook",
+            "data/sample_items/example.Notebook",
         )
         nb_content_path = os.path.join(nb_path, "notebook-content.ipynb")
         nb_json = json.loads(open(nb_content_path).read())
@@ -597,7 +595,7 @@ class TestJobs:
 
         pipeline_path = os.path.join(
             os.path.dirname(os.path.realpath(__file__)),
-            "data/sample_items/Param_Test_Pipeline.DataPipeline",
+            "data/sample_items/example.DataPipeline",
         )
         pipeline_content_path = os.path.join(pipeline_path, "pipeline-content.json")
 
@@ -652,7 +650,7 @@ class TestJobs:
         }
         nb_path = os.path.join(
             os.path.dirname(os.path.realpath(__file__)),
-            "data/sample_items/Param_Test_Notebook.Notebook",
+            "data/sample_items/example.Notebook",
         )
         nb_content_path = os.path.join(nb_path, "notebook-content.ipynb")
         nb_json = json.loads(open(nb_content_path).read())
@@ -694,7 +692,7 @@ class TestJobs:
 
         pipeline_path = os.path.join(
             os.path.dirname(os.path.realpath(__file__)),
-            "data/sample_items/Param_Test_Pipeline.DataPipeline",
+            "data/sample_items/example.DataPipeline",
         )
         pipeline_content_path = os.path.join(pipeline_path, "pipeline-content.json")
 
@@ -750,7 +748,7 @@ class TestJobs:
         spark_pool = virtual_item_factory(VirtualItemContainerType.SPARK_POOL)
         nb_path = os.path.join(
             os.path.dirname(os.path.realpath(__file__)),
-            "data/sample_items/CreateTables.Notebook",
+            "data/sample_items/example_create_tables.Notebook",
         )
         notebook = item_factory(ItemType.NOTEBOOK, content_path=nb_path)
         # Reset the mock to avoid the previous calls
