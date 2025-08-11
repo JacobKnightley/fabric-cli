@@ -186,22 +186,17 @@ def test_context_persistence_enabled_when_configured(monkeypatch):
 
 
 def test_context_file_uses_parent_process_id(monkeypatch):
-    """Test that context file includes parent process ID for session isolation."""
+    """Test that context file includes session process ID for session isolation."""
     # Test the logic directly by checking the context file path generation
-    test_ppid = 12345
     temp_config_dir = "/tmp/test_fab_config"
     
-    # Mock the functions
-    monkeypatch.setattr("os.getppid", lambda: test_ppid)
+    # Mock the config location
     monkeypatch.setattr(fab_state_config, "config_location", lambda: temp_config_dir)
     
-    # Test the expected path construction
-    expected_path = os.path.join(temp_config_dir, f"context-{test_ppid}.json")
-    
-    # Use external test script to verify PPID-based context file naming
+    # Use external test script to verify session-based context file naming
     test_script_path = os.path.join(os.path.dirname(__file__), "test_context_ppid_script.py")
     
-    result = subprocess.run([sys.executable, test_script_path, temp_config_dir], 
+    result = subprocess.run([sys.executable, test_script_path, temp_config_dir],
                           capture_output=True, text=True)
     
     assert result.returncode == 0, f"Test script failed: {result.stderr}"

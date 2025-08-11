@@ -22,10 +22,10 @@ def main():
     
     # Create contexts from two different "sessions" (processes)
     context = Context()
-    ppid = os.getppid()
-    expected_file = f"context-{ppid}.json"
+    session_id = context._get_context_session_id()
+    expected_file = f"context-{session_id}.json"
     
-    print(f"PPID: {ppid}")
+    print(f"Session ID: {session_id}")
     print(f"Context file: {os.path.basename(context._context_file)}")
     print(f"Expected: {expected_file}")
     assert expected_file in context._context_file

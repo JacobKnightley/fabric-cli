@@ -5,8 +5,9 @@ import glob
 import json
 import os
 import platform
+import psutil
 
-from fabric_cli.core import fab_constant, fab_state_config
+from fabric_cli.core import fab_constant, fab_logger, fab_state_config
 from fabric_cli.core.fab_auth import FabAuth
 from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.core.hiearchy.fab_element import FabricElement
@@ -29,14 +30,11 @@ def singleton(class_):
 @singleton
 class Context:
     def __init__(self):
-        # Initialize the context
         self._context: FabricElement = None
         self._command: str = None
-        # Use parent process ID to create session-specific context files
-        # This ensures multiple shell sessions don't interfere with each other
-        ppid = os.getppid()
+        session_id = self._get_context_session_id()
         self._context_file = os.path.join(
-            fab_state_config.config_location(), f"context-{ppid}.json"
+            fab_state_config.config_location(), f"context-{session_id}.json"
         )
         self._loading_context = False
 
@@ -148,11 +146,6 @@ class Context:
     def _save_context_to_file(self) -> None:
         """Save the current context path to a session-specific file for persistence.
 
-        Uses the parent process ID (shell session) to create a unique context file
-        for each shell session. This allows context to be shared between separate
-        command-line invocations within the same shell session, while preventing
-        interference between multiple shell sessions on the same machine.
-
         Context persistence is only active when both the mode is command-line
         and the context_persistence_enabled flag is set to true.
 
@@ -178,8 +171,7 @@ class Context:
 
         Restores context from a previous command-line invocation within the
         same shell session. Each shell session has its own context file based
-        on the parent process ID, preventing interference between multiple
-        shell sessions.
+        on the shell session.
 
         Context persistence is only active when both the mode is command-line
         and the context_persistence_enabled flag is set to true.
@@ -249,3 +241,44 @@ class Context:
         except Exception:
             # If we can't determine process existence, assume it exists to be safe
             return True
+
+    def _get_context_session_id(self):
+        """Get the session ID for the current shell session.
+
+        Uses the shell/executing environment process ID to create a unique context session ID
+        per shell session. For pip/conda installations, this skips over the python wrapper
+        process and anchors to the actual shell session, ensuring multiple shell sessions
+        don't interfere with each other.
+        
+        Fallback hierarchy:
+        1. Try to get grandparent process (session/shell)
+        2. If grandparent fails, fall back to parent process
+        3. If parent fails, fall back to current process
+        """
+        try:
+            parent_process = psutil.Process().parent()
+            if parent_process is None:
+                fab_logger.log_debug(
+                    "No parent process was found. Falling back to the current process for session ID resolution."
+                )
+                return os.getpid()
+        except Exception as e:
+            fab_logger.log_debug(
+                f"Failed to get parent process: {e}. Falling back to current process for session ID resolution."
+            )
+            return os.getpid()
+        
+        try:
+            session_process = parent_process.parent()
+            if session_process is not None:
+                return session_process.pid
+            else:
+                fab_logger.log_debug(
+                    "No grandparent process was found. Falling back to parent process for session ID resolution."
+                )
+                return parent_process.pid
+        except Exception as e:
+            fab_logger.log_debug(
+                f"Failed to get grandparent process: {e}. Falling back to parent process for session ID resolution."
+            )
+            return parent_process.pid

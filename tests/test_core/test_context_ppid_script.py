@@ -22,8 +22,8 @@ def main():
     
     # Create a context and check the file path
     context = Context()
-    expected_ppid = os.getppid()
-    expected_filename = f"context-{expected_ppid}.json"
+    session_id = context._get_context_session_id()
+    expected_filename = f"context-{session_id}.json"
     actual_filename = os.path.basename(context._context_file)
     
     print(f"Expected: {expected_filename}")
