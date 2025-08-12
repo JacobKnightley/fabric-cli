@@ -20,14 +20,16 @@ class TestACLs:
         # Execute command
         cli_executor.exec_command(f"acl get {workspace.full_path}")
 
-        call_args, _ = mock_questionary_print.call_args
-        mock_questionary_print.assert_called_once()
+        mock_questionary_print.assert_called()
+        call_args = mock_questionary_print.mock_calls
 
         # Assert
-        assert "id" in call_args[0]
-        assert "principal" in call_args[0]
-        assert "role" in call_args[0]
-        assert "Admin" not in call_args[0]
+        assert all(
+            any(key in call.args[0] for call in call_args)
+            for key in ["id", "principal", "role"]
+        )
+
+        assert all("Admin" not in call.args[0] for call in call_args)
 
     def test_acls_get_workspace_query_role_success(
         self, workspace, mock_questionary_print, cli_executor: CLIExecutor

@@ -382,19 +382,24 @@ def test_print_output_format_text_success(
         data=[{"name": "test1"}, {"name": "test2"}],
         message="Test message",
     )
-    assert mock_questionary_print.call_count == 2
-    assert mock_questionary_print.mock_calls[0].args[0] == "test1"
-    assert mock_questionary_print.mock_calls[1].args[0] == "test2"
+    assert mock_questionary_print.call_count == 1
+    assert (
+        mock_questionary_print.mock_calls[0].args[0]
+        == '[\n  {\n    "name": "test1"\n  },\n  {\n    "name": "test2"\n  }\n]'
+    )
 
     mock_questionary_print.reset_mock()
 
     # Test 2: Text output with hidden data
+    args = Namespace(command="ls")
     ui.print_output_format(
         args,
         data=[{"name": "test1"}, {"name": "test2"}],
         message="Test message",
         hidden_data=["hidden1", "hidden2"],
     )
+
+    assert mock_questionary_print.call_count == 5
     assert mock_questionary_print.mock_calls[3].args[0] == "hidden1"
     assert mock_questionary_print.mock_calls[4].args[0] == "hidden2"
 
@@ -407,7 +412,7 @@ def test_print_output_format_text_success(
         data=[{"name": "test1"}, {"name": "test2"}],
         message="Test message",
     )
-    assert mock_questionary_print.call_count == 2
+    assert mock_questionary_print.call_count == 1
     mock_questionary_print.reset_mock()
 
     # Test 4: Text output with show_headers=True
@@ -424,6 +429,20 @@ def test_print_output_format_text_success(
     # assert hidden folders are displayed
     assert mock_questionary_print.mock_calls[5].args[0] == "hidden1"
     assert mock_questionary_print.mock_calls[6].args[0] == "hidden2"
+
+    mock_questionary_print.reset_mock()
+
+    # Test 5: Text output with subcommand ls
+    args.test_subcommand = "ls"
+    ui.print_output_format(
+        args,
+        data=[{"name": "test1"}, {"name": "test2"}],
+        message="Test message",
+    )
+    # assert there is no headers
+    assert "name" not in mock_questionary_print.mock_calls[0].args[0]
+    assert "test1" in mock_questionary_print.mock_calls[0].args[0]
+    assert "test2" in mock_questionary_print.mock_calls[1].args[0]
 
 
 def test_print_output_format_text_print_to_stdout_success(
@@ -480,15 +499,17 @@ def test_print_output_format_with_F_flag(
     )
 
     # Verify text output format
-    assert mock_questionary_print.call_count == 2
+    assert mock_questionary_print.call_count == 1
     assert all(
         isinstance(call.args[0], str) for call in mock_questionary_print.mock_calls
     )
     assert not any(
         "result" in call.args[0] for call in mock_questionary_print.mock_calls
     )
-    assert mock_questionary_print.mock_calls[0].args[0] == "test1"
-    assert mock_questionary_print.mock_calls[1].args[0] == "test2"
+    assert (
+        mock_questionary_print.mock_calls[0].args[0]
+        == '[\n  {\n    "name": "test1"\n  },\n  {\n    "name": "test2"\n  }\n]'
+    )
 
 
 def test_print_output_format_with_force_output_success(
@@ -525,15 +546,17 @@ def test_print_output_format_with_force_output_success(
     )
 
     # Verify text output format
-    assert mock_questionary_print.call_count == 2
+    assert mock_questionary_print.call_count == 1
     assert all(
         isinstance(call.args[0], str) for call in mock_questionary_print.mock_calls
     )
     assert not any(
         "result" in call.args[0] for call in mock_questionary_print.mock_calls
     )
-    assert mock_questionary_print.mock_calls[0].args[0] == "test1"
-    assert mock_questionary_print.mock_calls[1].args[0] == "test2"
+    assert (
+        mock_questionary_print.mock_calls[0].args[0]
+        == '[\n  {\n    "name": "test1"\n  },\n  {\n    "name": "test2"\n  }\n]'
+    )
 
 
 def test_print_output_format_failure(mock_fab_set_state_config):

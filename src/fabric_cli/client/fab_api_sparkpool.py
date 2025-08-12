@@ -5,7 +5,7 @@ from argparse import Namespace
 from typing import Optional
 
 from fabric_cli.client import fab_api_item as item_api
-from fabric_cli.client.fab_api_client import ApiResponse
+from fabric_cli.client.fab_api_types import ApiResponse
 
 
 def create_spark_pool(args: Namespace, payload: str) -> ApiResponse:

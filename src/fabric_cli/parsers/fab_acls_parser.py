@@ -24,7 +24,7 @@ commands = {
 def register_parser(subparsers: _SubParsersAction) -> None:
     parser = subparsers.add_parser("acl", help=fab_constant.COMMAND_ACLS_DESCRIPTION)
     parser.set_defaults(func=show_help)
-    acls_subparsers = parser.add_subparsers(dest="acls_command")
+    acls_subparsers = parser.add_subparsers(dest="acl_subcommand")
 
     # Subcommand for 'ls'
     ls_aliases = ["dir"]

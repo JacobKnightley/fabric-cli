@@ -349,7 +349,7 @@ def get(path, output=None, query=None, verbose=False, force=False):
 def _build_get_args(path, output=None, query=None, verbose=False, force=False):
     return argparse.Namespace(
         command="get",
-        acls_command="get",
+        acl_subcommand="get",
         command_path="get",
         path=path,
         output=output,

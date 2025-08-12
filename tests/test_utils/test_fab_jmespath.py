@@ -10,11 +10,11 @@ def test_search(mock_fab_set_state_config):
     _data = [{"key": "value"}, {"key": "value2"}]
     _expression = None
     _result = jmespath.search(_data, _expression)
-    assert _result == "[0].key\n[1].key"
+    assert _result == ["[0].key", "[1].key"]
 
     _expression = "[*].key"
     _result = jmespath.search(_data, _expression)
-    assert _result == '[\n  "value",\n  "value2"\n]'
+    assert _result == ["value", "value2"]
 
     _data = {"key": "value"}
     _expression = "key"
@@ -24,7 +24,7 @@ def test_search(mock_fab_set_state_config):
     _data = {"key": "value", "list": [1, 2, 3]}
     _expression = None
     _result = jmespath.search(_data, _expression)
-    assert _result == "key\nlist[0]\nlist[1]\nlist[2]"
+    assert _result == ["key", "list[0]", "list[1]", "list[2]"]
 
     _expression = "list[1]"
     _result = jmespath.search(_data, _expression)
@@ -38,27 +38,27 @@ def test_search(mock_fab_set_state_config):
     _expression = "key"
     _result = jmespath.search(_data, _expression)
 
-    assert _result == '{\n  "subkey": "value"\n}'
+    assert _result == {"subkey": "value"}
 
     _data = {"key": {"subkey": "value", "subkey2": "value2"}}
     _expression = "key.*"
     _result = jmespath.search(_data, _expression)
-    assert _result == '[\n  "value",\n  "value2"\n]'
+    assert _result == ["value", "value2"]
 
     _data = {"key": "value"}
     _expression = "."
     _result = jmespath.search(_data, _expression)
-    assert _result == '{\n  "key": "value"\n}'
+    assert _result == {"key": "value"}
 
     _expression = "*"
     _result = jmespath.search(_data, _expression)
-    assert _result == '[\n  "value"\n]'
+    assert _result == ["value"]
 
     # Wildcard expression in a list
     _data = {"list": [{"key": 1}, {"key": 2}, {"key": 3}]}
     _expression = "list[*].key"
     _result = jmespath.search(_data, _expression)
-    assert _result == "[\n  1,\n  2,\n  3\n]"
+    assert _result == [1, 2, 3]
 
     # Invalid expression
     _expression = ".nonexistent"
@@ -76,7 +76,7 @@ def test_search(mock_fab_set_state_config):
     # No expression → path discovery
     _expression = None
     _result = jmespath.search(_data, _expression)
-    assert _result == "key\nbinary\nlist[0]\nlist[1]"
+    assert _result == ['key', 'binary', 'list[0]', 'list[1]']
 
     # Directly selecting the bytes field
     _expression = "binary"
@@ -88,12 +88,12 @@ def test_search(mock_fab_set_state_config):
     _expression = "list"
     _result = jmespath.search(_data, _expression)
     # dumps() redacts bytes inside collections
-    assert _result == '[\n  "__REDACTED__bytes__",\n  1\n]'
+    assert _result == [b"\x01\x02", 1]
 
     # Selecting the entire data
     _expression = "."
     _result = jmespath.search(_data, _expression)
-    assert _result == '{\n  "key": "value",\n  "binary": "__REDACTED__bytes__",\n  "list": [\n    "__REDACTED__bytes__",\n    1\n  ]\n}'
+    assert _result == {'binary': b'\x00\xff', 'key': 'value', 'list': [b'\x01\x02', 1]}
 
 
 def test_replace():

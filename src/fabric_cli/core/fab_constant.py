@@ -7,7 +7,6 @@ import sys
 
 from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.errors import ErrorMessages
-from fabric_cli.utils import fab_ui as utils_ui
 
 # Define a regular expression for valid domains with wildcards
 VALID_DOMAIN_REGEX = re.compile(
@@ -20,6 +19,8 @@ def _validate_and_get_env_variable(env_var_name: str, default_value: str) -> str
     value = value.split("/")[0]  # Extract the domain part (before any path)
 
     if not VALID_DOMAIN_REGEX.match(value):
+        # Use lazy import to avoid circular dependency
+        from fabric_cli.utils import fab_ui as utils_ui
         utils_ui.print_output_error(
             FabricCLIError(
                 ErrorMessages.Common.invalid_domain(env_var_name),

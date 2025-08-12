@@ -8,12 +8,10 @@ from collections import deque
 from typing import Optional
 
 from fabric_cli.client import fab_api_onelake as onelake_api
-from fabric_cli.client.fab_api_client import ApiResponse
+from fabric_cli.client.fab_api_types import ApiResponse
 from fabric_cli.core import fab_constant, fab_logger
-from fabric_cli.core.fab_auth import FabAuth
 from fabric_cli.core.fab_commands import Command
-from fabric_cli.core.fab_context import Context
-from fabric_cli.core.fab_decorators import FabricCLIError
+from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.core.fab_types import (
     FabricElementType,
     LakehouseFolders,
@@ -76,8 +74,10 @@ def get_command_context(
     try:
         # Special cases for root and parent are handled here to avoid unnecessary API calls
         if path == "/" or path == "/..":
+            from fabric_cli.core.fab_context import Context
             local_context: FabricElement = Context().get_tenant()
         elif path_type == "relative":
+            from fabric_cli.core.fab_context import Context
             local_context = process_relative_path(Context().context, path, raise_error)
         else:
             local_context = process_absolute_path(path, raise_error)
@@ -191,6 +191,7 @@ def process_absolute_path(path: str, raise_error=True) -> FabricElement:
     # Split the path into parts. The path separator is "/", but should be ignored if it is part of the name of the element, in which case it should be escaped with "\".
     path_parts = deque(x.replace("\\", "").strip() for x in re.split(r"(?<!\\)/", path))
     context_stack: deque[FabricElement] = deque(maxlen=len(path_parts))
+    from fabric_cli.core.fab_context import Context
     context_stack.append(Context().get_tenant())
 
     local_context = process_path_part(path_parts, context_stack, raise_error)
@@ -232,8 +233,10 @@ def process_relative_path(
 def get_personal_workspace_name() -> str:
     """Get the personal workspace name."""
     # Personal workspace name is only available in interactive mode
+    from fabric_cli.core.fab_auth import FabAuth
     if FabAuth().get_identity_type() == "user":
         # Personal workspace is the only workspace that is not in the format <name>.Workspace but <name>.Personal
+        from fabric_cli.core.fab_context import Context
         _workspaces = mem_store.get_workspaces(Context().get_tenant())
         for ws in _workspaces:
             if ws.ws_type == WorkspaceType.PERSONAL:

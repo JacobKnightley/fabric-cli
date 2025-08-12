@@ -915,7 +915,7 @@ def export(path, output, force=True):
 def _build_export_args(path, output, force=True):
     return argparse.Namespace(
         command="export",
-        acls_command="export",
+        acl_subcommand="export",
         command_path="export",
         path=path,
         output=output,

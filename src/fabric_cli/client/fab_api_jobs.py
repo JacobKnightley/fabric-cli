@@ -5,7 +5,7 @@ from argparse import Namespace
 from typing import Any, Optional
 
 from fabric_cli.client import fab_api_client as fabric_api
-from fabric_cli.client.fab_api_client import ApiResponse
+from fabric_cli.client.fab_api_types import ApiResponse
 
 
 def run_on_demand_item_job(

@@ -7,7 +7,7 @@ from typing import Optional
 
 from fabric_cli.client import fab_api_client as fabric_api
 from fabric_cli.client import fab_api_utils as api_utils
-from fabric_cli.client.fab_api_client import ApiResponse
+from fabric_cli.client.fab_api_types import ApiResponse
 from fabric_cli.core import fab_constant
 from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.errors import ErrorMessages

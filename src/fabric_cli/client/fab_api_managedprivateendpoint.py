@@ -8,7 +8,7 @@ from typing import Optional
 from fabric_cli.client import fab_api_client as fabric_api
 from fabric_cli.client import fab_api_item as item_api
 from fabric_cli.client import fab_api_utils as api_utils
-from fabric_cli.client.fab_api_client import ApiResponse
+from fabric_cli.client.fab_api_types import ApiResponse
 
 
 def create_managed_private_endpoint(args: Namespace, payload: str) -> ApiResponse:

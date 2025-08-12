@@ -7,8 +7,8 @@ import os
 import platform
 import psutil
 
+
 from fabric_cli.core import fab_constant, fab_logger, fab_state_config
-from fabric_cli.core.fab_auth import FabAuth
 from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.core.hiearchy.fab_element import FabricElement
 from fabric_cli.core.hiearchy.fab_tenant import Tenant
@@ -129,6 +129,7 @@ class Context:
     # Context helpers
 
     def _load_context(self) -> None:
+        from fabric_cli.core.fab_auth import FabAuth
         self.context = FabAuth().get_tenant()
 
     def _should_use_context_file(self) -> bool:

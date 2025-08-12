@@ -15,18 +15,19 @@ from fabric_cli.utils import fab_ui
 # https://redis.io/docs/latest/integrate/redis-data-integration/reference/jmespath-custom-functions/
 
 
-def search(data: Any, expression: str, verbose: Optional[bool] = False) -> str | None:
+def search(
+    data: Any, expression: str, verbose: Optional[bool] = False
+) -> str | list | dict | None:
     if not expression:
         max_depth = float("inf") if verbose else 4
-        paths = _get_json_paths(data, max_depth=max_depth)
-        return "\n".join(paths)
+        return _get_json_paths(data, max_depth=max_depth)
     else:
         try:
             if "." == expression:
-                return _dumps(data, indent=2)
+                return data
             result = jmespath.search(expression, data, options=None)
             if isinstance(result, (dict, list)):
-                return _dumps(result, indent=2)
+                return result
             return str(result)
         except Exception as e:
             fab_ui.print_output_error(
@@ -131,14 +132,3 @@ def _get_json_paths(json_obj, current_path="", depth=0, max_depth=4):
         paths.append(current_path)
 
     return paths
-
-
-def _dumps(obj: Any, **kw) -> str:
-    def _default(o):
-        if isinstance(o, (bytes, bytearray)):
-            return "__REDACTED__bytes__"
-        raise TypeError(
-            f"Object of type {o.__class__.__name__} is not JSON serializable"
-        )
-
-    return json.dumps(obj, default=_default, **kw)

@@ -41,7 +41,11 @@ def exec_command(args: Namespace) -> None:
         try:
             payload_jmespath = utils_jmespath.search(payload, query)
             if payload_jmespath:
-                payload = json.loads(payload_jmespath)
+                payload = (
+                    json.loads(payload_jmespath)
+                    if isinstance(payload_jmespath, str)
+                    else payload_jmespath
+                )
         except (json.JSONDecodeError, TypeError):
             utils_ui.print_api_response(payload_jmespath)
             return

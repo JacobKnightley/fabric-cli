@@ -5,7 +5,7 @@ import json
 from argparse import Namespace
 
 from fabric_cli.client import fab_api_item as item_api
-from fabric_cli.client.fab_api_client import ApiResponse
+from fabric_cli.client.fab_api_types import ApiResponse
 from fabric_cli.core import fab_constant, fab_logger
 from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.core.fab_types import ItemType
@@ -124,4 +124,3 @@ def _import_create_environment_item(
 def _import_create_item(args: Namespace, payload: dict) -> ApiResponse:
     _payload = json.dumps(payload)
     return item_api.create_item(args, payload=_payload)
-

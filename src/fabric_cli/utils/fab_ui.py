@@ -12,7 +12,7 @@ from typing import Any, Optional, Sequence
 from fabric_cli import __version__
 from fabric_cli.core import fab_constant, fab_state_config
 from fabric_cli.core.fab_exceptions import FabricCLIError
-from fabric_cli.core.fab_output import FabricCLIOutput, OutputStatus
+from fabric_cli.core.fab_output import FabricCLIOutput, OutputStatus, dumps
 from fabric_cli.errors import ErrorMessages
 from fabric_cli.utils import fab_lazy_load
 
@@ -119,8 +119,13 @@ def print_output_format(
     Returns:
         FabricCLIOutput: Configured output instance ready for printing
     """
+
+    command = getattr(args, "command", None)
+    subcommand = getattr(args, f"{command}_subcommand", None)
+
     output = FabricCLIOutput(
-        command=getattr(args, "command", None),
+        command=command,
+        subcommand=subcommand,
         output_format_type=getattr(args, "output_format", None),
         message=message,
         data=data,
@@ -181,7 +186,6 @@ def print_output_error(
     Raises:
         FabricCLIError: If the output format is not supported.
     """
-
     format_type = fab_state_config.get_config("output_format")
     match format_type:
         case "json":
@@ -351,9 +355,10 @@ def _print_output_format_result_text(output: FabricCLIOutput) -> None:
     show_headers = output.show_headers
 
     if output_result.data:
-        if show_headers:
+        # ls command and command pass show_headers = True (like job run-status) need special print handler
+        if "ls" in [output._command, output._subcommand] or show_headers:
             data_keys = output.result.get_data_keys() if output_result.data else []
-            print_entries_unix_style(output_result.data, data_keys, header=True)
+            print_entries_unix_style(output_result.data, data_keys, header=show_headers)
         else:
             _print_raw_data(output_result.data)
 
@@ -366,20 +371,59 @@ def _print_output_format_result_text(output: FabricCLIOutput) -> None:
 
 
 def _print_raw_data(data: list[Any], to_stderr: bool = False) -> None:
-    """Print raw data without headers/formatting"""
+    """
+    Print raw data without headers/formatting using appropriate display strategy.
+    
+    This function intelligently chooses the output format based on data structure:
+    - Complex dictionaries (multiple keys or list values) → JSON formatting
+    - Simple dictionaries (single key-value pairs) → Extract and display values only
+    - Other data types → Direct string conversion
+    
+    Args:
+        data: List of data items to print
+        to_stderr: Whether to output to stderr (True) or stdout (False)
+    
+    Returns:
+        None
+    """
+    # Early exit for empty data
+    if not data:
+        return
+
+    # Determine formatting strategy based on data structure
+    if isinstance(data[0], dict):
+        _print_dict(data, to_stderr)
+    else:
+        _print_simple_items(data, to_stderr)
+
+
+def _print_dict(data: list[Any], to_stderr: bool) -> None:
+    """
+    Format and print data as pretty-printed JSON.
+    
+    Args:
+        data: Data to format as JSON
+        to_stderr: Output stream selection
+    """
+    try:
+        # In case of single item list print the item directly else print the list
+        json_output = dumps(data[0] if len(data) == 1 else data, indent=2)
+        print_grey(json_output, to_stderr)
+    except (TypeError, ValueError):
+        # Fallback to string representation if JSON serialization fails
+        _print_simple_items(data, to_stderr)
+
+
+def _print_simple_items(data: list[Any], to_stderr: bool) -> None:
+    """
+    Format non-dictionary data as simple string representations.
+    Example command: get x.Lakehouse (without -q)
+    Args:
+        data: List of items to format as strings
+        to_stderr: Output stream selection
+    """
     for item in data:
-        if isinstance(item, dict):
-            # For dict objects, print values or a simple representation
-            if len(item) == 1:
-                # Single key-value, print just the value
-                print_grey(str(list(item.values())[0]), to_stderr)
-            else:
-                # Multiple keys, print a simple representation
-                values = [str(v) for v in item.values()]
-                print_grey(" ".join(values), to_stderr)
-        else:
-            # For non-dict items, print directly
-            print_grey(str(item), to_stderr)
+        print_grey(str(item), to_stderr)
 
 
 def _print_output_format_json(output_json: str) -> None:

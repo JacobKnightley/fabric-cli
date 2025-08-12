@@ -6,7 +6,7 @@ import platform
 import re
 from argparse import Namespace
 from collections.abc import Sequence
-from typing import Optional, Union
+from typing import Any, Optional, Union
 
 from fabric_cli.client import fab_api_item as item_api
 from fabric_cli.commands.fs.export import fab_fs_export_item as export_item
@@ -268,3 +268,4 @@ def get_confirm_copy_move_message(is_move_command: bool) -> str:
         else "Item definition is copied without its sensitivity label. Are you sure?"
     )
     return confirm_message
+

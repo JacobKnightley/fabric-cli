@@ -69,6 +69,7 @@ class FabricCLIOutput:
     def __init__(
         self,
         command=None,
+        subcommand=None,
         output_format_type=None,
         show_headers=False,
         status: OutputStatus = OutputStatus.Success,
@@ -96,6 +97,7 @@ class FabricCLIOutput:
         self._timestamp = datetime.utcnow().isoformat() + "Z"
         self._status = status
         self._command = command
+        self._subcommand = subcommand
         self._output_format_type = output_format_type
         self._show_headers = show_headers
 
@@ -124,7 +126,7 @@ class FabricCLIOutput:
 
     def to_json(self, indent: int = 4) -> str:
         try:
-            return json.dumps(self._to_dict(), indent=indent)
+            return dumps(self._to_dict(), indent=indent)
         except (RuntimeError, AttributeError, Exception) as e:
             raise (
                 FabricCLIError(
@@ -147,3 +149,15 @@ class FabricCLIOutput:
         json_dict["result"] = self._result.to_dict()
 
         return json_dict
+
+
+# Once circular imports are resolved, this can be moved to fab_util
+def dumps(obj: Any, **kw) -> str:
+    def _default(o):
+        if isinstance(o, (bytes, bytearray)):
+            return "__REDACTED__bytes__"
+        raise TypeError(
+            f"Object of type {o.__class__.__name__} is not JSON serializable"
+        )
+
+    return json.dumps(obj, default=_default, **kw)

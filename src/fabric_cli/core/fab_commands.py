@@ -96,7 +96,7 @@ class Command(Enum):
         cli_command_string = command_group
 
         if command_group == "acl":
-            return cli_command_string + " " + (args.acls_command or "")
+            return cli_command_string + " " + (args.acl_subcommand or "")
         elif command_group == "config":
             return cli_command_string + " " + (args.config_subcommand or "")
         elif command_group == "label":

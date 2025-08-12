@@ -4,13 +4,13 @@ from fabric_cli.core.fab_commands import (
     get_all_supported_commands,
     get_supported_elements,
     get_supported_items,
-    get_unsupported_items
+    get_unsupported_items,
 )
 from fabric_cli.core.fab_types import (
     FabricElementType,
     ItemType,
     VirtualItemType,
-    VirtualWorkspaceItemType
+    VirtualWorkspaceItemType,
 )
 
 
@@ -20,7 +20,7 @@ def test_get_command_path():
     assert Command.get_command_path(args) == ""
     args = type("", (), {"command": "ls"})
     assert Command.get_command_path(args) == "ls"
-    args = type("", (), {"command": "acl", "acls_command": "get"})
+    args = type("", (), {"command": "acl", "acl_subcommand": "get"})
     assert Command.get_command_path(args) == "acl get"
     args = type("", (), {"command": "config", "config_subcommand": "get"})
     assert Command.get_command_path(args) == "config get"
