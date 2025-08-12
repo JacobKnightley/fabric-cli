@@ -11,7 +11,7 @@ interactions:
       Content-Type:
       - application/json
       User-Agent:
-      - ms-fabric-cli/1.0.0 (None; Linux; x86_64; 5.15.167.4-microsoft-standard-WSL2)
+      - ms-fabric-cli/1.0.0 (None; Windows; AMD64; 10)
     method: GET
     uri: https://api.fabric.microsoft.com/v1/workspaces
   response:
@@ -192,11 +192,11 @@ interactions:
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Sun, 10 Aug 2025 09:16:17 GMT
+      - Mon, 11 Aug 2025 10:20:12 GMT
       Pragma:
       - no-cache
       RequestId:
-      - b50189db-60a8-4f4f-b8c3-dffae72a8fa5
+      - 0fb47916-9d32-40c1-b81c-8c870471d670
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -222,7 +222,7 @@ interactions:
       Content-Type:
       - application/json
       User-Agent:
-      - ms-fabric-cli/1.0.0 (None; Linux; x86_64; 5.15.167.4-microsoft-standard-WSL2)
+      - ms-fabric-cli/1.0.0 (None; Windows; AMD64; 10)
     method: GET
     uri: https://api.fabric.microsoft.com/v1/workspaces
   response:
@@ -403,11 +403,11 @@ interactions:
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Sun, 10 Aug 2025 09:16:17 GMT
+      - Mon, 11 Aug 2025 10:20:13 GMT
       Pragma:
       - no-cache
       RequestId:
-      - 36456ae0-17e4-47b6-95a7-eb59ab7fc9f4
+      - 4cf58f05-d472-40e0-bfff-8922a330a43a
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -433,7 +433,7 @@ interactions:
       Content-Type:
       - application/json
       User-Agent:
-      - ms-fabric-cli/1.0.0 (None; Linux; x86_64; 5.15.167.4-microsoft-standard-WSL2)
+      - ms-fabric-cli/1.0.0 (None; Windows; AMD64; 10)
     method: GET
     uri: https://api.fabric.microsoft.com/v1/capacities
   response:
@@ -463,11 +463,11 @@ interactions:
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Sun, 10 Aug 2025 09:16:25 GMT
+      - Mon, 11 Aug 2025 10:20:21 GMT
       Pragma:
       - no-cache
       RequestId:
-      - e4d8ff53-6263-46bb-bbdb-dd0a8f5748ba
+      - 19cd81b1-c2c7-4212-98b8-22d29b91283c
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -496,12 +496,12 @@ interactions:
       Content-Type:
       - application/json
       User-Agent:
-      - ms-fabric-cli/1.0.0 (None; Linux; x86_64; 5.15.167.4-microsoft-standard-WSL2)
+      - ms-fabric-cli/1.0.0 (None; Windows; AMD64; 10)
     method: POST
     uri: https://api.fabric.microsoft.com/v1/workspaces
   response:
     body:
-      string: '{"id": "ad7f2379-fb30-4bb0-8e82-a8e0c7af006a", "displayName": "fabriccli_WorkspacePerTestclass_000001",
+      string: '{"id": "2497cc31-058a-4674-a03f-cdc60d8748c1", "displayName": "fabriccli_WorkspacePerTestclass_000001",
         "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"}'
     headers:
       Access-Control-Expose-Headers:
@@ -511,17 +511,17 @@ interactions:
       Content-Encoding:
       - gzip
       Content-Length:
-      - '187'
+      - '188'
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Sun, 10 Aug 2025 09:16:38 GMT
+      - Mon, 11 Aug 2025 10:20:33 GMT
       Location:
-      - https://api.fabric.microsoft.com/v1/workspaces/ad7f2379-fb30-4bb0-8e82-a8e0c7af006a
+      - https://api.fabric.microsoft.com/v1/workspaces/2497cc31-058a-4674-a03f-cdc60d8748c1
       Pragma:
       - no-cache
       RequestId:
-      - ac9c99be-f1c2-4edb-a34d-03009e0faa66
+      - b38b1800-3d63-4682-a49d-27cd65450a1f
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -547,7 +547,7 @@ interactions:
       Content-Type:
       - application/json
       User-Agent:
-      - ms-fabric-cli/1.0.0 (mkdir; Linux; x86_64; 5.15.167.4-microsoft-standard-WSL2)
+      - ms-fabric-cli/1.0.0 (mkdir; Windows; AMD64; 10)
     method: GET
     uri: https://api.fabric.microsoft.com/v1/workspaces
   response:
@@ -716,7 +716,7 @@ interactions:
         "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
         {"id": "dd465265-ba2e-40c0-992e-0f1d421bfb4d", "displayName": "fabriccli_WorkspacePerTestclass_2025-08-10-08-56-15",
         "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"},
-        {"id": "ad7f2379-fb30-4bb0-8e82-a8e0c7af006a", "displayName": "fabriccli_WorkspacePerTestclass_000001",
+        {"id": "2497cc31-058a-4674-a03f-cdc60d8748c1", "displayName": "fabriccli_WorkspacePerTestclass_000001",
         "description": "Created by fab", "type": "Workspace", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9"}]}'
     headers:
       Access-Control-Expose-Headers:
@@ -730,11 +730,11 @@ interactions:
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Sun, 10 Aug 2025 09:16:44 GMT
+      - Mon, 11 Aug 2025 10:24:24 GMT
       Pragma:
       - no-cache
       RequestId:
-      - 066a464c-1157-4873-9814-2f9db1855794
+      - 207ac4b3-4978-459c-9e1a-eaed0934dba8
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -760,9 +760,9 @@ interactions:
       Content-Type:
       - application/json
       User-Agent:
-      - ms-fabric-cli/1.0.0 (mkdir; Linux; x86_64; 5.15.167.4-microsoft-standard-WSL2)
+      - ms-fabric-cli/1.0.0 (mkdir; Windows; AMD64; 10)
     method: GET
-    uri: https://api.fabric.microsoft.com/v1/workspaces/ad7f2379-fb30-4bb0-8e82-a8e0c7af006a/items
+    uri: https://api.fabric.microsoft.com/v1/workspaces/2497cc31-058a-4674-a03f-cdc60d8748c1/items
   response:
     body:
       string: '{"value": []}'
@@ -778,11 +778,11 @@ interactions:
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Sun, 10 Aug 2025 09:16:44 GMT
+      - Mon, 11 Aug 2025 10:24:25 GMT
       Pragma:
       - no-cache
       RequestId:
-      - 7eb41b30-9a41-4711-84d7-4e02964f1fa4
+      - 8103111e-3e1d-48f6-a9b6-062893aeaf70
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -810,9 +810,9 @@ interactions:
       Content-Type:
       - application/json
       User-Agent:
-      - ms-fabric-cli/1.0.0 (mkdir; Linux; x86_64; 5.15.167.4-microsoft-standard-WSL2)
+      - ms-fabric-cli/1.0.0 (mkdir; Windows; AMD64; 10)
     method: DELETE
-    uri: https://api.fabric.microsoft.com/v1/workspaces/ad7f2379-fb30-4bb0-8e82-a8e0c7af006a
+    uri: https://api.fabric.microsoft.com/v1/workspaces/2497cc31-058a-4674-a03f-cdc60d8748c1
   response:
     body:
       string: ''
@@ -828,11 +828,11 @@ interactions:
       Content-Type:
       - application/octet-stream
       Date:
-      - Sun, 10 Aug 2025 09:16:45 GMT
+      - Mon, 11 Aug 2025 10:24:25 GMT
       Pragma:
       - no-cache
       RequestId:
-      - 3be02e78-4d4b-43cb-aa89-ac71186c4a39
+      - ab3cfb4c-e846-460b-b9a5-67509d57ff43
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:

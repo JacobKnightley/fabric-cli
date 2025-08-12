@@ -25,7 +25,7 @@ from fabric_cli.core.fab_types import (
     VirtualWorkspaceType,
 )
 from tests.test_commands.data.models import EntityMetadata
-from tests.test_commands.data.static_test_data import get_static_data
+from tests.test_commands.data.static_test_data import StaticTestData, get_static_data
 from tests.test_commands.processors import generate_random_string
 from tests.test_commands.utils import cli_path_join
 
@@ -758,6 +758,7 @@ class TestMkdir:
         setup_config_values_for_capacity,
         vcr_instance,
         cassette_name,
+        test_data: StaticTestData,
     ):
         # Setup
         capacity_display_name = generate_random_string(vcr_instance, cassette_name)
@@ -779,7 +780,7 @@ class TestMkdir:
         )
         assert get_static_data().admin.upn in mock_questionary_print.call_args[0][0]
         assert (
-            f'"id": "/subscriptions/{get_static_data().azure_subscription_id}/resourceGroups/{get_static_data().azure_resource_group}/providers/Microsoft.Fabric/capacities/{capacity_display_name}"'
+            f'"id": "/subscriptions/{test_data.azure_subscription_id}/resourceGroups/{get_static_data().azure_resource_group}/providers/Microsoft.Fabric/capacities/{capacity_display_name}"'
             in mock_questionary_print.call_args[0][0]
         )
         assert f'"name": "F4"' in mock_questionary_print.call_args[0][0]
@@ -794,6 +795,7 @@ class TestMkdir:
         setup_config_values_for_capacity,
         vcr_instance,
         cassette_name,
+        test_data: StaticTestData,
     ):
         # Setup
         capacity_display_name = generate_random_string(vcr_instance, cassette_name)
@@ -815,7 +817,7 @@ class TestMkdir:
         )
         assert get_static_data().admin.upn in mock_questionary_print.call_args[0][0]
         assert (
-            f'"id": "/subscriptions/{get_static_data().azure_subscription_id}/resourceGroups/{get_static_data().azure_resource_group}/providers/Microsoft.Fabric/capacities/{capacity_display_name}"'
+            f'"id": "/subscriptions/{test_data.azure_subscription_id}/resourceGroups/{get_static_data().azure_resource_group}/providers/Microsoft.Fabric/capacities/{capacity_display_name}"'
             in mock_questionary_print.call_args[0][0]
         )
 
@@ -1032,6 +1034,7 @@ class TestMkdir:
         upsert_managed_private_endpoint_to_cache,
         spy_create_managed_private_endpoint,
         mock_questionary_print,
+        test_data: StaticTestData,
     ):
         # Setup
         managed_private_endpoint_display_name = generate_random_string(
@@ -1043,7 +1046,7 @@ class TestMkdir:
             str(type),
             f"{managed_private_endpoint_display_name}.{str(VICMap[type])}",
         )
-        subscription_id = get_static_data().azure_subscription_id
+        subscription_id = test_data.azure_subscription_id
         resource_group = get_static_data().azure_resource_group
         sql_server = get_static_data().sql_server.server
 
@@ -1079,6 +1082,7 @@ class TestMkdir:
         upsert_managed_private_endpoint_to_cache,
         spy_create_managed_private_endpoint,
         mock_questionary_print,
+        test_data: StaticTestData,
     ):
         # Setup
         managed_private_endpoint_display_name = generate_random_string(
@@ -1090,7 +1094,7 @@ class TestMkdir:
             str(type),
             f"{managed_private_endpoint_display_name}.{str(VICMap[type])}",
         )
-        subscription_id = get_static_data().azure_subscription_id
+        subscription_id = test_data.azure_subscription_id
         resource_group = get_static_data().azure_resource_group
         sql_server = get_static_data().sql_server.server
 
@@ -1239,7 +1243,7 @@ class TestMkdir:
         mock_print_done,
         mock_questionary_print,
         vcr_instance,
-        get_assertion_test_data,
+        test_data: StaticTestData,
         cassette_name,
     ):
         # Setup
@@ -1268,7 +1272,7 @@ class TestMkdir:
             in mock_questionary_print.call_args[0][0]
         )
         assert (
-            f'"path": "{get_assertion_test_data.sql_server.server}.database.windows.net;{get_assertion_test_data.sql_server.database}",'
+            f'"path": "{test_data.sql_server.server}.database.windows.net;{test_data.sql_server.database}",'
             in mock_questionary_print.call_args[0][0]
         )
 
@@ -1281,7 +1285,7 @@ class TestMkdir:
         mock_print_done,
         mock_questionary_print,
         vcr_instance,
-        get_assertion_test_data,
+        test_data: StaticTestData,
         cassette_name,
     ):
         # Setup
@@ -1321,7 +1325,7 @@ class TestMkdir:
             in mock_questionary_print.call_args[0][0]
         )
         assert (
-            f'"path": "{get_assertion_test_data.sql_server.server}.database.windows.net;{get_assertion_test_data.sql_server.database}",'
+            f'"path": "{test_data.sql_server.server}.database.windows.net;{test_data.sql_server.database}",'
             in mock_questionary_print.call_args[0][0]
         )
 
@@ -1352,7 +1356,6 @@ class TestMkdir:
         mock_print_done,
         mock_questionary_print,
         vcr_instance,
-        get_assertion_test_data,
         cassette_name,
     ):
         connection_display_name = generate_random_string(vcr_instance, cassette_name)
@@ -1378,7 +1381,6 @@ class TestMkdir:
         mock_print_done,
         mock_questionary_print,
         vcr_instance,
-        get_assertion_test_data,
         cassette_name,
     ):
         """Test that parameter name matching is case-insensitive for creation method inference."""
@@ -1425,7 +1427,6 @@ class TestMkdir:
         mock_print_done,
         mock_questionary_print,
         vcr_instance,
-        get_assertion_test_data,
         cassette_name,
     ):
         """Test that parameter name None safety doesn't break normal operation."""

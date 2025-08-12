@@ -429,7 +429,7 @@ class TestSET:
     # endregion
 
     # region Gateway
-    @pytest.mark.parametrize("query, input", [("displayName", "RandomGateway")])
+    @pytest.mark.parametrize("query, input", [("displayName", "RandomGateway_2")])
     def test_set_gateway_virtualNetwork_success(
         self,
         query,

@@ -32,12 +32,18 @@ class StaticTestData:
                 raw_data = json.load(f)
         # Initialize model objects
         self._admin = User(raw_data.get("admin", {}))
-        self._user = User(raw_data.get("user", {}))
-        self._service_principal = ServicePrincipal(raw_data.get("servicePrincipal", {}))
+        self._user = User(
+            raw_data.get(
+                "user", {"upn": "secondary_test_user", "id": "secondary_test_id"}
+            )
+        )
+        self._service_principal = ServicePrincipal(
+            raw_data.get("servicePrincipal", {"id": "sp_mock_id"})
+        )
         self._capacity = Capacity(raw_data.get("capacity", {}))
         self._labels = [Label(item) for item in raw_data.get("labels", [])]
         self._azure_subscripton_id = str(
-            raw_data.get("azureSubscriptionId", uuid.uuid4())
+            raw_data.get("azureSubscriptionId", "00000000-0000-0000-0000-000000000000")
         )
         self._azure_resource_group = str(
             raw_data.get("azureResourceGroup", uuid.uuid4())

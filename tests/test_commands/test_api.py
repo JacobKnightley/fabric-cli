@@ -4,7 +4,7 @@ import json
 from fabric_cli.commands.api import fab_api
 from fabric_cli.core import fab_constant as constant
 from fabric_cli.core.fab_types import ItemType
-from tests.test_commands.data.static_test_data import get_static_data
+from tests.test_commands.data.static_test_data import StaticTestData
 
 
 class TestAPI:
@@ -21,7 +21,11 @@ class TestAPI:
         assert "headers:" not in mock_questionary_print.mock_calls[0].args[0]
 
     def test_api_add_workspace_role_assignment_show_headers_success(
-        self, workspace, cli_executor, mock_questionary_print
+        self,
+        workspace,
+        cli_executor,
+        mock_questionary_print,
+        test_data: StaticTestData,
     ):
         # Setup
         workspace_id = _get_workspace_id(workspace.name, mock_questionary_print)
@@ -29,7 +33,7 @@ class TestAPI:
 
         input = json.dumps(
             {
-                "principal": {"id": get_static_data().user.id, "type": "User"},
+                "principal": {"id": test_data.user.id, "type": "User"},
                 "role": "Member",
             }
         )
@@ -42,19 +46,24 @@ class TestAPI:
         # Assert
         mock_questionary_print.assert_called_once()
         assert '"status_code": 201,' in mock_questionary_print.mock_calls[0].args[0]
-        assert get_static_data().user.id in mock_questionary_print.mock_calls[0].args[0]
+        assert test_data.user.id in mock_questionary_print.mock_calls[0].args[0]
         assert "Member" in mock_questionary_print.mock_calls[0].args[0]
         assert '"headers":' in mock_questionary_print.mock_calls[0].args[0]
 
     def test_api_add_workspace_role_assignment_file_input_success(
-        self, workspace, cli_executor, mock_questionary_print, tmp_path
+        self,
+        workspace,
+        cli_executor,
+        mock_questionary_print,
+        tmp_path,
+        test_data: StaticTestData,
     ):
         # Setup
         workspace_id = _get_workspace_id(workspace.name, mock_questionary_print)
         mock_questionary_print.reset_mock()
         input = {
             "principal": {
-                "id": get_static_data().service_principal.id,
+                "id": test_data.service_principal.id,
                 "type": "ServicePrincipal",
             },
             "role": "Viewer",
@@ -73,7 +82,7 @@ class TestAPI:
         mock_questionary_print.assert_called_once()
         assert '"status_code": 201,' in mock_questionary_print.mock_calls[0].args[0]
         assert (
-            get_static_data().service_principal.id
+            test_data.service_principal.id
             in mock_questionary_print.mock_calls[0].args[0]
         )
         assert "Viewer" in mock_questionary_print.mock_calls[0].args[0]

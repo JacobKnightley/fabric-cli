@@ -9,7 +9,7 @@ from fabric_cli.core import fab_constant as constant
 from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.core.fab_types import ItemType, VirtualWorkspaceType
 from tests.test_commands.commands_parser import CLIExecutor
-from tests.test_commands.data.static_test_data import get_static_data
+from tests.test_commands.data.static_test_data import StaticTestData
 
 
 class TestACLs:
@@ -198,7 +198,8 @@ class TestACLs:
         # Assert
         mock_fab_ui_print_error.assert_called()
         assert any(
-            f"Universal security is disabled for '{lakehouse.name}'" in call.args[0].message
+            f"Universal security is disabled for '{lakehouse.name}'"
+            in call.args[0].message
             for call in mock_fab_ui_print_error.mock_calls
         )
 
@@ -210,10 +211,11 @@ class TestACLs:
         workspace,
         mock_questionary_print,
         cli_executor: CLIExecutor,
+        test_data: StaticTestData,
     ):
         # Setup
         role = "member"
-        spn_id = get_static_data().service_principal.id
+        spn_id = test_data.service_principal.id
         cli_executor.exec_command(
             f"acl set {workspace.full_path} --identity {spn_id} --role {role} --force"
         )
@@ -374,7 +376,8 @@ class TestACLs:
         # Assert
         mock_fab_ui_print_error.assert_called()
         assert any(
-            f"Universal security is disabled for '{lakehouse.name}'" in call.args[0].message
+            f"Universal security is disabled for '{lakehouse.name}'"
+            in call.args[0].message
             for call in mock_fab_ui_print_error.mock_calls
         )
 
@@ -406,9 +409,10 @@ class TestACLs:
         workspace,
         mock_questionary_print,
         cli_executor: CLIExecutor,
+        test_data: StaticTestData,
     ):
         # Setup
-        sp_id = get_static_data().service_principal.id
+        sp_id = test_data.service_principal.id
         role = "Member"
 
         # Execute command
@@ -433,10 +437,11 @@ class TestACLs:
         workspace,
         mock_questionary_print,
         cli_executor: CLIExecutor,
+        test_data: StaticTestData,
     ):
         # Execute command
-        user = get_static_data().user.id
-        userUPN = get_static_data().user.upn
+        user = test_data.user.id
+        userUPN = test_data.user.upn
         role = "Member"
         cli_executor.exec_command(
             f"acl set {workspace.full_path} --identity {user} --role {role} --force"
@@ -456,10 +461,11 @@ class TestACLs:
         mock_questionary_print,
         mock_questionary_confirm,
         cli_executor: CLIExecutor,
+        test_data: StaticTestData,
     ):
         # Execute command
-        user = get_static_data().user.id
-        userUPN = get_static_data().user.upn
+        user = test_data.user.id
+        userUPN = test_data.user.upn
         role = "Member"
         cli_executor.exec_command(
             f"acl set {workspace.full_path} --identity {user} --role {role} --force"
@@ -491,10 +497,14 @@ class TestACLs:
         _cleanup_acl(cli_executor, workspace.full_path, userUPN)
 
     def test_acls_set_workspace_without_force_success(
-        self, workspace, mock_questionary_confirm, cli_executor: CLIExecutor
+        self,
+        workspace,
+        mock_questionary_confirm,
+        cli_executor: CLIExecutor,
+        test_data: StaticTestData,
     ):
         # Execute command
-        sp_id = get_static_data().service_principal.id
+        sp_id = test_data.service_principal.id
         role = "member"
         cli_executor.exec_command(
             f"acl set {workspace.full_path} --identity {sp_id} --role {role}"
@@ -518,10 +528,14 @@ class TestACLs:
         _validate_invalid_identity_failure(mock_fab_ui_print_error, sp_id)
 
     def test_acls_set_workspace_invalid_role_failure(
-        self, workspace, mock_fab_ui_print_error, cli_executor: CLIExecutor
+        self,
+        workspace,
+        mock_fab_ui_print_error,
+        cli_executor: CLIExecutor,
+        test_data: StaticTestData,
     ):
         # Setup
-        user = get_static_data().user.id
+        user = test_data.user.id
         invalid_role = "invalid_role"
 
         # Execute command
@@ -539,10 +553,11 @@ class TestACLs:
         virtual_workspace_item_factory,
         mock_questionary_confirm,
         cli_executor: CLIExecutor,
+        test_data: StaticTestData,
     ):
         # Setup
         connection = virtual_workspace_item_factory(VirtualWorkspaceType.CONNECTION)
-        user = get_static_data().user.id
+        user = test_data.user.id
         role = "User"
 
         # Execute command - add ACL
@@ -558,10 +573,11 @@ class TestACLs:
         virtual_workspace_item_factory,
         mock_questionary_print,
         cli_executor: CLIExecutor,
+        test_data: StaticTestData,
     ):
         # Setup
         connection = virtual_workspace_item_factory(VirtualWorkspaceType.CONNECTION)
-        user = get_static_data().user.id
+        user = test_data.user.id
         role = "User"
 
         # Execute command - add ACL
@@ -582,10 +598,11 @@ class TestACLs:
         virtual_workspace_item_factory,
         mock_questionary_print,
         cli_executor: CLIExecutor,
+        test_data: StaticTestData,
     ):
         # Setup
         connection = virtual_workspace_item_factory(VirtualWorkspaceType.CONNECTION)
-        spn_id = get_static_data().service_principal.id
+        spn_id = test_data.service_principal.id
         role = "User"
 
         # Execute command - add ACL
@@ -606,10 +623,11 @@ class TestACLs:
         virtual_workspace_item_factory,
         mock_questionary_print,
         cli_executor: CLIExecutor,
+        test_data: StaticTestData,
     ):
         # Setup
         connection = virtual_workspace_item_factory(VirtualWorkspaceType.CONNECTION)
-        user = get_static_data().user.id
+        user = test_data.user.id
         initial_role = "Owner"
         updated_role = "User"
 
@@ -650,10 +668,11 @@ class TestACLs:
         virtual_workspace_item_factory,
         mock_fab_ui_print_error,
         cli_executor: CLIExecutor,
+        test_data: StaticTestData,
     ):
         # Setup
         connection = virtual_workspace_item_factory(VirtualWorkspaceType.CONNECTION)
-        user = get_static_data().user.id
+        user = test_data.user.id
         invalid_role = "invalid_role"
 
         # Execute command
@@ -690,10 +709,11 @@ class TestACLs:
         virtual_workspace_item_factory,
         mock_questionary_confirm,
         cli_executor: CLIExecutor,
+        test_data: StaticTestData,
     ):
         # Setup
         gateway = virtual_workspace_item_factory(VirtualWorkspaceType.GATEWAY)
-        user = get_static_data().user.id
+        user = test_data.user.id
         role = "ConnectionCreator"
 
         # Execute command - add ACL
@@ -709,10 +729,11 @@ class TestACLs:
         virtual_workspace_item_factory,
         mock_questionary_print,
         cli_executor: CLIExecutor,
+        test_data: StaticTestData,
     ):
         # Setup
         gateway = virtual_workspace_item_factory(VirtualWorkspaceType.GATEWAY)
-        user = get_static_data().user.id
+        user = test_data.user.id
         role = "ConnectionCreator"
 
         # Execute command - add ACL
@@ -733,10 +754,11 @@ class TestACLs:
         virtual_workspace_item_factory,
         mock_questionary_print,
         cli_executor: CLIExecutor,
+        test_data: StaticTestData,
     ):
         # Setup
         gateway = virtual_workspace_item_factory(VirtualWorkspaceType.GATEWAY)
-        spn_id = get_static_data().service_principal.id
+        spn_id = test_data.service_principal.id
         role = "ConnectionCreator"
 
         # Execute command - add ACL
@@ -757,10 +779,11 @@ class TestACLs:
         virtual_workspace_item_factory,
         mock_questionary_print,
         cli_executor: CLIExecutor,
+        test_data: StaticTestData,
     ):
         # Setup
         gateway = virtual_workspace_item_factory(VirtualWorkspaceType.GATEWAY)
-        user = get_static_data().user.id
+        user = test_data.user.id
         initial_role = "ConnectionCreator"
         updated_role = "Admin"
 
@@ -797,10 +820,11 @@ class TestACLs:
         virtual_workspace_item_factory,
         mock_fab_ui_print_error,
         cli_executor: CLIExecutor,
+        test_data: StaticTestData,
     ):
         # Setup
         gateway = virtual_workspace_item_factory(VirtualWorkspaceType.GATEWAY)
-        user = get_static_data().user.id
+        user = test_data.user.id
         invalid_role = "invalid_role"
 
         # Execute command
@@ -835,10 +859,14 @@ class TestACLs:
     # region ACL RM
 
     def test_acls_rm_workspace_sp_success(
-        self, workspace, mock_questionary_print, cli_executor: CLIExecutor
+        self,
+        workspace,
+        mock_questionary_print,
+        cli_executor: CLIExecutor,
+        test_data: StaticTestData,
     ):
         # Setup
-        sp_id = get_static_data().service_principal.id
+        sp_id = test_data.service_principal.id
         role = "Member"
         cli_executor.exec_command(
             f"acl set {workspace.full_path} --identity {sp_id} --role {role} --force"
@@ -860,11 +888,15 @@ class TestACLs:
         )
 
     def test_acls_rm_workspace_user_success(
-        self, workspace, mock_questionary_print, cli_executor: CLIExecutor
+        self,
+        workspace,
+        mock_questionary_print,
+        cli_executor: CLIExecutor,
+        test_data: StaticTestData,
     ):
         # Setup
-        user = get_static_data().user.id
-        userUPN = get_static_data().user.upn
+        user = test_data.user.id
+        userUPN = test_data.user.upn
         role = "member"
         cli_executor.exec_command(
             f"acl set {workspace.full_path} --identity {user} --role {role} --force"
@@ -902,10 +934,11 @@ class TestACLs:
         virtual_workspace_item_factory,
         mock_questionary_print,
         cli_executor: CLIExecutor,
+        test_data: StaticTestData,
     ):
         # Setup
         connection = virtual_workspace_item_factory(VirtualWorkspaceType.CONNECTION)
-        user = get_static_data().user.id
+        user = test_data.user.id
         role = "User"
 
         # Execute
@@ -933,10 +966,11 @@ class TestACLs:
         virtual_workspace_item_factory,
         mock_questionary_print,
         cli_executor: CLIExecutor,
+        test_data: StaticTestData,
     ):
         # Setup
         connection = virtual_workspace_item_factory(VirtualWorkspaceType.CONNECTION)
-        spn_id = get_static_data().service_principal.id
+        spn_id = test_data.service_principal.id
         role = "User"
 
         # Execute
@@ -982,11 +1016,12 @@ class TestACLs:
         virtual_workspace_item_factory,
         mock_questionary_print,
         cli_executor: CLIExecutor,
+        test_data: StaticTestData,
     ):
         # Setup
         gateway = virtual_workspace_item_factory(VirtualWorkspaceType.GATEWAY)
 
-        user = get_static_data().user.id
+        user = test_data.user.id
         role = "ConnectionCreator"
 
         # Execute
@@ -1014,11 +1049,12 @@ class TestACLs:
         virtual_workspace_item_factory,
         mock_questionary_print,
         cli_executor: CLIExecutor,
+        test_data: StaticTestData,
     ):
         # Setup
         gateway = virtual_workspace_item_factory(VirtualWorkspaceType.GATEWAY)
 
-        spn_id = get_static_data().service_principal.id
+        spn_id = test_data.service_principal.id
         role = "ConnectionCreator"
 
         # Execute
@@ -1105,6 +1141,7 @@ def _validate_invalid_role_failure(
         f"Invalid role '{invalid_role}' for {resource_type.lower()}"
         in error_call.args[0].message
     )
+
 
 def _validate_unsupported_command_failure(mock_fab_ui_print_error, command):
     """Validates that an unsupported command error was logged correctly."""

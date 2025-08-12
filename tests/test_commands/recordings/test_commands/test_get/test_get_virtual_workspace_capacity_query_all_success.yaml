@@ -41,11 +41,11 @@ interactions:
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Tue, 29 Jul 2025 07:45:44 GMT
+      - Mon, 11 Aug 2025 09:17:44 GMT
       Pragma:
       - no-cache
       RequestId:
-      - 60227a90-e86d-461f-a8cd-679c3bad2cd6
+      - dd2dc823-82fe-4ae7-84fc-5526ddb178f0
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -101,11 +101,11 @@ interactions:
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Tue, 29 Jul 2025 07:45:51 GMT
+      - Mon, 11 Aug 2025 09:17:52 GMT
       Pragma:
       - no-cache
       RequestId:
-      - d07b8046-3d20-41ea-9796-ccc352386415
+      - 1efb7904-7b2d-4aa5-bbb6-03d04c841330
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -136,9 +136,9 @@ interactions:
     uri: https://management.azure.com/subscriptions?api-version=2022-12-01
   response:
     body:
-      string: '{"value": [{"id": "/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631",
+      string: '{"value": [{"id": "/subscriptions/00000000-0000-0000-0000-000000000000",
         "authorizationSource": "Legacy, RoleBased", "managedByTenants": [], "subscriptionId":
-        "b31abcb5-3b4c-4d34-9904-544330153631", "tenantId": "abd1cc82-252b-4d61-85a1-30a3cfee7b88",
+        "00000000-0000-0000-0000-000000000000", "tenantId": "abd1cc82-252b-4d61-85a1-30a3cfee7b88",
         "displayName": "Test_Test_PBIE_ILDC_WestEurope1_Subscription", "state": "Enabled",
         "subscriptionPolicies": {"locationPlacementId": "Public_2014-09-01", "quotaId":
         "PayAsYouGo_2014-09-01", "spendingLimit": "Off"}}], "count": {"type": "Total",
@@ -151,7 +151,7 @@ interactions:
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Tue, 29 Jul 2025 07:45:51 GMT
+      - Mon, 11 Aug 2025 09:17:53 GMT
       Expires:
       - '-1'
       Pragma:
@@ -163,15 +163,15 @@ interactions:
       X-Content-Type-Options:
       - nosniff
       X-MSEdge-Ref:
-      - 'Ref A: 879F434C986B4AD2AD3BCC43D40D8410 Ref B: TLV231050409031 Ref C: 2025-07-29T07:45:51Z'
+      - 'Ref A: EF2922D1CCE247069D56484321187097 Ref B: AMS231020615051 Ref C: 2025-08-11T09:17:53Z'
       x-ms-correlation-request-id:
-      - 14807b74-31b4-477a-a9b5-1064d265417e
+      - d346bbfa-b546-4bea-9c76-532ec7ddb88d
       x-ms-ratelimit-remaining-tenant-reads:
       - '249'
       x-ms-request-id:
-      - 14807b74-31b4-477a-a9b5-1064d265417e
+      - d346bbfa-b546-4bea-9c76-532ec7ddb88d
       x-ms-routing-request-id:
-      - ISRAELCENTRAL:20250729T074552Z:14807b74-31b4-477a-a9b5-1064d265417e
+      - EASTUS2:20250811T091753Z:d346bbfa-b546-4bea-9c76-532ec7ddb88d
     status:
       code: 200
       message: OK
@@ -189,24 +189,24 @@ interactions:
       User-Agent:
       - ms-fabric-cli-test/1.0.0
     method: GET
-    uri: https://management.azure.com/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/providers/Microsoft.Fabric/capacities?api-version=2023-11-01
+    uri: https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.Fabric/capacities?api-version=2023-11-01
   response:
     body:
       string: '{"value": [{"properties": {"provisioningState": "Succeeded", "state":
         "Active", "administration": {"members": ["admin@PbieWE1.onmicrosoft.com"]}},
-        "id": "/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/resourceGroups/fabric-cli-tests/providers/Microsoft.Fabric/capacities/fabriccli",
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/fabric-cli-tests/providers/Microsoft.Fabric/capacities/fabriccli",
         "name": "fabriccli", "type": "Microsoft.Fabric/capacities", "location": "West
         Europe", "sku": {"name": "F16", "tier": "Fabric"}, "tags": {}}, {"properties":
         {"provisioningState": "Succeeded", "state": "Paused", "administration": {"members":
-        ["admin@PbieWE1.onmicrosoft.com"]}}, "id": "/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/resourceGroups/fabric-cli-tests/providers/Microsoft.Fabric/capacities/testcap",
+        ["admin@PbieWE1.onmicrosoft.com"]}}, "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/fabric-cli-tests/providers/Microsoft.Fabric/capacities/testcap",
         "name": "testcap", "type": "Microsoft.Fabric/capacities", "location": "West
         Europe", "sku": {"name": "F2", "tier": "Fabric"}, "tags": {}}, {"properties":
         {"provisioningState": "Succeeded", "state": "Active", "administration": {"members":
-        ["admin@PbieWE1.onmicrosoft.com"]}}, "id": "/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/resourceGroups/fabric-cli-tests/providers/Microsoft.Fabric/capacities/erandomcapacity",
+        ["admin@PbieWE1.onmicrosoft.com"]}}, "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/fabric-cli-tests/providers/Microsoft.Fabric/capacities/erandomcapacity",
         "name": "erandomcapacity", "type": "Microsoft.Fabric/capacities", "location":
         "West Europe", "sku": {"name": "F4", "tier": "Fabric"}, "tags": {}}, {"properties":
         {"provisioningState": "Succeeded", "state": "Active", "administration": {"members":
-        ["admin@PbieWE1.onmicrosoft.com"]}}, "id": "/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/resourceGroups/fabric-cli-tests/providers/Microsoft.Fabric/capacities/fabricclitestcap001",
+        ["admin@PbieWE1.onmicrosoft.com"]}}, "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/fabric-cli-tests/providers/Microsoft.Fabric/capacities/fabricclitestcap001",
         "name": "fabricclitestcap001", "type": "Microsoft.Fabric/capacities", "location":
         "West Europe", "sku": {"name": "F16", "tier": "Fabric"}, "tags": {}}]}'
     headers:
@@ -219,7 +219,7 @@ interactions:
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Tue, 29 Jul 2025 07:45:52 GMT
+      - Mon, 11 Aug 2025 09:17:53 GMT
       Expires:
       - '-1'
       Pragma:
@@ -233,23 +233,23 @@ interactions:
       X-Frame-Options:
       - deny
       X-MSEdge-Ref:
-      - 'Ref A: A11AD4631F54492B82D253BE029D6EEB Ref B: TLV231050412062 Ref C: 2025-07-29T07:45:52Z'
+      - 'Ref A: CE5B56B07F24407C9F50E1B19CA4ABE6 Ref B: AMS231032607009 Ref C: 2025-08-11T09:17:53Z'
       X-XSS-Protection:
       - 1; mode=block
       x-ms-correlation-request-id:
-      - f5d77f1f-e8f3-4a02-b03a-47f258f11482
+      - 1bf973a2-2922-463a-9ec3-b2bec85571b3
       x-ms-current-utc-date:
-      - 7/29/2025 7:45:53 AM
+      - 8/11/2025 9:17:54 AM
       x-ms-original-request-ids:
-      - c0ee99d5-7bdc-40c1-9206-99c670e9728e
+      - e16707c1-0f41-4083-9e90-ffc2ce5e73f6
       x-ms-ratelimit-remaining-subscription-global-reads:
       - '3749'
       x-ms-ratelimit-remaining-subscription-reads:
       - '249'
       x-ms-request-id:
-      - f5d77f1f-e8f3-4a02-b03a-47f258f11482
+      - 1bf973a2-2922-463a-9ec3-b2bec85571b3
       x-ms-routing-request-id:
-      - ISRAELCENTRAL:20250729T074553Z:f5d77f1f-e8f3-4a02-b03a-47f258f11482
+      - EASTUS2:20250811T091754Z:1bf973a2-2922-463a-9ec3-b2bec85571b3
     status:
       code: 200
       message: OK
@@ -267,11 +267,11 @@ interactions:
       User-Agent:
       - ms-fabric-cli-test/1.0.0
     method: GET
-    uri: https://management.azure.com/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/resourceGroups/fabric-cli-tests/providers/Microsoft.Fabric/capacities/fabriccli?api-version=2023-11-01
+    uri: https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/fabric-cli-tests/providers/Microsoft.Fabric/capacities/fabriccli?api-version=2023-11-01
   response:
     body:
       string: '{"properties": {"provisioningState": "Succeeded", "state": "Active",
-        "administration": {"members": ["admin@PbieWE1.onmicrosoft.com"]}}, "id": "/subscriptions/b31abcb5-3b4c-4d34-9904-544330153631/resourceGroups/fabric-cli-tests/providers/Microsoft.Fabric/capacities/fabriccli",
+        "administration": {"members": ["admin@PbieWE1.onmicrosoft.com"]}}, "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/fabric-cli-tests/providers/Microsoft.Fabric/capacities/fabriccli",
         "name": "fabriccli", "type": "Microsoft.Fabric/capacities", "location": "West
         Europe", "sku": {"name": "F16", "tier": "Fabric"}, "tags": {}}'
     headers:
@@ -284,7 +284,7 @@ interactions:
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Tue, 29 Jul 2025 07:45:54 GMT
+      - Mon, 11 Aug 2025 09:17:54 GMT
       Expires:
       - '-1'
       Pragma:
@@ -298,21 +298,21 @@ interactions:
       X-Frame-Options:
       - deny
       X-MSEdge-Ref:
-      - 'Ref A: A6CF38EC712543DDA770795742D1D62D Ref B: TLV231050409062 Ref C: 2025-07-29T07:45:53Z'
+      - 'Ref A: 769DCC5E9B07438585EAA3AF10C721D1 Ref B: AMS231022012029 Ref C: 2025-08-11T09:17:54Z'
       X-XSS-Protection:
       - 1; mode=block
       x-ms-correlation-request-id:
-      - 887463e0-117c-437a-99f9-e1b04908dcc1
+      - 6bcda8ed-030c-48f3-8324-a2889399489d
       x-ms-current-utc-date:
-      - 7/29/2025 7:45:54 AM
+      - 8/11/2025 9:17:55 AM
       x-ms-ratelimit-remaining-subscription-global-reads:
       - '3749'
       x-ms-ratelimit-remaining-subscription-reads:
       - '249'
       x-ms-request-id:
-      - 9256de58-33f5-4e93-8f13-07e065bcba26
+      - 2b5de7b8-61fd-4056-af4b-4fef5865fa46
       x-ms-routing-request-id:
-      - ISRAELCENTRAL:20250729T074554Z:887463e0-117c-437a-99f9-e1b04908dcc1
+      - EASTUS2:20250811T091755Z:6bcda8ed-030c-48f3-8324-a2889399489d
     status:
       code: 200
       message: OK

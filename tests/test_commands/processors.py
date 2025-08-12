@@ -64,6 +64,8 @@ def process_request(request):
             if old in body_str:
                 body_str = body_str.replace(old, new)
 
+        body_str = _process_string_data(body_str)
+
         data = json.loads(body_str)
 
         # Now we have a Python dict for the JSON.
@@ -80,6 +82,8 @@ def process_request(request):
     for old, new in generated_name_mapping.items():
         if old in request.uri:
             request.uri = request.uri.replace(old, new)
+
+    request.uri = _process_string_data(request.uri)
 
     return request
 
@@ -99,6 +103,8 @@ def process_response(response):
             if old in body_str:
                 body_str = body_str.replace(old, new)
 
+        body_str = _process_string_data(body_str)
+
         try:
             data = json.loads(body_str)
 
@@ -115,7 +121,53 @@ def process_response(response):
             # If decoding fails, skip
             pass
 
+    headers = response["headers"]
+    _process_headers(headers)
+
     return response
+
+
+def _process_headers(headers):
+    for key, values in headers.items():
+        headers[key] = [_process_string_data(v) for v in values]
+
+
+def _process_string_data(data: str) -> str:
+    updated_data = data
+    updated_data = _replace_user_details(updated_data)
+    updated_data = _replace_subscription(updated_data)
+    updated_data = _replace_sp_id(updated_data)
+    return updated_data
+
+
+def _replace_user_details(data: str) -> str:
+    updated_data = data
+
+    user_id = get_static_data().user.id
+    if user_id and user_id in updated_data:
+        updated_data = updated_data.replace(user_id, get_mock_data().user.id)
+
+    user_upn = get_static_data().user.upn
+    if user_upn and user_upn in updated_data:
+        updated_data = updated_data.replace(user_upn, get_mock_data().user.upn)
+
+    return updated_data
+
+
+def _replace_subscription(data: str) -> str:
+    subscription_id = get_static_data().azure_subscription_id
+    if subscription_id and subscription_id in data:
+        return data.replace(subscription_id, get_mock_data().azure_subscription_id)
+    else:
+        return data
+
+
+def _replace_sp_id(data: str) -> str:
+    sp_id = get_static_data().service_principal.id
+    if sp_id and sp_id in data:
+        return data.replace(sp_id, get_mock_data().service_principal.id)
+    else:
+        return data
 
 
 def _replace_inline_base64(data, mapping):

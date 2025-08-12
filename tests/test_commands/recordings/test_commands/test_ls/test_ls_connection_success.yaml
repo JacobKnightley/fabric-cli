@@ -127,6 +127,10 @@ interactions:
         "mocked_credential_details"}, {"allowConnectionUsageInGateway": false, "id":
         "f9f0b460-44f5-44e0-9844-08494f402ed7", "displayName": "randomConnection",
         "connectivityType": "ShareableCloud", "connectionDetails": {"path": "mocked_sql_server_server.database.windows.net;mocked_sql_server_database",
+        "type": "SQL"}, "privacyLevel": "None", "credentialDetails": "mocked_credential_details"},
+        {"allowConnectionUsageInGateway": false, "id": "a0cb0299-4729-4117-a4c5-f19cee3eef1d",
+        "displayName": "fabcli1wxoeoamtg", "connectivityType": "ShareableCloud", "connectionDetails":
+        {"path": "mocked_sql_server_server.database.windows.net;mocked_sql_server_database",
         "type": "SQL"}, "privacyLevel": "None", "credentialDetails": "mocked_credential_details"}]}'
     headers:
       Access-Control-Expose-Headers:
@@ -136,15 +140,15 @@ interactions:
       Content-Encoding:
       - gzip
       Content-Length:
-      - '1786'
+      - '1826'
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Mon, 04 Aug 2025 17:54:16 GMT
+      - Mon, 11 Aug 2025 09:29:09 GMT
       Pragma:
       - no-cache
       RequestId:
-      - e44bda95-28aa-4997-85cf-be186e801cf0
+      - 871d8d1d-9ad1-4b9f-8298-ce805c2ca528
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -205,7 +209,7 @@ interactions:
         "PostgreSQL", "creationMethods": [{"name": "PostgreSql", "parameters": [{"name":
         "server", "dataType": "Text", "required": true, "allowedValues": null}, {"name":
         "database", "dataType": "Text", "required": true, "allowedValues": null}]}],
-        "supportedCredentialTypes": ["Basic"], "supportedConnectionEncryptionTypes":
+        "supportedCredentialTypes": ["Basic", "OAuth2"], "supportedConnectionEncryptionTypes":
         ["NotEncrypted", "Encrypted"], "supportsSkipTestConnection": false}, {"type":
         "AzureTables", "creationMethods": [{"name": "AzureTables", "parameters": [{"name":
         "account", "dataType": "Text", "required": true, "allowedValues": null}, {"name":
@@ -321,14 +325,16 @@ interactions:
         ["NotEncrypted", "Encrypted"], "supportsSkipTestConnection": false}, {"type":
         "Impala", "creationMethods": [{"name": "Impala.Database", "parameters": [{"name":
         "server", "dataType": "Text", "required": true, "allowedValues": null}, {"name":
-        "ConnectionTimeout", "dataType": "Duration", "required": false, "allowedValues":
-        null}, {"name": "CommandTimeout", "dataType": "Duration", "required": false,
-        "allowedValues": null}]}], "supportedCredentialTypes": ["Anonymous", "Basic"],
-        "supportedConnectionEncryptionTypes": ["NotEncrypted", "Encrypted"], "supportsSkipTestConnection":
-        false}, {"type": "AzureDataExplorer", "creationMethods": [{"name": "AzureDataExplorer.Contents",
-        "parameters": [{"name": "cluster", "dataType": "Text", "required": true, "allowedValues":
-        null}, {"name": "database", "dataType": "Text", "required": false, "allowedValues":
-        null}, {"name": "tableOrQuery", "dataType": "Text", "required": false, "allowedValues":
+        "Implementation", "dataType": "Text", "required": false, "allowedValues":
+        null}, {"name": "ConnectionTimeout", "dataType": "Duration", "required": false,
+        "allowedValues": null}, {"name": "CommandTimeout", "dataType": "Duration",
+        "required": false, "allowedValues": null}]}], "supportedCredentialTypes":
+        ["Anonymous", "Basic"], "supportedConnectionEncryptionTypes": ["NotEncrypted",
+        "Encrypted"], "supportsSkipTestConnection": false}, {"type": "AzureDataExplorer",
+        "creationMethods": [{"name": "AzureDataExplorer.Contents", "parameters": [{"name":
+        "cluster", "dataType": "Text", "required": true, "allowedValues": null}, {"name":
+        "database", "dataType": "Text", "required": false, "allowedValues": null},
+        {"name": "tableOrQuery", "dataType": "Text", "required": false, "allowedValues":
         null}, {"name": "MaxRows", "dataType": "Number", "required": false, "allowedValues":
         null}, {"name": "MaxSize", "dataType": "Number", "required": false, "allowedValues":
         null}, {"name": "NoTruncate", "dataType": "Boolean", "required": false, "allowedValues":
@@ -394,6 +400,7 @@ interactions:
         "Number", "required": true, "allowedValues": ["0", "2"]}, {"name": "BatchSize",
         "dataType": "Number", "required": false, "allowedValues": null}, {"name":
         "HierarchicalNavigation", "dataType": "Boolean", "required": false, "allowedValues":
+        null}, {"name": "Implementation", "dataType": "Text", "required": false, "allowedValues":
         null}]}], "supportedCredentialTypes": ["Basic"], "supportedConnectionEncryptionTypes":
         ["NotEncrypted"], "supportsSkipTestConnection": false}, {"type": "SparkPost",
         "creationMethods": [{"name": "SparkPost.NavTable", "parameters": [{"name":
@@ -1388,9 +1395,11 @@ interactions:
         ["NotEncrypted"], "supportsSkipTestConnection": false}, {"type": "Looker",
         "creationMethods": [{"name": "Looker.DataSource", "parameters": [{"name":
         "Host", "dataType": "Text", "required": true, "allowedValues": null}, {"name":
-        "HiddenFieldsVisible", "dataType": "Boolean", "required": false, "allowedValues":
-        ["true", "false"]}]}], "supportedCredentialTypes": ["OAuth2"], "supportedConnectionEncryptionTypes":
-        ["NotEncrypted"], "supportsSkipTestConnection": false}]}'
+        "ShowHidden", "dataType": "Boolean", "required": false, "allowedValues": ["true",
+        "false"]}, {"name": "EnableLogging", "dataType": "Boolean", "required": false,
+        "allowedValues": ["true", "false"]}]}], "supportedCredentialTypes": ["OAuth2"],
+        "supportedConnectionEncryptionTypes": ["NotEncrypted"], "supportsSkipTestConnection":
+        false}]}'
     headers:
       Access-Control-Expose-Headers:
       - RequestId
@@ -1399,15 +1408,15 @@ interactions:
       Content-Encoding:
       - gzip
       Content-Length:
-      - '7960'
+      - '7977'
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Mon, 04 Aug 2025 17:54:16 GMT
+      - Mon, 11 Aug 2025 09:29:10 GMT
       Pragma:
       - no-cache
       RequestId:
-      - 9b841a96-0221-4d98-b1c1-f09a8bf18d0b
+      - 426ffef0-b331-4dba-adf7-448cac5a726c
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -1442,7 +1451,7 @@ interactions:
     uri: https://api.fabric.microsoft.com/v1/connections
   response:
     body:
-      string: '{"allowConnectionUsageInGateway": false, "id": "ccfd5827-046f-457a-ab29-8829e82999f5",
+      string: '{"allowConnectionUsageInGateway": false, "id": "6adc5fe1-317a-4855-80ed-8721cac80601",
         "displayName": "fabcli000001", "connectivityType": "ShareableCloud", "connectionDetails":
         {"path": "mocked_sql_server_server.database.windows.net;mocked_sql_server_database",
         "type": "SQL"}, "privacyLevel": "None", "credentialDetails": "mocked_credential_details"}'
@@ -1458,13 +1467,13 @@ interactions:
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Mon, 04 Aug 2025 17:54:17 GMT
+      - Mon, 11 Aug 2025 09:29:10 GMT
       Location:
-      - https://api.fabric.microsoft.com/v1/connections/ccfd5827-046f-457a-ab29-8829e82999f5
+      - https://api.fabric.microsoft.com/v1/connections/6adc5fe1-317a-4855-80ed-8721cac80601
       Pragma:
       - no-cache
       RequestId:
-      - dd9fad1a-0a96-4dbf-a445-bdad218a39b0
+      - c1914742-816b-4a9e-983f-5cca836c1893
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -1607,7 +1616,11 @@ interactions:
         "f9f0b460-44f5-44e0-9844-08494f402ed7", "displayName": "randomConnection",
         "connectivityType": "ShareableCloud", "connectionDetails": {"path": "mocked_sql_server_server.database.windows.net;mocked_sql_server_database",
         "type": "SQL"}, "privacyLevel": "None", "credentialDetails": "mocked_credential_details"},
-        {"allowConnectionUsageInGateway": false, "id": "ccfd5827-046f-457a-ab29-8829e82999f5",
+        {"allowConnectionUsageInGateway": false, "id": "a0cb0299-4729-4117-a4c5-f19cee3eef1d",
+        "displayName": "fabcli1wxoeoamtg", "connectivityType": "ShareableCloud", "connectionDetails":
+        {"path": "mocked_sql_server_server.database.windows.net;mocked_sql_server_database",
+        "type": "SQL"}, "privacyLevel": "None", "credentialDetails": "mocked_credential_details"},
+        {"allowConnectionUsageInGateway": false, "id": "6adc5fe1-317a-4855-80ed-8721cac80601",
         "displayName": "fabcli000001", "connectivityType": "ShareableCloud", "connectionDetails":
         {"path": "mocked_sql_server_server.database.windows.net;mocked_sql_server_database",
         "type": "SQL"}, "privacyLevel": "None", "credentialDetails": "mocked_credential_details"}]}'
@@ -1619,15 +1632,15 @@ interactions:
       Content-Encoding:
       - gzip
       Content-Length:
-      - '1828'
+      - '1868'
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Mon, 04 Aug 2025 17:54:16 GMT
+      - Mon, 11 Aug 2025 09:29:10 GMT
       Pragma:
       - no-cache
       RequestId:
-      - 25131167-0239-4d55-81fb-472ea7f86816
+      - 20bcaa39-f551-4c1c-b970-e8a2916f3a44
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -1770,7 +1783,11 @@ interactions:
         "f9f0b460-44f5-44e0-9844-08494f402ed7", "displayName": "randomConnection",
         "connectivityType": "ShareableCloud", "connectionDetails": {"path": "mocked_sql_server_server.database.windows.net;mocked_sql_server_database",
         "type": "SQL"}, "privacyLevel": "None", "credentialDetails": "mocked_credential_details"},
-        {"allowConnectionUsageInGateway": false, "id": "ccfd5827-046f-457a-ab29-8829e82999f5",
+        {"allowConnectionUsageInGateway": false, "id": "a0cb0299-4729-4117-a4c5-f19cee3eef1d",
+        "displayName": "fabcli1wxoeoamtg", "connectivityType": "ShareableCloud", "connectionDetails":
+        {"path": "mocked_sql_server_server.database.windows.net;mocked_sql_server_database",
+        "type": "SQL"}, "privacyLevel": "None", "credentialDetails": "mocked_credential_details"},
+        {"allowConnectionUsageInGateway": false, "id": "6adc5fe1-317a-4855-80ed-8721cac80601",
         "displayName": "fabcli000001", "connectivityType": "ShareableCloud", "connectionDetails":
         {"path": "mocked_sql_server_server.database.windows.net;mocked_sql_server_database",
         "type": "SQL"}, "privacyLevel": "None", "credentialDetails": "mocked_credential_details"}]}'
@@ -1782,15 +1799,15 @@ interactions:
       Content-Encoding:
       - gzip
       Content-Length:
-      - '1828'
+      - '1868'
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Mon, 04 Aug 2025 17:54:16 GMT
+      - Mon, 11 Aug 2025 09:29:11 GMT
       Pragma:
       - no-cache
       RequestId:
-      - 3d8f6295-c3d8-4d48-a9c5-965a084b27bc
+      - 535ff859-0ca2-4a8c-8eaf-f90a945e3aa1
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -1933,7 +1950,11 @@ interactions:
         "f9f0b460-44f5-44e0-9844-08494f402ed7", "displayName": "randomConnection",
         "connectivityType": "ShareableCloud", "connectionDetails": {"path": "mocked_sql_server_server.database.windows.net;mocked_sql_server_database",
         "type": "SQL"}, "privacyLevel": "None", "credentialDetails": "mocked_credential_details"},
-        {"allowConnectionUsageInGateway": false, "id": "ccfd5827-046f-457a-ab29-8829e82999f5",
+        {"allowConnectionUsageInGateway": false, "id": "a0cb0299-4729-4117-a4c5-f19cee3eef1d",
+        "displayName": "fabcli1wxoeoamtg", "connectivityType": "ShareableCloud", "connectionDetails":
+        {"path": "mocked_sql_server_server.database.windows.net;mocked_sql_server_database",
+        "type": "SQL"}, "privacyLevel": "None", "credentialDetails": "mocked_credential_details"},
+        {"allowConnectionUsageInGateway": false, "id": "6adc5fe1-317a-4855-80ed-8721cac80601",
         "displayName": "fabcli000001", "connectivityType": "ShareableCloud", "connectionDetails":
         {"path": "mocked_sql_server_server.database.windows.net;mocked_sql_server_database",
         "type": "SQL"}, "privacyLevel": "None", "credentialDetails": "mocked_credential_details"}]}'
@@ -1945,15 +1966,15 @@ interactions:
       Content-Encoding:
       - gzip
       Content-Length:
-      - '1828'
+      - '1868'
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Mon, 04 Aug 2025 17:54:16 GMT
+      - Mon, 11 Aug 2025 09:29:11 GMT
       Pragma:
       - no-cache
       RequestId:
-      - f3f7cc4c-4d64-4efd-b9a2-fa72dc48e23a
+      - e0a2adf5-54f2-4bb5-b5fd-123d9a579efa
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -1987,197 +2008,197 @@ interactions:
       string: '{"value": [{"displayName": "fabcli85zld3xxmt", "capacityId": "64793b60-b7d2-470e-b35e-8c29a2434af9",
         "virtualNetworkAzureResource": {"virtualNetworkName": "fabric-cli", "subnetName":
         "cli-vnet-gw", "resourceGroupName": "fabric-cli-tests", "subscriptionId":
-        "b31abcb5-3b4c-4d34-9904-544330153631"}, "inactivityMinutesBeforeSleep": 30,
+        "00000000-0000-0000-0000-000000000000"}, "inactivityMinutesBeforeSleep": 30,
         "numberOfMemberGateways": 1, "id": "65b47eec-0d95-4767-ae5b-9a056218e225",
         "type": "VirtualNetwork"}, {"displayName": "fabcli5e99ireq8q", "capacityId":
         "64793b60-b7d2-470e-b35e-8c29a2434af9", "virtualNetworkAzureResource": {"virtualNetworkName":
         "fabric-cli", "subnetName": "cli-vnet-gw", "resourceGroupName": "fabric-cli-tests",
-        "subscriptionId": "b31abcb5-3b4c-4d34-9904-544330153631"}, "inactivityMinutesBeforeSleep":
+        "subscriptionId": "00000000-0000-0000-0000-000000000000"}, "inactivityMinutesBeforeSleep":
         30, "numberOfMemberGateways": 1, "id": "2e7379c8-6d33-4b80-9aaa-0f9e42fcc92a",
         "type": "VirtualNetwork"}, {"displayName": "fabclijlgslo6v46", "capacityId":
         "64793b60-b7d2-470e-b35e-8c29a2434af9", "virtualNetworkAzureResource": {"virtualNetworkName":
         "fabric-cli", "subnetName": "cli-vnet-gw", "resourceGroupName": "fabric-cli-tests",
-        "subscriptionId": "b31abcb5-3b4c-4d34-9904-544330153631"}, "inactivityMinutesBeforeSleep":
+        "subscriptionId": "00000000-0000-0000-0000-000000000000"}, "inactivityMinutesBeforeSleep":
         30, "numberOfMemberGateways": 1, "id": "9d858a61-bdc1-4ba5-8961-2203a38f88ee",
         "type": "VirtualNetwork"}, {"displayName": "fabclipcvs9o1kmr", "capacityId":
         "64793b60-b7d2-470e-b35e-8c29a2434af9", "virtualNetworkAzureResource": {"virtualNetworkName":
         "fabric-cli", "subnetName": "cli-vnet-gw", "resourceGroupName": "fabric-cli-tests",
-        "subscriptionId": "b31abcb5-3b4c-4d34-9904-544330153631"}, "inactivityMinutesBeforeSleep":
+        "subscriptionId": "00000000-0000-0000-0000-000000000000"}, "inactivityMinutesBeforeSleep":
         30, "numberOfMemberGateways": 1, "id": "d11e64ce-7b0e-4768-94ab-1b7dd36521d6",
         "type": "VirtualNetwork"}, {"displayName": "fabclilpt9p5hvci", "capacityId":
         "64793b60-b7d2-470e-b35e-8c29a2434af9", "virtualNetworkAzureResource": {"virtualNetworkName":
         "fabric-cli", "subnetName": "cli-vnet-gw", "resourceGroupName": "fabric-cli-tests",
-        "subscriptionId": "b31abcb5-3b4c-4d34-9904-544330153631"}, "inactivityMinutesBeforeSleep":
+        "subscriptionId": "00000000-0000-0000-0000-000000000000"}, "inactivityMinutesBeforeSleep":
         30, "numberOfMemberGateways": 1, "id": "e8cbb8d4-f291-4bec-b2a6-681a20a69a88",
         "type": "VirtualNetwork"}, {"displayName": "fabclilqqvnrfjg8", "capacityId":
         "64793b60-b7d2-470e-b35e-8c29a2434af9", "virtualNetworkAzureResource": {"virtualNetworkName":
         "fabric-cli", "subnetName": "cli-vnet-gw", "resourceGroupName": "fabric-cli-tests",
-        "subscriptionId": "b31abcb5-3b4c-4d34-9904-544330153631"}, "inactivityMinutesBeforeSleep":
+        "subscriptionId": "00000000-0000-0000-0000-000000000000"}, "inactivityMinutesBeforeSleep":
         30, "numberOfMemberGateways": 1, "id": "491a94af-b24a-44f6-b978-45cd8a5476b7",
         "type": "VirtualNetwork"}, {"displayName": "fabcli0qdcgo5p4p", "capacityId":
         "64793b60-b7d2-470e-b35e-8c29a2434af9", "virtualNetworkAzureResource": {"virtualNetworkName":
         "fabric-cli", "subnetName": "cli-vnet-gw", "resourceGroupName": "fabric-cli-tests",
-        "subscriptionId": "b31abcb5-3b4c-4d34-9904-544330153631"}, "inactivityMinutesBeforeSleep":
+        "subscriptionId": "00000000-0000-0000-0000-000000000000"}, "inactivityMinutesBeforeSleep":
         30, "numberOfMemberGateways": 1, "id": "2db0117a-ce52-4fde-8c83-9a271fef688f",
         "type": "VirtualNetwork"}, {"displayName": "fabcli7u30sx5xiy", "capacityId":
         "64793b60-b7d2-470e-b35e-8c29a2434af9", "virtualNetworkAzureResource": {"virtualNetworkName":
         "fabric-cli", "subnetName": "cli-vnet-gw", "resourceGroupName": "fabric-cli-tests",
-        "subscriptionId": "b31abcb5-3b4c-4d34-9904-544330153631"}, "inactivityMinutesBeforeSleep":
+        "subscriptionId": "00000000-0000-0000-0000-000000000000"}, "inactivityMinutesBeforeSleep":
         30, "numberOfMemberGateways": 1, "id": "4ad0f830-f310-4b57-ab72-a127747bbcdc",
         "type": "VirtualNetwork"}, {"displayName": "fabcli0z0iag3coe", "capacityId":
         "64793b60-b7d2-470e-b35e-8c29a2434af9", "virtualNetworkAzureResource": {"virtualNetworkName":
         "fabric-cli", "subnetName": "cli-vnet-gw", "resourceGroupName": "fabric-cli-tests",
-        "subscriptionId": "b31abcb5-3b4c-4d34-9904-544330153631"}, "inactivityMinutesBeforeSleep":
+        "subscriptionId": "00000000-0000-0000-0000-000000000000"}, "inactivityMinutesBeforeSleep":
         30, "numberOfMemberGateways": 1, "id": "cdada0cf-cd23-4716-b759-c9e8d2077957",
         "type": "VirtualNetwork"}, {"displayName": "fabclisidodfq1bf", "capacityId":
         "64793b60-b7d2-470e-b35e-8c29a2434af9", "virtualNetworkAzureResource": {"virtualNetworkName":
         "fabric-cli", "subnetName": "cli-vnet-gw", "resourceGroupName": "fabric-cli-tests",
-        "subscriptionId": "b31abcb5-3b4c-4d34-9904-544330153631"}, "inactivityMinutesBeforeSleep":
+        "subscriptionId": "00000000-0000-0000-0000-000000000000"}, "inactivityMinutesBeforeSleep":
         30, "numberOfMemberGateways": 1, "id": "b5ce239e-5513-4b46-b161-0b7243060b9a",
         "type": "VirtualNetwork"}, {"displayName": "fabclihwybfrmb4d", "capacityId":
         "64793b60-b7d2-470e-b35e-8c29a2434af9", "virtualNetworkAzureResource": {"virtualNetworkName":
         "fabric-cli", "subnetName": "cli-vnet-gw", "resourceGroupName": "fabric-cli-tests",
-        "subscriptionId": "b31abcb5-3b4c-4d34-9904-544330153631"}, "inactivityMinutesBeforeSleep":
+        "subscriptionId": "00000000-0000-0000-0000-000000000000"}, "inactivityMinutesBeforeSleep":
         30, "numberOfMemberGateways": 1, "id": "be7212dd-16dc-4f92-a328-8e65fbebea55",
         "type": "VirtualNetwork"}, {"displayName": "fabclim16cetqft4", "capacityId":
         "64793b60-b7d2-470e-b35e-8c29a2434af9", "virtualNetworkAzureResource": {"virtualNetworkName":
         "fabric-cli", "subnetName": "cli-vnet-gw", "resourceGroupName": "fabric-cli-tests",
-        "subscriptionId": "b31abcb5-3b4c-4d34-9904-544330153631"}, "inactivityMinutesBeforeSleep":
+        "subscriptionId": "00000000-0000-0000-0000-000000000000"}, "inactivityMinutesBeforeSleep":
         30, "numberOfMemberGateways": 1, "id": "4e334c90-9121-43e3-9e94-99f2c7fb9138",
         "type": "VirtualNetwork"}, {"displayName": "fabcli2bya87t2ye", "capacityId":
         "64793b60-b7d2-470e-b35e-8c29a2434af9", "virtualNetworkAzureResource": {"virtualNetworkName":
         "fabric-cli", "subnetName": "cli-vnet-gw", "resourceGroupName": "fabric-cli-tests",
-        "subscriptionId": "b31abcb5-3b4c-4d34-9904-544330153631"}, "inactivityMinutesBeforeSleep":
+        "subscriptionId": "00000000-0000-0000-0000-000000000000"}, "inactivityMinutesBeforeSleep":
         30, "numberOfMemberGateways": 1, "id": "8c9006ac-9fd2-4b15-a5bf-f1e1b0fb9019",
         "type": "VirtualNetwork"}, {"displayName": "fabclibrpqchce6z", "capacityId":
         "64793b60-b7d2-470e-b35e-8c29a2434af9", "virtualNetworkAzureResource": {"virtualNetworkName":
         "fabric-cli", "subnetName": "cli-vnet-gw", "resourceGroupName": "fabric-cli-tests",
-        "subscriptionId": "b31abcb5-3b4c-4d34-9904-544330153631"}, "inactivityMinutesBeforeSleep":
+        "subscriptionId": "00000000-0000-0000-0000-000000000000"}, "inactivityMinutesBeforeSleep":
         30, "numberOfMemberGateways": 1, "id": "d107c982-0a8a-490c-b6bb-0684d75c510f",
         "type": "VirtualNetwork"}, {"displayName": "fabcliu20ba0spzn", "capacityId":
         "64793b60-b7d2-470e-b35e-8c29a2434af9", "virtualNetworkAzureResource": {"virtualNetworkName":
         "fabric-cli", "subnetName": "cli-vnet-gw", "resourceGroupName": "fabric-cli-tests",
-        "subscriptionId": "b31abcb5-3b4c-4d34-9904-544330153631"}, "inactivityMinutesBeforeSleep":
+        "subscriptionId": "00000000-0000-0000-0000-000000000000"}, "inactivityMinutesBeforeSleep":
         30, "numberOfMemberGateways": 1, "id": "3d4b506d-aa46-4580-a98f-9762269eb8ab",
         "type": "VirtualNetwork"}, {"displayName": "fabclip0ueu98gll", "capacityId":
         "64793b60-b7d2-470e-b35e-8c29a2434af9", "virtualNetworkAzureResource": {"virtualNetworkName":
         "fabric-cli", "subnetName": "cli-vnet-gw", "resourceGroupName": "fabric-cli-tests",
-        "subscriptionId": "b31abcb5-3b4c-4d34-9904-544330153631"}, "inactivityMinutesBeforeSleep":
+        "subscriptionId": "00000000-0000-0000-0000-000000000000"}, "inactivityMinutesBeforeSleep":
         30, "numberOfMemberGateways": 1, "id": "6baf7b26-ee06-4a02-9e17-52fc4e45a8db",
         "type": "VirtualNetwork"}, {"displayName": "fabcli44eypmmh4a", "capacityId":
         "64793b60-b7d2-470e-b35e-8c29a2434af9", "virtualNetworkAzureResource": {"virtualNetworkName":
         "fabric-cli", "subnetName": "cli-vnet-gw", "resourceGroupName": "fabric-cli-tests",
-        "subscriptionId": "b31abcb5-3b4c-4d34-9904-544330153631"}, "inactivityMinutesBeforeSleep":
+        "subscriptionId": "00000000-0000-0000-0000-000000000000"}, "inactivityMinutesBeforeSleep":
         30, "numberOfMemberGateways": 1, "id": "ba9a1638-6ceb-4667-be84-fd99c56b32bf",
         "type": "VirtualNetwork"}, {"displayName": "fabcli6pek3ohjfo", "capacityId":
         "64793b60-b7d2-470e-b35e-8c29a2434af9", "virtualNetworkAzureResource": {"virtualNetworkName":
         "fabric-cli", "subnetName": "cli-vnet-gw", "resourceGroupName": "fabric-cli-tests",
-        "subscriptionId": "b31abcb5-3b4c-4d34-9904-544330153631"}, "inactivityMinutesBeforeSleep":
+        "subscriptionId": "00000000-0000-0000-0000-000000000000"}, "inactivityMinutesBeforeSleep":
         30, "numberOfMemberGateways": 1, "id": "da1555dc-3cf2-40bb-bcdd-3518b705d37e",
         "type": "VirtualNetwork"}, {"displayName": "fabclie4z2bv4p46", "capacityId":
         "64793b60-b7d2-470e-b35e-8c29a2434af9", "virtualNetworkAzureResource": {"virtualNetworkName":
         "fabric-cli", "subnetName": "cli-vnet-gw", "resourceGroupName": "fabric-cli-tests",
-        "subscriptionId": "b31abcb5-3b4c-4d34-9904-544330153631"}, "inactivityMinutesBeforeSleep":
+        "subscriptionId": "00000000-0000-0000-0000-000000000000"}, "inactivityMinutesBeforeSleep":
         30, "numberOfMemberGateways": 1, "id": "8c8b1617-013b-4a2a-9cc4-667eb81d9519",
         "type": "VirtualNetwork"}, {"displayName": "fabcliqeq9uzl6q5", "capacityId":
         "64793b60-b7d2-470e-b35e-8c29a2434af9", "virtualNetworkAzureResource": {"virtualNetworkName":
         "fabric-cli", "subnetName": "cli-vnet-gw", "resourceGroupName": "fabric-cli-tests",
-        "subscriptionId": "b31abcb5-3b4c-4d34-9904-544330153631"}, "inactivityMinutesBeforeSleep":
+        "subscriptionId": "00000000-0000-0000-0000-000000000000"}, "inactivityMinutesBeforeSleep":
         30, "numberOfMemberGateways": 1, "id": "56cf1f15-68a3-4f1a-8ea5-29d087beca37",
         "type": "VirtualNetwork"}, {"displayName": "fabcliv5i0y873uk", "capacityId":
         "64793b60-b7d2-470e-b35e-8c29a2434af9", "virtualNetworkAzureResource": {"virtualNetworkName":
         "fabric-cli", "subnetName": "cli-vnet-gw", "resourceGroupName": "fabric-cli-tests",
-        "subscriptionId": "b31abcb5-3b4c-4d34-9904-544330153631"}, "inactivityMinutesBeforeSleep":
+        "subscriptionId": "00000000-0000-0000-0000-000000000000"}, "inactivityMinutesBeforeSleep":
         30, "numberOfMemberGateways": 1, "id": "9644d5bb-f4cd-4188-9599-4461223dd0b2",
         "type": "VirtualNetwork"}, {"displayName": "fabcli7yjcgvlkxt", "capacityId":
         "64793b60-b7d2-470e-b35e-8c29a2434af9", "virtualNetworkAzureResource": {"virtualNetworkName":
         "fabric-cli", "subnetName": "cli-vnet-gw", "resourceGroupName": "fabric-cli-tests",
-        "subscriptionId": "b31abcb5-3b4c-4d34-9904-544330153631"}, "inactivityMinutesBeforeSleep":
+        "subscriptionId": "00000000-0000-0000-0000-000000000000"}, "inactivityMinutesBeforeSleep":
         30, "numberOfMemberGateways": 1, "id": "c5a75ca1-b0c5-42ec-b271-d99e0480c78b",
         "type": "VirtualNetwork"}, {"displayName": "fabclic765bc6wms", "capacityId":
         "64793b60-b7d2-470e-b35e-8c29a2434af9", "virtualNetworkAzureResource": {"virtualNetworkName":
         "fabric-cli", "subnetName": "cli-vnet-gw", "resourceGroupName": "fabric-cli-tests",
-        "subscriptionId": "b31abcb5-3b4c-4d34-9904-544330153631"}, "inactivityMinutesBeforeSleep":
+        "subscriptionId": "00000000-0000-0000-0000-000000000000"}, "inactivityMinutesBeforeSleep":
         30, "numberOfMemberGateways": 1, "id": "f7ed9148-fea3-4822-a2d3-1c617079df65",
         "type": "VirtualNetwork"}, {"displayName": "fabcli9ly2xklqf4", "capacityId":
         "64793b60-b7d2-470e-b35e-8c29a2434af9", "virtualNetworkAzureResource": {"virtualNetworkName":
         "fabric-cli", "subnetName": "cli-vnet-gw", "resourceGroupName": "fabric-cli-tests",
-        "subscriptionId": "b31abcb5-3b4c-4d34-9904-544330153631"}, "inactivityMinutesBeforeSleep":
+        "subscriptionId": "00000000-0000-0000-0000-000000000000"}, "inactivityMinutesBeforeSleep":
         30, "numberOfMemberGateways": 1, "id": "b0e4a56e-fc28-4834-bb69-d5cf4e30473b",
         "type": "VirtualNetwork"}, {"displayName": "fabcliblf88tc427", "capacityId":
         "64793b60-b7d2-470e-b35e-8c29a2434af9", "virtualNetworkAzureResource": {"virtualNetworkName":
         "fabric-cli", "subnetName": "cli-vnet-gw", "resourceGroupName": "fabric-cli-tests",
-        "subscriptionId": "b31abcb5-3b4c-4d34-9904-544330153631"}, "inactivityMinutesBeforeSleep":
+        "subscriptionId": "00000000-0000-0000-0000-000000000000"}, "inactivityMinutesBeforeSleep":
         30, "numberOfMemberGateways": 1, "id": "a20d42f7-5b84-445a-b1ae-7478fb975958",
         "type": "VirtualNetwork"}, {"displayName": "fabcli1ukp2878h9", "capacityId":
         "64793b60-b7d2-470e-b35e-8c29a2434af9", "virtualNetworkAzureResource": {"virtualNetworkName":
         "fabric-cli", "subnetName": "cli-vnet-gw", "resourceGroupName": "fabric-cli-tests",
-        "subscriptionId": "b31abcb5-3b4c-4d34-9904-544330153631"}, "inactivityMinutesBeforeSleep":
+        "subscriptionId": "00000000-0000-0000-0000-000000000000"}, "inactivityMinutesBeforeSleep":
         30, "numberOfMemberGateways": 1, "id": "ef362f2f-c2c2-4589-a627-4db156760471",
         "type": "VirtualNetwork"}, {"displayName": "fabcliwxkh9ndlv4", "capacityId":
         "64793b60-b7d2-470e-b35e-8c29a2434af9", "virtualNetworkAzureResource": {"virtualNetworkName":
         "fabric-cli", "subnetName": "cli-vnet-gw", "resourceGroupName": "fabric-cli-tests",
-        "subscriptionId": "b31abcb5-3b4c-4d34-9904-544330153631"}, "inactivityMinutesBeforeSleep":
+        "subscriptionId": "00000000-0000-0000-0000-000000000000"}, "inactivityMinutesBeforeSleep":
         30, "numberOfMemberGateways": 1, "id": "57dc4789-5ff7-445e-b8aa-be6a74bc7689",
         "type": "VirtualNetwork"}, {"displayName": "fabclid3vtfeisyv", "capacityId":
         "64793b60-b7d2-470e-b35e-8c29a2434af9", "virtualNetworkAzureResource": {"virtualNetworkName":
         "fabric-cli", "subnetName": "cli-vnet-gw", "resourceGroupName": "fabric-cli-tests",
-        "subscriptionId": "b31abcb5-3b4c-4d34-9904-544330153631"}, "inactivityMinutesBeforeSleep":
+        "subscriptionId": "00000000-0000-0000-0000-000000000000"}, "inactivityMinutesBeforeSleep":
         30, "numberOfMemberGateways": 1, "id": "4d451c86-8d1b-4ac2-a74e-a066f119e6cb",
         "type": "VirtualNetwork"}, {"displayName": "fabcli5w45k4snh5", "capacityId":
         "64793b60-b7d2-470e-b35e-8c29a2434af9", "virtualNetworkAzureResource": {"virtualNetworkName":
         "fabric-cli", "subnetName": "cli-vnet-gw", "resourceGroupName": "fabric-cli-tests",
-        "subscriptionId": "b31abcb5-3b4c-4d34-9904-544330153631"}, "inactivityMinutesBeforeSleep":
+        "subscriptionId": "00000000-0000-0000-0000-000000000000"}, "inactivityMinutesBeforeSleep":
         30, "numberOfMemberGateways": 1, "id": "8cc9924e-7cbb-4657-b10e-57f4c3671071",
         "type": "VirtualNetwork"}, {"displayName": "fabcli69xif8855u", "capacityId":
         "64793b60-b7d2-470e-b35e-8c29a2434af9", "virtualNetworkAzureResource": {"virtualNetworkName":
         "fabric-cli", "subnetName": "cli-vnet-gw", "resourceGroupName": "fabric-cli-tests",
-        "subscriptionId": "b31abcb5-3b4c-4d34-9904-544330153631"}, "inactivityMinutesBeforeSleep":
+        "subscriptionId": "00000000-0000-0000-0000-000000000000"}, "inactivityMinutesBeforeSleep":
         30, "numberOfMemberGateways": 1, "id": "f5b4f5fa-bf52-4c98-88ec-a304e42fd25e",
         "type": "VirtualNetwork"}, {"displayName": "fabcliy3i033dksd", "capacityId":
         "64793b60-b7d2-470e-b35e-8c29a2434af9", "virtualNetworkAzureResource": {"virtualNetworkName":
         "fabric-cli", "subnetName": "cli-vnet-gw", "resourceGroupName": "fabric-cli-tests",
-        "subscriptionId": "b31abcb5-3b4c-4d34-9904-544330153631"}, "inactivityMinutesBeforeSleep":
+        "subscriptionId": "00000000-0000-0000-0000-000000000000"}, "inactivityMinutesBeforeSleep":
         30, "numberOfMemberGateways": 1, "id": "eca8e361-2e38-4da0-893a-62cbc9a4eb80",
         "type": "VirtualNetwork"}, {"displayName": "fabclijet6ud4wyv", "capacityId":
         "64793b60-b7d2-470e-b35e-8c29a2434af9", "virtualNetworkAzureResource": {"virtualNetworkName":
         "fabric-cli", "subnetName": "cli-vnet-gw", "resourceGroupName": "fabric-cli-tests",
-        "subscriptionId": "b31abcb5-3b4c-4d34-9904-544330153631"}, "inactivityMinutesBeforeSleep":
+        "subscriptionId": "00000000-0000-0000-0000-000000000000"}, "inactivityMinutesBeforeSleep":
         30, "numberOfMemberGateways": 1, "id": "036e4b39-b538-4db4-bf17-ebba3683c25c",
         "type": "VirtualNetwork"}, {"displayName": "fabcli6kk9gh765h", "capacityId":
         "64793b60-b7d2-470e-b35e-8c29a2434af9", "virtualNetworkAzureResource": {"virtualNetworkName":
         "fabric-cli", "subnetName": "cli-vnet-gw", "resourceGroupName": "fabric-cli-tests",
-        "subscriptionId": "b31abcb5-3b4c-4d34-9904-544330153631"}, "inactivityMinutesBeforeSleep":
+        "subscriptionId": "00000000-0000-0000-0000-000000000000"}, "inactivityMinutesBeforeSleep":
         30, "numberOfMemberGateways": 1, "id": "7aa48b8c-6441-44a2-979c-c57d652c7989",
         "type": "VirtualNetwork"}, {"displayName": "fabcliypjfs0pmy4", "capacityId":
         "64793b60-b7d2-470e-b35e-8c29a2434af9", "virtualNetworkAzureResource": {"virtualNetworkName":
         "fabric-cli", "subnetName": "cli-vnet-gw", "resourceGroupName": "fabric-cli-tests",
-        "subscriptionId": "b31abcb5-3b4c-4d34-9904-544330153631"}, "inactivityMinutesBeforeSleep":
+        "subscriptionId": "00000000-0000-0000-0000-000000000000"}, "inactivityMinutesBeforeSleep":
         30, "numberOfMemberGateways": 1, "id": "ef584ac4-4105-47f3-873a-b8a064f74abd",
         "type": "VirtualNetwork"}, {"displayName": "fabclicn96pr1c7k", "capacityId":
         "64793b60-b7d2-470e-b35e-8c29a2434af9", "virtualNetworkAzureResource": {"virtualNetworkName":
         "fabric-cli", "subnetName": "cli-vnet-gw", "resourceGroupName": "fabric-cli-tests",
-        "subscriptionId": "b31abcb5-3b4c-4d34-9904-544330153631"}, "inactivityMinutesBeforeSleep":
+        "subscriptionId": "00000000-0000-0000-0000-000000000000"}, "inactivityMinutesBeforeSleep":
         30, "numberOfMemberGateways": 1, "id": "d0d95cbf-670c-4eb7-8b8d-e165311a63b2",
         "type": "VirtualNetwork"}, {"displayName": "fabclixiowyxeln7", "capacityId":
         "64793b60-b7d2-470e-b35e-8c29a2434af9", "virtualNetworkAzureResource": {"virtualNetworkName":
         "fabric-cli", "subnetName": "cli-vnet-gw", "resourceGroupName": "fabric-cli-tests",
-        "subscriptionId": "b31abcb5-3b4c-4d34-9904-544330153631"}, "inactivityMinutesBeforeSleep":
+        "subscriptionId": "00000000-0000-0000-0000-000000000000"}, "inactivityMinutesBeforeSleep":
         30, "numberOfMemberGateways": 1, "id": "a81bf910-8b19-4924-9279-6b15b052f691",
         "type": "VirtualNetwork"}, {"displayName": "RandomGateway", "capacityId":
         "64793b60-b7d2-470e-b35e-8c29a2434af9", "virtualNetworkAzureResource": {"virtualNetworkName":
         "fabric-cli", "subnetName": "cli-vnet-gw", "resourceGroupName": "fabric-cli-tests",
-        "subscriptionId": "b31abcb5-3b4c-4d34-9904-544330153631"}, "inactivityMinutesBeforeSleep":
+        "subscriptionId": "00000000-0000-0000-0000-000000000000"}, "inactivityMinutesBeforeSleep":
         30, "numberOfMemberGateways": 1, "id": "0809387b-3d7e-43d9-a8bd-702104bc93e9",
         "type": "VirtualNetwork"}, {"displayName": "fabcliz0i07ft36q", "capacityId":
         "64793b60-b7d2-470e-b35e-8c29a2434af9", "virtualNetworkAzureResource": {"virtualNetworkName":
         "fabric-cli", "subnetName": "cli-vnet-gw", "resourceGroupName": "fabric-cli-tests",
-        "subscriptionId": "b31abcb5-3b4c-4d34-9904-544330153631"}, "inactivityMinutesBeforeSleep":
+        "subscriptionId": "00000000-0000-0000-0000-000000000000"}, "inactivityMinutesBeforeSleep":
         30, "numberOfMemberGateways": 1, "id": "3939aeb4-86d1-40a2-8ace-c020f2ab982b",
         "type": "VirtualNetwork"}, {"displayName": "fabclil7ct82xs4t", "capacityId":
         "64793b60-b7d2-470e-b35e-8c29a2434af9", "virtualNetworkAzureResource": {"virtualNetworkName":
         "fabric-cli", "subnetName": "cli-vnet-gw", "resourceGroupName": "fabric-cli-tests",
-        "subscriptionId": "b31abcb5-3b4c-4d34-9904-544330153631"}, "inactivityMinutesBeforeSleep":
+        "subscriptionId": "00000000-0000-0000-0000-000000000000"}, "inactivityMinutesBeforeSleep":
         30, "numberOfMemberGateways": 1, "id": "bc8bdb93-4d6a-4773-8973-323a11b4931d",
         "type": "VirtualNetwork"}]}'
     headers:
@@ -2192,11 +2213,11 @@ interactions:
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Mon, 04 Aug 2025 17:54:18 GMT
+      - Mon, 11 Aug 2025 09:29:11 GMT
       Pragma:
       - no-cache
       RequestId:
-      - 8594fcc8-4ca7-4927-9552-9fbdb46cf7e7
+      - 36cd60ee-d874-4179-8195-eb9ae5418940
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -2339,7 +2360,11 @@ interactions:
         "f9f0b460-44f5-44e0-9844-08494f402ed7", "displayName": "randomConnection",
         "connectivityType": "ShareableCloud", "connectionDetails": {"path": "mocked_sql_server_server.database.windows.net;mocked_sql_server_database",
         "type": "SQL"}, "privacyLevel": "None", "credentialDetails": "mocked_credential_details"},
-        {"allowConnectionUsageInGateway": false, "id": "ccfd5827-046f-457a-ab29-8829e82999f5",
+        {"allowConnectionUsageInGateway": false, "id": "a0cb0299-4729-4117-a4c5-f19cee3eef1d",
+        "displayName": "fabcli1wxoeoamtg", "connectivityType": "ShareableCloud", "connectionDetails":
+        {"path": "mocked_sql_server_server.database.windows.net;mocked_sql_server_database",
+        "type": "SQL"}, "privacyLevel": "None", "credentialDetails": "mocked_credential_details"},
+        {"allowConnectionUsageInGateway": false, "id": "6adc5fe1-317a-4855-80ed-8721cac80601",
         "displayName": "fabcli000001", "connectivityType": "ShareableCloud", "connectionDetails":
         {"path": "mocked_sql_server_server.database.windows.net;mocked_sql_server_database",
         "type": "SQL"}, "privacyLevel": "None", "credentialDetails": "mocked_credential_details"}]}'
@@ -2351,15 +2376,15 @@ interactions:
       Content-Encoding:
       - gzip
       Content-Length:
-      - '1828'
+      - '1868'
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Mon, 04 Aug 2025 17:54:19 GMT
+      - Mon, 11 Aug 2025 09:29:11 GMT
       Pragma:
       - no-cache
       RequestId:
-      - 07c7e3bb-6ed3-4a09-9a61-a483c2802b88
+      - dee6a8c7-fd9f-4961-9c84-2e716d66c366
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:
@@ -2389,7 +2414,7 @@ interactions:
       User-Agent:
       - ms-fabric-cli-test/1.0.0
     method: DELETE
-    uri: https://api.fabric.microsoft.com/v1/connections/ccfd5827-046f-457a-ab29-8829e82999f5
+    uri: https://api.fabric.microsoft.com/v1/connections/6adc5fe1-317a-4855-80ed-8721cac80601
   response:
     body:
       string: ''
@@ -2405,11 +2430,11 @@ interactions:
       Content-Type:
       - application/octet-stream
       Date:
-      - Mon, 04 Aug 2025 17:54:19 GMT
+      - Mon, 11 Aug 2025 09:29:12 GMT
       Pragma:
       - no-cache
       RequestId:
-      - 20836d2d-ec87-49f8-ac3d-a0ef6f2df9ac
+      - 291971c7-5021-435a-afd2-7de7f579c705
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       X-Content-Type-Options:

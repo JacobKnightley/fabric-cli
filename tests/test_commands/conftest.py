@@ -186,7 +186,12 @@ def set_test_user_agent(monkeypatch):
 
 
 @pytest.fixture(scope="session")
-def get_assertion_test_data(vcr_mode) -> StaticTestData:
+def test_data(vcr_mode) -> StaticTestData:
+    """
+    Fixture to get the StaticTestsData according to current test running mode.
+    Running in playback mode will return StaticTestData with predefined mock data,
+    while running in recording mode will return StaticTestData with preconfigured values for live mode.
+    """
     return get_mock_data() if vcr_mode == "none" else get_static_data()
 
 
@@ -319,7 +324,12 @@ def folder_factory(vcr_instance, cassette_name, workspace):
 
 @pytest.fixture
 def virtual_item_factory(
-    vcr_instance, cassette_name, workspace, item_factory, mock_print_done
+    vcr_instance,
+    cassette_name,
+    workspace,
+    item_factory,
+    mock_print_done,
+    test_data: StaticTestData,
 ):
     # Keep track of all virtual items created during this test
     created_virtual_items = []
@@ -368,7 +378,7 @@ def virtual_item_factory(
 
             case VirtualItemContainerType.MANAGED_PRIVATE_ENDPOINT:
                 if params is None:
-                    subscription_id = get_static_data().azure_subscription_id
+                    subscription_id = test_data.azure_subscription_id
                     resource_group = get_static_data().azure_resource_group
                     sql_server = get_static_data().sql_server.server
                     params = f"targetPrivateLinkResourceId=/subscriptions/{subscription_id}/resourceGroups/{resource_group}/providers/Microsoft.Sql/servers/{sql_server},targetSubresourceType=sqlServer"
