@@ -191,23 +191,6 @@ def test_display_help_success(capsys):
     verify_output_stream(capsys, OutputType.STDOUT)
 
 
-def test_print_api_response_success(capsys):
-    """Test API response printing (always to stderr)."""
-    # Test with JSON payload
-    _payload = Namespace()
-    _payload.status_code = 200
-    _payload.text = '{"key": "value"}'
-    _payload.headers = {"header": "value"}
-
-    ui.print_api_response(_payload)
-    verify_output_stream(capsys, OutputType.STDOUT)
-
-    # Test with string payload
-    _payload_str = "guid"
-    ui.print_api_response(_payload_str)
-    verify_output_stream(capsys, OutputType.STDOUT)
-
-
 def test_print_entries_unix_style_success(capsys):
     """Test printing entries in unix-style format (uses stderr)."""
     # Test with basic entries and fields
@@ -356,17 +339,34 @@ def test_print_output_format_json_print_to_stdout_success(
     mock_fab_set_state_config(constant.FAB_OUTPUT_FORMAT, "json")
 
     # Test with -F json flag
-    output_mock = FabricCLIOutput(
-        data=[{"name": "test1"}, {"name": "test2"}],
-        status=OutputStatus.Success,
-        command="test",
-        output_format_type="json",
-        message="Test message",
+    args = Namespace(output_format="json", command="test")
+    ui.print_output_format(
+        args, data=[{"name": "test1"}, {"name": "test2"}], message="Test message"
     )
 
-    ui.print_output_format(output_mock)
-
     # Verify output streams
+    verify_output_stream(capsys, OutputType.STDOUT)
+
+
+def test_print_output_with_json_payload_to_stdout_success(capsys):
+    """Test API response printing (always to stderr)."""
+    # Test with JSON payload
+    _payload = {
+        "status_code": 200,
+        "text": '{"key": "value"}',
+        "headers": {"header": "value"},
+    }
+    args = Namespace(output_format="json")
+    ui.print_output_format(args, data=_payload)
+    verify_output_stream(capsys, OutputType.STDOUT)
+
+
+def test_print_output_with_str_payload_to_stdout_success(capsys):
+    """Test API response printing (always to stderr)."""
+    args = Namespace(output_format="text")
+    # Test with string payload
+    _payload_str = "guid"
+    ui.print_output_format(args, data=_payload_str)
     verify_output_stream(capsys, OutputType.STDOUT)
 
 

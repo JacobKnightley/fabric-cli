@@ -84,14 +84,6 @@ def print_progress(text, progress: Optional[str] = None) -> None:
     print_grey(f"∟ {text}{progress_text}")
 
 
-def print_api_response(payload: Any) -> None:
-    # Print the JSON payload in a readable format
-    try:
-        pretty_json = json.dumps(payload, indent=2)
-        print_grey(pretty_json, to_stderr=False)
-    except (TypeError, json.JSONDecodeError):
-        # If the payload is not JSON, print it as plain text
-        print_grey(str(payload), to_stderr=False)
 
 
 def print_version(args=None):
