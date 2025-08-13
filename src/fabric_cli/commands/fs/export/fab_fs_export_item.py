@@ -117,7 +117,7 @@ def export_single_item(
             if export_path["type"] == "local":
                 os.makedirs(_to_path, exist_ok=True)
             utils_ui.print_grey(f"Exporting '{args.from_path}' → '{_to_path}'...")
-            utils_export.export_json_parts(item_def["definition"], export_path)
+            utils_export.export_json_parts(args, item_def["definition"], export_path)
             utils_ui.print_output_format(args, message=f"'{item.full_name}' exported"
             )
 

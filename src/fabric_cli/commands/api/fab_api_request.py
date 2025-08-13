@@ -10,7 +10,7 @@ from fabric_cli.client import fab_api_client as fabric_api
 from fabric_cli.core import fab_constant
 from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.utils import fab_jmespath as utils_jmespath
-from fabric_cli.utils import fab_ui as utils_ui
+from fabric_cli.utils import fab_ui
 from fabric_cli.utils import fab_util as utils
 
 
@@ -44,4 +44,4 @@ def exec_command(args: Namespace) -> None:
         if payload_jmespath:
             payload = payload_jmespath
 
-    utils_ui.print_output_format(args, data=payload)
+    fab_ui.print_output_format(args, data=payload)

@@ -6,12 +6,12 @@ from argparse import Namespace
 from fabric_cli.client import fab_api_jobs as jobs_api
 from fabric_cli.core.hiearchy.fab_hiearchy import Item
 from fabric_cli.utils import fab_cmd_job_utils as utils_job
-from fabric_cli.utils import fab_ui as utils_ui
+from fabric_cli.utils import fab_ui
 
 
 def exec_command(args: Namespace, item: Item) -> None:
 
-    utils_ui.print_grey(
+    fab_ui.print_grey(
         f"Cancelling job instance for item {item.path} with id: '{args.id}'..."
     )
     args.instance_id = args.id
@@ -19,15 +19,11 @@ def exec_command(args: Namespace, item: Item) -> None:
 
     if response.status_code == 202:
         if args.wait:
-            utils_job.wait_for_job_completion(
-                args.ws_id,
-                args.item_id,
-                args.id,
-            )
+            utils_job.wait_for_job_completion(args, args.id)
         else:
-            utils_ui.print_output_format(
+            fab_ui.print_output_format(
                 args, message=f"Job instance '{args.id}' cancelled (async)"
             )
-            utils_ui.print_grey(
+            fab_ui.print_grey(
                 f"→ To see status run 'job run-status {item.path} --id {args.id}'"
             )

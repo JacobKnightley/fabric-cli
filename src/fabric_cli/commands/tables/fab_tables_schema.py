@@ -10,25 +10,22 @@ from fabric_cli.core import fab_constant
 from fabric_cli.core import fab_handle_context as handle_context
 from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.core.hiearchy.fab_hiearchy import OneLakeItem
-from fabric_cli.utils import fab_ui as utils_ui
+from fabric_cli.utils import fab_ui
 from fabric_cli.utils import fab_util as utils
 
 
 def exec_command(args: Namespace) -> None:
     schema = _extract_schema_from_commit_logs(args)
     if schema:
-        utils_ui.print_done("Schema extracted successfully", True)
-        _pretty_print_schema(schema)
+        fab_ui.print_grey("Schema extracted successfully")
+        _schema = json.loads(schema)["fields"]
+        fab_ui.print_output_format(args, data=_schema, show_headers=True)
+
     else:
         raise FabricCLIError(
             "Failed to extract the table schema. Please ensure the path points to a valid Delta table",
             fab_constant.ERROR_INVALID_DETLA_TABLE,
         )
-
-
-def _pretty_print_schema(schema: str) -> None:
-    _schema = json.loads(schema)["fields"]
-    utils_ui.print_entries_unix_style(_schema, ["name", "type"], header=True)
 
 
 def _get_commit_logs(args: Namespace) -> Optional[list[str]]:

@@ -50,7 +50,7 @@ def decode_payload(item_def: dict) -> dict:
     return item_def
 
 
-def export_json_parts(definition: dict, export_path: dict) -> None:
+def export_json_parts(args, definition: dict, export_path: dict) -> None:
     """
     Export each 'payload' in the 'parts' array to a file named based on 'path' in 'parts'.
     The 'payload' content will be saved as the file's content.
@@ -68,7 +68,7 @@ def export_json_parts(definition: dict, export_path: dict) -> None:
         )  # Strip leading slashes to make a valid file name
         payload = part.get("payload", {})
         export_path["path"] = os.path.join(original_path, path)
-        utils_storage.write_to_storage(export_path, payload, export=True)
+        utils_storage.write_to_storage(args, export_path, payload, export=True)
 
 
 def clean_notebook_cells(ntbk_json: dict, tags_to_clean: list) -> dict:

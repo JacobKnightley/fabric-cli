@@ -14,24 +14,27 @@ from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.core.fab_types import ItemType
 from fabric_cli.core.hiearchy.fab_hiearchy import Item, OneLakeItem
 from fabric_cli.errors import ErrorMessages
-from fabric_cli.utils import fab_ui as utils_ui
+from fabric_cli.utils import fab_ui
 
 
 def write_to_storage(
+    args: Namespace,
     export_path: dict,
     data: Any,
     export: Optional[bool] = False,
     content_type: Optional[str] = "application/json",
 ) -> None:
     if export_path["type"] == "lakehouse":
-        _write_to_lakehouse(export_path["path"], data, export)
+        _write_to_lakehouse(args, export_path["path"], data, export)
     elif export_path["type"] == "local":
-        _write_to_local(export_path["path"], data, export)
+        _write_to_local(args, export_path["path"], data, export)
     elif export_path["type"] == "sparkJobDefinition":
-        _write_to_sjd(export_path["path"], data, export, content_type)
+        _write_to_sjd(args, export_path["path"], data, export, content_type)
 
 
-def _write_to_local(file_path: str, data: Any, export: Optional[bool] = True) -> None:
+def _write_to_local(
+    args: Namespace, file_path: str, data: Any, export: Optional[bool] = True
+) -> None:
     file_path = os.path.normpath(file_path)
     file_dir = os.path.dirname(file_path)
 
@@ -47,7 +50,7 @@ def _write_to_local(file_path: str, data: Any, export: Optional[bool] = True) ->
             with open(file_path, "wb") as f:
                 f.write(data)
             if not export:
-                utils_ui.print_done("Export completed")
+                fab_ui.print_output_format(args, message="Export completed")
         else:
             # Process as JSON or text
             processed_data, is_json = _validate_json(data)
@@ -57,7 +60,7 @@ def _write_to_local(file_path: str, data: Any, export: Optional[bool] = True) ->
                 with open(file_path, "w", encoding="utf-8") as f:
                     json.dump(processed_data, f, indent=4, ensure_ascii=False)
                 if not export:
-                    utils_ui.print_done("Export completed")
+                    fab_ui.print_output_format(args, message="Export completed")
             else:
                 with open(file_path, "w", encoding="utf-8") as f:
                     f.write(
@@ -66,13 +69,13 @@ def _write_to_local(file_path: str, data: Any, export: Optional[bool] = True) ->
                         else str(processed_data)
                     )
                 if not export:
-                    utils_ui.print_done("Export completed")
+                    fab_ui.print_output_format(args, message="Export completed")
     except Exception as e:
         raise IOError(f"Failed to write to local file: {e}")
 
 
 def _write_to_lakehouse(
-    file_path: str, data: Any, export: Optional[bool] = True
+    args: Namespace, file_path: str, data: Any, export: Optional[bool] = True
 ) -> None:
     processed_data, is_json = _validate_json(data)
     if is_json:
@@ -91,12 +94,13 @@ def _write_to_lakehouse(
                 onelake_api.append_file(args, data, 0)
             onelake_api.flush_file(args, len(data))
             if not export:
-                utils_ui.print_done("Export completed")
+                fab_ui.print_output_format(args, message="Export completed")
     except Exception as e:
         raise e
 
 
 def _write_to_sjd(
+    args: Namespace,
     file_path: str,
     data: Any,
     export: Optional[bool] = True,
@@ -111,7 +115,7 @@ def _write_to_sjd(
             onelake_api.append_file(args, data, 0, content_type)
             onelake_api.flush_file(args, len(data), content_type)
             if not export:
-                utils_ui.print_done("Export completed")
+                fab_ui.print_output_format(args, message="Export completed")
     except Exception as e:
         raise FabricCLIError(
             ErrorMessages.Common.file_not_accessible(file_path),
@@ -228,8 +232,8 @@ def do_output(data: Any, file_name: str, args: Namespace) -> None:
     if is_json:
         file_path = file_path + ".json"
 
-    utils_ui.print_grey(f"Exporting result to '{file_path}'...")
-    write_to_storage(export_path, data)
+    fab_ui.print_grey(f"Exporting result to '{file_path}'...", True)
+    write_to_storage(args, export_path, data)
 
 
 def _create_get_export_file_name(path: str) -> str:

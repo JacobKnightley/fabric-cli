@@ -46,12 +46,19 @@ def build_config_from_args(
 
 
 def wait_for_job_completion(
-    ws_id: str, item_id: str, job_ins_id: str, timeout: Optional[int] = None
+    job_args: Namespace, job_ins_id, timeout: Optional[int] = None
 ) -> None:
-    args = Namespace()
-    args.ws_id = ws_id
-    args.item_id = item_id
-    args.instance_id = job_ins_id
+    args = Namespace(
+        ws_id=getattr(job_args, "ws_id", None),
+        item_id=getattr(job_args, "item_id", None),
+        instance_id=job_ins_id,
+        command=(
+            getattr(job_args, "command_path", None)
+            if hasattr(job_args, "command_path")
+            else getattr(job_args, "command", None)
+        ),
+        output_format=getattr(job_args, "output_format", None),
+    )
     attempts = 0
     status = "NotStarted"
     total_wait_time: int = 0

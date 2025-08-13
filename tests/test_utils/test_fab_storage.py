@@ -1,3 +1,4 @@
+import argparse
 import os
 import tempfile
 from pathlib import Path
@@ -5,6 +6,7 @@ from unittest.mock import patch
 
 import pytest
 
+from fabric_cli.core import fab_constant
 from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.utils.fab_storage import (
     get_export_path,
@@ -13,37 +15,45 @@ from fabric_cli.utils.fab_storage import (
 )
 
 
-def test_write_to_storage_local_success():
+def test_write_to_storage_local_success(mock_fab_set_state_config):
+    # Setup
+    mock_fab_set_state_config(fab_constant.FAB_OUTPUT_FORMAT, "text")
+
     """Test basic local file storage operations"""
     export_path = {"type": "local", "path": "item_folder/test"}
     data = {"test": "test"}
-    write_to_storage(export_path, data, export=False)
+    args = argparse.Namespace(command="test-storage")
+    write_to_storage(args, export_path, data, export=False)
     assert os.path.exists("item_folder/test.json")
     os.remove("item_folder/test.json")
 
     export_path = {"type": "local", "path": "item_folder/test.json"}
     data = {"test": "test"}
-    write_to_storage(export_path, data, export=True)
+    write_to_storage(args, export_path, data, export=True)
     assert os.path.exists("item_folder/test.json")
     os.remove("item_folder/test.json")
 
     export_path = {"type": "local", "path": "item_folder/test.txt"}
     data = "test"
-    write_to_storage(export_path, data, export=False)
+    write_to_storage(args, export_path, data, export=False)
     assert os.path.exists("item_folder/test.txt")
     os.remove("item_folder/test.txt")
 
     data = 22
-    write_to_storage(export_path, data, export=False)
+    write_to_storage(args, export_path, data, export=False)
     assert os.path.exists("item_folder/test.txt")
     os.remove("item_folder/test.txt")
 
 
-def test_write_to_storage_local_with_nested_path():
+def test_write_to_storage_local_with_nested_path(mock_fab_set_state_config):
     """Test writing to storage with nested directory paths"""
+    # Setup
+    mock_fab_set_state_config(fab_constant.FAB_OUTPUT_FORMAT, "text")
+
     export_path = {"type": "local", "path": "item_folder/nested/dir/test.json"}
     data = {"test": "nested"}
-    write_to_storage(export_path, data, export=True)
+    args = argparse.Namespace(command="test-storage")
+    write_to_storage(args, export_path, data, export=True)
 
     # Verify nested directories were created
     assert os.path.exists("item_folder/nested/dir/test.json")

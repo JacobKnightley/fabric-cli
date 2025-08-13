@@ -8,7 +8,7 @@ from fabric_cli.client import fab_api_jobs as jobs_api
 from fabric_cli.core import fab_constant
 from fabric_cli.core.fab_exceptions import FabricCLIError
 from fabric_cli.core.hiearchy.fab_hiearchy import Item
-from fabric_cli.utils import fab_ui as utils_ui
+from fabric_cli.utils import fab_ui
 
 """
 This function is used to execute the command for creating or updating a job schedule.
@@ -42,7 +42,7 @@ Example of WeeklyScheduleConfig
 
 
 def exec_command(args: Namespace, context: Item) -> None:
-    utils_ui.print_grey(f"Creating job schedule for '{args.item}'...")
+    fab_ui.print_grey(f"Creating job schedule for '{args.item}'...")
 
     # Build the payload
     _configuration = json.loads(args.configuration)
@@ -60,7 +60,8 @@ def exec_command(args: Namespace, context: Item) -> None:
             content = json.loads(response.text)
             instance_id = content["id"]
 
-            utils_ui.print_output_format(args, message=f"Job schedule '{instance_id}' created"
+            fab_ui.print_output_format(
+                args, message=f"Job schedule '{instance_id}' created"
             )
     except FabricCLIError as e:
         if e.status_code == "EntityConflict":

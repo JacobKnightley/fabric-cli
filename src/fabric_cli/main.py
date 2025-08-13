@@ -23,7 +23,7 @@ from fabric_cli.parsers import fab_jobs_parser as jobs_parser
 from fabric_cli.parsers import fab_labels_parser as labels_parser
 from fabric_cli.parsers import fab_tables_parser as tables_parser
 from fabric_cli.utils import fab_error_parser as utils_error_parser
-from fabric_cli.utils import fab_ui as utils_ui
+from fabric_cli.utils import fab_ui
 from fabric_cli.utils.fab_commands import COMMANDS
 
 
@@ -139,7 +139,7 @@ class CustomArgumentParser(argparse.ArgumentParser):
             "table": lambda: tables_parser.show_help(None),
             "auth": lambda: auth_parser.show_help(None),
             "config": lambda: config_parser.show_help(None),
-            "fab": lambda: utils_ui.display_help(COMMANDS),
+            "fab": lambda: fab_ui.display_help(COMMANDS),
         }
 
         if command_name in help_functions:
@@ -220,7 +220,7 @@ def main():
 
     # version
     version_parser = subparsers.add_parser("version", help=fab_constant.COMMAND_VERSION_DESCRIPTION)
-    version_parser.set_defaults(func=utils_ui.print_version)
+    version_parser.set_defaults(func=fab_ui.print_version)
 
     argcomplete.autocomplete(parser)
 
@@ -245,7 +245,7 @@ def main():
                         interactive_cli = InteractiveCLI(parser, subparsers)
                         interactive_cli.start_interactive()
                     except (KeyboardInterrupt, EOFError):
-                        utils_ui.print(
+                        fab_ui.print(
                             "\nInteractive mode cancelled. Returning to previous menu."
                         )
 
@@ -275,10 +275,12 @@ def main():
                         )
                         commands_execs += 1
                         if index != len(args.command) - 1:
-                            utils_ui.print_grey("------------------------------")
+                            fab_ui.print_grey("------------------------------")
                     if commands_execs > 1:
-                        utils_ui.print("\n")
-                        utils_ui.print_done(f"{len(args.command)} commands executed.")
+                        fab_ui.print("\n")
+                        fab_ui.print_output_format(
+                            args, message=f"{len(args.command)} commands executed."
+                        )
 
                 else:
                     last_exit_code = _execute_command(args, subparsers, parser)
@@ -289,13 +291,13 @@ def main():
                     sys.exit(fab_constant.EXIT_CODE_SUCCESS)
 
         elif args.version:
-            utils_ui.print_version()
+            fab_ui.print_version()
         else:
             # Display help if "fab"
-            utils_ui.display_help(COMMANDS)
+            fab_ui.display_help(COMMANDS)
 
     except KeyboardInterrupt:
-        utils_ui.print_output_error(
+        fab_ui.print_output_error(
             FabricCLIError(
                 "Operation cancelled",
                 fab_constant.ERROR_OPERATION_CANCELLED,
@@ -303,7 +305,7 @@ def main():
         )
         sys.exit(fab_constant.EXIT_CODE_CANCELLED_OR_MISUSE_BUILTINS)
     except Exception as err:
-        utils_ui.print_output_error(
+        fab_ui.print_output_error(
             FabricCLIError(err.args[0], fab_constant.ERROR_UNEXPECTED_ERROR)
         )
         sys.exit(fab_constant.EXIT_CODE_ERROR)

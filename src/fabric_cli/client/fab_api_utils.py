@@ -204,6 +204,8 @@ def _validate_success_and_print_on_debug(
         return True
     if status_code == 202:
         if debug:
-            utils_ui.print_done(f"'{args.name}' is being {action}", True)
+            utils_ui.print_output_format(
+                args, message=f"'{args.name}' is being {action}"
+            )
         return True
     return False
