@@ -58,7 +58,7 @@ def _deploy_with_config(
     """Deploy using the specified configuration file and environment."""
     try:
         # Import and use the fabric-cicd package
-        import fabric_cicd
+        import fabric_cicd  # type: ignore[import-untyped]
         
         workspace = fabric_cicd.FabricWorkspace(
             workspace_name="HelixFabric-Dev-Engineering", 

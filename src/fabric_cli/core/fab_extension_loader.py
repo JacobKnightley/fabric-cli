@@ -7,7 +7,7 @@ import json
 import os
 import subprocess
 import sys
-from typing import List
+from typing import List, Optional
 
 from fabric_cli.core import fab_logger, fab_state_config
 
@@ -66,7 +66,7 @@ class ExtensionLoader:
         except Exception as e:
             fab_logger.log_warning(f"Failed to save installed extensions: {e}")
     
-    def _install_dependencies(self, dependencies: List[str], upgrade: bool = False, overrides: List[str] = None) -> bool:
+    def _install_dependencies(self, dependencies: List[str], upgrade: bool = False, overrides: Optional[List[str]] = None) -> bool:
         """Install extension dependencies using pip."""
         try:
             # Parse overrides into a dictionary for easy lookup
@@ -127,7 +127,7 @@ class ExtensionLoader:
             fab_logger.log_warning(f"Error installing dependencies: {e}")
             return False
     
-    def add_extension(self, extension_name: str, upgrade: bool = False, overrides: List[str] = None) -> bool:
+    def add_extension(self, extension_name: str, upgrade: bool = False, overrides: Optional[List[str]] = None) -> bool:
         """Add (install) an extension by name."""
         try:
             # Check if extension exists in index
