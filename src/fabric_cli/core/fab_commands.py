@@ -105,8 +105,19 @@ class Command(Enum):
             return cli_command_string + " " + (args.tables_command or "")
         elif command_group == "job":
             return cli_command_string + " " + (args.jobs_command or "")
+        elif command_group == "extension":
+            return cli_command_string + " " + (args.extension_action or "")
         elif command_group == "api" or command_group == "desc":
             return cli_command_string
+
+        # For any other command (including extensions), look for a subcommand attribute
+        # Extensions typically follow the pattern: <command_name>_command
+        # e.g., "fabric-cicd" -> "fabric_cicd_command"
+        for attr_name in dir(args):
+            if attr_name.endswith('_command') and not attr_name.startswith('_'):
+                subcommand = getattr(args, attr_name, None)
+                if subcommand:
+                    return cli_command_string + " " + subcommand
 
         return cli_command_string
 

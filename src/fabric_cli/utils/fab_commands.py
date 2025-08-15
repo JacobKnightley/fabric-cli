@@ -44,3 +44,16 @@ COMMANDS = {
         "--version": "Show version.",
     },
 }
+
+
+def add_extension_commands():
+    """Add extension commands to the COMMANDS dictionary if not already added."""
+    if "Extension Commands" not in COMMANDS:
+        try:
+            from fabric_cli.core.fab_extension_loader import extension_loader
+            extensions_info = extension_loader.get_loaded_extensions_info()
+            if extensions_info:
+                COMMANDS["Extension Commands"] = extensions_info
+        except Exception:
+            # Silently handle cases where extension loader isn't available or fails
+            pass
