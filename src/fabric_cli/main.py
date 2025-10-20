@@ -11,6 +11,7 @@ from fabric_cli.commands.auth import fab_auth as login
 from fabric_cli.core import fab_constant, fab_logger, fab_state_config
 from fabric_cli.core.fab_commands import Command
 from fabric_cli.core.fab_exceptions import FabricCLIError
+from fabric_cli.core.fab_extension_loader import extension_loader
 from fabric_cli.parsers import fab_acls_parser as acls_parser
 from fabric_cli.parsers import fab_api_parser as api_parser
 from fabric_cli.parsers import fab_auth_parser as auth_parser
@@ -24,7 +25,7 @@ from fabric_cli.parsers import fab_labels_parser as labels_parser
 from fabric_cli.parsers import fab_tables_parser as tables_parser
 from fabric_cli.utils import fab_error_parser as utils_error_parser
 from fabric_cli.utils import fab_ui
-from fabric_cli.utils.fab_commands import COMMANDS
+from fabric_cli.utils.fab_commands import COMMANDS, add_extension_commands
 
 
 class CustomHelpFormatter(argparse.HelpFormatter):
@@ -139,7 +140,7 @@ class CustomArgumentParser(argparse.ArgumentParser):
             "table": lambda: tables_parser.show_help(None),
             "auth": lambda: auth_parser.show_help(None),
             "config": lambda: config_parser.show_help(None),
-            "fab": lambda: fab_ui.display_help(COMMANDS),
+            "fab": lambda: (add_extension_commands(), fab_ui.display_help(COMMANDS))[1],
         }
 
         if command_name in help_functions:
@@ -212,6 +213,10 @@ def main():
     tables_parser.register_parser(subparsers)  # tables
     acls_parser.register_parser(subparsers)  # acls
     labels_parser.register_parser(subparsers)  # labels
+
+    # Load and register extension parsers (explicitly installed only)
+    extension_loader.load_installed_extensions()
+    extension_loader.register_extension_parsers(subparsers)
 
     api_parser.register_parser(subparsers)  # api
     auth_parser.register_parser(subparsers)  # auth
@@ -294,6 +299,7 @@ def main():
             fab_ui.print_version()
         else:
             # Display help if "fab"
+            add_extension_commands()
             fab_ui.display_help(COMMANDS)
 
     except KeyboardInterrupt:

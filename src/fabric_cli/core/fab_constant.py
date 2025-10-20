@@ -289,6 +289,8 @@ ERROR_UNAUTHORIZED = "Unauthorized"
 ERROR_UNIVERSAL_SECURITY_DISABLED = "UniversalSecurityDisabled"
 ERROR_SPN_AUTH_MISSING = "ServicePrincipalAuthMissing"
 ERROR_JOB_FAILED = "JobFailed"
+ERROR_FILE_NOT_FOUND = "FileNotFound"
+ERROR_DEPENDENCY_NOT_FOUND = "DependencyNotFound"
 
 # Exit codes
 EXIT_CODE_SUCCESS = 0
